@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T22:16:25.927799+00:00",
+  "generatedAt": "2026-12-19T22:31:27.788593+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -31077,26 +31077,26 @@
     },
     {
       "name": "AndroidCtl",
-      "shortDescription": "AndroidCtl lets your agent operate apps on an Android phone or emulator. The agent",
-      "longDescription": "AndroidCtl lets your agent operate apps on an Android phone or emulator. The agent\n\nreads the screen as compact XML, acts on its elements, waits for results and takes\n\nscreenshots; it can also run shell scripts and transfer files.\n\nWorks with Claude Code, Codex, OpenCode and any other agent that can run shell\n\naccepts connections over your network after a one-time pairing.\n\nreport `done`, `failed`, `not sent` or `UNKNOWN`. Uncertain actions are never\n\ncommand prints a short result, so the agent reads only what it needs.\n\nmatching Android app and the agent skill.\n\nandroidctl apk --out androidctl.apk\n\nInstall `androidctl.apk` on the phone, for example with `adb install androidctl.apk`.\n\nIt always matches the installed CLI; the two versions must be the same.\n\nExport the skill into the directory your agent loads skills from:",
-      "changelog": "# AndroidCtl 0.4.0\n\nAndroidCtl 0.4.0 improves ref recovery, snapshots and screen-change detection.\n\n## What's changed since 0.3.0\n\n- **Target and image IDs.** Refs and image IDs now start with nine digits after `e` or `i`.\n- **Ref recovery.** Recovery now runs on the Android device.\n- **Snapshots and screenshots.** Fix missing subtree labels and preserve screenshots when tree delivery fails.\n- **Screen-change detection.** Fix false detections caused by other windows.\n- **Agent guidance.** Clarify action results and element visibility.",
+      "shortDescription": "AndroidCtl lets an agent read the screen, use buttons and forms, take screenshots",
+      "longDescription": "AndroidCtl lets an agent read the screen, use buttons and forms, take screenshots\n\nand transfer files on a phone or emulator. It can work on your main screen or\n\nuse a separate display while you use the phone. It works with Claude Code, Codex,\n\nOpenCode and other agents that can run shell commands.\n\nOne Python package includes the CLI, the matching Android app and an agent\n\nnetwork. Daily use needs neither root nor an ADB connection.\n\nsee [ADB forwarding](skills/androidctl/connection.md#adb-route).\n\nandroidctl apk --out androidctl.apk\n\nInstall the exported APK on the phone, either manually or with\n\n`adb install androidctl.apk`. Keep the CLI and Android app on the same release.\n\nLong-running background tasks require **Unrestricted** battery usage for\n\nAndroidCtl. The default battery policy does not guarantee reliable background",
+      "changelog": "# AndroidCtl 0.6.0\n\nAndroidCtl 0.6.0 changes how agents use your apps on a separate display.\n\n## What's changed since 0.5.0\n\n- **Work displays.** Opening an app now borrows its background task automatically. AndroidCtl refuses to borrow a task you're viewing on the main screen.\n- **Session cleanup.** Return borrowed tasks behind other apps, remove agent tasks and retry incomplete returns after a session ends.\n- **Screen lock.** Keep working while the main screen is locked on devices with separate display power groups.\n- **Command results.** Show which actions were sent, which screen they targeted and what to do next.\n- **Breaking changes.** Remove `--move-existing` and `--discard-tasks`. Replace `taskDisposition` with `taskResults` for individual tasks.",
       "package": "com.rainng.androidctl",
       "repository": "Azure99/androidctl",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.4.0",
-      "version": "0.4.0",
-      "versionName": "0.4.0",
-      "publishedAt": "2026-11-20T13:46:55Z",
-      "versionCode": "4000",
-      "releaseUrl": "https://github.com/Azure99/androidctl/releases/tag/v0.4.0",
+      "releaseTag": "v0.6.0",
+      "version": "0.6.0",
+      "versionName": "0.6.0",
+      "publishedAt": "2026-12-19T18:41:28Z",
+      "versionCode": "6000",
+      "releaseUrl": "https://github.com/Azure99/androidctl/releases/tag/v0.6.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 6,
       "apk": {
-        "name": "androidctl-agent-0.4.0-release.apk",
-        "size": 3574761,
-        "download": "https://github.com/Azure99/androidctl/releases/download/v0.4.0/androidctl-agent-0.4.0-release.apk",
+        "name": "androidctl-agent-0.6.0-release.apk",
+        "size": 3967693,
+        "download": "https://github.com/Azure99/androidctl/releases/download/v0.6.0/androidctl-agent-0.6.0-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.CHANGE_NETWORK_STATE"
@@ -31120,9 +31120,9 @@
             "name": "moe.shizuku.manager.permission.API_V23"
           }
         ],
-        "minSdkVersion": 30,
+        "minSdkVersion": 34,
         "targetSdkVersion": 36,
-        "downloadCount": 5,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "8e8be3f4fd3250dcaa4641000b1172a4e0f0ec14c48233b5dad6dda1a00105bc"
@@ -55655,24 +55655,24 @@
       "name": "Voice SIP Agent",
       "shortDescription": "Turn an **unrooted** Android 11+ phone into a single-line **cellular ↔ SIP gateway**. The phone registers to your PBX",
       "longDescription": "Turn an **unrooted** Android 11+ phone into a single-line **cellular ↔ SIP gateway**. The phone registers to your PBX\n\n(Asterisk / FreePBX / IssabelPBX) as a SIP trunk:\n\nsomeone picks up on the SIP side, and the caller ID is passed in `P-Asserted-Identity`.\n\nLocal call output can be muted while bridging; the handset microphone stays muted.\n\nPrivileged operations (call-audio interception, the Telecom companion override, appops) are performed through\n\nhidden platform APIs, which is why the app won't be available on Google Play.\n\nThe takeover switch, per-SIM incoming takeover and the SIM for PBX calls\n\nA cellular call bridged to the PBX, with the phone's own call audio muted\n\n¹ Community report ([#1](../../issues/1)). Other audio settings did not give two-way audio on these devices; see\n\n² Community report ([#3](../../issues/3)).\n\nVerified: inbound and outbound calls, two-way audio, DTMF (RFC 4733), Wi-Fi reconnect (also mid-call), overnight\n\nDoze standby, long calls without clock drift, handset muting, LAN calls over UDP and public calls over TLS + SRTP",
-      "changelog": "The gateway now recovers on its own when the PBX rejects its registration, and the app gets tabs, an About page and a new color scheme.\n\n### Fix\n- **Registration retry after rejection (pjsua2)**: pjsip gives up for good after a final 401/403/404/407 and similar answers, and also ignores such an account on network changes, so the gateway stayed offline until **Reconnect SIP**. It now retries every 30 s, and at once when the network changes (e.g. an ACL that rejects the VPN address, then the phone is back on the LAN). Thanks to @rapi3 ([#8](https://github.com/sparkcyf/android-voice-sip-agent/pull/8)).\n  - Failures pjsip retries itself (408, 480, 5xx, 6xx) are left to it; the interval is the same 30 s as pjsip's and the built-in stack's.\n  - There is no backoff: a wrong password keeps sending a REGISTER every 30 s. If your PBX bans repeated authentication failures (fail2ban), fix the password promptly.\n\n### App\n- The main screen is split into **Status**, **Settings** and **Log** tabs. Advanced settings stay collapsed at the bottom of Settings; Diagnostics moved to Log.\n- **About** at the bottom of Settings shows the version, the source repository and the license.\n- New blue color scheme (seed #4D78AC) in light and dark mode, replacing the default purple.\n\n### Tested\nOn a Pixel 11 Pro (Android 17), pjsua2 over TLS through Flexisip: with a wrong password on the PBX the gateway retried every 30 s, retried immediately when Wi-Fi was switched off, and registered within 30 s after the password was restored. The new tabs, About page and colors were checked on the same phone. JVM unit tests (`:sip`, `:gateway`, `:sip-pjsua2`, `:app`) pass.\n\n### Requirements\n- arm64-v8a, Android 11+\n- [Shizuku](https://shizuku.rikka.app/) running (13.5.4 on MediaTek/Transsion phones)\n\n### Verify\nSigning certificate SHA-256: `b8fe38aa02f9657c6785fb6faeb20abb20deba410f9c643fcd93269b642850c4`\nAPK SHA-256: `14e0a3faf1aa3a4263537ddf84c50a4aad002c1150fbccdc3637854e8b9594b4` (also in `voice-sip-agent-0.4.4.apk.sha256`).\n\n### License\nGPL-2.0-or-later with an Apache-2.0 linking exception. The APK statically links pjsip 2.17 (GPL-2.0-or-later), OpenSSL 3.5.9 (Apache-2.0) and libopus 1.6.1 (BSD-3-Clause); see THIRD_PARTY_NOTICES.md. Corresponding source: this tag plus the pinned upstream tarballs in `sip-pjsua2/native/build-pjsua2.sh`.\n\nProvided as is, without warranty of any kind — see the Disclaimer in the README.",
+      "changelog": "Fixes outbound calls failing after an earlier call when takeover is switched off and on between calls.\n\n### Fix\n- **Outbound call after a previous call (companion mode)**: on some phones the InCallService instance from the previous call was never told it had been unbound once takeover was switched off. The next call placed from the PBX was dialed on the phone, but the gateway kept listening to that old instance, missed the new call and answered the PBX with 503 after 10 s, so the callee picked up to silence. Restarting the app was the only way out. The gateway now switches to the instance Telecom binds for the new call. Reported and fixed by @kimseokho1226 ([#10](https://github.com/sparkcyf/android-voice-sip-agent/issues/10), [#11](https://github.com/sparkcyf/android-voice-sip-agent/pull/11)).\n  - A new instance of the same service always replaces the old one, even if the old one still showed a call, since Android runs only one instance of a service at a time.\n\n### Tested\nJVM unit tests (`:telephony`, `:sip`, `:gateway`, `:sip-pjsua2`, `:app`) pass, including new tests that place a call through a replacement InCallService. Not yet tested on a device: the failure was reported on a Samsung Galaxy S25+ (Android 17) and has not been reproduced on the Pixel.\n\n### Requirements\n- arm64-v8a, Android 11+\n- [Shizuku](https://shizuku.rikka.app/) running (13.5.4 on MediaTek/Transsion phones)\n\n### Verify\nSigning certificate SHA-256: `b8fe38aa02f9657c6785fb6faeb20abb20deba410f9c643fcd93269b642850c4`\nAPK SHA-256: `e1bde19e9c82e8ca4e7e77e5e8cd8994f6ee39be84a92ecf3b30a0a295308ed2` (also in `voice-sip-agent-0.4.5.apk.sha256`).\n\n### License\nGPL-2.0-or-later with an Apache-2.0 linking exception. The APK statically links pjsip 2.17 (GPL-2.0-or-later), OpenSSL 3.5.9 (Apache-2.0) and libopus 1.6.1 (BSD-3-Clause); see THIRD_PARTY_NOTICES.md. Corresponding source: this tag plus the pinned upstream tarballs in `sip-pjsua2/native/build-pjsua2.sh`.\n\nProvided as is, without warranty of any kind — see the Disclaimer in the README.",
       "package": "io.github.sparkcyf.voicesipagent",
       "repository": "sparkcyf/android-voice-sip-agent",
       "sourceType": "source_available",
       "license": "GPL-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.4.4",
-      "version": "0.4.4",
-      "versionName": "0.4.4",
-      "publishedAt": "2026-12-08T06:39:37Z",
-      "versionCode": "9",
-      "releaseUrl": "https://github.com/sparkcyf/android-voice-sip-agent/releases/tag/v0.4.4",
+      "releaseTag": "v0.4.5",
+      "version": "0.4.5",
+      "versionName": "0.4.5",
+      "publishedAt": "2026-12-19T17:35:32Z",
+      "versionCode": "10",
+      "releaseUrl": "https://github.com/sparkcyf/android-voice-sip-agent/releases/tag/v0.4.5",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 61,
       "apk": {
-        "name": "voice-sip-agent-0.4.4.apk",
+        "name": "voice-sip-agent-0.4.5.apk",
         "size": 10268292,
-        "download": "https://github.com/sparkcyf/android-voice-sip-agent/releases/download/v0.4.4/voice-sip-agent-0.4.4.apk",
+        "download": "https://github.com/sparkcyf/android-voice-sip-agent/releases/download/v0.4.5/voice-sip-agent-0.4.5.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -55725,7 +55725,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 36,
-        "downloadCount": 527,
+        "downloadCount": 19,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "b8fe38aa02f9657c6785fb6faeb20abb20deba410f9c643fcd93269b642850c4"
@@ -57319,28 +57319,28 @@
     },
     {
       "name": "Tandem",
-      "shortDescription": "A cozy, open-source game frontend for dual-screen Android handhelds",
-      "longDescription": "<p>Tandem is a free game frontend for Android handhelds, made for dual-screen devices like the AYN Thor. Your library is on the top screen and the art and details for whatever you highlight are on the bottom. Pick a game and Tandem starts it in the right emulator. Press Home, pick it again later, and you are back where you left off instead of at the title screen.</p>\n\n<p><b>Made for handhelds</b></p>\n<ul>\n<li><b>Dual-screen:</b> browse on top, see art, details and play time below; swap the screens with X. Works on a single screen too.</li>\n<li><b>While you play:</b> the bottom screen can show the game's art and session time, or a companion with a clock and quick controls.</li>\n<li><b>Controller first:</b> every screen works from the pad, with an on-screen keyboard for search, a Start panel, and a quick panel for brightness, volume and Wi-Fi. Touch works everywhere.</li>\n<li><b>Resume:</b> if a game is still open in its emulator, Tandem brings it back instead of restarting it, and a game switcher lists every running game (needs Shizuku, optional).</li>\n<li><b>Home-screen mode</b> with an apps drawer and a dock, an Android screensaver, and support for Bluetooth controllers' Home button.</li>\n</ul>\n\n<p><b>Make it yours</b></p>\n<ul>\n<li>24 built-in themes, five home layouts (including an icon grid with 1 to 5 rows), theme packs, wallpapers and 15 widgets.</li>\n<li>Original background music, five UI sound packs, and your own music if you like.</li>\n</ul>\n\n<p><b>Your library, your files</b></p>\n<ul>\n<li>Reads the ROMs folder you already have, one subfolder per system; subfolders become folders.</li>\n<li>Optional artwork and details scraping from LaunchBox, libretro thumbnails, ScreenScraper, IGDB, SteamGridDB and HowLongToBeat, saved next to your games.</li>\n<li>Imports titles, descriptions, genres, favorites and play time from ES-DE gamelists and other launchers' backups.</li>\n<li>Collections, play time and stats, a play journal, and RetroAchievements progress.</li>\n<li>Folders, collections and favourites; hide anything you'd rather not see.</li>\n<li>Over 100 systems in an editable platforms.json: add any emulator without an app update.</li>\n</ul>\n\n<p><b>Private</b>: no analytics, no ads, no accounts. Tandem goes online only for scraping you start and for RetroAchievements if you sign in.</p>\n\n<p>Tandem doesn't include or download any games, BIOS files or emulators.</p>\n\n<p><b>Permissions</b>: All files access, to read your ROMs folder and save artwork. See all installed apps, to find your emulators. Internet and network state, for optional scraping and RetroAchievements. Wi-Fi state and Modify system settings, for the quick panel. Shizuku (optional), to tell whether an emulator is still running.</p>",
-      "changelog": "Tandem 0.14.7\n- Scraping no longer crashes Tandem: a huge picture or one bad game is skipped and the run goes on.\n- Redo everything keeps art you picked by hand, also for two copies of the same game.",
+      "shortDescription": "The last frontend you'll install: nine layouts, themes, packs, music and widgets",
+      "longDescription": "<p>Tandem is a free, open-source game frontend for Android handhelds. Nine home layouts, each its own world, with themes, packs, sounds and music to dress them. On a two-screen handheld like the AYN Thor, the bottom screen keeps working while you play. Press Home mid-game, pick the game again, and you are back where you left off instead of at the title screen.</p>\n\n<p><b>Nine layouts, each its own world</b></p>\n<ul>\n<li><b>Console</b> gives every system a world of its own: its colour, its art, its own tabs.</li>\n<li><b>Carousel</b> shows one game at a time, and X turns the box round to read the back.</li>\n<li><b>Library</b> puts every game in one list, with filters and orders. <b>Orbit</b> spins your systems on a ring.</li>\n<li>Plus Shelves, an icon grid, Spotlight, Stage and Prism, each tried live from Start › Layout.</li>\n</ul>\n\n<p><b>Dress it all the way down</b></p>\n<ul>\n<li>Three built-in themes, theme packs, animated wallpapers and drawn art sets for every system.</li>\n<li>Android icon packs (the ones made for Nova and Lawnchair) on every app icon.</li>\n<li>Nine UI sound packs, three original background grooves, or your own music.</li>\n<li>15 widgets on either screen, plus your Android widgets. Share your whole look as one file.</li>\n</ul>\n\n<p><b>The bottom screen keeps working</b></p>\n<ul>\n<li>While you browse, it shows the highlighted game's art, story and play time; swap the screens with X.</li>\n<li>While you play: Pip's companion with quick controls, your notes, the game's manual, its RetroAchievements, or a guide or map app you pick.</li>\n<li>Tandem Monitor shows the frame rate that really reached the screen, judder and a one-line verdict.</li>\n<li>One screen? Everything else works the same.</li>\n</ul>\n\n<p><b>Your library</b></p>\n<ul>\n<li>Reads your games from any folder, on the device or an SD card; over 100 systems, with the emulators you have installed offered for each.</li>\n<li>Art and details from LaunchBox and libretro (no account), ScreenScraper, IGDB, SteamGridDB and HowLongToBeat.</li>\n<li>Play time, stats, a journal, Tandem's own trophies, RetroAchievements and Steam achievements.</li>\n<li>Resume a game that is still open, and a game switcher for every running game (needs Shizuku, optional).</li>\n<li>Bump: pass another Tandem over Bluetooth and their character comes to live in your Plaza. Off until you turn it on.</li>\n</ul>\n\n<p><b>Private</b>: no analytics, no ads, no accounts. Tandem goes online only for things you start, plus a daily update check you can turn off and Steam store pictures for Steam shortcuts that have no art.</p>\n\n<p>Tandem doesn't include or download any games, BIOS files or emulators.</p>\n\n<p><b>Permissions</b>: All files access, to read your games folder and save artwork. See all installed apps, to find your emulators. Internet and network state, for optional scraping and achievements. Wi-Fi state and Modify system settings, for the quick panel. Bluetooth, for Bump and pairing controllers. Shizuku (optional), to tell whether an emulator is still running.</p>",
+      "changelog": "**Fixes**\n- **Highlights look clean again:** the card's lift shadow was drawn under the whole card, so with Frosted glass (or console art with see-through parts) a dark band showed inside the highlight. The shadow now stays outside the card. (#56)\n- **System heroes show whole:** a hero was always zoomed in a little, even with motion off, so a 1080p picture lost its edges. Still heroes aren't zoomed at all now, and moving ones only as much as their drift needs. (#57)\n\n**Checking the file**\n\nInstall `tandem-0.14.10.apk` on Android 11 or newer.\n\nSigning certificate SHA-256: `97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827`\n\nThe workflow that built this file recorded where it came from: this repository, this tag and this commit. GitHub signed that record, so you can check it. It shows where the file was built, not that the code is safe.\n\nTo check it:\n\n```sh\ngh attestation verify tandem-0.14.10.apk -R ZahakJ/tandem \\\n  --signer-workflow ZahakJ/tandem/.github/workflows/release.yml \\\n  --source-ref refs/tags/v0.14.10 --deny-self-hosted-runners\n```\n\nWhat this proves, and what it doesn't: [Checking a release](https://github.com/ZahakJ/tandem/blob/v0.14.10/docs/RELEASING.md#checking-a-release).\n\n\n**Full Changelog**: https://github.com/ZahakJ/tandem/compare/v0.14.9...v0.14.10",
       "package": "io.github.zahakj.tandem",
       "repository": "ZahakJ/tandem",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v0.14.7",
-      "version": "0.14.7",
-      "versionName": "0.14.7",
-      "publishedAt": "2026-12-16T05:04:37Z",
-      "versionCode": "30",
+      "releaseTag": "v0.14.10",
+      "version": "0.14.10",
+      "versionName": "0.14.10",
+      "publishedAt": "2026-12-19T19:48:50Z",
+      "versionCode": "33",
       "icon": "https://raw.githubusercontent.com/ZahakJ/tandem/191ad2c9fceeedb4f55ad5d43ff6765249a11c0e/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/ZahakJ/tandem/191ad2c9fceeedb4f55ad5d43ff6765249a11c0e/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/ZahakJ/tandem/releases/tag/v0.14.7",
+      "releaseUrl": "https://github.com/ZahakJ/tandem/releases/tag/v0.14.10",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 6,
       "apk": {
-        "name": "tandem-0.14.7.apk",
-        "size": 25281700,
-        "download": "https://github.com/ZahakJ/tandem/releases/download/v0.14.7/tandem-0.14.7.apk",
+        "name": "tandem-0.14.10.apk",
+        "size": 25380004,
+        "download": "https://github.com/ZahakJ/tandem/releases/download/v0.14.10/tandem-0.14.10.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -57426,7 +57426,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 34,
-        "downloadCount": 23,
+        "downloadCount": 7,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827"
@@ -74647,24 +74647,24 @@
       "name": "AZAuto",
       "shortDescription": "AZAuto is an Android Auto app that puts IPTV (live TV, movies, series), official YouTube playback, videos saved on your phone, and news & weather on the car screen. The phone is th",
       "longDescription": "AZAuto is an Android Auto app that puts IPTV (live TV, movies, series), official YouTube playback, videos saved on your phone, and news & weather on the car screen. The phone is the media source and setup remote; the car screen is the driver-facing interface.\n\nAZAuto هو تطبيق Android Auto يعرض قنوات IPTV المباشرة والأفلام والمسلسلات، ومقاطع يوتيوب الرسمية، وفيديوهات هاتفك، والأخبار والطقس على شاشة السيارة. الهاتف هو مصدر الوسائط ولوحة الإعداد، وشاشة السيارة هي الواجهة المخصصة للسائق.\n\n1. Open the [latest release](https://github.com/adhamelzamel1-hash/AZAuto/releases/latest) and download `AZAuto-.apk`.\n\n2. Open the APK on the phone and allow installation from this source when Android asks.\n\n3. Connect the phone to the car with Android Auto and choose AZAuto from the car app list.\n\n4. Add your IPTV source (Xtream Codes or M3U) from AZAuto on the phone.\n\nAZAuto requires Android 10 or newer. Custom projection support depends on the car head unit and the Android Auto version.\n\n١. افتح [أحدث إصدار](https://github.com/adhamelzamel1-hash/AZAuto/releases/latest) ونزّل ملف `AZAuto-.apk`.\n\n٢. افتح الملف على الهاتف واسمح بالتثبيت من هذا المصدر عندما يطلب أندرويد ذلك.\n\n٣. وصّل الهاتف بالسيارة عبر Android Auto واختر AZAuto من قائمة التطبيقات في الشاشة.\n\n٤. أضف مصدر IPTV (Xtream Codes أو M3U) من تطبيق AZAuto على الهاتف.\n\nيتطلب AZAuto أندرويد 10 أو أحدث. دعم العرض المخصص يعتمد على وحدة شاشة السيارة وإصدار Android Auto.",
-      "changelog": "- Simpler car home: one large scrolling news ticker replaces the duplicate news and weather cards; the weather pill shows the real city from the phone's location.\n- Ticker direction follows the interface language: Arabic from left to right, other languages from right to left.\n- New Clear clock colour — fully transparent, so the animated weather scene shows behind the clock.\n- Fullscreen player chips: ‹ returns to the app while the video keeps playing, ⚙ brings the controls back.\n- New Appearance setting on the phone: Day, Night or Automatic (follows the car and phone mode, night 19:00–06:00).\n- The home now-playing card shows a single AZAUTO label.\n\nSHA-256 in AZAuto-0.7.26.apk.sha256.",
+      "changelog": "Car home now shows Continue watching and Recently watched above Ready to watch: tap a half-watched video to resume where you left off, with a progress bar and percentage. Steering-wheel and media next/previous buttons now skip through your list (live channels wrap around, local videos stop at the ends). Car IPTV search is now behind a Search button so the channel list shows more rows. The car keyboard shows what you type, playback errors offer a retry, player controls hide automatically while a video plays, the dead Fullscreen button is gone, and the phone YouTube toolbar buttons now fit on two rows.",
       "package": "org.adham.drivdeck",
       "repository": "adhamelzamel1-hash/AZAuto",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.7.26",
-      "version": "0.7.26",
-      "versionName": "0.7.26",
-      "publishedAt": "2026-12-12T22:29:53Z",
-      "versionCode": "39",
+      "releaseTag": "v0.7.28",
+      "version": "0.7.28",
+      "versionName": "0.7.28",
+      "publishedAt": "2026-12-19T21:20:59Z",
+      "versionCode": "41",
       "icon": "https://raw.githubusercontent.com/adhamelzamel1-hash/AZAuto/3ff285ac626ff8ab0b41131394cccf67f8c5ee00/app/src/main/res/drawable-nodpi/az_auto_logo.png",
-      "releaseUrl": "https://github.com/adhamelzamel1-hash/AZAuto/releases/tag/v0.7.26",
+      "releaseUrl": "https://github.com/adhamelzamel1-hash/AZAuto/releases/tag/v0.7.28",
       "embeddedIcon": "data:image/webp;base64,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",
       "apk": {
-        "name": "AZAuto-0.7.26.apk",
-        "size": 14386106,
-        "download": "https://github.com/adhamelzamel1-hash/AZAuto/releases/download/v0.7.26/AZAuto-0.7.26.apk",
+        "name": "AZAuto-0.7.28.apk",
+        "size": 14403658,
+        "download": "https://github.com/adhamelzamel1-hash/AZAuto/releases/download/v0.7.28/AZAuto-0.7.28.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -74712,7 +74712,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 36,
-        "downloadCount": 4,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "3a0fdaef96f7cec5326fc092909bb2b12c890e47e8e9c5d6b93c52142e4946e3"
@@ -75956,25 +75956,25 @@
       "name": "Pocket XR",
       "shortDescription": "A spatial desktop for AR glasses, run from your Android phone.",
       "longDescription": "A spatial desktop for AR glasses, run from your Android phone.\n\nFree, open source, no ads, no accounts.\n\nor download the APK from GitHub Releases\n\n▶ Watch the full demo video (46 s)\n\nPocket XR turns a phone and a pair of AR glasses into a multi-window workspace. It started on XREAL glasses, and\n\nthanks to community testers it now runs on more XREAL models, on VITURE glasses and, experimentally, on RayNeo\n\nglasses. Your apps float around you as windows you can move, resize, curve and push back. Head tracking keeps them in\n\nplace as you look around, and the phone becomes a trackpad, a Spatial Mouse you point, or you use your hands. On the\n\nXREAL Aura's puck (Android XR) it opens your computers' screens as windows and runs PC VR.\n\nThis list only says what someone has actually seen working. Thanks to everyone who tested and posted.\n\nHand tracking works on the XREAL Aura. On the XREAL One series it comes through the XREAL Eye camera add-on, in test\n\nbuilds for now (it works for @MrPopkorn and gets steadier with each build). From 1.6.90 VITURE glasses with a camera (Luma Pro, Luma Cyber, Luma Ultra",
-      "changelog": "- **The trackpad's bottom row is no longer under the phone's buttons.** With three-button navigation, the phone's Back,\n  Home and Recents buttons covered the lower part of the trackpad's Back, Recenter and Home bar, so taps there went to\n  the phone. The trackpad now sits above those buttons, or beside them in landscape. Gesture navigation and the cover\n  screen look as before. Reported by dann1551.\n\nThis was tried on the Android emulator, not yet on a phone.",
+      "changelog": "- **A What's new screen after you update.** The first time you open Pocket XR after an update, a screen shows what\n  changed since the version you had, with how each change was tried. It shows once, never on a new install, and you\n  can open it again any time from Settings or the Menu, under the tour. This first one covers 1.7.0 to 1.7.2, led by the\n  anchor button on XREAL Aura and One glasses. Asked for by Mike. Tried with builds and screenshots, not yet on a phone.",
       "package": "com.hayeco.flipspaces",
       "repository": "pocket-xr/pocket-xr",
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.6.92",
-      "version": "1.6.92",
-      "versionName": "1.6.92",
-      "publishedAt": "2026-12-15T02:28:03Z",
-      "versionCode": "315",
+      "releaseTag": "v1.7.3",
+      "version": "1.7.3",
+      "versionName": "1.7.3",
+      "publishedAt": "2026-12-19T17:45:36Z",
+      "versionCode": "336",
       "icon": "https://raw.githubusercontent.com/pocket-xr/pocket-xr/e4d2f7140d7dee2bea60e25b5aabe9919d837889/docs/brand/pocket-xr-logo-1024.png",
-      "releaseUrl": "https://github.com/pocket-xr/pocket-xr/releases/tag/v1.6.92",
+      "releaseUrl": "https://github.com/pocket-xr/pocket-xr/releases/tag/v1.7.3",
       "embeddedIcon": "data:image/webp;base64,UklGRpADAABXRUJQVlA4IIQDAABwFwCdASqAAIAAPj0ejUQiIaGUCQTAIAPEsYN8QoIapxf8BNeOqP6b6pv9l5kvSv8wHnB6bp6AHlr+zh+5HpR18d7P4BxkmMyf4bOpCHteP6n2CMxoC6+ix1EFfNpNLrKpR+Ss48cHEzrFMUktgVrSfbTY3oxQ/XVuUhQrKQToymSRuxXjdTabVbhAexA17uf5srNe2nCJwhSFRwjiLj73WDI/8XFYPrHQnNzADv+qdbDCugIoC/SsAxAUZPDldLBcUmgAAP79h71IPsF5L6+LUF5uibmVINCboqZof9pH3X+ykzaWy2UHFjbdl5LKRmP7tinQbk7NET4REwsXSHEPNlBx1vTs8OG7sByMNZoAaA98dksv9ZTaHp+9OUDjUUpwwn38Y8FPKzMaEc3q3kPPxlpmEsDGuXkfahiNhn0Ci0wWqUizdaMdefZViB6Qm3X9hJa7TXBTqhzffgLiqe5TCSyCtKG0oBqDrb48wUZDIRgSqQO8OPnpgjPhz6K9xjfeCFebzp6AFjmxjmwsBkMhx3xa7zQwS/YdkVL2uW9yEaGKawzNvARfPybfB66oe/MCFrFuV9absUeGKDEGKvZBPAgT9Rntn+3iv6L9c7l8S7rHgNxckNWS66alHkkQdsGzIf5omOkFPmETJbts+5qqBi/JwI6zk2hW2KPoTFbAEQIxaMph9JwmzjhCvO4lJeiKKwZ0z9wNJPHfAKm3wmdtlogmAjlAHh6C6U+kSWeDQP57k4zc4NkN+/2tIPQhAEypb9XSkr9uAe/PF4/SsBE8tARxxcJf1qN6aNuYL9vEu+u1pTFe4ARjzblPIpEtogLh7B3/IKbSiY3eik7EH2STUk9Jc0L2qbY+YjDwOfuseE35fQqfsNx64/7f85W6WSySuaKGvFfLirCjbgkim2eJ4gyc6YOD4t2S6aWxD2toPwY+P+fvEnF7ZuloP9rkpcYtI4hRsuGn7UbAyX04aVhpJegPcQxE2yRndZfi1eRuvvv8Wxpusmmx+lBJBOzI/Ju3a88tUZCKF2UtKz3IGyycveH/xxBnQ4MrfQifbLA9+Fw3rf4t3MiYZIzCbb5MzwIWPJRfDPza4eGK2Mvnjogu/iJElwD4j/AAFkAijxuTolDLt+PSQ+HVHEyvOuxdkpwM5rl6fYeDWMpAvDc7G5dLCpFIltc39aAGF/PARQrxNMgAAAA=",
       "githubStars": 72,
       "apk": {
-        "name": "pocketxr-1.6.92-315.apk",
-        "size": 80422085,
-        "download": "https://github.com/pocket-xr/pocket-xr/releases/download/v1.6.92/pocketxr-1.6.92-315.apk",
+        "name": "pocketxr-1.7.3-336.apk",
+        "size": 80603545,
+        "download": "https://github.com/pocket-xr/pocket-xr/releases/download/v1.7.3/pocketxr-1.7.3-336.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -75996,9 +75996,6 @@
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE"
-          },
-          {
-            "name": "android.permission.FOREGROUND_SERVICE_CAMERA"
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
@@ -76063,7 +76060,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 36,
-        "downloadCount": 112,
+        "downloadCount": 21,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "33ead4cdfac9571696abcb2aea4465891c30ed1d82571278a4a54b870ba293ad"
