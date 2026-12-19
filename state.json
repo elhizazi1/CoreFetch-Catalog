@@ -231110,9 +231110,9 @@
       "apps": [
         {
           "name": "凚（Jin）",
-          "shortDescription": "名单里的应用可冻结 / 隐藏 / 解冻 / 取消隐藏，也能在列表内直接启动；",
-          "longDescription": "名单里的应用可冻结 / 隐藏 / 解冻 / 取消隐藏，也能在列表内直接启动；\n\n冻结后无法在后台运行，隐藏后如同没安装。支持半屏面板与全屏列表两种形态。\n\n使用前提：需要 Root、Shizuku 或 Dhizuku 授权；应用仅在「检查更新」时访问 GitHub Releases，不收集任何数据\n\n冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。\n\n环境：JDK 17、Android SDK（compileSdk 35）、Gradle 8.9。\n\nWindows 下用 `gradlew.bat`。工程根目录的 `gradle.properties` 已关闭 AGP 的非 ASCII 路径检查，可放在中文路径下。\n\n`app/build.gradle` 的 release 构建默认使用 `signingConfigs.debug`，方便直接出包自测。\n\nstoreFile file(System.getenv(\"JIN_KEYSTORE\") ?: \"release.jks\")\n\nstorePassword System.getenv(\"JIN_STORE_PASS\")\n\nkeyAlias System.getenv(\"JIN_KEY_ALIAS\")\n\nkeyPassword System.getenv(\"JIN_KEY_PASS\")\n\nrelease { signingConfig signingConfigs.release }",
-          "changelog": "修复：弹窗一起显示问题；\n新增：默认RootFlash-放置一个root后台，耗电忽略不计；\n调整：普通root模式现在可以自选，改名为RootLite；\n新增：RootFlash可滑块/锁屏/回后台定时，无需凚后台；\n说明1：RootF在原生Rom下，开划卡可能导致上滑应用被冻结；\n说明2：如果发生此问题，请使用lsp特权模式；\n新增：特权-定时任务(beta)，可设置定时解冻/冻结时间；\n说明1：计划任务锁屏后是否能定时，需要你们反馈；\n说明2：计划任务无需后台，激活后会在首页有标识；\n已知：关联功能有些无法在原生ROM拉起，激活lsp解决；",
+          "shortDescription": "冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。",
+          "longDescription": "冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。\n\n环境：JDK 17、Android SDK（compileSdk 35）、Gradle 8.9。\n\nWindows 下用 `gradlew.bat`。工程根目录的 `gradle.properties` 已关闭 AGP 的非 ASCII 路径检查，可放在中文路径下。\n\n`app/build.gradle` 的 release 构建默认使用 `signingConfigs.debug`，方便直接出包自测。\n\nstoreFile file(System.getenv(\"JIN_KEYSTORE\") ?: \"release.jks\")\n\nstorePassword System.getenv(\"JIN_STORE_PASS\")\n\nkeyAlias System.getenv(\"JIN_KEY_ALIAS\")\n\nkeyPassword System.getenv(\"JIN_KEY_PASS\")\n\nrelease { signingConfig signingConfigs.release }\n\n`*.jks` / `keystore.properties` / `local.properties` 已在 `.gitignore` 中排除。\n\n│   ├── core/     # 权限通道、冻结/暂停/隐藏、备份、壁纸、拼音检索\n\n│   ├── lite/     # Shizuku UserService（在 shell 进程里代执行 pm）",
+          "changelog": "优化：继续优化显示ui；\n调整：快面板不在展开折叠，改用小白条拖动；\n调整：全屏设置取消折叠，折叠全栏长按左上设置；\n新增：选择应用添加全部应用栏，且默认进入；\n新增：个性设置新增-列表应用更新重新压制；\n说明：未解冻的应用升级后自动压制，忽略白名单；\n适配：关于与更新-选择语言-English；\n修复：Shizuku(root)模式暂停应用无法打开；\n修复：Shizuku(root)暂停模式桌面图标首次点击失效；\n调整：授权失败点重新检测可切换权限；\n调整：普通模式toast/标题同步极客；\n调整：划卡、锁屏、回后台定时等，统一改成压制；\n说明：只改词，压制还是按照当前状态进行执行；\n新增：锁屏定时压制后可选锁屏定时压制后解锁解禁；",
           "icon": "https://raw.githubusercontent.com/by32mu/JIN-Freeze/79d73bba2466ee1e5143ae5242ce8aabf3695a9a/app/src/main/res/drawable-nodpi/ic_sc_logo.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -231159,18 +231159,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.10.62",
-          "version": "2.10.62",
-          "versionName": "2.10.62",
-          "versionCode": "300",
-          "releaseUrl": "https://github.com/by32mu/JIN-Freeze/releases/tag/v2.10.62",
-          "publishedAt": "2026-12-16T13:57:44Z",
+          "releaseTag": "v2.10.66",
+          "version": "2.10.66",
+          "versionName": "2.10.66",
+          "versionCode": "311",
+          "releaseUrl": "https://github.com/by32mu/JIN-Freeze/releases/tag/v2.10.66",
+          "publishedAt": "2026-12-18T03:48:15Z",
           "apk": {
-            "name": "Jin-2.10.62.apk",
-            "id": 891525458,
-            "download": "https://github.com/by32mu/JIN-Freeze/releases/download/v2.10.62/Jin-2.10.62.apk",
-            "size": 2497967,
-            "sha256": "09354e49894eda603c797aaeaa33aa944cd8c735a5cec2b146bf96c157a74cbd",
+            "name": "Jin-2.10.66.apk",
+            "id": 899650648,
+            "download": "https://github.com/by32mu/JIN-Freeze/releases/download/v2.10.66/Jin-2.10.66.apk",
+            "size": 2605849,
+            "sha256": "6fae1b03f2e336df68003d62845a8d9a9c690f1762ac7c063e7cd0d8dd998df7",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ad0839499d59090e1a4241ea48e320cbe047c145b5967d9ff0fa6a533a88f4cc"
@@ -231244,7 +231244,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 34,
-            "downloadCount": 12
+            "downloadCount": 44
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -484962,7 +484962,7 @@
           "name": "pocket-bolts",
           "shortDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.",
           "longDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.\n\nPocket Bolts sets up RetroArch and the standalone emulators on AYANEO and Konkr Android handhelds,\n\nand you drive the whole thing with the built-in controller. It installs the emulators from their\n\nofficial sources, creates the folders, picks a core for every system, tunes the settings for your\n\nchip, maps your controller once for every system and signs you in to RetroAchievements. It never\n\nincludes games, BIOS files or any copyrighted material.\n\nFree homebrew games in RetroArch on a Pocket S, with the filters Pocket Bolts sets for it.\n\nThe screenshots of CC BY-SA games are shared under CC BY-SA 4.0. Pocket Bolts does not include or\n\nRecognized models get picks made for each. Any other Android handheld works too: Pocket Bolts picks by\n\nthe chip's power. Treat untested devices as unverified and please tell us how it goes\n\n([Report a problem](#report-a-problem)).\n\nroot (AYANEO's built-in helper, Magisk or KernelSU), AYANEO's own system service, or",
-          "changelog": "**Tidy your ROMs folder: find duplicates, keep one version per game, rename games with their saves. Plus your own hotkeys and a GPU driver guide.**\n\n### What's new\n- **Find duplicates** (Folders): finds exact copies of a game in the ROMs folder: the same file twice, a zip next to the loose file, or two CHDs of the same disc. You choose which copy stays; a copy with a save stays by default. The others go to a holding folder that **Put them back** undoes, or are deleted straight away after a question.\n- **One version per game** (switch in Find duplicates): keeps one release of each cartridge game Pocket Bolts recognizes by checksum: American first, then European, then Japanese, the latest revision, retail before beta or demo. If a release that would go has a save, the whole game is kept.\n- **Rename games** (Folders): cartridge games in the ROMs folder get their database names, like \"Super Mario World (USA)\". Their RetroArch saves, states, per-game settings, remaps, playlists and box art follow, and so do DS saves next to the game and ES-DE's entries. **Put the old names back** undoes it, saves made since included. Game names come from No-Intro through libretro-database.\n- **Edit hotkeys** (Controls): put every hotkey on the button you choose, plus 11 more RetroArch actions (fast-forward while held, slow motion, pause, state slots, screenshot, mute, shaders, discs, reset). A taken button swaps with the other action; the menu always keeps a button.\n- **GPU drivers** (Emulators): for each installed emulator that downloads drivers itself, the driver that suits this handheld's GPU and where its menu is. Pocket Bolts downloads none.\n- Controls now says that the Gambatte core (Game Boy) fast-forwards on its own while R2 is held.\n\n### Fixed\n- **Share a report** could jump straight into Bluetooth on handhelds where it is the only app to share to. With fewer than two apps it now offers Copy and Save as a file instead.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Install\n- From 0.9.0, 0.9.1 or 0.9.2: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.3.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `cd93d4aa9e10a27171a9742eb560b59db05e77c983a1f7e36520a8e2d63a6263`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd`",
+          "changelog": "**A fix release: guided setups that got stuck on firmware, the wrong ARMSX3 build on some devices, and installs without system access.**\n\n### Fixed\n- **Eden, Set it up for me**: named the PS3 firmware and waited five minutes after the Switch firmware was already installed. It now goes on when the install ends, and says so if Eden does not accept the firmware zip.\n- **ARMSX3, Set it up for me**: could wait fifteen minutes when the PS3 firmware could not be installed because the emulator did not start on the device. It now stops right away.\n- **Screen stays on** while cores install and while Set it up for me runs. If Eden or ARMSX3 closes while its firmware installs, the setup stops and says so.\n- **ARMSX3 on Android 11 to 12L**: version 1.9.2 and later installed as the build for older processors. Pocket Bolts picks the one for the device's processor again.\n- **SeedlessDS 1.0.4** shows its touch buttons over the game even with a controller. Set it up for me now turns them off, and the steps on its card say how. If you set it up before, run it again or follow the steps.\n- **Install and Update without system access** downloaded the whole app before failing, and left the file behind. They are now disabled with the reason above them, a failed install leaves nothing, and files left by earlier versions are removed.\n- **GPU drivers**: named a driver for ARMSX1 that its list does not have; it now says the system driver. For ARMSX2 and ARMSX3 it says to choose Vulkan first when the driver menu is hidden, and names the whole path in the emulator's language. The D-pad reaches the end of the page on small screens.\n- **Emulators**: opening another system, Updates or GPU drivers starts at the top of the list.\n- **Next: set up …** on Setup opens that emulator's card.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Install\n- From 0.9.0 to 0.9.3: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.4.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `f8798fe8aceb979b73bf7c801abebc7bb945269fb682cf6cf024825ceaa4ac5a`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd`",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-bolts/3ca4e2511c82175dbd3669173844e68a46609d07/docs/icon-512.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -484994,18 +484994,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRqYEAABXRUJQVlA4IJoEAADwHgCdASqAAIAAPj0ai0MiIaEYuv08IAPEsQBo2mso899/IfiVe4HTJ01+QPyA9gDpAP0g/t38A3gH6AejN+gHuA9AD/Mf3TrSfRP8tf2Q/uA9kD///v/sNnjL+xdovMCsHfGHhP11fyA4JnG+53xAaSmdK/qP1x86H0H7AX60+iT7APQlTt9ThJnMmt+cHs/Qg9VHHGSRpdvZ5+hlaI01fSzoMNUWteV7q6dbgwil5LU+hBjT1tTh3eVjUiN+OLobSSGHl/IZMbNqLo8xS2fy01GM7tQGU1HXJwBoStoO6Cyu+uhtJfQnfTQrPkc3e//hj/gVGYet/urDU/h+XSIAAP7+P0UCtnCPuKNJUkTVNZ2zmIUwZe5HtCfVo1QFXWrVtbLa3WaQP/aIAry/ta70ljZCBGyvdnqb8m+JJUXRvXhsvRaGcMUXcsdFOS62Y9HFdBBHm4TDcNduKBrJ9vmf9o17cOMcVebKkm/32WQwGbs9jTCoZBZdftWmKmKV2S9ROySJh+hO/5VqqXSz0legLbxic3BoZaA4mF5nW89wZWOIveYQNq2ZXdiGSsDmx6HHAx+w2Oe3+uzmqvslYfFkeWdGHFiM14OC3xP7J1f9wrjxHNPXBJY7zY6LP97QQXJGYpbevO1a2DOwCg2yIzsOiofxs7hXM9TJEd2XJjlZ55aSRxDWzN4kLTXU0uBvSAd7IopYo/ihTr5zpkdf/eyGAarsJG1UTd9xbA2tLQ+gDi+Mcfd9qGmC8j/tdU32LqEpcunz4SUhrlmUNPGzPY10BvrJMeZ/Tf/jvX/m3coexkZG5XDIzgdY2uafQr6gYdBf/1Id/6XTr/NBghBdBbcdQEMu5vdQVaejCUHAXOAocNclN8UVIQwYAIxgJYwWF6+APRi2ZM9Phaf/+r08dLdgCYvjE0VJquKquTfXtqDv1BKSAzhX7jovHKnYg06712lZwHgyeejyuumqvuhK5X+YGvVC0NuPcHoeLH3piUCn//1TPYq1RnjquKkyYTipMmA4pUeOU5sLL6faB2j4rmQGVRCJO44GDWeg9dsM8TKJ2fHSwsTAG7n3lH8Ni6QmoCnWT4AveKQKnO0dKu2kap06UvFkJATpUbYSD2VrF6NXOMDYAIhApSSpC3Sql+WcqDqCXQlkMyLZGTV+l1hJkU91t9iFT30QWPAkCpCj8ar5C/8b8AZKVaqYNtsMawWbmOr8nNVMrQPW0o9L5G37CcJxKOIVXLJOweVLspKhd6Vui2aHRscZ0lRF8J43Lhq3vt9/KKd5XmGf6Lrbv/RqKiuDZXpoWkSbwT86arp/g6Pd80RCCbmzwzyIzjzgqycaaHu634f0Lc45N7x/je2KpPBwh5TVXA56Jl8v2KR2j71FDC9j5Vd0bYt1rAmEcV0xLEEp1dWERjH8PJYt3gFqPVpZe3mNWAdAE5eLAAD/MUKaV9lLmKaHP7kp8yLErnakMvAN9KMAMQTah35NZdw1xPQAaWUcqGZXONSTi8tzR9uTim4V+Z9DxkAlHR5j/4I0vC4bf+LE6Hn4XEMAHfFfANfnO563onwdcAAAAA==",
-          "releaseTag": "v0.9.3",
-          "version": "0.9.3",
-          "versionName": "0.9.3",
-          "versionCode": "4",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.3",
-          "publishedAt": "2026-12-13T09:52:41Z",
+          "releaseTag": "v0.9.4",
+          "version": "0.9.4",
+          "versionName": "0.9.4",
+          "versionCode": "5",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.4",
+          "publishedAt": "2026-12-17T20:25:05Z",
           "apk": {
-            "name": "PocketBolts-0.9.3.apk",
-            "id": 874012396,
-            "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.3/PocketBolts-0.9.3.apk",
-            "size": 5718030,
-            "sha256": "cd93d4aa9e10a27171a9742eb560b59db05e77c983a1f7e36520a8e2d63a6263",
+            "name": "PocketBolts-0.9.4.apk",
+            "id": 897679464,
+            "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.4/PocketBolts-0.9.4.apk",
+            "size": 5736934,
+            "sha256": "f8798fe8aceb979b73bf7c801abebc7bb945269fb682cf6cf024825ceaa4ac5a",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd"
@@ -485035,7 +485035,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 51
+            "downloadCount": 25
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -497202,7 +497202,7 @@
           "name": "HyperSuck",
           "shortDescription": "HyperOS viene cargado de escaneos BLE pasivos, telemetría en segundo plano, apps preinstaladas que se despiertan solas y funciones ocultas que desperdician batería y RAM. **HyperSu",
           "longDescription": "HyperOS viene cargado de escaneos BLE pasivos, telemetría en segundo plano, apps preinstaladas que se despiertan solas y funciones ocultas que desperdician batería y RAM. **HyperSuck** te da control real sobre todo eso desde una interfaz oscura limpia, transparente y pensada para usarse en pocos toques:\n\nLectura dinámica de hardware (SoC, GPU, almacenamiento flash), temperatura (Batería / CPU), Margen Térmico Predictivo (30 s), RAM física + ZRAM y servicios activos.\n\nAuditor de Wakeups, Syncs y Jobs para identificar al instante qué apps despiertan más el CPU desde el arranque.\n\nPerfiles Rápidos: Post-Reinicio (incluye profilers y logcat -G 64K), Plan Maestro Batería + Fluidez y Solo Privacidad.\n\nRespaldo automático, Restauración Total en 1 toque (Ajustes + Apps a Libre) y aviso ligero de actualizaciones desde GitHub Releases (0% segundo plano).\n\n🧹 2. Debloat Inteligente (Semáforo — +140 paquetes)\n\n🟢 Verde (Seguro): +55 módulos de telemetría, publicidad del sistema y bloatware sin efectos secundarios.\n\n🟡 Amarillo (Ecosistema): +70 paquetes opcionales marcados con advertencia exacta antes de quitarlos.\n\n🔴 Rojo (Protegido + Desbloqueo Experto): candado anti-bootloop para paquetes críticos con diálogo rojo de confirmación experta si decides quitar alguno.\n\n🗑️ Papelera de 1 toque + buscador rápido para filtrar y restaurar cualquier app al instante (incluyendo módulos protegidos).\n\n⚡ 3. Ajustes (73 Controles Reales + Advertencias)\n\nApagado sticky de Android 17 AdServices / Privacy Sandbox (12 overrides), Phantom Processes, profilers internos (jank_monitor, latency_tracker, lock_profiling, looper/binder stats), telemetría de zona horaria/Autofill y búfer logcat -G 64K.",
-          "changelog": "## HyperSuck v1.2.2 — Sistema de Animaciones 120 FPS y Microinteracciones\n\nActualización visual y táctil diseñada para aprovechar la pantalla de 120 Hz con animaciones fluidas basadas en físicas de resorte (`spring`) en toda la interfaz, manteniendo **0 % de consumo en segundo plano** y lectura real directa del sistema.\n\n### Novedades principales\n- **Barra de navegación inferior deslizante:** cápsula de color con barra neón superior que se desliza suavemente entre pestañas (*Inicio, Debloat, Ajustes, Apps, Gaming, Disco*), acompañada de resorte en el icono activo, respuesta háptica y resplandor ambiental superior que cambia según la pestaña.\n- **Transiciones direccionales entre pantallas:** cambio fluido con deslizamiento lateral direccional y desvanecimiento al navegar, más entrada con escala suave para el modal de **Optimizando**.\n- **Barras segmentadas deslizantes (`ObsidianSegmentedBar`):** indicador luminoso deslizante en filtros de **Debloat**, **Apps** (Libre/Dormida/Congelar/Hibernar), **DNS Privado**, **Apagado de Pantalla**, **Tasa de Refresco (Hz)**, **Monitor en Vivo** y perfiles de **Gaming Lab**.\n- **Monitor de Sesión en Vivo animado:** dibujo progresivo izquierda→derecha al cambiar de métrica (`RAM libre`, `Batería`, `Servicios`), baliza pulsante en tiempo real y números de telemetría con transición vertical suave (`AnimatedMetricValue`).\n- **Mascota viva + Interruptores y botones táctiles:** flotación suave y entrada animada para las ilustraciones de la mascota, interruptores con física de resorte + háptica, badges/pills que cambian de color suavemente según el estado real leído del sistema, tarjetas animadas en listas (`animateItem`) y retroalimentación de presión táctil (`tactilePressScale`).",
+          "changelog": "## HyperSuck v1.2.5 — Eficiencia en Gaming (< 44 °C), 7 Optimizaciones Verificadas y Rediseño UX\n\nResumen completo de todas las novedades acumuladas desde **v1.2.3**:\n\n### Gaming Lab · Eficiencia Térmica (< 44 °C)\n- **Presets térmicos por juego (`cmd game set --mode 4`):** `Eco 45·0.90`, `Frío 45·0.85` y `Equil. 60·0.85` pensados para sostener buen frametime y bajar consumo/calor por debajo del recorte térmico de Joyose (44 °C) en juegos pesados y emuladores.\n- **Sincronización real de tasa de refresco:** el selector `60 Hz / 90 Hz / Adaptativo` escribe ahora `secure.miui_refresh_rate` y `secure.user_refresh_rate` (en paneles discretos sin VRR, 90 Hz ofrece cadencia exacta 2:1 con 45 FPS).\n- **Silencio de Red en Fondo (`cmd netpolicy`) y Semáforo Térmico (`headroom 30`):** ahorro de red opcional durante sesiones de juego sin tocar GMS ni mensajería, y lectura térmica preventiva solo mientras usas la app (`0 %` segundo plano).\n- **Selector único corregido:** arreglado el bug visual que iluminaba dos perfiles de `Resolución y FPS` a la vez; ahora solo 1 perfil puede mostrarse activo por juego, con resumen claro de su efecto y botón ART discreto cuando el juego ya está compilado en `speed`.\n\n### 7 Nuevas Optimizaciones Forenses Verificadas (HyperOS 4 / Android 17)\nTodas son 100 % reversibles en el Backup JSON y respetan los motores nativos (`greezer`, `use_freezer`, `fpsgo`, `magt v3`, `TurboSched v2` y Doze):\n- **Triple candado `content_capture`:** desvincula el servicio de análisis de contenido en pantalla.\n- **Autofill aumentado apagado:** `cmd autofill set default-augmented-service-enabled 0 false`.\n- **Limpieza de lista blanca Doze (`sys-whitelist`):** retira bloatware comercial de las exenciones de reposo del sistema.\n- **Muestreo reducido de `battery_stats_constants`** (opcional) para bajar escrituras/registros internos.\n- **Recorte de sondeo pasivo en `privacy` / `safety_center`.**\n- **Recorte de telemetría en `textclassifier` / `telephony`.**\n- **`DHCP Rapid Commit` (`connectivity`)** y soporte de hibernación controlada.\n\n### Rediseño y Simplificación de Interfaz (Apps, Gaming y Disco)\n- **Apps (`ContainmentScreen`):** selector reducido a **3 estados claros** (`Libre | Dormida | Congelar`), chip dedicado de `Hibernar` oculto automáticamente en juegos para mantener su protección, y píldoras compactadas en 1 sola fila con micro-iconos sin textos cortados.\n- **Disco · Acelerador ART (`MaintenanceScreen`):** nuevo botón masivo **Acelerar Todas** con diálogo de confirmación (`Profile` vs `Speed`) y progreso en vivo app por app, además de barra `Profile | Speed` sincronizada con el estado real (`Optimizada (speed)`, `Optimizada (profile)` o `Pendiente`).",
           "icon": "https://raw.githubusercontent.com/megabyte11/HyperSuck/9940cb3a9f192b556ab8c5f12e8dc64a30589a3d/app/src/main/res/drawable/mascot_icon.png",
           "banner": "https://raw.githubusercontent.com/megabyte11/HyperSuck/9940cb3a9f192b556ab8c5f12e8dc64a30589a3d/docs/banner.svg",
           "declaredRequiresShizuku": null,
@@ -497239,18 +497239,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v1.2.2",
-          "version": "1.2.2",
-          "versionName": "1.2.2",
-          "versionCode": "18",
-          "releaseUrl": "https://github.com/megabyte11/HyperSuck/releases/tag/v1.2.2",
-          "publishedAt": "2026-12-13T23:14:11Z",
+          "releaseTag": "v1.2.5",
+          "version": "1.2.5",
+          "versionName": "1.2.5",
+          "versionCode": "21",
+          "releaseUrl": "https://github.com/megabyte11/HyperSuck/releases/tag/v1.2.5",
+          "publishedAt": "2026-12-17T23:22:52Z",
           "apk": {
-            "name": "HyperSuck-v1.2.2.apk",
-            "id": 876841870,
-            "download": "https://github.com/megabyte11/HyperSuck/releases/download/v1.2.2/HyperSuck-v1.2.2.apk",
-            "size": 3847632,
-            "sha256": "951f1a8498457c8436a7e2dd26595e4a4526fdc106c6d57248b08dc137c39f74",
+            "name": "HyperSuck-v1.2.5.apk",
+            "id": 898342437,
+            "download": "https://github.com/megabyte11/HyperSuck/releases/download/v1.2.5/HyperSuck-v1.2.5.apk",
+            "size": 3880400,
+            "sha256": "aeef1087e8c3ccee13aa5195c928712ecf740be2e565c84bbba96938a13434d9",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "56f520148164da279cfbb6e6e5d20cebb9a1910540ee35b0fe7c08c7b86457c2"
@@ -497271,7 +497271,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 46
+            "downloadCount": 29
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -529900,9 +529900,9 @@
       "apps": [
         {
           "name": "Hyperfix",
-          "shortDescription": "An independent Android utility for the **Xiaomi 18 Pro CN** running HyperOS. The development build was tested on Android 17 with HyperOS 4.0.33. Other models and firmware builds ma",
-          "longDescription": "An independent Android utility for the **Xiaomi 18 Pro CN** running HyperOS. The development build was tested on Android 17 with HyperOS 4.0.33. Other models and firmware builds may use different system services or hardware key codes.\n\n1. Install the APK and start [Shizuku](https://shizuku.rikka.app/guide/setup/) using wireless debugging. Authorise Hyperfix in Shizuku. Check the service after every reboot.\n\n2. Allow **Background autostart** and set battery saver to **No restrictions** for Hyperfix and Shizuku. Enable notifications. The optional Accessibility service helps keep Hyperfix alive.\n\n3. In HyperOS Settings, search for **AI button**. Set **Single tap → None** to prevent conflicts. Disable other button remappers.\n\n4. For Circle to Search, enable Google services and update [Google](https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox) and [Speech Recognition & Synthesis](https://play.google.com/store/apps/details?id=com.google.android.tts). Both were present in the tested setup. Set Google as your digital assistant and allow screen context. [Availability varies by device](https://support.google.com/android/answer/14508957?hl=en).\n\n5. In **AI key**, configure the single and double press actions. Turn on **Continuous listening** and test the physical button on an unlocked screen. HyperOS handles long presses.\n\nShizuku grants powerful shell-level access. The AI key listener filters for the dedicated key. Accessibility is optional and cannot read window contents. The Google assistant may receive screen context when invoked. Hyperfix stores preferences, selected app names and saved wallpapers locally. No analytics or tracking SDK is included. Review diagnostics before sharing.\n\nFCM protection can change HyperOS background restrictions for Google Play services. Turning off monitoring does not necessarily undo earlier system changes.\n\nUse JDK 17, Android SDK Platform 35 and Build Tools 34.0.0. Set ANDROID_HOME to your SDK directory. On Linux run the following from the project root.\n\nThe debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Tests use simulated data and generated APK fixtures. Device behaviour requires a compatible phone. A self-signed build cannot update a release signed with a different key.\n\nThe public application ID is `app.hyperfix.android`. Do not run two copies with active listeners on the same phone.\n\nIncludes the [Shizuku API licence](app/src/main/assets/LICENSE-Shizuku). Hyperfix is independent of Xiaomi, Google and Shizuku.",
-          "changelog": "Hyperfix is an independent utility for the Xiaomi 18 Pro CN running HyperOS. This first public release includes configurable AI button shortcuts, FCM protection, system colours, wallpaper controls, battery measurements and an APK installer.\n\n[Download the 30-second tour with sound](https://github.com/sammydeni/Hyperfix/releases/download/v1.40/Hyperfix-Tour-EN.mp4) · [Screenshots and project credits](https://github.com/sammydeni/Hyperfix#screenshots)\n\n### Getting started\n\n1. Download **Hyperfix-1.40.apk** below. Use **SHA256SUMS** to verify the download.\n2. Start Shizuku and authorise Hyperfix. Open **Home → Setup guide** for the [full instructions](https://github.com/sammydeni/Hyperfix/blob/v1.40/app/src/main/assets/SETUP.md).\n3. In HyperOS, set **AI button → Single tap → None** before enabling continuous listening.\n\nThe public app uses `app.hyperfix.android`. If you already use a development build, disable its listeners before starting the public version. Preferences do not transfer between different app IDs.\n\n**Important** — Theme protection is optional and can cancel unrelated system alarms. Review the warnings before enabling it. Compatibility with other devices and firmware is unverified.",
+          "shortDescription": "Press the AI button once to search what’s on your screen. Press it twice to open the camera. When a notification arrives late, check whether Google Play services is still connected",
+          "longDescription": "Press the AI button once to search what’s on your screen. Press it twice to open the camera. When a notification arrives late, check whether Google Play services is still connected.\n\nOpen **Battery → Current session** to review screen time, drain, standby and app usage without stopping the measurement. Readings refresh every 30 seconds while the page is open. Android may update energy estimates less frequently.\n\nOther models and firmware versions may use different system services or key codes. Open the [full setup guide](app/src/main/assets/SETUP.md) here or tap **Setup guide** on the dashboard.\n\n1. Install the APK and start [Shizuku](https://shizuku.rikka.app/guide/setup/) using wireless debugging. Authorise Hyperfix in Shizuku. Check the service after every reboot.\n\n2. Allow **Background autostart** and set battery saver to **No restrictions** for Hyperfix and Shizuku. Enable notifications. The optional Accessibility service helps keep Hyperfix alive.\n\n3. In HyperOS Settings, search for **AI button**. Set **Single tap → None** to prevent conflicts. Disable other button remappers.\n\n4. For Circle to Search, enable Google services and update [Google](https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox) and [Speech Recognition & Synthesis](https://play.google.com/store/apps/details?id=com.google.android.tts). Both were present in the tested setup. Set Google as your digital assistant and allow screen context. [Availability varies by device](https://support.google.com/android/answer/14508957?hl=en).\n\n5. In **AI key**, configure the single and double press actions. Turn on **Continuous listening** and test the physical button on an unlocked screen. HyperOS handles long presses.\n\nHyperfix declares REQUEST_INSTALL_PACKAGES so external installer lists such as Morphe Manager can discover it. Choose Hyperfix Installer in the calling app. Installation still requires your confirmation and Shizuku.\n\nShizuku grants powerful shell-level access. The AI key listener filters for the dedicated key. Accessibility is optional and cannot read window contents. The Google assistant may receive screen context when invoked. Hyperfix stores preferences, selected app names and saved wallpapers locally. No analytics or tracking SDK is included. Review diagnostics before sharing.\n\nFCM protection can change HyperOS background restrictions for Google Play services. Turning off monitoring does not necessarily undo earlier system changes.\n\nUse JDK 17, Android SDK Platform 35 and Build Tools 34.0.0. Set ANDROID_HOME to your SDK directory. On Linux run the following from the project root.",
+          "changelog": "## Hyperfix 1.49\n\n- **Battery** now shows live readings during a discharge measurement. Open **Current session** to review screen time, drain and per-app estimates. The view refreshes every 30 seconds while open.\n- **AI key → Power button** lets you enable or disable two HyperOS shortcuts independently. Hold Power for 0.5 seconds to launch the selected Google assistant, or double-press for Google Wallet. Choose Gemini in Google first. Hyperfix checks prerequisites and leaves your default assistant and payment app unchanged.\n- **Notifications → History** shows overnight network interruptions, the observed FCM connection time and handoffs and failures recorded in the first 15 minutes after connectivity returns. If the push connection is still missing after an observed outage, Hyperfix requests a reconnect at the first check with a confirmed network. Do Not Disturb and Nighttime mode stay unchanged.\n- **APK installer** now declares the Android package installation permission required for discovery by external installers such as Morphe Manager.\n\n## Upgrading and verification\n\nInstall **Hyperfix-1.49.apk** over the public 1.44 release. Both use the same signing certificate. See the [setup guide](https://github.com/sammydeni/Hyperfix/blob/v1.49/app/src/main/assets/SETUP.md) for permissions.\n\nThe Power shortcuts were tested on a Xiaomi 18 Pro CN running HyperOS 4 using the development build. The new reconnect logic passed simulated tests. Overnight validation on hardware is still pending. Logs may be incomplete, and a handoff to an app does not guarantee a visible notification.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -529939,18 +529939,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.40",
-          "version": "1.40",
-          "versionName": "1.40",
-          "versionCode": "43",
-          "releaseUrl": "https://github.com/sammydeni/Hyperfix/releases/tag/v1.40",
-          "publishedAt": "2026-12-16T20:51:00Z",
+          "releaseTag": "v1.49",
+          "version": "1.49",
+          "versionName": "1.49",
+          "versionCode": "52",
+          "releaseUrl": "https://github.com/sammydeni/Hyperfix/releases/tag/v1.49",
+          "publishedAt": "2026-12-18T12:23:54Z",
           "apk": {
-            "name": "Hyperfix-1.40.apk",
-            "id": 892404458,
-            "download": "https://github.com/sammydeni/Hyperfix/releases/download/v1.40/Hyperfix-1.40.apk",
-            "size": 292320,
-            "sha256": "f1f7b6e35323b4bfe5f60fa1218a2c7a7d3302e5aba0a7b4fcc8a1bfd49b7080",
+            "name": "Hyperfix-1.49.apk",
+            "id": 900986624,
+            "download": "https://github.com/sammydeni/Hyperfix/releases/download/v1.49/Hyperfix-1.49.apk",
+            "size": 370144,
+            "sha256": "884ef62dc87e0ae157a80565c8c5ffa0c5726a03a9c459ca874648d6e7c35d3f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f92840be681b2002e57db2d96aaefd1dce8a0cf8f9e05afead163572da7c4143"
@@ -529966,6 +529966,9 @@
                 "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
               },
               {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
                 "name": "android.permission.SET_WALLPAPER"
               },
               {
@@ -529974,7 +529977,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 5
+            "downloadCount": 18
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -567089,6 +567092,95 @@
       "newApps": 0,
       "results": {
         "updated": 6
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-19T22:01:39.168744+00:00",
+      "checked": 6,
+      "apiRequests": 12,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 4,
+        "deferred_update_guard": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
