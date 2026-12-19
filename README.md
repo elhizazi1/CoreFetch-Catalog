@@ -87,4 +87,3 @@ Please report vulnerabilities privately through GitHub's **Report a vulnerabilit
 
 ## License
 
-No license file has been added yet. Until one is added, all rights are reserved by the author.

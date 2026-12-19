@@ -86,5 +86,3 @@ node --test tests/*.test.cjs cloudflare/worker/*.test.mjs
 أبلغ عن الثغرات بشكل خاص عبر خيار **Report a vulnerability** في GitHub لهذا المستودع، لا في Issue عام.
 
 ## الرخصة
-
-لم تُضف ملف رخصة بعد. إلى حين إضافتها، جميع الحقوق محفوظة للمؤلف.
