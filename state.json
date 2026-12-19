@@ -104469,7 +104469,7 @@
           "name": "Monitor Root",
           "shortDescription": "Source code is available under the [MIT license](LICENSE). Copyright (c) 2026 kevxngg.",
           "longDescription": "Source code is available under the [MIT license](LICENSE). Copyright (c) 2026 kevxngg.\n\nAll screenshots were taken on a real phone with root.\n\nGame mode and performance profiles\n\n1. Download the APK from the link above.\n\n2. Open it and, if Android asks, allow your browser or file manager to install unknown apps.\n\n3. Open Monitor and choose **Connect with root** (accept your root manager's prompt) or **Connect with Shizuku** (start Shizuku first and accept its permission).\n\n4. Future versions arrive with an in-app prompt and install with one tap.\n\nYes, with [Shizuku](https://shizuku.rikka.app/). Monitor reads processes, CPU, memory, network, storage, battery, temperatures and FPS, and can close apps. Anything that changes the system (power mode, CPU and GPU settings, process priority) and a few readings Android blocks (GPU usage and disk activity) still need root, and the app marks them **Root only**.\n\nYes. The app works the same while temporary root is active. Because that kind of root is lost when the phone restarts, you need to enable it again after every restart. Until it's active, the app can't read system data or install updates on its own.\n\nViewing information is safe. Ending system processes or services can restart the phone, so the app asks for confirmation first.\n\nSome processors don't have their own GPU sensor. In that case the app shows the processor temperature, which is on the same chip.\n\nOpen a report in [Issues](https://github.com/kevxngg/monitor-root/issues/new). In the app, under **Settings → About**, you can copy your device information to include it in the report.",
-          "changelog": "## Bugs found\n- Turning Monitor off in Startup apps closed the app. It also stopped Monitor's background checks: widget, alerts, battery history and update checks. Reported by @Ozz_Val.\n- After turning it off, the Startup apps list could still show Monitor as Enabled and say the change failed.\n\n## Fixes\n- Monitor now changes its own start-up entry without closing, also with Shizuku. Only the start with the phone is turned off; the background checks keep running.\n- If you had already turned Monitor off in Startup apps, the background checks come back on their own after this update.\n- Monitor's row in Startup apps now shows its real state.\n\n## Improvements\n- Choose your columns: every tab with a table lets you pick which columns to show. Hold a column title, or open More → Columns…. Reset brings back the original layout. Idea by @Ozz_Val.\n- Resize columns: drag the right edge of a column title to make it wider or narrower. Each tab remembers its own widths. Idea by @Ozz_Val.\n- Process colors: turn on Settings → Process colors to tint the rows in Processes and Details by kind of process (Monitor, suspended, system and native, services and background apps, regular apps). Pick a color for each kind, or none. Idea by @Ozz_Val.",
+          "changelog": "## Bugs found\n- Some apps turned off in Startup apps turned themselves back on after a while or after a restart. Reported by @Ozz_Val.\n\n## Fixes\n- Startup apps keeps them off: Monitor checks when the phone starts and every few minutes, and turns off again any app that turned itself back on. Each app shows how many times it did. You can switch this off in More → Keep turned off. Needs root.\n- Apps you had already turned off before this update are kept off too.\n- For apps that keep coming back, the new Hibernate option (hold an app or tap ⋮) stops the app and keeps it closed until you open it yourself. Needs root and Android 12 or newer.\n\n## Improvements\n- Startup apps is now a simple list: one switch per app, with its state and publisher. Idea by @Ozz_Val.\n- New Battery tab: overall battery use since the last full charge and how much each app used, split into on screen, background and CPU, plus the main parts of the phone (screen, CPU, mobile network, Wi‑Fi…). Hold an app to stop it or open its info. Needs root or Shizuku. Idea by @Ozz_Val.\n- Compact floating monitor: the battery is now a main item, with its level and a bar, like the other main items. It turns orange when the battery is low and red when it is almost empty, whatever color you chose for the monitor. Idea by @Ozz_Val.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -104501,18 +104501,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "build-135",
-          "version": "build-135",
-          "versionName": "4.6",
-          "versionCode": "135",
-          "releaseUrl": "https://github.com/kevxngg/monitor-root/releases/tag/build-135",
-          "publishedAt": "2026-12-16T16:26:41Z",
+          "releaseTag": "build-142",
+          "version": "build-142",
+          "versionName": "4.7",
+          "versionCode": "142",
+          "releaseUrl": "https://github.com/kevxngg/monitor-root/releases/tag/build-142",
+          "publishedAt": "2026-12-17T23:29:12Z",
           "apk": {
             "name": "MonitorRoot.apk",
-            "id": 891354187,
-            "download": "https://github.com/kevxngg/monitor-root/releases/download/build-135/MonitorRoot.apk",
-            "size": 2198957,
-            "sha256": "359d72f14737ae6d20124da64904b5d2fc9b3bb3f17528a32c494982c319b76f",
+            "id": 898365744,
+            "download": "https://github.com/kevxngg/monitor-root/releases/download/build-142/MonitorRoot.apk",
+            "size": 2244084,
+            "sha256": "4a28324a7f2fc30aa0d2350ebf76ae88334528221cc3fbe5b94e77b4c84e5d1c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "58f9b49478236810274d270b9a580d45842d856136acb29742648b8e2c4a1631"
@@ -104560,7 +104560,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 114
+            "downloadCount": 261
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -225264,9 +225264,9 @@
       "apps": [
         {
           "name": "Mirax",
-          "shortDescription": "Use a supported Android device as a Windows Miracast second screen. Windows stays on the built-in **Win+K** flow. The device owns the sink: discovery, RTSP, decode, and UIBC touch/",
-          "longDescription": "Use a supported Android device as a Windows Miracast second screen. Windows stays on the built-in **Win+K** flow. The device owns the sink: discovery, RTSP, decode, and UIBC touch/pen input.\n\nVocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Design: [`docs/design.md`](docs/design.md).\n\nMiracast sink advertising calls `WifiP2pManager.setWfdInfo()`, which requires `CONFIGURE_WIFI_DISPLAY` (signature / known-signer). A normal Play-signed APK alone is **not** enough.\n\n1. Install and start [Shizuku](https://shizuku.rikka.app/) on the device; enable it via wireless debugging or root as documented there.\n\n2. Download the latest APK from [GitHub Releases](https://github.com/Morishima-Yoru/Mirax/releases/latest) and sideload it.\n\n3. Open Mirax and grant Shizuku access when prompted.\n\n4. Turn on broadcast in Mirax (or use the Quick Settings tile).\n\n5. On Windows, press **Win+K**, pick the device, and allow input from the device when you want touch or pen input. Enable Touch in Mirax's Picture settings, then interact with the projected Windows content; pen availability depends on the device.\n\nTo start the manual ADB helper from the repository root:\n\nadb push .\\helper\\mirax-helper.jar /data/local/tmp/mirax-helper.jar\n\nadb shell \"CLASSPATH=/data/local/tmp/mirax-helper.jar app_process /system/bin me.trinitrix.mirax.helper.Helper\"\n\nLeave the ADB shell command running while Mirax uses the helper. Mirax prefers authorized Shizuku, then its root-started helper, then this manual ADB helper.",
-          "changelog": "Release 0.0.11: in-session PGE toggle (PR #75, mid-session Prevent Gesture Exit switch in projection control panel). Gate on main: 1544 tests 0F/0E/0S, lintDebug 0 errors, ControlPanelE2ETest 13/13 + real-Miracast PASS on dev. Debug signing key, sideload only.",
+          "shortDescription": "Use a general Android 14+ device (`minSdk = 34`) as a Windows 11 Miracast second screen. Windows stays on inbox Win+K; zero Windows driver or software. The device owns the sink: di",
+          "longDescription": "Use a general Android 14+ device (`minSdk = 34`) as a Windows 11 Miracast second screen. Windows stays on inbox Win+K; zero Windows driver or software. The device owns the sink: discovery, RTSP, decode, and UIBC touch/pen input.\n\nCompatibility depends on privilege availability. This is not a blanket guarantee for all stock OEM Android devices.\n\nVocabulary: [`docs/CONTEXT.md`](docs/CONTEXT.md). Design: [`docs/design.md`](docs/design.md).\n\nMiracast sink advertising calls `WifiP2pManager.setWfdInfo()`, which requires `CONFIGURE_WIFI_DISPLAY`.\n\nOn Android 14, AOSP defines `CONFIGURE_WIFI_DISPLAY` as `signature|knownSigner`. The list of additional trusted signers is empty by default. AOSP's Shell package requests the permission and is signed with the platform certificate, so shell UID 2000 has it. The platform XML also lists it for a CTS Wi-Fi test; running CTS or installing Google Play services does not grant it. See the [Android permission sources](docs/research/daemon-privilege.md).\n\nA normal Play or sideloaded APK cannot call it directly. Elevated paths work via shell UID 2000 or UID 0, with no GMS requirement and no `UiAutomation` involvement.\n\nMirax prefers authorized **Shizuku**, then a **root-started helper** (UID 0), then a **manual ADB helper** (shell UID 2000). On an unrooted device the shell must have the WFD permission for the ADB or wireless-debugging Shizuku path to work. Mirax does not advertise under the sideloaded app's own UID.\n\n1. Install and start [Shizuku](https://shizuku.rikka.app/) on the device; enable it via wireless debugging or root as documented there.\n\n2. Download the latest APK from [GitHub Releases](https://github.com/Morishima-Yoru/Mirax/releases/latest) and sideload it.\n\n3. Open Mirax. Opening the app does not request Shizuku access. If the receiver is unavailable, tap the broadcast control. In the **Broadcast unavailable** dialog, choose **Open Shizuku authorization** if offered, then allow access for Mirax.\n\n4. Turn on broadcast in Mirax or use its Quick Settings tile. If no privilege path is available, the tile can request access to a running Shizuku service. If prompted, allow Mirax and turn on broadcast again. Check that Mirax is waiting for a connection.\n\n5. On Windows, press **Win+K** and select the name shown in Mirax. Choose **Extend** for a second desktop. If Windows mirrors your PC, press **Win+P** and select **Extend**.",
+          "changelog": "Release 0.0.13: integrates the playback/picture improvement track, WFD2/no-VUI negotiation, sink RTSP hardening, and the Picture settings Vsync toggle onto the 0.0.12 baseline. Version label `0.0.13` (versionCode 13).\n\n- Playback/picture track (A-H + slice I) plus post-integration playback fixes: immediate AVC release fast path, release-safe telemetry and decoder diagnostics, loss-only runtime bitrate cap/IDR behavior, low-latency Wi-Fi lock, UIBC `touch_to_frame_ms` proxy, `microsoft_format_change_capability`, and experimental timestamped-vsync setting (default off).\n- WFD2/no-VUI negotiation: WFD2 48-bit format tables, opt-in 1440p/4K standard modes, classic CEA timing-slot fixes, and M4-selected PLAY-mode binding without VUI timing.\n- Sink RTSP hardening (#181): bounded control-message framing, Session echo and SETUP requirement, strict CSeq/method/M4/trigger validation, M16 keepalive timeout, and no redundant initial surface-loss keyframe request.\n- Settings: experimental Vsync switch moved to the bottom of Picture settings as a standard flat row labeled \"Enable Vsync (experimental)\" / \"啟用 Vsync（實驗性）\".\n- Verification on candidate `5da41c7` (merged as `133d5e9`, docs-only follow-ups after): `:app:testDebugUnitTest` 139 suites / 1855 tests / 0 failures / 0 errors / 0 skipped; release/debug/androidTest/helper builds successful. Release APK SHA-256: `a89158ab9bc36077a2186782169c9d04fe991e68105fc1ea0c1cbd2ccdb4bc14`.\n- Release APK is signed with the Android debug keystore for sideload/testing only; not a Play Store signing key.\n\nKnown limits: no fresh real-device or Windows Tier 2 run was performed on the final tree; earlier 0.0.13 candidate Tier 1 passed 3/3 on HA1CSQTM and FILFVGGQGAF6WSSW, and #171 has strict ABBA evidence on FILF/HA1, but final WFD2/RTSP/settings changes are JVM/build verified only. Real Windows negotiation/audio/input, glass-to-glass latency, panel presentation, acoustic A/V sync and visual Vsync/tearing remain UNKNOWN. Fold 5 was not touched.",
           "icon": "https://raw.githubusercontent.com/Morishima-Yoru/Mirax/6b6a09cda4230e0335697848360380fbe5d9406a/design/icon-preview.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -225305,23 +225305,22 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQEAABXRUJQVlA4ILgEAABQHgCdASqAAIAAPj0ejEQiIaERBgAgA8S0gGqkU++Yv6f2s/3L8ZuhA9h+NwzI+1/il8uuxH0q+Q3+p+Xo9F3eyHfzb/LfyDkJ7yP7DcZTFl/1PS7/4P8L5uPyj/Af973BP5H/Rf97/c/3f7p36ef/T3F/1J/8xfee1P1GwkXLNiRPgcU6Zo0vCR2SX0FXjREIa8/Ab6fO1hkzlcEprU84VvdFgVZ9McBLY5rC/SbxhTdkjWsNG0The6kbkD2CoT2vx2ql0/IwZf8KB19OnJg0wVnDpoims5edfPWM4ALf4VXEsAc18iBnqilOIgh7zKgkL287X982tPIogAD+/dPjnY8ugBGBgCiH3/wZ5AguvyZzvhftGV0r/kGFE04uEGdotaMbTpUw1e0ernQFNJ/+pZSZmghwIJvDJ4FYBdv+9YPLx4zvOY8NKtPWeg+QRRijHxDw5NyhpLdu9fYXQcDnRkd7SKz74vGoidSH9510a0p1T46oiErgMbWepyX95la9p18VubQdYIagq2y5m+Tb5bhUEqggCI42OAO6aIU6Bn+7z7EsSdomyjcuc/w+oBeNAHLRf/KJAK3e8C3OBt/j2J7so/g6ur/+rU6lTpdfRU0mZETuuRbQtD36nxTyoTMu4zD/1G/rduV2OwvQwqaqIWnrbgi28+/86HmA8zm/gdrnmaz1BuzsyPbaGynQMq2Sij73XYlHUfcPaY7VzbXvbzMDGCp4loQkhM3Y75y4Dj3vmETIbhibqW2ivd8+gWvJdxajf+9UHPqql9k4iP02MZsQinxitwOKy/FzsDmIAf1NUPfR5/LEjf2gjmn/Yp9O24bFMkxJXHdmscFhArNabSf6CyQA/yUCU5Kc3121LUmwMWl1Vb0odBKoBIAdkcPT4EMlqHJ+bdK7xy/DlEOVPj7sLD6KpemYHli4WhIzI9lgOcGvnEXPSeQxIjzxT82j+R48FRRKVLdTdbQCIYN5aaXVzaVFbKYWmZe1tb+n4mySoyeA4O8cfWbXXfp3Gr/8YL++gIcRCUx6kSExJZzySYgayl/n9Ip+SurXalKT10xqCZdEmIGfrAHldo6nqUu1QziNQUpkf2MQRv/TWaGv5kMWrzO2oip3ORYW4+54DXRvIDxCv59PtZ/m58Vpa+zii6KVuq6D3+wMPZW4mTkdcJlTH0D7cBv0PCgtqNomu/WRgVej+bpJLqjDiImUTSWIRS/MaRxSuxuLmGwHeb+j4uiXqbYKJKIW6caujdhYOG94m4x6SYkQtn4AzHuoFQVGZL4S0jlcxYJG9c9DP/9fYkRU5yB6W+8/mseKlGGC2lJJZ2ChvN3sDo2QNqo5mjKL2Vh/TYRTMQ76M7An/1LKTM0FGbdc4SQSiqmTnGf1tTLk+GagPHfXYMAFv5AphjgYG8ESXigBwrqfPnOe3zV3/66oO3rRINUb2/ZohpoQY5Kz/fsxGnHTH5zHBW31y0EG+MnFg1mm5xtrZr2ghuXUxTyafDRMIn+LJS3Hrh85feEXOJfhRb+ExQQDUcP3/iUx6cfoxZfNauOEbjZDpzAn/bUAUgd4oWlo1KQkQOHkvH78NC0if4sUYiu/3Qga5jxR1dZVcAAAAA==",
-          "releaseTag": "v0.0.11",
-          "version": "0.0.11",
-          "versionName": "0.0.11",
-          "versionCode": "11",
-          "releaseUrl": "https://github.com/Morishima-Yoru/Mirax/releases/tag/v0.0.11",
-          "publishedAt": "2026-12-01T07:17:48Z",
+          "releaseTag": "v0.0.13",
+          "version": "0.0.13",
+          "versionName": "0.0.13",
+          "versionCode": "13",
+          "releaseUrl": "https://github.com/Morishima-Yoru/Mirax/releases/tag/v0.0.13",
+          "publishedAt": "2026-12-18T04:35:49Z",
           "apk": {
-            "name": "mirax-v0.0.11.apk",
-            "id": 816244212,
-            "download": "https://github.com/Morishima-Yoru/Mirax/releases/download/v0.0.11/mirax-v0.0.11.apk",
-            "size": 16661473,
-            "sha256": "c2885e12c3024eb19833040c925e3d62c969c305250b09d5b5d3933d445ebf3c",
+            "name": "mirax-v0.0.13.apk",
+            "id": 899356344,
+            "download": "https://github.com/Morishima-Yoru/Mirax/releases/download/v0.0.13/mirax-v0.0.13.apk",
+            "size": 17135397,
+            "sha256": "a89158ab9bc36077a2186782169c9d04fe991e68105fc1ea0c1cbd2ccdb4bc14",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "47d8a7bfbd70bcb4a85a086ab2be85a7386672868247375fd57ce23d2d2f0de1"
             ],
-            "downloadCount": 50,
             "manifestPermissions": [
               {
                 "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -225348,6 +225347,9 @@
                 "name": "android.permission.SYSTEM_ALERT_WINDOW"
               },
               {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
                 "name": "me.trinitrix.mirax.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               },
               {
@@ -225355,7 +225357,8 @@
               }
             ],
             "minSdkVersion": 34,
-            "targetSdkVersion": 34
+            "targetSdkVersion": 34,
+            "downloadCount": 7
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -310139,7 +310142,7 @@
           "name": "Open Headunit",
           "shortDescription": "Open Headunit is an Android app that allows you to turn your Android tablet or phone into an Android Auto and Apple CarPlay (experimental) receiver. This project is a revived versi",
           "longDescription": "Open Headunit is an Android app that allows you to turn your Android tablet or phone into an Android Auto and Apple CarPlay (experimental) receiver. This project is a revived version of the original headunit project by the great Michael Reid. The original project can be found here:\n\nhttps://github.com/mikereidis/headunit\n\nIt runs on Android 4.1 and newer (Android 5.0 and newer for the Play Store build). Besides the stores above, you can download APKs from the [Releases page](https://github.com/andreknieriem/open-headunit/releases).\n\nUse a **USB wireless dongle**, **Native Mode** or the **Headunit Server** instead. **Wireless Helper** works up to Android Auto **17.3**, or on **17.4+** with the root workaround. See [Wireless Connection Options](#wireless-connection-options).\n\nOnce a phone is set up, plugging it in connects by itself. You can change this in the Auto-start settings with **Connect when plugged in**.\n\nChoose from the five options below depending on your Android Auto version and setup:\n\n1. Open Android Auto settings on your phone (or tablet in Self-Mode).\n\n2. Scroll down and tap **Version** 10 times to unlock Developer settings.\n\n3. Tap the three-dot menu in the top right corner and choose **Start headunit server**.\n\n4. In Open Headunit, tap the **WiFi** button to connect (or use Self-Mode).\n\nOn a rooted device running Android Auto, one shell command restores the previous wireless startup flow, so Wireless Helper keeps working. See the [command and its limits](https://github.com/andreknieriem/open-headunit/wiki/Wireless#5-root-workaround-for-android-auto-174).\n\nThis is a setting, not a way to connect. On Android 8 and newer, Open Headunit can pause Android's automatic Wi-Fi searches during a Native wireless connection, through Shizuku. It is off by default. See the [setup and limits per Android version](https://github.com/andreknieriem/open-headunit/wiki/Wireless#optional-automatic-wi-fi-scan-pause).",
-          "changelog": "- Exit: clear all remaining Open Headunit notifications (`NotificationManager.cancelAll()`) on service shutdown so no stale notification stays in the shade when exiting (fixes #1458), thanks to @FasteryXD\r\n- TS / Tengshi / Topway units: keep Android Auto off the reverse camera across repeated gear shifts (`TengshiReverseCameraHack`, #1425, fixes #1393), restore Android Auto sound via `com.ts.MainUI` work mode without bouncing back to the launcher (#1453, #1456, fixes #1431, #1455), thanks to @o-jcardenass\r\n- GPS: store the last known location only after a real move rather than on every GPS fix to reduce preference/flash writes (#1454), thanks to @andreanicoletto\r\n- Audio: add opt-in \"Maps Audio Only\" profile (off by default, across all 26 locales) that keeps system and navigation speech audio while omitting the media sink and hands-free Bluetooth service so music and calls stay on the phone (#1352), thanks to @benzntech\r\n- Apple CarPlay Box & Settings: detect bare `1314:1521` Carlinkit CPC200-CCPA dongles (`Magic Communication Tec.` / `Auto Box`) as CarPlay boxes without affecting unnamed `1314:1521` Android Auto devices, and guard `SettingsFragment.checkCarPlayNative()` against detached fragments (#1443, fixes #1442)\r\n- Native AA: add external Bluetooth transport support for Suding / Carlinkit Tbox units running `sdsdk816` (`/dev/rf_serial` + `/dev/socket/goc_rfcom`) (#1441), thanks to @savaha\r\n- Apple CarPlay Box & Keys: forward steering-wheel & keymap buttons to USB CarPlay boxes (`CarPlayBoxKeyPolicy`) and native CarPlay, show a waiting screen before the phone connects, and display a wireless box's Bluetooth name (message type 13) on the waiting screen (#1436, #1447, fixes #1435), thanks to @o-jcardenass\r\n- Self Mode: detect when Android Auto lacks the car projection role on Android 13+ and display a clear Home screen banner (across all 26 locales) instead of a generic head unit server timeout (#1437), thanks to @o-jcardenass\r\n- Hotspot: detect when a restarted system hotspot comes back without a private IPv4 address (e.g. Allwinner T3 / API 25 ROMs) and latch teardown as unsafe so later session ends leave the hotspot running (#1433), thanks to @o-jcardenass",
+          "changelog": "- USB auto-start: show the loading screen immediately when plugging in a phone while Open Headunit is already open or in the background (handling `LAUNCH_SOURCE_USB` in `MainActivity.onNewIntent()`, replacing an automatic Bluetooth start pill if active) (#1477, fixes #808), thanks to @mark-alexander-hub\n- Exit: prevent `AapService.onTaskRemoved()` from restarting the foreground service during user-initiated shutdown (`finishAndRemoveTask()` with \"Exit stops everything\"), so no lingering notification stays in the shade (#1475, fixes #1458), thanks to @FasteryXD\n- Native Hotspot: keep the **Hotspot band** row visible on Android 8+ so selecting **5 GHz only** switches to the unit's system hotspot (since Android's local-only hotspot cannot choose a band), and accept `.pk8` / `.p8` key files in the CarPlay local identity picker, across all 26 locales (#1473), thanks to @mohammed-just\n- Apple CarPlay: add a built-in multi-select local file picker fallback (plus optional `ACTION_GET_CONTENT`) for importing certificate and key files on head units without `DocumentsUI` (e.g. Topway TS18), across all 26 locales (#1472, fixes #1471)\n- Audio: add an **Audio Routing** setting (Settings → Audio Streams, API 23+, across all 26 locales) with Android Automotive OS (`FEATURE_AUTOMOTIVE`) car audio usages (`USAGE_MEDIA`, `USAGE_ASSISTANCE_NAVIGATION_GUIDANCE`, `USAGE_ASSISTANT`, `USAGE_ASSISTANCE_SONIFICATION`) for Android Auto and CarPlay; Automatic keeps legacy Android streams on standard head units (#1460), thanks to @gschuurman\n- Apple CarPlay Box: accept bare `1314:1521` Carlinkit CPC200-CCPA dongles (`Magic Communication Tec.` / `Auto Box`) reporting interface subclass `F0` as well as `FF` (#1469), thanks to @iangabrielsanchez\n- Native AA (ZBT): keep watching the ZXW / Zlink Bluetooth module (`127.0.0.1:3152`) after a session ends so reconnecting the phone in the head unit's Bluetooth app automatically restarts Android Auto (#1465), thanks to @Pyro1992\n- Apple CarPlay: add a dedicated CarPlay DPI setting (`carplay-dpi`, independent from Android Auto DPI) for Native CarPlay and USB CarPlay boxes, with quick Small / Medium / Large / Auto presets and collapsible slider/input in both Settings → Graphic → DPI and the Setup Wizard across all 26 locales (#1464), thanks to @o-jcardenass for testing and edge-case fixes\n- Apple CarPlay: support Native CarPlay down to Android 4.2 (API 17, via libusb) and add Wireless CarPlay over the head unit's own hotspot as a second wireless transport alongside Wi-Fi Direct (#1446), thanks to @o-jcardenass\n- Dark mode: support the \"System theme signal\" (e.g. BAIC BJ30 / BJ30E `key_c52x_skin` or custom key) for Android Auto and Native CarPlay night mode as well (#1462), thanks to @V-Ad\n- Settings: preserve the current scroll position and active category in the Settings list after saving a theme change (#1461), thanks to @V-Ad",
           "icon": "https://raw.githubusercontent.com/andreknieriem/open-headunit/6615cbe673ee815ceeb6570a550d515d7d106139/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -310178,18 +310181,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v.4.2.1",
-          "version": "v.4.2.1",
-          "versionName": "4.2.1",
-          "versionCode": "132",
-          "releaseUrl": "https://github.com/andreknieriem/open-headunit/releases/tag/v.4.2.1",
-          "publishedAt": "2026-12-16T08:54:08Z",
+          "releaseTag": "v.4.2.2",
+          "version": "v.4.2.2",
+          "versionName": "4.2.2",
+          "versionCode": "133",
+          "releaseUrl": "https://github.com/andreknieriem/open-headunit/releases/tag/v.4.2.2",
+          "publishedAt": "2026-12-18T12:06:10Z",
           "apk": {
-            "name": "com.andrerinas.headunitrevived_4.2.1.apk",
-            "id": 889553819,
-            "download": "https://github.com/andreknieriem/open-headunit/releases/download/v.4.2.1/com.andrerinas.headunitrevived_4.2.1.apk",
-            "size": 23081181,
-            "sha256": "0a9e0a2873a11e9a5ae8d99c159ff15724310f048cb02eea94aea5c27b9e90d8",
+            "name": "com.andrerinas.headunitrevived_4.2.2.apk",
+            "id": 900919723,
+            "download": "https://github.com/andreknieriem/open-headunit/releases/download/v.4.2.2/com.andrerinas.headunitrevived_4.2.2.apk",
+            "size": 23210189,
+            "sha256": "fef1e643cdc6a820cb848b2987bed7d67d1f9ba95a42a5e226f467161357a810",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "615bc3c7a74839918d01517e49397f503a5473f89266af55a26d485c1e86155d"
@@ -310301,7 +310304,7 @@
             ],
             "minSdkVersion": 16,
             "targetSdkVersion": 36,
-            "downloadCount": 1402
+            "downloadCount": 2289
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -431972,18 +431975,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "build-9",
-          "version": "build-9",
-          "versionName": "1.1.1",
-          "versionCode": "4",
-          "releaseUrl": "https://github.com/steve19860004/timeline-helper-app/releases/tag/build-9",
-          "publishedAt": "2026-12-08T15:38:53Z",
+          "releaseTag": "build-15",
+          "version": "build-15",
+          "versionName": "1.3.2",
+          "versionCode": "8",
+          "releaseUrl": "https://github.com/steve19860004/timeline-helper-app/releases/tag/build-15",
+          "publishedAt": "2026-12-18T09:46:08Z",
           "apk": {
-            "name": "TimelineHelper-build9.apk",
-            "id": 851089509,
-            "download": "https://github.com/steve19860004/timeline-helper-app/releases/download/build-9/TimelineHelper-build9.apk",
-            "size": 2229073,
-            "sha256": "c281bb3355b700816a180598ec38e094dfb7effcaa547b2e0a60d6cfede160de",
+            "name": "TimelineHelper-build15.apk",
+            "id": 900409200,
+            "download": "https://github.com/steve19860004/timeline-helper-app/releases/download/build-15/TimelineHelper-build15.apk",
+            "size": 2345977,
+            "sha256": "c27be44d49efd91a7b60f697be5441e9ab2777fbe046cfe87e6226f2edf86090",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "3703785fa8434f1a534fc758c8d9bfac1b76e4ee52f2b9fb195195956d367bd8"
@@ -431991,6 +431994,9 @@
             "manifestPermissions": [
               {
                 "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
               },
               {
                 "name": "android.permission.QUERY_ALL_PACKAGES"
@@ -432013,17 +432019,17 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 8
+            "downloadCount": 5
           },
           "variants": [
             {
               "name": "TimelineHelper.apk",
-              "id": 851089501,
-              "download": "https://github.com/steve19860004/timeline-helper-app/releases/download/build-9/TimelineHelper.apk",
-              "size": 2229073,
-              "sha256": "c281bb3355b700816a180598ec38e094dfb7effcaa547b2e0a60d6cfede160de",
-              "versionCode": "4",
-              "versionName": "1.1.1",
+              "id": 900409201,
+              "download": "https://github.com/steve19860004/timeline-helper-app/releases/download/build-15/TimelineHelper.apk",
+              "size": 2345977,
+              "sha256": "c27be44d49efd91a7b60f697be5441e9ab2777fbe046cfe87e6226f2edf86090",
+              "versionCode": "8",
+              "versionName": "1.3.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "3703785fa8434f1a534fc758c8d9bfac1b76e4ee52f2b9fb195195956d367bd8"
@@ -432031,6 +432037,9 @@
               "manifestPermissions": [
                 {
                   "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
                 },
                 {
                   "name": "android.permission.QUERY_ALL_PACKAGES"
@@ -432053,7 +432062,7 @@
               ],
               "minSdkVersion": 29,
               "targetSdkVersion": 35,
-              "downloadCount": 2
+              "downloadCount": 9
             }
           ],
           "publisherMetadataMatched": false
@@ -567666,6 +567675,96 @@
       "newApps": 0,
       "results": {
         "updated": 6
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-19T23:46:23.339271+00:00",
+      "checked": 6,
+      "apiRequests": 11,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
+        "updated": 4,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
