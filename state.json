@@ -188506,7 +188506,7 @@
           "name": "HyperGesture",
           "shortDescription": "HyperOS ties gesture navigation to the stock launcher—switching to Nova, Niagara, or Lawnchair drops you back to three buttons. HyperGesture brings edge gestures back without root,",
           "longDescription": "HyperOS ties gesture navigation to the stock launcher—switching to Nova, Niagara, or Lawnchair drops you back to three buttons. HyperGesture brings edge gestures back without root, ADB, or a computer on Android 11+.\n\nIn landscape, the first bottom swipe shows a confirmation pill and a second swipe within 2 seconds goes Home. Distances and delays are configurable in **Gesture settings**.\n\nUse the **Use gestures** toggle on Home—or the **HyperGesture** Control Center tile—to pause gestures and bring back the navigation buttons.\n\n1. Install `hypergesture.apk` from [the latest release](https://github.com/Rohith-E-S/HyperGesture/releases/latest) and open HyperGesture.\n\n2. On HyperOS, allow **Autostart** and set **Battery: no restrictions**—HyperOS does not let Shizuku change either of those two. The app does not wait for them: a Shizuku permission granted before you opened it still gets the Accessibility service running.\n\n3. Grant **Use Shizuku** when prompted. HyperGesture then turns on **Allow restricted settings** (Android 13+) and **Accessibility** by itself, plus the battery optimization exemption off HyperOS. The Shizuku row stays open until the service is actually running, so a half-finished run is visible.\n\nTap **Skip** (or **Continue without Shizuku**) and do the same steps by hand:\n\n1. Allow restricted settings under **Settings › Apps › HyperGesture › ⋮ › Allow restricted settings**. The Accessibility switch stays greyed out until you do.\n\n2. Enable **HyperGesture** under **Settings › Accessibility**.\n\n3. Off HyperOS, set **Battery: no restrictions** in App info.\n\nEither way, add the **HyperGesture** Control Center tile and, on HyperOS, leave **Navigation setting recovery (Shizuku)** on if you want the 3-button bar to stay hidden.\n\nIf HyperOS stops the service after a reboot, allow notifications for a quick **Gestures are off** shortcut, or check **Troubleshooting** in the app.",
-          "changelog": "## What's Changed\n* fix(tile): wake Shizuku binder on cold taps and retry slow binds by @Rohith-E-S in https://github.com/Rohith-E-S/HyperGesture/pull/37\n* fix(recovery): harden Shizuku shell exit wait, grant script, and live-service guard by @Rohith-E-S in https://github.com/Rohith-E-S/HyperGesture/pull/38\n\n\n**Full Changelog**: https://github.com/Rohith-E-S/HyperGesture/compare/v2.2.4...v2.2.5",
+          "changelog": "## What's Changed\n* Support the Circle to Search fallback on Android 17 by @mglants in https://github.com/Rohith-E-S/HyperGesture/pull/39\n* chore(ci): refresh lint baseline for new upstream versions by @Rohith-E-S in https://github.com/Rohith-E-S/HyperGesture/pull/40\n\n## New Contributors\n* @mglants made their first contribution in https://github.com/Rohith-E-S/HyperGesture/pull/39\n\n**Full Changelog**: https://github.com/Rohith-E-S/HyperGesture/compare/v2.2.5...v2.2.6",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -188540,18 +188540,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRgIDAABXRUJQVlA4IPYCAACwFACdASqAAIAAPj0cjUSiIaGSiZ0cIAPEsoBrFwCgBxkjO+cB4jXSA8xXngejjzgOoR5932UL8g6olZa9sfYC2AowJUENB+gD2ffVG+A/Z72AP2OJfh3LxGAEtn55aw/qiC2IS/AKz96HgJlb/LStxsLU+1xyzJi7Ezl9j5THAdHgY/xgWrR0mbBvKKIjBNaWfKYdZPsKOATdUuP6zBNscyAWGQXTkQh4l1BDpAAA/vyNh5Ic83FdMprSAFJ98P+Hn/tYcYpK3MP4j0pcr7TJtQlJIxg+i/4S+CbSbXd5VIy0uXzfp8AvelLXh/dfziTQAItMRQcys3jHm7nycA1HcrqRmRL/3NhoGOJSGvH+58ruQG6c08usbU+KDdO0c7fuenxM7CYBibYpyN1Wkg6WmWBPg09IyjBOd7DzhxVFaRScTWseHCofQBfOcV3SclN5mShRg33+MkBYhByJqAInUEm0K3O+BGnVJlxmJPmAhUKAJblVOyhY5jOhfT3nXB6kVSGxojtdkD37d7LinD1hH458eT5KTmGYdIb9H6PYv44ZVwp03Ud6GNiI8UR128fuZPqTZ4tR2KddRcNrrjLohUt6QD6P0RxbpFWaGWhHjgjakmcIxDlCZ1tQ15nF/Gg+89cZRFGpZBaFKKENvTAWuefZTjiFstiYgjk946j9jsICAD6WCWZPolVF5V2h1cvjheoaE1gjWSXJ2IMT7POu884St18YrDn3Vq4loCLdhoaS0LApv/3uzyDZuB4c9GG7xUV61VURZMhyx3Cxwd+ayEvkwYr0/flnVl8mrtgwfDOYk31DrmjmsIfed5QPDlC61DlMuoV/d420G+38NrED0dxYeEvu4i+AiADh9bLe8+EDd8fznmqEPx7woSs1cxhbDZnUMusb0Dx5OwNgdK6cZF0hXd/J38SSOQ36oD8qlGnEgBMp56tRwrq76Uq/0qr9wdJ9ZAIJ4OAMAvzO+t316DKlhU4q95Nl7qMHiAQNigAAAAAAAA==",
-          "releaseTag": "v2.2.5",
-          "version": "2.2.5",
-          "versionName": "2.2.5",
-          "versionCode": "100035",
-          "releaseUrl": "https://github.com/Rohith-E-S/HyperGesture/releases/tag/v2.2.5",
-          "publishedAt": "2026-12-07T05:56:34Z",
+          "releaseTag": "v2.2.6",
+          "version": "2.2.6",
+          "versionName": "2.2.6",
+          "versionCode": "100039",
+          "releaseUrl": "https://github.com/Rohith-E-S/HyperGesture/releases/tag/v2.2.6",
+          "publishedAt": "2026-12-17T03:23:03Z",
           "apk": {
             "name": "hypergesture.apk",
-            "id": 844117986,
-            "download": "https://github.com/Rohith-E-S/HyperGesture/releases/download/v2.2.5/hypergesture.apk",
+            "id": 893769657,
+            "download": "https://github.com/Rohith-E-S/HyperGesture/releases/download/v2.2.6/hypergesture.apk",
             "size": 2687418,
-            "sha256": "1c595ede70ad477104bcf9238988a747538ddfb27b26ccf9dcab23f31cb897fe",
+            "sha256": "3df04ae793b03fbc22e3ee4ba275546f97535c60594b44f565f17b3803fb7c8f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "062fa69c38ff56154f6f43bdfb53e55fd8de417bef28c2edb1a8b4a9a4570c81"
@@ -188590,7 +188590,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 37,
-            "downloadCount": 555
+            "downloadCount": 198
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -377332,8 +377332,8 @@
         {
           "name": "WaveBridge",
           "shortDescription": "English | [Русский](README.ru.md)",
-          "longDescription": "English | [Русский](README.ru.md)\n\nWaveBridge streams Android phone system audio, album artwork, synchronized lyrics, and remote playback controls to Android TV over local Wi-Fi, Ethernet (TCP port `47820`), or Bluetooth RFCOMM.\n\nStatus: initial `v1.0.0` release, actively maintained, verified on Pixel 9 Pro and RockTek RT-G2 Next (Android TV 14). WaveBridge streams audio and media metadata only; it does not mirror screen video (use Google Cast for video casting). Release history is in [CHANGELOG.md](CHANGELOG.md).\n\nPrerequisites: JDK 17 and Android SDK Platform 36 (`platforms;android-36`, `build-tools;36.0.0`, `compileSdk = 36`, `targetSdk` 35 on phone and 34 on TV).\n\nRun unit tests, Robolectric Compose UI tests, Android Lint, and debug APKs using the CI commands:\n\n./gradlew :shared:test :tv-receiver:testDebugUnitTest :phone-sender:testDebugUnitTest\n\n./gradlew :phone-sender:lintDebug :tv-receiver:lintDebug\n\n./gradlew :phone-sender:assembleDebug :tv-receiver:assembleDebug\n\nBuild R8-minified local benchmark APKs (debug-signed, no release keystore needed):\n\n./gradlew :phone-sender:assembleBenchmark :tv-receiver:assembleBenchmark\n\nGenerate JaCoCo coverage reports across all three modules:\n\n./gradlew -PenableCoverage=true :shared:jacocoTestReport :phone-sender:jacocoDebugUnitTestReport :tv-receiver:jacocoDebugUnitTestReport",
-          "changelog": "First public release of WaveBridge for Android 10+ phones and Android TV 10+ receivers.\r\n\r\nPhone sender (`phone-sender-release.apk`) captures 48 kHz stereo PCM silently through Shizuku `AudioPolicy` or falls back to standard Android `MediaProjection` playback capture. It includes an Android Quick Settings tile, optional Auto-DND while streaming, and background hardware volume key forwarding.\r\n\r\nTV receiver (`tv-receiver-release.apk`) streams over LAN TCP (port `47820`, mDNS `_wavebridge._tcp.`) or Bluetooth RFCOMM (`WaveBridgeAudio`) with automatic BT-to-LAN handover. It supports adaptive jitter buffering (`160 ms` Music, `40 ms` LAN or `60 ms` Bluetooth Video), 2-stage biquad EQ presets (`Original`, `Warm Bass`, `Voice` / `Clear Voice`, `Night`), Loudness, 3:1 Night DRC, and `45 s` TOSLINK keep-alive silence.\r\n\r\nLyrics and player UI extract embedded track metadata first and fetch synced LRCLIB lyrics automatically by default, alongside cover-derived dark themes, a 12-band FFT spectrum visualizer, persistent 50-track history with thumbnails, an OLED ambient clock, 10-second LAN Trust-on-First-Use confirmation prompts, and single-use challenge-nonce `HMAC-SHA256` pairing.\r\n\r\nFor first-time installation over an earlier debug or benchmark build, uninstall the old APK once because release builds use the persistent `WaveBridge` signing certificate (`SHA-256: fc34f5a4a90a5e75c2c9db47b3ae496982af6ed1de18b80a6ebdca550bcdb6bf`). Future releases install in place. On Android 13+ sideloaded phones, enable `Allow restricted settings` in App Info before switching on `WaveBridge Remote Volume Keys` or Notification Access.\r\n\r\n<details>\r\n<summary>Описание на русском</summary>\r\n\r\nПервый публичный релиз WaveBridge (`v1.0.0`) для телефонов с Android 10+ и приставок/телевизоров на Android TV 10+.\r\n\r\n- Телефон (`phone-sender-release.apk`): передаёт системный звук по LAN TCP (порт `47820`, mDNS `_wavebridge._tcp.`) или Bluetooth RFCOMM с автопереходом с Bluetooth на LAN. Поддерживает тихий захват через Shizuku (динамики телефона молчат) и обычный режим `MediaProjection`, профили `Музыка` (`Opus 128/192/256k` или `Lossless PCM`) и `Видео` (`40 мс` по LAN), автопоиск текстов LRCLIB (включён по умолчанию), авто «Не беспокоить» и кнопки громкости поверх плееров.\r\n- ТВ (`tv-receiver-release.apk`): приёмник с 2-ступенчатым эквалайзером, тонкомпенсацией, ночным DRC, `45 с` поддержкой оптики TOSLINK, обложками, синхронизированным текстом со сдвигом ±0.5 с, историей на 50 треков, OLED-часами и 10-секундным подтверждением новых LAN-устройств с проверкой `HMAC-SHA256`.\r\n- Установка и обновления: на Android 13+ при ручной установке APK включите `Настройки -> Приложения -> WaveBridge -> ⋮ -> Разрешить ограниченные настройки`, чтобы активировать доступ к уведомлениям и кнопки громкости поверх плееров. Релизные APK подписаны постоянным сертификатом (`SHA-256: fc34f5a4a90a5e75c2c9db47b3ae496982af6ed1de18b80a6ebdca550bcdb6bf`); если ранее стояла тестовая сборка, удалите её один раз перед установкой `v1.0.0`, а последующие обновления будут ставиться поверх без сброса настроек. Подробная инструкция есть в [README.ru.md](https://github.com/NaomizChill/WaveBridge/blob/main/README.ru.md).\r\n\r\n</details>",
+          "longDescription": "English | [Русский](README.ru.md)\n\nWaveBridge streams Android phone system audio, album artwork, synchronized lyrics, and remote playback controls to Android TV over local Wi-Fi, Ethernet (TCP port `47820`), or Bluetooth RFCOMM. To stream from a computer or handheld PC to the same TV receiver, use [WaveBridge Desktop](https://github.com/NaomizChill/WaveBridge-Desktop) (Windows, Linux / SteamOS, and experimental macOS).\n\nStatus: `v1.1.0`, actively maintained, verified on Pixel 9 Pro, Xiaomi Mi 9 (Android 16 + Shizuku), and RockTek RT-G2 Next (Android TV 14). WaveBridge streams audio and media metadata only; use Google Cast if you need screen or video casting. Release history is in [CHANGELOG.md](CHANGELOG.md).\n\nDownload and install both companion APKs from [GitHub Releases](https://github.com/NaomizChill/WaveBridge/releases) on Android 10+: `phone-sender-release.apk` on your phone and `tv-receiver-release.apk` on Android TV / Google TV. If you also stream from a PC or Steam Deck, install `tv-receiver-release.apk` on your TV and get the desktop client from [WaveBridge Desktop](https://github.com/NaomizChill/WaveBridge-Desktop) (Windows, Linux / SteamOS, and experimental macOS).\n\n1. Download and install `phone-sender-release.apk` on your phone (Android 10+) and `tv-receiver-release.apk` on Android TV (Android 10+).\n\n2. Launch WaveBridge TV first: the D-pad `TV Permissions` checklist explains each item. Wi-Fi / LAN playback works with no runtime permissions, Bluetooth and Notifications can be requested together via `Grant all needed` (or skipped with `Wi-Fi only (skip)`), and unknown-app install access uses a per-row `Allow installs` button for future in-app updates. After setup, the idle screen displays the device name, `IP:47820` address, and a `wavebridge://connect` QR code for both the phone app and [WaveBridge Desktop](https://github.com/NaomizChill/WaveBridge-Desktop).\n\n3. Open WaveBridge on your phone. If router client isolation blocks mDNS, tap `Scan TV QR` in the connection card. If you use [Shizuku](https://shizuku.rikka.app/), authorize access from `Silent Phone (Shizuku)` and tap `Grant all permissions via Shizuku`: it grants runtime permissions (`Microphone`, `Bluetooth`, `Notifications`), unlocks `ACCESS_RESTRICTED_SETTINGS`, enables Notification Listener access, adds the battery exemption, and attempts to enable Accessibility volume keys (if your ROM blocks shell Accessibility writes, turn on Accessibility manually once restricted settings are unlocked).\n\n4. Without Shizuku, grant permissions manually from the phone checklist. On Android 13+ sideloaded installs, open `Settings -> Apps -> WaveBridge -> ⋮ -> Allow restricted settings` before turning on Notification Access or the volume-key service. Standard `MediaProjection` keeps local phone speakers active alongside the TV.\n\n5. Optionally filter captured apps (`All media`, `Selected only`, `Exclude apps`), add the `1×1` WaveBridge toggle widget, or tap `Pin TV shortcut`, then tap `Stream audio to TV`. On the first Wi-Fi / LAN connection, accept the 10-second `Allow & trust` prompt on the TV.\n\nPrerequisites: JDK 17 and Android SDK Platform 36 (`platforms;android-36`, `build-tools;36.0.0`, `compileSdk = 36`, `targetSdk` 35 on phone and 34 on TV).\n\nRun unit tests, Robolectric Compose UI tests, Android Lint, and debug APKs using the CI commands:\n\n./gradlew :shared:test :tv-receiver:testDebugUnitTest :phone-sender:testDebugUnitTest",
+          "changelog": "Feature, stability, and ecosystem update for Android 10+ phones and Android TV 10+ receivers, remaining backward-compatible with `v1.0.0` over the `'WB' v1` protocol.\r\n\r\n### What's new\r\n- **Custom TV audio and DSP:** added a live 5-band custom equalizer (`60 Hz`–`10 kHz`, `±12 dB`), `Mono` fold-down, `L-R Balance`, noise-gated `Auto-Leveler`, per-TV saved audio profiles on the phone, and a manual Video lip-sync buffer offset (`-20` to `+160 ms`).\r\n- **Phone capture and convenience:** added per-app audio filtering (`All media`, `Selected only`, `Exclude apps`), manual LRCLIB lyrics candidate picking (`Choose another`), Wi-Fi / LAN `QR` quick-connect, a `1×1` home toggle widget, per-TV pinned shortcuts, and 1-tap Shizuku batch permission setup.\r\n- **TV receiver and desktop companion support:** added a D-pad `TV Permissions` checklist, source-aware icons and labels for phone and [WaveBridge Desktop](https://github.com/NaomizChill/WaveBridge-Desktop) senders (`Android`, `Windows`, `Steam Deck`, `Linux`, `macOS`), OLED clock and sleep timer controls from the phone, and a support/donation QR modal.\r\n- **OTA updates and localization:** added an in-app GitHub Releases updater (verifying `packageName`, strictly higher `versionCode`, and SHA-256 signing certificate), Obtainium / IzzyOnDroid support metadata, and 9 new translations (13 languages total).\r\n\r\n### Fixes and stability\r\n- Eliminated brief phone-speaker leaks and teardown races during Shizuku start and stop (`StreamMusicMuteGuard` readiness checks and `AudioPolicy` cleanup).\r\n- Fixed Music mode (`~160 ms`) Wi-Fi / LAN stuttering with the screen off by holding `WIFI_MODE_FULL_HIGH_PERF`, expanding the adaptive buffer up to `380 ms` under bursts, and reducing audio-thread allocations.\r\n- Moved TV gradient baking to the draw phase, refined lyrics edge fading and two-tone cover accent extraction, and prevented the TV receiver from dropping straight into the OLED clock after long idle uptime.\r\n\r\n### Install and upgrade\r\nDownload `phone-sender-release.apk` for your phone (Android 10+) and `tv-receiver-release.apk` for Android TV / Google TV (Android TV 10+). Both APKs use `versionCode = 3` and the same release signing certificate as `v1.0.0`, so updating in place keeps your pairing and settings. On Android 13+ fresh sideloaded installs without Shizuku, enable `Allow restricted settings` in App Info before turning on Notification Access or remote volume keys.\r\n\r\n<details>\r\n<summary>Описание на русском</summary>\r\n\r\nКрупное обновление WaveBridge (`v1.1.0`) для телефонов на Android 10+ и приставок/телевизоров на Android TV 10+ с сохранением совместимости с `v1.0.0` по протоколу `'WB' v1`.\r\n\r\n- **Звук и DSP на ТВ:** добавлены 5-полосный ручной эквалайзер (`60 Гц`–`10 кГц`, `±12 дБ`), моно-сведение, баланс каналов L-R, авто-выравнивание громкости, отдельные сохранённые профили под каждый ТВ на телефоне и ручной сдвиг синхронизации видео (`-20`…`+160 мс`).\r\n- **Захват и управление с телефона:** появились фильтр приложений (`Все медиа`, `Только выбранные`, `Кроме выбранных`), ручной выбор текста в LRCLIB (`Выбрать другой`), быстрое подключение по QR-коду, виджет `1×1`, закрепляемые ярлыки для разных ТВ и выдача прав в 1 нажатие через Shizuku.\r\n- **Приёмник на ТВ и поддержка ПК:** добавлен экран `Разрешения ТВ` под пульт, отдельные иконки и подписи источников для телефона и [WaveBridge Desktop](https://github.com/NaomizChill/WaveBridge-Desktop) (`Android`, `Windows`, `Steam Deck`, `Linux`, `macOS`), управление OLED-часами и таймером сна с телефона, а также окно поддержки проекта с QR-кодом.\r\n- **Автообновления и переводы:** встроена проверка обновлений с GitHub Releases с проверкой сертификата подписи (плюс поддержка Obtainium / IzzyOnDroid) и добавлены 9 новых языков (всего 13 локалей).\r\n- **Исправления и стабильность:** убраны короткие проскоки звука через динамик при старте/остановке Shizuku, исправлены подёргивания по Wi-Fi / LAN в режиме `Музыка` с выключенным экраном, ускорена отрисовка фонов и сглажен край текста песен на ТВ, а новые подключения больше не проваливаются сразу в OLED-часы после долгого простоя.\r\n- **Установка и обновление:** установите `phone-sender-release.apk` на телефон и `tv-receiver-release.apk` на Android TV. Оба APK собраны с `versionCode = 3` и подписаны тем же ключом, что и `v1.0.0`, поэтому обновление ставится прямо поверх с сохранением сопряжения и настроек. При первой ручной установке на Android 13+ без Shizuku разрешите ограниченные настройки в свойствах приложения. Подробная инструкция: [README.ru.md](https://github.com/NaomizChill/WaveBridge/blob/main/README.ru.md).\r\n\r\n</details>\r\n\r\n**Full Changelog**: https://github.com/NaomizChill/WaveBridge/compare/v1.0.0...v1.1.0",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -377369,18 +377369,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRkwEAABXRUJQVlA4IEAEAADQGQCdASqAAIAAPj0cjUQiIaGVDAR0IAPEs4BrgtU7FeQ5+EOuH+48oCkM+wf5L5gOcHaw/ym8DgN/yb/RcddQA/jn9e/4/9J9cf/I/uXnN/Mf8H7Bv8q/q//P7FHoQfskWtMSKT+4kUn9mJqF2PQ9e2SNcYVDrnLEN0R5dvgRz8bdqu64D0/RVwK3TqXC8PVkYZpNuP3ZgWrV75qVGZiCPOMiG+OoZl71+W838qbzE/IHpzL7luVCLx/JFgDzf9GU0ptAca2GVgw0XaCrDxLrIDxLqDuIEAD+/WPDAPmPEAAHfKNp/0xkWBfoSui/fwD8TfvzuO7xvWm4wHCF2BveKcFvnGmx35Kdl/9DNOqzaJppqJdie/SFAUF/g18F4umtQDGnPuZypcs1rlYf+UXEBNewn2N0SYjO9mE+Zqz1S9OrhWItC6wvqF92U8KNyn2w8jZYSvNz8ds3zUv5GbRvtKang5hBJzT/rrlVriqLV6rXYb4ysNHCeZ/WHnPvW4P9oY8lsCkmy8RV+8z7n3lbhrTbCD+8l6uTojkUvw/LfRiIMDU5FAuVklGnyFe8rdMcGUx2xBVXXchJfzdznoPOxT/52IvdKS0izt/b/9if/U8GvlDRAYxv2a+b2wKoJ++BsxBpcAKfsv0RX0VoZrqr0Ho9yFf8PlWJtBq9Ti91S5RrzlMw0SFj/2hJTmzBBemvPsK+srVx+k8ToUJhr/9UWmiLJPAP//kEggwRHXQgQB48wXPAohkjn3xd58/l/gwpbR5b4MyQ/rSrnO9/1v2pXtnzIbeXj96mqcHc4IgiVRJmMKviRthjPKrz6nY5PhfkVjbZSuFqKzYW+/LZQ/X/z9dt/mfNot/ilh8xrI1na9UepzJ/Cw3VfL5UWBf/G5cRI/B+8ma3RY7pe9Q5lg/Uaa58RA0I4H+ncwiXciTiqjUPxSVyvbNZ8Zsp8bmB3vf4vOZV2E4Uxl6vZy7jgx6OGixv62ygkbqP6QqNYiL6/c4nSmkLcgt0mO1fLDpluUG/0i/h4nLEGEHtHKQzoyDk9G7+NI0LwmeN4JozCwvdOEe3rYwjWV+mz8tNI09E8cXKjuD0mffzGBkvqdqctiOB0Ah9/fUs2/4RP9SwrEILrxp2kR4/zym5CuuBFbRJ2z5v7ws7RxSOWVck8FyOZbs6NuVN2jAUXzPELy114vXclJntntEp7p8Hwns+bVR/GKXC2HRfX7zq843+V4IwZaxg3bU82uVDsoDo/Pv2Gtknrb2G5URNrvKGfICMdGqqT/zc5UEMLFj5igAZLViEAJIEUk2hvw1DhONrnfm9g5bSpcB8S593H58JXZc+/lMYdQFp9NTEaj1FusVZIXWleeHgVqT/RKWwMmEex8sCXmQSFuk3UayscxquWtUb2hKisj/7vofU0edgEjz45H3q3lmyXHQIwkvUDj6DjAAAAAAAAA==",
-          "releaseTag": "v1.0.0",
-          "version": "1.0.0",
-          "versionName": "1.0.0",
-          "versionCode": "2",
-          "releaseUrl": "https://github.com/NaomizChill/WaveBridge/releases/tag/v1.0.0",
-          "publishedAt": "2026-12-07T01:34:07Z",
+          "releaseTag": "v1.1.0",
+          "version": "1.1.0",
+          "versionName": "1.1.0",
+          "versionCode": "3",
+          "releaseUrl": "https://github.com/NaomizChill/WaveBridge/releases/tag/v1.1.0",
+          "publishedAt": "2026-12-16T14:33:33Z",
           "apk": {
             "name": "phone-sender-release.apk",
-            "id": 843366486,
-            "download": "https://github.com/NaomizChill/WaveBridge/releases/download/v1.0.0/phone-sender-release.apk",
-            "size": 3289306,
-            "sha256": "e8523e36da9f77b57937b01aa14898637a9fa96e959a34294d2425721ba8a5bf",
+            "id": 890872996,
+            "download": "https://github.com/NaomizChill/WaveBridge/releases/download/v1.1.0/phone-sender-release.apk",
+            "size": 3767542,
+            "sha256": "696d9beb760935539a3c89df0f332eef13350cbbd022b520d931da2bf05f8522",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "fc34f5a4a90a5e75c2c9db47b3ae496982af6ed1de18b80a6ebdca550bcdb6bf"
@@ -377405,6 +377405,9 @@
               },
               {
                 "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.CAMERA"
               },
               {
                 "name": "android.permission.CHANGE_NETWORK_STATE"
@@ -377440,6 +377443,9 @@
                 "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
               },
               {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
                 "name": "android.permission.WAKE_LOCK"
               },
               {
@@ -377451,7 +377457,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 17
+            "downloadCount": 8
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -476142,7 +476148,7 @@
           "name": "AppOpsNext",
           "shortDescription": "AppOpsNext helps protect your privacy with finer control over app permissions,",
           "longDescription": "AppOpsNext helps protect your privacy with finer control over app permissions,\n\naccess history, and live monitoring. It runs through\n\nOfficial APKs are published **ONLY** on GitHub Releases. No guarantee is made for APKs from any third-party source.\n\nper app, then read back each change to verify it. On MIUI and HyperOS, manage\n\nthe private operations of the system.\n\nWhen something else changes one of them, find it in the in-app notifications\n\nright after they are installed. Restore the earlier settings of an app when it\n\nindividual records on the device beyond Android's seven-day retention period.\n\nof allowed and denied accesses, and review them in a log.\n\nregistered to watch for permission-setting changes.\n\npolicy, or another app changes a guarded setting, and optionally restore it,\n\nat once, after a delay, or after you leave the app.",
-          "changelog": "## 简体中文\r\n\r\nAppOpsNext 1.7.2 新增对 32 位 ARM 设备的支持，并改进应用详情页的权限显示与搜索体验。\r\n\r\n### 改进\r\n\r\n- 应用详情页新增所有文件访问、修改系统设置、Wi-Fi 控制和卸载应用等权限。应用已声明的权限所对应的 AppOps，即使尚无系统记录，也会显示在列表中（#39）。\r\n- “相关权限” 筛选现在始终包含 “后台运行” 和 “不受限后台运行” 两项权限。\r\n- 按 AppOps 名称搜索权限时，支持使用空格代替下划线，例如 `run in background`。\r\n- 完善俄语翻译，感谢 @tommynok 的贡献（#41）。\r\n\r\n### 修复\r\n\r\n- 修复 32 位 ARM 设备无法连接后台服务的问题（#40）。\r\n\r\n---\r\n\r\n## English\r\n\r\nAppOpsNext 1.7.2 adds support for 32-bit ARM devices and improves permission visibility and search on the app details page.\r\n\r\n### Improvements\r\n\r\n- The app details page now lists additional permissions, including All files access, Modify system settings, Wi-Fi control, and Uninstall apps. AppOps corresponding to permissions declared by the app are also shown, even if they have not yet been recorded by the system (#39).\r\n- The Relevant permissions filter now always includes Run in background and Unrestricted background activity.\r\n- When searching by AppOps name, spaces can now be used instead of underscores, such as `run in background`.\r\n- Updated the Russian translation. Thanks to @tommynok for the contribution (#41).\r\n\r\n### Fixes\r\n\r\n- Fixed an issue preventing 32-bit ARM devices from connecting to the background service (#40).\r\n\r\n---\r\n\r\n**SHA-256 (AppOpsNext-v1.7.2.apk):**\r\n\r\n`581b807e558f06034f4b2ee0589eda27138bde166cee3b1d87e081ebd9134252`",
+          "changelog": "## 简体中文\n\nAppOpsNext 1.7.3 修复 1.7.2 中应用详情页的权限筛选问题。\n\n### 修复\n\n- 修复应用详情页选择“全部权限”时，仍只显示相关权限的问题。\n\n---\n\n## English\n\nAppOpsNext 1.7.3 fixes a permission filter issue on the app details page introduced in 1.7.2.\n\n### Fixes\n\n- Fixed an issue where the app details page still showed only relevant permissions when All permissions was selected.\n\n---\n\n**SHA-256 (AppOpsNext-v1.7.3.apk):**\n\n`05fc359d073544e10dd1e1fbc67b31fb33d43f6b0db55fa8b040d198b34d3e75`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -476183,18 +476189,18 @@
             "roleBasis": "reviewed submission: Upstream README documents AppOpsNext operation through Shizuku, Sui, or root."
           },
           "embeddedIcon": "data:image/webp;base64,UklGRoAFAABXRUJQVlA4IHQFAADQIACdASqAAIAAPj0ejEOiIaGTjAVwIAPEsYBrNPevzz8/Ycgx13FoRr8gHqAe6j8gehv/jN0B+wH7M+9J0gH6idbz6AHlw+xx+5Po8arn4Y/hvaJ/gP5fzCB8T9p/Jv8ducHad/ye9AXP8anbF/jpzA0bP9a9k/+Z/4f+F84P5d/kf+F7hf6sf8/1mfWh+03sW/teY+QILh/pQ/01ZA+3+T1+UgwAqkEad7jJbzMvaX74NF/uAcxaN1cDx+iDghjQuiHgx6qa7BatOPI/YpUh+LVU4D3eAdbGb/3EmIWcHhFPBJ7Mj/lGSVboSzryR4vHy8Jr/OctvvQ3CUfrlOPP7p71wLCKIJVISn41mhsAAP79KNL9XRDBXG32XSn5F7gAEogWNvehpt8jBvdhZad3Fm51bdlrWtxdBy7Fy83yZSH/8pFk5vRQvNW5GjfaUuM/rtAVlK4Jsr2B8UU+1vb7eTFTdj72440LcV/7/pi8bEsJV8mXH7472WX/3BljhuPN+qZziUE8YktkQWgSCVmTEKM37JluTwYE/+tL5I0cueRv7ucrot4W9U/4lI8+/VDOLvXej96vUDHa9sqm7fQCF5iS2NOcmSvm1mIcUJ/twQCLZM6TRTlpECs/1Ktrrs0Do2LbttNvgrSkO64Lv5pecpYWs0CC3VvP3/+MZP6oVqBstOuwElCKf/54g4xozveYIhLyUJLH0Eo4MXRKgzzcVD8bNcDPCdpa+G2cGSCu8BNEkKio9PBgM/FvQkfTxg2F2/bPFcaS8HBuzJiJ/2UhUC4lGnILC/qX1XVF84W8P6uRUCz5jdx6pzVp0X06Xkyj7QvjgDza80ukaPJ8dw8SpaCPc671TnBCsAjEVpL0EV9ckVe7t/F6Q9Kw/lf/PEHGNGd7zBEJeSkZBqMlGqZfq/tUsrkbyjpk6rIp0Cady3oVRpvSI4z5ijoOybOcW7ukrM+m7vDRnWl7z8nw6jJcH7K86qkiJQkQRUPs1gDKDWjucUvsGIO+lTGMfw1x8iIRL95FT75lIhlOabXcfMzB9GtV8m5+6L4wyivbvqd7TSvHXiKJftmzKgUjD/f1ilQc98PqGEvtT+LrrverIfI4f5znnh/25j9J7JG5xvl+F5gTt+gFCbJtFVvrKMijL0ZW51TkxY5KvUim68tAtOCuQAZ5B7j9r3K5/ue+dxbmhrIDgP9x+z6xAQhNKAj93pix/qj/uqfhSxZ4sIziqtOiDGtgV9ujzqy/ysrJuoLU/APpRHOYR/n7U/2V0aTcE7WqaZ1y+ZKgmicjXmnhUy2fveGGUxqc/paIBAD3v/Tp6pGJIecsmXrdIju7a9FynZX+KDxm4iwg8XwgXYj4aNpURPpIErQGKD9FMW5UShRW07hzfU1g8KWg41mNnvM2piLQ8Z33sxTlpzzH2fqflN8oZSSdAfyEl769qoNu+o7guVoQ0Eck87qqFiI+gLa1tqg0QwnK5gxHS+xf4jxJQKDg45SgMUffllehVOicsiLu9G8zxX06DgaPzo1EZFTCA9ZG+9T+sQX0e9Sbk1mRn6cAwvEk+5rQdBthZD5vaTX6/Ht5xzsvIV2jwLQKlijG5B6Kfw/a9zr66Ct+L1ZjvJRd/LY9c7xgiojb/ifvKAjGsCc2SVqb6PRTHOd+Jft9bPkxnzPx3F869pmMH3H6VfIFtpAWAtqSbfz6h86+rgNl9CKGxK31YWvk98Gu/GfTQE/gJB8dffvqr3Tza+jW8W9p5w0LfUlmZNjmHj811Hy6n4A6llTJiQ1GrB2WsaDtQY0yHT6k3/XbU6Uf/xao5YEVh1DEQhrL0/gcDrB1OqiFFeCEDtXfh5tiR0u9AFObhQAAAAAA",
-          "releaseTag": "v1.7.2",
-          "version": "1.7.2",
-          "versionName": "1.7.2",
-          "versionCode": "53",
-          "releaseUrl": "https://github.com/1zumiii/AppOpsNext/releases/tag/v1.7.2",
-          "publishedAt": "2026-12-16T11:47:46Z",
+          "releaseTag": "v1.7.3",
+          "version": "1.7.3",
+          "versionName": "1.7.3",
+          "versionCode": "54",
+          "releaseUrl": "https://github.com/1zumiii/AppOpsNext/releases/tag/v1.7.3",
+          "publishedAt": "2026-12-17T06:00:20Z",
           "apk": {
-            "name": "AppOpsNext-v1.7.2.apk",
-            "id": 890188140,
-            "download": "https://github.com/1zumiii/AppOpsNext/releases/download/v1.7.2/AppOpsNext-v1.7.2.apk",
-            "size": 29080185,
-            "sha256": "581b807e558f06034f4b2ee0589eda27138bde166cee3b1d87e081ebd9134252",
+            "name": "AppOpsNext-v1.7.3.apk",
+            "id": 894279227,
+            "download": "https://github.com/1zumiii/AppOpsNext/releases/download/v1.7.3/AppOpsNext-v1.7.3.apk",
+            "size": 29096573,
+            "sha256": "05fc359d073544e10dd1e1fbc67b31fb33d43f6b0db55fa8b040d198b34d3e75",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7816703c5a94356af9124d96e581db4d9e2c007bffd5e5fe259f27e16757a178"
@@ -476233,7 +476239,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 35,
-            "downloadCount": 551
+            "downloadCount": 1220
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -567181,6 +567187,95 @@
       "results": {
         "updated": 4,
         "deferred_update_guard": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-19T22:16:25.927799+00:00",
+      "checked": 6,
+      "apiRequests": 9,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3,
+        "unchanged": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
