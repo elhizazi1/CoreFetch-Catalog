@@ -1,0 +1,29 @@
+{
+  "name": "corefetch-catalog",
+  "compatibility_date": "2025-04-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": false
+  },
+  "main": "corefetch-worker.mjs",
+  "triggers": { "crons": [] },
+  "vars": {
+    "COREFETCH_MODERATION_ENABLED": "true",
+    "COREFETCH_FAST_RELEASE_MODE": "observe",
+    "COREFETCH_DISCOVERY_MODE": "observe",
+    "GITHUB_REPOSITORY": "elhizazi1/CoreFetch-Catalog",
+    "GITHUB_WORKFLOW": "shizuku-catalog.yml",
+    "GITHUB_REF": "main",
+    "ADMIN_GITHUB_ID": "25406904"
+  },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "ADS_DB", "database_name": "corefetch-catalog-db", "database_id": "4d615d10-6496-4335-9783-1ca2f8bbf819" }
+  ]
+}
