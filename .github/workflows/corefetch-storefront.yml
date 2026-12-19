@@ -1,0 +1,50 @@
+name: CoreFetch Storefront
+run-name: CoreFetch | Configure Cloudflare files (no APK scan)
+# The Worker checks this workflow name before it dispatches scans, so keep the file name.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/corefetch-storefront.yml'
+      - 'cloudflare/**'
+      - 'site/**'
+  workflow_dispatch:
+concurrency:
+  group: corefetch-public-catalog
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main' && vars.COREFETCH_WRITES == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          path: source-tree
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: shizuku-catalog-data
+          path: saved-data
+      - name: Write Cloudflare files to the data branch
+        env:
+          COREFETCH_D1_ID: ${{ vars.COREFETCH_D1_ID }}
+          COREFETCH_WORKER_NAME: ${{ vars.COREFETCH_WORKER_NAME }}
+          COREFETCH_ADMIN_GITHUB_ID: ${{ vars.COREFETCH_ADMIN_GITHUB_ID }}
+          COREFETCH_FAST_RELEASE_MODE: ${{ vars.COREFETCH_FAST_RELEASE_MODE }}
+          COREFETCH_DISCOVERY_MODE: ${{ vars.COREFETCH_DISCOVERY_MODE }}
+          COREFETCH_CRONS: ${{ vars.COREFETCH_CRONS }}
+        run: |
+          set -euo pipefail
+          python3 source-tree/cloudflare/configure.py source-tree saved-data
+          cd saved-data
+          git add -- wrangler.jsonc corefetch-*.mjs public
+          if git diff --cached --quiet; then echo 'Cloudflare files already up to date'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Configure CoreFetch Cloudflare files'
+          git push origin HEAD:refs/heads/shizuku-catalog-data

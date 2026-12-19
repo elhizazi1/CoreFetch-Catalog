@@ -1,0 +1,25 @@
+name: GitLab probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Count Shizuku projects on GitLab (read only)
+        env:
+          COREFETCH_GITLAB_TOKEN: ${{ secrets.COREFETCH_GITLAB_TOKEN }}
+        run: timeout 600 python tools/gitlab_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gitlab-probe
+          path: gitlab-probe.json

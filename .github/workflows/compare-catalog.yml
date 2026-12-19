@@ -1,0 +1,33 @@
+name: Compare catalogs
+run-name: CoreFetch | Compare a catalog with the production one
+on:
+  workflow_dispatch:
+    inputs:
+      old_url:
+        description: Production catalog the app uses today
+        default: https://corefetch.siwane.xyz/catalog.json
+      new_url:
+        description: Catalog of the new deployment (https://NAME.SUBDOMAIN.workers.dev/catalog.json)
+        required: true
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - env:
+          OLD_URL: ${{ inputs.old_url }}
+          NEW_URL: ${{ inputs.new_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0 (CoreFetch catalog comparison)" --max-time 60 "$OLD_URL" -o old.json
+          curl -fsSL -A "Mozilla/5.0 (CoreFetch catalog comparison)" --max-time 60 "$NEW_URL" -o new.json
+          set +e
+          python3 -I tools/catalog_contract.py compare old.json new.json | tee result.txt
+          status=${PIPESTATUS[0]}
+          { echo '### Catalog comparison'; echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status

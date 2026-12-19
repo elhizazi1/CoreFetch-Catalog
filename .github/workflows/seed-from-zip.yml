@@ -1,0 +1,45 @@
+name: Seed from zip
+run-name: CoreFetch | Create data branch from seed-data.zip (once)
+# One-time. Uses the seed-data.zip file uploaded to the main branch. Refuses to touch an existing data branch.
+on:
+  workflow_dispatch:
+concurrency:
+  group: corefetch-public-catalog
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  seed:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          path: target
+      - name: Refuse to overwrite an existing data branch
+        run: |
+          if git -C target ls-remote --exit-code --heads origin refs/heads/shizuku-catalog-data >/dev/null; then
+            echo 'The data branch already exists. Nothing was changed.'
+            exit 1
+          fi
+      - name: Create the data branch from seed-data.zip
+        run: |
+          set -euo pipefail
+          test -f target/seed-data.zip
+          mkdir seed
+          unzip -q target/seed-data.zip -d seed
+          test -f seed/state.json && test -f seed/public/catalog.json
+          cd target
+          git switch --orphan shizuku-catalog-data
+          git rm -rf --quiet . 2>/dev/null || true
+          mkdir -p public output
+          cp ../seed/state.json state.json
+          cp -r ../seed/public/. public/
+          [ -d ../seed/output ] && cp -r ../seed/output/. output/ || true
+          python3 -c "import json;d=json.load(open('public/catalog.json'));print('Seeded apps:',len(d['apps']))"
+          git add -- state.json public output
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Seed catalog data'
+          git push origin HEAD:refs/heads/shizuku-catalog-data
