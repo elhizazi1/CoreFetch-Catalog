@@ -12,11 +12,11 @@
     "run_worker_first": false
   },
   "main": "corefetch-worker.mjs",
-  "triggers": { "crons": [] },
+  "triggers": { "crons": ["27 */2 * * *", "* * * * *"] },
   "vars": {
     "COREFETCH_MODERATION_ENABLED": "true",
-    "COREFETCH_FAST_RELEASE_MODE": "observe",
-    "COREFETCH_DISCOVERY_MODE": "observe",
+    "COREFETCH_FAST_RELEASE_MODE": "live",
+    "COREFETCH_DISCOVERY_MODE": "live",
     "GITHUB_REPOSITORY": "elhizazi1/CoreFetch-Catalog",
     "GITHUB_WORKFLOW": "shizuku-catalog.yml",
     "GITHUB_REF": "main",
