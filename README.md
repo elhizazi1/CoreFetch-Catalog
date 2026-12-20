@@ -87,3 +87,4 @@ Please report vulnerabilities privately through GitHub's **Report a vulnerabilit
 
 ## License
 
+Licensed under the [Apache License, Version 2.0](LICENSE).
