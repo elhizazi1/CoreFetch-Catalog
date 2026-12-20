@@ -316827,8 +316827,8 @@
         {
           "name": "RFTV Launcher",
           "shortDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.",
-          "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe intended Home composition is now shipped in v0.9.6: five layered photographic scenes place the large glass clock **between a background image and a transparent foreground cut-out**. The existing 20-photo day/night wallpaper catalogue remains available as a separate mode.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens an app grid over a full-screen blurred backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Burn-in clock drift is a desired requirement but is not implemented yet. Any remote key should dismiss the manual and system screensaver paths where the platform delivers key events.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.16 uses versionCode 28. Its signed APK is 9,707,027 bytes with SHA-256 `0768194402b15fbaa7ded0794887fe596f6b781a9c0b788644c83b77d8feb87b`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
-          "changelog": "## What's Changed\n* docs: record v0.9.16 regression audit and release by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/103\n* feat: refine launcher settings, app management and screensaver by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/104\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.16...v0.9.17",
+          "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe intended Home composition is now shipped in v0.9.6: five layered photographic scenes place the large glass clock **between a background image and a transparent foreground cut-out**. The existing 20-photo day/night wallpaper catalogue remains available as a separate mode.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens a compact half-screen app grid over the blurred Home backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Burn-in clock drift is a desired requirement but is not implemented yet. Any remote key should dismiss the manual and system screensaver paths where the platform delivers key events.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.17 uses versionCode 29. Its signed APK is 9,714,659 bytes with SHA-256 `79c6414701228997789cb4272bfe3d7091da15c6dfb01620f8a53da0f2243028`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
+          "changelog": "## What's Changed\n* docs: record v0.9.17 UI regression and release by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/105\n* fix: refine remote navigation and screensaver dashboard by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/106\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.17...v0.9.18",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -316862,18 +316862,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v0.9.17",
-          "version": "0.9.17",
-          "versionName": "0.9.17",
-          "versionCode": "29",
-          "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.17",
-          "publishedAt": "2026-12-20T14:52:18Z",
+          "releaseTag": "v0.9.18",
+          "version": "0.9.18",
+          "versionName": "0.9.18",
+          "versionCode": "30",
+          "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.18",
+          "publishedAt": "2026-12-20T16:14:27Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 911131094,
-            "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.17/app-release.apk",
-            "size": 9714659,
-            "sha256": "79c6414701228997789cb4272bfe3d7091da15c6dfb01620f8a53da0f2243028",
+            "id": 911467475,
+            "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.18/app-release.apk",
+            "size": 9722591,
+            "sha256": "26658dc41f4589bbe15f669438cf5a59d1028c3264f3b721a49a312a57227f35",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "22b4f71da5f543e933780f05f8573783ad4718036b5bfc1b36fe258695e30917"
@@ -316897,7 +316897,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 28,
-            "downloadCount": 0
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -400652,7 +400652,7 @@
           "name": "veil-android",
           "shortDescription": "Fast, open-source VPN client powered by veil-core",
           "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
-          "changelog": "### Русский\n\n- **Reproducible Builds для F-Droid**: добавлен скрипт `Scripts/build-veil-core-repro.sh` (фиксированный Rust `1.95.0`, NDK `30.0.16248370`, `--remap-path-prefix`, `--build-id=none`, `CARGO_INCREMENTAL=0`, `SOURCE_DATE_EPOCH=0`). Релизный workflow теперь собирает `veil-core` из исходников тем же скриптом, что и F-Droid, чтобы `librynet.so` совпадал байт-в-байт.\n\n### English\n\n- **F-Droid Reproducible Builds**: added `Scripts/build-veil-core-repro.sh` (pinned Rust `1.95.0`, NDK `30.0.16248370`, `--remap-path-prefix`, `--build-id=none`, `CARGO_INCREMENTAL=0`, `SOURCE_DATE_EPOCH=0`). The release workflow now builds `veil-core` from source using the exact same script as F-Droid so `librynet.so` matches byte-for-byte.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.1...v0.4.2",
+          "changelog": "### Русский\n\n- **F-Droid**: `veil-core` (`v0.2.4`) добавлен как git submodule, а `versionCode`/`versionName` вынесены литералами в `composeApp/build.gradle.kts` для автоматического обновления (`AutoUpdateMode` / `UpdateCheckMode`).\n\n### English\n\n- **F-Droid**: added `veil-core` (`v0.2.4`) as a git submodule and set literal `versionCode`/`versionName` in `composeApp/build.gradle.kts` so F-Droid autoupdate works automatically.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.2...v0.4.3",
           "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/.github/assets/logo.png",
           "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
           "declaredRequiresShizuku": null,
@@ -400687,18 +400687,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
-          "releaseTag": "v0.4.2",
-          "version": "0.4.2",
-          "versionName": "0.4.2",
-          "versionCode": "40299",
-          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.2",
-          "publishedAt": "2026-12-20T14:10:56Z",
+          "releaseTag": "v0.4.3",
+          "version": "0.4.3",
+          "versionName": "0.4.3",
+          "versionCode": "40399",
+          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.3",
+          "publishedAt": "2026-12-20T16:24:23Z",
           "apk": {
-            "name": "veil-0.4.2-fdroid-universal.apk",
-            "id": 910968123,
-            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-fdroid-universal.apk",
+            "name": "veil-0.4.3-fdroid-universal.apk",
+            "id": 911508332,
+            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.3/veil-0.4.3-fdroid-universal.apk",
             "size": 13008186,
-            "sha256": "d17f7ec445ddc95fef9e1179cd611e68881faa3459830dd32ddf13fc8ddeb0e1",
+            "sha256": "4ab4c14d8b5386e6c357d96887404d57bea3276821c5f9c32be6810e2047d752",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400741,13 +400741,13 @@
           },
           "variants": [
             {
-              "name": "veil-0.4.2-universal.apk",
-              "id": 910968120,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-universal.apk",
-              "size": 13026622,
-              "sha256": "fb8c2db4cf62a96bf92357ce38f85d8e05b0dc44648a0a0f7272319ca6dc8cc0",
-              "versionCode": "40299",
-              "versionName": "0.4.2",
+              "name": "veil-0.4.3-universal.apk",
+              "id": 911508335,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.3/veil-0.4.3-universal.apk",
+              "size": 13026630,
+              "sha256": "58955b27e068e242d454f0ad4c0da8e51ec17889f7b9a6c1cfd38e0d2ad00d65",
+              "versionCode": "40399",
+              "versionName": "0.4.3",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400792,13 +400792,13 @@
               "downloadCount": 0
             },
             {
-              "name": "veil-0.4.2-arm64-v8a.apk",
-              "id": 910968125,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-arm64-v8a.apk",
-              "size": 5965392,
-              "sha256": "eeb78966f67253ad1c66d127130bdc4b94dabf09ab1c82872bcda34c9cfafc24",
-              "versionCode": "40299",
-              "versionName": "0.4.2",
+              "name": "veil-0.4.3-arm64-v8a.apk",
+              "id": 911508338,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.3/veil-0.4.3-arm64-v8a.apk",
+              "size": 5965400,
+              "sha256": "cd6c4bc482bdaa00bf095825396d228c74e3d45294d35b64b5fc7948c776dd05",
+              "versionCode": "40399",
+              "versionName": "0.4.3",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400843,13 +400843,13 @@
               "downloadCount": 0
             },
             {
-              "name": "veil-0.4.2-armeabi-v7a.apk",
-              "id": 910968121,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-armeabi-v7a.apk",
-              "size": 5524012,
-              "sha256": "8ffcf90e35f7b7cad0ce83969d93f3113387fbb8a33c0cd52578517949bf3b9b",
-              "versionCode": "40299",
-              "versionName": "0.4.2",
+              "name": "veil-0.4.3-armeabi-v7a.apk",
+              "id": 911508330,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.3/veil-0.4.3-armeabi-v7a.apk",
+              "size": 5524016,
+              "sha256": "5017f49d2039efa456360939f7dbb57cf7b0e38b07249458a27a3f59b49e8aba",
+              "versionCode": "40399",
+              "versionName": "0.4.3",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400894,13 +400894,13 @@
               "downloadCount": 0
             },
             {
-              "name": "veil-0.4.2-x86_64.apk",
-              "id": 910968124,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-x86_64.apk",
-              "size": 6156706,
-              "sha256": "0b16dc0c6fd77b81d59619196159ad80cd1e6b1537c62dd38bce81b199f10e78",
-              "versionCode": "40299",
-              "versionName": "0.4.2",
+              "name": "veil-0.4.3-x86_64.apk",
+              "id": 911508334,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.3/veil-0.4.3-x86_64.apk",
+              "size": 6156710,
+              "sha256": "36c72944e0b538266a773d38d99bae3d7ba20ebc4ca279ea0c30c64be2455c79",
+              "versionCode": "40399",
+              "versionName": "0.4.3",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400947,10 +400947,10 @@
           ],
           "publisherMetadataMatched": false,
           "screenshots": [
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/9d71c1f3cc1439eebf61edcbe8ab8b86bd6ed9ee/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/9d71c1f3cc1439eebf61edcbe8ab8b86bd6ed9ee/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/9d71c1f3cc1439eebf61edcbe8ab8b86bd6ed9ee/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/9d71c1f3cc1439eebf61edcbe8ab8b86bd6ed9ee/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/df81adfc9106d5a41a382372e216e13d563bceab/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/df81adfc9106d5a41a382372e216e13d563bceab/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/df81adfc9106d5a41a382372e216e13d563bceab/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/df81adfc9106d5a41a382372e216e13d563bceab/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
           ]
         }
       ],
@@ -572839,6 +572839,97 @@
         "updated": 4,
         "unchanged": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T16:31:22.835096+00:00",
+      "checked": 6,
+      "apiRequests": 9,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
+        "updated": 2,
+        "not_indexed": 1,
+        "deferred_incomplete_scan": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
