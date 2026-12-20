@@ -112518,7 +112518,7 @@
           "name": "GKD-XA 融合版",
           "shortDescription": "基于 [GKD](https://github.com/gkd-kit/gkd) 的 Android 自定义屏幕点击应用分支，界面 100% 保留原 MIUIX 风格，底层跟随上游新架构。",
           "longDescription": "基于 [GKD](https://github.com/gkd-kit/gkd) 的 Android 自定义屏幕点击应用分支，界面 100% 保留原 MIUIX 风格，底层跟随上游新架构。\n\n通过自定义规则，在指定界面满足条件（如屏幕存在特定文字）时，点击节点、位置或执行其他操作。\n\n这一版做了一次**架构级重构**：编译底座换成上游 GKD 的新模块化架构，但**界面上层仍然沿用你熟悉的那套 MIUIX**。\n\n从本仓库 [Releases](https://github.com/84593320z/GKD-XA/releases) 下载安装包。\n\n构建需要 JDK 21 与 Android SDK 37，Gradle wrapper 使用仓库固定版本。发布包需配置固定签名；日常验证可用 `assembleGkdPerf`。升级前请导出备份，Android 不保证能覆盖安装较低版本，v1.5.2 私有目录也不由旧版直接读取。\n\n./gradlew :gkd-app:assembleGkdRelease\n\n如遇规则 / 选择器问题，可先查阅上游 [疑难解答](https://gkd.li/guide/faq)。\n\n./gradlew :gkd-app:assembleGkdPerf\n\n本项目基于 [GKD](https://github.com/gkd-kit/gkd)（GPL-3.0）并融合 [gkd-plus](https://github.com/fjjzy/gkd-plus)（GPL-3.0）的 AI 规则功能，沿用本项目 MIUIX 界面设计，并使用了下列开源项目（不完全列表）：\n\n完整依赖与版本见 [`gradle/libs.versions.toml`](gradle/libs.versions.toml)。各自许可证以原项目为准。\n\n默认不内置规则，需自行添加本地规则或通过订阅链接获取远程规则。",
-          "changelog": "## v1.6.0（2026-12-15）\n\n本版改进订阅刷新、备份恢复和无障碍规则执行，补充英文界面及错误提示。建议升级前先导出一份备份。\n\n- 刷新期间可以编辑订阅链接，迟到的结果不会覆盖新链接或恢复已删除的订阅。本地订阅创建失败时可单独重试，其他订阅仍可使用。\n- 切换语言后，已有的网络错误和链接冲突提示随之更新。外部文件访问被拒绝时会明确提示权限问题。\n- 修正单条规则在执行前过期时阻塞后续规则的问题。页面已切换或动作已尝试提交时仍会停止当前轮次，避免误操作。\n- 改进快照恢复和上传记录校验，拒绝过大或损坏的替换图片；改进离线文档缓存和跨重启刷新间隔。\n- 备份导入会分别提示订阅冲突、跳过的配置和刷新结果。订阅正文通过已落盘的临时文件原子替换。\n- 模糊效果可随设备性能和省电状态调整，也可手动开启或关闭。原先关闭模糊的设置在升级后继续生效。\n- 稳定通道按语义版本检查更新。手动检查更新或导出升级前备份失败时，界面给出可读提示。\n- 导入外部备份前会列出订阅数量和来源站点。AI 服务商和密钥单独确认。旧备份缺少正文的远程订阅会保留配置，并在恢复后尝试重新下载。\n- 备份 ZIP 写完并同步后才出现在导出目录。并发导出会分配不同名称，损坏的旧归档不占用历史保留名额。\n- 公网订阅及其重定向采用 HTTPS。本机和受支持的局域网地址仍可通过 HTTP 访问。AI 生成的规则组默认停用，供用户检查后开启。\n- 修复外部服务冷启动和磁贴跳转。在应用快速切换时限制无障碍根节点读取的重试次数，修正兄弟节点遇到空槽时的选择。\n- 新建 AI 服务商后，系统重建页面仍会打开已保存的记录。十个 Material 图标改用随应用分发的等价向量。\n- 正式包构建与签名分开执行，依赖采用校验和验证；发布时保留 R8 映射，并按正式或测试通道提交版本元数据。",
+          "changelog": "## v1.6.1（2026-12-16）\n\n本版加固特权更新安装和备份导入边界。\n\n- 特权安装会话由服务端直接访问系统安装器；安装结果未确认时保留待确认状态，避免盲目重试或重复安装。\n- 备份导入拒绝诊断与日志归档；缺少 db.json 时仅保留纯订阅正文部分备份兼容。",
           "icon": "https://raw.githubusercontent.com/84593320z/GKD-XA/aabedc8069fd454e88b28cfb3924312a17f7249e/docs/ic_launcher_foreground.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -112555,18 +112555,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRqIEAABXRUJQVlA4IJYEAACQGgCdASqAAIAAPj0ejESiIaERiq2EIAPEtIALaHaJ/c+WmkOmGPuL96/LX8jucHeH/yv/D/kpwBOQv8hxo/Vn/EecVxmH0P/O+wB/Gf6r/qPuZ+KD/c/wnnf/K/8H/0/ti+wr+U/0j/e9fH9XPYW/W8nJfGMkyW7Z6zN5oNOAGPADRt+q7motUuL7z0Xg7LMYirYmlCY7yaOWU8j8ZQnFj16JbPxyQgIGdAhZEmyiZ6Bge+5JfFhuSJIDQlV0twty3cV+FG557J0+CzrwkpsiTSJFBAoFpCPzL5/iAAD+/kVgGKGMgroH75qvXWe9Nk7+j+FSSLCGMgrg0X/seBL6Cpr2LPqdkEIAkUju08TWWel+Liku4oze+MNBrhF7z38thwbv88HK6xwf2/DotO3NwWEkh6M5ID+7N2VZxo7oU9f3pM5+JOfYyrw2BrXutRGH6+Dhk3Zt2lkWV/H2QjqvkwW0KrSSNjfaj0TWsjs8avLdhz6UqHAxK4UpPpNvFMhMO14g9+rRkU1te1QmW4LezEX8NFw/qfjpWFkrdyorbjSRVR2+lYR+SRR25SEXVX5jEe6z6kEJMEOV7//hCeNAkNThOJHSL4kLiG6QtoWJZKqtNDttngZWYH0LEslRnNOa8ZJHF/mD6NGApZ2tO5MTZsYJ3sJxETvZProCQKLAlWc+nlYOYrqDpOPOCntSSu/c1rPGRg1zBL/uBuk5Eq37eR4R0cX3UsPUgO+U4iW1L6eZlC4Jj/dqZr6pr/r9JXGADJIK/ve2SxX13U5dXYDfiAc3QCzMsk4aERBxhAJTgUJcAP09463s0ouUCRQhjf9Vr8FrJrT5eIM1IblevTAC06QFfpDr34qxz/tSzh7roMApf3L3fJf+d+iR+hyAEFH+siZd81+KgVucvuB/ka+4cfmJgcVy6qEpz/ol7YN3s6xY2+b82iRAmLVzCgA/x3M1VGRL0oZL2LgM6mSiegt3fp8FD4LBmEdH1q1/gMqpXzfhrDwpPhWpsefv1vlYz4R/KOxZy5QWl1f5hpU/KTsKvYCRK2UAiXokfPGXt76OVcu807wmNfkC+E613Myx8fzy12tN84qmyWzyIoGUigFeeBaQM1xBfqQvRPoMfVMu9vjvduwow4HcNQ/t3/yZPHJUHXFlcFrbYjsdhJaFq38Cix9bEWKSzXGThfhQIm84sDcsSfm6Nh6WVnCf+TD1YPGp2UftFG93US6pOPiQlzNpOPY8TjIhaxlIvfjBDUNAkxGC1LfGoMZ+Gnmc//4MbuEzZfazXB5lja3A2snkMsxnrf4RzYCETA/K0+B0CQUE4WmkcDyYPRsg8jPGugTh9fc1Akz2fBqC5jJOV+EneidFLIB0gx4dYHc9fCIeZhKo+olq+Y3mQ7A/f/nwGn/4w+cJlq6v5nL8XwrmF0JmO5lUKQdlEX+b8bAMj4yGBhxox5E2ez6Q4825Q75EAZDznQHWk3F1Z9gnZjdzGPA63UDkPl88e9Qi7bMIu513cbW22bE9avMDRUgrXABQGAV8LT/AQfjP3AqgoGPY2KLTq3bUincAAAAA",
-          "releaseTag": "v1.6.0",
-          "version": "1.6.0",
-          "versionName": "1.6.0",
-          "versionCode": "161",
-          "releaseUrl": "https://github.com/84593320z/GKD-XA/releases/tag/v1.6.0",
-          "publishedAt": "2026-12-15T10:25:38Z",
+          "releaseTag": "v1.6.1",
+          "version": "1.6.1",
+          "versionName": "1.6.1",
+          "versionCode": "162",
+          "releaseUrl": "https://github.com/84593320z/GKD-XA/releases/tag/v1.6.1",
+          "publishedAt": "2026-12-16T14:28:38Z",
           "apk": {
-            "name": "GKD-XA-v1.6.0.apk",
-            "id": 884553716,
-            "download": "https://github.com/84593320z/GKD-XA/releases/download/v1.6.0/GKD-XA-v1.6.0.apk",
-            "size": 4972828,
-            "sha256": "3527a8dccb081ada7b648931d93157641e25da7dc4baaa837b06ee3bacb0a603",
+            "name": "GKD-XA-v1.6.1.apk",
+            "id": 890850073,
+            "download": "https://github.com/84593320z/GKD-XA/releases/download/v1.6.1/GKD-XA-v1.6.1.apk",
+            "size": 4976924,
+            "sha256": "d0a4341bc3e9178dfbf2f68ff62200457369dd90c85b5bac14cc7b3ffe278148",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9361daaec8ad21965fb3b658dcfc57ebaebfc0a06df157df6d60e0438e072ea9"
@@ -112646,7 +112646,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 627
+            "downloadCount": 1361
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -253143,7 +253143,7 @@
           "name": "MoonClicker",
           "shortDescription": "English | [正體中文](README.zh-TW.md)",
           "longDescription": "English | [正體中文](README.zh-TW.md)\n\nMoonClicker is an Android automation tool driven by Lua scripts. Through [Shizuku](https://shizuku.rikka.app/), it creates virtual displays where target apps run in the background without taking over your screen, injects touch and key events, and recognizes the screen with on-device template matching and OCR. Scripts are written and debugged from VS Code.\n\n1. Download and install the APK from [Releases](https://github.com/kuomartin/MoonClicker/releases).\n\n2. Make sure Shizuku is running, then open MoonClicker and grant it Shizuku permission.\n\n3. To write scripts, install MoonClicker Script Workbench from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=kuomartin.moonclicker-script-workbench) (VS Code) or [Open VSX](https://open-vsx.org/extension/kuomartin/moonclicker-script-workbench) (VSCodium, Cursor), then follow its [README](https://github.com/kuomartin/moonclicker-vscode) to connect. The app and the extension must share the same major and minor version (x.y).",
-          "changelog": "## 0.6 Highlights\r\n\r\n### In-app updates\r\n- The app checks GitHub Releases for new versions. Download and install from Settings, so you no longer need to find the APK on the release page.\r\n- It picks the APK for your device's ABI, downloads it with `DownloadManager`, and verifies the sha256 digest before installing.\r\n- If a script is running, the app does not install right away. It posts a \"tap to install\" notification so the restart doesn't interrupt the script.\r\n- Settings has two toggles: auto-check (when the app comes to the foreground, at most once a day; on by default) and include pre-releases (off by default).\r\n\r\n### Shizuku setup guide\r\n- The Shizuku entries in Settings, Displays and Scripts now open a single step-by-step dialog for install, start and grant. The dialog stays open while you leave the app and moves to the next step when you return.\r\n- Status now tells \"not installed\" apart from \"not running\".\r\n- \"Open Shizuku\" also works with forks that rename the package, such as the thedjchi fork's stealth mode.\r\n\r\n### `vision` module\r\n- New `vision.wait_until(fn [, timeout_ms [, step_ms]])` calls `fn` once per new frame and returns its first truthy value, or `nil` on timeout. The frame is frozen while `fn` runs, so `find`, `find_all`, `read` and `read_lines` inside it see the same screen, and OCR runs only once per `roi`.\r\n- New `vision.find_all(request)` returns every match, sorted by confidence, up to 100. The first match is the same as `find`.\r\n\r\n### `app.launch`\r\n- New `options.exclude_from_recents`. When `true`, an app launched on a virtual display doesn't show up in the main screen's Recents. It only takes effect when the launch creates a new task.\r\n\r\n## Compatibility\r\n- Use VS Code extension 0.6.x. It adds editor hints for `vision.find_all`, `vision.wait_until` and the `app.launch` options. Install it from the VS Code Marketplace, Open VSX, or [kuomartin/moonclicker-vscode](https://github.com/kuomartin/moonclicker-vscode/releases/tag/v0.6.0). The Workbench protocol is still version 3, so extension 0.5.x can still connect.\r\n- `versionCode` is now the commit count, so it jumps from 7 to 569. Installing over 0.5.0 upgrades normally.\r\n\r\n## Other\r\n- Display thumbnails are captured live and kept only in memory. A new virtual display no longer shows a stale thumbnail left over from before a reboot.\r\n- New example `examples/youtube-rickroll-ui/`. It does the same thing as `youtube-rickroll`, but uses the `ui` view tree instead of OCR (Android 11+).\r\n- The OpenCV version is pinned in `libs.versions.toml`, and the build fails if the local SDK doesn't match.\r\n\r\n**Full Changelog**: https://github.com/kuomartin/MoonClicker/compare/v0.5.0...v0.6.0",
+          "changelog": "## 修正\r\n\r\n- 開啟 Script Workbench 時，如果內嵌 server 綁定 port 失敗，App 不再當機並陷入重啟迴圈。現在會以提示訊息顯示失敗原因，並自動關閉 Workbench。(#235)\r\n\r\n如果 0.6.0 已經陷入開啟就當機的狀態，請直接下載下方 APK 覆蓋安裝，腳本與設定都會保留。\r\n\r\n## Fixes\r\n\r\n- Enabling Script Workbench no longer crashes the app into a crash loop when the embedded server fails to bind its port. The failure reason is now shown in a toast and Workbench is turned off. (#235)\r\n\r\nIf 0.6.0 already crashes on launch, download the APK below and install it over the existing app — your scripts and settings are kept.\r\n\r\n**Full Changelog**: https://github.com/kuomartin/MoonClicker/compare/v0.6.0...v0.6.1",
           "icon": "https://raw.githubusercontent.com/kuomartin/MoonClicker/c42aa25a2402c0bda1f286ab90fc9b1811bebda5/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -253176,23 +253176,22 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRqwEAABXRUJQVlA4IKAEAADQHgCdASqwALAAPj0ejESiIaGS7ARIIAPEsrdweG8FhyYCeAbtH8Ay2MgNlY8Lv1PfT15f2bgIdm1PI/KvsAfqZ/iup15h/2P9YD0yedB1VXoV9ML5VTyUj6QhkhfJbzhbWftdL/GkOclvfK6lEooCaj2saFxX/7Wxh7R8d2mhRqEpxWv7Y5OHF08pZey1lhcYycwkn1qqHN5sJukEX6E8kevN0Akpvcu+08l7i3YwV0d3UQmhqjajYc/lhQFweo7ZuZDr9nILcY4PdOn+X4psKzjC69fIM0uisdgDPwcReweHn6Xm/hTVAfl6zjsYFSq6ma0znY8W3wmnScLFKyAA/vXZue8aciGZOsPxl0DQtciLAzB5nA8tMuP7W3+f6WeRJ9y3wjsAvARC7laOI4j43KbCsieIzUMSm/asQkHA7//iigW93/7P+H4jE0kwLnvDVJYyjgDHOYB5Ep+ii6AGtthxAI0JGReb4BfTQvUure76tpNcgYz1MLPyYudU+WyfH/DWahZ/nlUbY2euzk6fqpX7HkCsrGE64faU/r44fbo/plGhDIYM0yLfpe6M5nzY+wZniPzpeScvllabaRybcrSz5CS4LXukeDHdl72sUBr6TfnkE6U4lWCWtK4NT7dkhJ0eCCZrC+S3f7CnYQ6GATh6BKInfcA73NMd5eKU2TAKGSFKyw8sr+5m/xQ9tsOcCYhtzDOd4skQRsT++8rRAaXUAbWg78k/vC+cUtiLqM2xNaKiEjSeAqdSNKYSsa3L9NRkkRMxDSrrLx4eDqXLG9Ni12fMvFQ/ZJH62FlGnD14L0QUMdgfJqtfiR+IMCyUy4XXPQFR9yO5pmJv0WDN5EHtJ0wO/Sbg/8gC5c3jXYjJd55HhyOPsGJeY6v5Erf9575iTs8i/1KeqTScHGyPxGBIdWamLwuoIY9chealxidw0i5FuOGdmNGoOZEqmzDUQb57WQiOPgVBZa+tOo4MEbDjC0C4gngw5SLMmUnIefg32U+IGAM6C1Oejv5mqsxXNHFXbaT+MCQPgW81PSfU+sU37hNCVMooyUnve0j1OJxqZ2z3nwJRZn+grJubbvXC+dn7nzIvNOI9rjAMmP5IZnbdWWVpjwm+3d95P0JIPz8d7tbAwgqv5vaZpN7wYN35lFeHQmRzeNYG79Nmjgsc/5eQI/rZ0oYH/627O6E5t/u6zV2hfz/j/Pam92/yYUdYjZ46vebVPsbFXmUpCg95LAKXdQ4/jQFy/j/ThtDXq5iuP6AsUeYYMfJAwopSmZ7fFTASjlt05v//ScuOqZkkQf8S5D2WLTeZk+QXHwJf06ELrnS/qK0Zc2IclO7F1CUyLO3gnognL+wGK02szkgl1nSD/ICGfZ2Xlk7uM3rZzvBUunc7t9hOtIB7Uu+R9idf+LUGOHChKw3x7RKfxx3g6+Dm5R++v2UNT3KJrXNdiFybZ5X1RXDJVvTpgc6O7Jv8LfjT+X/5ypV1Jgh6wl0Z6VBgx+dk5R+ZjcnqEYqAy3QiZ6bVM/9ZQeyWok7967Aqd0W7UAHTUL7QNwIp++tOTo757HDoxjRI3/AjbEAAAA==",
-          "releaseTag": "v0.6.0",
-          "version": "0.6.0",
-          "versionName": "0.6.0",
-          "versionCode": "569",
-          "releaseUrl": "https://github.com/kuomartin/MoonClicker/releases/tag/v0.6.0",
-          "publishedAt": "2026-10-22T17:59:27Z",
+          "releaseTag": "v0.6.1",
+          "version": "0.6.1",
+          "versionName": "0.6.1",
+          "versionCode": "570",
+          "releaseUrl": "https://github.com/kuomartin/MoonClicker/releases/tag/v0.6.1",
+          "publishedAt": "2026-12-17T09:14:46Z",
           "apk": {
-            "name": "MoonClicker-v0.6.0-universal.apk",
-            "id": 666579510,
-            "download": "https://github.com/kuomartin/MoonClicker/releases/download/v0.6.0/MoonClicker-v0.6.0-universal.apk",
-            "size": 75936857,
-            "sha256": "40b21aacfb220c3bd13ad151d37664a9bee0ff10c85c475703754fc6a4454333",
+            "name": "MoonClicker-v0.6.1-universal.apk",
+            "id": 894970820,
+            "download": "https://github.com/kuomartin/MoonClicker/releases/download/v0.6.1/MoonClicker-v0.6.1-universal.apk",
+            "size": 75937037,
+            "sha256": "db626aee517e460bd39f1a81f6869368607aee58d47e75a93b977ea6b043a9cd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6502852be1ff39e0716ec9d98ed1dbac6439a03763065744f1fe9254ffa71437"
             ],
-            "downloadCount": 98,
             "manifestPermissions": [
               {
                 "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -253227,50 +253226,156 @@
               }
             ],
             "minSdkVersion": 27,
-            "targetSdkVersion": 37
+            "targetSdkVersion": 37,
+            "downloadCount": 8
           },
           "variants": [
             {
-              "name": "MoonClicker-v0.6.0-arm64-v8a.apk",
-              "id": 666579504,
-              "download": "https://github.com/kuomartin/MoonClicker/releases/download/v0.6.0/MoonClicker-v0.6.0-arm64-v8a.apk",
-              "size": 14085938,
-              "sha256": "f95b430d8ec90b63df1de4ac3f37a4770f37818e3efc2d83b3fd3059daf8c98a",
-              "versionCode": "569",
-              "versionName": "0.6.0",
+              "name": "MoonClicker-v0.6.1-arm64-v8a.apk",
+              "id": 894970818,
+              "download": "https://github.com/kuomartin/MoonClicker/releases/download/v0.6.1/MoonClicker-v0.6.1-arm64-v8a.apk",
+              "size": 14086118,
+              "sha256": "1957120d82ec6dfad61dfd3189004847fcca9d457e47790b446df9275dfd28a7",
+              "versionCode": "570",
+              "versionName": "0.6.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "6502852be1ff39e0716ec9d98ed1dbac6439a03763065744f1fe9254ffa71437"
               ],
-              "downloadCount": 214
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
+                },
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                  "maxSdk": 28
+                },
+                {
+                  "name": "com.xaxaxax.moonclicker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 27,
+              "targetSdkVersion": 37,
+              "downloadCount": 25
             },
             {
-              "name": "MoonClicker-v0.6.0-x86.apk",
-              "id": 666579505,
-              "download": "https://github.com/kuomartin/MoonClicker/releases/download/v0.6.0/MoonClicker-v0.6.0-x86.apk",
-              "size": 27127304,
-              "sha256": "185e5a5a7f3f2e007fad39feb42a093af238d2f3a79651e430c9de1b0866ab78",
-              "versionCode": "569",
-              "versionName": "0.6.0",
+              "name": "MoonClicker-v0.6.1-x86.apk",
+              "id": 894970817,
+              "download": "https://github.com/kuomartin/MoonClicker/releases/download/v0.6.1/MoonClicker-v0.6.1-x86.apk",
+              "size": 27127484,
+              "sha256": "b36ace32a793f240e8ec88fff8f2f816f18fe8241fbd7616c4322549531012f7",
+              "versionCode": "570",
+              "versionName": "0.6.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "6502852be1ff39e0716ec9d98ed1dbac6439a03763065744f1fe9254ffa71437"
               ],
-              "downloadCount": 79
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
+                },
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                  "maxSdk": 28
+                },
+                {
+                  "name": "com.xaxaxax.moonclicker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 27,
+              "targetSdkVersion": 37,
+              "downloadCount": 4
             },
             {
-              "name": "MoonClicker-v0.6.0-x86_64.apk",
-              "id": 666579506,
-              "download": "https://github.com/kuomartin/MoonClicker/releases/download/v0.6.0/MoonClicker-v0.6.0-x86_64.apk",
-              "size": 39940641,
-              "sha256": "0c1a66745af2c6ce1e89030c2f3f6d715dd2d6467f430b80c517fd5ca4a97f8a",
-              "versionCode": "569",
-              "versionName": "0.6.0",
+              "name": "MoonClicker-v0.6.1-x86_64.apk",
+              "id": 894970819,
+              "download": "https://github.com/kuomartin/MoonClicker/releases/download/v0.6.1/MoonClicker-v0.6.1-x86_64.apk",
+              "size": 39940821,
+              "sha256": "78ba399743f8499b21009acbb573d5e62882384a2b87dc5cf9aef538ea59335b",
+              "versionCode": "570",
+              "versionName": "0.6.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "6502852be1ff39e0716ec9d98ed1dbac6439a03763065744f1fe9254ffa71437"
               ],
-              "downloadCount": 82
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
+                },
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                  "maxSdk": 28
+                },
+                {
+                  "name": "com.xaxaxax.moonclicker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 27,
+              "targetSdkVersion": 37,
+              "downloadCount": 41
             }
           ],
           "publisherMetadataMatched": false
@@ -568426,6 +568531,98 @@
       "results": {
         "deferred_incomplete_scan": 1,
         "updated": 5
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T01:31:26.986284+00:00",
+      "checked": 5,
+      "apiRequests": 9,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "not_indexed": 1,
+        "unchanged": 1,
+        "deferred_update_guard": 1,
+        "deferred_budget": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
