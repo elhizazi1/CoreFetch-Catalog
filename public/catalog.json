@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T22:01:29.781565+00:00",
+  "generatedAt": "2026-12-20T22:31:45.271582+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -60068,26 +60068,26 @@
       "name": "kiosk-satellite",
       "shortDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.",
       "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
-      "changelog": "## What's new in Kiosk Satellite 2026.12.27\r\n\r\nThe Calendar view can now show your to-do lists, and Meta Portals get faster person detection with a people count when Meta's AI logging is on. Native dashboards get icons by state, several lists on one To-do card, clean by room and more for the Vacuum card, and full screen pictures. Adaptive brightness gets a response delay, the built-in Okay Nabu and Okay Nova wake words are retrained, and mute and volume now reach the whole group of a Music Assistant speaker. This release also fixes Music Library playback with a player-filtered Music Assistant token, echo leaking into realtime conversations on 32-bit devices and several issues on native dashboards, timers, cameras and the Bluetooth proxy.\r\n\r\n### New Feature: To-do lists in the Calendar view\r\n\r\nThe to-do lists and the calendar were two separate views. **Show to-do lists** under **Settings > Calendar > To-do** adds the lists to the calendar. Mirrored in the remote admin.\r\n\r\n- **To-do button.** A **To-do** button shows in the calendar's header, at the bottom left on a phone, with the count of what is overdue or due today.\r\n- **Side panel.** On a screen 1100 wide or more the lists stand in a panel on the right of every view. The button puts them away and brings them back, and each kiosk remembers which.\r\n- **Small screens.** On a smaller screen, such as an Echo Show 5, a tablet in portrait or a phone, the button opens the lists over the calendar.\r\n- **Same lists as the To-do view.** The chips for **Today**, **Upcoming** and each list, checkboxes with **Undo**, the item editor, the add field and an arrow that opens the To-do view on the list shown.\r\n- **Lists.** Picks the lists the calendar shows, every list at first. The setting is off at first and the calendar stays as it was.\r\n\r\n### New Feature: Faster person detection and a people count on Meta Portals (#2015)\r\n\r\nThe Portal's person sensor read a heartbeat Portal OS logs every 30 seconds and the Smart Camera's framing lines, which could lag behind someone arriving or leaving and carried no count. With **Enable AI logging** on in Meta's AI service app, Portal OS also logs what its person detector sees about once a second, with the number of people in view. The person sensor now follows these records while they arrive. See [Meta Portal](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/portal.md#faster-detection-with-ai-logging).\r\n\r\n- **Faster.** An arrival registers on the next record and a departure about 3 seconds after the room empties.\r\n- **People count.** A new **People count** sensor reports the count to Home Assistant next to **Person**. Plugins get it as `people` on the `detection.presence` event.\r\n- **AI logging row.** The **Occupancy** row shows **People in view** and a new **AI logging** row under it says whether the records arrive, with an **Open** button to Meta's AI service. The option needs no root and stays on after a restart. Mirrored in the remote admin.\r\n- **Fallback.** When the records stop, the heartbeat takes over again within a few seconds.\r\n\r\n### Improvements\r\n\r\n- **Response delay and touch hold for Adaptive brightness (#2004).** Reaching for a hardware button or using the touchscreen on a device such as an Echo Show 5 shaded the bezel light sensor and dimmed the screen right away. **Settings > Screen & Audio > Adaptive brightness** now has **Response delay** from 0 to 15 seconds, 4 seconds by default. Dimming waits until a drop in light has lasted that long, so passing shadows do not dim the screen. With the device's light sensor, touching the screen or pressing a hardware button also holds dimming back for 4 seconds. Brightening still applies right away. Set **Response delay** to 0 to dim right away. Mirrored in the remote admin.\r\n- **Several lists on one To-do card on native dashboards.** **More lists** in a List or Chips card's settings adds other lists to the card, with a chip for each list showing its count of open items and a red dot when one is overdue. A tap on a chip shows that list. The key is `more_lists` in the code editor. Mirrored in the remote admin.\r\n- **Icons by state on native dashboards.** **Colors by state** is now **Colors and icons by state** on the cards that draw their entity's icon. Each entry takes an **Icon** next to its colors and the card shows the first icon whose conditions are met, so a washer can show one icon while it runs and another once it is done. Available on Tile, Button, Cover, Vacuum, Pill, Light, Statistic and Mini graph cards, a Thermostat card with **Compact style** and per entity on Entities, Glance and Badges cards. The `icon` key of a `color_rules` entry does the same in the code editor. Mirrored in the remote admin.\r\n- **Clean by room on native dashboards.** The Vacuum card, the **Vacuum commands** feature of a Tile card and a vacuum's more info now have a **Clean rooms** button for a vacuum that can clean by area. Tap the rooms mapped to the vacuum in Home Assistant in the order to clean them, then **Start cleaning**.\r\n- **Entities on the Vacuum card.** **Entities** in the Vacuum card's settings shows up to four entities under the name, such as the cleaning progress, the current room or whether the vacuum is charging. A charging sensor that is on turns the battery of the **Large** layout into a charging icon. The `entities` key does the same in the code editor. Mirrored in the remote admin.\r\n- **Full screen pictures on native dashboards.** **Tap** and **Hold** of a Picture card now have **Full screen**, which opens the picture over the whole screen with pinch and double tap to zoom. The picture of an image entity keeps updating while it is open, so a vacuum's map can be watched as the vacuum moves. Mirrored in the remote admin.\r\n- **Opaque plugin voice skins hide the dashboard (#1999).** A plugin can now mark its full screen voice skin with `OverlaySpec.opaque(true)`. The dashboard then leaves the frame under the skin during a full screen turn, as it does un",
+      "changelog": "## What's new in Kiosk Satellite 2026.12.28\r\n\r\nThis is a massive Kiosk Satellite update. You can now set up multi-user profiles and customizable roles with per-person dashboards, calendars, to-do lists, Music Assistant libraries, PINs, permissions and face or voice profile switching. Compass is now the standard navigation across the app with Quick Controls, a reworked onboarding wizard and a first-run swipe tutorial. Alarm music can keep playing after you tap Stop, the climate details dialog on native dashboards has preset, fan and swing controls, screensaver Entity widgets support negated states and plugins get shared microphone access, Music Assistant track waveforms and scrollable vector groups. This release also fixes side dock card sizing, Now Playing behavior on active screensavers and several issues across Calendar, the remote admin, plugin vector clips and WebRTC cameras.\r\n\r\n### New Feature: Multi-user profiles and customizable roles\r\n\r\nShared wall panels and bedside displays previously used one set of menus, permissions, sessions and personal entities across everyone in the home. **Settings > Users & Roles** adds local user profiles alongside a built-in **Guest** profile so each person gets their own views, accounts and permissions on the same device. Fresh installs and upgrades create a default **Admin** profile set as **Default user on this kiosk** so existing setups keep full access without extra UI badges or Home Assistant entities until you customize **Admin** or add another user. Mirrored in the remote admin. See [Users & Roles](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/users.md) and [User Customization](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/user-customization.md).\r\n\r\n- **Import from Home Assistant.** Creates user profiles from Home Assistant `person` entities, replaces an untouched initial **Admin** placeholder with the first imported person, matches existing Music Assistant and Ground Control profiles and adopts earlier Calendar and To-do `person` links.\r\n- **Per-user accounts and defaults.** Each user has a live auto-saving settings page for their display name, role, accent color, 4 to 8 digit personal PIN with **Require PIN when switching manually**, personal Home Assistant view or Native Dashboard, Home Assistant `person` link (also used for calendar and to-do avatars) with an optional personal access token, personal calendar and to-do list with **Keep personal calendar and to-do list private**, Music Assistant account with automatic personal token creation and a personal playlist picker and Ground Control recognition profile.\r\n- **Guest profile overrides.** Opening **Guest** under **Users** links to **Guest** role permissions and lets you set an optional guest **Personal dashboard**, a restricted **Home Assistant** personal access token and a dedicated non-admin **Music Assistant** user (minting its token automatically through the main admin token) or manual token so shared speakers and Music Library browsing stay separate from personal libraries.\r\n- **Customizable roles.** Built-in **Admin** (unrestricted) and **Guest** roles are paired with editable **Household** and **Restricted** roles plus custom roles. Each non-admin role has an auto-saving permissions subpage covering **Administrative access**, **Switch profiles**, **Disable Lockdown Mode**, **Quick controls**, **Gestures**, **At a Glance actions**, **Dashboards** (**Home Assistant Kiosk Mode** override and **Access other dashboards**), **Media & Music** (separate **Music Library** and **Music Assistant** toggles, **Show lists and folders** and 3-state source and speaker overrides), **Calendar & To-do** (with 3-state add, edit and delete overrides), **Alarms & Timers** (including **Create, edit and delete alarms**), **Camera Streams**, **Intercom** and **App Launcher** (all apps or per-app switches).\r\n- **Switching profiles in place.** The full-screen profile switcher shows Home Assistant `person` photos framed in each user's accent color with an inline PIN keypad and transition curtain. Open it from the Quick Controls header pill (with the theme switcher moved to the bottom left), the top-left view header shade on Music Library, Calendar, To-do, Alarms, Timers, App Launcher and Intercom, the **Switch user** gesture action, `ks://users` links, the new **Profile switcher** card on native dashboards (**Compact** and **User chips** layouts) or the active user bar at the top of **Overview** and **Users & Roles** in the remote admin. Switching updates permissions, tokens, personal dashboards, private calendars and to-do lists, allowed Compass side views and Compass swipe snapshots in place. It returns to the home dashboard only when the new role cannot access the open view.\r\n- **Face, voice and kiosk rules.** **Profile Switching on This Kiosk** covers **Default user on this kiosk**, **Allowed users on this kiosk**, **Allow manual profile switching**, **Switch back to default user**, Ground Control **Switch profile with Vision Match** (**Disabled**, **Switch automatically** or **Ask on recognition card** plus **Switch to PIN-protected profiles**) and **Switch profile with Voice Match** (plus **Unlock PIN profiles by voice**). Vision Match and Voice Match checks across Gestures, At a Glance, Kiosk Mode, Lockdown Mode, Screensaver Face Detection and Voice Match use **Users & Roles** directly. Voice commands for `\"my\"` calendar, to-do list, playlist and location use **Users & Roles** with the existing blueprints. Voice music requests play through the speaker's Music Assistant token and Realtime conversations call Home Assistant MCP tools with the speaker's or active user's personal Home Assistant token.\r\n- **Dashboards, integrations, Fleet Management and analytics.** Native dashboards have **Active user** and **Active role** visibility conditions (`active_user` and `active_role`) with **Preview as** overrides. The active profile is exposed to Home Assistant through ESPHome (**Activ",
       "package": "me.jxl.kiosk_satellite",
       "repository": "jxlarrea/kiosk-satellite",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "2026.12.27",
-      "version": "2026.12.27",
-      "versionName": "2026.12.27",
-      "publishedAt": "2026-12-19T07:02:18Z",
-      "versionCode": "408",
+      "releaseTag": "2026.12.28",
+      "version": "2026.12.28",
+      "versionName": "2026.12.28",
+      "publishedAt": "2026-12-20T21:50:52Z",
+      "versionCode": "409",
       "icon": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
       "banner": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/remote-ui/static/ks_banner_dark.svg",
-      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.27",
+      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.28",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 3286,
       "apk": {
-        "name": "kiosk-satellite-2026.12.27.apk",
-        "size": 269986852,
-        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.27/kiosk-satellite-2026.12.27.apk",
+        "name": "kiosk-satellite-2026.12.28.apk",
+        "size": 271120635,
+        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.28/kiosk-satellite-2026.12.28.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60218,7 +60218,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 312,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -60226,11 +60226,11 @@
       },
       "variants": [
         {
-          "name": "kiosk-satellite-2026.12.27.arm64-v8a.apk",
-          "size": 117650903,
-          "versionCode": "408",
-          "versionName": "2026.12.27",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.27/kiosk-satellite-2026.12.27.arm64-v8a.apk",
+          "name": "kiosk-satellite-2026.12.28.arm64-v8a.apk",
+          "size": 118096558,
+          "versionCode": "409",
+          "versionName": "2026.12.28",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.28/kiosk-satellite-2026.12.28.arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60361,18 +60361,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 4075,
+          "downloadCount": 57,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2026.12.27.armeabi-v7a.apk",
-          "size": 95789221,
-          "versionCode": "408",
-          "versionName": "2026.12.27",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.27/kiosk-satellite-2026.12.27.armeabi-v7a.apk",
+          "name": "kiosk-satellite-2026.12.28.armeabi-v7a.apk",
+          "size": 96202828,
+          "versionCode": "409",
+          "versionName": "2026.12.28",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.28/kiosk-satellite-2026.12.28.armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60503,18 +60503,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 2646,
+          "downloadCount": 36,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2026.12.27.x86_64.apk",
-          "size": 108220442,
-          "versionCode": "408",
-          "versionName": "2026.12.27",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.27/kiosk-satellite-2026.12.27.x86_64.apk",
+          "name": "kiosk-satellite-2026.12.28.x86_64.apk",
+          "size": 108601281,
+          "versionCode": "409",
+          "versionName": "2026.12.28",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.28/kiosk-satellite-2026.12.28.x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60645,7 +60645,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 65,
+          "downloadCount": 3,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -81617,24 +81617,24 @@
       "name": "NextTools",
       "shortDescription": "Privacidad 100 % local, visor PDF, claves, escáner QR y diagnóstico Android.",
       "longDescription": "NextTools es una caja de herramientas todo en uno para Android pensada para cuidar tu privacidad, diagnosticar tu teléfono y resolver tareas diarias sin anuncios, sin cuentas y funcionando 100 % sin Internet por defecto.\n\n¿Qué incluye NextTools?\n\n• Mi Equipo y Salud: estado real de batería, temperatura, memoria, procesador, pruebas rápidas de pantalla/audio/táctil y ficha completa de hardware (pantalla, cámaras, códecs, GPU y almacenamiento).\n• Escudo de Privacidad APK: revisa qué permisos y rastreadores tienen tus aplicaciones instaladas sin subir archivos a ningún servidor.\n• Limpieza y Modo Juegos: calcula el espacio y caché real por aplicación, detecta archivos duplicados en carpetas que tú elijas y reduce distracciones mientras juegas.\n• Claves y Mensajes Privados: crea contraseñas seguras, frases fáciles o PIN con auto-borrado del portapapeles en 45 segundos, y protege o abre mensajes con doble candado y segunda llave opcional.\n• Privacidad de Fotos (EXIF) y Caja PDF Local: elimina ubicación GPS, modelo de cámara, fecha y metadatos ocultos antes de compartir tus fotos o documentos PDF, con visor integrado sin publicidad.\n• Escáner y Generador QR/Barras: lectura rápida sin conexión con alertas ante enlaces sospechosos y generación de códigos QR nítidos en tu teléfono.\n• Sensores y GPS: brújula, nivel de burbuja, sonómetro en RAM (sin grabar voz), detector de metales, luxómetro, barómetro y linterna LED con modo SOS.\n• Internet y Cortafuegos Local: revisa canales Wi-Fi saturados, calidad de señal móvil, dispositivos cercanos en tu red local / Bluetooth BLE y bloquea Internet por aplicación mediante VPN 100 % local (sin servidores externos).\n\nPrivacidad por diseño:\n- Sin anuncios, sin analíticas y sin cuentas obligatorias.\n- Tu historial se guarda únicamente en tu dispositivo.\n- Al exportar o compartir reportes se ocultan por defecto GPS, Wi-Fi, IP y MAC.\n- Opcionalmente soporta Shizuku (Nivel 2) para acciones avanzadas sin Root y edición Power Root (Nivel 3) compilada aparte.\n\nSoftware libre bajo licencia GNU GPL v3.0.",
-      "changelog": "## Novedades de NextTools v2.9.7 (Compilación 36)\n\n### Correcciones y mejoras\n- **Escudo APK sin falsos positivos:** Se invirtieron las 42 firmas de rastreadores ZIP/DEX en el escáner local para que `classes.dex` no se auto-detecte al analizar el propio APK de NextTools (eliminados los 15 falsos positivos de AppsFlyer, Adjust, Meta SDK y Meta Ads SDK).\n- **Aviso flotante en el instalador verificado:** Ahora se muestra un mensaje flotante (*Snackbar*) cuando la instalación con `PackageInstaller.Session` finaliza con éxito, se cancela o reporta un error.\n- **Estado visual «Optimizada» en Monitor de Batería → Segundo plano:** Las apps que ya fueron detenidas o limitadas se atenúan visualmente, muestran una insignia verde (**Detenida**, **Limitada** u **Optimizada**) y deshabilitan el botón ya aplicado hasta realizar una nueva auditoría.\n\n### Incluye todo lo de v2.9.6\n- Instalador verificado oficial con `PackageInstaller.Session` y soporte para Split APKs (`.apk`, `.apks`, `.apkm`, `.xapk`), comparación criptográfica X.509, protección anti-downgrade y compatibilidad de ABI/SDK.\n\n### Verificación y firma\n- **Enlace fijo de descarga:** https://github.com/sthanfv/NextTools/releases/latest/download/NextTools-R8-instalable.apk\n- **Tamaño Release R8:** `2.46 MB` (`2,579,447` bytes)\n- **SHA-256 Release R8:** `B07EB278CB9E743A04B3B04362D52494F21C6F06D11DE13F3B3ED28AA61E9275`\n- **SHA-256 Debug:** `78F2B75E6B087A94E3F787EDE469B1F9D83570FB5FB57624E630DF2573877EAD`\n- **Certificado oficial (apksigner v2, RSA 4096 bits, CN=sthanfv):** `b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55`\n- **Validación dual:** Estándar (180/180 pruebas JVM, Detekt 0 incidencias, Lint limpio, Baseline Profile verificado) y Power Root (`-PenablePowerRoot=true`).\n- **Auditoría binaria DEX:** `SELF_TRACKER_HITS_IN_DEX: 0`.",
+      "changelog": "## NextTools v2.9.8 (Compilación 37)\n\n### Novedades principales\n- **Auditoría de seguridad Wi-Fi en tiempo real dentro de la app (WifiSecurityAuditDialog):** al conectarte a una red nueva, abierta o con señal débil, muestra un aviso interactivo para analizar la red o marcarla como confiable.\n- **Redes confiables con privacidad por diseño (TrustedWifiNetworksSection):** consulta y olvida huellas SHA-256 locales de redes confiables desde Ajustes de Salud sin almacenar SSID ni direcciones IP en claro.\n- **Indicador de privilegios y delegación de APK (PrivilegeStatusIndicator + ExternalApkSystemHandoffPolicy):** nuevo indicador visual del estado Shizuku/Root, transiciones NextToolsMotion refinadas y opción directa para abrir .apk/.apkm/.xapk con el instalador del sistema.\n- **Calidad y compilación:** corrección de regla Detekt MatchingDeclarationName y validación completa (\u000berifyPerformanceAndQuality, Detekt 0 incidencias, pruebas unitarias JVM, Lint y Baseline Profile).\n\n### Integridad SHA-256\n- **NextTools-v2.9.8-R8-instalable.apk** (2,595,831 bytes): `25F2873607A872375E0BCFFBDF841E12B442B7ECA6CEC4B7A8161256E04FDC41`\n- **NextTools-v2.9.8-debug.apk** (15,976,174 bytes): `A6DCE4AFD02E9FAF0D4018C25BB27E57AA31742CA00105815E8178ADC4426036`",
       "package": "com.nexttools.app",
       "repository": "sthanfv/NextTools",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.9.7",
-      "version": "2.9.7",
-      "versionName": "2.9.7",
-      "publishedAt": "2026-12-20T18:22:31Z",
-      "versionCode": "36",
-      "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v2.9.7",
+      "releaseTag": "v2.9.8",
+      "version": "2.9.8",
+      "versionName": "2.9.8",
+      "publishedAt": "2026-12-20T22:18:13Z",
+      "versionCode": "37",
+      "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v2.9.8",
       "embeddedIcon": "data:image/webp;base64,UklGRjAEAABXRUJQVlA4ICQEAACwFgCdASqAAIAAPj0cikOiIaEWTMwcIAPEsYN8cwPwIeTzPqPw5eh/I3qiT0+AB7Pf8/u6twxvTnoAdMF+0GCAewjfJ/Gax1IJPpiZysqLrq/sAJDq2g23LHWILItfQ55oPcRTKjD14pdCkjvTnygVmqsvnOzavStG8kdyIQkX5G6uoVI4apV1cmLYjzs2qwEMrtYCyDhSAx+KNEco2JtpcOE6mJeKqbBERFbjgfpRPK0O8x5MaL9eYLbhh8MwAP76XchBT522jNnY/5SrfTfsDi25AKHKqW9WA9cV4hmWIQm1zqWfACziRdLziczd8UuB6tNIgud2L5U0taaM6oScUWPZUmbd8XJnECjptDCL8TCQOxoC6b4caGJGD1aC5OWIuCmniix7V/h8MT/bxn4NXfeBhrxh5j/8Rn+FPaofUlc+EaDe22BlSaWVUOtZL9pHJf/v+paJYsLOs0uRPv6sZA0zraxyuOJUxRsWukaqaaqIfGtoGWw2Gt3SWJ1Z16aEV/hOysDt0K79xtWk8uvi7BvcjR+WLq8KXdev/2CfDKb//yNG/f/5r2/+f/+2Ex7AVcZbKiaiP0bcGp7JA86tCodDz3AJvnHDe8tMp9m5s0cbS6ZrK3wtsA9Ny9tD4N091XAQHTbCf5GM9Pv/8yg/u5v+YAR//Xv0dfS5fPpNDs37m78xn/ByZ/AFZ1VM9bO1nrMcwU6a9P24TNZYw9G0T5mcvL96sd8ncQGohvlNbFviD2sM8+o+/u16yxws9N1fiTyXXkwlOMGesVpLI77Ftmr7ph+Gb2s/75Mvpc3Lh/yr/6HJimd6n+/nt/+3/P/S6vxzvsjnOCdOnuNqyd3O5Xr+m3+8icvf/jEY4e7XynP7R/uPN2hmsQTJC360H2G3K/slr7wF6eD4JG3lJDdzP474Px0LUcazV/z7qMmGFYnKnkAYt4Bl71n96AICJB9Kj96Jvtd72YHUbawzssY8in4rnJzMuOs0no8wMl/sHo0kEaNxBAaYK1W1x2az6mG72bWOwEiwQelD0tTelZK8VrFzs86CPizf0abPThxarMusVz/WGvo9lks6oveV1RytWX4O3AcVU/ZxX31G9yz8tJNE8f14VkJAxwAhU8Kz0RQCLlF7Y51kh6kJQfR+WFQ6kYiBioUDDypioTc3g4dDid9SJfvTyXONaiiExediTXWayrBpbpBabaw2e4oTBeOf3XEf+D5oWf9zkeC1+owRJZ+0q4lgSuF5aCdemmtoaiuZeHKbL/jrGUDFF+v67bD7DbKkB+l0Jf4BaLdZzhlUc0y81P6ieZnC7SDTr+hOsT6oqxk1RZc1SWz/JJrQT0woQk+2Htlm/3ItM8JhOO8bpuUF69lqQB4lqA1HeltqV0LFtoC4IzXlHcCfu1EqR75+OAAA",
       "githubStars": 0,
       "apk": {
         "name": "NextTools-R8-instalable.apk",
-        "size": 2579447,
-        "download": "https://github.com/sthanfv/NextTools/releases/download/v2.9.7/NextTools-R8-instalable.apk",
+        "size": 2595831,
+        "download": "https://github.com/sthanfv/NextTools/releases/download/v2.9.8/NextTools-R8-instalable.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -81718,11 +81718,11 @@
       },
       "variants": [
         {
-          "name": "NextTools-v2.9.7-R8-instalable.apk",
-          "size": 2579447,
-          "versionCode": "36",
-          "versionName": "2.9.7",
-          "download": "https://github.com/sthanfv/NextTools/releases/download/v2.9.7/NextTools-v2.9.7-R8-instalable.apk",
+          "name": "NextTools-v2.9.8-R8-instalable.apk",
+          "size": 2595831,
+          "versionCode": "37",
+          "versionName": "2.9.8",
+          "download": "https://github.com/sthanfv/NextTools/releases/download/v2.9.8/NextTools-v2.9.8-R8-instalable.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
