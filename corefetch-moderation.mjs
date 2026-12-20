@@ -11,7 +11,12 @@ const assert=(ok,status,code)=>{if(!ok)throw Object.assign(new Error(code),{stat
 const epoch=()=>Date.now();
 const response=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const ghHeaders=(token)=>({Accept:'application/vnd.github+json','User-Agent':'CoreFetch-Moderation','X-GitHub-Api-Version':'2022-11-28',...(token?{Authorization:'Bearer '+token}:{})});
-const call=(fetcher,url,init={})=>fetcher(url,{...init,redirect:'error',signal:AbortSignal.timeout(10000)});
+// 'manual' works on every Workers compatibility date ('error' needs the fetch_redirect_error flag); redirects are still refused.
+const call=async(fetcher,url,init={})=>{
+  const res=await fetcher(url,{...init,redirect:'manual',signal:AbortSignal.timeout(10000)});
+  if(Number(res?.status)>=300&&Number(res?.status)<400){try{await res.body?.cancel();}catch{}throw Object.assign(new Error('redirect_refused'),{status:502,code:'upstream_redirect'});}
+  return res;
+};
 const firebaseUrl=access=>access.collection.replace(/\/banned_apps$/,'/banned_users');
 
 function granted(value){
