@@ -193253,7 +193253,7 @@
           "name": "MAA Meow",
           "shortDescription": "欢迎提交 Pull Request！无论是修复 Bug、优化体验还是实现新功能，我们都非常感谢。",
           "longDescription": "欢迎提交 Pull Request！无论是修复 Bug、优化体验还是实现新功能，我们都非常感谢。\n\n2. 创建你的分支 (`git checkout -b feat/your-feature`)\n\n3. 提交更改 (`git commit -m 'feat: 添加某某功能'`)\n\n4. 推送到远程 (`git push origin feat/your-feature`)\n\n本项目以 [AGPL-3.0](LICENSE) 许可证发布。第三方代码保留其原始许可证，详见[第三方代码声明](docs/zh-cn/develop/THIRD_PARTY_NOTICES.md)。",
-          "changelog": "## [0.30.1](https://github.com/Aliothmoon/MAA-Meow/releases/tag/v0.30.1) - 2026-12-14\n\n## 🌟 Highlight\n\n- **MaaCore 运行架构重构**：MaaCore 改由提权服务下的独立进程运行，核心异常退出时运行日志会写明退出方式，便于定位问题；资源热更新无需重启核心即可生效\n- **适配 MAA v6.23.4**：库存保持新增「活动结束前 48H 吃当周过期理智药」；理智作战的同名选项不再依附「无限吃 N 天内过期的理智药」，两者独立生效\n- **理智作战关卡排序**：拖动主关卡与备选关卡左侧把手即可调整优先级 (#389)\n- **实验室**：新增设置页集中承载待验证的实验特性，包括任务结束后关机、定时唤醒守护进程（App 被冻结或清理时兜底唤醒定时任务）、小米主屏防变暗、MagicOS/EMUI 冷唤醒防误触遮罩优化\n- **个性化与推送**：主题色支持自定义调色盘；支持 Server 酱 Max（scx-）SendKey 推送 (#390)；公招识别结果展示优化 (#398)\n- **日志与输出更稳**：部分系统（如 Android 16）拒绝外置日志或输出文件时，自动退回本地输出，不再影响启动\n\n## ⚠️ 升级须知\n\n- 覆盖升级后，之前下载的资源更新会被清除并回退为安装包内置资源，请重新检查一次资源更新\n- 理智作战的「活动结束前 48H 吃当周过期理智药」如果之前是在「无限吃 N 天内过期的理智药」关闭时勾选的（原先不生效），升级后会重置为关闭\n- 升级后不建议降级回 0.29.x\n\n\n### ✨ 新增 | Features\n- 适配 MAA v6.23.4，库存保持支持「活动结束前 48H 吃当周过期理智药」 @Aliothmoon\n- 支持理智作战关卡优先级排序 (#389) @lux-666 @Aliothmoon\n- 公招识别结果展示优化 (#398) @Blood-meow @Aliothmoon\n- 支持 Server 酱 Max（scx-）SendKey 推送 (#390) @easychen @Aliothmoon\n- 主题色支持自定义调色盘 @Aliothmoon\n- 新增实验室页，集中承载待验证的实验特性 @Aliothmoon\n- 实验室新增任务结束后关机 @Aliothmoon\n- 实验室新增定时唤醒守护进程 @Aliothmoon\n- 牛杂宽屏改为左选游戏右提示的双栏布局 @Aliothmoon\n- ColorOS 权限监控提醒支持不再提醒，且只在静音场景触发 @Aliothmoon\n- 自定义包名仅允许韩服商店版 @Aliothmoon\n- MaaCore 改由提权服务下的独立 worker 进程运行，资源热更新在进程内重载 @Aliothmoon\n- 核心异常退出时归因到具体退出方式，并写入运行日志与遥测 @Aliothmoon\n\n\n### 🐛 修复 | Bug Fixes\n- 修复 MuMu 等 x86_64 模拟器闪退的问题 @Aliothmoon\n- 理智作战「活动结束前 48H」与临期药开关独立生效，吃临期药日志按当前任务显示天数（含库存保持） @Aliothmoon\n- 理智不足跳过判定支持带 -Hard / -Normal 难度后缀的关卡 @Aliothmoon\n- 修复 Android 14+ InputVerifier 指针卡死与按键显式设屏 @Aliothmoon\n- 修复首次使用指引按钮点击无反应 (#394) @Aliothmoon\n- 修复部分场景下定时任务误报锁屏跳过 @Aliothmoon\n- 修复授权卡死与配置导入导出崩溃 @Aliothmoon\n- 外置日志或输出文件被系统拒收时退回本地输出，不再影响启动 @Aliothmoon\n- 实验室新增小米机型主屏防变暗，避免后台任务掉入 POLICY_DIM 后点击失效 @Aliothmoon\n- 实验室新增 MagicOS/EMUI 冷唤醒时压制防误触遮罩 @Aliothmoon\n- 启动途中主动断开服务统一回到待机，不再误报为资源加载失败 @Aliothmoon\n- worker 启动失败带回原因，环境不支持时不再重试；启动超时补充阶段追踪 @Aliothmoon\n- 提权进程连接中死亡不再干等超时，连上即退时不再无限重连 @Aliothmoon\n- 屏保关闭前复位亮度并等待窗口分离后再熄屏 @Aliothmoon\n- 修复多行说明的换行显示成空格、理智作战过期天数输入框文字被裁切 @Aliothmoon\n- 作业搜索网络失败提示优化 @Aliothmoon\n- 已读公告手动打开无需等待 @Aliothmoon\n- 无障碍服务去掉 feedbackHaptic @Aliothmoon\n\n\n### ⚡ 优化 | Performance\n- 调试产物同步与日志镜像减少 IO，空闲时不读文件 @Aliothmoon\n\n---\n\n<!-- downloads:start -->\n\n<details>\n<summary>下载哪个包？</summary>\n\n| 安装包 | 适用设备 |\n| --- | --- |\n| `MaaMeow-v0.30.1-universal.apk` | 通用版，手机、平板、模拟器都能装，不确定选哪个就下这个 |\n| `MaaMeow-v0.30.1-arm64-v8a.apk` | 手机 / 平板 |\n| `MaaMeow-v0.30.1-x64.apk` | 仅 x86_64 模拟器（Windows 上的蓝叠 / MuMu / 雷电等），手机无法安装 |\n| `MaaMeow-v0.30.1-z-arm64-v8a-emu-compat.apk` | arm64 模拟器兼容包：Mac 上的蓝叠 Air、MuMu Pro Mac 等装通用版后启动任务即闪退时改用 |\n\n兼容包功能与 arm64-v8a 一致，只是关掉了 OpenCV 的 SVE2 指令分派。装了通用版闪退的模拟器用户请直接换这个包，不要再试通用版\n\n</details>\n\n<!-- downloads:end -->\n\n[已有 Mirror酱 CDK？前往 Mirror酱 高速下载](https://mirrorchyan.com/zh/projects?rid=MAA&os=android&source=maagh-release)",
+          "changelog": "## [0.30.2](https://github.com/Aliothmoon/MAA-Meow/releases/tag/v0.30.2) - 2026-12-18\r\n\r\n## 🌟 Highlight\r\n\r\n- **性能优化**：随 MAA v6.23.5 更新依赖，图像识别（OpenCV）与模型推理（ONNX Runtime）库在 Android 上恢复优化编译 库体积分别缩小约 45% / 60%；截图帧的 RGBA→BGR 颜色转换改用 NEON / SSSE3 向量化。通用版安装包从 230 MB 降到 219 MB\r\n- **适配 MAA v6.23.5**：支持繁中服「泡影蒼霆」TD-6~8；复刻 SS 活动可手动输入 `SSReopen-XX`（如 `SSReopen-IC`）一次刷完全部普通关\r\n- **邮件通知改版**：同步上游新邮件模板，按完成 / 出错显示状态标签，附带日志按级别着色；任务出错类推送也附带运行日志\r\n- **服务器设置修复**：取消勾选「开始唤醒」后不再回退国服，界面、资源加载与任务启动都按「开始唤醒」中选择的服务器\r\n- **稳定性**：修复 MaaCore 连接回调丢失与新旧会话回调串扰；规避部分 4.14 / 4.19 内核设备上 worker 启动卡死\r\n\r\n### ✨ 新增 | Features\r\n- 同步 MAA v6.23.5 WpfGui 邮件通知 @Aliothmoon\r\n- 补充启动与停止遥测并改进 Shizuku 掉线提示 @Aliothmoon\r\n- 补充 VFS 只读层错误与 ONNX 模型读取/映射一致性诊断 @Aliothmoon\r\n- 细分锁屏跳过遥测中的防误触与熄屏原因 @Aliothmoon\r\n\r\n\r\n### 🐛 修复 | Bug Fixes\r\n- 外推通知调整 @Aliothmoon\r\n- 服务器不再随开始唤醒勾选回退国服 @Aliothmoon\r\n- 定时解锁冷唤醒手势加长等待并补充失败诊断 @Aliothmoon\r\n- 作业文件改为原子写并合并外置回退逻辑 @Aliothmoon\r\n- worker 改为逐个关闭多余 fd & 规避 4.14/4.19 定制内核 close_range 死循环 @Aliothmoon\r\n- 作业落盘支持外置不可写时回退内部目录并捕获保存异常 @Aliothmoon\r\n- 冒烟测试不再写死 MaaCore 版本号 @Aliothmoon\r\n- 启动途中被停止时不再继续 Start，回调清空改为 CAS @Aliothmoon\r\n- 将定时巡检任务的 Koin 依赖解析移入 IO 协程以消除后台 ANR @Aliothmoon\r\n- 修复 MaaCore 连接回调丢失、空闲竞态与新旧会话回调隔离 @Aliothmoon\r\n\r\n\r\n### ⚡ 优化 | Performance\r\n- 整点向量化 @Aliothmoon\r\n\r\n---\r\n\r\n<!-- downloads:start -->\r\n\r\n<details>\r\n<summary>下载哪个包？</summary>\r\n\r\n| 安装包 | 适用设备 |\r\n| --- | --- |\r\n| `MaaMeow-v0.30.2-universal.apk` | 通用版，手机、平板、模拟器都能装，不确定选哪个就下这个 |\r\n| `MaaMeow-v0.30.2-arm64-v8a.apk` | 手机 / 平板 |\r\n| `MaaMeow-v0.30.2-x64.apk` | 仅 x86_64 模拟器（Windows 上的蓝叠 / MuMu / 雷电等），手机无法安装 |\r\n| `MaaMeow-v0.30.2-z-arm64-v8a-emu-compat.apk` | arm64 模拟器兼容包：Mac 上的蓝叠 Air、MuMu Pro Mac 等装通用版后启动任务即闪退时改用 |\r\n\r\n兼容包功能与 arm64-v8a 一致，只是关掉了 OpenCV 的 SVE2 指令分派。装了通用版闪退的模拟器用户请直接换这个包，不要再试通用版\r\n\r\n</details>\r\n\r\n<!-- downloads:end -->\r\n\r\n[已有 Mirror酱 CDK？前往 Mirror酱 高速下载](https://mirrorchyan.com/zh/projects?rid=MAA&os=android&source=maagh-release)",
           "icon": "https://raw.githubusercontent.com/Aliothmoon/MAA-Meow/a1491e1571498748b9858b9e9f514c96898d2a8a/app/src/main/res/drawable-nodpi/ic_maa_logo.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -193292,18 +193292,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.30.1",
-          "version": "0.30.1",
-          "versionName": "0.30.1",
-          "versionCode": "1201",
-          "releaseUrl": "https://github.com/Aliothmoon/MAA-Meow/releases/tag/v0.30.1",
-          "publishedAt": "2026-12-14T02:59:39Z",
+          "releaseTag": "v0.30.2",
+          "version": "0.30.2",
+          "versionName": "0.30.2",
+          "versionCode": "1217",
+          "releaseUrl": "https://github.com/Aliothmoon/MAA-Meow/releases/tag/v0.30.2",
+          "publishedAt": "2026-12-18T17:30:49Z",
           "apk": {
-            "name": "MaaMeow-v0.30.1-universal.apk",
-            "id": 877535566,
-            "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.1/MaaMeow-v0.30.1-universal.apk",
-            "size": 241771835,
-            "sha256": "c2cd2971c8c7d545b3b7a39f8972f6793383e04cbcdac77f717a6da79fc99062",
+            "name": "MaaMeow-v0.30.2-universal.apk",
+            "id": 902220763,
+            "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.2/MaaMeow-v0.30.2-universal.apk",
+            "size": 229672900,
+            "sha256": "d877c748b0111cacf0e97ab9c600edde5c5fcad0adca8fe6ff2023651686d52c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "09bf3f06e609e6a90a03213d688ae30f5ed17b57a1a28de31d502241b49b1ebe"
@@ -193372,17 +193372,17 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 20122
+            "downloadCount": 10695
           },
           "variants": [
             {
-              "name": "MaaMeow-v0.30.1-arm64-v8a.apk",
-              "id": 877535564,
-              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.1/MaaMeow-v0.30.1-arm64-v8a.apk",
-              "size": 213662958,
-              "sha256": "dad52c40f69f8244767f38a373b7215cbb8976a1849ebdaa29ab3210dd686ff4",
-              "versionCode": "1201",
-              "versionName": "0.30.1",
+              "name": "MaaMeow-v0.30.2-arm64-v8a.apk",
+              "id": 902220762,
+              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.2/MaaMeow-v0.30.2-arm64-v8a.apk",
+              "size": 207181407,
+              "sha256": "9503a33fc7aea83f0e80e403fb40686de933e1f002d693804db45cc2b6005237",
+              "versionCode": "1217",
+              "versionName": "0.30.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "09bf3f06e609e6a90a03213d688ae30f5ed17b57a1a28de31d502241b49b1ebe"
@@ -193451,16 +193451,16 @@
               ],
               "minSdkVersion": 28,
               "targetSdkVersion": 36,
-              "downloadCount": 1032
+              "downloadCount": 802
             },
             {
-              "name": "MaaMeow-v0.30.1-x64.apk",
-              "id": 877535568,
-              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.1/MaaMeow-v0.30.1-x64.apk",
-              "size": 215651437,
-              "sha256": "05953b06123ed800dbc8734d73e1aef65c07f74d1bfedfbd50ad3d169bf4a742",
-              "versionCode": "1201",
-              "versionName": "0.30.1",
+              "name": "MaaMeow-v0.30.2-x64.apk",
+              "id": 902220757,
+              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.2/MaaMeow-v0.30.2-x64.apk",
+              "size": 210161410,
+              "sha256": "aae033c409b914e447f2365828474416343d076a2ec853714861efa17a0df324",
+              "versionCode": "1217",
+              "versionName": "0.30.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "09bf3f06e609e6a90a03213d688ae30f5ed17b57a1a28de31d502241b49b1ebe"
@@ -193529,16 +193529,16 @@
               ],
               "minSdkVersion": 28,
               "targetSdkVersion": 36,
-              "downloadCount": 62
+              "downloadCount": 46
             },
             {
-              "name": "MaaMeow-v0.30.1-z-arm64-v8a-emu-compat.apk",
-              "id": 877535563,
-              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.1/MaaMeow-v0.30.1-z-arm64-v8a-emu-compat.apk",
-              "size": 213662958,
-              "sha256": "ab48a7764d6f002cd99381290e0e6a36bfc070fcee9a0f4064f4ea3da9bc2b40",
-              "versionCode": "1201",
-              "versionName": "0.30.1",
+              "name": "MaaMeow-v0.30.2-z-arm64-v8a-emu-compat.apk",
+              "id": 902220754,
+              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.2/MaaMeow-v0.30.2-z-arm64-v8a-emu-compat.apk",
+              "size": 207181407,
+              "sha256": "35ad5009190b04db769e01381a2cbb7534ee28e34f5717ba573887e45941841b",
+              "versionCode": "1217",
+              "versionName": "0.30.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "09bf3f06e609e6a90a03213d688ae30f5ed17b57a1a28de31d502241b49b1ebe"
@@ -193607,7 +193607,7 @@
               ],
               "minSdkVersion": 28,
               "targetSdkVersion": 36,
-              "downloadCount": 22
+              "downloadCount": 36
             }
           ],
           "publisherMetadataMatched": false
@@ -278850,7 +278850,7 @@
           "name": "SunDocument",
           "shortDescription": "仿 MT 管理器的 Android **双栏**文件管理器，Kotlin + Jetpack Compose 编写。",
           "longDescription": "仿 MT 管理器的 Android **双栏**文件管理器，Kotlin + Jetpack Compose 编写。\n\n打开方式、过滤、批量重命名、压缩包内编辑、文件对比、十六进制编辑与 APK 逆向面板按 [MT 用户手册](https://mt.cc/guide/) 的功能与手势逐项对齐。\n\n由 **GitHub Actions 自动编译并使用固定密钥签名**，内置基于 **GitHub Release** 的应用内更新：\n\nClassLoader.loadClass(\"androidx.compose.ui.platform.AndroidCompositionLocals_androidKt\")\n\n.getMethod(\"getLocalLifecycleOwner\").invoke(null)\n\n2.7.0 打开 R8 后，这个**只被反射调用、源码里没有任何直接引用**的类被整体改名，查找抛 `ClassNotFoundException`，于是退回一个没人 `provide` 的空 `staticCompositionLocalOf`；首帧 `collectAsStateWithLifecycle` 读它即抛 `IllegalStateException: CompositionLocal LocalLifecycleOwner not present`，表现为点开图标立刻闪退。\n\n┌────────────────────────────────────────────────────────────┐\n\n│ ☰  /storage/emulated/0/Download                        ⋮  │  顶栏：聚焦栏的完整路径\n\n│    12 文件夹 · 34 文件 · 36.24G/128G                        │  一行纯文字，不挂图标\n\n├───────────────────────────┬────────────────────────────────┤\n\n│ ████████████████████████ │   ░░░░░░░░░░░░░░░░░░░░░░░░░  │  聚焦栏整片底色加深\n\n│ 📁 ..                     │ 📁 ..                          │  与普通行同构的上级行",
-          "changelog": "## SunDocument 2.7.4\n\nAndroid 双栏文件管理器，由 GitHub Actions 自动编译、使用固定密钥签名。\n\n- 版本号：`v2.7.4`\n- 版本代码：`77`\n- 构建提交：`2ada2824b3ea948f348ce92d9c72a33ac3b19195`\n\n应用内「检查更新」会读取本 Release，支持多线路加速下载、进度显示与下载完成后自动调起系统安装程序。",
+          "changelog": "## SunDocument 2.8.0\n\nAndroid 双栏文件管理器，由 GitHub Actions 自动编译、使用固定密钥签名。\n\n- 版本号：`v2.8.0`\n- 版本代码：`78`\n- 构建提交：`affe1132027e432ac8e96e3080b1755eb439dd51`\n\n应用内「检查更新」会读取本 Release，支持多线路加速下载、进度显示与下载完成后自动调起系统安装程序。",
           "icon": "https://raw.githubusercontent.com/suibian-sun/SunDocument/2ada2824b3ea948f348ce92d9c72a33ac3b19195/app/src/main/assets/icons/favicon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -278886,23 +278886,22 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRmoFAABXRUJQVlA4IF4FAACwIQCdASqwALAAPj0ejUSiIaEROc0AIAPEsbdwHsQHFCuGKETZ2iuV/2/+8aidwHURoWyf9AH2Z+9p56PqAf0//Hekd7KvoAeWj7Nf7mZRheWgTt7wiltnluh9/VYiws4/////8DwK/3R78t0X4Z5jpnzMhS+Mo7f6qbIPLabZ/70o71A1WYpnbxdoj1F9b8jMcgc9lOS6hKXBbu1kifOEbI/aV60aO0ADVc1+UqlDnuN/aV60aGjic3Tc2Pv6GOq3Qld/7fuBAmB9JLBuE/fwUHZjSEm4pgrK+d9e73ZBgjwjTzTFbqtuOEB2Gpd6bo9SEwke7o2PwbNh/lNJlJ6jwlv/////4f//fAX9xU2Pzv//////WAD+9yaGPFNKsmf/npn0T626ApwIlV4+3fcc5od7yt3OSr1/hmSTgPXjQyf6AaWNecGtFBj3KA+fiR1id/2EvxqNkRuLwFNOa/C5MsUeNZxTuqTVmodyDnKX/1N4VDa5JmOpjBhv0ePRb4n95O/9jtZ0dKcG8cHU2z7nOpzR9Y3myCPhHR0bVdnoGaAbo5IJDQnw5kqqIEQPbwfvXyEfOvghb2L4Z47zlysxWnc8kU9n3Vsl73eu/23Q1tNlhPn8DEZbamCZ6i2afSgoAxBCKNt0oF6gD5B0uXW5msgvuCA2xW1oo7n2HrN8sqg6sYqi9XTaGdoNolR7XSirF9rpt6HrZTIJ8fBFa51SvL1K8Hh0TLDDcbeYZZLL3fIHuOf6L5OjLMC3fGXUvNUHN28r8OzN7YYeKl86foisdg8Bodwt4ZiTNhakALPQHxuP0eIbAYuT+YdXtN/psyhQwdDdoD45TKnsQ2OCtYxM0n22A7EgHApdF8r78YPu4YVI6PKoi11MXNOsvdhMBhvwyjTUA60ty94tiGyTggit6Xc6b1pts4OBOjOn01fT0GNzb/pq1KyNEdIWyTjCIYsBsqC/WEeYJcx2GxFhcakZnraFEV6Xs3mwsgZf9+AMi+eypNqZpu1hYR5H6CANnwjl3rnfxUBf8znbrxvIEPHpfkdKfQ4Vmdb/lmUUHkvi/hnxr3K0oMCpYO5+rpdM5l6SuihQegAAAAAAAj/33+pMD0L6HVD/YvU7bE/7F6mIee5mO99NBQh94R2BUoUxpJmMEeCoUUF8oMlE5kxnbXiXNOJpewi/q4r7OIuDTWX8bVLot4soOMgHmdXNMtw/fdNRWjP1nBgHHSAqViiSut/id9+77pTahcGZIapZhn+AwCAYx1PH6ZPCmkChHdwmLj/26VO9uV8Nm6zArsbF4bDE6Fsb9ndvbeZEHWYACyzfuvq4Vwv+Yfkje4DpQmMDCaf+8ULkhmtk2DcQvwHzbagxJ7rcn23Uimsjiz89KLf6mhuQR/4cGjUIa2bhBTWPjNr4+EkdpFuZslzPMHZ3fQvwuUrIYHOcUM6ddvRMgT3on9xFpcfRgkQ/P6ZuaYarcuucfJkvbbG1DzUwyUWXm3HWTEM7sSKmFFOw+uYAl1zlZGiIxuphJhtEub3ws4BPC9fQXq4HXr2WKEgUP8lzLhatflerHmuq5JALzGTj34Qw6eq86d1MsuPUZZ7/PeyAbMjgAY4/q5JR8fX6NXSpgSiAf552OBEasmATkBvSEhgzen9NdIuoJS1Nv0iOXV71mZRdhsV1/Yr0L13zvRlbUY7gRvUJCIoy+8FbEt1IIIem2+1cQVUS9tH44VN+5G1eLYvqdphfXFdEDCYWGBLiv8IzjAdgbx8xIDH9za4qQ47ECSYis6+UQd6KMaYkU9L9av46IqPbIz87IQ0Bd2T78G/fKvQhdX2Z4knwTsbWwAA=",
-          "releaseTag": "v2.7.4",
-          "version": "2.7.4",
-          "versionName": "2.7.4",
-          "versionCode": "77",
-          "releaseUrl": "https://github.com/suibian-sun/SunDocument/releases/tag/v2.7.4",
-          "publishedAt": "2026-12-05T12:04:05Z",
+          "releaseTag": "v2.8.0",
+          "version": "2.8.0",
+          "versionName": "2.8.0",
+          "versionCode": "78",
+          "releaseUrl": "https://github.com/suibian-sun/SunDocument/releases/tag/v2.8.0",
+          "publishedAt": "2026-12-18T09:13:34Z",
           "apk": {
-            "name": "SunDocument-2.7.4.apk",
-            "id": 836529665,
-            "download": "https://github.com/suibian-sun/SunDocument/releases/download/v2.7.4/SunDocument-2.7.4.apk",
-            "size": 8265839,
-            "sha256": "eb067bba83d0997255c0007d6db95564e465d60043f4e074f8cd05b72e200de5",
+            "name": "SunDocument-2.8.0.apk",
+            "id": 900290688,
+            "download": "https://github.com/suibian-sun/SunDocument/releases/download/v2.8.0/SunDocument-2.8.0.apk",
+            "size": 8286195,
+            "sha256": "cedd7385e1f30c73f557b054a7d042d024e701385d1ff5e187abb015df95cc9a",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "535359416f5dff1186d0ef3ec289b5d4a9e8e7ae4c7e05ab5af7e183df4fdfd7"
             ],
-            "downloadCount": 28,
             "manifestPermissions": [
               {
                 "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -278944,7 +278943,8 @@
               }
             ],
             "minSdkVersion": 26,
-            "targetSdkVersion": 34
+            "targetSdkVersion": 34,
+            "downloadCount": 11
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -316533,8 +316533,8 @@
         {
           "name": "RFTV Launcher",
           "shortDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.",
-          "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe intended Home composition is now shipped in v0.9.5: five layered photographic scenes place the large glass clock **between a background image and a transparent foreground cut-out**. The existing 20-photo day/night wallpaper catalogue remains available as a separate mode.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens an app grid over a full-screen blurred backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Clock position must drift slowly to reduce burn-in. Any remote key must dismiss the manual and system screensaver paths where the platform delivers key events.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.5 uses versionCode 17. Its signed APK is 9,837,340 bytes with SHA-256 `be224eaf0d1a916b9a2b37ee09cf2c016ce807e2816d3b1f567fded1eca9304a`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
-          "changelog": "## What's Changed\n* Fix stable Release publisher trigger on main by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/44\n* Docs: record stable v0.9.5 and physical acceptance by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/45\n* Fix Home glass backdrop bitmap lifecycle race by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/46\n* Refine Home Dock Liquid Glass presentation by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/47\n* Adapt Home glass clock contrast to photo wallpapers by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/48\n* Improve TV readability and responsive Settings geometry by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/49\n* Refine Liquid Glass translucency and backdrop color by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/50\n* Prepare stable RFTV v0.9.6 design polish release by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/51\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.5...v0.9.6",
+          "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe intended Home composition is now shipped in v0.9.6: five layered photographic scenes place the large glass clock **between a background image and a transparent foreground cut-out**. The existing 20-photo day/night wallpaper catalogue remains available as a separate mode.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens an app grid over a full-screen blurred backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Clock position must drift slowly to reduce burn-in. Any remote key must dismiss the manual and system screensaver paths where the platform delivers key events.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.6 uses versionCode 18. Its signed APK is 9,809,588 bytes with SHA-256 `b15550f814e381cf9776f0c134afb79691ef85bb909f1a32104350e7dd1ffb78`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
+          "changelog": "## What's Changed\n* ui: compact Dock, adaptive catalog and Control Center glyphs by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/77\n* feat: full-screen weather forecast by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/78\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.11...v0.9.12",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -316568,18 +316568,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v0.9.6",
-          "version": "0.9.6",
-          "versionName": "0.9.6",
-          "versionCode": "18",
-          "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.6",
-          "publishedAt": "2026-12-17T06:49:20Z",
+          "releaseTag": "v0.9.12",
+          "version": "0.9.12",
+          "versionName": "0.9.12",
+          "versionCode": "24",
+          "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.12",
+          "publishedAt": "2026-12-18T13:11:31Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 894453991,
-            "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.6/app-release.apk",
-            "size": 9809588,
-            "sha256": "b15550f814e381cf9776f0c134afb79691ef85bb909f1a32104350e7dd1ffb78",
+            "id": 901173386,
+            "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.12/app-release.apk",
+            "size": 9689327,
+            "sha256": "4658f6f122a64a5835cb24d4ffab4f8ba4f39e3297ae69ec439e93b2ce3e408f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "22b4f71da5f543e933780f05f8573783ad4718036b5bfc1b36fe258695e30917"
@@ -316603,7 +316603,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 28,
-            "downloadCount": 1
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -337512,8 +337512,8 @@
         {
           "name": "深蓝L06工具箱",
           "shortDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装",
-          "longDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装\n\n深蓝L06工具箱（包名 `dev.deepal.toolbox`）是专为**深蓝 L06（WUTONG C518）车机**打造的原生 Android 工具箱，使用 Kotlin 与 Material 3 开发，运行轻量、界面贴合车机横屏大屏。\n\n表中「可用」列为 **2.0.6 正式版**已发布的能力。仍在使用 1.4.0 的用户需先升级，才能使用标有「2.0 新增」的模块（见 [CHANGELOG](CHANGELOG.md)）。\n\n在**手机竖屏**打开工具箱，会自动进入「手机伴侣」形态；横屏、宽屏与车机形态仍保留原来的六个工具界面。手机变成车机的遥控器：连上同一网络的车机后，装应用、传文件、截屏、管应用都在手机上完成，**车机不需要预装工具箱**。\n\n点击右上角 `i` 图标进入「更多」，打开默认关闭的「车机界面预览」，点进任一示例试用。旋转手机会保留当前页面和示例设置。从子页返回会回到预览首页，再返回或点「退出预览」会清空示例并回到「更多」（按返回回到进入前的主标签）。预览只使用示例数据，不会读取你的安装包、安装应用或更改车机设置。\n\n1. 手机与车机连到**同一 Wi-Fi**，或让车机连接手机的个人热点。\n\n2. 车机侧开启调试授权：首次连接请在 **60 秒内**到车机屏幕点「允许调试」，建议勾选「一律允许」。\n\n3. 车机不需要预装工具箱；手机端工具箱会读取自身安装包，直接推送到车机。\n\n1. 前往 [Releases](https://github.com/yukiryo/deepal-toolbox/releases) 下载对应版本的 `deepal-l06-toolbox-X.Y.Z.apk`。\n\n2. 车机处于 **P 档、车辆静止** 状态下安装（首次需允许「安装未知来源应用」）。\n\n3. 打开工具箱，按首次引导完成执行方式与权限检查（媒体增强相关功能会申请通知使用权，氛围灯律动需录音权限用于混音采集）。\n\n1. **让它能干活**：安装并授权 Shizuku（2.0 系列也可在「关于」切换到本机 ADB）。",
-          "changelog": "### 修复\n\n- 修复手机伴侣搜索局域网车机时，若系统未在网卡默认地址中带出链路本地 IPv6（`fe80::`）或仅上报 `/128` 地址，可能导致同网段 IPv6 设备被过滤遗漏的问题；现自动补齐同网卡链路本地地址，并仅采信系统直连单播路由前缀，不再误改已有前缀或凭空猜测网段。\n- 修复搜索结果先合并后校验网络归属，导致单个未过归属校验的全局 IPv6 连带过滤掉同一设备合法 `fe80::` 候选地址的问题；现改为先按网络归属过滤再按设备合并。\n- 恢复并完善局域网设备搜索的脱敏诊断事件落盘：补充记录本机 IPv6 能力、ICMPv6 / 组播 / 邻居表各通道状态与过滤前后 IPv4 / IPv6 设备数，将系统邻居表读取移至组播探测之后补读，并区分部分通道失败与取消状态，同时保持界面搜索单次计数且绝不写入真实 IP、网卡名或凭据。\n\n下载后可对照附件 `SHA256.txt` 校验文件完整性。",
+          "longDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装\n\n深蓝L06工具箱（包名 `dev.deepal.toolbox`）是专为**深蓝 L06（WUTONG C518）车机**打造的原生 Android 工具箱，使用 Kotlin 与 Material 3 开发，运行轻量、界面贴合车机横屏大屏。\n\n表中「可用」列为 **2.3.0 正式版**已发布的能力。仍在使用 1.4.0 的用户需先升级，才能使用标有「2.0 新增」的模块（见 [CHANGELOG](CHANGELOG.md)）。\n\n在**手机竖屏**打开工具箱，会自动进入「手机伴侣」形态；横屏、宽屏与车机形态仍保留原来的六个工具界面。手机变成车机的遥控器：连上同一网络的车机后，装应用、传文件、截屏、管应用都在手机上完成，**车机不需要预装工具箱**。底部是「连接 / 安装 / 工具」三项悬浮胶囊导航，右上角 `i` 图标进入独立「更多」页。\n\n更多：右上角 i 进入；车机界面预览、按真实速度测速下载节点、更新与 GitHub 令牌\n\n点击右上角 `i` 图标进入「更多」，打开默认关闭的「车机界面预览」，点进任一示例试用。旋转手机会保留当前页面和示例设置。从子页返回会回到预览首页，再返回或点「退出预览」会清空示例并回到「更多」（按返回回到进入前的主标签）。预览只使用示例数据，不会读取你的安装包、安装应用或更改车机设置。\n\n1. 手机与车机连到**同一 Wi-Fi**，或让车机连接手机的个人热点。\n\n2. 车机侧开启调试授权：首次连接请在 **60 秒内**到车机屏幕点「允许调试」，建议勾选「一律允许」。\n\n3. 车机不需要预装工具箱；手机端工具箱会读取自身安装包，直接推送到车机。\n\n1. 前往 [Releases](https://github.com/yukiryo/deepal-toolbox/releases) 下载对应版本的 `deepal-l06-toolbox-X.Y.Z.apk`。\n\n2. 车机处于 **P 档、车辆静止** 状态下安装（首次需允许「安装未知来源应用」）。\n\n3. 打开工具箱，按首次引导完成执行方式与权限检查（媒体增强相关功能会申请通知使用权，氛围灯律动需录音权限用于混音采集）。",
+          "changelog": "### 新增\n\n- 检查更新新增「更新清单（update.json）」主通道与 Releases Atom 备用通道：优先读取随正式版 Release 发布的 `update.json`（含版本、更新说明、APK 名称/大小/SHA256 与下载地址），不再依赖 `api.github.com` 的匿名 60 次/小时限流；Atom 备用通道不需要 API 配额；GitHub API 降为最后兜底，支持 ETag 条件请求缓存与已填 Token 加速。\n- 下载加速节点列表支持在线更新：App 读取随 Release 发布的 `proxy-nodes.json`（缓存 24 小时，点击测速前自动刷新），解析时只接受 `https://` 前缀并过滤无效或保留条目，拉取失败沿用缓存或内置节点，自定义代理入口保留。\n- 更新面板测速改为真实下载测速：每个候选节点（含直连 raw）使用最新 APK 的真实下载地址，限时 4 秒、最多读取 512KB，计算实际下载速度与首字节延迟；面板按速度排序并显示「速度 · 延迟」，直连 raw 不再测 `api.github.com`。\n\n### 变更\n\n- 下载过程中新增慢速节点自动切换：开始出数据后连续下载满 3 秒平均低于 50KB/s，或满 15 秒仍未下到 1MB，即判定该节点过慢并自动切换下一候选节点，已下部分丢弃重下；文件长度、SHA256 与工具箱包名校验保持不变。\n- 更新下载提示文案与诊断日志同步调整：新增每个通道（更新清单 / Atom 备用 / GitHub API）的成败原因、在线节点列表刷新结果、测速速度与延迟、每个节点过慢或失败原因；全部下载节点失败时提示区分「失败或速度过慢」。\n\n### 修复\n\n- 修复自动测速只比较首字节延迟导致「直连 raw 延迟最低但下载很慢」的节点被排到第一位的问题：实测吞吐量成为排序主键，延迟仅作次要排序与展示；旧测速缓存缺少速度字段时仍可兼容降级为按延迟排序。\n- 修复内置节点列表中已失效节点（ghproxy.net、mirror.ghproxy.com、gh.ddlc.top、ghps.cc）被优先尝试的问题：按实际下载链路实测更新默认节点，并移除失效条目。\n\n完整文件校验值见本版本附件 SHA256.txt。",
           "icon": "https://raw.githubusercontent.com/yukiryo/deepal-toolbox/cab5d9dfab8ce6817144a9dfabbb55a47275de38/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -337556,18 +337556,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjIQAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSMgHAAAB8EbbtmlJ+v/Ntfc5N21G8mn5lG3btm3broqsLNs2omzbtm3bdc/ZmC/OvhE3b0asVi8jYgLQ8tJU07LSVHTPIsZYazNrBN2uGFs1RqS7MDbL0HVT6ztgyLDkiLZxEydNP0MLTj9p4tjRI4YlBw/oUzOpzkqeWZnWTJZnqA4cO/MCSyy/2trb7nHY5Pb29vYTzrr4mlvvurP6wJMvvvnRV1+34JcfvvHC4/ffmbzl6gvPPK69esjuW6+96nKLzzdjW39U89zKNCNZDQAGz7Hqjid0PPrez47dePnjWw9eNXmrFWbuBwA1K9OCqRlg8DK7nnTHOwWT0RX1elGUadfYex9a1nvvGpYNi6JeL3xk8o/Xbjp26wV7ATY3rWZzwKx+6kNfs1oUzvkQI7vtGIN3ZVGy+tFdxy4FIDetZCwwa/tjP5AMhfORPWbwriDJL+/brw3IpGUEWOu2T0l6FyJ73BicJ937VywFSKtg2Rf+IOkje+zgSf7ywOxoRQGGXfwvGQN79hhI/nFM76knImt/S8ZIBUaSby4KkakiyI8mI9UY+ee2IjIVRGqn0UcqMpB7i5WmiTUns4xUZfBxb1hpklgcxpLaDN5tBSvNMdiRZVQHg/9leTQJS/0dIhUa+Mkk0xTp9wEjVRp4L6QJgrMZqdTA7SFdMlj4n0i9fjsS0pUMD1K15yHrgsFSvzPqJfK70SKdy3A9dRuPQ9YpK7N+xaCZwLf7G+lMjpNDjJqJ8a+dkHfCmIHP01O1nrdKJo0yrPUzo3LiezPCNqrhJHrqNrK+q9QaiOl/T3TKoedFyCSVYd4PGPTz5GiYVI5NHaN2Ar9ZBlmqhiNYULsxxB2QJwT2SpbqYcFjGxhMfIpOPyWv7w2pWCz8NYN+HJ+dBFPJsU4IUT+B3ywCW8mwG+tUcAjrIgMgguNYaqjO7ZFX0OcKOh0dBhHAoO0heg2VvCBHYoY3dOR4y1AYwGLOLxg05Pno2NRCf2jptelTSzFEDQV+PmdqRTol/bIgbGVVFtRw5D+LVjKszbqOQliyYrCJlhyXTW3DQkV0XDG1s5YKroIMAPbUUp1rpA7Q09qwEOBQPW2QmsxSS5vBQGCO09NWCXuylgpun6idqaddIBD0OldPeyT6XKSnfRL9LqPT0gEABAOu0tPBgAgGdujpsMTgG7RU8sjULXqanBh6h56Olcqwu/V0vKkMv49eSyfayogH9XRKVhn1iJ5Ozyttj+vpzFriST2dnXpGT+f2rox9Tk/nJca9oKcL+iRe0pLjRYnxr+jp4r4Qg/Gv6umSxITX9XRpYuIbDFq6rF/ibT1dnvjfu3q6or+2rkpMfFtRAxJv6emaxIQ39NQxMPEavZauH1QZ/6qebhwEEYx/RU+3DP6v62Z13fSf142DKuNe0tMNqRf11DGwMvYFPV07IPG8nq5OPaenq/pXxjyrpytSz+jp8n6Vtqf0dGnfxBN6uigx6nEtlbygd+JRPZ2XelhP5yRGPKinM2uV4ffp6bSsMuweOi2dZBN36ul4Uxl6u56OkcrgW/Q0GYkbtFTwiMTADj0dkhhwtZ4OACDof4We9oFA0PcSPe2R6H0+Sy3tnKidraU6t4OBID9dT1sl7Il62gQWAnOcntZPoF1PayKrHMpCS6shA4D9tVRyZdjKnkqKjstXDHbWUuDSqa1Y11EMS1Qs1tUS/1m0kmE1FioK/G2hisUKdFFHP8yXWsJFJX02B0xlgZ8ZNOT52gwVg9k/1tLj41P/f4leQ463DU2NvJtOQyUvyCGAoHYxSw3VeSikIpjMQkMFt0UOADl2UlGIbm1klQxrFDHqx/OLBWErFvN/Rq8fxycmwFQMxj1Op5+SV1tIRUQuZamfgu2oIVnDIQqKDFsgT+VY7x9G7QR+shCylMEMr9Frx8WHhoikxJgb6NTDM1BDw1441AflRP69BfJGFot8waAbH18ZLaaRZL3vp9dN5OXI0ckaDqjHqJnIX9aQrDNihn7EoJtnahk6neNsajayviu6YGTGnxg187E10jlkuJKKjTwIFl0UjPpRMXzXoOuCXRm04sNKkK5B8CCjTgLPQ3PN9N+EqJHAVweZ5gjWZxn14f0P80CaZHAEy6iN4N3msE2CGHssQ9SFj34PWEGzxWT7BgZNeP60Iayg+QKs9Q2jHgJfnRcimJoCzPQMyaiBSPLWkRDBVBb0Pu8vkiH2bDGQ/OVgtOqsV/9I0ofYU8XgSX5z2ki0qgBzdXxKks6H2NPE4BxJ9/754wFpFUgGzHzUQx86kqFwPvQQMfiyiCT/eveu/doAK2hhkwOYd6fzn/yG1bIonQ+x24rBu7KsO1Y/ffDMLWYGkAta3NQsgNHL7XTCra//wXRZTxZFUTZ0znnvQ8t6713DsmFR1OuO6R9fvOHYbRYdBCDPDaZBsXkOAANmWX7rg8666cmP/2G3/cd7j3acus9mS0/fBwBquRVMsybLM1TN4AmzLbrymmuuudaaG+6475Ht1aNPPuey6+944MkX3/roq69b8MsP3njh8fvvTN5y9YVnHtdePWT3rddecaGZxw5AMs+twTRvbJZbNDfr1W/Q0BFt4yZOmn6GFpx+0sSxo0cMSw4e0Kdm0NUst0bQfYoYY21WtdKoexRjrTVGBN26dNW0rDQVLQ9WUDggRAgAAPApAJ0BKrAAsAA+PR6MRSIhoREaBJggA8SzgGqBhg3avqTWq1/d0Ab0R7cPzAeeD6O/+R6QHU47zD/islJTY6E/vf7LZxv7H/gf6v+0/J7vFf4v/dPyh/LTfIewHqBeqHzz/M/1v9d/5v8/UrRQA8Nz/X/yPnu+dP+r/g/gE/kX9H/y35tf4v//+Jb9tPZ2/a4T8Pz1UrqTeHuCVi7HjMDghUWy6msTRVqkjowbYPvb/0xGCJ/l2F3v0Nqt+nzuOGmdCOgVvEMptU0zypcnHPQXegc+6P+FEsYCg/8bKzsRKjV2/JRBK0lSXadOjcNtc5jPwdeFB4JFETqXukfOk2a+PvTOECqn9jMkzvDMELB4YaQ6YkfHuSOMGz3UtT1rSvRnCnVAlKTPtjruFWcKZ42yAeye3L21tZpyYHc7Xryrz2XlNnMOkFwwIKwz/N71ht3Q/i8V4opAAP7+eutRMf4t+KdrudRz0ZKDdMh+iTw/as/Nugh9kx3NpfJ0EtK+BzZwlS1/jL0zNhx3lsN7+X1/w/+se4WxiqTPDW03ry5qk/QrWnY5vuNOaDl+FNIubn8r2vE8fOQ6x4q/UUUk6mtqHn41hdAAAImwSovMltxkyLsmbBM67RF3c2v5Z0Dx9eRdNQBx7CihTQROZNcBXb/YBWvKxMZq0FJSN8E295GpT7TwoXQT/dX/cKP/qJO+3tno5JWO04eUNYFruLzIn/fwMVgbzggLLjhlBEFxe59uGNDrWiNeYkettMRqHfdPjCkPCY3uvWZl//HXrU4ecDEpGV7tPAu+xD82sfwZIRP7imnBGT+3HyYTuiX/vjZB84W4bJrN+nquA7/e7OoHSHagUUG+jkc7+5HqdckgEl53VHTc6nXeHTSlXQeQpQHy57k3gtq9Yh1r88I6vJuml7SWvh8s6X6uPnzaiLHvBp/cVqp5/UTCN7AHibNVEKbHEbuy/LRBSpgxtbbC1TUrpwMHkq9UTQFFvthq3KuGQcQtcg5vHJxn6CEi9Y3CFhht789nYDIzhTe9dFhH6J95D9NECM5LyikuYbIcnSpg//vApnV/sbgqYUE4a6Cb0ELqjlSLMg87Wt/XXLYCC+tURr/xbD+1w1O5N1Jut02P5F+dABn7DyuRGCG6lqYy2eIgs/P3+5bAN+jYF7hoH88u1v6BqzO3I2jNsEZ63PVcLSA+R99m/jowypHHG0fPt1bfhhPCzmtD1lqWLEeAGKaX5/y/U4ZxsaSm3jqCwJkOhWlyJGvl4ZlbaUMp01b/58l+m2P4LsVqw3MOvubtUbqyyuQOkDypp5d2i/XFHwXxC86yDXgLUy6nBByjnakplHJc2BI2VFsqeNwo+DXid3nSDYBy5JZ6vxPZne/aaf9filaqPAlhPP/iz9/iM/mEosALekVmgmR9Zk/7kiYl5X9ewr+ijx4DKKYhowno5z2oNTAm1mwkFdNMPCZ6Q0FicxtQotZb/Pb9iTf/n0DLHuwdMyONLV3ONxsIpIzxdh2j5i9D7dzOW72mu05bYBiBLhSG78RgV5nhiVdXX3LYqvK9bpODGdcYvY1G8EzCkuXJv7v9S+UQ4iF+xz89e6lH13CXm3JQE59OwcklpPsjqG+qOjOmiafK6TB0+ADWsalF8PvI414BITt8umhgz057va8KVUKlyJ3FClcz8nYpvdkzZgkTquJg9MjkgWsT70W/2HkV61InC+kOVJPjmGSBXqxr3YPvLERTh5qlonMJCJFDPr0Pp+ixRpyW+g6v/+y6r/mlL0fFJ/kzOIBmRgsbDDLO04f2t9rrrmFHk2i0ie2Dq6XRijCSbB+87fCqTu7mrss5q+J3c3+hTgC80J9pTUTUlx8vMRb+uAmizprrGTUa+8yrkaNHnB31hra6c049+cW2mBbARfgDCUxWfapXwqvF76c/+K/gofLgCTMkhdCtGLn2RAD97eWAo561T68Ne96iZ3KoyWtWsTh4lE3U25dSf33fgwyysba5xDh80yvMjq42b7K5VsBK2mQugPDjOiZcTtNr9gQ4i1ncBQJFPZm4NAWA95vMd1lgGL7pMbWkwrzbVWJkDi8mnqKvThOSyEODAhgLsv0YtRMxO0c/3vkcXUbYq+08D/M/YPlJlg+vpeIjj32G4fjcaz9mxOgRmB0WC8VGPHTvvHsk7wj1im61sz0iNFdX+oZp8T8a1jXwnWEK5tSD+ljHgpF/8SH3UBCfB1QfAStA3H3RaK2F/JWAxdJK092HkhrUV0wqtraufN3yQFtILQSoRt8XGyL+bzFrb+453lnpqAjGlfxIwW7X73mb7yyo7vUSNbFCjpG58yKhGmIPS3qd66twbbp6qKSTikVEWQZn9OVpMwm5lU+kxLTSxxWBVFkcS2lE0AcfgkHb+UC307ZAFNqSYAQgPyOKaHAP/3Xhdyy4om7sKnrP9OtYNMdUX+NfLcj8g0cMpdR7oejOfR+mwg759eA+j8mXHFlwFQv0D+yD7kKN5/YFwXa2iYDFKOjLUo5Sx1faSS6U44WEKGRQ4H9RqEZWvOof6UdGTh/UfnX9p/B21jHVgias0B+1+I4x5R+D+pC9/sZffvU7GykL/JZk6p5RrE/+zb8/DEHAADMsDNSHbZL3opOg6pEPtxfM66hFvIAkMYWJdeatCFWf4AFbGckaTd5oKSG9u2/jb4bvJETdnxvyVvTCAAG2iv2f1AEe+Exk+JONF1bnLsqtXl3dPPhSM99UwK1Rm02dzCwno9B3Cp4FkaLFuDLk/XdOvE262wVhdWcgm9Tb756fmaj9YgMw3eFoLpAcGOJ3qCi/eBTjd1mIJppNAAA=",
-          "releaseTag": "v2.0.6",
-          "version": "2.0.6",
-          "versionName": "2.0.6",
-          "versionCode": "89",
-          "releaseUrl": "https://github.com/yukiryo/deepal-toolbox/releases/tag/v2.0.6",
-          "publishedAt": "2026-12-14T08:21:38Z",
+          "releaseTag": "v2.3.0",
+          "version": "2.3.0",
+          "versionName": "2.3.0",
+          "versionCode": "97",
+          "releaseUrl": "https://github.com/yukiryo/deepal-toolbox/releases/tag/v2.3.0",
+          "publishedAt": "2026-12-18T11:54:15Z",
           "apk": {
-            "name": "deepal-l06-toolbox-2.0.6.apk",
-            "id": 878593819,
-            "download": "https://github.com/yukiryo/deepal-toolbox/releases/download/v2.0.6/deepal-l06-toolbox-2.0.6.apk",
-            "size": 10950106,
-            "sha256": "f320f5d66219066c11a5b606a9174c6ffb6f019e9e5e47c851ae5e3c1fdf6fcf",
+            "name": "deepal-l06-toolbox-2.3.0.apk",
+            "id": 900875609,
+            "download": "https://github.com/yukiryo/deepal-toolbox/releases/download/v2.3.0/deepal-l06-toolbox-2.3.0.apk",
+            "size": 11038114,
+            "sha256": "fbb3dae9e9a88f2fde99a75e8e86357923684134d77ed84429f60eba1eed1c9e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "361c01c0b0899958b81aaea42ee2c69aa165d5355638a28d195bad71ba350aa0"
@@ -337615,7 +337615,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 31
+            "downloadCount": 120
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -507146,7 +507146,7 @@
           "name": "UltraGit Uploader",
           "shortDescription": "UltraGit Uploader is an open-source Android client for pushing archives, APKs, ISO images and",
           "longDescription": "UltraGit Uploader is an open-source Android client for pushing archives, APKs, ISO images and\n\nproject bundles to GitHub **without unpacking or modifying them**. Files that exceed GitHub's\n\nper-asset limit are split into parts with a SHA-256 manifest, uploaded as release assets and can be\n\nreassembled byte-for-byte later — on the phone itself, or with any script that reads the manifest.\n\nThe app is a queue manager, not a single \"upload\" button: strategies, part sizes, parallelism,\n\nretries, bandwidth caps and verification are all explicit and visible.\n\nBeing explicit here is more useful than a feature list:\n\nNot verified here, because it needs hardware or a special repository:\n\ninstrumented UI test was run in this environment).\n\nlive test, and nothing is buffered in RAM, but a 5–50 GB run has not been executed end-to-end.\n\nWhat *is* measured: a **4 GiB** file split, hashed part by part and reassembled under a **256 MB**\n\nheap with **18 MB** peak usage (`LargeFileStreamingTest`, 109 s), so memory cost does not grow with",
-          "changelog": "> هذا الوصف كتبه وكيل ذكاء اصطناعي (OpenHands) نيابة عن صاحب المشروع.\n\n## 2.2.1 — ثلاث ثقوب وجدتها الاختبارات الناقصة\n\nهذه النسخة لا تضيف ميزة جديدة، بل تُصلح ثلاثة أشياء كان يمكن أن تؤذي المستخدم في المساعد الذكي.\n\n**انهيار بدل بطاقة خطأ.** مزوّد خلف وسيط قد يرد 200 بصفحة HTML أو بنصف جسم JSON. كان المُحلّل يرمي\n`JsonDecodingException` خارج معالج `AiException`، فتخرج من الـ coroutine وتُسقط التطبيق كله. الآن كل\nردّ غير مقروء يصبح `BAD_RESPONSE` مع السبب — للردود وقوائم الموديلات على السواء.\n\n**مفتاح يبدو محفوظاً ولا يعمل.** `hasKey` كان يفحص وجود البلوب فقط، فمفتاح شُفّر بمفتاح Keystore ضاع\n(استعادة نسخة احتياطية أو مسح بيانات الاعتماد) كان يظهر «محفوظ» ثم يفشل في كل نداء. الآن يفك التشفير\nليجيب، ويحذف البلوب الذي لا يُقرأ.\n\n**اعتذار الموديل كان قابلاً للحفظ كأنه تعديل.** أحياناً يرد الموديل باعتذار أو بملف مبتور بدل التعديل،\nفتظهر بطاقة الفرق كأنها حذف ضخم دون تحذير. الآن أي إعادة كتابة تحذف معظم الملف تحمل تحذيراً صريحاً\nفوق زر الحفظ.\n\n**إضافات صغيرة:** اختيار أي ملف تريد استشارته (لا الأول فقط)، وزر «استشر المساعد» بجانب «طريقة الرفع»\nفي تبويب الملفات، واختبار `UploadWatchdogTest` لم يعد يتسابق مع استهلاك التطبيق نفسه للمؤشر عند الإقلاع.\n\n### ما تم التحقق منه\n- 249 اختباراً، 0 فشل، 6 متجاوزة. أُعيد تشغيل اختبار الـ watchdog ثلاث مرات متتالية بـ`--rerun-tasks`.\n- لقطة شاشة جديدة `16-files-strategy.png` من شجرة Compose الحقيقية تُظهر الزر في مكانه.\n- APK موقّع بنفس الشهادة `a27c425a…`، versionCode 37.\n\n### ما لم يُختبر بعد\n- لا يزال لا يوجد نداء حقيقي لمزوّد بمفتاح حقيقي في بيئة البناء؛ الشكل والرؤوس والتحليل مثبتة مقابل\n  خادم HTTP وهمي، و«اختبار الاتصال» في الشاشة هو ما يؤكده على جهازك.",
+          "changelog": "Transfer card overlap fixed, the sign-in confirmation names the account, and the launcher icon is on brand.\n\n- The hero card drew the sparkline over its own text; the ring, speed and graph now share a column.\n- SIGNED_IN carries the login, so the snackbar shows \"Connected as …\" instead of the raw format placeholder.\n- Adaptive icon background: #4C4DF5 → #A855F7 becomes #8B5220 → #C08A4E; mipmaps regenerated.",
           "icon": "https://raw.githubusercontent.com/write2mustaf-cpu/ultragit-uploader/e99247c0b505159ef29370c394a8b649dd420fbb/app/src/main/res/drawable-hdpi/ic_launcher_foreground.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -507183,18 +507183,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.2.1",
-          "version": "2.2.1",
-          "versionName": "2.2.1",
-          "versionCode": "37",
-          "releaseUrl": "https://github.com/write2mustaf-cpu/ultragit-uploader/releases/tag/v2.2.1",
-          "publishedAt": "2026-12-17T06:38:43Z",
+          "releaseTag": "v3.1.2",
+          "version": "3.1.2",
+          "versionName": "3.1.2",
+          "versionCode": "51",
+          "releaseUrl": "https://github.com/write2mustaf-cpu/ultragit-uploader/releases/tag/v3.1.2",
+          "publishedAt": "2026-12-18T15:00:38Z",
           "apk": {
-            "name": "UltraGit-Uploader-2.2.1-release.apk",
-            "id": 894415917,
-            "download": "https://github.com/write2mustaf-cpu/ultragit-uploader/releases/download/v2.2.1/UltraGit-Uploader-2.2.1-release.apk",
-            "size": 13412158,
-            "sha256": "efbc6a59a31741764af636d59185863cef9552f3d720273614eb76ff7d9db12b",
+            "name": "UltraGit-Uploader-3.1.2-release.apk",
+            "id": 901608581,
+            "download": "https://github.com/write2mustaf-cpu/ultragit-uploader/releases/download/v3.1.2/UltraGit-Uploader-3.1.2-release.apk",
+            "size": 13487014,
+            "sha256": "8509b78ff7782f32bc4781308eefb9b749c5bcafb4408da2316a473b86cc6aae",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a27c425a8fdb9b2cd0aa9dff22ff8f7b7448c745aab86417c719bd34f3c4dea9"
@@ -507230,7 +507230,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 35,
-            "downloadCount": 3
+            "downloadCount": 13
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -568053,6 +568053,95 @@
       "results": {
         "updated": 5,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T00:46:24.600267+00:00",
+      "checked": 6,
+      "apiRequests": 12,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 5,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
