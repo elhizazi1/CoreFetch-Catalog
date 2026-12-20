@@ -171,7 +171,10 @@ function pulseEdition(a){
 }
 function packageEdition(a){
   const m=a.pk.match(/^(.*\..+)\.([a-z]+)$/);
-  return m&&has(editionLabels,m[2])?{base:m[1],suffix:m[2]}:{base:a.pk,suffix:''};
+  if(!m||!has(editionLabels,m[2]))return {base:a.pk,suffix:''};
+  let base=m[1],n;
+  while((n=base.match(/^(.*\..+)\.([a-z]+)$/))&&has(editionLabels,n[2]))base=n[1];
+  return {base,suffix:m[2]};
 }
 function titleFamily(a){
   return a.n.normalize('NFKC').toLowerCase().replace(/[\s\[\]():_–—-]+/g,' ').trim()
@@ -190,7 +193,7 @@ function groupProjects(rows){
     groups.get(key).push(a);
   }
   return [...groups.values()].map(builds=>{
-    const rank=a=>({'':0,phone:1,mobile:1,github:2,tv:4}[packageEdition(a).suffix]??3);
+    const rank=a=>({'':0,phone:1,mobile:1,github:2,tv:4,home:5,nolicense:5,licensed:5}[packageEdition(a).suffix]??3);
     const pulseRank=a=>({'main':0,'pulse-ai':1,'pulse-blackout':2}[pulseEdition(a)]??3);
     builds.sort((a,b)=>pulseRank(a)-pulseRank(b)||rank(a)-rank(b)||collator.compare(a.pk,b.pk));
     return {primary:builds[0],builds};
