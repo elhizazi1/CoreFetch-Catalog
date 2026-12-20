@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T20:01:22.819050+00:00",
+  "generatedAt": "2026-12-20T20:31:37.901354+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -31786,24 +31786,24 @@
     {
       "name": "RFTV Launcher",
       "shortDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.",
-      "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe intended Home composition is now shipped in v0.9.6: five layered photographic scenes place the large glass clock **between a background image and a transparent foreground cut-out**. The existing 20-photo day/night wallpaper catalogue remains available as a separate mode.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens a compact half-screen app grid over the blurred Home backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Burn-in clock drift is a desired requirement but is not implemented yet. Any remote key should dismiss the manual and system screensaver paths where the platform delivers key events.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.17 uses versionCode 29. Its signed APK is 9,714,659 bytes with SHA-256 `79c6414701228997789cb4272bfe3d7091da15c6dfb01620f8a53da0f2243028`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
-      "changelog": "## What's Changed\n* docs: record v0.9.17 UI regression and release by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/105\n* fix: refine remote navigation and screensaver dashboard by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/106\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.17...v0.9.18",
+      "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe Home screen uses a full-screen photograph from the 20-image day/night wallpaper catalogue, with the clock/date and weather controls placed directly over the selected photo.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens a compact half-screen app grid over the blurred Home backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Burn-in clock drift is a desired requirement but is not implemented yet. Only Back or Home dismisses the manual and RFTV DreamService screensaver; other remote keys do not dismiss it.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.18 uses versionCode 30. Its signed APK is 9,722,591 bytes with SHA-256 `26658dc41f4589bbe15f669438cf5a59d1028c3264f3b721a49a312a57227f35`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
+      "changelog": "## What's Changed\n* docs: finalize v0.9.18 release and TV acceptance checklist by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/107\n* docs: synchronize audit baseline after PR #107 by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/108\n* chore: remove legacy wallpaper pipeline and consolidate screensaver UI by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/109\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.18...v0.9.19",
       "package": "com.rftv.launcher",
       "repository": "gonscharovd/rftv-launcher",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.9.18",
-      "version": "0.9.18",
-      "versionName": "0.9.18",
-      "publishedAt": "2026-12-20T16:14:27Z",
-      "versionCode": "30",
-      "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.18",
+      "releaseTag": "v0.9.19",
+      "version": "0.9.19",
+      "versionName": "0.9.19",
+      "publishedAt": "2026-12-20T20:27:54Z",
+      "versionCode": "31",
+      "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.19",
       "githubStars": 0,
       "apk": {
         "name": "app-release.apk",
-        "size": 9722591,
-        "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.18/app-release.apk",
+        "size": 8020143,
+        "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.19/app-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_WIFI_STATE"
@@ -31823,7 +31823,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 28,
-        "downloadCount": 1,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "22b4f71da5f543e933780f05f8573783ad4718036b5bfc1b36fe258695e30917"
@@ -57646,26 +57646,26 @@
       "name": "Tandem",
       "shortDescription": "The last frontend you'll install: nine layouts, themes, packs, music and widgets",
       "longDescription": "<p>Tandem is a free, open-source game frontend for Android handhelds. Nine home layouts, each its own world, with themes, packs, sounds and music to dress them. On a two-screen handheld like the AYN Thor, the bottom screen keeps working while you play. Press Home mid-game, pick the game again, and you are back where you left off instead of at the title screen.</p>\n\n<p><b>Nine layouts, each its own world</b></p>\n<ul>\n<li><b>Console</b> gives every system a world of its own: its colour, its art, its own tabs.</li>\n<li><b>Carousel</b> shows one game at a time, and X turns the box round to read the back.</li>\n<li><b>Library</b> puts every game in one list, with filters and orders. <b>Orbit</b> spins your systems on a ring.</li>\n<li>Plus Shelves, an icon grid, Spotlight, Stage and Prism, each tried live from Start › Layout.</li>\n</ul>\n\n<p><b>Dress it all the way down</b></p>\n<ul>\n<li>Three built-in themes, theme packs, animated wallpapers and drawn art sets for every system.</li>\n<li>Android icon packs (the ones made for Nova and Lawnchair) on every app icon.</li>\n<li>Nine UI sound packs, three original background grooves, or your own music.</li>\n<li>15 widgets on either screen, plus your Android widgets. Share your whole look as one file.</li>\n</ul>\n\n<p><b>The bottom screen keeps working</b></p>\n<ul>\n<li>While you browse, it shows the highlighted game's art, story and play time; swap the screens with X.</li>\n<li>While you play: Pip's companion with quick controls, your notes, the game's manual, its RetroAchievements, or a guide or map app you pick.</li>\n<li>Tandem Monitor shows the frame rate that really reached the screen, judder and a one-line verdict.</li>\n<li>One screen? Everything else works the same.</li>\n</ul>\n\n<p><b>Your library</b></p>\n<ul>\n<li>Reads your games from any folder, on the device or an SD card; over 100 systems, with the emulators you have installed offered for each.</li>\n<li>Art and details from LaunchBox and libretro (no account), ScreenScraper, IGDB, SteamGridDB and HowLongToBeat.</li>\n<li>Play time, stats, a journal, Tandem's own trophies, RetroAchievements and Steam achievements.</li>\n<li>Resume a game that is still open, and a game switcher for every running game (needs Shizuku, optional).</li>\n<li>Bump: pass another Tandem over Bluetooth and their character comes to live in your Plaza. Off until you turn it on.</li>\n</ul>\n\n<p><b>Private</b>: no analytics, no ads, no accounts. Tandem goes online only for things you start, plus a daily update check you can turn off and Steam store pictures for Steam shortcuts that have no art.</p>\n\n<p>Tandem doesn't include or download any games, BIOS files or emulators.</p>\n\n<p><b>Permissions</b>: All files access, to read your games folder and save artwork. See all installed apps, to find your emulators. Internet and network state, for optional scraping and achievements. Wi-Fi state and Modify system settings, for the quick panel. Bluetooth, for Bump and pairing controllers. Shizuku (optional), to tell whether an emulator is still running.</p>",
-      "changelog": "**New**\n- **Your own launch command per game:** Edit game › Play › Custom launch takes an `am start` line, and a system's Y › More… › Add a game by launch command adds a game that's only that, no file needed. Great for games installed inside an emulator. Each new command asks once before it first runs. (#64)\n- **Brazil region for art,** and one rule for picture choice across every source: region first, language as the tie-break. libretro covers work again through GitHub, and Find art shows whole covers with readable labels. Thanks @btd1337! (#61)\n- **Name card switch:** hide the system name and game count over heroes, for every tile at once or one by one. (#62)\n\n**Smoother**\n- **Covers sit still as Tandem opens:** art no longer slides inside its card a moment after start, in every layout.\n- **Companion swap:** Pip shows the right face from the first frame and changes mood with a crossfade; Monitor numbers fade in and change smoothly.\n- **Trying on layouts:** the layouts next to yours are built ahead while the picker is open, so switching hitches about half as long.\n- **Y menu, Start panel, theme changes, Spotlight, Settings and coming back from a game** all do less work per frame.\n\n**Safer**\n- **Your keys are encrypted:** RetroAchievements, Steam, art scraper keys and passwords, and the Discord token are sealed with a key held by the device's keystore (AES-256-GCM). Existing ones convert on their own.\n- **Platform files and custom launches** can only open games in a player, never reach into Tandem, and a player Tandem hasn't seen before asks first.\n- **Shared-look links** load only after you say yes, and never from your local network.\n- **Bug reports** stay private to Tandem, are shared through the share sheet, and don't name your games.\n- **Android cloud backup** takes nothing of Tandem's.\n- Root commands quote everything they're given, and the middle-button signal can only come from the system.\n\n**Fixes**\n- **Achievements no longer crash** when two unlocks share a title and second, and the profile shows \"Member since\" instead of \"null\". (#63)\n- **Asterwake builds installed beside Asterwake** show up as players of their own.\n- **Covers:** in tall and square blocks a box beats a screenshot. (#59)\n\n**Checking the file**\n\nInstall `tandem-0.14.11.apk` on Android 11 or newer.\n\nSigning certificate SHA-256: `97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827`\n\nThe workflow that built this file recorded where it came from: this repository, this tag and this commit. GitHub signed that record, so you can check it. It shows where the file was built, not that the code is safe.\n\nTo check it:\n\n```sh\ngh attestation verify tandem-0.14.11.apk -R ZahakJ/tandem \\\n  --signer-workflow ZahakJ/tandem/.github/workflows/release.yml \\\n  --source-ref refs/tags/v0.14.11 --deny-self-hosted-runners\n```\n\nWhat this proves, and what it doesn't: [Checking a release](https://github.com/ZahakJ/tandem/blob/v0.14.11/docs/RELEASING.md#checking-a-release).\n\n\n## What's Changed\n* covers: a box beats a screenshot in tall and square blocks by @btd1337 in https://github.com/ZahakJ/tandem/pull/59\n* scrape: Brazil region and fixes to picture choice by @btd1337 in https://github.com/ZahakJ/tandem/pull/61\n\n\n**Full Changelog**: https://github.com/ZahakJ/tandem/compare/v0.14.10...v0.14.11",
+      "changelog": "**New**\n- **Add any widget to the icon grid:** Start › New › Widget… (or Y on a tile › Add a widget here) lists every widget in each size it comes in, and A puts it on the grid. No widget row needed first. (#68)\n- **Browse folders for your own art:** Upload your own opens Tandem's picture browser on your folders (ROMs, Tandem art, scraped media, Pictures, Downloads), with a button for the Files app and one for Photos. (#69)\n- **Your own picture as a wallpaper,** from the Wallpaper rows.\n- **Consoles in sizes on the icon grid:** Y › Resize makes a console 1×1, 2×1, 1×2 or 2×2 with its art and logo, and the old widget row can move onto the grid.\n\n**Faster**\n- **Opens about a third quicker from cold:** only the theme and packs you use are read at start, and your games are ready sooner.\n- **Skimming with the D-pad** stays smooth: the bottom screen waits for you to stop before it redraws.\n\n**Fixes**\n- **Game titles Off** hides names everywhere on the icon grid, inside folders and on big tiles too. (#66)\n- **Folders open › Full page** now really fills the screen on the icon grid instead of opening the panel. (#67)\n\n**Checking the file**\n\nInstall `tandem-0.14.12.apk` on Android 11 or newer.\n\nSigning certificate SHA-256: `97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827`\n\nThe workflow that built this file recorded where it came from: this repository, this tag and this commit. GitHub signed that record, so you can check it. It shows where the file was built, not that the code is safe.\n\nTo check it:\n\n```sh\ngh attestation verify tandem-0.14.12.apk -R ZahakJ/tandem \\\n  --signer-workflow ZahakJ/tandem/.github/workflows/release.yml \\\n  --source-ref refs/tags/v0.14.12 --deny-self-hosted-runners\n```\n\nWhat this proves, and what it doesn't: [Checking a release](https://github.com/ZahakJ/tandem/blob/v0.14.12/docs/RELEASING.md#checking-a-release).\n\n\n**Full Changelog**: https://github.com/ZahakJ/tandem/compare/v0.14.11...v0.14.12",
       "package": "io.github.zahakj.tandem",
       "repository": "ZahakJ/tandem",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v0.14.11",
-      "version": "0.14.11",
-      "versionName": "0.14.11",
-      "publishedAt": "2026-12-20T14:10:34Z",
-      "versionCode": "34",
+      "releaseTag": "v0.14.12",
+      "version": "0.14.12",
+      "versionName": "0.14.12",
+      "publishedAt": "2026-12-20T20:19:57Z",
+      "versionCode": "35",
       "icon": "https://raw.githubusercontent.com/ZahakJ/tandem/191ad2c9fceeedb4f55ad5d43ff6765249a11c0e/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/ZahakJ/tandem/191ad2c9fceeedb4f55ad5d43ff6765249a11c0e/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/ZahakJ/tandem/releases/tag/v0.14.11",
+      "releaseUrl": "https://github.com/ZahakJ/tandem/releases/tag/v0.14.12",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 6,
       "apk": {
-        "name": "tandem-0.14.11.apk",
-        "size": 25490596,
-        "download": "https://github.com/ZahakJ/tandem/releases/download/v0.14.11/tandem-0.14.11.apk",
+        "name": "tandem-0.14.12.apk",
+        "size": 25580708,
+        "download": "https://github.com/ZahakJ/tandem/releases/download/v0.14.12/tandem-0.14.12.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -57751,7 +57751,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 34,
-        "downloadCount": 0,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827"
@@ -73130,24 +73130,24 @@
       "name": "Connector",
       "shortDescription": "ملفاتك محبوسة بين البروفايل الرئيسي والمجلد الآمن؟Connector بيوصّلهم ببعض… بضغطة وحدة. 🔌",
       "longDescription": "ملفاتك محبوسة بين البروفايل الرئيسي والمجلد الآمن؟Connector بيوصّلهم ببعض… بضغطة وحدة. 🔌\n\nMove the newest files between your Main profile and Secure Folder — one tap, no root, no cables, no cloud.\n\nعلى هواتف سامسونج وغيرها، المجلد الآمن (Secure Folder) عالم منفصل تمامًا: ملفاته ما بتظهر برّا، وملفاتك برّا ما بتوصل جوّا إلا بطرق ملتوية وبطيئة. نزّلت ملف بالمتصفح جوّا المجلد الآمن وبدك ياه برّا؟ أخدت سكرين شوت وبدك تبعته لتطبيق بالجهة التانية؟\n\n1. **نزّل آخر إصدار** من صفحة [**Releases**](https://github.com/richomeless/Connector/releases/latest) وثبّت الـ APK.\n\n2. **ثبّت [Shizuku](https://shizuku.rikka.app/)** على جهازك وشغّله.\n\n3. افتح **Connector** واضغط **Grant Shizuku access** ووافق.\n\n4. اختر **المجلد** (Download / Screenshots) و**عدد الملفات** بأزرار `−` و `+` — والضغط المطوّل بيكرّر بسرعة مريحة.\n\n5. اضغط **To** للإرسال للجهة التانية، أو **From** للجلب منها. خلصت! 🎉\n\nConnector ما بيحتاج روت لأنه بيستعير صلاحية الشل من Shizuku، وبيتعامل مع **MediaStore** لكل بروفايل على حدة عبر أوامر `content` مع `--user`:\n\ncontent query  --user 10 --uri content://media/external/file   # أحدث الملفات هناك\n\ncontent insert --user 0  --bind _display_name:s:file.pdf ...   # إنشاء الملف هنا\n\ncontent write  --user 0  --uri .../123                          # نسخ المحتوى",
-      "changelog": "Build #34",
+      "changelog": "Build #35",
       "package": "com.richomeless.connector",
       "repository": "richomeless/Connector",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.7.34",
-      "version": "1.7.34",
-      "versionName": "1.7.34",
-      "publishedAt": "2026-12-16T02:27:46Z",
-      "versionCode": "1034",
+      "releaseTag": "v1.7.35",
+      "version": "1.7.35",
+      "versionName": "1.7.35",
+      "publishedAt": "2026-12-20T20:29:07Z",
+      "versionCode": "1035",
       "icon": "https://raw.githubusercontent.com/richomeless/Connector/899b9f6b9dd14df2384d1fba1e5c821ef8d68192/assets/logo-animated.svg",
-      "releaseUrl": "https://github.com/richomeless/Connector/releases/tag/v1.7.34",
+      "releaseUrl": "https://github.com/richomeless/Connector/releases/tag/v1.7.35",
       "githubStars": 0,
       "apk": {
-        "name": "Connector-v1.7.34.apk",
-        "size": 2261013,
-        "download": "https://github.com/richomeless/Connector/releases/download/v1.7.34/Connector-v1.7.34.apk",
+        "name": "Connector-v1.7.35.apk",
+        "size": 2261029,
+        "download": "https://github.com/richomeless/Connector/releases/download/v1.7.35/Connector-v1.7.35.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.INTERNET"
@@ -73161,7 +73161,7 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 35,
-        "downloadCount": 8,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "b54282167a5ce9b9921c97ed48b2efe88a9257713782da971940796642489616"
