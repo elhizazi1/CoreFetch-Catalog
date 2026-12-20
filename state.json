@@ -375788,7 +375788,7 @@
           "name": "xdesx",
           "shortDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen",
           "longDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen.\n\n1. Install the APK. Pair via wireless debugging or use Shizuku to let xdesx send input to other apps. Reactivate after restarting the phone.\n\n2. Connect a monitor or tap **More → Use desktop on phone**.\n\n3. For Linux apps, install Ubuntu under **Settings → Ubuntu / Linux**.\n\nA[\"Android apps\"] -->|Virtual displays| X[\"xdesx desktop · X11 / xdesx-wm / xdesx-panel\"]\n\nU[\"Ubuntu apps · Burrow\"] -->|X11| X\n\nM[\"Mac on LAN\"] -->|Screen Sharing| X\n\nHow to choose Turnip for a single program\n\nAfter passing the render test under \"Settings → Ubuntu / Linux\", you can switch to the Qualcomm vendor driver. Save your work first, then restart Ubuntu.\n\nIn a vendor-driver session, fully quit Firefox, then run the following command in the desktop terminal to launch it with Turnip alone. Other programs continue to use the vendor driver.\n\nxdesx shares its origins with [XDesk](https://github.com/n2ray/xdesk) and is released independently. The xdesx team develops Burrow, integrates desktop windows and displays, and maintains the panel plugins and graphics, media and input bridges.\n\nWe thank the developers and maintainers of these projects.",
-          "changelog": "## xdesx 1.1.1\n\n这一版修复 1.1.0 的几处问题，主要影响 Steam 和 Windows 游戏，以及竖屏下的窗口。\n\n- **程序退出时卡死**　Ubuntu 程序退出时如果正好在移动鼠标，可能会一直卡住。Steam 会因此留下一个没有窗口的进程，之后再也打不开。原因在系统的 X11 库里，修复对所有 ARM64 程序生效，也包括在 Steam 容器里运行的。转译运行的 x86 程序使用自己的 X11 库，不受这项修复影响。\n- **游戏卡死后点不动桌面**　游戏的窗口已经关闭、进程却卡住并锁着鼠标时，xdesx 会在 2 秒后收回鼠标和键盘。卡死的进程本身不会被结束。\n- **窗口按钮被切掉**　窗口不再被压到程序声明的最小尺寸以下，例如在竖屏的手机桌面上。放不下的部分会伸出桌面，按住 Alt 拖动窗口就能移进来。标题栏按钮会留在屏幕内。\n- **高通图形驱动**　修复 Proton 需要缩放画面时窗口一直是白色的问题，例如手机切到横屏后打开的战网。Turnip 驱动不受影响。\n\n**升级前请先保存工作，安装会结束桌面。** 在手机上覆盖安装 `xdesx.apk`，已有的 Ubuntu 环境会保留。无线接收器与 1.1.0 相比没有改动，已经装了 1.1.0 的接收设备不必更新。\n\n[使用手册](https://github.com/n2ray/xdesx/blob/v1.1.1/MANUAL.zh-CN.md) · [完整改动](https://github.com/n2ray/xdesx/compare/v1.1.0...v1.1.1)\n\n## English\n\nThis release fixes several problems in 1.1.0, mostly with Steam and Windows games, and with windows on an upright phone.\n\n- **Programs that hang on exit** An Ubuntu program could hang for good when the mouse moved at the moment it exited. Steam left a process without a window behind this way and could not be started again. The cause is in the system's X11 libraries, and the fix applies to every ARM64 program, those in Steam's container included. Translated x86 programs use their own X11 libraries and are not covered.\n- **A desktop that takes no clicks after a game hangs** When a game has closed its window but its process hangs and still holds the pointer, xdesx takes the pointer and the keyboard back after 2 seconds. The process itself is not ended.\n- **Window buttons that were cut off** A window is no longer made smaller than the minimum size its program declares, for example on the desktop of an upright phone. What does not fit reaches past the desktop: hold Alt and drag the window to bring it in. The title buttons stay in sight.\n- **Qualcomm graphics driver** Windows no longer stay white when Proton has to scale their picture, as with Battle.net opened after the phone was turned to landscape. The Turnip driver was not affected.\n\n**Save your work before updating. The desktop will end.** Install `xdesx.apk` over the existing phone app to keep your Ubuntu environment. The wireless receiver has not changed since 1.1.0, so a receiving device that has 1.1.0 needs no update.\n\n[User manual](https://github.com/n2ray/xdesx/blob/v1.1.1/MANUAL.md) · [Full changelog](https://github.com/n2ray/xdesx/compare/v1.1.0...v1.1.1)",
+          "changelog": "## xdesx 1.1.2\n\n**升级前请先保存工作。** 在手机上覆盖安装 `xdesx.apk`，安装会结束当前桌面，已有的 Ubuntu 环境会保留。从 1.1.1 或更早版本升级时，使用无线调试的用户仍需连接一次 Wi-Fi 来启动输入服务。\n\n- **在应用内更新**　打开「更多 → 更新」可以查看正式版说明、下载并安装。首次安装更新时，Android 可能会要求允许 xdesx 安装应用，安装前仍需你确认。默认每天自动检查一次，每个新版本只提示一次，可在同一页关闭自动检查。测试版不会触发提示。\n- **升级后自动接手输入服务**　从这个版本开始，如果通过无线调试启动的输入服务仍在运行，下次覆盖升级时它会尝试把工作交给新版本，通常无需再连 Wi-Fi。手机重启后仍需连接 Wi-Fi 来启动服务。\n- **统一主题基础**　手机控件、外屏面板和窗口装饰共用一套主题定义。保留现有布局、明暗模式和动态配色行为。\n\n无线接收端功能与 1.1.1 相同，已安装的接收设备可以继续使用。\n\n[使用手册](https://github.com/n2ray/xdesx/blob/v1.1.2/MANUAL.zh-CN.md) · [完整改动](https://github.com/n2ray/xdesx/compare/v1.1.1...v1.1.2)\n\n## English\n\n**Save your work before upgrading.** Install `xdesx.apk` over the existing app on your phone. The desktop session will end, and your Ubuntu environment will be kept. If you use wireless debugging and are upgrading from 1.1.1 or earlier, connect to Wi-Fi once to start the input service.\n\n- **In-app updates** Open **More → Updates** to read the release notes and download a stable release. Android may ask you to allow installs from xdesx the first time. You confirm each installation. By default, xdesx checks daily and announces each new stable version once. You can turn off automatic checks on the same screen. Beta releases are excluded.\n- **Input service handover** On future upgrades, a running input service started via wireless debugging will try to start its replacement automatically. This usually works without Wi-Fi. You still need Wi-Fi to start the service after rebooting your phone.\n- **Shared theme definitions** Phone controls, the external display panel and window decorations now share theme definitions. Layouts, light and dark modes, and dynamic colors retain their existing behavior.\n\nThe wireless receiver works as it did in 1.1.1. Existing receiver installations can stay in place.\n\n[Manual](https://github.com/n2ray/xdesx/blob/v1.1.2/MANUAL.md) · [Full changelog](https://github.com/n2ray/xdesx/compare/v1.1.1...v1.1.2)",
           "icon": "https://raw.githubusercontent.com/n2ray/xdesx/3b84c4acb4d449f2c4d1890e65c25d5650b24a47/docs/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -375831,18 +375831,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.1.1",
-          "version": "1.1.1",
-          "versionName": "1.1.1",
-          "versionCode": "11101999",
-          "releaseUrl": "https://github.com/n2ray/xdesx/releases/tag/v1.1.1",
-          "publishedAt": "2026-12-20T10:39:29Z",
+          "releaseTag": "v1.1.2",
+          "version": "1.1.2",
+          "versionName": "1.1.2",
+          "versionCode": "11102999",
+          "releaseUrl": "https://github.com/n2ray/xdesx/releases/tag/v1.1.2",
+          "publishedAt": "2026-12-20T21:19:45Z",
           "apk": {
             "name": "xdesx.apk",
-            "id": 910179563,
-            "download": "https://github.com/n2ray/xdesx/releases/download/v1.1.1/xdesx.apk",
-            "size": 27628090,
-            "sha256": "ab074d714716d0e4270a91e2ea2f8e2854ece5b56fad51a5b5c559f764d8e136",
+            "id": 912601789,
+            "download": "https://github.com/n2ray/xdesx/releases/download/v1.1.2/xdesx.apk",
+            "size": 27625154,
+            "sha256": "094f0eac9ffb4d48aeea707b0bd5e582c681879b41f5834926871933c57baf87",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "889f083c828739d982442bed6fed02d69f7a381830709827dc919fa891b606d9"
@@ -375903,6 +375903,9 @@
                 "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
               },
               {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
                 "name": "android.permission.SYSTEM_ALERT_WINDOW"
               },
               {
@@ -375926,7 +375929,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 34,
-            "downloadCount": 0
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -574726,6 +574729,97 @@
         "unchanged": 1,
         "updated": 2,
         "not_indexed": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2435,
+      "totalApps": 847,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 475,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 683,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 812,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 614,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T21:31:22.845917+00:00",
+      "checked": 6,
+      "apiRequests": 10,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_incomplete_scan": 1,
+        "unchanged": 2,
+        "updated": 1,
+        "deferred_update_guard": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
