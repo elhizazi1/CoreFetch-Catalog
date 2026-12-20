@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T04:46:18.586093+00:00",
+  "generatedAt": "2026-12-20T05:01:33.607235+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -30463,25 +30463,25 @@
     {
       "name": "Phone Diagnostic Tool",
       "shortDescription": "Privacy-focused Android diagnostics: CPU, GPU, battery, RAM, storage, display, sensors, cameras, and optional network latency — all on-device.",
-      "longDescription": "Privacy-focused Android diagnostics: CPU, GPU, battery, RAM, storage, display, sensors, cameras, and optional network latency — all on-device.\n\nCaptured on a Galaxy Z Flip4 running Android 16.\n\nSee **[PRIVACY.md](PRIVACY.md)**.\n\nShort version: everything stays on the device. The app makes no network connections unless you turn on the latency check or the speed test in Settings (both off by default). The offline APK cannot connect at all. The app asks for no camera, microphone, location, contacts or phone permissions.\n\nRelease signing certificate SHA-256 (compare with More → About in the app, or `apksigner verify --print-certs`):\n\n`4C:53:A7:F0:1E:20:1F:7B:FD:64:5C:9B:E5:53:A9:2C:79:D6:35:9D:8C:88:E4:A7:7D:1E:B2:4E:24:68:29:FF`\n\nReleases are signed with a private release key (when the four GitHub secrets are configured). CI debug builds use a fixed keystore so they install over each other.\n\nPer-app storage needs **Usage Access**. On sideloaded apps Android treats this as a restricted setting:\n\n1. **Settings → Apps → Phone Diagnostic**\n\n2. **⋮** (top right) → **Allow restricted settings** (confirm with PIN / biometrics)\n\n3. Back in the app: **Storage → Open Usage Access** and enable the toggle\n\nOverall volume sizes work without this. Only the per-app breakdown needs it.",
-      "changelog": "Installs over 1.6.0 in place. No new permissions.\n\n### Changed\n- Light theme is easier on the eyes: a soft grey page with off-white cards\n  instead of pure white, also when using wallpaper colours (Android 12+).\n\n\n**Signing certificate SHA-256:** `4C:53:A7:F0:1E:20:1F:7B:FD:64:5C:9B:E5:53:A9:2C:79:D6:35:9D:8C:88:E4:A7:7D:1E:B2:4E:24:68:29:FF`\n\nCheck it with `apksigner verify --print-certs`, or in the app under More -> About.",
+      "longDescription": "Privacy-focused Android diagnostics: CPU, GPU, battery, RAM, storage, display, sensors, cameras, and optional network latency — all on-device.\n\nCaptured on a Galaxy Z Flip4 running Android 16.\n\nSee **[PRIVACY.md](PRIVACY.md)**.\n\nShort version: everything stays on the device. The app makes no network connections unless you turn on the latency check or the speed test in Settings (both off by default). The offline APK cannot connect at all. The app asks for no camera, microphone, location, contacts or phone permissions.\n\nRelease signing certificate SHA-256 (compare with More → About in the app, or `apksigner verify --print-certs`):\n\n`4C:53:A7:F0:1E:20:1F:7B:FD:64:5C:9B:E5:53:A9:2C:79:D6:35:9D:8C:88:E4:A7:7D:1E:B2:4E:24:68:29:FF`\n\nEach release APK also has signed build provenance; check a download with `gh attestation verify PhoneDiagnostic-vX.Y.Z.apk -R ScoobyDouche/PhoneDiagnosticTool`.\n\nTo be told about new versions, either turn on **Check for updates** in Settings, or track this repository with [Obtainium](https://github.com/ImranR98/Obtainium), which installs straight from GitHub Releases.\n\nReleases are signed with a private release key (when the four GitHub secrets are configured). CI debug builds use a fixed keystore so they install over each other.\n\nPer-app storage needs **Usage Access**. On sideloaded apps Android treats this as a restricted setting:\n\n1. **Settings → Apps → Phone Diagnostic**\n\n2. **⋮** (top right) → **Allow restricted settings** (confirm with PIN / biometrics)",
+      "changelog": "Installs over 1.6.1 in place. No new permissions. Every new feature that\nconnects or stores something is off until you turn it on.\n\n### Added\n- **Checkup certificate** (More → Checkup certificate): a one-page PDF of the\n  phone's condition for a buyer, plus a signed file. Each certificate is signed\n  by a fresh key in the phone's secure hardware, and Android's key attestation\n  ties that key to these exact contents, to the official app and to a verified\n  boot. Anyone with the app can check a certificate offline: it says whether it\n  is genuine and unedited, and why not when it is not.\n- **Shop mode** (Settings, off by default): shop name, contact line and logo on\n  certificates, a label (stock number) per phone, and an encrypted list of\n  every phone you certify, exportable as CSV.\n- **Check for updates** (Settings → Network, off by default, full build only):\n  once a day at most, asks GitHub for the latest release and shows a banner on\n  Overview. Listed on the Network activity screen like every connection.\n- **Battery capacity over months**: one measured capacity per charge, shown as\n  a chart on the Battery screen.\n- **What this means**: tap any line of the health score for a plain-language\n  explanation and what to do.\n- **GPU stress test** on the Speed tests screen: a minute of heavy graphics\n  load, with sustained performance and temperature.\n- **Shop mode on the shop's phone**: a certificate made on a customer's phone\n  and checked on the shop's phone can be added to the shop's list (with the\n  shop's own reference) and re-issued as a PDF in the shop's branding. The\n  signed file is passed on unchanged, so the verification code still matches.\n- **Five more checkup tests**: back and front camera (through the phone's own\n  camera app, so still no camera permission), Wi-Fi, Bluetooth, and a\n  10-minute screen-on battery drain test whose %/hour goes on the certificate.\n- **Portuguese (Brazil), French and German** translations.\n- **Spanish** translation of the whole app (all translations machine-assisted; corrections\n  welcome). On Android 13+ the language can be chosen for this app alone in\n  system Settings → Apps → Phone Diagnostic → Language. Exported reports stay\n  in English so they read the same for anyone.\n\n### Changed\n- Internals: MainActivity split into a screen router and an export helper.\n- Releases carry signed build provenance (`gh attestation verify`).\n- On-device tests for signing, verification and navigation.\n\n\n**Signing certificate SHA-256:** `4C:53:A7:F0:1E:20:1F:7B:FD:64:5C:9B:E5:53:A9:2C:79:D6:35:9D:8C:88:E4:A7:7D:1E:B2:4E:24:68:29:FF`\n\nCheck it with `apksigner verify --print-certs`, or in the app under More -> About.",
       "package": "com.phonediagnostic",
       "repository": "ScoobyDouche/PhoneDiagnosticTool",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.6.1",
-      "version": "1.6.1",
-      "versionName": "1.6.1",
-      "publishedAt": "2026-12-07T17:14:59Z",
-      "versionCode": "39",
-      "releaseUrl": "https://github.com/ScoobyDouche/PhoneDiagnosticTool/releases/tag/v1.6.1",
+      "releaseTag": "v1.7.0",
+      "version": "1.7.0",
+      "versionName": "1.7.0",
+      "publishedAt": "2026-12-20T04:52:04Z",
+      "versionCode": "40",
+      "releaseUrl": "https://github.com/ScoobyDouche/PhoneDiagnosticTool/releases/tag/v1.7.0",
       "embeddedIcon": "data:image/webp;base64,UklGRqADAABXRUJQVlA4IJQDAABwGQCdASqAAIAAPj0ciUOiIYvFemoQAeJQBqCPV/gPxJ2j3t/5D/kB1u6oHVAIH6m/xHm59THmAfp30yfMd+xPq7f4D1U/qr+jXwAfrv1rvoAfuB6ansx/uX+yWYw3AoAPd4mAfoAWaY4Wor2ZsoKrFPYjfdn7aFB9WJM0V43RTQsQmUl6jcC3XmfWjoL0xtzykSedSBt+uDkHldvKcg7CpqQOerQbIKdRYp+GcMHTCiHdROB/IKwpwjw1Yp/1v7ByYNSLl71ppHiVEciiSWzxg47VAAD+7yk8JLOxfD7YBttELG34PAxiHuDZl0q/t+xSfYn8QX9Msnf0NIWpzW4j5VWH8sDQ/svnEgeUDmwiMi3Hmfbe7Enex3V9qfbr1emP4nJdhN3VQk0HF2lk0MqxaaH810qcZFofX6i7QkbVSJw6JY1w40f/1ChqdDqrbe5rA/chIewVQwtmpe+FT9IBOWmLWwFqSvIGpd6OsjN3VCcvBJpedd6Vo7ZFWScwX8WyzRbYgiOulmbdzC3ML8jNoQx9CZ+T++ntD+l/Sg9/l7ncz4KyP8/x/mMbf5Q/d6/t4u/MZfKu9zs3ZbeLfKhaKyF7CLXUosxE/UvreYD+6/w4Xbp0DbPctdEx8MFkJ1qd9P5N7svKV9JOGp4YHPG8ZaOq7elt5m3/2AtesAvH8f8s6cz5Nb/8ZBzg1XauH/6VFS15z/wYqDqtAScSTOp6GR3IT7EeSbNLyMvARdwSGDejhTjiKujb/I+OvwmVSj1+3yLoW12FhtRHaAPTcgTHYEupYpw1tTgPfLSAVa0zb/4Tfb2cCKFkK+vxtzj9uxooYsfYpu//zC67X/CX1+IlmWbBrLPk/xLm5/7UDECjoBGce52PVcycZG6tNb+v7DfgIacW+HPaOHZ6KbOeedvXL6LhnrzjjEpTz5RNWFR/aUnnpaAD7sP1oTCIBS3PxH8+S8XQdzxg4ETz7Np/WlSX+CONx55cUxCVjVPah4O2cVxO2sn4JGfexPGERPz9GdXTwHS5EmpYoUd5KU8qOfbz6jvZobgka8vx2L6UZG1jvP+dYi/gB7xlgg6tgSqch7AI0Ta/Se8PXurTWThQL/J+c/4j1u80d7reC7q33TYPKukr9XUgLfGgbySZK32m5tL/yNBslBMcUhUcyAGRGKD+COcTmrsrOLSk6nNPYmNgK7opnx/ZqpelLXSS1iYF/zNJwAAA",
       "githubStars": 11,
       "apk": {
-        "name": "PhoneDiagnostic-v1.6.1.apk",
-        "size": 2214420,
-        "download": "https://github.com/ScoobyDouche/PhoneDiagnosticTool/releases/download/v1.6.1/PhoneDiagnostic-v1.6.1.apk",
+        "name": "PhoneDiagnostic-v1.7.0.apk",
+        "size": 2615772,
+        "download": "https://github.com/ScoobyDouche/PhoneDiagnosticTool/releases/download/v1.7.0/PhoneDiagnostic-v1.7.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -30531,7 +30531,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 179,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "4c53a7f01e201f7bfd645c9be553a92c79d6359d8c88e4a77d1eb24e246829ff"
