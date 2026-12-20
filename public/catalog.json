@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T14:01:34.867278+00:00",
+  "generatedAt": "2026-12-20T14:16:40.329003+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -57646,26 +57646,26 @@
       "name": "Tandem",
       "shortDescription": "The last frontend you'll install: nine layouts, themes, packs, music and widgets",
       "longDescription": "<p>Tandem is a free, open-source game frontend for Android handhelds. Nine home layouts, each its own world, with themes, packs, sounds and music to dress them. On a two-screen handheld like the AYN Thor, the bottom screen keeps working while you play. Press Home mid-game, pick the game again, and you are back where you left off instead of at the title screen.</p>\n\n<p><b>Nine layouts, each its own world</b></p>\n<ul>\n<li><b>Console</b> gives every system a world of its own: its colour, its art, its own tabs.</li>\n<li><b>Carousel</b> shows one game at a time, and X turns the box round to read the back.</li>\n<li><b>Library</b> puts every game in one list, with filters and orders. <b>Orbit</b> spins your systems on a ring.</li>\n<li>Plus Shelves, an icon grid, Spotlight, Stage and Prism, each tried live from Start › Layout.</li>\n</ul>\n\n<p><b>Dress it all the way down</b></p>\n<ul>\n<li>Three built-in themes, theme packs, animated wallpapers and drawn art sets for every system.</li>\n<li>Android icon packs (the ones made for Nova and Lawnchair) on every app icon.</li>\n<li>Nine UI sound packs, three original background grooves, or your own music.</li>\n<li>15 widgets on either screen, plus your Android widgets. Share your whole look as one file.</li>\n</ul>\n\n<p><b>The bottom screen keeps working</b></p>\n<ul>\n<li>While you browse, it shows the highlighted game's art, story and play time; swap the screens with X.</li>\n<li>While you play: Pip's companion with quick controls, your notes, the game's manual, its RetroAchievements, or a guide or map app you pick.</li>\n<li>Tandem Monitor shows the frame rate that really reached the screen, judder and a one-line verdict.</li>\n<li>One screen? Everything else works the same.</li>\n</ul>\n\n<p><b>Your library</b></p>\n<ul>\n<li>Reads your games from any folder, on the device or an SD card; over 100 systems, with the emulators you have installed offered for each.</li>\n<li>Art and details from LaunchBox and libretro (no account), ScreenScraper, IGDB, SteamGridDB and HowLongToBeat.</li>\n<li>Play time, stats, a journal, Tandem's own trophies, RetroAchievements and Steam achievements.</li>\n<li>Resume a game that is still open, and a game switcher for every running game (needs Shizuku, optional).</li>\n<li>Bump: pass another Tandem over Bluetooth and their character comes to live in your Plaza. Off until you turn it on.</li>\n</ul>\n\n<p><b>Private</b>: no analytics, no ads, no accounts. Tandem goes online only for things you start, plus a daily update check you can turn off and Steam store pictures for Steam shortcuts that have no art.</p>\n\n<p>Tandem doesn't include or download any games, BIOS files or emulators.</p>\n\n<p><b>Permissions</b>: All files access, to read your games folder and save artwork. See all installed apps, to find your emulators. Internet and network state, for optional scraping and achievements. Wi-Fi state and Modify system settings, for the quick panel. Bluetooth, for Bump and pairing controllers. Shizuku (optional), to tell whether an emulator is still running.</p>",
-      "changelog": "**Fixes**\n- **Highlights look clean again:** the card's lift shadow was drawn under the whole card, so with Frosted glass (or console art with see-through parts) a dark band showed inside the highlight. The shadow now stays outside the card. (#56)\n- **System heroes show whole:** a hero was always zoomed in a little, even with motion off, so a 1080p picture lost its edges. Still heroes aren't zoomed at all now, and moving ones only as much as their drift needs. (#57)\n\n**Checking the file**\n\nInstall `tandem-0.14.10.apk` on Android 11 or newer.\n\nSigning certificate SHA-256: `97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827`\n\nThe workflow that built this file recorded where it came from: this repository, this tag and this commit. GitHub signed that record, so you can check it. It shows where the file was built, not that the code is safe.\n\nTo check it:\n\n```sh\ngh attestation verify tandem-0.14.10.apk -R ZahakJ/tandem \\\n  --signer-workflow ZahakJ/tandem/.github/workflows/release.yml \\\n  --source-ref refs/tags/v0.14.10 --deny-self-hosted-runners\n```\n\nWhat this proves, and what it doesn't: [Checking a release](https://github.com/ZahakJ/tandem/blob/v0.14.10/docs/RELEASING.md#checking-a-release).\n\n\n**Full Changelog**: https://github.com/ZahakJ/tandem/compare/v0.14.9...v0.14.10",
+      "changelog": "**New**\n- **Your own launch command per game:** Edit game › Play › Custom launch takes an `am start` line, and a system's Y › More… › Add a game by launch command adds a game that's only that, no file needed. Great for games installed inside an emulator. Each new command asks once before it first runs. (#64)\n- **Brazil region for art,** and one rule for picture choice across every source: region first, language as the tie-break. libretro covers work again through GitHub, and Find art shows whole covers with readable labels. Thanks @btd1337! (#61)\n- **Name card switch:** hide the system name and game count over heroes, for every tile at once or one by one. (#62)\n\n**Smoother**\n- **Covers sit still as Tandem opens:** art no longer slides inside its card a moment after start, in every layout.\n- **Companion swap:** Pip shows the right face from the first frame and changes mood with a crossfade; Monitor numbers fade in and change smoothly.\n- **Trying on layouts:** the layouts next to yours are built ahead while the picker is open, so switching hitches about half as long.\n- **Y menu, Start panel, theme changes, Spotlight, Settings and coming back from a game** all do less work per frame.\n\n**Safer**\n- **Your keys are encrypted:** RetroAchievements, Steam, art scraper keys and passwords, and the Discord token are sealed with a key held by the device's keystore (AES-256-GCM). Existing ones convert on their own.\n- **Platform files and custom launches** can only open games in a player, never reach into Tandem, and a player Tandem hasn't seen before asks first.\n- **Shared-look links** load only after you say yes, and never from your local network.\n- **Bug reports** stay private to Tandem, are shared through the share sheet, and don't name your games.\n- **Android cloud backup** takes nothing of Tandem's.\n- Root commands quote everything they're given, and the middle-button signal can only come from the system.\n\n**Fixes**\n- **Achievements no longer crash** when two unlocks share a title and second, and the profile shows \"Member since\" instead of \"null\". (#63)\n- **Asterwake builds installed beside Asterwake** show up as players of their own.\n- **Covers:** in tall and square blocks a box beats a screenshot. (#59)\n\n**Checking the file**\n\nInstall `tandem-0.14.11.apk` on Android 11 or newer.\n\nSigning certificate SHA-256: `97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827`\n\nThe workflow that built this file recorded where it came from: this repository, this tag and this commit. GitHub signed that record, so you can check it. It shows where the file was built, not that the code is safe.\n\nTo check it:\n\n```sh\ngh attestation verify tandem-0.14.11.apk -R ZahakJ/tandem \\\n  --signer-workflow ZahakJ/tandem/.github/workflows/release.yml \\\n  --source-ref refs/tags/v0.14.11 --deny-self-hosted-runners\n```\n\nWhat this proves, and what it doesn't: [Checking a release](https://github.com/ZahakJ/tandem/blob/v0.14.11/docs/RELEASING.md#checking-a-release).\n\n\n## What's Changed\n* covers: a box beats a screenshot in tall and square blocks by @btd1337 in https://github.com/ZahakJ/tandem/pull/59\n* scrape: Brazil region and fixes to picture choice by @btd1337 in https://github.com/ZahakJ/tandem/pull/61\n\n\n**Full Changelog**: https://github.com/ZahakJ/tandem/compare/v0.14.10...v0.14.11",
       "package": "io.github.zahakj.tandem",
       "repository": "ZahakJ/tandem",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v0.14.10",
-      "version": "0.14.10",
-      "versionName": "0.14.10",
-      "publishedAt": "2026-12-19T19:48:50Z",
-      "versionCode": "33",
+      "releaseTag": "v0.14.11",
+      "version": "0.14.11",
+      "versionName": "0.14.11",
+      "publishedAt": "2026-12-20T14:10:34Z",
+      "versionCode": "34",
       "icon": "https://raw.githubusercontent.com/ZahakJ/tandem/191ad2c9fceeedb4f55ad5d43ff6765249a11c0e/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/ZahakJ/tandem/191ad2c9fceeedb4f55ad5d43ff6765249a11c0e/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/ZahakJ/tandem/releases/tag/v0.14.10",
+      "releaseUrl": "https://github.com/ZahakJ/tandem/releases/tag/v0.14.11",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 6,
       "apk": {
-        "name": "tandem-0.14.10.apk",
-        "size": 25380004,
-        "download": "https://github.com/ZahakJ/tandem/releases/download/v0.14.10/tandem-0.14.10.apk",
+        "name": "tandem-0.14.11.apk",
+        "size": 25490596,
+        "download": "https://github.com/ZahakJ/tandem/releases/download/v0.14.11/tandem-0.14.11.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -57751,7 +57751,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 34,
-        "downloadCount": 7,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827"
@@ -62529,26 +62529,26 @@
       "name": "veil-android",
       "shortDescription": "Fast, open-source VPN client powered by veil-core",
       "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
-      "changelog": "### Русский\n\n- **F-Droid и Reproducible Builds**: отключён блок `dependenciesInfo` в APK/AAB и добавлена публикация подписанного `veil-0.4.1-fdroid-universal.apk` (`-Pfdroid`) в релизном workflow.\n- Добавлены чистые скриншоты в `fastlane/metadata/android/` (`en-US` и `ru-RU`).\n- Исправлено отображение заголовков `####` в диалоге обновления приложения.\n\n### English\n\n- **F-Droid & Reproducible Builds**: disabled `dependenciesInfo` in APKs/AABs and added signed `veil-0.4.1-fdroid-universal.apk` (`-Pfdroid`) publishing to the release workflow.\n- Added clean phone screenshots to `fastlane/metadata/android/` (`en-US` and `ru-RU`).\n- Fixed `####` heading rendering in the in-app update dialog.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.0...v0.4.1",
+      "changelog": "### Русский\n\n- **Reproducible Builds для F-Droid**: добавлен скрипт `Scripts/build-veil-core-repro.sh` (фиксированный Rust `1.95.0`, NDK `30.0.16248370`, `--remap-path-prefix`, `--build-id=none`, `CARGO_INCREMENTAL=0`, `SOURCE_DATE_EPOCH=0`). Релизный workflow теперь собирает `veil-core` из исходников тем же скриптом, что и F-Droid, чтобы `librynet.so` совпадал байт-в-байт.\n\n### English\n\n- **F-Droid Reproducible Builds**: added `Scripts/build-veil-core-repro.sh` (pinned Rust `1.95.0`, NDK `30.0.16248370`, `--remap-path-prefix`, `--build-id=none`, `CARGO_INCREMENTAL=0`, `SOURCE_DATE_EPOCH=0`). The release workflow now builds `veil-core` from source using the exact same script as F-Droid so `librynet.so` matches byte-for-byte.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.1...v0.4.2",
       "package": "org.veil.app",
       "repository": "The-Veil-Foundation/veil-android",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.4.1",
-      "version": "0.4.1",
-      "versionName": "0.4.1",
-      "publishedAt": "2026-12-20T13:21:41Z",
-      "versionCode": "40199",
+      "releaseTag": "v0.4.2",
+      "version": "0.4.2",
+      "versionName": "0.4.2",
+      "publishedAt": "2026-12-20T14:10:56Z",
+      "versionCode": "40299",
       "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/.github/assets/logo.png",
       "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
-      "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.1",
+      "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.2",
       "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
       "githubStars": 8,
       "apk": {
-        "name": "veil-0.4.1-fdroid-universal.apk",
-        "size": 13095742,
-        "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-fdroid-universal.apk",
+        "name": "veil-0.4.2-fdroid-universal.apk",
+        "size": 13008186,
+        "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-fdroid-universal.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62591,11 +62591,11 @@
       },
       "variants": [
         {
-          "name": "veil-0.4.1-universal.apk",
-          "size": 13114178,
-          "versionCode": "40199",
-          "versionName": "0.4.1",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-universal.apk",
+          "name": "veil-0.4.2-universal.apk",
+          "size": 13026622,
+          "versionCode": "40299",
+          "versionName": "0.4.2",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-universal.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62640,11 +62640,11 @@
           ]
         },
         {
-          "name": "veil-0.4.1-arm64-v8a.apk",
-          "size": 5970160,
-          "versionCode": "40199",
-          "versionName": "0.4.1",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-arm64-v8a.apk",
+          "name": "veil-0.4.2-arm64-v8a.apk",
+          "size": 5965392,
+          "versionCode": "40299",
+          "versionName": "0.4.2",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62689,11 +62689,11 @@
           ]
         },
         {
-          "name": "veil-0.4.1-armeabi-v7a.apk",
-          "size": 5550652,
-          "versionCode": "40199",
-          "versionName": "0.4.1",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-armeabi-v7a.apk",
+          "name": "veil-0.4.2-armeabi-v7a.apk",
+          "size": 5524012,
+          "versionCode": "40299",
+          "versionName": "0.4.2",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62738,11 +62738,11 @@
           ]
         },
         {
-          "name": "veil-0.4.1-x86_64.apk",
-          "size": 6212850,
-          "versionCode": "40199",
-          "versionName": "0.4.1",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-x86_64.apk",
+          "name": "veil-0.4.2-x86_64.apk",
+          "size": 6156706,
+          "versionCode": "40299",
+          "versionName": "0.4.2",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.2/veil-0.4.2-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62789,10 +62789,10 @@
       ],
       "detectedPrice": "free",
       "screenshots": [
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/163ee3302006aefe6a0c66cff99326edf03433df/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/163ee3302006aefe6a0c66cff99326edf03433df/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/163ee3302006aefe6a0c66cff99326edf03433df/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/163ee3302006aefe6a0c66cff99326edf03433df/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/9d71c1f3cc1439eebf61edcbe8ab8b86bd6ed9ee/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/9d71c1f3cc1439eebf61edcbe8ab8b86bd6ed9ee/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/9d71c1f3cc1439eebf61edcbe8ab8b86bd6ed9ee/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/9d71c1f3cc1439eebf61edcbe8ab8b86bd6ed9ee/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
       ]
     },
     {
@@ -72347,26 +72347,26 @@
       "name": "A11yMCP",
       "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.",
       "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.\n\nPiP를 상단 알약으로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리를 표시하며, 올블랙은 **더블탭 / 하단 `✕` 필 탭**으로 즉시 해제합니다.\n\n탭·클릭·입력·스와이프·앱 실행(`a11y_launch_app`/`a11y_open_url` `async=true` 및 `a11y_click_node(return_clipboard=true)` 지원) 응답에 안정화 직후의 `ui_diff`(`diff_max_nodes` 상한·`diff_wait_until`/`diff_wait_gone` 조기 종료)를 바로 동봉해 별도 `a11y_dump` 왕복 턴을 없애고, `a11y_dump`의 `package_name`/`exclude_systemui` 필터와 `a11y_ai_traces` 반복 패턴 루틴 자동 제안으로 지연과 왕복을 최소화합니다.\n\n지문 인증·캡차 등 수동 개입 구간에 터치 통과 포인터와 드래그 가능한 안내 배너를 띄웁니다. 화면 변화 자동 완료(`watch_gone`/`watch_text`), 한 줄 슬림 배너(`compact`), 깜빡임 없는 인플레이스 갱신(`keep_open`·`action`)을 지원합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.\n\n12종 이벤트 소스(`WHEN` OR) × 8종 조건(`AND IF` AND/OR) × 검색형 대상 루틴 선택(`THEN DO`)을 지원합니다.",
-      "changelog": "## A11yMCP v2026.12.20-31\n\n### 주요 변경사항\nv2026.12.20-31\n- **결과 시트(`a11y_result_sheet`) 단순화**: 하단의 **[복사]** / **[닫기]** 버튼 행을 제거하고, 제목 우측 상단의 `✕` 버튼으로만 깔끔하게 닫을 수 있도록 정리했습니다.\n\n### 커밋 내역 (v2026.12.20-30..v2026.12.20-31)\n- refactor(overlay): 결과 시트 하단 복사/닫기 버튼 제거하고 우측 상단 ✕ 버튼만 유지 (v2026.12.20-31) (`f7614a9`)",
+      "changelog": "## A11yMCP v2026.12.20-33\n\n### 주요 변경사항\nv2026.12.20-33\n- **SQLite 기반 영구 변수 저장소(`a11y_script_vars.db`)**: 기존 `SharedPreferences`(최대 200키 / 256 KB) 제한을 제거하고 SQLite DB로 전환했습니다.\n- **기존 변수 자동 마이그레이션**: 업데이트 후 첫 접근 시 기존 `SharedPreferences`에 저장돼 있던 모든 변수가 SQLite DB로 자동 이전되어 데이터 손실 없이 그대로 유지됩니다.\n- **goja 지연 로드 RPC(`/internal/script/var`)**: 루틴 실행 시 전체 변수를 한꺼번에 메모리에 올리지 않고, `getVar` / `setVar` / `delVar` / `listVars` 호출 시 필요한 키만 DB에서 1건씩 읽고 즉시 저장합니다(실행 중 캐시 지원).\n- **변수 탭 지연 로드**: 변수 탭 목록은 키 이름만 가볍게 조회하고, 항목을 펼칠 때만 해당 값을 DB에서 읽어오며 초대용량 값도 UI 멈춤 없이 미리보기·복사할 수 있습니다.\n\n### 커밋 내역 (v2026.12.20-32..v2026.12.20-33)\n- feat(vars): 변수 저장소를 SQLite DB 기반으로 전환하고 goja 지연 로드 RPC 적용 (v2026.12.20-33) (`71d9beb`)",
       "package": "com.djjproject.a11ymcp",
       "repository": "djjproject/a11ymcp",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.20-31",
-      "version": "2026.12.20-31",
-      "versionName": "2026.12.20-31",
-      "publishedAt": "2026-12-20T13:38:58Z",
-      "versionCode": "558",
+      "releaseTag": "v2026.12.20-33",
+      "version": "2026.12.20-33",
+      "versionName": "2026.12.20-33",
+      "publishedAt": "2026-12-20T14:16:23Z",
+      "versionCode": "560",
       "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/logo.svg",
       "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/hero_banner.jpg",
-      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-31",
+      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-33",
       "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAwIQCdASqAAIAAPj0ci0QiIaEUiOWQIAPEoG+OeGwkiS/kB4g3o+4fj1+VXZx8q9/OngOp1JflPuZ+Ev909jn3Aepx0uPMB/J/7t+m3vB/4b9Rvej6AH9V/wHWfegb+yXppey9+5H7c2IT19PrmHJuq+ljANUe6sVubafDnJbkS2AZ//CI8lV1lZaSUIqgpqV9XpCQNXdiYDNnKU84msocGVD7MJItLF0/Gqa94LaG3ttsFX5my2PSrXeQaWSlmXsca3de5qspdHAq/0DomPQW5mh5PHTYLPF9Fgmc8CMWmTgH7vQQ39/C1Q/gcUG+PkA1e92A7CZ7WxfGBcr7jp2qealx+pkSxMcvlnmfF7DS9awAAP7t3FXrPH5vZ+b2fN7OcJ9u/C7qq79Dn5l00zrvKngrX7px7Wsu6v/G2WCWjGoi/jyx9QvhKdolNnUMVncgIXhVzKhAwHdZY/7mHZirJKJd3MRepncIkzuB3m1xh281/Aq9fiWMz77YF5Mi1Skid3lguPmG7dEYb9Hcfk/+HXOatWQYR+evZYgvCUWPOXqNnBMu8K6qaxIvBnCRiSqJthjw3JyqsLU7rudQmnkR5o0LsSmu+FIQ0NqnHwrJvlRI7CGJ24mUuxJSoYLT36QeVKLYyuqKDTPgjJ3R3S2lH1rU1R/smarjMFo5Vde6Z132TkxJyvYHcgzPur2fRsBqMQJBIh86JlW+i0kMiHmPKWa3ErTU84qnFGexNx9psitGGsBLASvlB7IkfzwqmmyCtQYVGZRO9pTGrHVkDCA6atCaFfpmeNiHIGJ+7z1x1Er4PfkrNB4atCyAWRmiaPKfpDIEGLfbBFU2E8vp+0Yha4JCp7TGfl/PCx2si7hRX4B6AAbE5ruOFeZL3Rv9BbjwEA9WUo617kp1WD9joN3K5F5vgZUF5Ave41wCLs710waqUSK9NyARUPSAwK720iK9fT93o5peqxULI4hwLk3Mfq34RXT2vODG+bEBZPhvRt+bI5XCTdLXHy0SD27Wz6E4GkFRqMmdsIo/5EUmqhwA5gGk7mCLXy3o2iMKOcsISkDmh1sW+8xdrSb2AwQwEOwjZaKFvZiR+qoPd4VL53+uyL+SwFEgZyr+Br/bAQcAnmCj7Fk3Cr4H5i5set2UFT5gDPw31B5FTQ6ouddOtzt6jRFXUqyxeBBXex/gzh9hYR+b0Ghv+8Y4rquqgCJotos4RkaiIqc9FvEwWL5VmP7doIaRQ7DPIX/XgNGWmDlS4RN/bdFtkcdJXuA9tTcVk7XU3ceJKUbqj8wViU/ZQh8uQEIfJrrQT1Jwrt3I9xDxVrJnvkJoX6DnwTB4eJxzix1LONCiSKn0HWDpjXCVazXQIXzycqViIUaF5oj9UmMbW+WvCpRXY4xxB9J+/DuDgGGpXd45FLYvdSM0ELDWfMfjlT4bUI+jxeb6OPO2c92lLoTl62WbKqB1mgAMkq6ojES9g5FCxrP5iPNRqmgyvkV2Lj7HVAfQquHahCT80C8YXNF70pst4h2a5ub9/sLrreM/SMh8stA8PQ4yHLn805jXkHgfdbnbDsxKr8xGOxX+JxouRsb4KXieozbKrc0ZjaHzJyLm88rWruWHalL0On4Dv4fLPjZptJYfgnjyIAk9hZH2+bOCowHIbGzEgHtrIRB3lb7Yl5p5fmfjBwN9CfZLbJE2xFD3/92ufVFwPUYtcsyinWSUDAQEwcMzRZrmTpiPqZV5UtuY+Pnd7w2rwnH82lv/KqfOi/Vqd0B+QRnibRtiyxFc7HKfCt4f96h70+MXiYF2a+wvqv+deafE19/AUiEkQ4u+XVv21oTnERhyVg3FoHjsN0TkZf+4fi+CbEeCoHwLS8XdMbAEfN/SnLTj08+A6pcAErBl0Ug0pizxggYMm4zqDch9glSjITWIjsAQAA==",
       "githubStars": 17,
       "apk": {
         "name": "a11ymcp-full.apk",
-        "size": 12685409,
-        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-31/a11ymcp-full.apk",
+        "size": 12689505,
+        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-33/a11ymcp-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -72500,7 +72500,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 1,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
