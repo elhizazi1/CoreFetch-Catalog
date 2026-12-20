@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T01:46:34.141587+00:00",
+  "generatedAt": "2026-12-20T02:01:29.414245+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -14913,25 +14913,25 @@
       "name": "DeepSeek Harness for Android",
       "shortDescription": "装好之后 DSH 就跑在手机本地的一个 Linux 容器里 —— 不需要电脑、不需要服务器、不需要 root。",
       "longDescription": "装好之后 DSH 就跑在手机本地的一个 Linux 容器里 —— 不需要电脑、不需要服务器、不需要 root。\n\n一个把「proot + Ubuntu + Node.js + DSH + WebView」打包在一起的安卓 App：\n\n┌─────────────────── 安卓 App (本仓库) ───────────────────┐\n\n│  MainActivity ── WebView ──► http://127.0.0.1:3080      │\n\n│       │                                                  │\n\n│       └─ DshService（前台服务，保活）                    │\n\n│              └─ proot ── Ubuntu rootfs ── Node ── dsh web│\n\n│                                                          │\n\n│  可选：无障碍服务 + 回环控制桥 → 让 agent 操作指定 App   │\n\n│  可选：本地 TTS（sherpa-onnx）→ 离线把回复念出来          │\n\n└──────────────────────────────────────────────────────────┘\n\n也可以把自己的开源模型链接（`.tar.bz2` / `.zip`）粘进去，自动下载解包、自动认类型（VITS / Matcha / ZipVoice）。",
-      "changelog": "# Tdsh v0.4.10.6-r1\n\n> 同签名（`com.dshmobile.probe`，`versionCode 118`，`targetSdk 28`，`arm64-v8a`），**可直接覆盖安装**，完整保留容器、全部历史会话、API Key、第三方插件与白名单。\n\n> [!TIP]\n> ### ⚡ 独立极速分支 **[Tdsh—su](https://github.com/Tongyu3/Tdsh-su)** 同步更新至 `v0.1.3-su-r1`：0 proot 秒启动 + 同款宇宙开屏与全新 UI！\n> 想要摆脱 proot 启动等待与系统调用开销？独立极速版 **[Tdsh—su](https://github.com/Tongyu3/Tdsh-su)** 现已同步获得全套极简宇宙科技原生 UI、120 帧宇宙双模式与自定义 HTML 开屏、以及最新 DSH `0.3.0-rc.2` 内核，**独立包名同机并存，完全不影响正式版数据**。\n> 👉 仓库与下载：**https://github.com/Tongyu3/Tdsh-su**（[Releases](https://github.com/Tongyu3/Tdsh-su/releases)）\n\n---\n\n## 本版核心更新（含 `0.4.10.6` 与 `r1`，自 v0.4.10.5-r2）\n\n### 1. 全新极简宇宙科技原生 UI 全面重构\n- **全面重做全套原生页面与组件体系** —— 新增 `OrbitView`、`LineIcon`、`Panels` 原生组件与 Michroma / Jost Light 融合字体，全站统一深空玄黑 / 暖纸白双主题、20dp 纤细线性返回图标、自定义圆润深浅主题开关、状态胶囊与紧凑分组操作行；彻底重构「手机权限」主页、「初始化启动终端」、「现代圆角设置抽屉」以及「手机控制」「插件市场」「容器终端」「悬浮球与原子岛」「内核升级」「中转站」「常驻服务」「历史备份」「虚拟屏」「应用白名单」「桌面图标」「更新日志」全部 13 个子页面。\n- **手机权限页顶部动态 `TDSH` 品牌头 + 原地刷新 + 主次层级** —— 顶部 `OrbitView` 接入 120Hz `Choreographer` 实时动态（星点漂移闪烁、地平线呼吸、鲸鱼与轨道光点微幅游动、点阵波浪起伏；省电自动降帧、滚动自动淡出）；切换开关/开屏风格原地刷新不再跳回顶部；主分类（16sp / 22dp）与展开子设置面板（14sp / 18dp / 内缩 20dp 浅色圆角面板）层次分明。\n\n### 2. 全新 120 帧宇宙双模式开屏 + 自定义 HTML 开屏（支持智能体定制）\n- **新增：宇宙双模式 120 帧开屏动画（宇宙色彩 / 黑白简约）** —— 由 `Choreographer` 原生高刷帧回调驱动，支持在「设置抽屉」与「手机权限 → 外观」一键切换及全屏实时预览，优化轻触跳过至启动终端的 290ms 无缝过渡。\n- **新增：自定义 HTML 开屏动画（用户上传 + 智能体自主设计/修改）** ——\n  - 用户可在设置或手机权限页直接上传本地 `.html` 动画、一键生成内置 120 帧星云示例模板、实时模拟进度预览与一键恢复默认；\n  - 容器内智能体可直接读写 `/sdcard/.dsh-phone/custom-splash/index.html` 或使用 `phone splash [status|set <file>|mode <cosmic|mono|html>|template|reset]`（经控制桥 `/splash` 快路径，无需无障碍与白名单）按用户需求编写与修改动画，并支持 `onTdshSplashProgress` / `onTdshSplashTheme` / `onTdshSplashCollapse` / `TdshSplash.skip()` 联动接口；\n  - 零闪白透明叠层 + 右上角常驻「跳过 ›」胶囊 + 出错自动降级回原生宇宙开屏，绝不卡死。\n\n### 3. 全新默认宇宙桌面图标 + 5 款新增自适应图标\n- **更新：默认桌面图标切换为居中校准的「宇宙晨昏（航迹鲸鱼）」** —— 重新精密居中校准 `宇宙晨昏`、`曜石纯黑`、`温润纸白` 3 款航迹鲸鱼自适应图标（老用户已手动选过的图标仍自动保留）。\n- **新增：2 款全新投稿自适应图标** —— 「uu们添加的图标」新增 **「肥鱼」（`uu31`）** 与 **「暗夜鲸尾」（`uu32`）**，完美适配系统圆形/圆角矩形遮罩与通知栏图标。\n\n### 4. 内核升级至最新 DSH `0.3.0-rc.2`\n- **更新：随包纯 Java 零 SIGBUS 内核锁表升级至 `@deepseek-ai/dsh@0.3.0-rc.2`**（659 个 `linux-arm64` 包、3,084 条依赖边 0 冲突、659/659 下载链接全量实测 HTTP 200），覆盖安装后首次启动自动无损升级，零改动用户会话与插件数据。\n\n---\n\n## 附件与校验\n\n| 文件 | 大小 | SHA-256 |\n|---|---:|---|\n| `Tdsh-0.4.10.6-r1.apk` | 19.32 MB（20,261,464 字节） | `BB49C3A8D609E2C5104AE5A6394864AD0FFDEDA787728E50D0E8E0783CA65835` |\n\n签名证书 SHA-256：`a838064b75b29c631ed6ababf76b76d8eda822c7f0f12918f412dc7a29c15c51`",
+      "changelog": "# Tdsh v0.4.10.6-r4\n\n> 同签名（`com.dshmobile.probe`，`versionCode 121`，`targetSdk 28`，`arm64-v8a`），**可直接覆盖安装**，完整保留容器、全部历史会话、API Key、第三方插件与白名单。\n\n> [!TIP]\n> ### ⚡ 独立极速分支 **[Tdsh—su](https://github.com/Tongyu3/Tdsh-su)** 同步更新至 `v0.1.3-su-r4`（零 proot 秒启动）\n> 同步搭载 DSH `0.3.0-rc.4`、Service Worker 系统提醒及本次 DSML 异常工具标记兜底修复，**独立包名同机并存，不影响正式版数据**。\n> 👉 仓库与下载：**https://github.com/Tongyu3/Tdsh-su**（[Releases](https://github.com/Tongyu3/Tdsh-su/releases)）\n\n---\n\n## 本版核心更新（含 `r2` – `r4`，自 v0.4.10.6-r1）\n\n### 1. 官方直连 DSML 异常工具标记兜底（`v0.4.10.6-r4`）\n- 官方直连时，如果模型把 DSML 工具调用写进回复开头，应用会提示这段命令未执行；发送「继续」可让模型重新尝试，不会自动提交第二次请求。\n- 续聊时仅在发给模型的副本中替换识别出的整段异常回复，完整保留本地记录、审批流程、正常工具调用和中转站设置。\n- 正式版沿用 R2 的启动流程，不包含 R3 实验版的插件池。\n\n### 2. 内核与体验增强（随包包含 `v0.4.10.6-r2`）\n- **内核与补丁**：随包内核升级至 **DSH `0.3.0-rc.4`**（适配 Linux ARM64 glibc），手机界面补丁更新至 `dsh-mobile-ui@1.0.13`。\n- **Service Worker 通知桥**：内置浏览器补齐页面侧 Service Worker 通知接口，支持 `dsh-notify-me` 普通提醒、静默提醒、按标签替换和关闭；点按通知返回应用，审批须在应用内操作（页面完全关闭后不会代替插件持续推送）。\n- **显示与平板适配**：在「外观与交互」新增**隐藏状态栏**和**前台常亮**开关（默认关闭）；平板默认预留顶部安全区（已有设置优先）；原子岛开关固定显示「常驻显示」。\n- **DNS 与渲染容错**：容器 DNS 使用 `timeout:1 attempts:1`，新增「公共 DNS 优先」选项（默认系统优先）；WebView 渲染进程退出时单独重建页面，连续失败后可选择重载页面或重启 DSH；低内存设备跳过预热。\n- **本地启动扩展（默认关闭）**：开启「加载本地启动扩展」并重启 DSH 后，可读取 `~/.dsh/.env.user`（每行一个原样 `KEY=VALUE`，不执行 Shell，不覆盖密钥与运行时保留变量）与 `~/.dsh/preload.user.cjs`（主进程加载；仅限可信脚本）。\n\n---\n\n## 附件与校验\n\n| 文件 | 大小 | SHA-256 |\n|---|---:|---|\n| `Tdsh-0.4.10.6-r4.apk` | 19.33 MB（20,267,465 字节） | `20BE4D8BE9A6C4587D317476B6D269CA1A12E9F6CB0081569B17405418AF0495` |\n\n签名证书 SHA-256：`a838064b75b29c631ed6ababf76b76d8eda822c7f0f12918f412dc7a29c15c51`",
       "package": "com.dshmobile.probe",
       "repository": "Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.4.10.6-r1",
-      "version": "0.4.10.6-r1",
-      "versionName": "0.4.10.6-r1",
-      "publishedAt": "2026-12-15T06:01:29Z",
-      "versionCode": "118",
+      "releaseTag": "v0.4.10.6-r4",
+      "version": "0.4.10.6-r4",
+      "versionName": "0.4.10.6-r4",
+      "publishedAt": "2026-12-19T03:37:31Z",
+      "versionCode": "121",
       "icon": "https://raw.githubusercontent.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/ffae15324b4583843e483868828ed4b0ff0b97f7/app/src/main/res/drawable-nodpi/ic_launcher_uu01.jpg",
-      "releaseUrl": "https://github.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/releases/tag/v0.4.10.6-r1",
+      "releaseUrl": "https://github.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/releases/tag/v0.4.10.6-r4",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 233,
       "apk": {
-        "name": "Tdsh-0.4.10.6-r1.apk",
-        "size": 20261464,
-        "download": "https://github.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/releases/download/v0.4.10.6-r1/Tdsh-0.4.10.6-r1.apk",
+        "name": "Tdsh-0.4.10.6-r4.apk",
+        "size": 20267465,
+        "download": "https://github.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/releases/download/v0.4.10.6-r4/Tdsh-0.4.10.6-r4.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -14993,7 +14993,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 28,
-        "downloadCount": 195,
+        "downloadCount": 129,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "a838064b75b29c631ed6ababf76b76d8eda822c7f0f12918f412dc7a29c15c51"
@@ -54352,26 +54352,26 @@
     {
       "name": "OpalDesk",
       "shortDescription": "OpalDesk 是面向 Android 手机、平板和外接屏的桌面工作站。它在标准全屏应用任务与独立 VirtualDisplay 上管理窗口，由 OpalDesk 客户端绘制窗口边框、Dock、工作区和任务视图。项目优先使用 Shizuku/Sui、Wireless Debugging 或 ADB 启动 shell 守护进程，不要求常规使用 Root，也不",
-      "longDescription": "OpalDesk 是面向 Android 手机、平板和外接屏的桌面工作站。它在标准全屏应用任务与独立 VirtualDisplay 上管理窗口，由 OpalDesk 客户端绘制窗口边框、Dock、工作区和任务视图。项目优先使用 Shizuku/Sui、Wireless Debugging 或 ADB 启动 shell 守护进程，不要求常规使用 Root，也不依赖厂商私有 Freeform 窗口模式。\n\n通过控制中心、设置或 Dock 切换模式。台前调度拥有独立状态和布局策略，复用底层窗口引擎；当前仍需进一步真机验证，任务组布局记忆不等同于跨重启恢复。\n\n主机端 Android 版本与 OpalCast 接收端的 Android 版本要求不同。暂不提供鸿蒙系统专项适配。外接显示器、无线显示、高刷新率、编码器和跨屏输入支持均取决于设备、ROM、连接方式与目标应用。\n\n以下画面来自页面标注的 Xiaomi Pad 8 Pro（Android 17）与 Xiaomi 14 Pro（Android 16），展示本机工作站、跨设备投屏和触控板界面。截图记录的是对应设备与版本，不代表所有机型上的兼容性或性能结果。更多画面见[真机画廊](https://lengsukq.github.io/OpalDesk/overview.html#gallery)。\n\n部分功能可能优先在内测渠道提供，具体可用性以实际发布说明和设备能力为准。具体变化见 [更新日志](CHANGELOG.md)。\n\n1. 从 [GitHub Releases](https://github.com/lengsukq/OpalDesk/releases/latest) 下载 Android 主机 APK 并安装。\n\n2. 打开 OpalDesk，按激活引导启动引擎。已配置 Shizuku/Sui 时优先使用；也可选择设备内 Wireless Debugging 或电脑 ADB。设备重启后通常需要重新激活。\n\n3. 在 OpalDesk 控制台进入桌面工作站，打开应用并通过 Dock、窗口菜单或键盘快捷键管理窗口。\n\n4. 连接另一台接收设备时，让两台设备处于同一局域网，在互联页面选择接收端并确认配对。桌面浏览器也可直接打开 [Web 接收端](https://lengsukq.github.io/OpalDesk/cast/)。\n\n5. 使用 USB-C 外接屏前，确认手机/平板支持有线视频输出；不支持 DP Alt Mode 的接口或扩展坞无法提供独立视频输出。\n\n更多步骤与排障见 [使用指南](docs/USER_GUIDE.md)。\n\n核心工作站不需要无障碍服务，也不使用悬浮标题栏拼接窗口。系统在具体功能启用时可能请求通知、局域网、蓝牙、通知读取、麦克风、摄像头或其他权限。接收端独立应用小窗需要接收设备授予悬浮窗权限；通话控制、通知同步和媒体回传也各自需要相应的可选权限。",
-      "changelog": "# OpalDesk / OpalCast 1.0.42\n\n## 中文\n\n**升级建议：** 请同步更新 OpalDesk 和 OpalCast，重新激活 OpalDesk 以加载新版守护进程。使用 Moonlight 的用户，请先升级主机，再从插件中心更新到支持 Host API 4 的正式版插件。\n\n### 桌面与多任务\n- 首页先选 DeX、台前调度或多任务模式，再从本机、投屏或外接屏启动。已有桌面运行时，首页不会覆盖当前会话。\n- 台前调度根据屏幕大小调整任务栏布局。拖动预览画面可以移动任务，在文字区滑动则浏览其他任务。\n- 多任务支持自定义行列、双主屏拖动换位和分隔条调节。把运行中的窗口拖到关闭区，松手才关闭。修复拖动分屏时可能闪退的问题。\n- 改进「保存并退出」在桌面重连后的处理。顶栏与 Dock 图标可以整套或单独替换，电量百分比可放在电池内外。\n\n### 投屏与互联\n- 收起的工具栏支持拖动贴边，也可在接收端隐藏。全屏时保留退出入口，主动结束远端 DeX 后不再自动重连。\n- macOS 和 Windows 的设备面板区分投屏与随行连接，显示设备状态及文件、通知等快捷入口。\n- 优化鼠标按键映射；通知同步区分授权与实际连接状态，可手动重试。收到反馈回复后，可从系统通知直达详情。\n\n[打开网页版 OpalCast](https://lengsukq.github.io/OpalDesk/cast/) · 各平台安装包独立发布，正式插件从插件中心更新。\n\n## English\n\nUpdate both ends and reactivate OpalDesk to load the new daemon. For Moonlight, update the host first, then install the Host API 4 plugin from the stable channel.\n\n- Select DeX, Stage or Multitasking before starting a local, cast or external desktop. In Stage, drag previews to move tasks and swipe captions to browse.\n- Customize the multitasking grid, swap two primary panes and resize the split. Release a running window over the close target to close it. Fix a crash during split resizing.\n- Improve Save and Exit after reconnection. Choose individual or matching menu bar and Dock icons, including battery percentage placement.\n- Drag, dock or hide the cast toolbar while retaining fullscreen exit controls. Ending remote DeX deliberately stops reconnect attempts.\n- Distinguish casting and companion connectivity in the macOS and Windows device panels. Improve mouse mapping, retry notification sync and open feedback replies directly from system notifications.\n\n[Open OpalCast for Web](https://lengsukq.github.io/OpalDesk/cast/). Platform packages ship independently. Official plugins update through the plugin center.",
+      "longDescription": "OpalDesk 是面向 Android 手机、平板和外接屏的桌面工作站。它在标准全屏应用任务与独立 VirtualDisplay 上管理窗口，由 OpalDesk 客户端绘制窗口边框、Dock、工作区和任务视图。项目优先使用 Shizuku/Sui、Wireless Debugging 或 ADB 启动 shell 守护进程，不要求常规使用 Root，也不依赖厂商私有 Freeform 窗口模式。\n\n启动前在主端选模式，再点「本机开启」或连接投屏、外接屏。运行中的桌面不会被首页选择强制切换。可按槽位和模式记忆工作区；恢复布局不等于恢复应用的未保存内容，实际运行状态受系统和引擎生命周期影响。\n\n主机端 Android 版本与 OpalCast 接收端的 Android 版本要求不同。暂不提供鸿蒙系统专项适配。外接显示器、无线显示、高刷新率、编码器和跨屏输入支持均取决于设备、ROM、连接方式与目标应用。\n\n以下画面来自页面标注的 Xiaomi Pad 8 Pro（Android 17）与 Xiaomi 14 Pro（Android 16），展示本机工作站、跨设备投屏和触控板界面。截图记录的是对应设备与版本，不代表所有机型上的兼容性或性能结果。更多画面见[真机画廊](https://lengsukq.github.io/OpalDesk/overview.html#gallery)。\n\n部分功能可能优先在内测渠道提供，具体可用性以实际发布说明和设备能力为准。具体变化见 [更新日志](CHANGELOG.md)。\n\n1. 从 [GitHub Releases](https://github.com/lengsukq/OpalDesk/releases/latest) 下载 Android 主机 APK 并安装。\n\n2. 打开 OpalDesk，按激活引导启动引擎。已配置 Shizuku/Sui 时优先使用；也可选择设备内 Wireless Debugging 或电脑 ADB。设备重启后通常需要重新激活。\n\n3. 在 OpalDesk 控制台进入桌面工作站，打开应用并通过 Dock、窗口菜单或键盘快捷键管理窗口。\n\n4. 连接另一台接收设备时，让两台设备处于同一局域网，在互联页面选择接收端并确认配对。桌面浏览器也可直接打开 [Web 接收端](https://lengsukq.github.io/OpalDesk/cast/)。\n\n5. 使用 USB-C 外接屏前，确认手机/平板支持有线视频输出；不支持 DP Alt Mode 的接口或扩展坞无法提供独立视频输出。\n\n更多步骤与排障见 [使用指南](docs/USER_GUIDE.md)。\n\n核心工作站不需要无障碍服务，也不使用悬浮标题栏拼接窗口。系统在具体功能启用时可能请求通知、局域网、蓝牙、通知读取、麦克风、摄像头或其他权限。接收端独立应用小窗需要接收设备授予悬浮窗权限；通话控制、通知同步和媒体回传也各自需要相应的可选权限。",
+      "changelog": "# OpalDesk / OpalCast v1.0.44\n\n## 中文\n\n- **桌面与工作区：** 从首页恢复工作区时保留所选桌面模式。台前调度从侧栏预览切换到大窗口时，不再把低清缩略图直接拉大。\n- **Android 单应用投屏：** 在 Android OpalCast 的远端应用列表中，可把单个应用独立全屏打开，支持无线和 USB ADB；USB 共享网络仍为测试功能，需在接收端「实验室」开启。独立全屏不需要悬浮窗权限，按返回键即可退出；启动失败不会自动改为整桌面或镜像投屏。\n- **USB-C 外接屏：** OpalDesk 可在兼容的外接显示器上单独显示一个应用，不会自动改为整屏镜像。支持情况取决于设备、系统及线材。\n- **键鼠与输入法：** 内置「鼠标右键 → 返回」仍默认开启。可在「DeX 设置 → 键鼠映射」编辑这条规则，把 WPS 等应用加入「不使用此映射的应用」，保留这些应用的原生右键；也可单独关闭该规则。修复部分鼠标取消事件未送达原窗口导致的按键卡住，并避免电脑输入法走回退路径时粘贴旧剪贴板。新增软件光标大小设置，不改变系统光标、点击位置或移动速度。\n- **macOS：** 优化设备面板在窄窗口下的布局，快捷操作更紧凑，中等宽度下连接信息自动分为两列。\n- **Windows：** 修复外框没变时反复调整原生标题栏、导致投屏画面尺寸跳动的问题。如仍闪烁，请提交发生时间与投屏两端日志。\n- **投屏控制与诊断：** 受支持的 AirPlay、CarLink、CarPlay 和 Moonlight 桌面投屏可使用手机端统一的快捷操作与触控板。改进 Android 主机与 Windows 接收端的音频诊断，方便定位偶发断音。\n- **CarLink 引导：** 有线连接等待 USB 配件时，会提示接上数据线并授权访问。\n- **插件中心：** ICCOA CarLink **0.2.13** 和 AirPlay **0.1.8** 已在「插件中心 → 正式版」独立提供，无需为插件重新安装 APK。CarPlay、ICCOA CarLink 和 AirPlay 仍为实验性功能，兼容性取决于接收设备；Input Lab 仍仅在测试渠道提供。\n\n建议投屏两端一同升级，并重新激活 OpalDesk 引擎。｜[网页版 OpalCast](https://lengsukq.github.io/OpalDesk/cast/)\n\n## English\n\n- **Desktop and workspaces:** Reopening a workspace from the home screen preserves the selected desktop mode. Stage Manager no longer stretches a low-resolution sidebar thumbnail when switching to a larger window.\n- **Android single-app casting:** Open one remote app in its own full-screen view in Android OpalCast over Wi-Fi or USB ADB. USB tethering is in beta and must be enabled in the receiver’s Labs settings. This view needs no overlay permission and exits with Back. If launch fails, it does not fall back to a full desktop or screen mirror.\n- **USB-C external displays:** OpalDesk can show one app on a compatible external display without automatically mirroring the whole screen. Support depends on the device, OS, and cable.\n- **Mouse and keyboard:** Right-click-to-Back remains on by default. In DeX Settings, search for Input mapping, edit the right-click rule, and add apps such as WPS to the exclusion list to keep their native right-click behavior. You can also turn off just that rule. This release fixes cases where a mouse cancel event did not reach its original window, leaving a button stuck, and prevents the desktop IME fallback from pasting stale clipboard contents. The on-screen pointer size is now adjustable without changing the system cursor, hit point, or speed.\n- **macOS:** The device dashboard is more compact in narrow windows, with tighter quick actions and two-column connection details at intermediate widths.\n- **Windows:** Fixed repeated native title bar adjustments that could make the cast view jump in size even when the outer window stayed the same. If flicker persists, please report the time and include logs from both ends.\n- **Cast controls and diagnostics:** Supported AirPlay, CarLink, CarPlay, and Moonlight desktop sessions can use the same phone-side shortcuts and trackpad. Android host and Windows receiver audio diagnostics now make intermittent audio dropouts easier to investigate.\n- **CarLink setup:** While waiting for a wired USB accessory, OpalDesk prompts you to connect a data cable and grant access.\n- **Plugin Center:** ICCOA CarLink **0.2.13** and AirPlay **0.1.8** are separate updates under **Plugin Center → Stable**. No APK reinstall is required for these updates. CarPlay, ICCOA CarLink, and AirPlay remain experimental, and compatibility varies by receiver. Input Lab remains beta-only.\n\nWe recommend updating both sides and reactivating the OpalDesk engine. | [OpalCast for Web](https://lengsukq.github.io/OpalDesk/cast/)",
       "package": "io.github.lengsukq.opaldesk",
       "repository": "lengsukq/OpalDesk",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.42",
-      "version": "1.0.42",
-      "versionName": "1.0.42",
-      "publishedAt": "2026-12-16T01:20:47Z",
-      "versionCode": "10042",
+      "releaseTag": "v1.0.44",
+      "version": "1.0.44",
+      "versionName": "1.0.44",
+      "publishedAt": "2026-12-19T03:05:10Z",
+      "versionCode": "10044",
       "icon": "https://raw.githubusercontent.com/lengsukq/OpalDesk/d7eeaa9c7c4b315d392aba3816fdf18b917863f7/bridge/native/opus-1.6.1/doc/opus_logo.svg",
-      "releaseUrl": "https://github.com/lengsukq/OpalDesk/releases/tag/v1.0.42",
+      "releaseUrl": "https://github.com/lengsukq/OpalDesk/releases/tag/v1.0.44",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 508,
       "apk": {
-        "name": "OpalDesk_v1.0.42.apk",
-        "size": 11295764,
-        "download": "https://github.com/lengsukq/OpalDesk/releases/download/v1.0.42/OpalDesk_v1.0.42.apk",
+        "name": "OpalDesk_v1.0.44.apk",
+        "size": 12295285,
+        "download": "https://github.com/lengsukq/OpalDesk/releases/download/v1.0.44/OpalDesk_v1.0.44.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION",
@@ -54392,6 +54392,9 @@
           },
           {
             "name": "android.permission.ANSWER_PHONE_CALLS"
+          },
+          {
+            "name": "android.permission.BIND_APPWIDGET"
           },
           {
             "name": "android.permission.BLUETOOTH",
@@ -54479,7 +54482,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 37,
-        "downloadCount": 2244,
+        "downloadCount": 2452,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "46f8a5294387afa67269cd374589a25f8f228d15b9746a3438c8b8ca4a48467b"
@@ -60038,26 +60041,26 @@
       "name": "kiosk-satellite",
       "shortDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.",
       "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
-      "changelog": "## What's new in Kiosk Satellite 2026.12.24\r\n\r\nThis release is going to make a lot of you very happy: Update check schedule is here and allows pausing release checks for up to a week.  Native dashboard cards get more control over how they look: an icon scale for cards, a fixed value scale on Mini graphs, icons on Heading cards, badges with no background and a power button on the Mini media player card. Intercom calls can now be ended by voice, and every built-in card has the same padding. It also fixes stopped Sonos speakers on the Mini media player card, the brightness range on the Pixel 9 phones and alarms that rang with no Snooze and Stop after the screensaver changed. Ground Control 2026.12.12 is out too, with a new Voice Isolator model and faster isolation.\r\n\r\n### New Feature: Update check schedule\r\n\r\nThe app looked for a new release 20 seconds after every start and then every 12 hours, so each kiosk showed an update notice in Home Assistant soon after every release. **Settings > Device > Updates** now has two settings for when the app checks. Both are also in the remote admin and sync across a fleet. See [Updating Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/updates.md#check-schedule).\r\n\r\n- **Check for updates.** How long the app waits between checks: **Every 12 hours**, **Every 24 hours**, **Every 3 days** or **Once a week**. The default is every 12 hours, as before. Pick a longer schedule to see fewer update notices on the device and in Home Assistant.\r\n- **Check on app start.** Checks 20 seconds after every app start. On by default. With it off, the app only checks on the schedule, and the wait carries on across app restarts and reboots. An update found before a restart stays on the notice.\r\n- **Missed checks and checks by hand.** If a check gets no answer from the release source, the app tries again 12 hours later. A check started by hand always runs and restarts the wait.\r\n- **Kiosk Satellite only.** The schedule applies to the app's own updates. Plugin updates and the Echo images keep their own checks.\r\n\r\n### New Feature: End intercom calls using the wake word, stop word or both\r\n\r\n- Wake word detection pauses during an intercom call, so a call could only be ended by touch, a gesture, a hardware button or Home Assistant. **Settings > Intercom > Talk** now has **Hang up call by saying** with **Stop word**, **Wake word** and **Stop word or wake word**. Saying the picked word ends a call being placed, a live call or either end of an announcement, and the wake word starts no voice command during a call. Both words will most likely trigger during a regular conversation and end the call, so only enable it if truly needed. It is **Disabled** by default, and the stop word needs **Stop word interruption** on. See [Intercom](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/intercom.md#in-a-call).\r\n\r\n### Improvements: New Ground Control Voice Isolator\r\n\r\nGround Control 2026.12.12 comes with an updated Voice Isolator model and faster isolation. Existing voiceprints still work without re-enrolling anyone.\r\n\r\n- **Voice Isolator v1.4.** Overlapping TV and background speech under your words is removed more cleanly.\r\n- **Short commands and follow-ups.** Background voices are removed much more reliably during short commands and follow-ups of about a second, such as \"Okay, thank you\".\r\n- **Fewer missed turns.** Fewer spoken turns are mistaken for silence across different rooms and on kiosks using neural echo cancellation or hardware noise suppression.\r\n- **Speaker checks across turns.** In continuing Assist conversations, speaker checks carry over from one turn to the next, so TV speech is left out instead of starting a follow-up.\r\n- **Noisy wake-ups with face recognition.** When someone is recognized by face during a noisy wake-up, the command starts only once their voice is clear and keeps the first word intact.\r\n- **Faster on CPU.** CPU processing is about 25% faster with the same audio quality. A five-second command now takes 284 ms on an M5 Pro, 349 ms on an Intel i9-13900H and 1.91 seconds on an Intel N100.\r\n- **Faster on NVIDIA GPUs.** CUDA processing is about 15% faster, at 50 ms on a GB10 with `KEEP_GPU_MEMORY=true` and 101 ms on an RTX 3050.\r\n\r\n### Improvements\r\n\r\n- **Icon scale for native dashboard cards (#1968).** A card's icon had one size, so a large Button that shows only its icon had a small icon in the middle of it. Button, Tile, Template, Glance, Entities and Badges cards now have **Icon scale** under **Size**, from 50% to 400%. A card sized to its content grows with its icons. A Tile, a Template card or a card with a set number of rows keeps its height and draws the icon as large as fits. Stacks, Swipe cards and Tabs cards pass their Icon scale to the cards they hold. In code the key is `icon_scale`.\r\n- **Fixed value scale on the Mini graph card (#1969).** A Mini graph always fit its scale to the readings, so a battery that sat at 15% all day filled the whole graph and looked full. The card now has **Min** and **Max**, both **Auto** by default. With Min at 0 and Max at 100, 15% fills 15% of the graph. **Stretch to fit readings** widens the scale for a reading past either end instead of cutting it off. In code the keys are `lower_bound` and `upper_bound`, and mini-graph-card's `~` marks a bound that stretches, such as `lower_bound: ~0`. See [Mini graphs](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#mini-graphs).\r\n- **Icon on the Heading card (#1973).** A Heading card now has **Icon** under **Heading**, so sections such as lights, climate and security are easier to tell apart. The icon shows before the heading in the heading's color and follows its **Style** and **Alignment**. In code the key is `icon`, as on Home Assistant's heading card.\r\n- **Badges with no background (#1974).** The Badges card has a new **Show background** switch, on by default. Turn it off to show each badge as its icon and its text",
+      "changelog": "## What's new in Kiosk Satellite 2026.12.27\r\n\r\nThe Calendar view can now show your to-do lists, and Meta Portals get faster person detection with a people count when Meta's AI logging is on. Native dashboards get icons by state, several lists on one To-do card, clean by room and more for the Vacuum card, and full screen pictures. Adaptive brightness gets a response delay, the built-in Okay Nabu and Okay Nova wake words are retrained, and mute and volume now reach the whole group of a Music Assistant speaker. This release also fixes Music Library playback with a player-filtered Music Assistant token, echo leaking into realtime conversations on 32-bit devices and several issues on native dashboards, timers, cameras and the Bluetooth proxy.\r\n\r\n### New Feature: To-do lists in the Calendar view\r\n\r\nThe to-do lists and the calendar were two separate views. **Show to-do lists** under **Settings > Calendar > To-do** adds the lists to the calendar. Mirrored in the remote admin.\r\n\r\n- **To-do button.** A **To-do** button shows in the calendar's header, at the bottom left on a phone, with the count of what is overdue or due today.\r\n- **Side panel.** On a screen 1100 wide or more the lists stand in a panel on the right of every view. The button puts them away and brings them back, and each kiosk remembers which.\r\n- **Small screens.** On a smaller screen, such as an Echo Show 5, a tablet in portrait or a phone, the button opens the lists over the calendar.\r\n- **Same lists as the To-do view.** The chips for **Today**, **Upcoming** and each list, checkboxes with **Undo**, the item editor, the add field and an arrow that opens the To-do view on the list shown.\r\n- **Lists.** Picks the lists the calendar shows, every list at first. The setting is off at first and the calendar stays as it was.\r\n\r\n### New Feature: Faster person detection and a people count on Meta Portals (#2015)\r\n\r\nThe Portal's person sensor read a heartbeat Portal OS logs every 30 seconds and the Smart Camera's framing lines, which could lag behind someone arriving or leaving and carried no count. With **Enable AI logging** on in Meta's AI service app, Portal OS also logs what its person detector sees about once a second, with the number of people in view. The person sensor now follows these records while they arrive. See [Meta Portal](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/portal.md#faster-detection-with-ai-logging).\r\n\r\n- **Faster.** An arrival registers on the next record and a departure about 3 seconds after the room empties.\r\n- **People count.** A new **People count** sensor reports the count to Home Assistant next to **Person**. Plugins get it as `people` on the `detection.presence` event.\r\n- **AI logging row.** The **Occupancy** row shows **People in view** and a new **AI logging** row under it says whether the records arrive, with an **Open** button to Meta's AI service. The option needs no root and stays on after a restart. Mirrored in the remote admin.\r\n- **Fallback.** When the records stop, the heartbeat takes over again within a few seconds.\r\n\r\n### Improvements\r\n\r\n- **Response delay and touch hold for Adaptive brightness (#2004).** Reaching for a hardware button or using the touchscreen on a device such as an Echo Show 5 shaded the bezel light sensor and dimmed the screen right away. **Settings > Screen & Audio > Adaptive brightness** now has **Response delay** from 0 to 15 seconds, 4 seconds by default. Dimming waits until a drop in light has lasted that long, so passing shadows do not dim the screen. With the device's light sensor, touching the screen or pressing a hardware button also holds dimming back for 4 seconds. Brightening still applies right away. Set **Response delay** to 0 to dim right away. Mirrored in the remote admin.\r\n- **Several lists on one To-do card on native dashboards.** **More lists** in a List or Chips card's settings adds other lists to the card, with a chip for each list showing its count of open items and a red dot when one is overdue. A tap on a chip shows that list. The key is `more_lists` in the code editor. Mirrored in the remote admin.\r\n- **Icons by state on native dashboards.** **Colors by state** is now **Colors and icons by state** on the cards that draw their entity's icon. Each entry takes an **Icon** next to its colors and the card shows the first icon whose conditions are met, so a washer can show one icon while it runs and another once it is done. Available on Tile, Button, Cover, Vacuum, Pill, Light, Statistic and Mini graph cards, a Thermostat card with **Compact style** and per entity on Entities, Glance and Badges cards. The `icon` key of a `color_rules` entry does the same in the code editor. Mirrored in the remote admin.\r\n- **Clean by room on native dashboards.** The Vacuum card, the **Vacuum commands** feature of a Tile card and a vacuum's more info now have a **Clean rooms** button for a vacuum that can clean by area. Tap the rooms mapped to the vacuum in Home Assistant in the order to clean them, then **Start cleaning**.\r\n- **Entities on the Vacuum card.** **Entities** in the Vacuum card's settings shows up to four entities under the name, such as the cleaning progress, the current room or whether the vacuum is charging. A charging sensor that is on turns the battery of the **Large** layout into a charging icon. The `entities` key does the same in the code editor. Mirrored in the remote admin.\r\n- **Full screen pictures on native dashboards.** **Tap** and **Hold** of a Picture card now have **Full screen**, which opens the picture over the whole screen with pinch and double tap to zoom. The picture of an image entity keeps updating while it is open, so a vacuum's map can be watched as the vacuum moves. Mirrored in the remote admin.\r\n- **Opaque plugin voice skins hide the dashboard (#1999).** A plugin can now mark its full screen voice skin with `OverlaySpec.opaque(true)`. The dashboard then leaves the frame under the skin during a full screen turn, as it does un",
       "package": "me.jxl.kiosk_satellite",
       "repository": "jxlarrea/kiosk-satellite",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "2026.12.24",
-      "version": "2026.12.24",
-      "versionName": "2026.12.24",
-      "publishedAt": "2026-12-16T22:51:03Z",
-      "versionCode": "405",
+      "releaseTag": "2026.12.27",
+      "version": "2026.12.27",
+      "versionName": "2026.12.27",
+      "publishedAt": "2026-12-19T07:02:18Z",
+      "versionCode": "408",
       "icon": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
       "banner": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/remote-ui/static/ks_banner_dark.svg",
-      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.24",
+      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.27",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 3286,
       "apk": {
-        "name": "kiosk-satellite-2026.12.24.apk",
-        "size": 268977948,
-        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.24/kiosk-satellite-2026.12.24.apk",
+        "name": "kiosk-satellite-2026.12.27.apk",
+        "size": 269986852,
+        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.27/kiosk-satellite-2026.12.27.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60188,7 +60191,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 87,
+        "downloadCount": 312,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -60196,11 +60199,11 @@
       },
       "variants": [
         {
-          "name": "kiosk-satellite-2026.12.24.arm64-v8a.apk",
-          "size": 117346511,
-          "versionCode": "405",
-          "versionName": "2026.12.24",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.24/kiosk-satellite-2026.12.24.arm64-v8a.apk",
+          "name": "kiosk-satellite-2026.12.27.arm64-v8a.apk",
+          "size": 117650903,
+          "versionCode": "408",
+          "versionName": "2026.12.27",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.27/kiosk-satellite-2026.12.27.arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60331,18 +60334,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1143,
+          "downloadCount": 4075,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2026.12.24.armeabi-v7a.apk",
-          "size": 95432869,
-          "versionCode": "405",
-          "versionName": "2026.12.24",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.24/kiosk-satellite-2026.12.24.armeabi-v7a.apk",
+          "name": "kiosk-satellite-2026.12.27.armeabi-v7a.apk",
+          "size": 95789221,
+          "versionCode": "408",
+          "versionName": "2026.12.27",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.27/kiosk-satellite-2026.12.27.armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60473,18 +60476,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 810,
+          "downloadCount": 2646,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2026.12.24.x86_64.apk",
-          "size": 107851802,
-          "versionCode": "405",
-          "versionName": "2026.12.24",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.24/kiosk-satellite-2026.12.24.x86_64.apk",
+          "name": "kiosk-satellite-2026.12.27.x86_64.apk",
+          "size": 108220442,
+          "versionCode": "408",
+          "versionName": "2026.12.27",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.27/kiosk-satellite-2026.12.27.x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60615,7 +60618,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 36,
+          "downloadCount": 65,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -67839,20 +67842,20 @@
       "name": "HyperPrivacy 隐私卫士",
       "package": "io.github.hyprivacy",
       "repository": "12dora/hyper-privacy",
-      "releaseTag": "v0.6.4",
-      "versionName": "0.6.4",
-      "publishedAt": "2026-12-10T12:57:33Z",
+      "releaseTag": "v0.7.1",
+      "versionName": "0.7.1",
+      "publishedAt": "2026-12-19T05:41:11Z",
       "shortDescription": "面向小米 HyperOS 的 LSPosed 隐私与广告拦截模块，覆盖系统应用与用户安装应用，不影响厂商核心服务。已支持无需 Root 的 Shizuku 模式（功能受限）。",
       "shizukuRole": "optional",
-      "version": "0.6.4",
-      "longDescription": "面向小米 HyperOS 的 LSPosed 隐私与广告拦截模块，覆盖系统应用与用户安装应用，不影响厂商核心服务。已支持无需 Root 的 Shizuku 模式（功能受限）。\n\n基于 HyperOS 4 真机系统应用分析构建，内置 110 条规则（默认开启 97 条），覆盖 123 个系统应用，同时支持离线识别第三方应用内嵌的 210 个追踪 SDK（含 71 个广告 SDK）。应用商店、推送、云同步、查找设备、天气与系统更新等厂商服务均保持正常。模块应用本身不申请网络权限。\n\n以下能力在系统服务层面向第三方应用生效，不影响系统与厂商组件：\n\n防护范围、保持正常的服务与数据采集方式详见 [防护范围与规则覆盖](docs/privacy-surface.md) 与 [应用如何收集隐私数据](docs/collection-techniques.md)。\n\n同一安装包：LSPosed 模块生效时使用完整功能；未安装 LSPosed 时，可通过 Shizuku 启用「免 Root 模式」。\n\n免 Root 模式仅使用 shell 权限，无法注入其他应用进程或系统服务，因此只能复现内核防火墙这一层。详见 [免 Root 模式](docs/rootless.md)。\n\nHyperOS 已内置剪贴板读取提示、应用联网控制、自启动与关联启动管理、OAID 重置、模糊位置、空白通行证、应用行为记录、应用锁与应用分身。HyperPrivacy 不重复实现上述功能，专注于系统应用上报通道、第三方应用追踪 SDK 与跨应用设备关联防护。\n\n环境要求：HyperOS（Android 14 及以上），已获取 Root 权限并安装 LSPosed（libxposed API 101 及以上）。\n\n1. 前往 [Releases](https://github.com/12dora/hyper-privacy/releases) 下载并安装最新 APK。\n\n2. 在 LSPosed 中启用 HyperPrivacy，于右上角菜单选择「勾选推荐」。\n\n3. 重启设备后打开 HyperPrivacy，确认首页显示「保护已生效」。\n\n4. 如需保护第三方应用，在「应用」页开启对应开关（长按可多选批量开启），于 LSPosed 通知中一次确认全部应用的作用域，然后重启这些应用。",
+      "version": "0.7.1",
+      "longDescription": "面向小米 HyperOS 的 LSPosed 隐私与广告拦截模块，覆盖系统应用与用户安装应用，不影响厂商核心服务。已支持无需 Root 的 Shizuku 模式（功能受限）。\n\n基于 HyperOS 4 真机系统应用分析构建，内置 109 条规则（默认开启 96 条），覆盖 122 个系统应用，同时支持离线识别第三方应用内嵌的 210 个追踪 SDK（含 71 个广告 SDK）。应用商店、推送、云同步、查找设备、天气与系统更新等厂商服务均保持正常。模块应用本身不申请网络权限。\n\n以下能力在系统服务层面向第三方应用生效，不影响系统与厂商组件：\n\n防护范围、保持正常的服务与数据采集方式详见 [防护范围与规则覆盖](docs/privacy-surface.md) 与 [应用如何收集隐私数据](docs/collection-techniques.md)。\n\n同一安装包：LSPosed 模块生效时使用完整功能；未安装 LSPosed 时，可通过 Shizuku 启用「免 Root 模式」。\n\n免 Root 模式仅使用 shell 权限，无法注入其他应用进程或系统服务，因此只能复现内核防火墙这一层。详见 [免 Root 模式](docs/rootless.md)。\n\nHyperOS 已内置剪贴板读取提示、应用联网控制、自启动与关联启动管理、OAID 重置、模糊位置、空白通行证、应用行为记录、应用锁与应用分身。HyperPrivacy 不重复实现上述功能，专注于系统应用上报通道、第三方应用追踪 SDK 与跨应用设备关联防护。\n\n环境要求：HyperOS（Android 14 及以上），已获取 Root 权限并安装 LSPosed（libxposed API 101 及以上）。\n\n1. 前往 [Releases](https://github.com/12dora/hyper-privacy/releases) 下载并安装最新 APK。\n\n2. 在 LSPosed 中启用 HyperPrivacy，于右上角菜单选择「勾选推荐」。\n\n3. 重启设备后打开 HyperPrivacy，确认首页显示「保护已生效」。\n\n4. 如需保护第三方应用，在「应用」页开启对应开关（长按可多选批量开启），于 LSPosed 通知中一次确认全部应用的作用域，然后重启这些应用。",
       "sourceType": "open_source",
-      "versionCode": "12",
-      "releaseUrl": "https://github.com/12dora/hyper-privacy/releases/tag/v0.6.4",
+      "versionCode": "14",
+      "releaseUrl": "https://github.com/12dora/hyper-privacy/releases/tag/v0.7.1",
       "apk": {
-        "name": "hyper-privacy-v0.6.4.apk",
-        "size": 3426754,
-        "download": "https://github.com/12dora/hyper-privacy/releases/download/v0.6.4/hyper-privacy-v0.6.4.apk",
+        "name": "hyper-privacy-v0.7.1.apk",
+        "size": 3463466,
+        "download": "https://github.com/12dora/hyper-privacy/releases/download/v0.7.1/hyper-privacy-v0.7.1.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.RECEIVE_BOOT_COMPLETED"
@@ -67869,14 +67872,14 @@
         ],
         "minSdkVersion": 34,
         "targetSdkVersion": 37,
-        "downloadCount": 364,
+        "downloadCount": 61,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "fb54920871fce42aa861c0a19b0ec38e97b2699e1856f380dad210eb0d2b4ad7"
         ]
       },
       "variants": [],
-      "changelog": "**Full Changelog**: https://github.com/12dora/hyper-privacy/compare/v0.6.3...v0.6.4",
+      "changelog": "**Full Changelog**: https://github.com/12dora/hyper-privacy/compare/v0.7.0...v0.7.1",
       "license": "MIT",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 42
@@ -75498,24 +75501,24 @@
       "name": "Restoid - Backup Tool",
       "shortDescription": "All-in-one encrypted, deduplicated Android data backup powered by [`restic`](https://github.com/restic/restic/).",
       "longDescription": "All-in-one encrypted, deduplicated Android data backup powered by [`restic`](https://github.com/restic/restic/).\n\nRestoid is a free, open-source backup app for Android built on restic. Backups are encrypted, deduplicated, and stored in a standard restic repository that you can open on any computer with the `restic` CLI.\n\nOfficial F-Droid updates may be delayed. For instant updates directly from CI, add the custom repository\n\nIf you find a bug, have a feature request, or want to help clean up the code, please:\n\n1.  **Open an issue** to discuss the change.\n\n2.  Fork the repository and submit a pull request.\n\nTranslations are managed on [Crowdin](https://crowdin.com/project/restoid) and synced to this repository automatically.\n\nRestoid is free and open-source with no ads or tracking. If you find it useful and want to support its development, you can donate via:\n\nThis project is licensed under the **GNU General Public License v3.0**. See the `LICENSE` file for details.",
-      "changelog": "## Highlights\n\n* Interactive rclone remote setup, OAuth sign-in, testing, and full-screen config editor\n* Confirm before initializing a new repository, preserve form state across backends, and add REST/S3 hints\n* Disable default task selections and auto-enable modules when edited\n* Background running operations on Back, add an explicit Stop button, and return Home on Done\n* Fix rclone.conf and Restic cache ownership after root runs, add low-storage hints, and polish UI copy\n\n\n## Full Changelog\n\n### New Features & Improvements\n\n- **Interactive rclone remote setup & management** – Create, edit, test, and delete rclone remotes directly inside Restoid through a guided wizard (including browser-based OAuth sign-in for providers like Google Drive and OneDrive), or manage raw config in a full-screen `rclone.conf` editor. You can also pick an existing remote or create a new one straight from the repository form.\n- **Safer repository setup & backend switching** – Restoid now asks for confirmation before initializing a new repository when none exists at the target location, preserves your entered paths when switching between Local, SFTP, REST, S3, and Rclone, and adds clearer labels and format examples for REST and S3 endpoints.\n- **Smarter task & preset configuration** – New setups and presets no longer pre-enable Applications or Check Integrity by default. Editing settings inside Applications, Custom Files & Folders, or Device Data automatically enables that module (and disables it again if cleared).\n- **Improved operation progress navigation & Stop button** – Pressing Back during a running operation now leaves it running in the background so you can freely browse the app, an explicit **Stop** button lets you cancel with confirmation, and tapping **Done** after completion returns to the Home tab.\n- **UI copy, layout & restore summary polish** – Balanced setup wizard button widths, clarified what Root and Shizuku access unlock and fixed the Unrestricted battery description, improved restore summaries (selected app counts, compact custom-folder destinations, and Restore Install Source subtitle), and refined schedule interval and untagged-preset conflict messages.\n\n### Bug Fixes\n\n- **Fixed rclone config permission errors after root runs** – Restores app UID ownership on `rclone.conf` after root-executed Restic/Rclone operations (such as OAuth token refreshes) and handles unreadable configs safely so subsequent runs and Settings no longer fail with `EACCES` or crash.\n- **Fixed Restic cache permissions & added low-storage hints** – Restores app ownership on Restic's cache files after root runs, fixing negative \"User data\" sizes and disabled \"Clear storage\" in Android App Info. Backups and restores that fail due to low internal storage now also show a clear low-storage hint.\n\n\n<details>\n<summary>What's Changed</summary>\n\n* fix(e2e): retry adb root until adbd reconnects as uid 0 by @hddq in https://github.com/hddq/restoid/pull/474\n* feat(rclone): add interactive remote setup and management by @hddq in https://github.com/hddq/restoid/pull/461\n* fix(welcome): balance setup wizard button widths by @hddq in https://github.com/hddq/restoid/pull/475\n* fix(restic): move RESTIC_CACHE_DIR to noBackupFilesDir (v1.2.0-beta.1) by @hddq in https://github.com/hddq/restoid/pull/476\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/478\n* fix(deps): update module golang.org/x/crypto to v0.62.0 by @renovate[bot] in https://github.com/hddq/restoid/pull/480\n* fix(restic): keep cache in cacheDir with app UID ownership and low-storage hint by @hddq in https://github.com/hddq/restoid/pull/479\n* fix(ui): polish copy, subtitles, and restore summaries by @hddq in https://github.com/hddq/restoid/pull/481\n* feat(repo): confirm before init, preserve form state, and add REST/S3 hints by @hddq in https://github.com/hddq/restoid/pull/482\n* feat(operation): background on back, add stop button, and return to home on done by @hddq in https://github.com/hddq/restoid/pull/484\n* ci: upload debug APKs separately per ABI by @hddq in https://github.com/hddq/restoid/pull/485\n* feat(tasks): disable default selections and auto-enable edited modules by @hddq in https://github.com/hddq/restoid/pull/483\n* fix(rclone): restore app UID ownership on rclone.conf after root runs by @hddq in https://github.com/hddq/restoid/pull/487\n* fix(tasks): default contacts backup to disabled under device data by @hddq in https://github.com/hddq/restoid/pull/490\n* chore(release): prepare v1.2.0 by @hddq in https://github.com/hddq/restoid/pull/491\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/492\n\n\n**Full Changelog**: https://github.com/hddq/restoid/compare/v1.1.1...v1.2.0\n\n</details>\n\n---\n\n### Which APK should I download?\n\n- **`standalone` (`app-standalone-*.apk`)**: Includes a built-in in-app updater. Recommended if you install APKs directly from GitHub.\n- **`standard` (`app-standard-*.apk`)**: No built-in updater. Recommended for **F-Droid** and **Obtainium** users (Obtainium APK filter regex: `app-standard-.*\\.apk`).\n- **Architecture**: Choose `arm64-v8a` for most modern phones, `x86_64` for emulators/x86 devices, or `universal` if unsure.",
+      "changelog": "## Highlights\n\n* Back up and restore apps without root via Shizuku (APK, OBB, permissions)\n* Per-app network policy and opt-in no_backup data backup\n* Warn about apps with Android Keystore-encrypted data\n* Keep Keystore keys on restore, so encrypted app data stays readable\n* Fix restoring old apps on Android 14+ and empty Health Connect exports\n* Complete Russian and Italian translations\n\n\n## Full Changelog\n\n### New Features & Improvements\n\n- **App backup and restore without root via Shizuku** – Without root, Restoid can now back up and restore APKs, OBB data, runtime permissions, special access and accessibility for your apps. Types that need root are shown as disabled instead of blocking the whole backup.\n- **Per-app network policy backup & restore** – A new **Network policy** backup type saves and restores each app's network access and background data restrictions.\n- **No-backup Data as a per-app option** – Apps' `no_backup` folders are now left out by default, as Android intends for device-local data. A new **No-backup Data** type lets you include them per app when backing up and restoring.\n- **Warnings for Keystore-encrypted app data** – On rooted Android 12+ devices, apps that encrypt their data with Android Keystore keys get a warning icon in the backup and restore app lists, plus a card explaining that this data may not restore on a new device or in another user profile.\n- **Russian and Italian translations** – The Russian and Italian translations are now complete and polished.\n\n### Bug Fixes\n\n- **Restored apps keep their Keystore-encrypted data** – Restoring app data no longer runs `pm clear`, which deleted the app's Android Keystore keys and left encrypted data unreadable even when restoring on the same device. Restoid now empties the app's data and cache folders itself.\n- **Safer app data restores** – Restores keep the app's native library link and its cache folders intact, skip device-protected caches, and no longer back up or restore the Google Play services app ID, which identifies a single install for push notifications.\n- **Fixed APK installs of older apps on Android 14+** – Apps targeting an old Android version can be restored again, by bypassing Android 14's low-target-SDK install block, with a fallback for devices that don't support the bypass.\n- **Health Connect backups via Shizuku no longer save empty exports** – Restoid waits for Health Connect's own cleanup before exporting, and fails the backup instead of saving an empty one if the export has no records.\n- **More reliable Shizuku and network policy handling** – Fixed a leak that kept Shizuku helper processes running after operations, and retries when Android's network policy service isn't ready yet.\n\n\n<details>\n<summary>What's Changed</summary>\n\n* fix(deps): update dependency androidx.core:core-ktx to v1.20.0 by @renovate[bot] in https://github.com/hddq/restoid/pull/496\n* refactor(tasks): centralize editor defaults and module mutation helpers by @hddq in https://github.com/hddq/restoid/pull/493\n* docs: require failing on missing access instead of silent skips by @hddq in https://github.com/hddq/restoid/pull/497\n* feat(backup): back up and restore apps without root via Shizuku by @hddq in https://github.com/hddq/restoid/pull/488\n* refactor(access): decide backup and restore access from one requirement table by @hddq in https://github.com/hddq/restoid/pull/498\n* i18n(ru): complete and polish Russian translation by @tommynok in https://github.com/hddq/restoid/pull/500\n* fix(restore): exclude user_de caches and preserve private app cache directories by @hddq in https://github.com/hddq/restoid/pull/502\n* fix(backup): exclude and preserve app native lib symlink during backup and restore by @hddq in https://github.com/hddq/restoid/pull/501\n* fix(backup): exclude gms appid and make no_backup app data opt-in by @hddq in https://github.com/hddq/restoid/pull/505\n* fix(restore): pass --bypass-low-target-sdk-block on Android 14+ with fallback by @hddq in https://github.com/hddq/restoid/pull/506\n* test(e2e): add rooted device data and custom directory backup/restore checks by @hddq in https://github.com/hddq/restoid/pull/499\n* fix(restore): skip pm clear when unselected app data scopes have existing data by @hddq in https://github.com/hddq/restoid/pull/504\n* chore(deps): update actions/upload-artifact action to v7 by @renovate[bot] in https://github.com/hddq/restoid/pull/507\n* chore: add script to merge store screenshots by @hddq in https://github.com/hddq/restoid/pull/511\n* fix(shizuku): implement destroy() transaction 16777114 to stop UserService process leak by @hddq in https://github.com/hddq/restoid/pull/509\n* feat(backup): add per-app network policy backup and restore by @hddq in https://github.com/hddq/restoid/pull/512\n* feat(backup): move no_backup data option into per-app backup and restore types by @hddq in https://github.com/hddq/restoid/pull/510\n* fix(network-policy): retry on broadcast race and simplify bridge payload by @hddq in https://github.com/hddq/restoid/pull/513\n* fix(health-connect): prevent empty Shizuku exports from Health Connect's cleanup race by @hddq in https://github.com/hddq/restoid/pull/514\n* fix(deps): update dependency androidx.activity:activity-compose to v1.13.1 by @renovate[bot] in https://github.com/hddq/restoid/pull/515\n* fix(health-connect): fail the Shizuku export when waiting for Health Connect's cleanup times out by @hddq in https://github.com/hddq/restoid/pull/516\n* test(e2e): add non-root Shizuku matrix job for backup/restore checks by @hddq in https://github.com/hddq/restoid/pull/508\n* test(e2e): cover no_backup, cache, lib, and gms app-id handling plus partial restore by @hddq in https://github.com/hddq/restoid/pull/517\n* feat(apps): warn about apps with Android Keystore-encrypted data by @hddq in https://github.com/hddq/restoid/pull/518\n* fix(restore): keep Android Keystore keys by not running pm clear before restoring app data by @hddq in https://github.com/hddq/restoid/pull/519\n*",
       "package": "io.github.hddq.restoid",
       "repository": "hddq/restoid",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.2.0",
-      "version": "1.2.0",
-      "versionName": "1.2.0",
-      "publishedAt": "2026-12-16T11:55:45Z",
-      "versionCode": "441",
+      "releaseTag": "v1.3.0",
+      "version": "1.3.0",
+      "versionName": "1.3.0",
+      "publishedAt": "2026-12-19T05:42:58Z",
+      "versionCode": "451",
       "icon": "https://raw.githubusercontent.com/hddq/restoid/b0aff280f954747c4bc8352a036a01c6d9b6755c/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/hddq/restoid/releases/tag/v1.2.0",
+      "releaseUrl": "https://github.com/hddq/restoid/releases/tag/v1.3.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "apk": {
         "name": "app-standalone-arm64-v8a-release.apk",
-        "size": 50530219,
-        "download": "https://github.com/hddq/restoid/releases/download/v1.2.0/app-standalone-arm64-v8a-release.apk",
+        "size": 50515511,
+        "download": "https://github.com/hddq/restoid/releases/download/v1.3.0/app-standalone-arm64-v8a-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -75606,7 +75609,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 37,
-        "downloadCount": 114,
+        "downloadCount": 104,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -75615,10 +75618,10 @@
       "variants": [
         {
           "name": "app-standalone-universal-release.apk",
-          "size": 105305812,
-          "versionCode": "440",
-          "versionName": "1.2.0",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.2.0/app-standalone-universal-release.apk",
+          "size": 105291104,
+          "versionCode": "450",
+          "versionName": "1.3.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.3.0/app-standalone-universal-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -75709,7 +75712,7 @@
           ],
           "minSdkVersion": 29,
           "targetSdkVersion": 37,
-          "downloadCount": 14,
+          "downloadCount": 9,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -75717,10 +75720,316 @@
         },
         {
           "name": "app-standalone-x86_64-release.apk",
-          "size": 62890903,
-          "versionCode": "442",
-          "versionName": "1.2.0",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.2.0/app-standalone-x86_64-release.apk",
+          "size": 62876191,
+          "versionCode": "452",
+          "versionName": "1.3.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.3.0/app-standalone-x86_64-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
+            },
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_CALENDAR"
+            },
+            {
+              "name": "android.permission.READ_CALL_LOG"
+            },
+            {
+              "name": "android.permission.READ_CONTACTS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "android.permission.READ_SMS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECEIVE_SMS"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.USE_BIOMETRIC"
+            },
+            {
+              "name": "android.permission.USE_FINGERPRINT"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_CALENDAR"
+            },
+            {
+              "name": "android.permission.WRITE_CALL_LOG"
+            },
+            {
+              "name": "android.permission.WRITE_CONTACTS"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 37,
+          "downloadCount": 16,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+          ]
+        },
+        {
+          "name": "app-standard-arm64-v8a-release.apk",
+          "size": 50474887,
+          "versionCode": "451",
+          "versionName": "1.3.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.3.0/app-standard-arm64-v8a-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
+            },
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_CALENDAR"
+            },
+            {
+              "name": "android.permission.READ_CALL_LOG"
+            },
+            {
+              "name": "android.permission.READ_CONTACTS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "android.permission.READ_SMS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECEIVE_SMS"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.USE_BIOMETRIC"
+            },
+            {
+              "name": "android.permission.USE_FINGERPRINT"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_CALENDAR"
+            },
+            {
+              "name": "android.permission.WRITE_CALL_LOG"
+            },
+            {
+              "name": "android.permission.WRITE_CONTACTS"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 37,
+          "downloadCount": 75,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+          ]
+        },
+        {
+          "name": "app-standard-universal-release.apk",
+          "size": 105250480,
+          "versionCode": "450",
+          "versionName": "1.3.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.3.0/app-standard-universal-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
+            },
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_CALENDAR"
+            },
+            {
+              "name": "android.permission.READ_CALL_LOG"
+            },
+            {
+              "name": "android.permission.READ_CONTACTS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "android.permission.READ_SMS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECEIVE_SMS"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.USE_BIOMETRIC"
+            },
+            {
+              "name": "android.permission.USE_FINGERPRINT"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_CALENDAR"
+            },
+            {
+              "name": "android.permission.WRITE_CALL_LOG"
+            },
+            {
+              "name": "android.permission.WRITE_CONTACTS"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 37,
+          "downloadCount": 21,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+          ]
+        },
+        {
+          "name": "app-standard-x86_64-release.apk",
+          "size": 62835567,
+          "versionCode": "452",
+          "versionName": "1.3.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.3.0/app-standard-x86_64-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -75812,303 +76121,6 @@
           "minSdkVersion": 29,
           "targetSdkVersion": 37,
           "downloadCount": 6,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-          ]
-        },
-        {
-          "name": "app-standard-arm64-v8a-release.apk",
-          "size": 50486099,
-          "versionCode": "441",
-          "versionName": "1.2.0",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.2.0/app-standard-arm64-v8a-release.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_LOCAL_NETWORK"
-            },
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.ACCESS_WIFI_STATE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-            },
-            {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.QUERY_ALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.READ_CALENDAR"
-            },
-            {
-              "name": "android.permission.READ_CALL_LOG"
-            },
-            {
-              "name": "android.permission.READ_CONTACTS"
-            },
-            {
-              "name": "android.permission.READ_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "android.permission.READ_SMS"
-            },
-            {
-              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-            },
-            {
-              "name": "android.permission.RECEIVE_SMS"
-            },
-            {
-              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-            },
-            {
-              "name": "android.permission.USE_BIOMETRIC"
-            },
-            {
-              "name": "android.permission.USE_FINGERPRINT"
-            },
-            {
-              "name": "android.permission.WAKE_LOCK"
-            },
-            {
-              "name": "android.permission.WRITE_CALENDAR"
-            },
-            {
-              "name": "android.permission.WRITE_CALL_LOG"
-            },
-            {
-              "name": "android.permission.WRITE_CONTACTS"
-            },
-            {
-              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            }
-          ],
-          "minSdkVersion": 29,
-          "targetSdkVersion": 37,
-          "downloadCount": 51,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-          ]
-        },
-        {
-          "name": "app-standard-universal-release.apk",
-          "size": 105261696,
-          "versionCode": "440",
-          "versionName": "1.2.0",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.2.0/app-standard-universal-release.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_LOCAL_NETWORK"
-            },
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.ACCESS_WIFI_STATE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-            },
-            {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.QUERY_ALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.READ_CALENDAR"
-            },
-            {
-              "name": "android.permission.READ_CALL_LOG"
-            },
-            {
-              "name": "android.permission.READ_CONTACTS"
-            },
-            {
-              "name": "android.permission.READ_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "android.permission.READ_SMS"
-            },
-            {
-              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-            },
-            {
-              "name": "android.permission.RECEIVE_SMS"
-            },
-            {
-              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-            },
-            {
-              "name": "android.permission.USE_BIOMETRIC"
-            },
-            {
-              "name": "android.permission.USE_FINGERPRINT"
-            },
-            {
-              "name": "android.permission.WAKE_LOCK"
-            },
-            {
-              "name": "android.permission.WRITE_CALENDAR"
-            },
-            {
-              "name": "android.permission.WRITE_CALL_LOG"
-            },
-            {
-              "name": "android.permission.WRITE_CONTACTS"
-            },
-            {
-              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            }
-          ],
-          "minSdkVersion": 29,
-          "targetSdkVersion": 37,
-          "downloadCount": 21,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-          ]
-        },
-        {
-          "name": "app-standard-x86_64-release.apk",
-          "size": 62846783,
-          "versionCode": "442",
-          "versionName": "1.2.0",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.2.0/app-standard-x86_64-release.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_LOCAL_NETWORK"
-            },
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.ACCESS_WIFI_STATE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-            },
-            {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.QUERY_ALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.READ_CALENDAR"
-            },
-            {
-              "name": "android.permission.READ_CALL_LOG"
-            },
-            {
-              "name": "android.permission.READ_CONTACTS"
-            },
-            {
-              "name": "android.permission.READ_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "android.permission.READ_SMS"
-            },
-            {
-              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-            },
-            {
-              "name": "android.permission.RECEIVE_SMS"
-            },
-            {
-              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-            },
-            {
-              "name": "android.permission.USE_BIOMETRIC"
-            },
-            {
-              "name": "android.permission.USE_FINGERPRINT"
-            },
-            {
-              "name": "android.permission.WAKE_LOCK"
-            },
-            {
-              "name": "android.permission.WRITE_CALENDAR"
-            },
-            {
-              "name": "android.permission.WRITE_CALL_LOG"
-            },
-            {
-              "name": "android.permission.WRITE_CONTACTS"
-            },
-            {
-              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            }
-          ],
-          "minSdkVersion": 29,
-          "targetSdkVersion": 37,
-          "downloadCount": 7,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
