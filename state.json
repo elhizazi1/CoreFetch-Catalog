@@ -123752,8 +123752,8 @@
         {
           "name": "OneHZ",
           "shortDescription": "Refresh-rate control for Samsung and Xiaomi/Redmi/POCO screens via Shizuku",
-          "longDescription": "OneHZ keeps the refresh rate of Samsung and Xiaomi/Redmi/POCO displays under control: smoother when you touch the screen, quieter when you rest, and lighter when the screen is off.\n\nIt changes the display refresh rate through Shizuku only. There is no root requirement, no direct ADB from the app, no WRITE_SECURE_SETTINGS, and no AccessibilityService.\n\nFeatures\n* Reusable Economy, Balanced and Performance profiles, plus custom profiles.\n* Manual profile selection with optional Automatic Economy while the system battery saver is on.\n* Per-app assignments that follow a saved profile, pin a fixed rate or hand control back to the system.\n* Activation rules for low battery, charging and a time window, each pointing at a saved profile.\n* Per-profile video minimum and detection rules, plus a global forced-video app list. Picture-in-picture is detected from the pinned task.\n* AOD control has a single master switch on Home; rate and brightness are independent. AOD always uses the panel minimum; Samsung-only AOD brightness with a safety band, a night schedule and a system restore action.\n* Optional Sleep (forced Doze) with a first-enable warning, guards and local measurements. Usage shows the Sleep/Doze summary, and the Sleep detail keeps a compact summary.\n* Backup and restore of profiles, app assignments and targets, activation rules, video, AOD, Sleep settings and the master switch.\n* Quick controls: one-hour pause, an on/off Quick Settings tile, a state-aware notification with an optional pinned mode, and launcher shortcuts.\n* System changes screen with the keys OneHZ may write, current and original values, restore-all and a panel report.\n* Device-aware default profiles on a fresh install.\n* Guided setup for display compatibility, Shizuku, battery optimization, Doze, and notifications.\n* Diagnostics, light/dark/AMOLED themes, and English, Portuguese (Brazil), Spanish, German, Russian, and Simplified Chinese UI.\n\nRequirements\n* A Samsung phone, a Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or a capability-confirmed AOSP/LineageOS ROM (experimental, untested) whose display exposes at least two refresh rates. LTPO is not required.\n* Android 12 (API 31) or newer.\n* Shizuku installed and running.\n\nThe Shizuku app is separate and is not bundled with OneHZ. OneHZ includes only the MIT-licensed Shizuku API client library. Without the Shizuku app, OneHZ cannot control the display. OneHZ is tested on the Samsung Galaxy S25+ (SM-S936B) with Android 17 / One UI 9.0 and on the POCO X7 Pro (2412DPC0AG) with Android 16 / HyperOS 3.0; other models and Android versions may work but are not tested.\n\nNotes\n* AOD brightness is Samsung-only; on Xiaomi the row is shown disabled with an explanation.\n* On the tested POCO X7 Pro, 30 Hz is dimmer at the panel level. OneHZ cannot compensate and shows a warning in the profile editor.\n\nPrivacy\n* No ads, analytics, telemetry, or accounts.\n* Profiles and settings stay on the device.\n* An optional update check is off by default. When enabled, it only reads the public GitHub Releases API when the app opens. It never downloads or installs an APK and never runs in the background.\n\nPermissions\n* QUERY_ALL_PACKAGES: list installed apps so you can create per-app profiles.\n* RECEIVE_BOOT_COMPLETED: reapply the profile after a reboot.\n* FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: keep the optional engine service alive.\n* POST_NOTIFICATIONS: show the foreground-service notification.\n* REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: optional, so the system does not kill the engine.\n* INTERNET: only for the optional GitHub update check.\n* Shizuku permission: perform the privileged display and settings operations.\n\nOneHZ is free software under the MIT license. Source code and releases: https://github.com/neveSZ/onehz",
-          "changelog": "Fixed refresh-rate writes failing silently when the system peak/min settings were absent, fixed the Sleep 'Partial data' badge never clearing after 24h of use, and labeled charging sessions in Usage so consumption during charging is explained instead of missing.",
+          "longDescription": "OneHZ keeps the refresh rate of Samsung and Xiaomi/Redmi/POCO displays under control: smoother when you touch the screen, quieter when you rest, and lighter when the screen is off.\n\nIt changes the display refresh rate through Shizuku only. There is no root requirement, no direct ADB from the app, no WRITE_SECURE_SETTINGS, and no AccessibilityService.\n\nFeatures\n* Reusable Economy, Balanced and Performance profiles, plus custom profiles.\n* Manual profile selection with optional Automatic Economy while the system battery saver is on.\n* Per-app assignments that follow a saved profile, pin a fixed rate or hand control back to the system.\n* Activation rules for low battery, charging and a time window, each pointing at a saved profile.\n* Per-profile video minimum and detection rules, plus a global forced-video app list. Picture-in-picture is detected from the pinned task.\n* AOD control has a single master switch on Home; rate and brightness are independent. AOD always uses the panel minimum; Samsung-only AOD brightness with a safety band, a night schedule and a system restore action.\n* Optional Sleep (forced Doze) with a first-enable warning, guards and local measurements. Usage shows the Sleep/Doze summary, and the Sleep detail keeps a compact summary.\n* Backup and restore of profiles, app assignments and targets, activation rules, video, AOD, Sleep settings and the master switch.\n* Quick controls: one-hour pause, an on/off Quick Settings tile, a state-aware notification with an optional pinned mode, and launcher shortcuts.\n* System changes screen with the keys OneHZ may write, current and original values, restore-all and a panel report.\n* Device-aware default profiles on a fresh install.\n* Guided setup for display compatibility, Shizuku, battery optimization, Doze, and notifications.\n* Diagnostics, light/dark/AMOLED themes, and English, Portuguese (Brazil), Spanish, German, Russian, Simplified Chinese, and Indonesian UI.\n\nRequirements\n* A Samsung phone, a Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or a capability-confirmed AOSP/LineageOS ROM (experimental, untested) whose display exposes at least two refresh rates. LTPO is not required.\n* Android 12 (API 31) or newer.\n* Shizuku installed and running.\n\nThe Shizuku app is separate and is not bundled with OneHZ. OneHZ includes only the MIT-licensed Shizuku API client library. Without the Shizuku app, OneHZ cannot control the display. OneHZ is tested on the Samsung Galaxy S25+ (SM-S936B) with Android 17 / One UI 9.0 and on the POCO X7 Pro (2412DPC0AG) with Android 16 / HyperOS 3.0; other models and Android versions may work but are not tested.\n\nNotes\n* AOD brightness is Samsung-only; on Xiaomi the row is shown disabled with an explanation.\n* On the tested POCO X7 Pro, 30 Hz is dimmer at the panel level. OneHZ cannot compensate and shows a warning in the profile editor.\n\nPrivacy\n* No ads, analytics, telemetry, or accounts.\n* Profiles and settings stay on the device.\n* An optional update check is off by default. When enabled, it only reads the public GitHub Releases API when the app opens. It never downloads or installs an APK and never runs in the background.\n\nPermissions\n* QUERY_ALL_PACKAGES: list installed apps so you can create per-app profiles.\n* RECEIVE_BOOT_COMPLETED: reapply the profile after a reboot.\n* FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: keep the optional engine service alive.\n* POST_NOTIFICATIONS: show the foreground-service notification.\n* REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: optional, so the system does not kill the engine.\n* INTERNET: only in the GitHub build, for the optional update check. The F-Droid build declares no INTERNET permission and includes no update checker.\n* Shizuku permission: perform the privileged display and settings operations.\n\nOneHZ is free software under the MIT license. Source code and releases: https://github.com/neveSZ/onehz",
+          "changelog": "# OneHZ 1.3.5\n\nFeature and reliability release adding Indonesian, a one-time release-notes dialog after updates,\nand navigation fixes so the Back button, notifications and launcher shortcuts reuse the app\ninstead of stacking copies with their own pages.\n\n## Highlights\n\n- **Indonesian UI and store listing.** Indonesian (`id`) translations ship for the app, its\n  status manifest and the Fastlane listing, with localized `id-ID` store screenshots. The\n  pt-BR release-notes strings added for this release were reviewed by the author; the other\n  AI-assisted locales keep their existing status.\n- **In-app release notes after an update.** The first normal open after a version change shows\n  the current Fastlane changelog in a dialog, in the app language (English fallback). A fresh\n  install skips the dialog because Setup is the onboarding, shortcut launches wait for the\n  next normal open, and the same dialog is always available from About. The build packages the\n  changelogs as generated assets, and `ReleaseNotes` unit tests cover locale mapping and the\n  show/mark-seen/none decisions.\n- **Back button and notification reuse the app instance.** `MainActivity` is now `singleTop`\n  and the persistent notification opens it with `SINGLE_TOP | CLEAR_TOP`, so tapping the\n  notification brings the existing window forward instead of stacking another copy with its\n  own saved page. Shortcut actions are consumed after handling, so theme or language\n  recreations do not replay them, and the Diagnostics shortcut navigates the existing shell\n  instead of recreating the activity.\n- **Sleep link lands on Usage.** The Sleep screen's history link now clears the settings\n  overlay, so the link opens the Usage tab instead of a stale Diagnostics screen.\n- **Static launcher shortcuts keep the current page.** Static shortcut intents are always\n  launched with `NEW_TASK | CLEAR_TASK`, which cleared the app task before the action ran.\n  Pause, Economy and Diagnostics now pass through an invisible trampoline activity with an\n  empty task affinity that forwards the action to the existing `MainActivity` with\n  `NEW_TASK | SINGLE_TOP | CLEAR_TOP`, keeping one instance and the current page.\n\n## Upgrade and data\n\nInstall over 1.3.4 or earlier (`versionCode` `1030600`). Both flavors share the same package\nname (`io.github.nevesz.onehz`) and release signing key, so profiles, app assignments, Sleep\nrecords and settings are preserved.\n\n- On the first normal open after updating, the new version's notes appear once; the version is\n  recorded locally in `release_notes_seen_version`, which is not part of backups (like theme\n  and language).\n- A clean install records the version silently and does not show the dialog before or after\n  setup; About → What's new in this version still opens the notes.\n- The release build now consumes the per-flavor Baseline Profile from\n  `app/src/githubRelease/` and `app/src/fdroidRelease/`; the older shared `app/src/release/`\n  profile files are removed.\n\n## Verification\n\n- Automated gates: `scripts/validate-version.py --tag v1.3.5`, `scripts/validate-fastlane.py`\n  (7 locales), `scripts/translations.py check`, `write-docs --check` and `audit` (646 strings,\n  no findings), `testGithubDebugUnitTest`, `testFdroidDebugUnitTest`, `lintGithubDebug`,\n  `lintFdroidDebug`, `assembleGithubDebug`, `assembleFdroidDebug`, `assembleGithubRelease` and\n  `assembleFdroidRelease`.\n- Baseline Profile regenerated on the S25+ with `generateReleaseBaselineProfile`; the\n  per-flavor profiles now include the new release-notes and navigation code.\n- Physical device validation (Samsung Galaxy S25+ `SM-S936B`, Android 17 / One UI 9.0):\n  - Update from 1.3.4 (1030500) to 1.3.5 (1030600) over existing data: with the app language\n    set to Spanish, the first open showed \"Novedades en la 1.3.5\" with the 1030600 Spanish\n    changelog; Back dismissed it, and a force-stop plus relaunch showed Home without repeating\n    the dialog, with one `MainActivity` instance.\n  - Indonesian runtime: About → \"Yang baru di versi ini\" opened \"Yang baru di 1.3.5\" with the\n    Indonesian changelog; the id-ID store screenshots were captured from the signed 1.3.5\n    build (Home, Manage profiles, AOD, Sleep, Usage) and normalized to 1170×2340.\n  - Navigation: the Sleep history link (\"Lihat riwayat di Penggunaan\") opened Usage and Back\n    returned to Home. Launching the static shortcut trampoline with\n    `NEW_TASK | CLEAR_TASK` and the Economy and Diagnostics actions kept the same\n    `ActivityRecord` and a single task, with no trampoline task left behind; Diagnostics opened\n    on the existing instance, and after Back, changing theme (AMOLED → Light → AMOLED) and\n    language (Indonesian → System) recreated the UI on Settings without replaying the action.\n    The physical launcher long-press menu was not exercised in this run; the shortcut entry\n    points were validated with the exact static-shortcut launch flags.\n  - Clean install: the signed `github` release APK installed from scratch showed Setup without\n    a release-notes dialog; after granting Shizuku and completing Setup, Home loaded without\n    the dialog and About → \"Novidades desta versão\" opened the 1.3.5 notes.\n  - Devices other than the S25+ were not tested for this release.\n\n## Verification of the APK\n\nBoth APKs are signed with the OneHZ release key.\n\nCertificate SHA-256:\n\n`D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`\n\n```powershell\nGet-FileHash .\\OneHZ-1.3.5.apk -Algorithm SHA256\napksigner verify --print-certs .\\OneHZ-1.3.5.apk\n```",
           "icon": "https://raw.githubusercontent.com/neveSZ/onehz/64bc1a52a1612cd7dc336c4160301c837543a0ff/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -123790,11 +123790,11 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/neveSZ/onehz/64bc1a52a1612cd7dc336c4160301c837543a0ff/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/neveSZ/onehz/64bc1a52a1612cd7dc336c4160301c837543a0ff/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/neveSZ/onehz/64bc1a52a1612cd7dc336c4160301c837543a0ff/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/neveSZ/onehz/64bc1a52a1612cd7dc336c4160301c837543a0ff/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/neveSZ/onehz/64bc1a52a1612cd7dc336c4160301c837543a0ff/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png"
+            "https://raw.githubusercontent.com/neveSZ/onehz/d1e6ab489603924ae0737ad8047d0ca18704de60/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/neveSZ/onehz/d1e6ab489603924ae0737ad8047d0ca18704de60/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/neveSZ/onehz/d1e6ab489603924ae0737ad8047d0ca18704de60/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/neveSZ/onehz/d1e6ab489603924ae0737ad8047d0ca18704de60/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/neveSZ/onehz/d1e6ab489603924ae0737ad8047d0ca18704de60/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png"
           ],
           "package": "io.github.nevesz.onehz",
           "repository": "neveSZ/onehz",
@@ -123822,18 +123822,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.3.4",
-          "version": "1.3.4",
-          "versionName": "1.3.4",
-          "versionCode": "1030500",
-          "releaseUrl": "https://github.com/neveSZ/onehz/releases/tag/v1.3.4",
-          "publishedAt": "2026-12-10T03:45:22Z",
+          "releaseTag": "v1.3.5",
+          "version": "1.3.5",
+          "versionName": "1.3.5",
+          "versionCode": "1030600",
+          "releaseUrl": "https://github.com/neveSZ/onehz/releases/tag/v1.3.5",
+          "publishedAt": "2026-12-20T05:43:36Z",
           "apk": {
-            "name": "OneHZ-1.3.4-fdroid.apk",
-            "id": 858527746,
-            "download": "https://github.com/neveSZ/onehz/releases/download/v1.3.4/OneHZ-1.3.4-fdroid.apk",
-            "size": 4078286,
-            "sha256": "522034f57c2656ab80bc76f4e1122ce0b2719f9fe7d55b3a04c6fd3b4e2e318a",
+            "name": "OneHZ-1.3.5-fdroid.apk",
+            "id": 909240992,
+            "download": "https://github.com/neveSZ/onehz/releases/download/v1.3.5/OneHZ-1.3.5-fdroid.apk",
+            "size": 4347322,
+            "sha256": "1403cb71fc9addfb1f64b8c57e07ec31c0f9fbfa8fbf856ceffb5645bd38d3e5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "d8e824b25f6b1d2975bd72d6895fc47f7bebc2057841f7833c25670ac204f80a"
@@ -123866,17 +123866,17 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 37,
-            "downloadCount": 98
+            "downloadCount": 3
           },
           "variants": [
             {
-              "name": "OneHZ-1.3.4.apk",
-              "id": 858527748,
-              "download": "https://github.com/neveSZ/onehz/releases/download/v1.3.4/OneHZ-1.3.4.apk",
-              "size": 4132638,
-              "sha256": "81ef1fe0ac3de1594b0afd088a8678d35a33941258abff3e8d48c08e7af915ae",
-              "versionCode": "1030500",
-              "versionName": "1.3.4",
+              "name": "OneHZ-1.3.5.apk",
+              "id": 909240987,
+              "download": "https://github.com/neveSZ/onehz/releases/download/v1.3.5/OneHZ-1.3.5.apk",
+              "size": 4403654,
+              "sha256": "da1b20f4ee07b39f727c59daada2848dddb2aed4958d6407759ebc4631362e05",
+              "versionCode": "1030600",
+              "versionName": "1.3.5",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "d8e824b25f6b1d2975bd72d6895fc47f7bebc2057841f7833c25670ac204f80a"
@@ -123912,7 +123912,7 @@
               ],
               "minSdkVersion": 31,
               "targetSdkVersion": 37,
-              "downloadCount": 380
+              "downloadCount": 3
             }
           ],
           "publisherMetadataMatched": false
@@ -570080,6 +570080,96 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T06:01:45.892176+00:00",
+      "checked": 4,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 2,
+        "updated": 1,
+        "not_indexed": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
