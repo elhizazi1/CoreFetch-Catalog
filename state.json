@@ -137639,7 +137639,7 @@
           "name": "Sunshine for Android",
           "shortDescription": "把 Android 手机或平板作为串流主机，在另一块屏幕上接收画面与声音，并远程操作。支持 Moonlight，也支持基于串流协议开发自定义接收端。",
           "longDescription": "把 Android 手机或平板作为串流主机，在另一块屏幕上接收画面与声音，并远程操作。支持 Moonlight，也支持基于串流协议开发自定义接收端。\n\n作者：[七鬼 · nanaoniiiii](https://github.com/nanaoniiiii)。\n\nSunshine 主机OPPO Android 11常见问题设置 → 维护官网nanaoni.tech\n\n接收端示例三星 Android 13项目介绍作者与链接项目入口\n\n以上应用截图截取自 v2026.10.14.1–v2026.10.14.2，可能与您使用的版本有所出入。\n\n1. 准备 Android 10 或以上手机／平板，以及能运行 Moonlight 的电脑、手机或其他客户端，两端接入同一可互通的局域网。\n\n2. 从[官网](https://nanaoni.tech)下载安装包，也可使用 [GitHub Releases](https://github.com/nanaoniiiii/sunshine/releases/latest)：多数现代手机选 `arm64-v8a`；32 位 ARM 选 `armeabi-v7a`；不确定时选 `universal`。若通用包以 ZIP 提供，请先解压其中的 APK 再安装。\n\n3. 安装并启动 [Shizuku](https://github.com/RikkaApps/Shizuku/releases)，按[官方手册](https://shizuku.rikka.app/zh-hans/guide/setup/)完成无线调试或电脑 USB 启动。\n\n4. 打开 Sunshine，在主页授予 Shizuku 及提示的录屏、录音、通知权限，确认服务运行，记下主机 IP。\n\n5. 在 Moonlight 添加该 IP，点击主机，在 Sunshine 弹窗或“设备”页输入 **Moonlight 显示的 4 位 PIN**，然后选择桌面或应用开始串流。\n\n系统无线调试配对用于启动 Shizuku，Moonlight PIN 配对用于连接 Sunshine，是两个独立流程。\n\n应用使用 Kotlin、Jetpack Compose / Material 3 与原生 Android 串流引擎。需要 JDK 17、Android SDK 34；最低 SDK 29。仓库包含两种 ARM ABI 的原生库。",
-          "changelog": "## 本次更新\r\n\r\n- 修复宿主静音、调节音量后 Moonlight 仍应收到独立音频的问题；宿主与接收端音量独立。\r\n- 修复小米 Android 17 开机即连、应用划走后后台连接恢复；优化首页录屏状态，避免自动恢复时闪现未授权按钮。\r\n- 实验性菜单默认隐藏：在首页或设置中的版本号连续点击 7 次，输入 `000000` 解锁。解锁跨升级和重启保留，清除数据或重装后重置。实验功能默认关闭，关闭时只显示相应开关，开启后才展开详情。\r\n- USB 管理统一处理支持的本机外设授权、DAPLink、CDC 串口、剪贴板和中英文输入同步；优先已授权的 Shizuku。仅本机回环接口无需配对令牌，Android 系统权限及 Moonlight 配对仍保留。\r\n- 全局触控板适配独立于串流，修复横竖屏方向、轻触单击、双击、双击后保持拖动、物理按键拖动、双指自然滚动、三指和四指手势。DroidDeck 中的多指快捷操作通过原版客体输入接口发送，不修改 DroidDeck。\r\n\r\n## 注意事项\r\n- 实验性功能仍是自愿启用；如 Shizuku 服务未运行，全局适配无法接管，需恢复 Shizuku。DroidDeck 的工作区切换取决于其已有虚拟桌面布局；原版相对指针路径的横向滚轮与捏合缩放支持仍受接收应用限制。\r\n- 已验证 S20+ / 小米音频与启动恢复，以及 Tab S8+ 的 USB 和真实触控板事件；未声称所有设备、软件和手势均完成真机覆盖。\r\n\r\n[官网更新与下载](https://nanaoni.tech) · [USB 管理说明](https://github.com/nanaoniiiii/sunshine/blob/main/docs/usb-management.md)",
+          "changelog": "本版修复小米 HyperOS／Android 17 首次创建虚拟屏失败的问题，分开处理手机主屏与 Sunshine 独立桌面的分辨率，并加入应用语言选择。\n\n- **虚拟屏首开与恢复**：修复显示服务首次检查锁屏状态时的初始化错误；仍需正常解锁。切换桌面时复用已有录屏会话，退出时恢复主屏采集。\n- **独立桌面分辨率**：主屏和主屏息屏串流继续按「默认／全屏」设置工作。进入 Sunshine 独立桌面后，直接按 Moonlight 请求的分辨率创建，不必先选择全屏。以默认模式连接时，退出 Sunshine 桌面或 DeX 会回到手机原比例。\n- **手柄与遥控器**：实验性功能新增「手柄和遥控器锁定虚拟屏」，默认关闭。启用后，触摸手机主屏不会改变已接管设备的目标显示。\n- **语言和 USB 管理**：在设置中选择跟随系统、简体中文或 English，不修改系统语言。打开实验性菜单不会开启 USB 管理；旧版保存的开启状态也需在本机重新确认一次。\n\nK100 Pro Max（Android 17）安装测试版后，首次创建即成功。Moonlight 请求 2560×1440／60 fps，默认连接先输出 1200×2608，进入独立桌面输出 2560×1440，退出恢复 1200×2608，连续两轮通过。已确认英文首页与导航显示；本轮未在三星平板复测 DeX 退出，也未完成实体手柄跨屏与应用内语言切换的完整验收。\n\n405 项应用测试、12 项发布工具测试通过；Release 构建和 Lint 通过。版本代码 `20261051`。三个 APK 沿用原签名，可覆盖安装；多数手机选择 `arm64-v8a`，32 位 ARM 选择 `armeabi-v7a`，不确定时选择 `universal`。完整摘要见附件 `SHA256SUMS.txt`。\n\n[官网下载](https://nanaoni.tech) · [手柄与遥控器说明](https://github.com/nanaoniiiii/sunshine/blob/main/docs/controller-adapter.md)",
           "icon": "https://raw.githubusercontent.com/nanaoniiiii/sunshine/cfc59f507b8221050ea2a1eb2d6098c0df453166/app/src/main/res/drawable-nodpi/sunshine_icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -137689,18 +137689,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v2026.12.17.1",
-          "version": "2026.12.17.1",
-          "versionName": "v2026.12.17.1",
-          "versionCode": "20261050",
-          "releaseUrl": "https://github.com/nanaoniiiii/sunshine/releases/tag/v2026.12.17.1",
-          "publishedAt": "2026-12-16T20:16:30Z",
+          "releaseTag": "v2026.12.18.1",
+          "version": "2026.12.18.1",
+          "versionName": "v2026.12.18.1",
+          "versionCode": "20261051",
+          "releaseUrl": "https://github.com/nanaoniiiii/sunshine/releases/tag/v2026.12.18.1",
+          "publishedAt": "2026-12-17T23:26:17Z",
           "apk": {
-            "name": "Sunshine-v2026.12.17.1-universal.apk",
-            "id": 892268576,
-            "download": "https://github.com/nanaoniiiii/sunshine/releases/download/v2026.12.17.1/Sunshine-v2026.12.17.1-universal.apk",
-            "size": 10823585,
-            "sha256": "ecae1b1d82acd76d5ba64a6497758515a52db1646fe60a5811c5722a452d204c",
+            "name": "Sunshine-v2026.12.18.1-universal.apk",
+            "id": 898351752,
+            "download": "https://github.com/nanaoniiiii/sunshine/releases/download/v2026.12.18.1/Sunshine-v2026.12.18.1-universal.apk",
+            "size": 10872257,
+            "sha256": "502b82cca478ad54260eaedf19074b7d8fd4e5408dada3f06ddaa45a572fc523",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a0723827bf638e1abe779a5805c3f7722d2408722d4960e105db705b29809183"
@@ -137754,17 +137754,17 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 34,
-            "downloadCount": 5
+            "downloadCount": 14
           },
           "variants": [
             {
-              "name": "Sunshine-v2026.12.17.1-arm64-v8a.apk",
-              "id": 892268583,
-              "download": "https://github.com/nanaoniiiii/sunshine/releases/download/v2026.12.17.1/Sunshine-v2026.12.17.1-arm64-v8a.apk",
-              "size": 7441033,
-              "sha256": "1470281abfc2788b0601982ca4eea1d8b478f4b6cd8e5d8bc15117fe985cf292",
-              "versionCode": "20261050",
-              "versionName": "v2026.12.17.1",
+              "name": "Sunshine-v2026.12.18.1-arm64-v8a.apk",
+              "id": 898351767,
+              "download": "https://github.com/nanaoniiiii/sunshine/releases/download/v2026.12.18.1/Sunshine-v2026.12.18.1-arm64-v8a.apk",
+              "size": 7489709,
+              "sha256": "4fc455c9d3a27488242e454225867d734d2f5f32b7ac0b9349b582850f6e2251",
+              "versionCode": "20261051",
+              "versionName": "v2026.12.18.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "a0723827bf638e1abe779a5805c3f7722d2408722d4960e105db705b29809183"
@@ -137818,16 +137818,16 @@
               ],
               "minSdkVersion": 29,
               "targetSdkVersion": 34,
-              "downloadCount": 10
+              "downloadCount": 55
             },
             {
-              "name": "Sunshine-v2026.12.17.1-armeabi-v7a.apk",
-              "id": 892268575,
-              "download": "https://github.com/nanaoniiiii/sunshine/releases/download/v2026.12.17.1/Sunshine-v2026.12.17.1-armeabi-v7a.apk",
-              "size": 6483825,
-              "sha256": "b0d912b3d340cd461a6c9e8f262650ca756288a8dc65a8a077fea20aa32be5bf",
-              "versionCode": "20261050",
-              "versionName": "v2026.12.17.1",
+              "name": "Sunshine-v2026.12.18.1-armeabi-v7a.apk",
+              "id": 898351753,
+              "download": "https://github.com/nanaoniiiii/sunshine/releases/download/v2026.12.18.1/Sunshine-v2026.12.18.1-armeabi-v7a.apk",
+              "size": 6532501,
+              "sha256": "386890dd081f2a45416046f891544d361ed1945aaa49d355ddb39efa402f60d5",
+              "versionCode": "20261051",
+              "versionName": "v2026.12.18.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "a0723827bf638e1abe779a5805c3f7722d2408722d4960e105db705b29809183"
@@ -137881,7 +137881,7 @@
               ],
               "minSdkVersion": 29,
               "targetSdkVersion": 34,
-              "downloadCount": 5
+              "downloadCount": 9
             }
           ],
           "publisherMetadataMatched": false
@@ -177187,7 +177187,7 @@
           "name": "PerfCat-OSS",
           "shortDescription": "If PerfCat misdetects a game's **Graphics API** (e.g., reports `OpenGL ES` instead of `Vulkan` / desktop `OpenGL`), shows **wrong / `0` / doubled FPS**, or misses hardware sensors,",
           "longDescription": "If PerfCat misdetects a game's **Graphics API** (e.g., reports `OpenGL ES` instead of `Vulkan` / desktop `OpenGL`), shows **wrong / `0` / doubled FPS**, or misses hardware sensors, please submit a report on [**GitHub Issues**](https://github.com/system32crowdstrikewin11/PerfCat-OSS/issues/new) with a verified diagnostic log:\n\n1. Open **Settings → Bug Recorder** *(requires **Root**, **Shizuku**, or **USB/Wireless ADB** mode)*.\n\n2. Enable **API Misdetection Logger**, **FPS Misdetection Logger**, or both, then toggle **Floating Bug Recorder Pill** ON.\n\n3. Launch the affected game or app and wait until you are in **active gameplay / 3D rendering** (avoid splash screens or static menus), then tap the floating **`BUG`** pill.\n\n4. **Wait for `100% DONE`:** The pill displays live stage progress (`● XX% `) and turns green (**`✓ DONE 100%`**) once all capture stages and integrity checks complete.\n\n5. Return to **Settings → Bug Recorder**, confirm **Logging Status** reads **`COMPLETE (100%)`**, and tap **Share Latest Bug Log** — or pick the `.txt` file directly from `/sdcard/PerfCat/Logs/`.\n\nOpen a [**New Issue**](https://github.com/system32crowdstrikewin11/PerfCat-OSS/issues/new) and attach the verified `.txt` log file (drag-and-drop it into the issue description) along with:\n\npkg install git openjdk-17 openjdk-11 aapt2 unzip clang\n\ngit clone https://github.com/system32crowdstrikewin11/PerfCat-OSS.git\n\nchmod +x build-termux.sh gradlew\n\n./build-termux.sh assembleDebug\n\nsu -c \"pm install -r app/build/outputs/apk/debug/app-debug.apk\"",
-          "changelog": "**PerfCat v7.5.18** — Universal Android performance monitoring, FPS & frametime analytics, floating overlays, interactive PTY terminal, and hardware tuning suite.\n\nWorks across **MediaTek, Qualcomm, Samsung Exynos/Xclipse, Google Tensor, and PowerVR** devices in **Basic**, **USB/Wireless ADB**, **Shizuku**, and **Root** modes.\n\nBuilt automatically from `4f14c942aec5ca6b463f18d96667908f020642d8` by GitHub Actions.\n\n- **Separate per-architecture release APKs** (pick the one matching your device — no bloated universal bundle):\n  - `PerfCat-*-arm64-v8a-release.apk` (64-bit ARM — most modern Android phones)\n  - `PerfCat-*-armeabi-v7a-release.apk` (32-bit ARM)\n  - `PerfCat-*-x86_64-release.apk` (64-bit x86 / emulators / Chromebooks)\n- Corresponding `*-debug.apk` builds are also attached.\n- `SHA256SUMS.txt` — SHA-256 checksums for all attached APKs.\n- **Companion Web CSV Analyzer:** https://system32crowdstrikewin11.github.io/PerfCat-OSS/\n- **Device-Specific Extras (Duchamp):** see `docs/DUCHAMP.md`\n\nCredits:\n- FPS monitoring backend — https://github.com/rdevz-ph/FPS-Meter-Android\n- MediaTek tooling — https://github.com/Chandan977808/Duchamp-Essential\n- Interactive PTY terminal (Apache 2.0) — https://github.com/termux/termux-app\n\n\n**Full Changelog**: https://github.com/system32crowdstrikewin11/PerfCat-OSS/compare/v7.5.17...v7.5.18",
+          "changelog": "### What's New\n- **Per-Release Changelog Notes:** Tagged GitHub releases (and PerfCat's in-app Update Checker) now show **What's New** and **What's Fixed** at the top above the standard PerfCat download template, powered by `RELEASE_NOTES.md`.\n- **Non-Root Mali CSF Notes:** Added clear notes in **Settings → Hardware & Sysfs Node Probe** and `README.md` explaining `/dev/mali0` cycle-counter GPU clock estimation vs. Root sysfs reads.\n\n### What's Fixed\n- **Mali CSF Non-Root Clock Probe (Final Refinement):** Upgraded `/dev/mali0` clock sampling to back-to-back contiguous `250 µs` pairs (`a → b → c`) that reject power-gated partial slices and use the median of verified continuous readings instead of single-window spikes.\n- **TimeStats FPS Under-Reporting Jitter:** Smoothed 2-tick asynchronous `SurfaceFlinger --timestats` flush batching swings (such as dipping to `35 FPS` on steady `41–45 FPS` Vulkan titles when Force TimeStats is enabled) while preserving instant response to real FPS drops.\n\n---\n\n**PerfCat v7.5.19** — Universal Android performance monitoring, FPS & frametime analytics, floating overlays, interactive PTY terminal, and hardware tuning suite.\n\nWorks across **MediaTek, Qualcomm, Samsung Exynos/Xclipse, Google Tensor, and PowerVR** devices in **Basic**, **USB/Wireless ADB**, **Shizuku**, and **Root** modes.\n\nBuilt automatically from `628c5711ba4c42d9a624dec6f320ade39bff51aa` by GitHub Actions.\n\n- **Separate per-architecture release APKs** (pick the one matching your device — no bloated universal bundle):\n  - `PerfCat-*-arm64-v8a-release.apk` (64-bit ARM — most modern Android phones)\n  - `PerfCat-*-armeabi-v7a-release.apk` (32-bit ARM)\n  - `PerfCat-*-x86_64-release.apk` (64-bit x86 / emulators / Chromebooks)\n- Corresponding `*-debug.apk` builds are also attached.\n- `SHA256SUMS.txt` — SHA-256 checksums for all attached APKs.\n- **Companion Web CSV Analyzer:** https://system32crowdstrikewin11.github.io/PerfCat-OSS/\n- **Device-Specific Extras (Duchamp):** see `docs/DUCHAMP.md`\n\nCredits:\n- FPS monitoring backend — https://github.com/rdevz-ph/FPS-Meter-Android\n- MediaTek tooling — https://github.com/Chandan977808/Duchamp-Essential\n- Interactive PTY terminal (Apache 2.0) — https://github.com/termux/termux-app\n\n\n**Full Changelog**: https://github.com/system32crowdstrikewin11/PerfCat-OSS/compare/v7.5.18...v7.5.19",
           "icon": "https://raw.githubusercontent.com/system32crowdstrikewin11/PerfCat-OSS/4f14c942aec5ca6b463f18d96667908f020642d8/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -177219,18 +177219,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v7.5.18",
-          "version": "7.5.18",
-          "versionName": "7.5.18",
-          "versionCode": "74",
-          "releaseUrl": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/tag/v7.5.18",
-          "publishedAt": "2026-12-15T11:20:16Z",
+          "releaseTag": "v7.5.19",
+          "version": "7.5.19",
+          "versionName": "7.5.19",
+          "versionCode": "75",
+          "releaseUrl": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/tag/v7.5.19",
+          "publishedAt": "2026-12-17T16:39:38Z",
           "apk": {
-            "name": "PerfCat-7.5.18-arm64-v8a-release.apk",
-            "id": 884756817,
-            "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.18/PerfCat-7.5.18-arm64-v8a-release.apk",
-            "size": 2180374,
-            "sha256": "6f2a82219bf7deaf4033dab4de64253670a59a439d8fa5607efd005d11384e66",
+            "name": "PerfCat-7.5.19-arm64-v8a-release.apk",
+            "id": 896758995,
+            "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.19/PerfCat-7.5.19-arm64-v8a-release.apk",
+            "size": 2181011,
+            "sha256": "7cf537e5a0ce037bfad657cd75a57b481b0d8ae69677aa8a68f6345d2483acda",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "c362cd265b9f2eac0879e76d7da9ae3dc24a987b2f99356d914cd9d611c1b61c"
@@ -177284,17 +177284,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 63
+            "downloadCount": 82
           },
           "variants": [
             {
-              "name": "PerfCat-7.5.18-armeabi-v7a-release.apk",
-              "id": 884756812,
-              "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.18/PerfCat-7.5.18-armeabi-v7a-release.apk",
-              "size": 2175462,
-              "sha256": "3f4a5cc92940764d2573adfe3d86fc206fe32aec800879844ff8d06445b1c65a",
-              "versionCode": "74",
-              "versionName": "7.5.18",
+              "name": "PerfCat-7.5.19-armeabi-v7a-release.apk",
+              "id": 896758994,
+              "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.19/PerfCat-7.5.19-armeabi-v7a-release.apk",
+              "size": 2176092,
+              "sha256": "1b5f3de13c7529c5bd545a5656c210968c7b9d72c5cad7315614c4429af1d6c7",
+              "versionCode": "75",
+              "versionName": "7.5.19",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "c362cd265b9f2eac0879e76d7da9ae3dc24a987b2f99356d914cd9d611c1b61c"
@@ -177348,16 +177348,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 7
+              "downloadCount": 8
             },
             {
-              "name": "PerfCat-7.5.18-x86_64-release.apk",
-              "id": 884756813,
-              "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.18/PerfCat-7.5.18-x86_64-release.apk",
-              "size": 2192111,
-              "sha256": "fc410f3acdf76cabc54e49d99c75a26004c3e10ee18b23df264e7ee81b2ce618",
-              "versionCode": "74",
-              "versionName": "7.5.18",
+              "name": "PerfCat-7.5.19-x86_64-release.apk",
+              "id": 896758993,
+              "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.19/PerfCat-7.5.19-x86_64-release.apk",
+              "size": 2192817,
+              "sha256": "0f3c506dbf3185fb065bcf5ef787867e9c2d1f6704e85e5aa10163db6bbc53b9",
+              "versionCode": "75",
+              "versionName": "7.5.19",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "c362cd265b9f2eac0879e76d7da9ae3dc24a987b2f99356d914cd9d611c1b61c"
@@ -395425,7 +395425,7 @@
           "name": "Spyhound",
           "shortDescription": "Check your Android for known spyware traces. Offline scan, no tracking.",
           "longDescription": "Spyhound checks your Android phone for traces of <b>known</b> spyware and stalkerware – Pegasus, Predator, stalkerware apps and related published indicators. It runs on the phone itself, in plain language, in English and German.\n\n<b>What it compares</b>\nInstalled apps (names, APK hashes, signing certificates), device state (security patch, bootloader, debugging), optional SMS links and files in shared storage, plus optional deep checks (processes, logs, dumpsys) when you set up wireless debugging or Shizuku. Indicators come from pinned public sources (MVT, ECHAP, Citizen Lab, ESET campaign hashes and more). Exact hash matches only for bundled malware lists – not a general virus scan.\n\n<b>Check depth</b>\n• <b>Basic</b> – no setup; everything Android allows without special access.\n• <b>Deep</b> – wireless debugging (Android 11+) or Shizuku; adds processes, full package list, logs.\n• <b>Root</b> – on a rooted device, same as deep with root access.\n\n<b>Honest results</b>\nNever “your phone is clean” – only <i>no known traces in the checked areas</i>, with every skipped check listed as a gap. Findings match published indicators; leads are worth a look, not alarms on their own.\n\n<b>Privacy</b>\nThe scan is offline. No telemetry, no ads, no account. Network use only when you tap <i>Update sources</i> (fixed repos, pinned commits, SHA-256 verified), and by the optional DNS watcher, which passes DNS queries on to your network's DNS server.\n\n<b>Limits</b>\nNo real-time protection. Only published traces; new or unknown spyware is not detected. Spyhound does not remove malware.\n\n<b>Also included</b>\nOptional DNS watch, bug report ZIP analysis, permission audit, weekly background check (off by default), shareable plain-text report.\n\n<b>Build &amp; licence</b>\nRelease builds are reproducible from the Git tag (see project README). Apache License 2.0.\n\nRequires Android 10+. Deep check without a PC needs Android 11+.",
-          "changelog": "Setting up the deep check: if notifications for Spyhound are off, the app now says so and leads straight to the switch. Before, the setup waited silently for the pairing-code notification that never came. \"Allow\" on the start screen opens the settings when Android no longer shows its dialog. Tracker list updated (as of 2026-12-02).",
+          "changelog": "New lists: 100 more fingerprints of known Android malware from abuse.ch MalwareBazaar (now 10,252) and the phishing list of 2026-12-10. Lists as of 2026-12-17.",
           "icon": "https://raw.githubusercontent.com/BEKO2210/spyhound/46e6f9be1a084cd18f4dc462265d6b474926f00a/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -395462,18 +395462,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.3.20",
-          "version": "0.3.20",
-          "versionName": "0.3.20",
-          "versionCode": "25",
-          "releaseUrl": "https://github.com/BEKO2210/spyhound/releases/tag/v0.3.20",
-          "publishedAt": "2026-12-02T23:12:38Z",
+          "releaseTag": "v0.3.21",
+          "version": "0.3.21",
+          "versionName": "0.3.21",
+          "versionCode": "26",
+          "releaseUrl": "https://github.com/BEKO2210/spyhound/releases/tag/v0.3.21",
+          "publishedAt": "2026-12-17T22:17:04Z",
           "apk": {
-            "name": "spyhound-0.3.20.apk",
-            "id": 824536360,
-            "download": "https://github.com/BEKO2210/spyhound/releases/download/v0.3.20/spyhound-0.3.20.apk",
-            "size": 17263756,
-            "sha256": "3583aa25c721757fb49effe0cb15eeba4cf810d8511371fc5c5b61e5b4144a11",
+            "name": "spyhound-0.3.21.apk",
+            "id": 898101890,
+            "download": "https://github.com/BEKO2210/spyhound/releases/download/v0.3.21/spyhound-0.3.21.apk",
+            "size": 17263792,
+            "sha256": "2ef4c11bdf517992ec4d12ae07de4f395f556506c86916b0c47b2061b9ed619d",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "2ae3bd1b9201739c330197c300706bedb8005147010642026752f9298426bd4a"
@@ -395525,7 +395525,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 36,
-            "downloadCount": 127
+            "downloadCount": 28
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -397126,8 +397126,8 @@
         {
           "name": "MCleaner",
           "shortDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэ",
-          "longDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэш, не трогая навигацию, музыку и системные приложения машины.\n\nВ интернет приложение ходит только за обновлениями: к GitHub (`api.github.com`, `github.com`). Аналитики и рекламы нет.\n\nВ полном режиме у раздела «Диагностика» четыре вкладки:\n\nИз каждой вкладки можно открыть отчёт приложения или остановить его. У системных приложений, приложений машины и GMC кнопки «Остановить» нет; для приложений из белого списка MCleaner сначала спросит.\n\nMCleaner ведёт журнал своей работы: что сделал и с каким результатом. Хранится до 8 МБ в закрытой папке приложения, старое удаляется. Чтобы разобрать проблему: «Журнал» → «На телефон по QR» (телефон в той же Wi-Fi-сети или магнитола подключена к точке доступа телефона), «Сохранить в файл…» или «В папку MCleaner». Получится zip с журналом, сводкой об устройстве и настройках, а с Shizuku — ещё системный журнал, память, накопитель, список запущенных, история процессора и статистика трафика. Паролей и личных данных в журнале нет, но в системном журнале могут быть названия приложений и их сообщения.\n\nНовые версии ставятся из самого приложения. При запуске MCleaner сам проверяет [релизы на GitHub](https://github.com/harms-danil/MonjaroCleaner/releases). Если интернета нет, делает до 5 попыток с паузой 15 секунд и молча продолжает работу. Если вышла новая версия, появится окно со списком изменений и кнопкой «Скачать и установить». Проверить вручную: «О программе» → «Проверить обновления».\n\nБелый список, замороженные приложения, автоускорение и остановка Google-сервисов сохраняются в `/sdcard/MCleaner/settings.json` после каждого изменения. Если MCleaner удалить и поставить заново, настройки вернутся из этого файла (версии 1.2.0 и новее). Для записи нужен доступ ко всем файлам: в полном режиме MCleaner выдаёт его себе сам.\n\nФайл `MCleaner-.apk` — на странице [релизов](https://github.com/harms-danil/MonjaroCleaner/releases/latest). Ставится один раз, дальше приложение обновляется само.\n\nadb install -r MCleaner-1.4.0.apk\n\nПодключите магнитолу по ADB и запустите из папки проекта:\n\n./scripts/setup-monjaro.sh            # по USB; или: ./scripts/setup-monjaro.sh\n\nПапка проекта не обязательна: на любом компьютере с `adb` достаточно скачать один файл скрипта и запустить его.",
-          "changelog": "MCleaner 1.13.0 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Добавлено\n- В «Диагностике» появились вкладки: «Приложения» (то, что было раньше), «Процессор», «Трафик» и «Сбои». Новые вкладки работают в полном режиме (Shizuku).\n- «Процессор» → «Сейчас»: кто грузит процессор, обновление раз в 4 секунды. Процент — доля всего процессора (всех ядер). Сверху — загрузка каждого ядра. У выбранного приложения — примерная загрузка по ядрам и самые занятые потоки.\n- «Процессор» → «1 ч», «С включения», «24 ч»: кто грузил процессор раньше, в среднем и сколько времени выше 5 %. История пишется раз в 5 минут, пока MCleaner работает в фоне, и хранится 7 дней. Время сна магнитолы в неё не попадает.\n- «Трафик»: сколько каждое приложение получило и отправило за сегодня, 7 и 30 дней, по всем сетям вместе. GMC и приложения машины Android считает одной строкой «Система Android и приложения машины» — разделить их нельзя. Системные службы подписаны по назначению (DNS, Bluetooth, оболочка ADB/Shizuku и т. д.). Если часы магнитолы сбились назад, «Сегодня» показывает пусто, а не трафик за все дни.\n- «Сбои»: какие приложения падали и зависали в последние дни, сколько раз, когда в последний раз и текст сбоя. Время — по часам магнитолы.\n- На каждой вкладке у выбранного приложения есть «Отчёт» (проверка приложения, как раньше) и «Остановить». У системных приложений, приложений машины и GMC кнопки «Остановить» нет; для приложений из белого списка MCleaner сначала спросит.\n- В выгрузке журнала: история процессора за сутки (`cpu-history.txt`) и исходные данные по трафику (`traffic.txt`). Раз в час в журнал пишется, кто больше всех грузил процессор.\n\n**Установка:** скачайте `MCleaner-1.13.0.apk` и установите через `adb install -r MCleaner-1.13.0.apk` или с флешки.\nПолный режим требует [Shizuku](https://github.com/RikkaApps/Shizuku/releases); быстрая настройка — `scripts/setup-monjaro.sh` (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `f61ee9cfea4a1706937796ad58e2e43f6c122a973be8438750e79cf13d9bf4f1`\n\nНа реальной магнитоле ещё не проверено — чек-лист в README.",
+          "longDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэш, не трогая навигацию, музыку и системные приложения машины.\n\nВ интернет приложение ходит только за обновлениями: к GitHub (`api.github.com`, `github.com`). Аналитики и рекламы нет.\n\nВ полном режиме у раздела «Диагностика» пять вкладок:\n\nИз каждой вкладки можно открыть отчёт приложения или остановить его. У системных приложений, приложений машины и GMC кнопки «Остановить» нет; для приложений из белого списка MCleaner сначала спросит.\n\nРаздел «Место» показывает, что занимает внутреннюю память. «Приложения» — список по размеру; у выбранного приложения — программа, данные и кэш отдельно. «Папки» — папки памяти по размеру с переходом внутрь, плюс крупнейшие файлы. Без Shizuku часть папок может быть посчитана не полностью — MCleaner так и пишет. Удалять здесь нельзя: кэш и мусор чистятся в «Очистке», приложения удаляются в «Приложениях».\n\nВ карточке приложения («Приложения» → нажать на приложение):\n\nКнопка «APK» над списком открывает сохранённые файлы: установить снова (нужен Shizuku), удалить один файл или все.\n\nMCleaner ведёт журнал своей работы: что сделал и с каким результатом. Хранится до 8 МБ в закрытой папке приложения, старое удаляется. Чтобы разобрать проблему: «Журнал» → «На телефон по QR» (телефон в той же Wi-Fi-сети или магнитола подключена к точке доступа телефона), «Сохранить в файл…» или «В папку MCleaner». Получится zip с журналом, сводкой об устройстве и настройках, кэшем и данными каждого приложения, а с Shizuku — ещё системный журнал, память, накопитель, папки с логами магнитолы, список запущенных, история процессора, статистика трафика, содержимое папок приложений (`app-files.txt`) и признаки root (`root.txt`, без вызова `su`). Паролей в журнале нет, но в системном журнале и последних строках журнала прошивки (`data-log-tail.txt`) могут быть названия приложений, устройств Bluetooth, сетей Wi-Fi и другие сообщения системы — учитывайте это, пересылая выгрузку.\n\nНовые версии ставятся из самого приложения. При запуске MCleaner сам проверяет [релизы на GitHub](https://github.com/harms-danil/MonjaroCleaner/releases). Если интернета нет, делает до 5 попыток с паузой 15 секунд и молча продолжает работу. Если вышла новая версия, появится окно со списком изменений и кнопкой «Скачать и установить». Проверить вручную: «О программе» → «Проверить обновления».\n\nБелый список, замороженные приложения, автоускорение и остановка Google-сервисов сохраняются в `/sdcard/MCleaner/settings.json` после каждого изменения. Если MCleaner удалить и поставить заново, настройки вернутся из этого файла (версии 1.2.0 и новее). Для записи нужен доступ ко всем файлам: в полном режиме MCleaner выдаёт его себе сам.\n\nФайл `MCleaner-.apk` — на странице [релизов](https://github.com/harms-danil/MonjaroCleaner/releases/latest). Ставится один раз, дальше приложение обновляется само.\n\nadb install -r MCleaner-1.4.0.apk",
+          "changelog": "MCleaner 1.15.0 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Добавлено\n- Раздел «Место»: что сколько занимает. «Приложения» — список по размеру (программа + данные, кэш отдельно) и доля от занятого места; у выбранного приложения — сколько занимают сама программа, данные и кэш. Если у нескольких системных приложений место общее, оно считается один раз. «Папки» — папки во внутренней памяти по размеру, с переходом внутрь и обратно, плюс крупнейшие файлы. Сверху — сколько памяти занято и свободно. Раздел только показывает: удалять — в «Очистке» и «Приложениях».\n- В карточке приложения кнопка «Удалить» — только для приложений, которые вы поставили сами. У системных приложений, приложений машины, GMC, Shizuku, Google-сервисов, клавиатуры, лаунчера и самого MCleaner её нет. Перед удалением — подтверждение; по умолчанию сначала сохраняется APK, и если сохранить не удалось, приложение не удаляется. Для приложений из белого списка — отдельное предупреждение. Без Shizuku открывается системный диалог удаления.\n- В карточке приложения кнопка «Сохранить APK» — для любого приложения. Файл кладётся в `MCleaner/apk` с названием и версией. Приложение из нескольких частей сохраняется одним файлом `.apks`.\n- «Приложения» → «APK»: список сохранённых файлов с версией, размером и датой. «Удалить» по одному и «Удалить все» — с подтверждением. «Установить» (с Shizuku) ставит приложение обратно из файла, в том числе из `.apks`. Поверх приложений машины, системных и защищённых ставить не даёт.\n- В выгрузке журнала: что лежит в папках приложений `Android/data`, `media` и `obb` и в корне памяти (`app-files.txt`), и есть ли на магнитоле root (`root.txt`). Проверка root только смотрит файлы и процессы и не вызывает `su`, поэтому запроса прав на экране не будет. Эти данные нужны для следующих версий: правил очистки по приложениям и очистки системных папок сбоев.\n\n**Установка:** скачайте `MCleaner-1.15.0.apk` и установите через `adb install -r MCleaner-1.15.0.apk` или с флешки.\nПолный режим требует [Shizuku](https://github.com/RikkaApps/Shizuku/releases); быстрая настройка — `scripts/setup-monjaro.sh` (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `36fa577ad4e1eae6dcf28af0b8e22e3be753bf5aea1a35f44bfb006708ced146`\n\nНа реальной магнитоле ещё не проверено — чек-лист в README.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -397163,18 +397163,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.13.0",
-          "version": "1.13.0",
-          "versionName": "1.13.0",
-          "versionCode": "38",
-          "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.13.0",
-          "publishedAt": "2026-12-11T21:47:44Z",
+          "releaseTag": "v1.15.0",
+          "version": "1.15.0",
+          "versionName": "1.15.0",
+          "versionCode": "41",
+          "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.15.0",
+          "publishedAt": "2026-12-17T19:39:14Z",
           "apk": {
-            "name": "MCleaner-1.13.0.apk",
-            "id": 867398343,
-            "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.13.0/MCleaner-1.13.0.apk",
-            "size": 5511986,
-            "sha256": "f61ee9cfea4a1706937796ad58e2e43f6c122a973be8438750e79cf13d9bf4f1",
+            "name": "MCleaner-1.15.0.apk",
+            "id": 897492392,
+            "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.15.0/MCleaner-1.15.0.apk",
+            "size": 5675858,
+            "sha256": "36fa577ad4e1eae6dcf28af0b8e22e3be753bf5aea1a35f44bfb006708ced146",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7f894f56fff5d39f3dc3fb24710ae9768dbf33867088dcc10825f21548040144"
@@ -397218,6 +397218,9 @@
                 "name": "android.permission.RECEIVE_BOOT_COMPLETED"
               },
               {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
                 "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
               },
               {
@@ -397239,7 +397242,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 35,
-            "downloadCount": 12
+            "downloadCount": 40
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -462283,7 +462286,7 @@
           "name": "王者骑行助手（tailg-cast）",
           "shortDescription": "面向支持无线投屏 / BLE 互联的电动车 TFT 仪表开发板与车机的 Android 客户端，基于 **Kotlin + Jetpack Compose + Material 3** 构建。",
           "longDescription": "面向支持无线投屏 / BLE 互联的电动车 TFT 仪表开发板与车机的 Android 客户端，基于 **Kotlin + Jetpack Compose + Material 3** 构建。\n\n./gradlew :protocol:test :app:testDebugUnitTest :app:assembleDebug\n\nadb install -r app/build/outputs/apk/debug/app-debug.apk\n\n构建环境要求：**JDK 17**、**Android SDK 36**（首次运行由 Gradle Wrapper 自动配置）。\n\n仓库配置了 GitHub Actions 工作流（[.github/workflows/ci-release.yml](.github/workflows/ci-release.yml)）：",
-          "changelog": "### 新增\n- **按时间段自动切换目的地**：支持配置多条时间段规则（含跨午夜时段，如 `13:00–05:00`），首次开启自动生成早晚默认通勤规则（公司 / 家）；投屏自动拉起导航时按当前时间自动命中目的地，未命中时回退手动默认目的地。\n- **快捷出发卡片优化**：目的地选择置顶到卡片最前方，支持一键切换「按时段」或手动固定目的地；高德地图 / 百度地图切换统一收纳到二级「管理目的地与导航设置」页。\n- **CarLife 2.0 转发链路增强**：完善 `CarlifeBridge`、`CarlifeHost`、`CarlifeDecoder`、`CarlifeAudio` 与 `AvcFraming` 的音视频转发与多品牌车联适配。\n\n### 修复\n- **修复 ColorOS 17 / Android 17（API 37）虚拟屏与内嵌预览小窗无法操作**：Android 17 移除了 `InputManager.getInstance()`；`VdHelperMain` 改为依次回退 `InputManagerGlobal.getInstance()` → `InputManager.getInstance()` → `Context.INPUT_SERVICE` → `IInputManager`，恢复触摸与按键注入及自动点击开始导航。\n- **修复开始投屏时内嵌预览小窗首帧黑屏**：修复解码器启动早于编码器产出 `SPS/PPS` 导致的黑屏竞态，`PreviewDecoder` 与预览 Sink 会在收到首包配置帧时自动补齐并请求关键帧，无需再切换 Tab 刷新画面。",
+          "changelog": "### 修复\n- **修复 ColorOS 17 / Android 17（API 37）下仪表无法进入投屏模式**：显式声明并运行时申请 Android 17 新增的 `ACCESS_LOCAL_NETWORK`（本地网络）权限，解决手机连上车机热点后 `192.168.10.x` 局域网通信被系统拦截、车机无法接入 `17818`/`15456`/`18888` 端口的问题。",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -462321,18 +462324,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjwLAABXRUJQVlA4IDALAADQMACdASqAAIAAPj0ci0OiIaEUix2QIAPEtQN8QocIHuAd8mmm+fP/i17Mdffv34V9eHnRy16K/J3+V/sf48fAz/SewvzAP1O/23VG8wH65f87/C+8B/aP2W9yn7D+wB/Qv7d1g3oJfzH/femP+5Pwj/2n/Zft77PWYW9lv9k+1Hpo0i/2J/BfmPyG8AL8U/nH+Z/Kj8leN4AB82HGV9gPRT+z/GDecewB/Mv6x/0/7n62X+//nfOn+df4r/tf4L4C/5h/Zv+P19f3I9jD9Wf/+c/NBf6ZkvX67i7P/9xOMXkVw+7ES9RcTXqslDkL8D9rpPAwfXYv/zj9vxrkz+CBgbl85fua8ergDvkjQv1FcUjqMMsh+QAh1ePk9YFYultJt9/H3ssF6BEm+r0XhgjebAbCE5TCzAPDQwkS4kAwWbvV91W63EL1tGK7nOl6ZZVsnl9/AW0W1NcdTXODQiobBEpArTLHCMBYYmbAXo9VNClbFCq7bgWnLOL/b0Cz7eDWpB8yfkZ1ofsQ83Dy1gAA/vq0zAG//diHtiHtiG5h/8ou5FeBEWKO5YIDdKtHHSTp0rKRxNhgfClmk7cWUJg0h4haXX3hiS621JotMr0BYejdokH+4NapSipHuncaL7tzbhNGNABIEWsc2/WNEgvy0uuMhmaevLhTwpATXkdGdPaFRIbQKs3XOXT6ECupcoKreNA2urCb94r8oYeSk9ZqYxPy3giA3r0LD8XqZ7zgFXDibnIC0lX8Besub3j3jWe7aTB9tPHKd/SLKzR2xtHqGEbUAWSgfIbLjOP+XlHMzk7AQ94morlFJRN3SgOXdkOjnF3d9bTGMhQpYaCJ/LtlByGmBdo6GDcUoBI+PkYqKWlf+mB3hSbiR8LpiPj/m9Azn5oaFH01gz/zu+p0GwYP0zUtydfk6bUWOaYYBHj4KJade0iMdkYXqEpqfJNwYV1TQrkjT1+8StdAZEUD8iU4Y/4kZFGc9znIW4Smi0KD5tCKJ318wfdK9xIWylec9EYrJKvXNtFFtH65bXkCyrjd2lQmSTawM3i5OpFIpT46bhwj92uhQvRfETvzcV1YDoPzUXHWv7Td6xT406nAnn/YZNYTXjBLVKIeawBZ8YMGMr3CC7baXK3Li0KNagKFidv76h2yGzlnXQwnfZ/3TgEn0KzFoU2PzrVk4V6VLx4zulbFrCHHwSQUph4UCAbNSyRAT8gUroYvWeW2H/z1AQuWE6/5zf2+zTRfxRfFhueH/I84AWJNVjhIbXmNBgpx2p4/b92KX2VOVP68e+KC7UWFXwIXiEYcCXCCYze+jNvddjwsirdRcmbdPrRReABYdsIyQrcXFUaUVE+VdiTvEl1XqpNIF7KwUXoZsCuzuWQ125TQpDBhJNkysIHrkGT/OQnOVm/csM5aM/mFoYCC+zF+wcO0E7/OOh6nnTwMrCQYXzy2BPAkrcMJ6dm9ZStfsjaRCL910c23vDNrOCjXWuTT9Z5866B8dRLFBqPZuyUbnj7pVhixyv+xyQT5dPSP+8S/BHXrP8dvxyanFs8fB4z/YwdzXwQ8x3769HUb0pup5i8xPS8f5xC5H4dzPXSF9PGCPBbXW2EKQF05kusLFpQqAmxlEZbiJWHhyS02j+jYhbz6ywjDvlaJA02N2uT+S/tqcYZy+jFpptw4T38K7pZo91FEb0xRFgx7fhqkVkp9x2SqTGwHNkNWyK+mplp9+12c4fsff2XRrQan8z8gvhTDXA3FhRg71D9BC/v2OH56dAq6WXelV/ts2gmvpRrMr5b5d16b+/JMUwnoKjKY5yRMNQ1gsrRY1y2aD7AB1cr8MlJTXDZLRLlHGwh/RH/7EIQqK589oD0niHQN0YIDuZ/Pftcn3j6zRy1l+zjamoutslleiBDtnqhEQgAJjZ2poMPElgSGzCCOIT65asOeKPr1obOYyTjG38t9JQQWuFtODgR5PstgUX0q8LeoD2ZVU1lGRDWDL6T53vx6b18nXPy4rTnpV2n68y9Pe817f9/gtbupj+zZzQkApEDqIMW1Sisp0EvMMrkSwLVSpRi/f+Sw6BJOaSuM1XSrbR5zuuFBPuRrMrBMdWDUqZ2FjM506NQK1chTrJuHv/qNfJEGgk1+2x91wY/7bm7fd1BHgQW9GgQdwVduXm4ynzQeQcwYsl0g1SV5oMSfq0joyf+uJlX1FkvsxKy1wmRjzogerefjJ+tTqH4Rk2O4I1NKt4Ivfa5uwyIxJvIZObr68xZFyuCFdCPgijsQTCXNMNDTBAXOOzvn5f6dwhLEHsUofh71icc0qf2FUnXaL8x79nMCrXNVr6Xc/fwNpbzP/8A3idW2yq/whfnOsxSG+A6EBrN+5q9KsHjkOplmG+70HGMURfPyQMUU3AZ7/6e4tHeFwod6fD441lfBeRVjrbgGc7o+HdiOZd8bKoZjhiq1TOMSx7YVtQW9FteD11Caiq8omv5bs/OTNheV98/DvaT5P2MsnpMz9003//0semDqbj/xUHjphIlNTa7mg9/YtvHUE2RF15r9KgzSS+IMIas2V1Lk4e86gbFK6NyRFSCq2EZ4I9nY2EJRdpkgS0LhkyZt+wfeCuCVaCQWIyjzEagBNddG2p6sYopyDl8uRol423dj1tIYhZUvcP60CWT/GyUtb9M90iWeLvMi/TUJWpRayST+1zho4fxT8KK9qaU4Gay+p2rTcB7sJzdgr89yf3bQSoFpR3/1TBWi08O7ZL0i+Y8mWToQpARoYy5LHJ1/DTwAyi0ysn9HxpHrfiLo1aatX0SinTh5eUGjY0SVRPQEX8Sw0+x1q3lx/qCIDbeVI0l4gc9ClZDXovcUyr1GkITFMVSNVAJguKHePffAhQYWWpP1vfym2GV315swQ8zs/oLeEWLndIFV1v6Om2+cBijd9tgk1298p42FeSPKZ0QurNjbyhlHjvfgF/OuEEMg7ARa77VlYlAusVO3z6B0S3tTm7x/QAqpm9kh9osoBz//dm4ODUvPbpnHvb2DMLEFC0CmU0KXro1Jmg/uSXq8BIOnwXq+76NKURplPFTHGNaZbP89i71CWl7QhyuTLnkZkhCPNP4pMiG4ezvnMVmuGCQgvr2ybTz2qb2dP+2yQAfMcGZbGzZ82pd9LqM6OaZ5vejFaVwwXZqSgwlc/o5KJSr/NayL6QRyb02GstF50Vsf89hJk64xorW8no08B7HXXOOqqw+usrVwYCI75xBJUYu6lELfa3js/P9Nh0oxofxZu9zvXhOsAs3XjcUNmHBr1LUvpOiShKNnVziKPQGfKUDdOedzK1tlgwsckUIXSScXcfqnK+Wfm+NS+58CC5mDvjgrlKc8bZGf1EoZdr07PVubN7J1NI5ZE2SJ+Ro7Kvvgqh9R4qW8jYKIF0mqStCA7Vz2R4ZJ5LkYDjgEqsrxzHYz95S8uT8ht8MBuJYzMz2EYOhg854o+1758n7OoL8lFBmJS0OQaj4rzb/MrizD7d6aZ4lPjPkvlXTbPnikmPMvPVkAudS5TBpQLFEzaq7y9fdwhP8JtXXRCgPcQjAXY0ANktdSPrB4xtnT0fUG8GO2ZFvzBOc07RuKTerwru+FIF09MSrxwkvqnwojgy2LhuHAZrHWmkCpay6dvPNesVPTL0tKcGxQfnMDCH+VgI0jP+Ue39eeMvFBfRniXgQ2ESnf9JDklY4AMkUxWL4dEMvwwAcyPjbZVfeb0xXf4zCXrfKNsyv2hoQwi9pkjMHRjmwaRKlh7UcfOem1qmi7oqrgsq+LR2QvViRUgiRu+HQWrgBc6khTnsRWMGuIlmnb4cUK2gAAAA==",
-          "releaseTag": "v0.6.0",
-          "version": "0.6.0",
-          "versionName": "0.6.0",
-          "versionCode": "600",
-          "releaseUrl": "https://github.com/moonheart/tailg-cast/releases/tag/v0.6.0",
-          "publishedAt": "2026-12-15T15:25:14Z",
+          "releaseTag": "v0.6.1",
+          "version": "0.6.1",
+          "versionName": "0.6.1",
+          "versionCode": "601",
+          "releaseUrl": "https://github.com/moonheart/tailg-cast/releases/tag/v0.6.1",
+          "publishedAt": "2026-12-17T13:50:31Z",
           "apk": {
-            "name": "tailg-cast-v0.6.0-release.apk",
-            "id": 885756012,
-            "download": "https://github.com/moonheart/tailg-cast/releases/download/v0.6.0/tailg-cast-v0.6.0-release.apk",
+            "name": "tailg-cast-v0.6.1-release.apk",
+            "id": 896057061,
+            "download": "https://github.com/moonheart/tailg-cast/releases/download/v0.6.1/tailg-cast-v0.6.1-release.apk",
             "size": 29437400,
-            "sha256": "e83a547836c2325a32f79b8ee4409f16ed26b113d467d7e1cbb8a0b981fe9da6",
+            "sha256": "0c70f05c34b9abb6d5ddb6da56787824cc9486bd1b6b16a62941963744019a9b",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "e961fa37226871742183cbf469f5466ef1d45d2eed28918396c09fbdb8e011cb"
@@ -480156,9 +480159,9 @@
       "apps": [
         {
           "name": "Floryx",
-          "shortDescription": "Floryx · Android 端侧自主多模态 AI 智能体",
-          "longDescription": "Floryx · Android 端侧自主多模态 AI 智能体\n\nAndroid 8.0+ (API 26+)&nbsp; • &nbsp;\n\nKotlin · Jetpack Compose&nbsp; • &nbsp;\n\n不同于只停留在文字聊天的 AI 客户端，Floryx 将多模型推理、屏幕视觉理解、系统级交互操作、本地 Linux 运行时与手机文件工作区融合进同一条任务执行链路：说清目标，即可在单次任务内完成观察、定位、输入、运算、校对与结果汇报。\n\n从 [GitHub Releases](https://github.com/vvjee799-tech/Floryx/releases/latest) 获取正式版安装包与校验文件：\n\n打开「侧边栏 → 设置 → 服务商」，选择预设服务商（如 DeepSeek、Gemini、OpenAI、Claude 等）或自定义兼容接口，填入 API Key 并勾选需要使用的模型。\n\n环境要求：**JDK 21**、**Android SDK 35**（在 `local.properties` 配置 `sdk.dir` 或设置 `ANDROID_HOME`）。\n\n.\\gradlew.bat :app:testDebugUnitTest\n\n.\\gradlew.bat :app:lintDebug :app:lintRelease\n\npython tools/check_lint_delta.py\n\n.\\gradlew.bat :app:assembleDebug\n\n正式 Release 构建需要本地签名配置 `keystore.properties`（已被 `.gitignore` 忽略），完整构建与校验步骤见 [正式版发布指南](docs/releasing.md)。",
-          "changelog": "## Floryx v1.4.1\n\n稳定性、安全性与数据一致性维护更新，集中修复悬浮窗输入隔离、答题识屏恢复、流式与模型协议边界、数据库事务原子性及头像加载竞态等 13 项问题。\n\n### 修复与改进 (Fixed & Improved)\n\n- **交互与任务状态**：\n  - 隔离悬浮窗输入与主聊天编辑器状态，发送悬浮窗文字时不再覆写主框草稿或误带主框未发附件，同时保留悬浮窗手动输入的定时任务资格。\n  - 修复答题识屏在尚未成功启动前提前清除已暂停设备任务快照的问题，识屏失败或取消后仍可正常恢复原任务。\n  - 引入 `AvatarLoadState` 统一管理会话预设与自选头像异步复制代次，防止慢回调覆盖新头像；同步修复头像加载期间按返回键弹出确认框时仍可点击保存的问题。\n- **模型流式、协议与安全**：\n  - 修复正文与思考块交错输出时，流式收尾可能重复拼接历史正文的问题。\n  - 修复原生 Anthropic 接口触发 `max_tokens` 或 `model_context_window_exceeded` 截断时被误判为正常完成的问题。\n  - 当模型单批返回空或重复工具调用 ID 时整批拦截并提示重试，避免时间线覆盖与结果错位。\n  - 为 OpenAI 兼容客户端全部报错通路补齐 API Key 字面脱敏，同时保留外层真实 HTTP 状态码。\n- **数据一致性、工作区与内存保护**：\n  - 修复手机文件夹工作区文件「另存」后再重导时仍对照旧基线判断冲突的问题，改为以最近保存的输出版本为准。\n  - 将预设默认项切换/重排及消息写入/会话活跃时间更新包裹进 Room `@Transaction` 事务，避免中途异常留下不一致状态。\n  - 原生语音桥接完成回执改为按消息主键精准查询单条消息，避免加载整段聊天历史。\n  - 屏幕截图编码改用带 4 MiB 硬上限的 `ScreenshotOutputStream`，超限时直接丢弃当前格式并降级重试。\n\n### 安装与升级说明\n\n- **普通用户**：仅需下载并安装 **`Floryx-v1.4.1.apk`**（包名 `com.floryx.app`，`versionCode = 8`）；已安装 `v1.0.0 – v1.4.0` 的用户可直接覆盖升级，聊天记录、模型配置与授权状态不会丢失。\n- **可选实验语音桥接模块**：仅限具备 **Root + LSPosed（Xposed API 102）** 且宿主为官方签名 `com.vivo.ai.copilot` `6.11.1.1` 的设备使用，需与主应用配对安装 **`Floryx-VoiceBridge-v1.4.1.apk`**。\n\n### 校验文件 (SHA-256)\n\n| 文件 | SHA-256 |\n| --- | --- |\n| `Floryx-v1.4.1.apk` | `72f7ce57a75e27b880d34d1294d5de03cb6a93a2195f4a235ed59adf541fac23` |\n| `Floryx-VoiceBridge-v1.4.1.apk` | `a60185eb40efef489ccd8c57dd97b9c15e55c16ba54bcb367671dda178181e7c` |",
+          "shortDescription": "Android 端侧多模态 AI 执行客户端，集成多协议模型推理、屏幕视觉与无障碍操控、用户态 Alpine Linux 及 SAF 文件工作区。",
+          "longDescription": "Android 端侧多模态 AI 执行客户端，集成多协议模型推理、屏幕视觉与无障碍操控、用户态 Alpine Linux 及 SAF 文件工作区。\n\nFloryx (`com.floryx.app`) 将模型协议接入、屏幕感知与设备交互、用户态 Linux 运行时、SAF 手机文件夹工作区与定时调度整合到统一的任务状态机与持久化检查点链路（`FlowChatDatabase` v20）中。聊天页面、悬浮窗、系统数字助手与跨应用分享共用同一执行内核。\n\n以下动图基于 Floryx v1.3.0 原生界面录制与截图剪辑，对话内容为演示数据。\n\n实验模块与支持边界详情（原生语音桥接 / 独立副屏 / X-ASR）\n\n从 [GitHub Releases](https://github.com/vvjee799-tech/Floryx/releases/latest) 获取正式版安装包与校验文件（运行环境要求 Android 8.0 / API 26 及以上；屏幕截图需 Android 11+；内置 Linux 支持 `arm64-v8a` / `x86_64`）：\n\n1. **配置模型服务商**：打开「侧边栏 -> 设置 -> 服务商」，选择预设服务商或自定义兼容接口，填入 API Key 并勾选可用模型。\n\n2. **按需授予设备与悬浮权限**：如需操作手机界面，在「设置 -> 手机操作」开启无障碍服务并连接 Shizuku（免 Root）或授予 Root；如需跨应用进度条、后台浮窗审批或长按答题识屏，在「设置 -> 浮窗助手」开启悬浮窗权限。\n\n3. **可选初始化终端与工作区**：在「设置 -> 命令行环境」初始化 Alpine Linux 并安装开发工具链；在「设置 -> 工作区」通过 SAF 授权手机文件夹。\n\n构建环境要求 **JDK 21** 与 **Android SDK 35**（在 `local.properties` 配置 `sdk.dir` 或设置 `ANDROID_HOME`）：\n\n.\\gradlew.bat :app:testDebugUnitTest\n\n.\\gradlew.bat :app:lintDebug :app:lintRelease\n\npython tools/check_lint_delta.py",
+          "changelog": "## Floryx v1.5.0\n\n新增单条消息多附件发送、统一权限引导弹窗、历史会话右滑删除与 DeepSeek 1M 上下文构成明细，重构 `ChatTaskRuntime` 发送主流程并新增 DEX 方法体积检查护栏与 `uiautomator` 命令拦截，同时完成工程文档刷新。\n\n### 新增与优化 (Added & Improved)\n\n- **单条消息多附件上传与图片/文件双入口**：输入框附件入口拆分为「图片」（系统多选相册）与「文件」（系统多选文档），支持单条消息附带多个图片或文档、横向缩略图预览与逐项移除；新增整批体积上限校验（超限时保留已选附件并提示分批发送）、多图按最近轮次优先分配字节预算，以及删除会话时同步清理全部关联图片；复用现有 Room 数据结构，无需升级数据库。\n- **统一权限引导弹窗**：新增 `PermissionGuideDialog`、`PermissionGuideModel` 与 `PermissionSettingsNavigator`，为「悬浮球」「答题模式」「手机操作」「后台执行」「定时计划」提供统一的分项权限清单（区分必需与可选增强权限、实时状态与操作指引），授权返回页面后自动刷新状态并启用功能。\n- **侧边栏历史会话右滑快捷删除**：历史会话列表新增右滑露出删除按钮手势，保留左滑关闭抽屉体验，滚动、切换或按返回键时自动收起。\n- **DeepSeek 1M 上下文构成展示与发包动态封顶**：上下文窗口面板新增分段进度条与「系统提示词 / 工具定义 / 对话消息」估算明细（单位格式统一为 `K/M/B`）；新增 `deepseek-v4.1-flash-1214` 识别，并在发包前按当前输入动态收敛最大输出上限。\n- **文档刷新**：重构 `README.md` 为精简工程文档并替换为功能演示动图 01–08。\n\n### 修复与强化 (Fixed & Hardened)\n\n- **运行时方法拆分与 DEX 体积护栏**：将 `ChatTaskRuntime` 超长发送流程拆分为独立子函数以防 R8 编译后逼近 DEX 65,535 指令上限；新增 `tools/check_dex_method_limits.py` 并集成至 `scripts/build-release.ps1`，在正式构建阶段自动校验主包与语音桥接包。\n- **阻断原始 `uiautomator` 命令误断无障碍**：在 `AndroidUiCommandPolicy` 中拦截 `uiautomator dump/events/runtest`，避免终端命令导致无障碍服务断开而暂停手机操控。\n\n### 安装与升级说明\n\n- **普通用户**：仅需下载并安装 **`Floryx-v1.5.0.apk`**（包名 `com.floryx.app`，`versionCode = 9`）；已安装 `v1.0.0 – v1.4.1` 的用户可直接覆盖升级，聊天记录、模型配置与授权状态不会丢失。\n- **可选实验语音桥接模块**：仅限具备 **Root + LSPosed（Xposed API 102）** 且宿主为官方签名 `com.vivo.ai.copilot` `6.11.1.1` 的设备使用，需与主应用配对安装 **`Floryx-VoiceBridge-v1.5.0.apk`**。\n\n### 校验文件 (SHA-256)\n\n| 文件 | SHA-256 |\n| --- | --- |\n| `Floryx-v1.5.0.apk` | `bcca4fdf42d0ca9e0201de47d9f753adfe8e83656f6d279139eaaff6a4fc7d7b` |\n| `Floryx-VoiceBridge-v1.5.0.apk` | `eb6e3e3399dc3951b3a145292864ddb3de6c97825cd302929ba133de9bce9f02` |",
           "icon": "https://raw.githubusercontent.com/vvjee799-tech/Floryx/e5a44948cd9d992a11a4ad83ce201edf48873a10/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -480190,18 +480193,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRrIEAABXRUJQVlA4IKYEAAAQHACdASqwALAAPj0ejUUiIaEQ+SSYIAPEs7dwuPBlIM5uAABtyfMB57foQ3ivefq4j+l8p77KZOZ8rwg7W/9v/KTgbMhcSGkCmT/9X/D/2z9o/ab9D/9f3Df1a/1HrZ+ub9w/Yz/ZUTb2hm0M2hm0M2hm0M25N3//CfKUnv8Sxir5bxiftLdW2P0CbgaLCjgjYe00YU/kPx6fb7GRrzLVdxXawUmRKX4KdUSq1Ve66TLMWDt7QsPCfHsnJKyOTtZybfcnwftf4LasKxqz6pOxbR9Q54wXYfAlRZfiGbs9g6VImNsPnRiEAAD+/5rWeXJH8ABXlOhXkrQlfp9Bc7IA/F8NZArHoQQjgAzoEkC8sAG9ufOfiahedBziZgKWhu9Z92I59gcZpWlps5wbbIBrcJmX4cLgdUGLIcd9Nf9qg156dBi1DWZ737h76v5gfkFicbvTc6hcNkVuqpmTtM5qtnlr/KM1WvHqYoOYkVNiZ6Hj43jMmJsfBJKNxAlsorseWixfSvqxuVAPSNSyjlL/lP7T34OrKtI0GUJ4HGvmmFOxc5KHbQGkfF181WXXrKjIebJaWXUTmD9w6IofwW0FFdTnHiAv7pkwFNjeViWogdWwYHn0+NbfRTCXNLYmy6gU3mBum6gLg62CUO1OedRAN4tHV3zzd06oHstXuOKRCor70hGVRXEeeB4Drum9yDpgnHIYfEqum3+qQfJiQUmijlDRBNzLPWZx9WpJTDRIPPCNWZC8y74/LGTsPvGfU31snHSGn47fgvv7v1bmVKGmJX16QrvQz5x0j7Xn5vE5T8D3DlramgtHQKh4OkRnNUueDMGFg89RgjBLyF/nhxZyNAGQAEE9o0Pl4Sed1eK/0e70y148KbUewFVGLHRRN/da5kM6S8etLjkqZNSUHy4XvoE6aBkltVn83SWe7peFX7bhhK//9DiIOcLrWHYiKY+lqwKKssox/4nD80LVjtrwtgKExmr/eyqKiOwK9KDa6KPmTDDk5tPlW9pRDCUep7EMtgg1SUGE2Qu5MxHLPJAN4fN+x78l4XcbUUsxiVmWKJcti1IReR/z2cpWS3hGZyQ2qWXF8EOcL6t3/Q7Y5GBllNEzutXyC22QYvW1AqeeDEIPVyT0na6dRTDY1EzPBvM9mhqMu5ySQSgt5tJ+Y/ubJa4Pgbl71J/TWE75aKTigm86Y1Qyd/JPOTDdfXnv3C8Ocif2dEV6DJXW/3XGTw3kuA+ERkTTWF649VeIP3cvyS5uS5XEa/I1ssSNNZTuPJiq2E3Ck7eg+WqK8yeRwQG00Qfw7KYBx/hsB4EIHpu5vR3ZiAWRGDq48IbQHt+JPQb4AZmymVlp79liLW/6sa357xbO8kFqEi3fea7cduL3wgp5j9rv69MXQeVBTqaapQSkUMjrVgq8FbjbceEc5XI7BCgWkXZYrQ4X4cdCx/dbhvAseadnb0TufApnV383JsNpxanKfF0/Q7RM74V/P323dF/R8T7/Ppiwwbjd/VSV7FyleSKY/+E2on5sYLXZ7OMZ/XXUVOE9HQPPYlAb3IHaRqR/Y6MxZ3XNkdy/gzl2q64AAAAAAA==",
-          "releaseTag": "v1.4.1",
-          "version": "1.4.1",
-          "versionName": "1.4.1",
-          "versionCode": "8",
-          "releaseUrl": "https://github.com/vvjee799-tech/Floryx/releases/tag/v1.4.1",
-          "publishedAt": "2026-12-15T15:02:13Z",
+          "releaseTag": "v1.5.0",
+          "version": "1.5.0",
+          "versionName": "1.5.0",
+          "versionCode": "9",
+          "releaseUrl": "https://github.com/vvjee799-tech/Floryx/releases/tag/v1.5.0",
+          "publishedAt": "2026-12-17T10:30:11Z",
           "apk": {
-            "name": "Floryx-v1.4.1.apk",
-            "id": 885655244,
-            "download": "https://github.com/vvjee799-tech/Floryx/releases/download/v1.4.1/Floryx-v1.4.1.apk",
-            "size": 19743376,
-            "sha256": "72f7ce57a75e27b880d34d1294d5de03cb6a93a2195f4a235ed59adf541fac23",
+            "name": "Floryx-v1.5.0.apk",
+            "id": 895286842,
+            "download": "https://github.com/vvjee799-tech/Floryx/releases/download/v1.5.0/Floryx-v1.5.0.apk",
+            "size": 19753672,
+            "sha256": "bcca4fdf42d0ca9e0201de47d9f753adfe8e83656f6d279139eaaff6a4fc7d7b",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "00511c4600bc0a9141fa954fa3a27457f0f78f0e4dad5cc653d0daa7ebbdac75"
@@ -480249,7 +480252,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 8
+            "downloadCount": 15
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -567765,6 +567768,94 @@
         "unchanged": 1,
         "updated": 4,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T00:01:21.711414+00:00",
+      "checked": 6,
+      "apiRequests": 12,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 6
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
