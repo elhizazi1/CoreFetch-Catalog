@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T13:01:20.993818+00:00",
+  "generatedAt": "2026-12-20T13:16:18.306868+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -68811,24 +68811,24 @@
       "name": "FT",
       "shortDescription": "Watch the full tour (2½ minutes, with sound)",
       "longDescription": "Watch the full tour (2½ minutes, with sound)\n\nFT turns an Android phone into the phone side of Baidu CarLife (or, experimentally, ICCOA Carlink), so a Chinese-market head unit shows FT's own launcher on the car screen. From there the car can show your phone's real Android Auto, mirror any phone app, or run real phone apps side by side while the phone screen stays dark.\n\nFT supports English, Arabic, Kurdish Sorani, Kurdish Badini, Russian, Simplified Chinese, German, Spanish, Ukrainian, Polish, Italian and Brazilian Portuguese. You can choose a light, dark or automatic theme.\n\nDownload the APK from [the latest release](https://github.com/OneAboveAll1964/ft-app/releases/latest) and open it on the phone (Android 10 or newer). After that FT keeps itself up to date: it checks GitHub for new versions and offers to download and install them, and **Check for updates** at the bottom of Settings checks right away.\n\nFT starts by itself when the car's Bluetooth connects, and a Quick Settings button switches it on or off. **My cars** keeps separate settings for each car. More detail: [wireless connection](docs/wireless-connection.md).\n\nSome cars, such as the Toyota XA60, use ICCOA Carlink instead of CarLife. Pick it per car in **My cars → Protocol**; CarLife stays the default.\n\nSee the [tester notes (Russian)](docs/ICCOA-TESTER-RU.md) and [development notes](docs/ICCOA-DEVELOPMENT.md).\n\nFT has no account and no ads. It sends anonymous usage counts to Google Analytics for Firebase, such as which connection method is used and whether it reached the car, to show which cars and setups work. Switch it off in **Settings → General → Advanced**. Details are in [PRIVACY.md](PRIVACY.md).\n\nThere are two flavors. `./gradlew assembleGithubRelease` builds the GitHub APK (`app.ft`) at `app/build/outputs/apk/github/release/`, signed with the keystore in `keystore.properties`. `./gradlew bundlePlaystoreRelease` builds the Google Play bundle (`com.shkomaghdid.ft`) at `app/build/outputs/bundle/playstoreRelease/`, signed with the upload key in `keystore-play.properties`; Google Play signs what users install. The Play build never uses root and explains each permission and accessibility service before asking; see [PRIVACY.md](PRIVACY.md). Both keystore files stay on your machine and are ignored by git. Android 10 and newer. Simulators for testing are in `tools/sim/`.\n\nFT is made by [OneAboveAll1964](https://github.com/OneAboveAll1964), with development help by [Nikolay Kulikov (@mykolaq)](https://github.com/mykolaq).\n\nIt is released under the [Apache License, Version 2.0](LICENSE). You may use, change and share it, including in your own apps, as long as you keep the [NOTICE](NOTICE) file and credit OneAboveAll1964 with a link to https://github.com/OneAboveAll1964 in any fork, copy or app built from it, and say what you changed.",
-      "changelog": "# FT 4.2.2\n\nFixes CarLife crashing on cars that show directions on the instrument cluster, and lets you pick the sample rate of CarLife music. Install it over 4.2.1 as usual. It is signed with the same key, so your cars and settings stay.\n\n## Fixed\n- **Directions on the cluster with CarLife 3.2 and newer:** FT now sends turn directions the way these head units read them. On a GAC Toyota bZ4X, the car's CarLife closed itself seconds to minutes after Android Auto navigation started, and the car screen froze until the cable was unplugged. If a car's CarLife still drops the connection soon after showing directions twice in a row, FT turns **Directions on the cluster** off for that car. You can turn it back on in Settings › Android Auto.\n\n## New\n- **CarLife music sample rate:** Settings › Sound now lets you pick the rate FT sends CarLife music at (48, 44.1, 32, 24, 22.05 or 16 kHz), separately for each car. If music in your car plays too slow, too fast or distorted, try 44.1 kHz first.\n\n**Full list of changes:** https://github.com/OneAboveAll1964/ft-app/compare/4.2.1...4.2.2",
+      "changelog": "# FT 4.2.3\n\nFixes CarLife on head units that wait after their sign-in check, such as the Roewe i5, stops the GAC Toyota bZ4X's CarLife from closing when navigation starts, and lets FT start Android Auto's head unit server in any phone language. Install it over 4.2.2 as usual. It is signed with the same key, so your cars and settings stay.\n\n## Fixed\n- **CarLife 3.2 and newer head units that check the phone's sign-in:** once the car reports that the check passed, FT now sends the phone's own result back, as Baidu's CarLife does. The Roewe i5 passed the check in 4.2.2 but dropped the connection a few seconds later because it was still waiting for that reply. FT also no longer starts a content encryption exchange the car didn't ask for. Thanks to HeadSwap's notes on this handshake.\n- **Desay G6SA head units, such as the GAC Toyota bZ4X:** their CarLife closed itself as soon as FT sent turn directions for the instrument cluster, so starting Android Auto navigation shut CarLife down and froze the car screen. FT no longer sends them directions on the cluster. Navigation on the car screen and voice guidance work as before.\n- **Starting Android Auto in any phone language:** FT now reads the names of Android Auto's \"Start head unit server\" and \"Stop head unit server\" items from Android Auto itself, so it finds them whatever language the phone uses. Before, it only knew the English and Russian names, and on phones in other languages the server had to be started by hand.\n\n**Full list of changes:** https://github.com/OneAboveAll1964/ft-app/compare/4.2.2...4.2.3",
       "package": "app.ft",
       "repository": "OneAboveAll1964/ft-app",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "4.2.2",
-      "version": "4.2.2",
-      "versionName": "4.2.2",
-      "publishedAt": "2026-12-18T18:26:55Z",
-      "versionCode": "229",
+      "releaseTag": "4.2.3",
+      "version": "4.2.3",
+      "versionName": "4.2.3",
+      "publishedAt": "2026-12-20T13:10:41Z",
+      "versionCode": "230",
       "icon": "https://raw.githubusercontent.com/OneAboveAll1964/ft-app/5c5aebec674e2b61a5bbb5ce0f2bbfc5be5e4849/app/src/main/ic_launcher-playstore.png",
-      "releaseUrl": "https://github.com/OneAboveAll1964/ft-app/releases/tag/4.2.2",
+      "releaseUrl": "https://github.com/OneAboveAll1964/ft-app/releases/tag/4.2.3",
       "embeddedIcon": "data:image/webp;base64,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",
       "apk": {
-        "name": "FT-4.2.2.apk",
-        "size": 38081416,
-        "download": "https://github.com/OneAboveAll1964/ft-app/releases/download/4.2.2/FT-4.2.2.apk",
+        "name": "FT-4.2.3.apk",
+        "size": 38097804,
+        "download": "https://github.com/OneAboveAll1964/ft-app/releases/download/4.2.3/FT-4.2.3.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -68941,7 +68941,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 36,
-        "downloadCount": 92,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "9f8aa1e23c9d925664074d3925fc8f66ddd793f41d8886d8c42f2f46e7d66e2e"
@@ -72460,24 +72460,24 @@
       "name": "DualMonetFileManager",
       "shortDescription": "现代 Material 3 莫奈动态取色 × MT 风格双栏高效操控 × APK 逆向与独立翻译插件生态",
       "longDescription": "现代 Material 3 莫奈动态取色 × MT 风格双栏高效操控 × APK 逆向与独立翻译插件生态\n\n🤖 本项目由 Google Gemini（Gemini Agent） 开发构建，由 @huztr 策划维护与实机验证\n\n原生支持 ZIP（含 AES 加密）、7Z、TAR（.gz / .bz2 / .xz）、RAR\n\n解压弹窗支持「解压到当前目录 / 文件夹」及「基于另一窗口路径」\n\nAPK 深度检视：基于 apksig 校验 V1/V2/V3/V3.1 签名与 X.509 证书指纹，支持加固特征识别\n\n分包处理：支持 .apks / .xapk / .apkm 安装、合并与重签名\n\nAXML &amp; ARSC：二进制 AndroidManifest.xml 反编译、resources.arsc 字符串编辑与翻译模式\n\nDEX &amp; Smali：基于 smali/dexlib2 支持多 DEX 编辑、字符串池检索、Smali 互转与批量汉化\n\n打开 App 左侧抽屉 → `工具` → `插件` → `插件仓库`，添加以下订阅 URL 即可在线浏览、一键安装与更新：\n\nhttps://raw.githubusercontent.com/huztr/DualMonetFileManager/main/plugin-repo/index.json\n\nUI[\"🎨 Jetpack Compose UI\\nMaterial 3 Monet · 双栏视图\\n多选过滤 · 媒体/Hex/SQLite 查看器\"]\n\nVM[\"🧠 MainViewModel & State\\n双窗状态机 · 目录缓存 · 任务进度\"]",
-      "changelog": "## ✨ 更新亮点\r\n\r\n### 🔬 逆向工程引擎全面升级（零新增第三方库，单 DEX 3.57 MB）\r\n- **DEX → Java 伪代码一键反编译预览**：内置基于 `dexlib2` 的零依赖 Java 反编译引擎，在 `Dex 编辑器++` 中打开任意 Smali 类 → 菜单点击 **「转 Java 伪代码预览」**，自动还原 `package`、`import`、注解、字段初值、`new-instance + <init>`、调用链、`switch`/`try-catch` 及 `resources.arsc` 资源 ID 注释（`/* R.type.name */`），支持语法高亮、搜索与导出 `.java`。\r\n- **跨 MultiDex 交叉引用查找（XRefs）+ Smali 字段大纲**：在 Smali 编辑器光标选中 `.method` / `.field` / `.class` 或引用行，一键跨全部分片查找方法调用者、字段读写（区分读取/写入）及类继承/实例化引用，点击直达调用位置；Smali 大纲同步支持 `.field` 跳转。\r\n- **ELF / `.so` 原生库静态分析器**：纯 Kotlin 实现 ELF32/ELF64 解析，支持架构/ABI、Entry Point、`SONAME`、`Build-ID`、Checksec 安全特征（`PIE` / `NX` / `RELRO` / `Stack Canary` / `Stripped`）、`DT_NEEDED` 依赖、符号表（JNI `Java_*`/`JNI_OnLoad`、导出、导入与 C++ 符号还原提示）、`.rodata` 字符串过滤与节表查看。点击本地或 APK/ZIP 内的 `.so` 文件即可直接打开。\r\n- **APK 深度结构分析器**：APK 弹窗「功能」菜单新增 **「APK 深度分析（组件/权限/体积/SO）」**，一览四大组件（高亮 Launcher 与无权限 `exported=true` 暴露组件）、权限分级中文说明、体积分类占比条、按 ABI 分组的 `.so` 列表（点击直达 ELF 分析）及 Top 30 大文件排行。\r\n- **自定义密钥库签名**：APK 签名支持 **V1 / V2 / V3 独立开关**，并可切换内置 RSA-2048 密钥或自定义 `.p12` / `.pfx` / `.jks` / `.keystore` / `.bks` 密钥库（自动扫描双栏候选密钥库、一键读取别名列表）。\r\n\r\n### 🐛 界面与稳定性修复\r\n- **挖孔屏顶部黑条修复**：将设置界面（`SettingsSheet`）与已安装应用页（`InstalledAppsSheet`）改为在主 Edge-to-Edge Activity 窗口内渲染，彻底消除挖孔屏状态栏上方黑边，且主题切换时状态栏图标实时同步。\r\n- **APK 深度分析混淆/重复组件崩溃修复**：兼容任意 Manifest 命名空间前缀解析，并为全部逆向分析列表采用索引唯一 `key`，修复分析混淆或重复组件名 APK 时的 `LazyColumn` 重复 Key 闪退。\r\n\r\n---\r\n\r\n## 📦 安装包校验信息\r\n\r\n| 文件名 | 大小 | SHA-256 |\r\n| :--- | :--- | :--- |\r\n| `DualMonetFileManager-v1.0.26-release.apk` | 3.57 MB | `32C528A7D6FBA04A5106B24689CFB951E868764D4CCBAC3E363F357A1BCC908E` |\r\n\r\n> ✅ 已通过 43 项核心引擎单元测试与 `lintVitalRelease` 检查。",
+      "changelog": "## [v1.0.27] (Build 28) - 2026-12-20\r\n\r\n### 🐛 修复与优化\r\n- **修复 APK 深度结构分析器不显示权限**：\r\n  - 将 `ApkInspector.analyzeDeep` 改为直接解析二进制 `ResXmlDocument`，按 Android 标准属性资源 ID（如 `0x01010003`）与属性名双重匹配提取权限、组件与 SDK/安全配置，彻底避免因框架资源表未命中或混淆属性名（`android:r0x0101xxxx`）导致权限为空的问题。\r\n  - 文本 XML 兜底解析同步兼容 `r0x0101xxxx` 与 `<uses-permission-sdk-m>`，并接入系统 `PackageManager.getPackageArchiveInfo(..., GET_PERMISSIONS)` 作为权限与基础信息的补充兜底。\r\n\r\n### 🧪 质量验证\r\n- 新增未解析资源 ID 属性、`<uses-permission-sdk-m>` 与实包二进制 Manifest 权限解析回归测试，**43 / 43** 项单元测试全部通过，`:app:lintVitalRelease` 零错误。\r\n\r\n### 📦 安装包校验\r\n- 文件：`DualMonetFileManager-v1.0.27-release.apk`（3.61 MiB / 3,789,274 bytes）\r\n- SHA-256：`76bbf3f548a44136c93a7f693052fd37bc939d9c9e7433db1c1fca403d127bea`",
       "package": "com.dualmonet.filemanager",
       "repository": "huztr/DualMonetFileManager",
       "sourceType": "no_source_found",
       "license": "MIT",
       "shizukuRole": "optional",
-      "releaseTag": "v1.0.26",
-      "version": "1.0.26",
-      "versionName": "1.0.26",
-      "publishedAt": "2026-12-17T15:49:57Z",
-      "versionCode": "27",
-      "releaseUrl": "https://github.com/huztr/DualMonetFileManager/releases/tag/v1.0.26",
+      "releaseTag": "v1.0.27",
+      "version": "1.0.27",
+      "versionName": "1.0.27",
+      "publishedAt": "2026-12-20T12:58:50Z",
+      "versionCode": "28",
+      "releaseUrl": "https://github.com/huztr/DualMonetFileManager/releases/tag/v1.0.27",
       "embeddedIcon": "data:image/webp;base64,UklGRnIDAABXRUJQVlA4IGYDAABQGgCdASqwALAAPj0cjEMiIiGXDlQ8IAPEtLdur7eRxlIAAvWPyr/VesLXO/4D5VfZ0u9bjX9MdJP4waJ7/d+oNnq/oBnKH+3KopGq+o2hUdU/rj839wdXooHfgBrgZP/V0PZbzGotxRAMYpqE9hpHOZzRRkxIhecckkux1bbnKfAVmXQybZ7kfxzMiXLviaqYJX9TA2V9WNUYZORFOdJZaCNCQPmY8tArHWF14KiTMVTFHTv/q/BQ7cfTuZQnTqID1V4pTHiDCmwHhJZ+8lvg9Ltlgwemo2hUdOAA/vD6b60iGd/wbJFOHgAAAhuQ253GzQkWtBJT1mtqWQQv2QPEggMQtmkfBHeTN1jo6gMHGtSI9jvTw8QTg0z991Am7q78/uAiLEC7BswQveoRJHSVok7GEaWoSsp1cedU2ZT6WM3ZsPVbEzeT8yV1WtEkyPhH8f4wvomQshcXslwgeJ4rp/ZuoIO4ppS6pMAAbXowwEmxlhuBmDSu32Rj3DzKUCSYhAQZNucm9kVN6Id9FwS2CBgCgsAhdsyRRjf2B+Jqzzgazex+4Ii27keQpN5gMDsxta30gV5FmFyRH8T6w4Wf/h7wv7ZpZeTIy9Jqt4agSoZ4+aywRL+ZSHRRCpp52kHFPmEZYkk7hAHDViRaIsWUbfbdyng2m4b613sgWJU1/1cR11hGQORBm43eLxD4lYoxdaGc8KSwKFOXFPzHbtuN50iZaVA39Xq9hWynhwFYzIXlD7dIZFSCqLjTLJb5Xa/wj/Ij2Mkv6wiSi6ggCrPLb1u5+ZZfwyehs+pVZ2aT6wTi5pBcrVOU93vktiXEGUDD5I0CD1IEnDk8+4rU5XgAU5kHfIClmiy3tgq7WrbtREUTl7ntE9rjUV9Rqpx5fReDkQeMHxKygYSbNcLKGWOjs9wN7jsMBkOs8O4uNk17ZUUskI35W9+Y0GwTvMF083MvrEnmuB9XqfhlqS2sgLFrUhsQqTIKBdehGyqQvHFjHjJMpvy7SQOtZQqn5dDuqkYgo7nokjM3G34+z9Z9o6kMWSCtP1L64Pid/PQXDW/PmxpTROSP7hgCE8a06MhA296LU+kYSplT8IcQvRJk2bgNh3+pG+Agc76ygf+gCwMM92BEo3JGxAjH2kuy1YrrTAAAAAAAAAA=",
       "githubStars": 0,
       "apk": {
-        "name": "DualMonetFileManager-v1.0.26-release.apk",
-        "size": 3740122,
-        "download": "https://github.com/huztr/DualMonetFileManager/releases/download/v1.0.26/DualMonetFileManager-v1.0.26-release.apk",
+        "name": "DualMonetFileManager-v1.0.27-release.apk",
+        "size": 3789274,
+        "download": "https://github.com/huztr/DualMonetFileManager/releases/download/v1.0.27/DualMonetFileManager-v1.0.27-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -72523,7 +72523,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 1,
+        "downloadCount": 4,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1b3b8f7d72fe5ccc5be54a9601f3a6ac42f464309a603b6d65f0cf7bc0bbaa26"
