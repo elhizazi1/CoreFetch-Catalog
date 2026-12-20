@@ -483458,7 +483458,7 @@
           "name": "headlink",
           "shortDescription": "English · [Español](README.es.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md)",
           "longDescription": "English · [Español](README.es.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md)\n\nMany Chinese cars ship head units that only speak **CarbitLink / EasyConn**, a closed projection protocol, instead of\n\nAndroid Auto or CarPlay. Headlink is an open-source Android app that speaks that protocol from the phone side, so the\n\nhead unit shows **a dashboard built for the car and the real apps on your phone**: Google Maps, Waze, YouTube,\n\nSpotify, anything you have installed. It works over **USB or Wi‑Fi**, while your phone's screen stays off.\n\ntouch, pinch-to-zoom and an on-screen keyboard.\n\nthe clock, next turn, your apps, Split / Full screen, voice and Home. Drag Home across the screen to move the bar\n\n800×480…), with an adjustable interface size on the phone.\n\nphone keeps its own internet. H.264 at 30 fps with near-zero latency.\n\nPhone                                                       Head unit (CarbitLink / EasyConn)\n\n┌──────────────────────────────────────────┐                ┌─────────────────────────────┐\n\n│ Dashboard + native apps                  │                │                             │",
-          "changelog": "Headlink 0.4.1 fixes the phone screen flickering on some phones while connected to the car. Thanks to\n[#10](https://github.com/headlink-app/headlink/issues/10) for the report and the video.\n\n## Fixes since v0.4.0\n\n- **Phone screen flickering:** while the car is connected, Headlink keeps the phone awake. Some phones (seen on\n  Xiaomi/HyperOS) don't allow it and turn the screen off after the lock screen timeout; Headlink took that as the\n  power button and turned the screen back on, again and again. Now it tells the two apart (exactly with Shizuku,\n  after two automatic turn-offs without it) and leaves the screen off.\n- The compatibility report now includes the phone screen lines (power button, screen turned off by the system), to\n  diagnose this kind of problem.\n\n## Known issues\n\n- On phones that don't allow Headlink to keep them awake, the car's picture may stop updating while the phone\n  sleeps. If that happens, please\n  [send a compatibility report](https://github.com/headlink-app/headlink/issues/new?template=head_unit_report.yml).\n- The automatic hotspot option was tested on a Samsung phone; other brands may not allow it.\n- Over the hotspot, some head units show \"Wi‑Fi transmission is low\" when the Wi‑Fi link drops for a moment. Try the\n  other hotspot band (2.4/5 GHz) and turn off the hotspot's power saving.\n- While connected over the hotspot, the head unit can use the phone's mobile data.\n- The *head unit creates the network* mode is still experimental, and needs Android 10 or later.\n- Head units that connect through Wi‑Fi Direct towards the phone, or announce the network over Bluetooth LE, are not\n  supported yet.\n- Portrait screens still use the two-column layout; everything is small on narrow ones (600×1024).\n- Wi‑Fi: some head units only look for known networks right after booting. Open Headlink **before** starting the\n  car.\n- On some Samsung phones, **Auto Blocker** stops Shizuku; turn it off if native apps stop opening.\n- Voice commands are Spanish only.\n\n## Checksums\n\n```\nheadlink-0.4.1.apk  SHA-256 7b29041524b20dc1b8729c3fa0abdbfeee43080988490028b007f60d34c2f84e\nsigning certificate  SHA-256 aa89d9106fcfc189f75bfe1d8341864dc8b961be5651600f3c4198a1d651ca2b\n```\n\nHow to verify: [SECURITY.md](https://github.com/headlink-app/headlink/blob/main/SECURITY.md#verifying-a-release-apk).",
+          "changelog": "Headlink 0.5.0 lets the phone's hotspot skip sharing mobile data with the head unit. Thanks to\n[#10](https://github.com/headlink-app/headlink/issues/10) for the idea and for testing the hotspot mode.\n\n## New\n\n- **Don't share mobile data** (hotspot mode, with Shizuku): a second option below **Turn the hotspot on\n  automatically**. The hotspot Headlink turns on is local only: the head unit connects, but doesn't use the phone's\n  mobile data. Off by default; some head unit apps (weather, online music, updates) lose internet with it. Needs\n  Android 12 or later; on older phones the hotspot shares mobile data as before.\n\n## Fixes since v0.4.1\n\n- The automatic hotspot option is confirmed on Xiaomi/HyperOS too, and the phone screen no longer flickers there.\n- The log (and the compatibility report) no longer fills up with \"0 fps\" statistics after the car disconnects: one\n  line, then nothing until the car is back.\n\n## Known issues\n\n- **Don't share mobile data** was tested on a Samsung phone without a real head unit; some head units may leave a\n  network without internet. If yours does, turn the option off and\n  [send a compatibility report](https://github.com/headlink-app/headlink/issues/new?template=head_unit_report.yml).\n- On phones that don't allow Headlink to keep them awake, the car's picture may stop updating while the phone\n  sleeps.\n- Over the hotspot, some head units show \"Wi‑Fi transmission is low\" when the Wi‑Fi link drops for a moment. Try the\n  other hotspot band (2.4/5 GHz) and turn off the hotspot's power saving.\n- The *head unit creates the network* mode is still experimental, and needs Android 10 or later.\n- Head units that connect through Wi‑Fi Direct towards the phone, or announce the network over Bluetooth LE, are not\n  supported yet.\n- Portrait screens still use the two-column layout; everything is small on narrow ones (600×1024).\n- Wi‑Fi: some head units only look for known networks right after booting. Open Headlink **before** starting the\n  car.\n- On some Samsung phones, **Auto Blocker** stops Shizuku; turn it off if native apps stop opening.\n- Voice commands are Spanish only.\n\n## Checksums\n\n```\nheadlink-0.5.0.apk  SHA-256 0b25436b1859d91ec35afaa9503a9d9ef96ddc2a73dd0a0d4b7d0746a4405091\nsigning certificate  SHA-256 aa89d9106fcfc189f75bfe1d8341864dc8b961be5651600f3c4198a1d651ca2b\n```\n\nHow to verify: [SECURITY.md](https://github.com/headlink-app/headlink/blob/main/SECURITY.md#verifying-a-release-apk).",
           "icon": "https://raw.githubusercontent.com/headlink-app/headlink/38d299e950cf89870169672085c39930517e69b2/app/app/src/main/res/drawable-nodpi/logo_headlink.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -483493,18 +483493,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.4.1",
-          "version": "0.4.1",
-          "versionName": "0.4.1",
-          "versionCode": "8",
-          "releaseUrl": "https://github.com/headlink-app/headlink/releases/tag/v0.4.1",
-          "publishedAt": "2026-12-20T04:28:34Z",
+          "releaseTag": "v0.5.0",
+          "version": "0.5.0",
+          "versionName": "0.5.0",
+          "versionCode": "9",
+          "releaseUrl": "https://github.com/headlink-app/headlink/releases/tag/v0.5.0",
+          "publishedAt": "2026-12-20T19:55:58Z",
           "apk": {
-            "name": "headlink-0.4.1.apk",
-            "id": 909031073,
-            "download": "https://github.com/headlink-app/headlink/releases/download/v0.4.1/headlink-0.4.1.apk",
-            "size": 1831482,
-            "sha256": "7b29041524b20dc1b8729c3fa0abdbfeee43080988490028b007f60d34c2f84e",
+            "name": "headlink-0.5.0.apk",
+            "id": 912311209,
+            "download": "https://github.com/headlink-app/headlink/releases/download/v0.5.0/headlink-0.5.0.apk",
+            "size": 1836998,
+            "sha256": "0b25436b1859d91ec35afaa9503a9d9ef96ddc2a73dd0a0d4b7d0746a4405091",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "aa89d9106fcfc189f75bfe1d8341864dc8b961be5651600f3c4198a1d651ca2b"
@@ -483582,7 +483582,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 1
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -574274,6 +574274,94 @@
     },
     {
       "at": "2026-12-20T19:46:33.917741+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2435,
+      "totalApps": 847,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 475,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 683,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 812,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 614,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T20:01:22.819050+00:00",
       "checked": 1,
       "apiRequests": 2,
       "newRepositories": 0,
