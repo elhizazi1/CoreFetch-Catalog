@@ -231176,7 +231176,7 @@
           "name": "凚（Jin）",
           "shortDescription": "冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。",
           "longDescription": "冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。\n\n环境：JDK 17、Android SDK（compileSdk 35）、Gradle 8.9。\n\nWindows 下用 `gradlew.bat`。工程根目录的 `gradle.properties` 已关闭 AGP 的非 ASCII 路径检查，可放在中文路径下。\n\n`app/build.gradle` 的 release 构建默认使用 `signingConfigs.debug`，方便直接出包自测。\n\nstoreFile file(System.getenv(\"JIN_KEYSTORE\") ?: \"release.jks\")\n\nstorePassword System.getenv(\"JIN_STORE_PASS\")\n\nkeyAlias System.getenv(\"JIN_KEY_ALIAS\")\n\nkeyPassword System.getenv(\"JIN_KEY_PASS\")\n\nrelease { signingConfig signingConfigs.release }\n\n`*.jks` / `keystore.properties` / `local.properties` 已在 `.gitignore` 中排除。\n\n│   ├── core/     # 权限通道、冻结/暂停/隐藏、备份、壁纸、拼音检索\n\n│   ├── lite/     # Shizuku UserService（在 shell 进程里代执行 pm）",
-          "changelog": "优化：继续优化显示ui；\n调整：快面板不在展开折叠，改用小白条拖动；\n调整：全屏设置取消折叠，折叠全栏长按左上设置；\n新增：选择应用添加全部应用栏，且默认进入；\n新增：个性设置新增-列表应用更新重新压制；\n说明：未解冻的应用升级后自动压制，忽略白名单；\n适配：关于与更新-选择语言-English；\n修复：Shizuku(root)模式暂停应用无法打开；\n修复：Shizuku(root)暂停模式桌面图标首次点击失效；\n调整：授权失败点重新检测可切换权限；\n调整：普通模式toast/标题同步极客；\n调整：划卡、锁屏、回后台定时等，统一改成压制；\n说明：只改词，压制还是按照当前状态进行执行；\n新增：锁屏定时压制后可选锁屏定时压制后解锁解禁；",
+          "changelog": "修复：始终显示冻结应用图标时，部分应用点击闪退的问题；\n新增：个性设置-长按非目标签页临时显示隐藏标签页；\n新增：rootflash特权支持免解打开快捷方式；\n新增：长按标签页菜单新增：解禁当前页和压制当前页；\n新增：压制保护增加:当前应用、正在播放、正在录音时、无障碍服务时、已连接 VPN 时、分屏 / 小窗 / 画中画不压制；\n说明：打开压制保护时，压制速度会变慢，多一次轮询；\n修复：关联应用在桌面点击不生效问题；\n调整：此前已优化动画，故去除消除白底功能；\n修复：重命名后添加到桌面使用新名字；\n调整：快面板小白条沉浸，未拖动时淡化；\n优化：优化快面板滑块的cpu占用；\n优化：当lsposed未成功激活时，不显示lsposed特权；",
           "icon": "https://raw.githubusercontent.com/by32mu/JIN-Freeze/79d73bba2466ee1e5143ae5242ce8aabf3695a9a/app/src/main/res/drawable-nodpi/ic_sc_logo.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -231223,18 +231223,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.10.66",
-          "version": "2.10.66",
-          "versionName": "2.10.66",
-          "versionCode": "311",
-          "releaseUrl": "https://github.com/by32mu/JIN-Freeze/releases/tag/v2.10.66",
-          "publishedAt": "2026-12-18T03:48:15Z",
+          "releaseTag": "v2.10.67",
+          "version": "2.10.67",
+          "versionName": "2.10.67",
+          "versionCode": "312",
+          "releaseUrl": "https://github.com/by32mu/JIN-Freeze/releases/tag/v2.10.67",
+          "publishedAt": "2026-12-20T13:26:17Z",
           "apk": {
-            "name": "Jin-2.10.66.apk",
-            "id": 899650648,
-            "download": "https://github.com/by32mu/JIN-Freeze/releases/download/v2.10.66/Jin-2.10.66.apk",
-            "size": 2605849,
-            "sha256": "6fae1b03f2e336df68003d62845a8d9a9c690f1762ac7c063e7cd0d8dd998df7",
+            "name": "Jin-2.10.67.apk",
+            "id": 910792392,
+            "download": "https://github.com/by32mu/JIN-Freeze/releases/download/v2.10.67/Jin-2.10.67.apk",
+            "size": 2626612,
+            "sha256": "32a8983c069005407242d68712608da763863040d4f5b9da1a4c441461202d36",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ad0839499d59090e1a4241ea48e320cbe047c145b5967d9ff0fa6a533a88f4cc"
@@ -231308,7 +231308,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 34,
-            "downloadCount": 44
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -287013,7 +287013,7 @@
           "name": "Magic_V2Ray",
           "shortDescription": "A system-level transparent proxy routing engine using Xray-core",
           "longDescription": "",
-          "changelog": "# Magic V2Ray v7.1.5 Release Notes\n\nPatches for Magic V2Ray v7.1:\n\n## Improvements\n\n- **Outbound server domains now follow the device's current DNS.** With \"Use system DNS resolver to resolve outbound domain\" on (the default), Xray asks the system resolver at connect time instead of pinning the IPs in `dns.hosts`. The DNS domain outbound list is ignored while this option is on.\n- **DNS to private addresses** (router or carrier resolvers) in a bypassed LAN range is now redirected to `1.1.1.1`, in both root engines. Excluded apps and bypass interfaces are not affected.\n- **DNS Configuration** turned off now really uses the default DNS settings. Your saved values are kept for when you turn it back on.\n- **Outbounds dial the network directly.** Proxy outbounds now use the same socket options as the `direct` outbound (system-resolved addresses, Happy Eyeballs) instead of `dialerProxy: \"direct\"`. Connections no longer pass through an extra in-memory pipe, which saves one copy of every byte. In a proxy chain only the first hop dials directly; the other hops still dial through the hop before them.\n- **IPv6 disabled:** the radio uid (1001) is now exempt from the IPv6 drop, as it already is for IPv4. Carrier IMS (VoLTE / SMS) is often IPv6-only, and dropping it could stop the phone from re-registering IMS after its data connection was rebuilt.\n- Since `localdns` and `gateway.local` are now dynamic, there is no longer any need to perform a soft restart of `xray-core`- an action that previously caused issues on certain ROMs.\n- Fetch update information and download new version now will goes through proxy as well.\n\n## Fixes\n\n- **bpf2socks:** fixed DNS lookups timing out because Xray's own queries looped back into Xray, and fixed netd DNS leakage.\n- **bpf2socks with IPv6 disabled:** IPv6 connections now fail immediately, so apps and browsers fall back to IPv4 instead of hanging.\n- Fix [data network often shows \"No Service\" #37](https://github.com/vincentng295/Magic_V2Ray/issues/37).\n\n\n# Magic V2Ray v7.1 Release Notes\n\n## New\n\n- **Root engine selection (experimental `bpf2socks`).** Root mode can now redirect app traffic with eBPF through the [bpf2socks](https://github.com/Asterisk4Magisk/bpf2socks) bridge instead of a TUN device. `tun` remains the default.\n  - Needs kernel eBPF support. If the bridge cannot start, the engine is stopped; switch back to `tun`.\n  - Hotspot / tethering is supported through tc filters and has not been tested on most devices. Forwarded traffic on an interface without the filters is rejected, not leaked.\n  - ICMP is not proxied. Ping requests are answered on the device itself, so a reply does **not** prove the destination is reachable. Root shells are not affected.\n  - Changes to Exclude Apps take effect after restarting the engine.\n- **Auto (Workaround) upstream interface.** For custom ROMs that set up Android's default-network rules incorrectly, leaving Xray with no route or on the wrong interface. The physical interface is queried from Android and Xray is pinned to it.\n- **Experimental desktop client for Windows.** The same control board in a native WebView2 window, with TUN mode, an installer, tray controls, startup scheduling, subscription updates, geo database management, latency and traffic tabs.\n\n## Improvements\n\n- Xray now has a backup route through the active or last known network when Android's default route is unavailable.\n- **IPv6 ULA decoy** now works with both root engines and uses the network interface's own routing table. Xray sees the decoy route too: on a network without native IPv6, its IPv6 connections fail.\n- **WireGuard** outbounds now use Xray's in-process TCP/IP stack by default (`noKernelTun`).\n\n---\n\n[Click here for older release notes](https://github.com/vincentng295/Magic_V2Ray/releases)",
+          "changelog": "# Magic V2Ray v7.1.6 Release Notes\n\nPatches for Magic V2Ray v7.1:\n\n## Improvements\n\n- **Outbound server domains now follow the device's current DNS.** With \"Use system DNS resolver to resolve outbound domain\" on (the default), Xray asks the system resolver at connect time instead of pinning the IPs in `dns.hosts`. The DNS domain outbound list is ignored while this option is on.\n- **DNS to private addresses** (router or carrier resolvers) in a bypassed LAN range is now redirected to `1.1.1.1`, in both root engines. Excluded apps and bypass interfaces are not affected.\n- **DNS Configuration** turned off now really uses the default DNS settings. Your saved values are kept for when you turn it back on.\n- **Outbounds dial the network directly.** Proxy outbounds now use the same socket options as the `direct` outbound (system-resolved addresses, Happy Eyeballs) instead of `dialerProxy: \"direct\"`. Connections no longer pass through an extra in-memory pipe, which saves one copy of every byte. In a proxy chain only the first hop dials directly; the other hops still dial through the hop before them.\n- **IPv6 disabled:** the radio uid (1001) is now exempt from the IPv6 drop, as it already is for IPv4. Carrier IMS (VoLTE / SMS) is often IPv6-only, and dropping it could stop the phone from re-registering IMS after its data connection was rebuilt.\n- Since `localdns` and `gateway.local` are now dynamic, there is no longer any need to perform a soft restart of `xray-core`- an action that previously caused issues on certain ROMs.\n- Fetch update information and download new version now will goes through proxy as well.\n- **Auto upstream interface always pins Xray.** The physical interface is queried from Android and Xray is pinned to it, which also fixes custom ROMs that set up Android's default-network rules incorrectly. The separate \"Auto (Workaround)\" option is gone; a saved value of it is treated as Auto.\n- **Xray runs as uid 9999 again** (nobody, below the app range), so Doze / Battery Saver rules that exempt system uids treat it like a system process. Rules left by the previous uid are removed on upgrade.\n\n## Fixes\n\n- **bpf2socks:** fixed DNS lookups timing out because Xray's own queries looped back into Xray, and fixed netd DNS leakage.\n- **bpf2socks with IPv6 disabled:** IPv6 connections now fail immediately, so apps and browsers fall back to IPv4 instead of hanging.\n- Fix [data network often shows \"No Service\" #37](https://github.com/vincentng295/Magic_V2Ray/issues/37).\n\n\n# Magic V2Ray v7.1 Release Notes\n\n## New\n\n- **Root engine selection (experimental `bpf2socks`).** Root mode can now redirect app traffic with eBPF through the [bpf2socks](https://github.com/Asterisk4Magisk/bpf2socks) bridge instead of a TUN device. `tun` remains the default.\n  - Needs kernel eBPF support. If the bridge cannot start, the engine is stopped; switch back to `tun`.\n  - Hotspot / tethering is supported through tc filters and has not been tested on most devices. Forwarded traffic on an interface without the filters is rejected, not leaked.\n  - ICMP is not proxied. Ping requests are answered on the device itself, so a reply does **not** prove the destination is reachable. Root shells are not affected.\n  - Changes to Exclude Apps take effect after restarting the engine.\n- ~~**Auto (Workaround) upstream interface.** For custom ROMs that set up Android's default-network rules incorrectly, leaving Xray with no route or on the wrong interface. The physical interface is queried from Android and Xray is pinned to it.~~ (replaced by v7.1.6)\n- **Experimental desktop client for Windows.** The same control board in a native WebView2 window, with TUN mode, an installer, tray controls, startup scheduling, subscription updates, geo database management, latency and traffic tabs.\n\n## Improvements\n\n- Xray now has a backup route through the active or last known network when Android's default route is unavailable.\n- **IPv6 ULA decoy** now works with both root engines and uses the network interface's own routing table. Xray sees the decoy route too: on a network without native IPv6, its IPv6 connections fail.\n- **WireGuard** outbounds now use Xray's in-process TCP/IP stack by default (`noKernelTun`).\n\n---\n\n[Click here for older release notes](https://github.com/vincentng295/Magic_V2Ray/releases)",
           "icon": "https://raw.githubusercontent.com/vincentng295/Magic_V2Ray/ccd5717381c9c65d11809b63e640337d87d6930d/app/src/main/assets/webroot/favicon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -287050,18 +287050,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v7.1.5",
-          "version": "7.1.5",
-          "versionName": "v7.1.5",
-          "versionCode": "249",
-          "releaseUrl": "https://github.com/vincentng295/Magic_V2Ray/releases/tag/v7.1.5",
-          "publishedAt": "2026-12-19T13:04:40Z",
+          "releaseTag": "v7.1.6",
+          "version": "7.1.6",
+          "versionName": "v7.1.6",
+          "versionCode": "251",
+          "releaseUrl": "https://github.com/vincentng295/Magic_V2Ray/releases/tag/v7.1.6",
+          "publishedAt": "2026-12-20T13:26:56Z",
           "apk": {
-            "name": "magic_v2ray-v7.1.5-universal.apk",
-            "id": 906017847,
-            "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.5/magic_v2ray-v7.1.5-universal.apk",
-            "size": 69094669,
-            "sha256": "18ef5d9523885ed12bb5cfbaa6469e72411674eda5604805d7f8c8817455cea0",
+            "name": "magic_v2ray-v7.1.6-universal.apk",
+            "id": 910794362,
+            "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.6/magic_v2ray-v7.1.6-universal.apk",
+            "size": 69136961,
+            "sha256": "16029132a4ed438acccca791ca158f502b24c64b24adaf54d7fdda3b4f4589f4",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -287112,17 +287112,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 27
+            "downloadCount": 0
           },
           "variants": [
             {
-              "name": "magic_v2ray-v7.1.5-arm64-v8a.apk",
-              "id": 906017845,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.5/magic_v2ray-v7.1.5-arm64-v8a.apk",
-              "size": 22645003,
-              "sha256": "f392481010736fcd5ace10929d3d43353038bd17fa96c04f3dc5c70abb9bb90d",
-              "versionCode": "249",
-              "versionName": "v7.1.5",
+              "name": "magic_v2ray-v7.1.6-arm64-v8a.apk",
+              "id": 910794360,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.6/magic_v2ray-v7.1.6-arm64-v8a.apk",
+              "size": 22651119,
+              "sha256": "7b9d23f0f54e2ef54ae196816560abb972fe533f13c76c7e2dfc4729f87e10a0",
+              "versionCode": "251",
+              "versionName": "v7.1.6",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -287173,16 +287173,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 94
+              "downloadCount": 0
             },
             {
-              "name": "magic_v2ray-v7.1.5-armeabi-v7a.apk",
-              "id": 906017848,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.5/magic_v2ray-v7.1.5-armeabi-v7a.apk",
-              "size": 22900145,
-              "sha256": "9706ef143390d416f5ca77e69289e1035bd9abf297c1bba1143cf4c7e88fe721",
-              "versionCode": "249",
-              "versionName": "v7.1.5",
+              "name": "magic_v2ray-v7.1.6-armeabi-v7a.apk",
+              "id": 910794369,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.6/magic_v2ray-v7.1.6-armeabi-v7a.apk",
+              "size": 22917017,
+              "sha256": "00416bdb8e6af1f945f7a32333c2e32fda64cf29a9548cc545d277b364c69be8",
+              "versionCode": "251",
+              "versionName": "v7.1.6",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -287233,16 +287233,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 4
+              "downloadCount": 0
             },
             {
-              "name": "magic_v2ray-v7.1.5-x86.apk",
-              "id": 906017842,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.5/magic_v2ray-v7.1.5-x86.apk",
-              "size": 24390477,
-              "sha256": "36905cd24d3f14c9921f85d5dd88dc0586a84412496e0dd25cde32c95bf749e3",
-              "versionCode": "249",
-              "versionName": "v7.1.5",
+              "name": "magic_v2ray-v7.1.6-x86.apk",
+              "id": 910794361,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.6/magic_v2ray-v7.1.6-x86.apk",
+              "size": 24394717,
+              "sha256": "fa606a3dc163c4edd7ecc48260f8952d2de63a99023dd44d67210fb4b3e16e39",
+              "versionCode": "251",
+              "versionName": "v7.1.6",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -287293,16 +287293,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 4
+              "downloadCount": 0
             },
             {
-              "name": "magic_v2ray-v7.1.5-x86_64.apk",
-              "id": 906017839,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.5/magic_v2ray-v7.1.5-x86_64.apk",
-              "size": 23752700,
-              "sha256": "aa798dd929fffa43bc5e35229bd85ad5ea441e92526f16a5c7df8ac8f3cc2f03",
-              "versionCode": "249",
-              "versionName": "v7.1.5",
+              "name": "magic_v2ray-v7.1.6-x86_64.apk",
+              "id": 910794359,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v7.1.6/magic_v2ray-v7.1.6-x86_64.apk",
+              "size": 23772560,
+              "sha256": "adcf8c966c4df72c620f9a6b4a59c4d1a608c49b9c95fc322195baac499a2a02",
+              "versionCode": "251",
+              "versionName": "v7.1.6",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -287353,7 +287353,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 4
+              "downloadCount": 0
             }
           ],
           "publisherMetadataMatched": false
@@ -370778,9 +370778,9 @@
       "apps": [
         {
           "name": "无障碍管理器",
-          "shortDescription": "本APP可以彻底取代系统设置里的无障碍设置页面。仅需要授权本APP写入安全设置即可使用。支持无障碍保活，不耗电不主动唤醒，且保活速度极快。",
-          "longDescription": "本APP可以彻底取代系统设置里的无障碍设置页面。仅需要授权本APP写入安全设置即可使用。支持无障碍保活，不耗电不主动唤醒，且保活速度极快。\n\n1\\. 崩溃检测：检测无障碍服务是否假死（已开启但显示\"无法运行\")\n\n2\\. 解锁检测：需开启管理器无障碍服务或自启动权限，否则可能无效\n\n3\\. 重启强杀app：默认重启方式为直接重启服务，勾选后强制停止APP后再重启\n\n5\\. 延迟1秒保活：延迟1秒执行服务重启，某些情况下也许能提高成功率",
-          "changelog": "### 📝 更新日志\r\n• v18.7.5:适配Android 17无障碍绑定探测与连接锁保护；新增mBindingServices绑定中宽限与重复连接去重门控；修复多服务批量修复队列与pull_logs广播风暴\r\n• fix(lsposed): 基于双端日志修复绑定中宽限打断、重复连接越权及广播日志风暴\r\n• fix(probe): 基于 Android 17 services.jar 补齐连接锁保护并保留已绑定状态稳定性定时器\r\n• fix(probe): 兼容 Android 17 连接绑定探测并修复重绑失败退避死循环⭐️",
+          "shortDescription": "无障碍管理器是一个可以完全替代系统「无障碍」设置页的第三方工具。支持直接开关、锁定无障碍服务，并针对各 OEM 系统的后台查杀提供保活与崩溃自动恢复。",
+          "longDescription": "无障碍管理器是一个可以完全替代系统「无障碍」设置页的第三方工具。支持直接开关、锁定无障碍服务，并针对各 OEM 系统的后台查杀提供保活与崩溃自动恢复。\n\n在指定应用处于前台时暂时关闭选定服务，离开后自动恢复。适用于解决应用界面异常、游戏掉帧、无障碍检测与额外耗电问题。\n\nadb shell \"pm grant com.accessibilitymanager.pro android.permission.WRITE_SECURE_SETTINGS; pm grant com.accessibilitymanager.pro android.permission.DUMP\"\n\n4. 如需强杀恢复，在「强杀应用后重启」中授权 Root / Shizuku\n\n1. 在 LSPosed 中启用本模块，作用域勾选「系统框架」，重启手机\n\n2. 打开「设置 → 工作模式 → LSPosed 模块模式」，确认状态为已激活\n\n系统设置页对崩溃状态的刷新有延迟，以管理器列表与系统实际绑定状态为准。\n\n确认已在 LSPosed 中启用本模块、作用域为「系统框架」，并重启手机。\n\n普通模式下仅「强杀应用后重启」需要；LSPosed 模块模式不需要。\n\n本应用会修改系统安全设置，并在 LSPosed 模块模式下运行于系统框架进程，存在一定风险。请自行评估后使用，因使用本应用导致的设备异常或数据丢失，开发者不承担责任。",
+          "changelog": "### 📝 更新日志\n• chore: bump version to 18.7.6 (59)\n• perf(ui): 为防检测与自动关闭应用选择器增加轻量共享缓存及退后台自动释放\n• perf(probe): 将 Hook 性能开销观测改为仅受调试开关控制\n• perf(probe): 仅在 system_server 探针指纹变更时热重载并增加轻量 Hook 开销观测\n• feat(probe,ui): 防检测一键自检副标题实时展示目标应用累计拦截次数\n• feat(probe,ui): 超级省电收窄至ColorOS系并完善关于页作者、仓库与GKD致谢\n• refactor(ui): 明确防检测真实拦截口径并精简目标应用生效提示文案\n• refactor(ui): 简化防无障碍检测一键自检报告文案，将底层技术参数收归复制诊断\n• feat(probe,ui): LSPosed模式隐藏按应用关闭、一键关闭升级为单服务抑制并优化策略弹窗与防检测交互\n• feat(app-disable,ui): 更名为按应用关闭、补齐无Shizuku告警自愈、修复设置页顶底留白并精简防检测文案\n• feat(app-disable,ui): 重构按应用 Shizuku 局部关闭并优化工作模式无描边 UI\n• refactor(probe,ui): 移除已安装列表隐藏钩子与开关，精简防无障碍检测至3个核心钩子\n• feat(probe,ui): 新增基于隔离冷子进程的防无障碍检测一键自检并修正sync_hide分隔符\n• fix(probe): 修复Transport.call热重载期读取Settings导致的无限递归栈溢出\n• feat(probe,ui): 集成防无障碍检测引擎并重构LSPosed工作模式布局\n• feat(probe): 新增调试级按键派发观测钩子与ADB调试命令通道\n• fix(probe): 修复前预清理僵尸连接并在清扫后重建主连接客户端握手\n• fix(probe): 改为基于AMS真值的全量多连接清扫与僵尸连接解绑\n• feat(probe,ui): 新增LSPosed模式省电/超级省电自动暂停与一键暂停恢复服务\n• docs: 精简 README，移除模块内部实现细节\n• docs: 重写 README，补充双工作模式与完整功能说明\n• feat(probe): 拉长连续快速失败退避上限并增加单次亮屏异常Toast提示\n• fix(probe): 清理热重载残留Hook并优化无障碍跳转拦截热路径\n• feat(probe): 无障碍设置跳转改由 system_server 直连管理器，绕过 ColorOS 启动确认\n• feat(probe): 拦截系统无障碍设置跳转并重定向到管理器界面\n• refactor(probe): 删除无用的OEM省电键Settings轮询逻辑\n• refactor(probe): 精简LSPosed保活单轨闭环、拆解AutoRepairEntry并修复状态机与锁竞争缺陷",
           "icon": "https://raw.githubusercontent.com/luqijun9/AccessibilityManager/39659ceeefc70956e1812ac9b392e0d1311b9be1/app/src/main/res/mipmap/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -370823,18 +370823,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v18.7.5",
-          "version": "18.7.5",
-          "versionName": "18.7.5",
-          "versionCode": "58",
-          "releaseUrl": "https://github.com/luqijun9/AccessibilityManager/releases/tag/v18.7.5",
-          "publishedAt": "2026-11-26T11:11:24Z",
+          "releaseTag": "v18.7.6",
+          "version": "18.7.6",
+          "versionName": "18.7.6",
+          "versionCode": "59",
+          "releaseUrl": "https://github.com/luqijun9/AccessibilityManager/releases/tag/v18.7.6",
+          "publishedAt": "2026-12-20T13:24:44Z",
           "apk": {
-            "name": "v18.7.5.apk",
-            "id": 795520662,
-            "download": "https://github.com/luqijun9/AccessibilityManager/releases/download/v18.7.5/v18.7.5.apk",
-            "size": 2084166,
-            "sha256": "aafd06dc266a48dc3bde35bb7d4f0fb899cc57a892b46210d747508207e32f79",
+            "name": "v18.7.6.apk",
+            "id": 910786498,
+            "download": "https://github.com/luqijun9/AccessibilityManager/releases/download/v18.7.6/v18.7.6.apk",
+            "size": 2143913,
+            "sha256": "e803643540db3754837387cd81747aa8b3109bf34b77761c344256e6a2f842fd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "41437ff3d27aac4527f0853254d13566bf38123847fa0039a126d45842673a3b"
@@ -370879,7 +370879,7 @@
             ],
             "minSdkVersion": 21,
             "targetSdkVersion": 35,
-            "downloadCount": 1160
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -400652,7 +400652,7 @@
           "name": "veil-android",
           "shortDescription": "Fast, open-source VPN client powered by veil-core",
           "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
-          "changelog": "### Русский\n\n#### Ядро и протоколы\n- Полный переход на upstream **`veil-core` v0.2.4** (`librynet.so`), старые движки (`xray` / `sing-box`) полностью удалены.\n- Поддержка всех протоколов ядра: `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `Hysteria2`, `TUIC`, `AnyTLS`, `WireGuard`, `SOCKS`, `HTTP/HTTPS`.\n- Добавлены горячее переключение конфигурации, FakeDNS, цепочки серверов (relay chain), тест скорости, проверка доступности сервисов, определение реальной страны выхода и импорт правил.\n\n#### Производительность\n- Хранение серверов переведено на атомарный JSON-файл, тяжёлый ввод-вывод подписок вынесен в фон, пакетные замеры пинга разбиты на чанки — крупные подписки (тысячи серверов) работают стабильно.\n\n#### Интерфейс и UX\n- Обновлённый дизайн **Material 3 Expressive** и плавный свайп между вкладками на `HorizontalPager`.\n- Паритет фильтров и группировки с macOS: группировка по подписке, тегу, стране, протоколу или без групп; нижняя шторка «Вид и фильтры» вынесена из списка и открывается/закрывается без дёрганий.\n- Упрощённая строка сервера (протокол + пинг справа, без лишних кнопок; меню по долгому тапу), переработанное меню действий с «В избранное», скрытие кнопки удаления у серверов из подписок и корректная обработка заглушек (`0.0.0.0`).\n- Мультивыбор и массовое удаление серверов во «Вручную» с компактной верхней панелью и кнопкой выбора прямо в строке контролов.\n- Переключатель `Все | ★` появляется автоматически после добавления первого избранного сервера.\n- Переработаны экраны «Логи» (единая терминальная панель с очисткой ANSI, `shown/total`, фильтром включая `Debug` и кнопкой «В конец»), «Шеринг», «Роутинг / DNS», «О приложении» (с корректной версией ядра) и уведомления `BulletinHost`.\n- Мгновенное и синхронное переключение темы (включая `TopAppBar`), диалог обновления с Markdown changelog.\n- Долгое нажатие на плитку VPN в шторке открывает главный экран Veil (`QS_TILE_PREFERENCES`).\n\n#### Обновления и F-Droid\n- Проверка обновлений переключена на `veil-updates.faustyu.xyz/android/latest` (с fallback на GitHub API) и анонимным User-Agent `Veil/<version> (Android <sdk>; <abi>)`.\n- Добавлен флаг сборки **`-Pfdroid`** (отключает самообновление и вырезает `REQUEST_INSTALL_PACKAGES`) и метаданные `fastlane/metadata/android/` для `en-US` и `ru-RU`.\n\n### English\n\n#### Core & Protocols\n- Fully migrated to upstream **`veil-core` v0.2.4** (`librynet.so`); legacy `xray` / `sing-box` engines have been removed.\n- Full protocol support: `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `Hysteria2`, `TUIC`, `AnyTLS`, `WireGuard`, `SOCKS`, `HTTP/HTTPS`.\n- Added hot reconfigure, FakeDNS, relay chains, speedtest, service availability checks, exit-country detection, and rule import.\n\n#### Performance\n- Switched server storage to an atomic JSON file, offloaded subscription I/O, and chunked batch probes so large subscriptions (thousands of nodes) stay responsive.\n\n#### UI & UX\n- Refreshed **Material 3 Expressive** interface with smooth `HorizontalPager` tab swiping.\n- macOS-parity grouping and filtering (subscription, tag, country, protocol, none) with a hoisted `View & filters` bottom sheet for glitch-free open/dismiss.\n- Cleaner server rows (protocol + latency on the right; long-press for actions), regrouped server action sheet with Favorites inside, hidden Delete on subscription-owned servers, and proper handling for placeholder (`0.0.0.0`) entries.\n- Multi-select and clear-all deletion for Manual servers with a compact top selection bar and a direct select button in the controls row.\n- The `All | ★` toggle now appears automatically once at least one server is favorited.\n- Redesigned **Logs** (unified terminal-style pane with ANSI stripping, `shown/total` counter, `Debug` filter, and jump-to-bottom button), **Sharing**, **Routing / DNS**, **About** (fixed duplicate `veil-core` prefix), and themed `BulletinHost` snackbars.\n- Instant, synchronized theme switching across the whole screen (including `TopAppBar`) and Markdown changelog rendering in the update dialog.\n- Long-pressing the Quick Settings VPN tile opens Veil's main screen (`QS_TILE_PREFERENCES`).\n\n#### Updates & F-Droid\n- Switched update checks to `veil-updates.faustyu.xyz/android/latest` (with GitHub API fallback) and anonymous `Veil/<version> (Android <sdk>; <abi>)` User-Agent.\n- Added **`-Pfdroid`** build flag (disables self-update and strips `REQUEST_INSTALL_PACKAGES`) and `fastlane/metadata/android/` metadata (`en-US` and `ru-RU`).\n\n\n\n## What's Changed\n* Add GitHub issue templates by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/19\n* Switch to upstream veil-core v0.2.4, wire native ping and drop legacy leftovers by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/20\n* Store servers in atomic JSON file, offload subscription I/O, and chunk batch probes by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/21\n* Chore/veil core 0.2.4 cleanup by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/22\n* Add -Pfdroid build flag and fastlane metadata by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/23\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.3.2...v0.4.0",
+          "changelog": "### Русский\n\n- **F-Droid и Reproducible Builds**: отключён блок `dependenciesInfo` в APK/AAB и добавлена публикация подписанного `veil-0.4.1-fdroid-universal.apk` (`-Pfdroid`) в релизном workflow.\n- Добавлены чистые скриншоты в `fastlane/metadata/android/` (`en-US` и `ru-RU`).\n- Исправлено отображение заголовков `####` в диалоге обновления приложения.\n\n### English\n\n- **F-Droid & Reproducible Builds**: disabled `dependenciesInfo` in APKs/AABs and added signed `veil-0.4.1-fdroid-universal.apk` (`-Pfdroid`) publishing to the release workflow.\n- Added clean phone screenshots to `fastlane/metadata/android/` (`en-US` and `ru-RU`).\n- Fixed `####` heading rendering in the in-app update dialog.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.0...v0.4.1",
           "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/.github/assets/logo.png",
           "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
           "declaredRequiresShizuku": null,
@@ -400661,7 +400661,8 @@
             "longDescription": "Fastlane",
             "icon": "repository asset",
             "banner": "repository asset",
-            "changelog": "GitHub Release"
+            "changelog": "GitHub Release",
+            "screenshots": "Fastlane"
           },
           "package": "org.veil.app",
           "repository": "The-Veil-Foundation/veil-android",
@@ -400686,18 +400687,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
-          "releaseTag": "v0.4.0",
-          "version": "0.4.0",
-          "versionName": "0.4.0",
-          "versionCode": "40099",
-          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.0",
-          "publishedAt": "2026-12-20T12:50:08Z",
+          "releaseTag": "v0.4.1",
+          "version": "0.4.1",
+          "versionName": "0.4.1",
+          "versionCode": "40199",
+          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.1",
+          "publishedAt": "2026-12-20T13:21:41Z",
           "apk": {
-            "name": "veil-0.4.0-universal.apk",
-            "id": 910657189,
-            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.0/veil-0.4.0-universal.apk",
-            "size": 13118186,
-            "sha256": "315bb43f8903ac82d432b5cb8d5d42ce03022f5f0d22a74132cb84b1ce08d368",
+            "name": "veil-0.4.1-fdroid-universal.apk",
+            "id": 910775281,
+            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-fdroid-universal.apk",
+            "size": 13095742,
+            "sha256": "9850b8b7f84ff1e7f9de983436365b47a659b89005b7577fd76c6cad864f53d9",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400728,9 +400729,6 @@
                 "name": "android.permission.QUERY_ALL_PACKAGES"
               },
               {
-                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-              },
-              {
                 "name": "moe.shizuku.manager.permission.API_V23"
               },
               {
@@ -400743,13 +400741,13 @@
           },
           "variants": [
             {
-              "name": "veil-0.4.0-arm64-v8a.apk",
-              "id": 910657191,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.0/veil-0.4.0-arm64-v8a.apk",
-              "size": 5974168,
-              "sha256": "0a96f5c2a269ee32188e64cedbad669fd34e60638acfc5ba4797866b6e7f179c",
-              "versionCode": "40099",
-              "versionName": "0.4.0",
+              "name": "veil-0.4.1-universal.apk",
+              "id": 910775278,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-universal.apk",
+              "size": 13114178,
+              "sha256": "0db82d705ee492d3b205992cdddc5c68acecec8b57fa0e03e980ef2d958b425a",
+              "versionCode": "40199",
+              "versionName": "0.4.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400794,13 +400792,13 @@
               "downloadCount": 0
             },
             {
-              "name": "veil-0.4.0-armeabi-v7a.apk",
-              "id": 910657186,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.0/veil-0.4.0-armeabi-v7a.apk",
-              "size": 5554660,
-              "sha256": "a5e641f3216acf10e37bbab49b638fe9d70a69422baa121229a82a8a7d7de397",
-              "versionCode": "40099",
-              "versionName": "0.4.0",
+              "name": "veil-0.4.1-arm64-v8a.apk",
+              "id": 910775282,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-arm64-v8a.apk",
+              "size": 5970160,
+              "sha256": "493ea878274984faf27b53313f7fd19a27a648f5f01aa9580c402835fa004faa",
+              "versionCode": "40199",
+              "versionName": "0.4.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400845,13 +400843,64 @@
               "downloadCount": 0
             },
             {
-              "name": "veil-0.4.0-x86_64.apk",
-              "id": 910657190,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.0/veil-0.4.0-x86_64.apk",
-              "size": 6216858,
-              "sha256": "26ad23a31280c815fb1db4e3a6c60b35b5976bff7bb745106b96526c731a7900",
-              "versionCode": "40099",
-              "versionName": "0.4.0",
+              "name": "veil-0.4.1-armeabi-v7a.apk",
+              "id": 910775283,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-armeabi-v7a.apk",
+              "size": 5550652,
+              "sha256": "237c141fd21a5f04b44fe4d262ff5ce967b774f3c91db8d5d53d7110a62bd50a",
+              "versionCode": "40199",
+              "versionName": "0.4.1",
+              "signatureStatus": "verified",
+              "signerSha256Set": [
+                "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
+              ],
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.CAMERA"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.QUERY_ALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                },
+                {
+                  "name": "org.veil.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                }
+              ],
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36,
+              "downloadCount": 0
+            },
+            {
+              "name": "veil-0.4.1-x86_64.apk",
+              "id": 910775276,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.1/veil-0.4.1-x86_64.apk",
+              "size": 6212850,
+              "sha256": "b09ccf65e911fa6bb4461d09b55b0a168e5197e0a9c8c8aa24e1337a4a9f943e",
+              "versionCode": "40199",
+              "versionName": "0.4.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -400896,7 +400945,13 @@
               "downloadCount": 0
             }
           ],
-          "publisherMetadataMatched": false
+          "publisherMetadataMatched": false,
+          "screenshots": [
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/163ee3302006aefe6a0c66cff99326edf03433df/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/163ee3302006aefe6a0c66cff99326edf03433df/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/163ee3302006aefe6a0c66cff99326edf03433df/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/163ee3302006aefe6a0c66cff99326edf03433df/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+          ]
         }
       ],
       "reviews": [],
@@ -519704,7 +519759,7 @@
           "name": "WishGhost",
           "shortDescription": "WishGhost lets any AI agent operate an Android phone in the background:",
           "longDescription": "WishGhost lets any AI agent operate an Android phone in the background:\n\na virtual second display (your main screen stays yours, even screen-off),\n\nend-to-end encrypted blind relay (no PC, no ADB cable), accessibility\n\ntree + on-device OCR, AppOps privacy audit, and local safety gates\n\nenforced in the phone, not in the prompt.\n\nDon't want to read docs? Copy this to your AI agent\n\n(Claude Code, Codex, Muse, any agent that can run commands):\n\nSearch GitHub for wonceylan-cmd/wishghost, read the AGENTS.md in the repo root, and install WishGhost for me step by step. Ask me only for the human checkpoints it marks.\n\nThe agent deploys the relay, downloads and hash-verifies the APK,\n\npairs your phone, and smoke-tests it. You only provide a small VPS\n\nand tap the permission grants on your phone. No AI agent handy?\n\nManual steps are in [Quick start](#quick-start-10-minutes) below.",
-          "changelog": "User-facing naming cleanup: accessibility service, notifications, console UI and prompts now consistently say WishGhost (no internal stage labels). No functional changes; virtual-display keyboard/flicker fixes from v0.4.18 included.\r\nAPK: wishghost-v0.4.19.apk\r\nSHA-256: 08d2d1b86771c22a2d95b3a6d56614d71020c1a1c732f1369885000f14ef5c3d\r\nInstall: see AGENTS.md for one-sentence agent install, docs/usage.md after install.",
+          "changelog": "## WishGhost v0.4.31\n\n### 1. 虚拟屏键盘问题根治\n- 虚拟屏 `DISPLAY_IME_POLICY` 调整为 `LOCAL` 源头隔离，避免虚拟屏与主屏输入法互相抢占。\n- 失焦直填、脚本回放与关屏状态下主屏键盘保持稳定。\n- 切应用导致短暂失焦时自动弹回主屏焦点，不再出现“键盘退掉且无法呼出”的问题。\n\n### 2. 8 项低风险修复\n- 节点 `recycle` 资源释放规范化\n- `OkHttp` 客户端实例复用\n- `Shizuku` 断连状态与回调清理\n- `event_seq` 统一加锁防并发竞争\n- 息屏状态下停止无效重连\n- 反射查找与隐藏 API 调用结果缓存\n- SQLite 审计日志库滚动保留上限清理\n- 无障碍入口空窗口/无效场景快速短路\n\n### 3. 性能优化三项\n- **坐标点按快照命中**：命中近期快照时免去全量抓树；若上下文或边界不确定则自动回退全量敏感检查，兼顾速度与安全。\n- **回放 `expect` 复用树**：短时连续回放校验复用已采集的界面树快照，减少重复抓树开销。\n- **OCR 资源与图像优化**：OCR 引擎空闲 4 分钟自动释放资源，推理前将截图缩放至 1080 宽以降低内存与耗时。\n\n### 4. 前端与视觉重做\n- 全新浅色大厂风格控制台界面\n- 修复竖屏布局下文本截断/裁字问题\n- 新增黑白自适应与状态栏矢量图标\n\n### 5. 测试与产物信息\n- **单元测试**：Android 单元测试 235 条全部通过（0 失败、0 跳过）。\n- **包名 / 版本**：`io.github.wonceylan.wishghost` · `0.4.31`（`versionCode = 44`）\n- **APK 架构与体积**：仅包含 `arm64-v8a` 原生库，实测大小 **24.54 MiB（25,728,370 字节，约 25.7 MB）**\n- **资产文件**：`WishGhost-v0.4.31.apk`\n- **SHA-256**：`88b0046f418bbf602749e48eeeb0f1a76a6d0e98919d8bd5e742bfe8aed0bfa9`\n\n### 安装后配置指引\n安装 APK 后，请按仓库 `README` / `docs/usage.md` / `docs/pairing.md` 完成以下配置：\n1. 开启 WishGhost 无障碍服务权限（及按需开启电池优化白名单/通知监听）\n2. 启动并授权 **Shizuku**（用于虚拟屏、后台执行与系统能力）\n3. 导入大脑端生成的配对 JSON（`relay_url`、`device_id`、`device_token`、`brain_sign_pubkey` 等）完成配对连接",
           "icon": null,
           "banner": "https://raw.githubusercontent.com/wonceylan-cmd/wishghost/c75f7d7bfba191bdcb58d84bac879c4c71018dd5/docs/assets/banner.png",
           "declaredRequiresShizuku": null,
@@ -519739,18 +519794,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v0.4.19",
-          "version": "0.4.19",
-          "versionName": "0.4.19",
-          "versionCode": "32",
-          "releaseUrl": "https://github.com/wonceylan-cmd/wishghost/releases/tag/v0.4.19",
-          "publishedAt": "2026-12-16T17:27:08Z",
+          "releaseTag": "v0.4.31",
+          "version": "0.4.31",
+          "versionName": "0.4.31",
+          "versionCode": "44",
+          "releaseUrl": "https://github.com/wonceylan-cmd/wishghost/releases/tag/v0.4.31",
+          "publishedAt": "2026-12-20T13:26:00Z",
           "apk": {
-            "name": "wishghost-v0.4.19.apk",
-            "id": 891601385,
-            "download": "https://github.com/wonceylan-cmd/wishghost/releases/download/v0.4.19/wishghost-v0.4.19.apk",
-            "size": 25354738,
-            "sha256": "08d2d1b86771c22a2d95b3a6d56614d71020c1a1c732f1369885000f14ef5c3d",
+            "name": "WishGhost-v0.4.31.apk",
+            "id": 910790646,
+            "download": "https://github.com/wonceylan-cmd/wishghost/releases/download/v0.4.31/WishGhost-v0.4.31.apk",
+            "size": 25728370,
+            "sha256": "88b0046f418bbf602749e48eeeb0f1a76a6d0e98919d8bd5e742bfe8aed0bfa9",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a278c5eff31880a8fa2ae84ad4dc1370e7f671363c568b9849f2e32def9b8547"
@@ -519795,7 +519850,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 25
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -529927,7 +529982,7 @@
           "name": "EdgeSwitch",
           "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
           "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-          "changelog": "Enable rules now shows the last run, verified helper status, and known failure reasons. Test a rule without opening its trigger app. Diagnostics stay local and add no polling.",
+          "changelog": "Opt in to opening links directly in remembered or Android-approved site apps. The Auto links switch is in both panel modes and in Settings. Compact mode also shows a Running tab when background apps are detected.",
           "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -529973,18 +530028,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
-          "releaseTag": "v1.0.34",
-          "version": "1.0.34",
-          "versionName": "1.0.34",
-          "versionCode": "148",
-          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.34",
-          "publishedAt": "2026-12-19T22:33:08Z",
+          "releaseTag": "v1.0.35",
+          "version": "1.0.35",
+          "versionName": "1.0.35",
+          "versionCode": "149",
+          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.35",
+          "publishedAt": "2026-12-20T13:24:56Z",
           "apk": {
-            "name": "EdgeSwitch-1.0.34.apk",
-            "id": 907986882,
-            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.34/EdgeSwitch-1.0.34.apk",
-            "size": 1443580,
-            "sha256": "25900ac6abc27bf0afca32c50701bfd952f0759f46d4e97243979466717fb975",
+            "name": "EdgeSwitch-1.0.35.apk",
+            "id": 910787136,
+            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.35/EdgeSwitch-1.0.35.apk",
+            "size": 1447676,
+            "sha256": "c4dd6f41491e375effc844c560e1ed2bb04d5b6a8a8cc37668b47d08e47e5c22",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
@@ -530060,7 +530115,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 4
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -571980,6 +572035,94 @@
       "results": {
         "updated": 2,
         "deferred_incomplete_scan": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T13:31:38.633506+00:00",
+      "checked": 6,
+      "apiRequests": 12,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 6
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
