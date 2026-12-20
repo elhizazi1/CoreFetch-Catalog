@@ -194,6 +194,9 @@ export function makeModerationApi(firebaseSession,fetcher=(...args)=>fetch(...ar
       raw+=decoder.decode();
       let input;try{input=JSON.parse(raw);}catch{assert(false,400,'invalid_payload');}
       return response(await runModeration(env,actor,input,fetcher,firebaseSession));
-    }catch(error){return response({error:error.code||'moderation_unavailable'},error.status||503);}
+    }catch(error){
+      // Reason only (never tokens): lets Observability show why a request failed.
+      console.warn('CoreFetch moderation failure:',error?.code||((error?.name||'Error')+': '+String(error?.message||'').slice(0,120)),error?.status||'');
+      return response({error:error.code||'moderation_unavailable'},error.status||503);}
   };
 }
