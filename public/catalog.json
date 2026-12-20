@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T13:31:38.633506+00:00",
+  "generatedAt": "2026-12-20T14:01:34.867278+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -31786,24 +31786,24 @@
     {
       "name": "RFTV Launcher",
       "shortDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.",
-      "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe intended Home composition is now shipped in v0.9.6: five layered photographic scenes place the large glass clock **between a background image and a transparent foreground cut-out**. The existing 20-photo day/night wallpaper catalogue remains available as a separate mode.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens an app grid over a full-screen blurred backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Clock position must drift slowly to reduce burn-in. Any remote key must dismiss the manual and system screensaver paths where the platform delivers key events.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.6 uses versionCode 18. Its signed APK is 9,809,588 bytes with SHA-256 `b15550f814e381cf9776f0c134afb79691ef85bb909f1a32104350e7dd1ffb78`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
-      "changelog": "## What's Changed\n* docs: record v0.9.14 release and acceptance status by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/84\n* UI: refine weather typography and add TV input picker by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/85\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.14...v0.9.15",
+      "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe intended Home composition is now shipped in v0.9.6: five layered photographic scenes place the large glass clock **between a background image and a transparent foreground cut-out**. The existing 20-photo day/night wallpaper catalogue remains available as a separate mode.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens an app grid over a full-screen blurred backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Burn-in clock drift is a desired requirement but is not implemented yet. Any remote key should dismiss the manual and system screensaver paths where the platform delivers key events.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.15 uses versionCode 27. Its signed APK is 9,695,883 bytes with SHA-256 `d19ea3ab517f875ccfb8081d713943ac2a53310dcf571c94e1367f9387e4eac6`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
+      "changelog": "## What's Changed\n* docs: record stable v0.9.15 release and acceptance checklist by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/86\n* docs: synchronize v0.9.15 project state and independent audit by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/87\n* chore: safely clean up unused code and screensaver lifecycle by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/88\n* docs: record completed technical cleanup and CI by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/89\n* perf: cancel stale glass blur work safely by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/90\n* docs: record Glass Blur merge and Main CI by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/91\n* perf: audit MainActivity runtime work and remove dead helper by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/92\n* docs: record runtime audit merge and Main CI by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/93\n* perf: load installed apps asynchronously by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/94\n* docs: record async app catalog merge and CI by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/95\n* perf: cancel stale wallpaper pipeline tasks by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/96\n* docs: record wallpaper pipeline optimization by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/97\n* fix: harden screensaver and backdrop resource lifecycle by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/98\n* docs: record memory and lifecycle audit by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/99\n* perf: coalesce network refreshes and avoid fresh dashboard fetches by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/100\n* docs: record network and data pipeline audit by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/101\n* fix: harden screensaver lifecycle and prepare v0.9.16 by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/102\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.15...v0.9.16",
       "package": "com.rftv.launcher",
       "repository": "gonscharovd/rftv-launcher",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.9.15",
-      "version": "0.9.15",
-      "versionName": "0.9.15",
-      "publishedAt": "2026-12-20T09:17:29Z",
-      "versionCode": "27",
-      "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.15",
+      "releaseTag": "v0.9.16",
+      "version": "0.9.16",
+      "versionName": "0.9.16",
+      "publishedAt": "2026-12-20T13:54:40Z",
+      "versionCode": "28",
+      "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.16",
       "githubStars": 0,
       "apk": {
         "name": "app-release.apk",
-        "size": 9695883,
-        "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.15/app-release.apk",
+        "size": 9707027,
+        "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.16/app-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_WIFI_STATE"
@@ -72347,26 +72347,26 @@
       "name": "A11yMCP",
       "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.",
       "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.\n\nPiP를 상단 알약으로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리를 표시하며, 올블랙은 **더블탭 / 하단 `✕` 필 탭**으로 즉시 해제합니다.\n\n탭·클릭·입력·스와이프·앱 실행(`a11y_launch_app`/`a11y_open_url` `async=true` 및 `a11y_click_node(return_clipboard=true)` 지원) 응답에 안정화 직후의 `ui_diff`(`diff_max_nodes` 상한·`diff_wait_until`/`diff_wait_gone` 조기 종료)를 바로 동봉해 별도 `a11y_dump` 왕복 턴을 없애고, `a11y_dump`의 `package_name`/`exclude_systemui` 필터와 `a11y_ai_traces` 반복 패턴 루틴 자동 제안으로 지연과 왕복을 최소화합니다.\n\n지문 인증·캡차 등 수동 개입 구간에 터치 통과 포인터와 드래그 가능한 안내 배너를 띄웁니다. 화면 변화 자동 완료(`watch_gone`/`watch_text`), 한 줄 슬림 배너(`compact`), 깜빡임 없는 인플레이스 갱신(`keep_open`·`action`)을 지원합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.\n\n12종 이벤트 소스(`WHEN` OR) × 8종 조건(`AND IF` AND/OR) × 검색형 대상 루틴 선택(`THEN DO`)을 지원합니다.",
-      "changelog": "## A11yMCP v2026.12.20-28\n\n### 주요 변경사항\n- Android 11+에서 CI 빌드 libtsnet.so 실행 시 발생하던 'tsnet: route ip+net: netlinkrib: permission denied' 오류 수정\n- tsnet_jni/android_netmon.go 추가: Go 표준 netlinkRIB 대신 Android bionic getifaddrs(3)로 네트워크 인터페이스를 조회하도록 tailscale netmon.RegisterInterfaceGetter 등록\n\n### 커밋 내역 (v2026.12.20-27..v2026.12.20-28)\n- fix(tsnet): register Android getifaddrs netmon getter to avoid netlinkrib permission denied (v2026.12.20-28) (`a76df35`)",
+      "changelog": "## A11yMCP v2026.12.20-31\n\n### 주요 변경사항\nv2026.12.20-31\n- **결과 시트(`a11y_result_sheet`) 단순화**: 하단의 **[복사]** / **[닫기]** 버튼 행을 제거하고, 제목 우측 상단의 `✕` 버튼으로만 깔끔하게 닫을 수 있도록 정리했습니다.\n\n### 커밋 내역 (v2026.12.20-30..v2026.12.20-31)\n- refactor(overlay): 결과 시트 하단 복사/닫기 버튼 제거하고 우측 상단 ✕ 버튼만 유지 (v2026.12.20-31) (`f7614a9`)",
       "package": "com.djjproject.a11ymcp",
       "repository": "djjproject/a11ymcp",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.20-28",
-      "version": "2026.12.20-28",
-      "versionName": "2026.12.20-28",
-      "publishedAt": "2026-12-20T11:21:47Z",
-      "versionCode": "553",
+      "releaseTag": "v2026.12.20-31",
+      "version": "2026.12.20-31",
+      "versionName": "2026.12.20-31",
+      "publishedAt": "2026-12-20T13:38:58Z",
+      "versionCode": "558",
       "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/logo.svg",
       "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/hero_banner.jpg",
-      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-28",
+      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-31",
       "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAwIQCdASqAAIAAPj0ci0QiIaEUiOWQIAPEoG+OeGwkiS/kB4g3o+4fj1+VXZx8q9/OngOp1JflPuZ+Ev909jn3Aepx0uPMB/J/7t+m3vB/4b9Rvej6AH9V/wHWfegb+yXppey9+5H7c2IT19PrmHJuq+ljANUe6sVubafDnJbkS2AZ//CI8lV1lZaSUIqgpqV9XpCQNXdiYDNnKU84msocGVD7MJItLF0/Gqa94LaG3ttsFX5my2PSrXeQaWSlmXsca3de5qspdHAq/0DomPQW5mh5PHTYLPF9Fgmc8CMWmTgH7vQQ39/C1Q/gcUG+PkA1e92A7CZ7WxfGBcr7jp2qealx+pkSxMcvlnmfF7DS9awAAP7t3FXrPH5vZ+b2fN7OcJ9u/C7qq79Dn5l00zrvKngrX7px7Wsu6v/G2WCWjGoi/jyx9QvhKdolNnUMVncgIXhVzKhAwHdZY/7mHZirJKJd3MRepncIkzuB3m1xh281/Aq9fiWMz77YF5Mi1Skid3lguPmG7dEYb9Hcfk/+HXOatWQYR+evZYgvCUWPOXqNnBMu8K6qaxIvBnCRiSqJthjw3JyqsLU7rudQmnkR5o0LsSmu+FIQ0NqnHwrJvlRI7CGJ24mUuxJSoYLT36QeVKLYyuqKDTPgjJ3R3S2lH1rU1R/smarjMFo5Vde6Z132TkxJyvYHcgzPur2fRsBqMQJBIh86JlW+i0kMiHmPKWa3ErTU84qnFGexNx9psitGGsBLASvlB7IkfzwqmmyCtQYVGZRO9pTGrHVkDCA6atCaFfpmeNiHIGJ+7z1x1Er4PfkrNB4atCyAWRmiaPKfpDIEGLfbBFU2E8vp+0Yha4JCp7TGfl/PCx2si7hRX4B6AAbE5ruOFeZL3Rv9BbjwEA9WUo617kp1WD9joN3K5F5vgZUF5Ave41wCLs710waqUSK9NyARUPSAwK720iK9fT93o5peqxULI4hwLk3Mfq34RXT2vODG+bEBZPhvRt+bI5XCTdLXHy0SD27Wz6E4GkFRqMmdsIo/5EUmqhwA5gGk7mCLXy3o2iMKOcsISkDmh1sW+8xdrSb2AwQwEOwjZaKFvZiR+qoPd4VL53+uyL+SwFEgZyr+Br/bAQcAnmCj7Fk3Cr4H5i5set2UFT5gDPw31B5FTQ6ouddOtzt6jRFXUqyxeBBXex/gzh9hYR+b0Ghv+8Y4rquqgCJotos4RkaiIqc9FvEwWL5VmP7doIaRQ7DPIX/XgNGWmDlS4RN/bdFtkcdJXuA9tTcVk7XU3ceJKUbqj8wViU/ZQh8uQEIfJrrQT1Jwrt3I9xDxVrJnvkJoX6DnwTB4eJxzix1LONCiSKn0HWDpjXCVazXQIXzycqViIUaF5oj9UmMbW+WvCpRXY4xxB9J+/DuDgGGpXd45FLYvdSM0ELDWfMfjlT4bUI+jxeb6OPO2c92lLoTl62WbKqB1mgAMkq6ojES9g5FCxrP5iPNRqmgyvkV2Lj7HVAfQquHahCT80C8YXNF70pst4h2a5ub9/sLrreM/SMh8stA8PQ4yHLn805jXkHgfdbnbDsxKr8xGOxX+JxouRsb4KXieozbKrc0ZjaHzJyLm88rWruWHalL0On4Dv4fLPjZptJYfgnjyIAk9hZH2+bOCowHIbGzEgHtrIRB3lb7Yl5p5fmfjBwN9CfZLbJE2xFD3/92ufVFwPUYtcsyinWSUDAQEwcMzRZrmTpiPqZV5UtuY+Pnd7w2rwnH82lv/KqfOi/Vqd0B+QRnibRtiyxFc7HKfCt4f96h70+MXiYF2a+wvqv+deafE19/AUiEkQ4u+XVv21oTnERhyVg3FoHjsN0TkZf+4fi+CbEeCoHwLS8XdMbAEfN/SnLTj08+A6pcAErBl0Ug0pizxggYMm4zqDch9glSjITWIjsAQAA==",
       "githubStars": 17,
       "apk": {
         "name": "a11ymcp-full.apk",
-        "size": 12677143,
-        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-28/a11ymcp-full.apk",
+        "size": 12685409,
+        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-31/a11ymcp-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -72500,7 +72500,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 12,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
