@@ -497536,9 +497536,9 @@
       "apps": [
         {
           "name": "HyperSuck",
-          "shortDescription": "HyperOS viene cargado de escaneos BLE pasivos, telemetría en segundo plano, apps preinstaladas que se despiertan solas y funciones ocultas que desperdician batería y RAM. **HyperSu",
-          "longDescription": "HyperOS viene cargado de escaneos BLE pasivos, telemetría en segundo plano, apps preinstaladas que se despiertan solas y funciones ocultas que desperdician batería y RAM. **HyperSuck** te da control real sobre todo eso desde una interfaz oscura limpia, transparente y pensada para usarse en pocos toques:\n\nLectura dinámica de hardware (SoC, GPU, almacenamiento flash), temperatura (Batería / CPU), Margen Térmico Predictivo (30 s), RAM física + ZRAM y servicios activos.\n\nAuditor de Wakeups, Syncs y Jobs para identificar al instante qué apps despiertan más el CPU desde el arranque.\n\nPerfiles Rápidos: Post-Reinicio (incluye profilers y logcat -G 64K), Plan Maestro Batería + Fluidez y Solo Privacidad.\n\nRespaldo automático, Restauración Total en 1 toque (Ajustes + Apps a Libre) y aviso ligero de actualizaciones desde GitHub Releases (0% segundo plano).\n\n🧹 2. Debloat Inteligente (Semáforo — +140 paquetes)\n\n🟢 Verde (Seguro): +55 módulos de telemetría, publicidad del sistema y bloatware sin efectos secundarios.\n\n🟡 Amarillo (Ecosistema): +70 paquetes opcionales marcados con advertencia exacta antes de quitarlos.\n\n🔴 Rojo (Protegido + Desbloqueo Experto): candado anti-bootloop para paquetes críticos con diálogo rojo de confirmación experta si decides quitar alguno.\n\n🗑️ Papelera de 1 toque + buscador rápido para filtrar y restaurar cualquier app al instante (incluyendo módulos protegidos).\n\n⚡ 3. Ajustes (73 Controles Reales + Advertencias)\n\nApagado sticky de Android 17 AdServices / Privacy Sandbox (12 overrides), Phantom Processes, profilers internos (jank_monitor, latency_tracker, lock_profiling, looper/binder stats), telemetría de zona horaria/Autofill y búfer logcat -G 64K.",
-          "changelog": "## HyperSuck v1.2.5 — Eficiencia en Gaming (< 44 °C), 7 Optimizaciones Verificadas y Rediseño UX\n\nResumen completo de todas las novedades acumuladas desde **v1.2.3**:\n\n### Gaming Lab · Eficiencia Térmica (< 44 °C)\n- **Presets térmicos por juego (`cmd game set --mode 4`):** `Eco 45·0.90`, `Frío 45·0.85` y `Equil. 60·0.85` pensados para sostener buen frametime y bajar consumo/calor por debajo del recorte térmico de Joyose (44 °C) en juegos pesados y emuladores.\n- **Sincronización real de tasa de refresco:** el selector `60 Hz / 90 Hz / Adaptativo` escribe ahora `secure.miui_refresh_rate` y `secure.user_refresh_rate` (en paneles discretos sin VRR, 90 Hz ofrece cadencia exacta 2:1 con 45 FPS).\n- **Silencio de Red en Fondo (`cmd netpolicy`) y Semáforo Térmico (`headroom 30`):** ahorro de red opcional durante sesiones de juego sin tocar GMS ni mensajería, y lectura térmica preventiva solo mientras usas la app (`0 %` segundo plano).\n- **Selector único corregido:** arreglado el bug visual que iluminaba dos perfiles de `Resolución y FPS` a la vez; ahora solo 1 perfil puede mostrarse activo por juego, con resumen claro de su efecto y botón ART discreto cuando el juego ya está compilado en `speed`.\n\n### 7 Nuevas Optimizaciones Forenses Verificadas (HyperOS 4 / Android 17)\nTodas son 100 % reversibles en el Backup JSON y respetan los motores nativos (`greezer`, `use_freezer`, `fpsgo`, `magt v3`, `TurboSched v2` y Doze):\n- **Triple candado `content_capture`:** desvincula el servicio de análisis de contenido en pantalla.\n- **Autofill aumentado apagado:** `cmd autofill set default-augmented-service-enabled 0 false`.\n- **Limpieza de lista blanca Doze (`sys-whitelist`):** retira bloatware comercial de las exenciones de reposo del sistema.\n- **Muestreo reducido de `battery_stats_constants`** (opcional) para bajar escrituras/registros internos.\n- **Recorte de sondeo pasivo en `privacy` / `safety_center`.**\n- **Recorte de telemetría en `textclassifier` / `telephony`.**\n- **`DHCP Rapid Commit` (`connectivity`)** y soporte de hibernación controlada.\n\n### Rediseño y Simplificación de Interfaz (Apps, Gaming y Disco)\n- **Apps (`ContainmentScreen`):** selector reducido a **3 estados claros** (`Libre | Dormida | Congelar`), chip dedicado de `Hibernar` oculto automáticamente en juegos para mantener su protección, y píldoras compactadas en 1 sola fila con micro-iconos sin textos cortados.\n- **Disco · Acelerador ART (`MaintenanceScreen`):** nuevo botón masivo **Acelerar Todas** con diálogo de confirmación (`Profile` vs `Speed`) y progreso en vivo app por app, además de barra `Profile | Speed` sincronizada con el estado real (`Optimizada (speed)`, `Optimizada (profile)` o `Pendiente`).",
+          "shortDescription": "HyperOS ships with aggressive passive BLE scans, background telemetry, self-waking preinstalled apps, and hidden system flags that waste RAM and battery. **HyperSuck** puts real, h",
+          "longDescription": "HyperOS ships with aggressive passive BLE scans, background telemetry, self-waking preinstalled apps, and hidden system flags that waste RAM and battery. **HyperSuck** puts real, hardware-verified controls inside a fast Liquid/Obsidian Glass interface with full transparency:\n\nLive hardware telemetry (SoC, GPU, flash type), Battery/CPU temperature, Predictive Thermal Headroom (30 s), physical RAM + ZRAM, and active ServiceRecord count.\n\nWakeups, Syncs & Jobs Auditor to pinpoint which apps wake your CPU most often since boot.\n\nQuick Profiles: manual Re-apply after reboot (15 verified tweaks HyperOS 4 resets on boot), Master Plan Battery + Smoothness, and Privacy & Zero Scans Only.\n\nAutomatic JSON backup, 1-tap Full Restore (tweaks + apps back to Free), and lightweight GitHub Releases update checker (0% background).\n\n🧹 2. Smart Debloat (143 Packages)\n\n🟢 Safe: telemetry, system ads, and preinstalled stubs with zero side effects.\n\n🟡 Ecosystem: optional Xiaomi/Google features labeled with exact impact warnings.\n\n🔴 Protected (+ Expert Override): anti-bootloop lock for critical modules with a confirmation dialog if you explicitly override it.\n\n🗑️ 1-tap Trash + instant search to filter and restore any package immediately.\n\n⚡ 3. System Tweaks (78 Verified Controls)\n\nSticky overrides for Android 17 AdServices / Privacy Sandbox (12 flags), Phantom Processes, internal profilers (jank_monitor, latency_tracker, lock_profiling, looper/binder stats), timezone/Autofill telemetry, content_capture 3-lock unbind, and logcat -G 64K.",
+          "changelog": "﻿## What's New in HyperSuck v1.3.1\n\nSmall UX polish patch on top of `v1.3.0`.\n\n### Changes\n- **Clearer reboot-reset badges (ES / EN / PT-BR):** replaced ambiguous `\"After reboot\"` / `\"Tras reiniciar\"` / `\"Após reiniciar\"` labels so it is unmistakable that HyperOS resets those tweaks when you restart the phone:\n  - **ES:** `Se restablece al reiniciar` / `Se restablecen al reiniciar`\n  - **EN:** `Resets on reboot`\n  - **PT-BR:** `Reseta ao reiniciar` / `Resetam ao reiniciar`\n- **No pill clipping on compact screens:** wrapped System Tweaks status badges in `FlowRow` (`TweaksScreen.kt`) so longer labels wrap cleanly on `390–412 dp` displays.\n- **Docs & wording cleanup:** updated `README.md` (`Resets on reboot`) and removed the stale `'Re-aplicar Post-Reinicio'` string inside `ble_broadcast`.\n\n---\n\n**Signed Release APK:** `HyperSuck-v1.3.1.apk` (~4.0 MB, R8 shrunk, same signing key — install directly over `v1.2.x` / `v1.3.0` without losing your JSON backup).\n**CI Build:** Run `50571349726` (`success` in `2m55s`).",
           "icon": "https://raw.githubusercontent.com/megabyte11/HyperSuck/9940cb3a9f192b556ab8c5f12e8dc64a30589a3d/app/src/main/res/drawable/mascot_icon.png",
           "banner": "https://raw.githubusercontent.com/megabyte11/HyperSuck/9940cb3a9f192b556ab8c5f12e8dc64a30589a3d/docs/banner.svg",
           "declaredRequiresShizuku": null,
@@ -497575,18 +497575,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v1.2.5",
-          "version": "1.2.5",
-          "versionName": "1.2.5",
-          "versionCode": "21",
-          "releaseUrl": "https://github.com/megabyte11/HyperSuck/releases/tag/v1.2.5",
-          "publishedAt": "2026-12-17T23:22:52Z",
+          "releaseTag": "v1.3.1",
+          "version": "1.3.1",
+          "versionName": "1.3.1",
+          "versionCode": "23",
+          "releaseUrl": "https://github.com/megabyte11/HyperSuck/releases/tag/v1.3.1",
+          "publishedAt": "2026-12-20T02:42:29Z",
           "apk": {
-            "name": "HyperSuck-v1.2.5.apk",
-            "id": 898342437,
-            "download": "https://github.com/megabyte11/HyperSuck/releases/download/v1.2.5/HyperSuck-v1.2.5.apk",
-            "size": 3880400,
-            "sha256": "aeef1087e8c3ccee13aa5195c928712ecf740be2e565c84bbba96938a13434d9",
+            "name": "HyperSuck-v1.3.1.apk",
+            "id": 908742137,
+            "download": "https://github.com/megabyte11/HyperSuck/releases/download/v1.3.1/HyperSuck-v1.3.1.apk",
+            "size": 4026164,
+            "sha256": "c2e9433c22205b51b2c7e342b4737f49e498d9cf2587540da8ea710987d4d258",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "56f520148164da279cfbb6e6e5d20cebb9a1910540ee35b0fe7c08c7b86457c2"
@@ -497607,7 +497607,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 29
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -569353,6 +569353,97 @@
         "updated": 2,
         "unchanged": 3,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T03:46:31.453435+00:00",
+      "checked": 6,
+      "apiRequests": 12,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
+        "deferred_incomplete_scan": 2,
+        "deferred_update_guard": 2,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
