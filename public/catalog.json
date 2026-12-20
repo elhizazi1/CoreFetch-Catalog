@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:31:26.769768+00:00",
+  "generatedAt": "2026-12-20T13:01:20.993818+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -62527,28 +62527,28 @@
     },
     {
       "name": "veil-android",
-      "shortDescription": "A fast, native VPN client for Android and Android TV.",
-      "longDescription": "A fast, native VPN client for Android and Android TV.\n\nVeil for Android is a Kotlin Multiplatform + Jetpack Compose port of\n\nprotocol — no manual core switch. Material 3 Expressive UI, subscription profiles, one-tap\n\nconnect, real node verification with automatic failover, phone-to-TV transfer, and a tunnel\n\nwith no tun2socks and no extra hops in the data path.\n\nauthenticated proxy. Active sharing retains the hotspot and credentials during\n\nVPN server/core switches; traffic pauses briefly. Disconnect, pause or VPN failure\n\nstops sharing. Reconnection behavior still needs hardware validation.\n\nentry in settings and theme-colored screen margins. ARMv7 builds have been\n\ninstalled on an Android 11 TV box; final visual validation is pending.\n\nimported groups. Translation dictionaries load on demand; unchanged logs skip\n\nrepeated masking, with masking performed off the UI thread.",
-      "changelog": "### Русский\n\n- Veil проверяет обновления приложения при запуске и предлагает установить новую версию. После выдачи разрешения Android открывает установщик с уже скачанным APK.\n- Интервал автообновления подписок по умолчанию составляет 6 часов. При запуске Veil загружает список подписок и обновляет те, для которых истёк интервал. Ранее выбранные интервалы сохраняются.\n- При удалении подписки, которую использует активный VPN, Veil отключает туннель. Удалённая подписка больше не восстанавливается из уже начатого обновления.\n- Кнопка поиска серверов снова в верхней панели. Совпадения видны и внутри свёрнутых групп. На экране серверов также обновлены фильтры, сортировка по пингу и уведомления об обновлении подписок.\n\n### English\n\n- Veil checks for app updates on launch and offers to install a newer version. After Android grants install permission, the installer opens the APK already on the device.\n- The default subscription refresh interval is six hours. At launch, Veil loads the subscriptions and refreshes the ones that are due. Existing interval choices are preserved.\n- Deleting a subscription used by the active VPN disconnects the tunnel. A refresh already in flight no longer restores a deleted subscription.\n- Server search is back in the top bar and shows matches inside collapsed groups. The server screen also updates its filters, latency sorting and subscription refresh notices.\n\n\n\n## What's Changed\n* Release Veil for Android 0.3.2 by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/12\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.3.1...v0.3.2",
+      "shortDescription": "Fast, open-source VPN client powered by veil-core",
+      "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
+      "changelog": "### Русский\n\n#### Ядро и протоколы\n- Полный переход на upstream **`veil-core` v0.2.4** (`librynet.so`), старые движки (`xray` / `sing-box`) полностью удалены.\n- Поддержка всех протоколов ядра: `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `Hysteria2`, `TUIC`, `AnyTLS`, `WireGuard`, `SOCKS`, `HTTP/HTTPS`.\n- Добавлены горячее переключение конфигурации, FakeDNS, цепочки серверов (relay chain), тест скорости, проверка доступности сервисов, определение реальной страны выхода и импорт правил.\n\n#### Производительность\n- Хранение серверов переведено на атомарный JSON-файл, тяжёлый ввод-вывод подписок вынесен в фон, пакетные замеры пинга разбиты на чанки — крупные подписки (тысячи серверов) работают стабильно.\n\n#### Интерфейс и UX\n- Обновлённый дизайн **Material 3 Expressive** и плавный свайп между вкладками на `HorizontalPager`.\n- Паритет фильтров и группировки с macOS: группировка по подписке, тегу, стране, протоколу или без групп; нижняя шторка «Вид и фильтры» вынесена из списка и открывается/закрывается без дёрганий.\n- Упрощённая строка сервера (протокол + пинг справа, без лишних кнопок; меню по долгому тапу), переработанное меню действий с «В избранное», скрытие кнопки удаления у серверов из подписок и корректная обработка заглушек (`0.0.0.0`).\n- Мультивыбор и массовое удаление серверов во «Вручную» с компактной верхней панелью и кнопкой выбора прямо в строке контролов.\n- Переключатель `Все | ★` появляется автоматически после добавления первого избранного сервера.\n- Переработаны экраны «Логи» (единая терминальная панель с очисткой ANSI, `shown/total`, фильтром включая `Debug` и кнопкой «В конец»), «Шеринг», «Роутинг / DNS», «О приложении» (с корректной версией ядра) и уведомления `BulletinHost`.\n- Мгновенное и синхронное переключение темы (включая `TopAppBar`), диалог обновления с Markdown changelog.\n- Долгое нажатие на плитку VPN в шторке открывает главный экран Veil (`QS_TILE_PREFERENCES`).\n\n#### Обновления и F-Droid\n- Проверка обновлений переключена на `veil-updates.faustyu.xyz/android/latest` (с fallback на GitHub API) и анонимным User-Agent `Veil/<version> (Android <sdk>; <abi>)`.\n- Добавлен флаг сборки **`-Pfdroid`** (отключает самообновление и вырезает `REQUEST_INSTALL_PACKAGES`) и метаданные `fastlane/metadata/android/` для `en-US` и `ru-RU`.\n\n### English\n\n#### Core & Protocols\n- Fully migrated to upstream **`veil-core` v0.2.4** (`librynet.so`); legacy `xray` / `sing-box` engines have been removed.\n- Full protocol support: `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `Hysteria2`, `TUIC`, `AnyTLS`, `WireGuard`, `SOCKS`, `HTTP/HTTPS`.\n- Added hot reconfigure, FakeDNS, relay chains, speedtest, service availability checks, exit-country detection, and rule import.\n\n#### Performance\n- Switched server storage to an atomic JSON file, offloaded subscription I/O, and chunked batch probes so large subscriptions (thousands of nodes) stay responsive.\n\n#### UI & UX\n- Refreshed **Material 3 Expressive** interface with smooth `HorizontalPager` tab swiping.\n- macOS-parity grouping and filtering (subscription, tag, country, protocol, none) with a hoisted `View & filters` bottom sheet for glitch-free open/dismiss.\n- Cleaner server rows (protocol + latency on the right; long-press for actions), regrouped server action sheet with Favorites inside, hidden Delete on subscription-owned servers, and proper handling for placeholder (`0.0.0.0`) entries.\n- Multi-select and clear-all deletion for Manual servers with a compact top selection bar and a direct select button in the controls row.\n- The `All | ★` toggle now appears automatically once at least one server is favorited.\n- Redesigned **Logs** (unified terminal-style pane with ANSI stripping, `shown/total` counter, `Debug` filter, and jump-to-bottom button), **Sharing**, **Routing / DNS**, **About** (fixed duplicate `veil-core` prefix), and themed `BulletinHost` snackbars.\n- Instant, synchronized theme switching across the whole screen (including `TopAppBar`) and Markdown changelog rendering in the update dialog.\n- Long-pressing the Quick Settings VPN tile opens Veil's main screen (`QS_TILE_PREFERENCES`).\n\n#### Updates & F-Droid\n- Switched update checks to `veil-updates.faustyu.xyz/android/latest` (with GitHub API fallback) and anonymous `Veil/<version> (Android <sdk>; <abi>)` User-Agent.\n- Added **`-Pfdroid`** build flag (disables self-update and strips `REQUEST_INSTALL_PACKAGES`) and `fastlane/metadata/android/` metadata (`en-US` and `ru-RU`).\n\n\n\n## What's Changed\n* Add GitHub issue templates by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/19\n* Switch to upstream veil-core v0.2.4, wire native ping and drop legacy leftovers by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/20\n* Store servers in atomic JSON file, offload subscription I/O, and chunk batch probes by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/21\n* Chore/veil core 0.2.4 cleanup by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/22\n* Add -Pfdroid build flag and fastlane metadata by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/23\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.3.2...v0.4.0",
       "package": "org.veil.app",
       "repository": "The-Veil-Foundation/veil-android",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.3.2",
-      "version": "0.3.2",
-      "versionName": "0.3.2",
-      "publishedAt": "2026-12-02T18:03:06Z",
-      "versionCode": "30299",
+      "releaseTag": "v0.4.0",
+      "version": "0.4.0",
+      "versionName": "0.4.0",
+      "publishedAt": "2026-12-20T12:50:08Z",
+      "versionCode": "40099",
       "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/.github/assets/logo.png",
       "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
-      "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.3.2",
+      "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.0",
       "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
       "githubStars": 8,
       "apk": {
-        "name": "veil-0.3.2-universal.apk",
-        "size": 69425322,
-        "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.3.2/veil-0.3.2-universal.apk",
+        "name": "veil-0.4.0-universal.apk",
+        "size": 13118186,
+        "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.0/veil-0.4.0-universal.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62586,7 +62586,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 18,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -62594,11 +62594,11 @@
       },
       "variants": [
         {
-          "name": "veil-0.3.2-arm64-v8a.apk",
-          "size": 23726052,
-          "versionCode": "30299",
-          "versionName": "0.3.2",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.3.2/veil-0.3.2-arm64-v8a.apk",
+          "name": "veil-0.4.0-arm64-v8a.apk",
+          "size": 5974168,
+          "versionCode": "40099",
+          "versionName": "0.4.0",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.0/veil-0.4.0-arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62636,18 +62636,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 55,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
           ]
         },
         {
-          "name": "veil-0.3.2-armeabi-v7a.apk",
-          "size": 24558540,
-          "versionCode": "30299",
-          "versionName": "0.3.2",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.3.2/veil-0.3.2-armeabi-v7a.apk",
+          "name": "veil-0.4.0-armeabi-v7a.apk",
+          "size": 5554660,
+          "versionCode": "40099",
+          "versionName": "0.4.0",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.0/veil-0.4.0-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62685,18 +62685,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 7,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
           ]
         },
         {
-          "name": "veil-0.3.2-x86_64.apk",
-          "size": 25499198,
-          "versionCode": "30299",
-          "versionName": "0.3.2",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.3.2/veil-0.3.2-x86_64.apk",
+          "name": "veil-0.4.0-x86_64.apk",
+          "size": 6216858,
+          "versionCode": "40099",
+          "versionName": "0.4.0",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.0/veil-0.4.0-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62734,7 +62734,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 5,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
