@@ -492301,7 +492301,7 @@
           "name": "AF File Manager",
           "shortDescription": "I made AF File Manager mainly for my own phone. I wanted a fast, capable file manager without banners, pop-ups, tracking, or a required account. I keep sharing it because it may be",
           "longDescription": "I made AF File Manager mainly for my own phone. I wanted a fast, capable file manager without banners, pop-ups, tracking, or a required account. I keep sharing it because it may be useful to other people who want the same thing.\n\nAF File Manager is built for Android phones and tablets with Kotlin and Jetpack Compose. It contains no ads, analytics, telemetry, or tracking SDKs.\n\nThe main file-management features work without an account and without sending file names or file contents anywhere. Network connections, cloud accounts, sharing, and update checks happen only when their matching feature is used. More detail is available in [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).\n\nAndroid 11 and newer versions may require **All files access** for full shared-storage browsing. Android or the phone manufacturer can still restrict `Android/data` and `Android/obb`.\n\nAF File Manager can optionally use an already running Shizuku service or a compatible root manager. This mode is off by default. The app does not install, start, or configure Shizuku or root, and its local terminal remains an ordinary app shell rather than a root shell.\n\nDownload the newest APK from [GitHub Releases](https://github.com/sinegard/AF-File-Manager/releases/latest). Android will ask for permission to install an APK and will always show its own confirmation before an update.\n\nAF File Manager checks this public repository for a newer stable version at most once every six hours. Before offering an APK, it verifies the repository, version, size, SHA-256 digest, package name, version code, and signing certificate.\n\nThis is first and foremost a personal project, not a commercial product or service. I share the source and APK so other people can use or improve them for personal and other non-commercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires separate permission. Because of that restriction, AF File Manager is source-available rather than open-source in the OSI sense.\n\nAF File Manager can read, move, overwrite, delete, archive, upload, and download files. Keep backups of anything important and check paths, servers, and conflict choices before confirming an operation.\n\nIf you choose to install or use the app, you do so at your own risk and remain responsible for your device, accounts, credentials, files, servers, backups, and the results of your actions. To the fullest extent allowed by applicable law, the software is provided **as is**, without warranty, and the licensor and contributors accept no liability for damage, data loss, service interruption, security incidents, or any other consequences arising from the software or its use. The complete license terms in [LICENSE](LICENSE) control; this summary does not replace them.\n\nRequirements: JDK 21, Android SDK Platform 37 (`platforms;android-37.0`), and Android NDK `27.3.13750724`. Building the bundled Quick Tunnel component also requires Go 1.26.\n\n$env:JAVA_HOME = 'path-to-jdk-21'",
-          "changelog": "- Update AF on both phones before sending files. Direct transfers and group messages now use encrypted connections. Scan a new QR code to pair. The receiving phone still asks before accepting a sender.\n- Transfer history skips empty sessions and keeps up to 30,000 chat messages. Tap the initials to choose a photo that stays on your phone. Groups use their shared picture.\n- Group transfers show who sent each file or message. Selected files and contacts are easier to tell apart, and you can now select more than 1,000 contacts across pages.\n- Sync checks both versions before replacing a file. Repeating **Keep both** no longer creates extra copies of the same two versions.\n- AF checks the working copy before saving to another app and keeps the original for recovery if the provider fails. Moving folders to and from Trash across drives now verifies each file before removing its source.\n- Cancelling a transfer no longer cancels the next selection. Background services now stop when Android reports a time limit.\n- AF cleans up its own abandoned transfer and export copies the next time it starts. Active jobs, unsaved edits and files shared with other apps are left alone.\n- **Analyze → Device cleanup → Temporary files** lists old download fragments, temporary files and known metadata or thumbnail caches. Review the list before moving anything to Trash. Files that changed since the scan are skipped.\n- Files moved to Trash from another local volume can now be restored there. If the original name is taken, AF keeps both files.",
+          "changelog": "- If a file with the same name is already in your receiving folder, you can edit the suggested name, replace the existing file or skip it. The rest of the transfer can continue.\n- Fixed a problem that prevented some phones from starting an encrypted transfer when using certain regional date formats.\n- On Android 10 and newer, scan the temporary group's QR code to join over Wi-Fi Direct without waiting for nearby phones to appear. The receiving phone still asks you to approve the sender.\n- Group sharing now starts in the background service and can retry a failed connection without disconnecting everyone else.\n- Transfer history shows shared group pictures and photos people choose to share. Private photos stay on your phone.\n- AF explains when a selection exceeds the transfer limit or a protected Android folder can't be read. You can adjust the selection without starting over.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -492336,18 +492336,18 @@
             "dexComplete": true,
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
-          "releaseTag": "v0.52.0",
-          "version": "0.52.0",
-          "versionName": "0.52.0",
-          "versionCode": "80",
-          "releaseUrl": "https://github.com/sinegard/AF-File-Manager/releases/tag/v0.52.0",
-          "publishedAt": "2026-12-15T17:12:20Z",
+          "releaseTag": "v0.53.0",
+          "version": "0.53.0",
+          "versionName": "0.53.0",
+          "versionCode": "81",
+          "releaseUrl": "https://github.com/sinegard/AF-File-Manager/releases/tag/v0.53.0",
+          "publishedAt": "2026-12-20T08:19:36Z",
           "apk": {
-            "name": "AF-File-Manager-0.52.0-arm64-v8a.apk",
-            "id": 886181299,
-            "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.52.0/AF-File-Manager-0.52.0-arm64-v8a.apk",
-            "size": 23101674,
-            "sha256": "d03599f15105f80e7e2ff50f102394acca9f75542b5f74483ccb165ed2da40f4",
+            "name": "AF-File-Manager-0.53.0-arm64-v8a.apk",
+            "id": 909642748,
+            "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0-arm64-v8a.apk",
+            "size": 23189307,
+            "sha256": "c3d5a56cca29cc2111a57906afdd1efc4d06b69a92aeb7ee3b616ef27941bcbc",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -492444,17 +492444,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 38
+            "downloadCount": 1
           },
           "variants": [
             {
-              "name": "AF-File-Manager-0.52.0-armeabi-v7a.apk",
-              "id": 886181292,
-              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.52.0/AF-File-Manager-0.52.0-armeabi-v7a.apk",
-              "size": 23122304,
-              "sha256": "b164b1f8079b803f3af9bc9c1ddde37905f14361c632adfcb343c483bacbeab1",
-              "versionCode": "80",
-              "versionName": "0.52.0",
+              "name": "AF-File-Manager-0.53.0-armeabi-v7a.apk",
+              "id": 909642749,
+              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0-armeabi-v7a.apk",
+              "size": 23207759,
+              "sha256": "0af53ada7622fb01eae5119bad76ebbe0f1eecaaec1948087586446a3017e83d",
+              "versionCode": "81",
+              "versionName": "0.53.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -492551,16 +492551,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 6
+              "downloadCount": 1
             },
             {
-              "name": "AF-File-Manager-0.52.0-x86.apk",
-              "id": 886181303,
-              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.52.0/AF-File-Manager-0.52.0-x86.apk",
-              "size": 24511673,
-              "sha256": "c6775b8cf86452b801ee49adb8a31287bc7c1b745f06ccefceaede4a0d0d7e6e",
-              "versionCode": "80",
-              "versionName": "0.52.0",
+              "name": "AF-File-Manager-0.53.0-x86.apk",
+              "id": 909642744,
+              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0-x86.apk",
+              "size": 24601207,
+              "sha256": "0b13ed7f93c3f4afa6d3ce7146feda312abe841ed3f48df9b0d000b224d3273a",
+              "versionCode": "81",
+              "versionName": "0.53.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -492657,16 +492657,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 5
+              "downloadCount": 1
             },
             {
-              "name": "AF-File-Manager-0.52.0-x86_64.apk",
-              "id": 886181296,
-              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.52.0/AF-File-Manager-0.52.0-x86_64.apk",
-              "size": 23801201,
-              "sha256": "b66df9c21e69b1f49dad6073e2f579a5c6bbe11de01fa705af6e22f947caedc3",
-              "versionCode": "80",
-              "versionName": "0.52.0",
+              "name": "AF-File-Manager-0.53.0-x86_64.apk",
+              "id": 909642752,
+              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0-x86_64.apk",
+              "size": 23887451,
+              "sha256": "5033928af55021e2fba13ffffc131ef744c323dfccdd407113e9e3f854f42195",
+              "versionCode": "81",
+              "versionName": "0.53.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -492763,16 +492763,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 5
+              "downloadCount": 1
             },
             {
-              "name": "AF-File-Manager-0.52.0.apk",
-              "id": 886181289,
-              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.52.0/AF-File-Manager-0.52.0.apk",
-              "size": 63825977,
-              "sha256": "9d5cb8ae4fffee05443a0c2e0ff90d3843aab5b8cbe4930245ce3a28f28ac5f3",
-              "versionCode": "80",
-              "versionName": "0.52.0",
+              "name": "AF-File-Manager-0.53.0.apk",
+              "id": 909642743,
+              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0.apk",
+              "size": 63950678,
+              "sha256": "478847e4a83ab58f10b96dacb49c685f4670b66d02bbe03a5d34b851e3f76632",
+              "versionCode": "81",
+              "versionName": "0.53.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -492869,7 +492869,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 5
+              "downloadCount": 1
             }
           ],
           "publisherMetadataMatched": false
@@ -507905,9 +507905,9 @@
       "apps": [
         {
           "name": "A11yMCP",
-          "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)`",
-          "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)`\n\nPiP를 상단 알약으로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리를 표시하며, 올블랙은 **더블탭 / 하단 `✕` 필 탭**으로 즉시 해제합니다.\n\n탭·클릭·입력·스와이프·앱 실행(`a11y_launch_app`/`a11y_open_url`) 응답에 안정화 직후의 `ui_diff`를 바로 동봉(`diff_wait_ms` 조절 가능)해 별도 `a11y_dump` 왕복 턴을 없애고, `40ms` `onAccessibilityEvent` 기반 노이즈 필터링 즉시 대기로 불필요한 고정 슬립 지연을 제거합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n매일/매주/간격/1회 주기로 실행하며 **대상 바로가기**로 연결된 루틴을 즉시 엽니다.\n\n12종 이벤트 소스(`WHEN` OR) × 8종 조건(`AND IF` AND/OR) × 검색형 대상 루틴 선택(`THEN DO`)을 지원합니다.\n\n루틴·예약·트리거·변수를 일괄 백업/복구(병합·덮어쓰기)하거나 항목별로 공유합니다.",
-          "changelog": "## A11yMCP v2026.12.20-9\n\n### 주요 변경사항\nv2026.12.20-9 (빌드 366)\n- 앱 재실행 시 마지막으로 보던 메인 탭 및 서브 탭 자동 복원\n- 예약작업·트리거 카드의 대상 바로가기 이동 후 뒤로가기 시 원래 예약작업·트리거 탭으로 복귀\n- 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래로 드래그해 순서 변경 및 영구 저장 지원\n\n### 커밋 내역 (v2026.12.20-8..v2026.12.20-9)\n- release: v2026.12.20-9 (versionCode 366) (`73496f7`)\n- feat(ui): remember last tab, back-to-origin from target jump, and long-press drag reorder (`61f8ead`)",
+          "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.",
+          "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.\n\nPiP를 상단 알약으로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리를 표시하며, 올블랙은 **더블탭 / 하단 `✕` 필 탭**으로 즉시 해제합니다.\n\n탭·클릭·입력·스와이프·앱 실행(`a11y_launch_app`/`a11y_open_url` `async=true` 및 `a11y_click_node(return_clipboard=true)` 지원) 응답에 안정화 직후의 `ui_diff`(`diff_max_nodes` 상한·`diff_wait_until`/`diff_wait_gone` 조기 종료)를 바로 동봉해 별도 `a11y_dump` 왕복 턴을 없애고, `a11y_dump`의 `package_name`/`exclude_systemui` 필터와 `a11y_ai_traces` 반복 패턴 루틴 자동 제안으로 지연과 왕복을 최소화합니다.\n\n지문 인증·캡차 등 수동 개입 구간에 터치 통과 포인터와 드래그 가능한 안내 배너를 띄웁니다. 화면 변화 자동 완료(`watch_gone`/`watch_text`), 한 줄 슬림 배너(`compact`), 깜빡임 없는 인플레이스 갱신(`keep_open`·`action`)을 지원합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.\n\n12종 이벤트 소스(`WHEN` OR) × 8종 조건(`AND IF` AND/OR) × 검색형 대상 루틴 선택(`THEN DO`)을 지원합니다.",
+          "changelog": "## A11yMCP v2026.12.20-18\n\n### 주요 변경사항\nv2026.12.20-18 (versionCode 375): 루틴·예약작업·트리거 공유 시 연관 항목 체크박스 선택 후 단일 .a11ymcp 번들 통합 공유 및 미연결 대상 루틴 안내 표시\n\n### 커밋 내역 (v2026.12.20-17..v2026.12.20-18)\n- release: v2026.12.20-18 (versionCode 375) (`f32b527`)\n- feat(share): allow selecting linked routines, schedules, and triggers to bundle into one .a11ymcp share file (`7ca2c21`)\n- docs(guide): add cold-start include_diff=false vs warm-start async=true guidance based on Chrome VD benchmarks (`3a378f8`)",
           "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/logo.svg",
           "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/hero_banner.jpg",
           "declaredRequiresShizuku": null,
@@ -507945,18 +507945,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAwIQCdASqAAIAAPj0ci0QiIaEUiOWQIAPEoG+OeGwkiS/kB4g3o+4fj1+VXZx8q9/OngOp1JflPuZ+Ev909jn3Aepx0uPMB/J/7t+m3vB/4b9Rvej6AH9V/wHWfegb+yXppey9+5H7c2IT19PrmHJuq+ljANUe6sVubafDnJbkS2AZ//CI8lV1lZaSUIqgpqV9XpCQNXdiYDNnKU84msocGVD7MJItLF0/Gqa94LaG3ttsFX5my2PSrXeQaWSlmXsca3de5qspdHAq/0DomPQW5mh5PHTYLPF9Fgmc8CMWmTgH7vQQ39/C1Q/gcUG+PkA1e92A7CZ7WxfGBcr7jp2qealx+pkSxMcvlnmfF7DS9awAAP7t3FXrPH5vZ+b2fN7OcJ9u/C7qq79Dn5l00zrvKngrX7px7Wsu6v/G2WCWjGoi/jyx9QvhKdolNnUMVncgIXhVzKhAwHdZY/7mHZirJKJd3MRepncIkzuB3m1xh281/Aq9fiWMz77YF5Mi1Skid3lguPmG7dEYb9Hcfk/+HXOatWQYR+evZYgvCUWPOXqNnBMu8K6qaxIvBnCRiSqJthjw3JyqsLU7rudQmnkR5o0LsSmu+FIQ0NqnHwrJvlRI7CGJ24mUuxJSoYLT36QeVKLYyuqKDTPgjJ3R3S2lH1rU1R/smarjMFo5Vde6Z132TkxJyvYHcgzPur2fRsBqMQJBIh86JlW+i0kMiHmPKWa3ErTU84qnFGexNx9psitGGsBLASvlB7IkfzwqmmyCtQYVGZRO9pTGrHVkDCA6atCaFfpmeNiHIGJ+7z1x1Er4PfkrNB4atCyAWRmiaPKfpDIEGLfbBFU2E8vp+0Yha4JCp7TGfl/PCx2si7hRX4B6AAbE5ruOFeZL3Rv9BbjwEA9WUo617kp1WD9joN3K5F5vgZUF5Ave41wCLs710waqUSK9NyARUPSAwK720iK9fT93o5peqxULI4hwLk3Mfq34RXT2vODG+bEBZPhvRt+bI5XCTdLXHy0SD27Wz6E4GkFRqMmdsIo/5EUmqhwA5gGk7mCLXy3o2iMKOcsISkDmh1sW+8xdrSb2AwQwEOwjZaKFvZiR+qoPd4VL53+uyL+SwFEgZyr+Br/bAQcAnmCj7Fk3Cr4H5i5set2UFT5gDPw31B5FTQ6ouddOtzt6jRFXUqyxeBBXex/gzh9hYR+b0Ghv+8Y4rquqgCJotos4RkaiIqc9FvEwWL5VmP7doIaRQ7DPIX/XgNGWmDlS4RN/bdFtkcdJXuA9tTcVk7XU3ceJKUbqj8wViU/ZQh8uQEIfJrrQT1Jwrt3I9xDxVrJnvkJoX6DnwTB4eJxzix1LONCiSKn0HWDpjXCVazXQIXzycqViIUaF5oj9UmMbW+WvCpRXY4xxB9J+/DuDgGGpXd45FLYvdSM0ELDWfMfjlT4bUI+jxeb6OPO2c92lLoTl62WbKqB1mgAMkq6ojES9g5FCxrP5iPNRqmgyvkV2Lj7HVAfQquHahCT80C8YXNF70pst4h2a5ub9/sLrreM/SMh8stA8PQ4yHLn805jXkHgfdbnbDsxKr8xGOxX+JxouRsb4KXieozbKrc0ZjaHzJyLm88rWruWHalL0On4Dv4fLPjZptJYfgnjyIAk9hZH2+bOCowHIbGzEgHtrIRB3lb7Yl5p5fmfjBwN9CfZLbJE2xFD3/92ufVFwPUYtcsyinWSUDAQEwcMzRZrmTpiPqZV5UtuY+Pnd7w2rwnH82lv/KqfOi/Vqd0B+QRnibRtiyxFc7HKfCt4f96h70+MXiYF2a+wvqv+deafE19/AUiEkQ4u+XVv21oTnERhyVg3FoHjsN0TkZf+4fi+CbEeCoHwLS8XdMbAEfN/SnLTj08+A6pcAErBl0Ug0pizxggYMm4zqDch9glSjITWIjsAQAA==",
-          "releaseTag": "v2026.12.20-9",
-          "version": "2026.12.20-9",
-          "versionName": "2026.12.20-9",
-          "versionCode": "366",
-          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-9",
-          "publishedAt": "2026-12-19T18:10:58Z",
+          "releaseTag": "v2026.12.20-18",
+          "version": "2026.12.20-18",
+          "versionName": "2026.12.20-18",
+          "versionCode": "375",
+          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-18",
+          "publishedAt": "2026-12-20T08:11:53Z",
           "apk": {
             "name": "a11ymcp-full.apk",
-            "id": 907116449,
-            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-9/a11ymcp-full.apk",
-            "size": 23130135,
-            "sha256": "f8508bebfb27a07211f6c8eb7e218c749783a5693c548787d0164712e82d1c9d",
+            "id": 909673353,
+            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-18/a11ymcp-full.apk",
+            "size": 23158807,
+            "sha256": "863df15548d47c0be7e91e5c1a033d2731d764427a7b2e2861c190ea44b14adc",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -508091,7 +508091,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 6
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -570711,6 +570711,95 @@
       "results": {
         "updated": 3,
         "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2434,
+      "totalApps": 845,
+      "sourceTypes": {
+        "open_source": 327,
+        "source_available": 474,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 681,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 810,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 612,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T08:31:21.401287+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
