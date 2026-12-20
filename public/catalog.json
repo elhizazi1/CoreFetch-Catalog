@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T06:01:45.892176+00:00",
+  "generatedAt": "2026-12-20T06:16:18.634970+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -73007,26 +73007,26 @@
     {
       "name": "HyperSuck",
       "shortDescription": "HyperOS ships with aggressive passive BLE scans, background telemetry, self-waking preinstalled apps, and hidden system flags that waste RAM and battery. **HyperSuck** puts real, h",
-      "longDescription": "HyperOS ships with aggressive passive BLE scans, background telemetry, self-waking preinstalled apps, and hidden system flags that waste RAM and battery. **HyperSuck** puts real, hardware-verified controls inside a fast Liquid/Obsidian Glass interface with full transparency:\n\nLive hardware telemetry (SoC, GPU, flash type), Battery/CPU temperature, Predictive Thermal Headroom (30 s), physical RAM + ZRAM, and active ServiceRecord count.\n\nWakeups, Syncs & Jobs Auditor to pinpoint which apps wake your CPU most often since boot.\n\nQuick Profiles: manual Re-apply after reboot (15 verified tweaks HyperOS 4 resets on boot), Master Plan Battery + Smoothness, and Privacy & Zero Scans Only.\n\nAutomatic JSON backup, 1-tap Full Restore (tweaks + apps back to Free), and lightweight GitHub Releases update checker (0% background).\n\n🧹 2. Smart Debloat (143 Packages)\n\n🟢 Safe: telemetry, system ads, and preinstalled stubs with zero side effects.\n\n🟡 Ecosystem: optional Xiaomi/Google features labeled with exact impact warnings.\n\n🔴 Protected (+ Expert Override): anti-bootloop lock for critical modules with a confirmation dialog if you explicitly override it.\n\n🗑️ 1-tap Trash + instant search to filter and restore any package immediately.\n\n⚡ 3. System Tweaks (78 Verified Controls)\n\nSticky overrides for Android 17 AdServices / Privacy Sandbox (12 flags), Phantom Processes, internal profilers (jank_monitor, latency_tracker, lock_profiling, looper/binder stats), timezone/Autofill telemetry, content_capture 3-lock unbind, and logcat -G 64K.",
-      "changelog": "﻿## What's New in HyperSuck v1.3.1\n\nSmall UX polish patch on top of `v1.3.0`.\n\n### Changes\n- **Clearer reboot-reset badges (ES / EN / PT-BR):** replaced ambiguous `\"After reboot\"` / `\"Tras reiniciar\"` / `\"Após reiniciar\"` labels so it is unmistakable that HyperOS resets those tweaks when you restart the phone:\n  - **ES:** `Se restablece al reiniciar` / `Se restablecen al reiniciar`\n  - **EN:** `Resets on reboot`\n  - **PT-BR:** `Reseta ao reiniciar` / `Resetam ao reiniciar`\n- **No pill clipping on compact screens:** wrapped System Tweaks status badges in `FlowRow` (`TweaksScreen.kt`) so longer labels wrap cleanly on `390–412 dp` displays.\n- **Docs & wording cleanup:** updated `README.md` (`Resets on reboot`) and removed the stale `'Re-aplicar Post-Reinicio'` string inside `ble_broadcast`.\n\n---\n\n**Signed Release APK:** `HyperSuck-v1.3.1.apk` (~4.0 MB, R8 shrunk, same signing key — install directly over `v1.2.x` / `v1.3.0` without losing your JSON backup).\n**CI Build:** Run `50571349726` (`success` in `2m55s`).",
+      "longDescription": "HyperOS ships with aggressive passive BLE scans, background telemetry, self-waking preinstalled apps, and hidden system flags that waste RAM and battery. **HyperSuck** puts real, hardware-verified controls inside a fast Liquid/Obsidian Glass interface with full transparency:\n\nLive hardware telemetry (SoC, GPU, flash type), Battery/CPU temperature, Predictive Thermal Headroom (30 s), physical RAM + ZRAM, and active ServiceRecord count.\n\nDedicated Battery / SOT Tracker (0% background): 1-tap pill in the Hero HUD &amp; Disk header opens a standalone screen reading native dumpsys batterystats --history on demand for 10% drop breakdowns, active/idle drain rates, and local saved cycle history.\n\nUpgraded Wakeups, Syncs &amp; Jobs Auditor: real cached app icons, readable labels, accurate WorkManager/SyncManager job parsing, User Apps | All (System) filter, Top 15 view, and expandable full list.\n\nQuick Profiles: manual Re-apply after reboot (15 verified tweaks HyperOS 4 resets on boot), Master Plan Battery + Smoothness, and Privacy & Zero Scans Only.\n\nAutomatic JSON backup, 1-tap Full Restore (tweaks + apps back to Free), and lightweight GitHub Releases update checker (0% background).\n\n🧹 2. Smart Debloat (143 Packages)\n\n🟢 Safe: telemetry, system ads, and preinstalled stubs with zero side effects.\n\n🟡 Ecosystem: optional Xiaomi/Google features labeled with exact impact warnings.\n\n🔴 Protected (+ Expert Override): anti-bootloop lock for critical modules with a confirmation dialog if you explicitly override it.\n\n🗑️ 1-tap Trash + instant search to filter and restore any package immediately.\n\n⚡ 3. System Tweaks (78 Verified Controls)",
+      "changelog": "﻿## What's New in HyperSuck v1.4.0\n\nTested live on **POCO X7 Pro (12 GB RAM · `OS4.0.2.0.XOJMIXM` · Android 17)** — 100% no root (Shizuku UID 2000), **0% background footprint**, and fully reversible via JSON backup.\n\n### Dedicated Battery / SOT 10% Drop Tracker (0% Background)\n- New standalone **Battery / SOT Tracker** screen accessible in 1 tap from the Hero HUD (`% · SOT`) pill on Home and the `SOT` button in Disk & Maintenance — zero extra card clutter in Home and zero crowding in the Liquid Glass bottom bar.\n- Reads native `dumpsys batterystats --history` strictly on demand using a fast 64-bit monotonic cursor (`NEXT - 36 h`, ~1.5 s total, avoiding Android's 10 s dump timeout and `mksh` 32-bit overflow).\n- Shows **Total SOT**, **Avg SOT / 10% + Active %/h**, **Screen-Off Time + % lost**, **Idle Drain (%/h)**, and a **10% Drop Breakdown table** with dual-color active/idle ratio bars and 8:1 power weighting for mixed 1% steps.\n- Automatically archives/updates discharge cycles locally in JSON (`filesDir/battery_cycles_v1.json`, up to 20 cycles) with delete single / clear all controls and an `(i)` transparency guide. Zero Services, BroadcastReceivers, or WorkManager.\n\n### Upgraded Wakeups, Syncs & Jobs Auditor\n- **Real cached app icons** (`RealAppIcon` LRU cache at 120 FPS) + readable app names with muted `packageName` subtitles.\n- Fixed `dumpsys jobscheduler` extraction to parse **all** job formats — including `androidx.work.systemjobscheduler` (WorkManager) and `SyncManager` — grouping and summing counts per real package.\n- Added a compact **`User Apps | All (System)`** segmented filter to hide OS framework noise and pinpoint installed apps waking the phone.\n- Raised default list limit from 5 to **Top 15** with an expandable **`Show all (N)` / `Show less`** toggle for both Wakeups and Pending Jobs.\n\n### Localization & Polish\n- 100% key and placeholder parity across `lang/es.json`, `lang/en.json`, and `lang/pt-BR.json` (`466` strings, `78` tweaks).\n- Fixed a Hero HUD hit-test issue by moving the secret 3-tap debug console gesture strictly onto the mascot icon so the `% · SOT` pill opens cleanly on the first tap.\n- Updated `README.md` with the new features and release APK size.\n\n---\n\n**Signed Release APK:** `HyperSuck-v1.4.0.apk` (~4.1 MB, R8 shrunk, same signing key — install directly over `v1.2.x` / `v1.3.x` without losing your JSON backup).\n**CI Build:** Run `50588303254` (`success` in `2m59s`).",
       "package": "com.megabyte11.hypersuck",
       "repository": "megabyte11/HyperSuck",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.3.1",
-      "version": "1.3.1",
-      "versionName": "1.3.1",
-      "publishedAt": "2026-12-20T02:42:29Z",
-      "versionCode": "23",
+      "releaseTag": "v1.4.0",
+      "version": "1.4.0",
+      "versionName": "1.4.0",
+      "publishedAt": "2026-12-20T05:58:40Z",
+      "versionCode": "24",
       "icon": "https://raw.githubusercontent.com/megabyte11/HyperSuck/9940cb3a9f192b556ab8c5f12e8dc64a30589a3d/app/src/main/res/drawable/mascot_icon.png",
       "banner": "https://raw.githubusercontent.com/megabyte11/HyperSuck/9940cb3a9f192b556ab8c5f12e8dc64a30589a3d/docs/banner.svg",
-      "releaseUrl": "https://github.com/megabyte11/HyperSuck/releases/tag/v1.3.1",
+      "releaseUrl": "https://github.com/megabyte11/HyperSuck/releases/tag/v1.4.0",
       "githubStars": 1,
       "apk": {
-        "name": "HyperSuck-v1.3.1.apk",
-        "size": 4026164,
-        "download": "https://github.com/megabyte11/HyperSuck/releases/download/v1.3.1/HyperSuck-v1.3.1.apk",
+        "name": "HyperSuck-v1.4.0.apk",
+        "size": 4094424,
+        "download": "https://github.com/megabyte11/HyperSuck/releases/download/v1.4.0/HyperSuck-v1.4.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.INTERNET"
@@ -73043,7 +73043,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 35,
-        "downloadCount": 5,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "56f520148164da279cfbb6e6e5d20cebb9a1910540ee35b0fe7c08c7b86457c2"
