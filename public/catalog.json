@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:31:28.766992+00:00",
+  "generatedAt": "2026-12-20T11:46:18.946853+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -72295,26 +72295,26 @@
       "name": "A11yMCP",
       "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.",
       "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.\n\nPiP를 상단 알약으로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리를 표시하며, 올블랙은 **더블탭 / 하단 `✕` 필 탭**으로 즉시 해제합니다.\n\n탭·클릭·입력·스와이프·앱 실행(`a11y_launch_app`/`a11y_open_url` `async=true` 및 `a11y_click_node(return_clipboard=true)` 지원) 응답에 안정화 직후의 `ui_diff`(`diff_max_nodes` 상한·`diff_wait_until`/`diff_wait_gone` 조기 종료)를 바로 동봉해 별도 `a11y_dump` 왕복 턴을 없애고, `a11y_dump`의 `package_name`/`exclude_systemui` 필터와 `a11y_ai_traces` 반복 패턴 루틴 자동 제안으로 지연과 왕복을 최소화합니다.\n\n지문 인증·캡차 등 수동 개입 구간에 터치 통과 포인터와 드래그 가능한 안내 배너를 띄웁니다. 화면 변화 자동 완료(`watch_gone`/`watch_text`), 한 줄 슬림 배너(`compact`), 깜빡임 없는 인플레이스 갱신(`keep_open`·`action`)을 지원합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.\n\n12종 이벤트 소스(`WHEN` OR) × 8종 조건(`AND IF` AND/OR) × 검색형 대상 루틴 선택(`THEN DO`)을 지원합니다.",
-      "changelog": "## A11yMCP v2026.12.20-24\n\n### 주요 변경사항\n- APK 파일(`a11ymcp.apk`, `a11ymcp-full.apk`, `a11ymcp-lite.apk`)을 git 커밋에서 제외(`.gitignore`)하고 GitHub Release 자산으로만 배포하도록 전환\n- `AppUpdateHelper.java`: GitHub Releases API에서 실제 APK 자산이 포함된 최신 릴리즈를 우선 선택하도록 보강\n- `docs/index.html`: Lite/Full 다운로드 버튼 및 WebUSB 설치 소스를 GitHub Release 전용 경로로 전환(`master` raw 경로 제거)",
+      "changelog": "## A11yMCP v2026.12.20-28\n\n### 주요 변경사항\n- Android 11+에서 CI 빌드 libtsnet.so 실행 시 발생하던 'tsnet: route ip+net: netlinkrib: permission denied' 오류 수정\n- tsnet_jni/android_netmon.go 추가: Go 표준 netlinkRIB 대신 Android bionic getifaddrs(3)로 네트워크 인터페이스를 조회하도록 tailscale netmon.RegisterInterfaceGetter 등록\n\n### 커밋 내역 (v2026.12.20-27..v2026.12.20-28)\n- fix(tsnet): register Android getifaddrs netmon getter to avoid netlinkrib permission denied (v2026.12.20-28) (`a76df35`)",
       "package": "com.djjproject.a11ymcp",
       "repository": "djjproject/a11ymcp",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.20-24",
-      "version": "2026.12.20-24",
-      "versionName": "2026.12.20-24",
-      "publishedAt": "2026-12-20T10:08:22Z",
-      "versionCode": "471",
+      "releaseTag": "v2026.12.20-28",
+      "version": "2026.12.20-28",
+      "versionName": "2026.12.20-28",
+      "publishedAt": "2026-12-20T11:21:47Z",
+      "versionCode": "553",
       "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/logo.svg",
       "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/hero_banner.jpg",
-      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-24",
+      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-28",
       "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAwIQCdASqAAIAAPj0ci0QiIaEUiOWQIAPEoG+OeGwkiS/kB4g3o+4fj1+VXZx8q9/OngOp1JflPuZ+Ev909jn3Aepx0uPMB/J/7t+m3vB/4b9Rvej6AH9V/wHWfegb+yXppey9+5H7c2IT19PrmHJuq+ljANUe6sVubafDnJbkS2AZ//CI8lV1lZaSUIqgpqV9XpCQNXdiYDNnKU84msocGVD7MJItLF0/Gqa94LaG3ttsFX5my2PSrXeQaWSlmXsca3de5qspdHAq/0DomPQW5mh5PHTYLPF9Fgmc8CMWmTgH7vQQ39/C1Q/gcUG+PkA1e92A7CZ7WxfGBcr7jp2qealx+pkSxMcvlnmfF7DS9awAAP7t3FXrPH5vZ+b2fN7OcJ9u/C7qq79Dn5l00zrvKngrX7px7Wsu6v/G2WCWjGoi/jyx9QvhKdolNnUMVncgIXhVzKhAwHdZY/7mHZirJKJd3MRepncIkzuB3m1xh281/Aq9fiWMz77YF5Mi1Skid3lguPmG7dEYb9Hcfk/+HXOatWQYR+evZYgvCUWPOXqNnBMu8K6qaxIvBnCRiSqJthjw3JyqsLU7rudQmnkR5o0LsSmu+FIQ0NqnHwrJvlRI7CGJ24mUuxJSoYLT36QeVKLYyuqKDTPgjJ3R3S2lH1rU1R/smarjMFo5Vde6Z132TkxJyvYHcgzPur2fRsBqMQJBIh86JlW+i0kMiHmPKWa3ErTU84qnFGexNx9psitGGsBLASvlB7IkfzwqmmyCtQYVGZRO9pTGrHVkDCA6atCaFfpmeNiHIGJ+7z1x1Er4PfkrNB4atCyAWRmiaPKfpDIEGLfbBFU2E8vp+0Yha4JCp7TGfl/PCx2si7hRX4B6AAbE5ruOFeZL3Rv9BbjwEA9WUo617kp1WD9joN3K5F5vgZUF5Ave41wCLs710waqUSK9NyARUPSAwK720iK9fT93o5peqxULI4hwLk3Mfq34RXT2vODG+bEBZPhvRt+bI5XCTdLXHy0SD27Wz6E4GkFRqMmdsIo/5EUmqhwA5gGk7mCLXy3o2iMKOcsISkDmh1sW+8xdrSb2AwQwEOwjZaKFvZiR+qoPd4VL53+uyL+SwFEgZyr+Br/bAQcAnmCj7Fk3Cr4H5i5set2UFT5gDPw31B5FTQ6ouddOtzt6jRFXUqyxeBBXex/gzh9hYR+b0Ghv+8Y4rquqgCJotos4RkaiIqc9FvEwWL5VmP7doIaRQ7DPIX/XgNGWmDlS4RN/bdFtkcdJXuA9tTcVk7XU3ceJKUbqj8wViU/ZQh8uQEIfJrrQT1Jwrt3I9xDxVrJnvkJoX6DnwTB4eJxzix1LONCiSKn0HWDpjXCVazXQIXzycqViIUaF5oj9UmMbW+WvCpRXY4xxB9J+/DuDgGGpXd45FLYvdSM0ELDWfMfjlT4bUI+jxeb6OPO2c92lLoTl62WbKqB1mgAMkq6ojES9g5FCxrP5iPNRqmgyvkV2Lj7HVAfQquHahCT80C8YXNF70pst4h2a5ub9/sLrreM/SMh8stA8PQ4yHLn805jXkHgfdbnbDsxKr8xGOxX+JxouRsb4KXieozbKrc0ZjaHzJyLm88rWruWHalL0On4Dv4fLPjZptJYfgnjyIAk9hZH2+bOCowHIbGzEgHtrIRB3lb7Yl5p5fmfjBwN9CfZLbJE2xFD3/92ufVFwPUYtcsyinWSUDAQEwcMzRZrmTpiPqZV5UtuY+Pnd7w2rwnH82lv/KqfOi/Vqd0B+QRnibRtiyxFc7HKfCt4f96h70+MXiYF2a+wvqv+deafE19/AUiEkQ4u+XVv21oTnERhyVg3FoHjsN0TkZf+4fi+CbEeCoHwLS8XdMbAEfN/SnLTj08+A6pcAErBl0Ug0pizxggYMm4zqDch9glSjITWIjsAQAA==",
       "githubStars": 17,
       "apk": {
         "name": "a11ymcp-full.apk",
-        "size": 23187479,
-        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-24/a11ymcp-full.apk",
+        "size": 12677143,
+        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-28/a11ymcp-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -72448,7 +72448,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 11,
+        "downloadCount": 12,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
