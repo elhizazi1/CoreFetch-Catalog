@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T21:31:22.845917+00:00",
+  "generatedAt": "2026-12-20T21:46:17.427745+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -72350,26 +72350,26 @@
       "name": "A11yMCP",
       "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.",
       "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절(가상/데스크탑 ON · 자체 OFF)되며, PiP 전체화면 이동 후 떠 있는 **`PiP로`** 플로팅 버튼으로 다시 PiP로 보낼 수 있습니다.\n\nPiP를 상단 알약으로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리를 표시하며, 올블랙은 **더블탭 / 하단 `✕` 필 탭**으로 즉시 해제합니다.\n\n탭·클릭·입력·스와이프·앱 실행(`a11y_launch_app`/`a11y_open_url` `async=true` 및 `a11y_click_node(return_clipboard=true)` 지원) 응답에 안정화 직후의 `ui_diff`(`diff_max_nodes` 상한·`diff_wait_until`/`diff_wait_gone` 조기 종료)를 바로 동봉해 별도 `a11y_dump` 왕복 턴을 없애고, `a11y_dump`의 `package_name`/`exclude_systemui` 필터와 `a11y_ai_traces` 반복 패턴 루틴 자동 제안으로 지연과 왕복을 최소화합니다.\n\n지문 인증·캡차 등 수동 개입 구간에 터치 통과 포인터와 드래그 가능한 안내 배너를 띄웁니다. 화면 변화 자동 완료(`watch_gone`/`watch_text`), 한 줄 슬림 배너(`compact`), 깜빡임 없는 인플레이스 갱신(`keep_open`·`action`)을 지원합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.\n\n12종 이벤트 소스(`WHEN` OR) × 8종 조건(`AND IF` AND/OR) × 검색형 대상 루틴 선택(`THEN DO`)을 지원합니다.",
-      "changelog": "## A11yMCP v2026.12.20-33\n\n### 주요 변경사항\nv2026.12.20-33\n- **SQLite 기반 영구 변수 저장소(`a11y_script_vars.db`)**: 기존 `SharedPreferences`(최대 200키 / 256 KB) 제한을 제거하고 SQLite DB로 전환했습니다.\n- **기존 변수 자동 마이그레이션**: 업데이트 후 첫 접근 시 기존 `SharedPreferences`에 저장돼 있던 모든 변수가 SQLite DB로 자동 이전되어 데이터 손실 없이 그대로 유지됩니다.\n- **goja 지연 로드 RPC(`/internal/script/var`)**: 루틴 실행 시 전체 변수를 한꺼번에 메모리에 올리지 않고, `getVar` / `setVar` / `delVar` / `listVars` 호출 시 필요한 키만 DB에서 1건씩 읽고 즉시 저장합니다(실행 중 캐시 지원).\n- **변수 탭 지연 로드**: 변수 탭 목록은 키 이름만 가볍게 조회하고, 항목을 펼칠 때만 해당 값을 DB에서 읽어오며 초대용량 값도 UI 멈춤 없이 미리보기·복사할 수 있습니다.\n\n### 커밋 내역 (v2026.12.20-32..v2026.12.20-33)\n- feat(vars): 변수 저장소를 SQLite DB 기반으로 전환하고 goja 지연 로드 RPC 적용 (v2026.12.20-33) (`71d9beb`)",
+      "changelog": "## A11yMCP v2026.12.21-15\n\n### 주요 변경사항\nv2026.12.21-15: 작업 완료 알림음 음량을 체감 확실히 낮춘 은은한 수준으로 조정\n- 단순 진폭 85%(-1.45dB) 감소는 청감상 차이가 미미하고 tanh 드라이브가 음압을 키우던 점을 개선\n- tanh 드라이브를 제거하고 출력 레벨을 0.30(-7dB 추가 감소)으로 낮춰 일반 시스템 알림음 수준의 은은한 볼륨으로 조정\n\n### 커밋 내역 (v2026.12.21-14..v2026.12.21-15)\n- Lower completion chime output by ~7dB and remove loudness drive (v2026.12.21-15) (`d440b4a`)",
       "package": "com.djjproject.a11ymcp",
       "repository": "djjproject/a11ymcp",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.20-33",
-      "version": "2026.12.20-33",
-      "versionName": "2026.12.20-33",
-      "publishedAt": "2026-12-20T14:16:23Z",
-      "versionCode": "560",
+      "releaseTag": "v2026.12.21-15",
+      "version": "2026.12.21-15",
+      "versionName": "2026.12.21-15",
+      "publishedAt": "2026-12-20T18:19:26Z",
+      "versionCode": "576",
       "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/logo.svg",
       "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/hero_banner.jpg",
-      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.20-33",
+      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.21-15",
       "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAwIQCdASqAAIAAPj0ci0QiIaEUiOWQIAPEoG+OeGwkiS/kB4g3o+4fj1+VXZx8q9/OngOp1JflPuZ+Ev909jn3Aepx0uPMB/J/7t+m3vB/4b9Rvej6AH9V/wHWfegb+yXppey9+5H7c2IT19PrmHJuq+ljANUe6sVubafDnJbkS2AZ//CI8lV1lZaSUIqgpqV9XpCQNXdiYDNnKU84msocGVD7MJItLF0/Gqa94LaG3ttsFX5my2PSrXeQaWSlmXsca3de5qspdHAq/0DomPQW5mh5PHTYLPF9Fgmc8CMWmTgH7vQQ39/C1Q/gcUG+PkA1e92A7CZ7WxfGBcr7jp2qealx+pkSxMcvlnmfF7DS9awAAP7t3FXrPH5vZ+b2fN7OcJ9u/C7qq79Dn5l00zrvKngrX7px7Wsu6v/G2WCWjGoi/jyx9QvhKdolNnUMVncgIXhVzKhAwHdZY/7mHZirJKJd3MRepncIkzuB3m1xh281/Aq9fiWMz77YF5Mi1Skid3lguPmG7dEYb9Hcfk/+HXOatWQYR+evZYgvCUWPOXqNnBMu8K6qaxIvBnCRiSqJthjw3JyqsLU7rudQmnkR5o0LsSmu+FIQ0NqnHwrJvlRI7CGJ24mUuxJSoYLT36QeVKLYyuqKDTPgjJ3R3S2lH1rU1R/smarjMFo5Vde6Z132TkxJyvYHcgzPur2fRsBqMQJBIh86JlW+i0kMiHmPKWa3ErTU84qnFGexNx9psitGGsBLASvlB7IkfzwqmmyCtQYVGZRO9pTGrHVkDCA6atCaFfpmeNiHIGJ+7z1x1Er4PfkrNB4atCyAWRmiaPKfpDIEGLfbBFU2E8vp+0Yha4JCp7TGfl/PCx2si7hRX4B6AAbE5ruOFeZL3Rv9BbjwEA9WUo617kp1WD9joN3K5F5vgZUF5Ave41wCLs710waqUSK9NyARUPSAwK720iK9fT93o5peqxULI4hwLk3Mfq34RXT2vODG+bEBZPhvRt+bI5XCTdLXHy0SD27Wz6E4GkFRqMmdsIo/5EUmqhwA5gGk7mCLXy3o2iMKOcsISkDmh1sW+8xdrSb2AwQwEOwjZaKFvZiR+qoPd4VL53+uyL+SwFEgZyr+Br/bAQcAnmCj7Fk3Cr4H5i5set2UFT5gDPw31B5FTQ6ouddOtzt6jRFXUqyxeBBXex/gzh9hYR+b0Ghv+8Y4rquqgCJotos4RkaiIqc9FvEwWL5VmP7doIaRQ7DPIX/XgNGWmDlS4RN/bdFtkcdJXuA9tTcVk7XU3ceJKUbqj8wViU/ZQh8uQEIfJrrQT1Jwrt3I9xDxVrJnvkJoX6DnwTB4eJxzix1LONCiSKn0HWDpjXCVazXQIXzycqViIUaF5oj9UmMbW+WvCpRXY4xxB9J+/DuDgGGpXd45FLYvdSM0ELDWfMfjlT4bUI+jxeb6OPO2c92lLoTl62WbKqB1mgAMkq6ojES9g5FCxrP5iPNRqmgyvkV2Lj7HVAfQquHahCT80C8YXNF70pst4h2a5ub9/sLrreM/SMh8stA8PQ4yHLn805jXkHgfdbnbDsxKr8xGOxX+JxouRsb4KXieozbKrc0ZjaHzJyLm88rWruWHalL0On4Dv4fLPjZptJYfgnjyIAk9hZH2+bOCowHIbGzEgHtrIRB3lb7Yl5p5fmfjBwN9CfZLbJE2xFD3/92ufVFwPUYtcsyinWSUDAQEwcMzRZrmTpiPqZV5UtuY+Pnd7w2rwnH82lv/KqfOi/Vqd0B+QRnibRtiyxFc7HKfCt4f96h70+MXiYF2a+wvqv+deafE19/AUiEkQ4u+XVv21oTnERhyVg3FoHjsN0TkZf+4fi+CbEeCoHwLS8XdMbAEfN/SnLTj08+A6pcAErBl0Ug0pizxggYMm4zqDch9glSjITWIjsAQAA==",
       "githubStars": 17,
       "apk": {
         "name": "a11ymcp-full.apk",
-        "size": 12689505,
-        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.20-33/a11ymcp-full.apk",
+        "size": 12705889,
+        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.21-15/a11ymcp-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -72503,7 +72503,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 0,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -79444,25 +79444,25 @@
       "name": "EdgeSwitch",
       "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
       "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-      "changelog": "Settings > Auto Freeze > Freeze controls adds independent switches, a read-only End session review, optional detailed Undo review, and clearer freeze explanations.",
+      "changelog": "Bluetooth panel profiles prioritize chosen apps while a paired device is connected. Test a web link previews the route without opening anything. Undo last settings change restores a supported layout, search or sleep preference.",
       "package": "za.co.edgeswitch.sidebar",
       "repository": "tbzmike/edgeswitch",
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.0.37",
-      "version": "1.0.37",
-      "versionName": "1.0.37",
-      "publishedAt": "2026-12-20T21:16:12Z",
-      "versionCode": "151",
+      "releaseTag": "v1.0.38",
+      "version": "1.0.38",
+      "versionName": "1.0.38",
+      "publishedAt": "2026-12-20T21:39:27Z",
+      "versionCode": "152",
       "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.37",
+      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.38",
       "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
       "githubStars": 0,
       "apk": {
-        "name": "EdgeSwitch-1.0.37.apk",
-        "size": 1509116,
-        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.37/EdgeSwitch-1.0.37.apk",
+        "name": "EdgeSwitch-1.0.38.apk",
+        "size": 1537788,
+        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.38/EdgeSwitch-1.0.38.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
