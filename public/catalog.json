@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T15:16:29.298408+00:00",
+  "generatedAt": "2026-12-20T15:31:25.156950+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -69644,25 +69644,25 @@
       "name": "pocket-bolts",
       "shortDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.",
       "longDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.\n\nPocket Bolts sets up RetroArch and the standalone emulators on AYANEO and Konkr Android handhelds,\n\nand you drive the whole thing with the built-in controller. It installs the emulators from their\n\nofficial sources, creates the folders, picks a core for every system, tunes the settings for your\n\nchip, maps your controller once for every system and signs you in to RetroAchievements. It never\n\nincludes games, BIOS files or any copyrighted material.\n\nFree homebrew games in RetroArch on a Pocket S, with the filters Pocket Bolts sets for it.\n\nThe screenshots of CC BY-SA games are shared under CC BY-SA 4.0. Pocket Bolts does not include or\n\nRecognized models get picks made for each. Any other Android handheld works too: Pocket Bolts picks by\n\nthe chip's power. Treat untested devices as unverified and please tell us how it goes\n\n([Report a problem](#report-a-problem)).\n\nroot (AYANEO's built-in helper, Magisk or KernelSU), AYANEO's own system service, or",
-      "changelog": "**A fix release: guided setups that got stuck on firmware, the wrong ARMSX3 build on some devices, and installs without system access.**\n\n### Fixed\n- **Eden, Set it up for me**: named the PS3 firmware and waited five minutes after the Switch firmware was already installed. It now goes on when the install ends, and says so if Eden does not accept the firmware zip.\n- **ARMSX3, Set it up for me**: could wait fifteen minutes when the PS3 firmware could not be installed because the emulator did not start on the device. It now stops right away.\n- **Screen stays on** while cores install and while Set it up for me runs. If Eden or ARMSX3 closes while its firmware installs, the setup stops and says so.\n- **ARMSX3 on Android 11 to 12L**: version 1.9.2 and later installed as the build for older processors. Pocket Bolts picks the one for the device's processor again.\n- **SeedlessDS 1.0.4** shows its touch buttons over the game even with a controller. Set it up for me now turns them off, and the steps on its card say how. If you set it up before, run it again or follow the steps.\n- **Install and Update without system access** downloaded the whole app before failing, and left the file behind. They are now disabled with the reason above them, a failed install leaves nothing, and files left by earlier versions are removed.\n- **GPU drivers**: named a driver for ARMSX1 that its list does not have; it now says the system driver. For ARMSX2 and ARMSX3 it says to choose Vulkan first when the driver menu is hidden, and names the whole path in the emulator's language. The D-pad reaches the end of the page on small screens.\n- **Emulators**: opening another system, Updates or GPU drivers starts at the top of the list.\n- **Next: set up …** on Setup opens that emulator's card.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Install\n- From 0.9.0 to 0.9.3: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.4.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `f8798fe8aceb979b73bf7c801abebc7bb945269fb682cf6cf024825ceaa4ac5a`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd`",
+      "changelog": "**New systems (DOS and ScummVM), two optional emulators (Joey64 for Nintendo 64, Azahar RF for Nintendo 3DS) and an easier D-pad focus.**\n\n### New\n- **DOS and ScummVM**: two new systems that play with the controller or a mouse. DOSBox Pure is set to take both. Each system's page says how its games must look: a .zip (or .dosz) per DOS game, a folder with a .scummvm file per ScummVM game; the Organizer moves them into `ROMs/dos` and `ROMs/scummvm`. If you set up before, **Apply new picks** on Setup adds DOS.\n- **ScummVM starts off**: with its engine data it is about a 120 MB download. Turn it on in Systems and cores and the setup installs its core and that data.\n- **Joey64** (optional, Nintendo 64): install it from its GitHub releases beside RetroArch, which stays the Nintendo 64 pick. **Set it up for me** picks its folders, and Pocket Bolts hides its touch controls and its new-controller question without root. ES-DE gets a \"Joey64 (Standalone)\" choice.\n- **Azahar RF** (optional, Nintendo 3DS, Adreno GPUs only): a faster Azahar build, installed beside official Azahar, which stays the 3DS pick. It gets its own `AzaharRF` folder, so it never shares settings or saves with Azahar. Vulkan on every power level. ES-DE gets an \"Azahar RF (Standalone)\" choice.\n- **Checked downloads**: emulators from GitHub are checked against the SHA-256 their release publishes.\n\n### Fixed\n- **D-pad focus**: the glow no longer runs into the next button or chip, a focused chip no longer looks selected, and moving to a card's buttons keeps its title on screen.\n- **Turned-off systems** in Systems and cores keep a full focus glow, and the Set up switch stays on screen when you turn one off.\n- **Small screens**: the D-pad reaches the steps and the recommended settings under an emulator's buttons.\n- **Cores for systems you turned off** are no longer installed when ES-DE was set to open them.\n- **GitHub busy**: when GitHub's limit for your network is used up, installs and update checks say until when, instead of \"That didn't work.\"\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Known issues\n- Joey64 and Azahar RF are young projects that publish often; Pocket Bolts installs their latest stable build.\n- Azahar RF is not offered on Mali GPUs (its builds target Adreno).\n\n### Install\n- From 0.9.0 to 0.9.4: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.5.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `cf184e76064bf7f9e2145b4006224becf76b3609f02124216c3ab3d1072f67b8`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
       "package": "com.brumeh.pocketbolts",
       "repository": "BruhMeh/pocket-bolts",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.9.4",
-      "version": "0.9.4",
-      "versionName": "0.9.4",
-      "publishedAt": "2026-12-17T20:25:05Z",
-      "versionCode": "5",
+      "releaseTag": "v0.9.5",
+      "version": "0.9.5",
+      "versionName": "0.9.5",
+      "publishedAt": "2026-12-20T15:27:07Z",
+      "versionCode": "6",
       "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-bolts/3ca4e2511c82175dbd3669173844e68a46609d07/docs/icon-512.png",
-      "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.4",
+      "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.5",
       "embeddedIcon": "data:image/webp;base64,UklGRqYEAABXRUJQVlA4IJoEAADwHgCdASqAAIAAPj0ai0MiIaEYuv08IAPEsQBo2mso899/IfiVe4HTJ01+QPyA9gDpAP0g/t38A3gH6AejN+gHuA9AD/Mf3TrSfRP8tf2Q/uA9kD///v/sNnjL+xdovMCsHfGHhP11fyA4JnG+53xAaSmdK/qP1x86H0H7AX60+iT7APQlTt9ThJnMmt+cHs/Qg9VHHGSRpdvZ5+hlaI01fSzoMNUWteV7q6dbgwil5LU+hBjT1tTh3eVjUiN+OLobSSGHl/IZMbNqLo8xS2fy01GM7tQGU1HXJwBoStoO6Cyu+uhtJfQnfTQrPkc3e//hj/gVGYet/urDU/h+XSIAAP7+P0UCtnCPuKNJUkTVNZ2zmIUwZe5HtCfVo1QFXWrVtbLa3WaQP/aIAry/ta70ljZCBGyvdnqb8m+JJUXRvXhsvRaGcMUXcsdFOS62Y9HFdBBHm4TDcNduKBrJ9vmf9o17cOMcVebKkm/32WQwGbs9jTCoZBZdftWmKmKV2S9ROySJh+hO/5VqqXSz0legLbxic3BoZaA4mF5nW89wZWOIveYQNq2ZXdiGSsDmx6HHAx+w2Oe3+uzmqvslYfFkeWdGHFiM14OC3xP7J1f9wrjxHNPXBJY7zY6LP97QQXJGYpbevO1a2DOwCg2yIzsOiofxs7hXM9TJEd2XJjlZ55aSRxDWzN4kLTXU0uBvSAd7IopYo/ihTr5zpkdf/eyGAarsJG1UTd9xbA2tLQ+gDi+Mcfd9qGmC8j/tdU32LqEpcunz4SUhrlmUNPGzPY10BvrJMeZ/Tf/jvX/m3coexkZG5XDIzgdY2uafQr6gYdBf/1Id/6XTr/NBghBdBbcdQEMu5vdQVaejCUHAXOAocNclN8UVIQwYAIxgJYwWF6+APRi2ZM9Phaf/+r08dLdgCYvjE0VJquKquTfXtqDv1BKSAzhX7jovHKnYg06712lZwHgyeejyuumqvuhK5X+YGvVC0NuPcHoeLH3piUCn//1TPYq1RnjquKkyYTipMmA4pUeOU5sLL6faB2j4rmQGVRCJO44GDWeg9dsM8TKJ2fHSwsTAG7n3lH8Ni6QmoCnWT4AveKQKnO0dKu2kap06UvFkJATpUbYSD2VrF6NXOMDYAIhApSSpC3Sql+WcqDqCXQlkMyLZGTV+l1hJkU91t9iFT30QWPAkCpCj8ar5C/8b8AZKVaqYNtsMawWbmOr8nNVMrQPW0o9L5G37CcJxKOIVXLJOweVLspKhd6Vui2aHRscZ0lRF8J43Lhq3vt9/KKd5XmGf6Lrbv/RqKiuDZXpoWkSbwT86arp/g6Pd80RCCbmzwzyIzjzgqycaaHu634f0Lc45N7x/je2KpPBwh5TVXA56Jl8v2KR2j71FDC9j5Vd0bYt1rAmEcV0xLEEp1dWERjH8PJYt3gFqPVpZe3mNWAdAE5eLAAD/MUKaV9lLmKaHP7kp8yLErnakMvAN9KMAMQTah35NZdw1xPQAaWUcqGZXONSTi8tzR9uTim4V+Z9DxkAlHR5j/4I0vC4bf+LE6Hn4XEMAHfFfANfnO563onwdcAAAAA==",
       "githubStars": 8,
       "apk": {
-        "name": "PocketBolts-0.9.4.apk",
-        "size": 5736934,
-        "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.4/PocketBolts-0.9.4.apk",
+        "name": "PocketBolts-0.9.5.apk",
+        "size": 5780222,
+        "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.5/PocketBolts-0.9.5.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.INTERNET"
@@ -69688,7 +69688,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 35,
-        "downloadCount": 25,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd"
