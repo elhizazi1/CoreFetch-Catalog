@@ -151,7 +151,7 @@ function adapt(x){
     variants:!playOnly&&Array.isArray(a.variants)?a.variants.slice(0,40).map(rec).filter(v=>ghRelease(v.download)):[],
     search:[n,pk,playOnly?'Google Play':iz?'IzzyOnDroid':fd?'F-Droid':gl?'GitLab':'GitHub',play&&'Google Play '+play.package+' '+play.label,a.repository,a.category,a.shortDescription,apt.name].map(str).join(' ').toLocaleLowerCase()};o.cats=cats(o);return o;
 }
-const editionLabels={tv:'Android TV',phone:t('phoneEdition'),mobile:t('phoneEdition'),play:t('playVariant'),github:t('githubVariant'),fdroid:t('fdroidVariant'),foss:t('fossVariant'),rustore:t('rustoreVariant')};
+const editionLabels={tv:'Android TV',phone:t('phoneEdition'),mobile:t('phoneEdition'),play:t('playVariant'),github:t('githubVariant'),fdroid:t('fdroidVariant'),foss:t('fossVariant'),rustore:t('rustoreVariant'),home:'Home',nolicense:'No license',licensed:'Licensed'};
 const pulseEditions=Object.freeze({
   'com.umutk.pulse':'main',
   'com.umutk.pulse.ai':'pulse-ai',
