@@ -505959,7 +505959,7 @@
           "name": "Connector",
           "shortDescription": "ملفاتك محبوسة بين البروفايل الرئيسي والمجلد الآمن؟Connector بيوصّلهم ببعض… بضغطة وحدة. 🔌",
           "longDescription": "ملفاتك محبوسة بين البروفايل الرئيسي والمجلد الآمن؟Connector بيوصّلهم ببعض… بضغطة وحدة. 🔌\n\nMove the newest files between your Main profile and Secure Folder — one tap, no root, no cables, no cloud.\n\nعلى هواتف سامسونج وغيرها، المجلد الآمن (Secure Folder) عالم منفصل تمامًا: ملفاته ما بتظهر برّا، وملفاتك برّا ما بتوصل جوّا إلا بطرق ملتوية وبطيئة. نزّلت ملف بالمتصفح جوّا المجلد الآمن وبدك ياه برّا؟ أخدت سكرين شوت وبدك تبعته لتطبيق بالجهة التانية؟\n\n1. **نزّل آخر إصدار** من صفحة [**Releases**](https://github.com/richomeless/Connector/releases/latest) وثبّت الـ APK.\n\n2. **ثبّت [Shizuku](https://shizuku.rikka.app/)** على جهازك وشغّله.\n\n3. افتح **Connector** واضغط **Grant Shizuku access** ووافق.\n\n4. اختر **المجلد** (Download / Screenshots) و**عدد الملفات** بأزرار `−` و `+` — والضغط المطوّل بيكرّر بسرعة مريحة.\n\n5. اضغط **To** للإرسال للجهة التانية، أو **From** للجلب منها. خلصت! 🎉\n\nConnector ما بيحتاج روت لأنه بيستعير صلاحية الشل من Shizuku، وبيتعامل مع **MediaStore** لكل بروفايل على حدة عبر أوامر `content` مع `--user`:\n\ncontent query  --user 10 --uri content://media/external/file   # أحدث الملفات هناك\n\ncontent insert --user 0  --bind _display_name:s:file.pdf ...   # إنشاء الملف هنا\n\ncontent write  --user 0  --uri .../123                          # نسخ المحتوى",
-          "changelog": "Build #38",
+          "changelog": "Build #39",
           "icon": "https://raw.githubusercontent.com/richomeless/Connector/899b9f6b9dd14df2384d1fba1e5c821ef8d68192/assets/logo-animated.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -505995,18 +505995,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v1.7.38",
-          "version": "1.7.38",
-          "versionName": "1.7.38",
-          "versionCode": "1038",
-          "releaseUrl": "https://github.com/richomeless/Connector/releases/tag/v1.7.38",
-          "publishedAt": "2026-12-20T20:58:16Z",
+          "releaseTag": "v1.7.39",
+          "version": "1.7.39",
+          "versionName": "1.7.39",
+          "versionCode": "1039",
+          "releaseUrl": "https://github.com/richomeless/Connector/releases/tag/v1.7.39",
+          "publishedAt": "2026-12-20T21:05:55Z",
           "apk": {
-            "name": "Connector-v1.7.38.apk",
-            "id": 912530749,
-            "download": "https://github.com/richomeless/Connector/releases/download/v1.7.38/Connector-v1.7.38.apk",
-            "size": 2267381,
-            "sha256": "e2a45b0d67c9205de892ae9dd4dbc0f8b6d2a4ed623b25fdd6e9911600672d39",
+            "name": "Connector-v1.7.39.apk",
+            "id": 912556294,
+            "download": "https://github.com/richomeless/Connector/releases/download/v1.7.39/Connector-v1.7.39.apk",
+            "size": 2267853,
+            "sha256": "eeec6aeb694459395db9f78ba25a10f1651a8e2608541310930f7544ec2d8894",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "b54282167a5ce9b9921c97ed48b2efe88a9257713782da971940796642489616"
@@ -529982,7 +529982,7 @@
           "name": "EdgeSwitch",
           "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
           "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-          "changelog": "Opt in to opening links directly in remembered or Android-approved site apps. The Auto links switch is in both panel modes and in Settings. Compact mode also shows a Running tab when background apps are detected.",
+          "changelog": "Settings > Auto Freeze > Freeze controls adds independent switches, a read-only End session review, optional detailed Undo review, and clearer freeze explanations.",
           "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -530028,18 +530028,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
-          "releaseTag": "v1.0.35",
-          "version": "1.0.35",
-          "versionName": "1.0.35",
-          "versionCode": "149",
-          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.35",
-          "publishedAt": "2026-12-20T13:24:56Z",
+          "releaseTag": "v1.0.37",
+          "version": "1.0.37",
+          "versionName": "1.0.37",
+          "versionCode": "151",
+          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.37",
+          "publishedAt": "2026-12-20T21:16:12Z",
           "apk": {
-            "name": "EdgeSwitch-1.0.35.apk",
-            "id": 910787136,
-            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.35/EdgeSwitch-1.0.35.apk",
-            "size": 1447676,
-            "sha256": "c4dd6f41491e375effc844c560e1ed2bb04d5b6a8a8cc37668b47d08e47e5c22",
+            "name": "EdgeSwitch-1.0.37.apk",
+            "id": 912590887,
+            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.37/EdgeSwitch-1.0.37.apk",
+            "size": 1509116,
+            "sha256": "4ed1283a7c8a6b3569c6ab0972d5a5605854e852bcae85bdd0f0108af22ef591",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
@@ -574635,6 +574635,97 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2435,
+      "totalApps": 847,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 475,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 683,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 812,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 614,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-20T21:16:21.229811+00:00",
+      "checked": 6,
+      "apiRequests": 9,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 2,
+        "unchanged": 1,
+        "updated": 2,
+        "not_indexed": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
