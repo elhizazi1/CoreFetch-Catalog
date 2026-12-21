@@ -508534,8 +508534,8 @@
         {
           "name": "A11yMCP",
           "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`*",
-          "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출하고, **`[설정 → 로컬 LLM]`**에서 GGUF 모델(Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 루틴과 MCP에서 `a11y_local_llm`으로 오프라인 추론(**자동(Vulkan → OpenCL → CPU)** / **Vulkan** / **OpenCL** / **CPU** 선택, 폴백 경로 표시, 인라인 다운로드 진행 바 & `.part` 자동 정리, 유휴 자동 언로드)을 실행합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
-          "changelog": "## A11yMCP v2026.12.22-04\n\n### 주요 변경사항\nv2026.12.22-04: /oauth/device JSON 요청 파싱 지원으로 OAuth Device Flow /token invalid_client 오류 수정\n\n### 커밋 내역 (v2026.12.22-03..v2026.12.22-04)\n- Support JSON body and Basic auth in /oauth/device to fix Device Flow invalid_client on /token (`3da06fc`)",
+          "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
+          "changelog": "## A11yMCP v2026.12.22-15\n\n### 주요 변경사항\n로컬 LLM 모델 전환·메모리 해제·삭제 시 ANR 수정 및 문서 최신화\n- LocalLlmManager: isInferenceBusy(), unloadAsync(), deleteModelAsync() 추가해 INFER_LOCK 대기 및 네이티브 모델 언로드가 메인(UI) 스레드를 절대 블로킹하지 않도록 변경\n- MainActivity: 모델 전환·백엔드/컨텍스트 변경·메모리 즉시 해제·모델 삭제 버튼 7곳 모두 비동기 처리로 전환하고, 로컬 에이전트 실행 중이면 자동 중지(LocalLlmAgent.cancel) 후 안전하게 반영\n- ARCHITECTURE_AND_HANDOFF, AI_GUIDE, TOOLS, index.html, README(한·영) 문서를 v2026.12.22-15 기준으로 최신화\n\n### 커밋 내역 (v2026.12.22-14..v2026.12.22-15)\n- Fix UI-thread ANR on local LLM model switch/unload/delete and sync docs to v2026.12.22-15 (`833fa2d`)",
           "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/logo.svg",
           "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/hero_banner.jpg",
           "declaredRequiresShizuku": null,
@@ -508573,18 +508573,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAwIQCdASqAAIAAPj0ci0QiIaEUiOWQIAPEoG+OeGwkiS/kB4g3o+4fj1+VXZx8q9/OngOp1JflPuZ+Ev909jn3Aepx0uPMB/J/7t+m3vB/4b9Rvej6AH9V/wHWfegb+yXppey9+5H7c2IT19PrmHJuq+ljANUe6sVubafDnJbkS2AZ//CI8lV1lZaSUIqgpqV9XpCQNXdiYDNnKU84msocGVD7MJItLF0/Gqa94LaG3ttsFX5my2PSrXeQaWSlmXsca3de5qspdHAq/0DomPQW5mh5PHTYLPF9Fgmc8CMWmTgH7vQQ39/C1Q/gcUG+PkA1e92A7CZ7WxfGBcr7jp2qealx+pkSxMcvlnmfF7DS9awAAP7t3FXrPH5vZ+b2fN7OcJ9u/C7qq79Dn5l00zrvKngrX7px7Wsu6v/G2WCWjGoi/jyx9QvhKdolNnUMVncgIXhVzKhAwHdZY/7mHZirJKJd3MRepncIkzuB3m1xh281/Aq9fiWMz77YF5Mi1Skid3lguPmG7dEYb9Hcfk/+HXOatWQYR+evZYgvCUWPOXqNnBMu8K6qaxIvBnCRiSqJthjw3JyqsLU7rudQmnkR5o0LsSmu+FIQ0NqnHwrJvlRI7CGJ24mUuxJSoYLT36QeVKLYyuqKDTPgjJ3R3S2lH1rU1R/smarjMFo5Vde6Z132TkxJyvYHcgzPur2fRsBqMQJBIh86JlW+i0kMiHmPKWa3ErTU84qnFGexNx9psitGGsBLASvlB7IkfzwqmmyCtQYVGZRO9pTGrHVkDCA6atCaFfpmeNiHIGJ+7z1x1Er4PfkrNB4atCyAWRmiaPKfpDIEGLfbBFU2E8vp+0Yha4JCp7TGfl/PCx2si7hRX4B6AAbE5ruOFeZL3Rv9BbjwEA9WUo617kp1WD9joN3K5F5vgZUF5Ave41wCLs710waqUSK9NyARUPSAwK720iK9fT93o5peqxULI4hwLk3Mfq34RXT2vODG+bEBZPhvRt+bI5XCTdLXHy0SD27Wz6E4GkFRqMmdsIo/5EUmqhwA5gGk7mCLXy3o2iMKOcsISkDmh1sW+8xdrSb2AwQwEOwjZaKFvZiR+qoPd4VL53+uyL+SwFEgZyr+Br/bAQcAnmCj7Fk3Cr4H5i5set2UFT5gDPw31B5FTQ6ouddOtzt6jRFXUqyxeBBXex/gzh9hYR+b0Ghv+8Y4rquqgCJotos4RkaiIqc9FvEwWL5VmP7doIaRQ7DPIX/XgNGWmDlS4RN/bdFtkcdJXuA9tTcVk7XU3ceJKUbqj8wViU/ZQh8uQEIfJrrQT1Jwrt3I9xDxVrJnvkJoX6DnwTB4eJxzix1LONCiSKn0HWDpjXCVazXQIXzycqViIUaF5oj9UmMbW+WvCpRXY4xxB9J+/DuDgGGpXd45FLYvdSM0ELDWfMfjlT4bUI+jxeb6OPO2c92lLoTl62WbKqB1mgAMkq6ojES9g5FCxrP5iPNRqmgyvkV2Lj7HVAfQquHahCT80C8YXNF70pst4h2a5ub9/sLrreM/SMh8stA8PQ4yHLn805jXkHgfdbnbDsxKr8xGOxX+JxouRsb4KXieozbKrc0ZjaHzJyLm88rWruWHalL0On4Dv4fLPjZptJYfgnjyIAk9hZH2+bOCowHIbGzEgHtrIRB3lb7Yl5p5fmfjBwN9CfZLbJE2xFD3/92ufVFwPUYtcsyinWSUDAQEwcMzRZrmTpiPqZV5UtuY+Pnd7w2rwnH82lv/KqfOi/Vqd0B+QRnibRtiyxFc7HKfCt4f96h70+MXiYF2a+wvqv+deafE19/AUiEkQ4u+XVv21oTnERhyVg3FoHjsN0TkZf+4fi+CbEeCoHwLS8XdMbAEfN/SnLTj08+A6pcAErBl0Ug0pizxggYMm4zqDch9glSjITWIjsAQAA==",
-          "releaseTag": "v2026.12.22-04",
-          "version": "2026.12.22-04",
-          "versionName": "2026.12.22-04",
-          "versionCode": "695",
-          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.22-04",
-          "publishedAt": "2026-12-21T16:57:29Z",
+          "releaseTag": "v2026.12.22-15",
+          "version": "2026.12.22-15",
+          "versionName": "2026.12.22-15",
+          "versionCode": "708",
+          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.22-15",
+          "publishedAt": "2026-12-21T20:22:36Z",
           "apk": {
             "name": "a11ymcp-full.apk",
-            "id": 916904022,
-            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.22-04/a11ymcp-full.apk",
-            "size": 19898540,
-            "sha256": "3c76fa972f607cd10e797ae9ad102a03e42e1bfd58bb084f8c691ef7d7172493",
+            "id": 917718810,
+            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.22-15/a11ymcp-full.apk",
+            "size": 19919020,
+            "sha256": "d983bad0e56f088bdb72a92b4da61e3cf30ec1647cc0ecf885265a02cb1dac9b",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -508722,7 +508722,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 0
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -523270,7 +523270,7 @@
           "name": "Melisma",
           "shortDescription": "Spotify, YouTube Music, Apple Music, SoundCloud, a local player — anything that plays audio.",
           "longDescription": "Spotify, YouTube Music, Apple Music, SoundCloud, a local player — anything that plays audio.\n\nNo login, no account, and it works out of the box.\n\n🎤 **Word-by-word karaoke**, not a scrolling teleprompter — each syllable fills as it is sung, lifts,\n\nswells and glows, and a note held over a second breaks into individually animated letters.\n\n🎧 **Follows any player.** It reads the media session Android makes every audio app publish, so\n\nthere is nothing to connect and no service to log into.\n\n🈶 **Romanization and furigana** for Japanese (through a real dictionary, so kanji get the right\n\nreading), Chinese, Korean, Cyrillic and Greek — per syllable, so the karaoke fill still works, and\n\nper *script*, so a song that switches language mid-line is romanized throughout rather than halfway.\n\nTaiwanese Hokkien songs are recognised and read in Tâi-lô or POJ rather than pinyin, and Cantonese\n\nones in Jyutping or Yale. Korean is read in the Revised Romanization — 사랑해 as *saranghae*, 같이 as\n\n🌍 **Translation on the device** via ML Kit. The lyrics never leave your phone.",
-          "changelog": "**Korean read properly, an offset per song, and two fixes that were losing whole songs.**\n\n- **Korean is read in the Revised Romanization** — the spelling everyone writes — rather than Android's letter-for-letter transliteration. 좋아 was `joh-a` and is now *joa*, 같이 was `gat-i` and is *gachi*, 사랑해 was `salanghae` and is *saranghae*. A line is read whole, because what closes one syllable is sung with what opens the next, and the hyphens that used to land inside words are gone. Where a source ships its own romanization, that is still what you see.\n- **Cyrillic is spelled the way a lyric page spells it**: *khorosho* rather than `horošo`, *shchi*, *schastye*.\n- **An offset for one song**, under *Settings → This track*. Added to the offset under *Timing* rather than replacing it, for a live version or a remaster whose lyrics are out of step when everything else is fine. Tapping a line now lands on the line you tapped, which an offset used to shift by one.\n- **A lyrics file with `&nbsp;` in it no longer loses the whole song.** It read as \"no lyrics found\"; XML allows five named characters and anything else was fatal.\n- **A word with no end time, or an end before its start, now has a length** instead of never filling. A run of them shares the gap to the next word that says when it starts, inside its own backing-vocal window.\n- **Melisma no longer offers to open every file on the phone.** It asked for every type, so it turned up in Android's \"Open with\" list for APKs and everything else; it now asks for the ones a lyrics file actually arrives as.\n- **An update no longer takes the app off the car screen.** If this copy was installed so that Android Auto accepts it, **Install** hands the APK to an installer instead of installing it itself — pick the same one again and the car keeps the app. See [docs/ANDROID-AUTO.md](https://github.com/MelismaApp/melisma/blob/main/docs/ANDROID-AUTO.md#setting-it-up).\n\n---\n\nDownload the APK below and open it; Android will ask you to allow installing from this source. Grant notification access on first run — that is how it sees what is playing.\n\nSigned with the project release key; `arm64-v8a`, minSdk 29.",
+          "changelog": "**Lyrics you have already seen now stay on the phone**, so a song still has its words with no connection. They used to live in a scratch directory Android empties whenever it wants the space — which it tends to want right before a flight. They are moved across on first launch; nothing to do.\n\nThe cache bounds itself instead, under *Settings → Storage and backup → **Keep lyrics for offline*** — No limit, 25, 50, 100 or 250 MB, 50 by default. When it fills, the songs played least recently go first. Least recently **played**, not oldest found: a favourite kept for a year outlives a track heard once last week, and a song the next-track lookup fetched but you skipped goes before either.\n\n**A settings backup can carry them**, behind *Include the saved lyrics*, so a reinstall or a new phone does not start from nothing. The most recently played go in first, up to 25 MB — a bigger file could not be written or read back on an ordinary phone. Words from Spicy Lyrics are never included: they are lent for twenty-eight days rather than given. A backup written by this version still restores in an older build, which reads the settings and ignores the rest.\n\n**On Google Play, as a closed test.** Join [melisma-test-users](https://groups.google.com/g/melisma-test-users), accept the [opt-in](https://play.google.com/apps/testing/com.melisma.app), then install from [the listing](https://play.google.com/store/apps/details?id=com.melisma.app) — same Google account for all three. That build is the only one **Android Auto** will list, because the car screen requires an install Play recorded, and it is the fix for the car screen never appearing. It does not update itself, since Play does that; it has neither install permission, and *Settings → About* offers the listing instead. The two builds are signed by different keys, so moving between them means uninstalling first — back your settings up before you do.\n\nAlso: a privacy policy, at [docs/PRIVACY.md](https://github.com/MelismaApp/melisma/blob/main/docs/PRIVACY.md), saying what leaves the phone and what does not. The README's screenshots were retaken, and its upstream base was three versions out of date.\n\n---\n\nDownload the APK below, or install from Play as above. Grant notification access when the app asks — that is how it sees what is playing.\n\nSigned with the project release key; `arm64-v8a`, minSdk 29.",
           "icon": "https://raw.githubusercontent.com/MelismaApp/melisma/141c6b6b9d8ed0c3e3085cac871a2633d81f2b73/docs/branding/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -523303,18 +523303,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRmYGAABXRUJQVlA4IFoGAABQIgCdASqAAIAAPj0cjEQiIaEUybTkIAPEoG+OUHgIs7DAMr/uiXFV1/Hfkr0nXLfgzD6f1H219orxB/851MvMV+wH63e+L5znqAf2P+wdaB6AHljfuN8Hv7HfuR8BX7Cf//T0+o3a9/p/R3q1UeqRu/zvB94WQ/xBHgy5L2o4wNIFMb/ZXzm/mn+d9g39bv+N1+f2v9iD9qmS9ngkBcRfhY3qg5B5ra17hI/6DK2qu0Ptpn+Q15YapVSDfccuXfdMTLi4hesJ/1cwWrnfnQRMqDQWsPAUqbDgK61PvDh9OnsbG4TTa3rvnmHzcjOxkJ/9IoFsWF6il8CrL+fsUh9ipk7tidRnN+5a342qWFEKsNXmsY2GQ7K4D1AAAMzd00D/Vn15mG//+0ff2j7+0ffaOKl1/RAyLsxvBgqxsFdJoRN/fzBrdSykmO6O/iSiZFSiTZECUqXSOuCYOl7Qv58Y1f7kZK4qfBph0Y3Qyf/WXZdWmKTX/2uvOeKxgH/v8pB6wGAxtx29/eqqXKqUBfqFG/XlGUvUy0IRI+9mrU7ZUw5j5fqmEQRgcWxgrmYnWYVJt3TfFXzL4mMwXoKuUFcyHsun+QXq3AD3djGwOmEXuau/ukeblmLPc3wf+9F7F2rBhzMfzZKc8DQb2qoPZsFsj1gtWwaSszAuZeBOGsBg7YuumH4i61Y3Gm49Q6fnjAoo1PJ2QVE3x/tOiZpSR58N6Cyx81yZlk5jwpG8dGgd9DXP0Sf1VQZdNI8Vt0NDcnoeau8cV5XDIC04UrC34u6i59o5f7e/Cj0txtfd/AgQAVtoH8C7/QehSez/ds/L8a6FZf/1X+KMvjFrBkWuL6aP3XziSvIOuMJhsk9tuhuJQ0paCZq8an+05l80ydbZi558QxYGNoOnflRB8607I95VMJNDyp//EqGyfNIWc/lZGYUnWot5k5ztNQdwfzCg9OFyK47+2LlLNIYu0PzhuX8ahYVkVqI+MD/G1W+zCy4CkDw6vM4XaK6MGvXGrNxOd8mKr7Fln+WxaINGDxBzB22t2fvA5lkwnVMZkyxyIKGCnmOMmEvb+2pmOliWV7yrccK/6fVU6Z4pZh3zTEgKaY+54r7IX6wLRsgsfwNN6E/VrAB2iTxCFiyYG+dY2aemQDahkI1JCOxVuiiNIb8OuQbkhMB//pPldlHRyA73gD9+PQuw5FfId9y+vahb6R5JZLQIDlCr2q3QHfZ/+NM139RCo5zWuUWI5ugydfrVDeV0MLuoP3JcN52vfMSqao5gVxyAeAexIP/FEe50PO3ZlYcQRunDoBmYyDWkj88fwbP+DRESsw1DMBeJys6f4di6wsS/lcWBxf67QUziI5LX/M/c/kLWcjOO/KiVrAyS9y6+vxYY8VeN3e7d44lOKwT0eI68xs+pFest1ldQWKB08ECy7sdVcuZbfPflY39USot+1y1GQ4jJrmfcQb+aqxcDncNQt09CLwhlBB13PC3Aa25u3jPSh3xtd9EI++vtdaofKF1f2+hDWd+4lNgonmPtf4gbxtOsulBXxi2ic6k+MkMptoOV3MLTI76sy9MlvWNW2ff4i9L2CY22gqf8AvW979h/Wa9J9AOaa9KB8nbvUgUVEFyS36VHN2RLjY/NZFNf9oAgfth+r/8E9P3Nq7GgR+rqonZw4kHrQPib9oPepahyUB3lPCYv0H6XWEtH2fG7S5AaLfxYiynx3ISXDrNfEIzi8abf5q24tUmV+hkuoTrp5RphsjVoiwTGQCledeW6yhoSKXWnh6W2BSMF5YHD9xNKNburfOMyhsvrjGHOK7aZKmE5x8SlKd9LbJ+anFYfbAVIE3bbzVDm0WlTuV9krLcwi0hdOrJEqdcX7V9RsDq7J3hI73zpJaIBF9rJgfogWBYyjbpTfwW8DQbgiko+z6aecZggOxCb989JwgpqQ8DQ4r5d+wDhujs6wOL6Ad8vw6CqErdAo/7awlZ/FUtXjZvJtAWz0P28+JU2f53wwOahbNXfmN682PtBCBieco4ZBynjiUiPIXuzxeIXYifcln1Ke4L7F476PP1UkaPB4fSQSI1Xk2WP0udX6WCL+jFmLUoBSeLjPsWPIzT50QOzIGfR0weSQYilzxmLzHFk6Eoll72HAZHrdxbXW+sA+1mY5CWW5KX2yqhAAAA=",
-          "releaseTag": "v2.15.0",
-          "version": "2.15.0",
-          "versionName": "2.15.0",
-          "versionCode": "1057",
-          "releaseUrl": "https://github.com/MelismaApp/melisma/releases/tag/v2.15.0",
-          "publishedAt": "2026-12-11T01:00:15Z",
+          "releaseTag": "v2.16.0",
+          "version": "2.16.0",
+          "versionName": "2.16.0",
+          "versionCode": "1058",
+          "releaseUrl": "https://github.com/MelismaApp/melisma/releases/tag/v2.16.0",
+          "publishedAt": "2026-12-21T22:20:07Z",
           "apk": {
-            "name": "melisma-2.15.0.apk",
-            "id": 863089935,
-            "download": "https://github.com/MelismaApp/melisma/releases/download/v2.15.0/melisma-2.15.0.apk",
+            "name": "melisma-2.16.0.apk",
+            "id": 918175296,
+            "download": "https://github.com/MelismaApp/melisma/releases/download/v2.16.0/melisma-2.16.0.apk",
             "size": 37630069,
-            "sha256": "b3072154f71d2a09f4a73132f15e4cf4f044a6119e102f4907d02bb9faba7671",
+            "sha256": "32ead15a9f798ca40b9616d3eb76dee9ec2f51cefdbc543e9b947b91231c9b82",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "097fd12969c0a2612b463d13f5963516d0cd7086dc93baf4da2ce7f169840564"
@@ -523347,7 +523347,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 36,
-            "downloadCount": 146
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -541589,7 +541589,7 @@
           "name": "RayNeo Desk",
           "shortDescription": "RayNeo Desk is an Android app (no root needed) for Samsung Galaxy phones. It runs the real **Samsung DeX** desktop",
           "longDescription": "RayNeo Desk is an Android app (no root needed) for Samsung Galaxy phones. It runs the real **Samsung DeX** desktop\n\non a virtual screen and shows it in the **RayNeo Air 4 Pro** glasses as a big flat or curved monitor that stays still\n\nwhen you turn your head (**3DoF**). The phone screen goes pure black and becomes an **air mouse / touchpad**. The\n\nkeyboard only shows up when you click a text field.\n\nWork, browse and watch films from the glasses, with the phone in your hand.\n\ndesktop, because Android does not allow HDR or DRM video on a virtual display without root (tested: the virtual\n\ndisplay reports no HDR support).\n\nBluetooth controller is the best way to play. *(Not tested yet.)*\n\n1. Install [**Shizuku**](https://shizuku.rikka.app/) and start it with Wireless debugging\n\n(Developer options → Wireless debugging).\n\nThe app's interface is in Italian; this guide gives the Italian button names with a translation. Shizuku must be started again after every reboot.\n\n2. On the phone, download [**RayNeoDesk.apk**](https://github.com/rikyroky91-commits/rayneo-dex-3dof/releases/latest/download/RayNeoDesk.apk)",
-          "changelog": "Automatic build of commit 3337042: Test guidato degli occhiali: assi automatici da tre movimenti, deriva, prova finale e rapporto da condividere\n\nInstall: download **RayNeoDesk.apk** below on the phone and open it (allow installing from this source).\nUpdates install over the previous version without uninstalling (same signing key).\nUpgrading from v0.1.29 or older: uninstall the old app once (the signing key changed after v0.1.29).\nNeeds [Shizuku](https://shizuku.rikka.app/) running. Experimental: test build, not tested on every device.",
+          "changelog": "Automatic build of commit 0cfc6b4: Grandezza di DeX: scritta più corta, non troncata\n\nInstall: download **RayNeoDesk.apk** below on the phone and open it (allow installing from this source).\nUpdates install over the previous version without uninstalling (same signing key).\nUpgrading from v0.1.29 or older: uninstall the old app once (the signing key changed after v0.1.29).\nNeeds [Shizuku](https://shizuku.rikka.app/) running. Experimental: test build, not tested on every device.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -541622,25 +541622,34 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v0.1.31",
-          "version": "0.1.31",
-          "versionName": "0.1.31",
-          "versionCode": "31",
-          "releaseUrl": "https://github.com/rikyroky91-commits/rayneo-dex-3dof/releases/tag/v0.1.31",
-          "publishedAt": "2026-12-18T19:46:57Z",
+          "releaseTag": "v0.1.65",
+          "version": "0.1.65",
+          "versionName": "0.1.65",
+          "versionCode": "65",
+          "releaseUrl": "https://github.com/rikyroky91-commits/rayneo-dex-3dof/releases/tag/v0.1.65",
+          "publishedAt": "2026-12-21T16:15:23Z",
           "apk": {
             "name": "RayNeoDesk.apk",
-            "id": 902734242,
-            "download": "https://github.com/rikyroky91-commits/rayneo-dex-3dof/releases/download/v0.1.31/RayNeoDesk.apk",
-            "size": 2352901,
-            "sha256": "334182432a3cd4be211ce148a8d9830ea3bc3c4766ea2ed3b68848483e70ad77",
+            "id": 916719213,
+            "download": "https://github.com/rikyroky91-commits/rayneo-dex-3dof/releases/download/v0.1.65/RayNeoDesk.apk",
+            "size": 2513237,
+            "sha256": "4ed42123c23a356d39263b9a853dd59881c109e6c5214c676654ac4eb99d6473",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "59b0aa5fa122c17202f4d9c2630c994477e4ea1dd58ee2c180246dfcd78569c7"
             ],
             "manifestPermissions": [
               {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
                 "name": "android.permission.HIGH_SAMPLING_RATE_SENSORS"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
               },
               {
                 "name": "android.permission.QUERY_ALL_PACKAGES"
@@ -541660,7 +541669,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 35,
-            "downloadCount": 3
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -581784,6 +581793,96 @@
       "results": {
         "deferred_update_guard": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T22:31:30.078181+00:00",
+      "checked": 6,
+      "apiRequests": 10,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 2,
+        "updated": 3,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
