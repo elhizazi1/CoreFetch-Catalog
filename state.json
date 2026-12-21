@@ -502785,7 +502785,7 @@
           "name": "yamako",
           "shortDescription": "Download Android apps, patch them with Morphe patch bundles,",
           "longDescription": "Download Android apps, patch them with Morphe patch bundles,\n\ninstall them, and let Yamako keep both the apps and the patches up to date.\n\nA patched app normally stops getting updates. You have to notice there is a new\n\nversion, find the APK, check it's the right one, patch it again with the same\n\npatches and install it. Then a new patch release comes out and you do it all again.\n\nYamako does that for you. Pick an app and the patches you want once, and from\n\nthen on it keeps the app current on its own.\n\nYamako checks in the background (every few hours, configurable) for:\n\nWhen either is found, it runs the whole pipeline again:\n\n1. **Download** the new APK from your preferred source and verify its signature.\n\n2. **Patch** it with the same patch selection you made before.\n\n3. **Install** it silently with Shizuku or root, or with one tap on a",
-          "changelog": "## What's new\n\n- Release 0.1.3\n- Download builds for the phone's CPU\n\n## Download\n\nNot sure which one? Take **arm64-v8a**, it fits almost every phone. The universal APK runs everywhere but is bigger.\n\n| File | For | Size |\n|---|---|---|\n| [`yamako-0.1.3-arm64-v8a.apk`](https://github.com/xacnio/yamako/releases/download/v0.1.3/yamako-0.1.3-arm64-v8a.apk) | Most phones (64-bit ARM) | 22 MB |\n| [`yamako-0.1.3-armeabi-v7a.apk`](https://github.com/xacnio/yamako/releases/download/v0.1.3/yamako-0.1.3-armeabi-v7a.apk) | Older 32-bit phones | 21 MB |\n| [`yamako-0.1.3-x86_64.apk`](https://github.com/xacnio/yamako/releases/download/v0.1.3/yamako-0.1.3-x86_64.apk) | Emulators and Chromebooks | 23 MB |\n| [`yamako-0.1.3-universal.apk`](https://github.com/xacnio/yamako/releases/download/v0.1.3/yamako-0.1.3-universal.apk) | Any device | 42 MB |\n\n<details><summary>SHA-256</summary>\n\n```\n8983204b126efbc42d7be09981ca92102a75c4726171a255541223ece9004e3a  yamako-0.1.3-arm64-v8a.apk\n847ef6033516945737806dc9b84df080fb262392dc0ba4905cdef76d67b277ea  yamako-0.1.3-armeabi-v7a.apk\nff9ecc1655df3012eefe63167edc6daa017ed5081c6c1af6863a551f3a40bf8f  yamako-0.1.3-universal.apk\nd773c68049d6d44f86223e7c60eddfea8245014d41dd7c410f190efe59d6f34e  yamako-0.1.3-x86_64.apk\n```\n</details>\n\n**Full changelog:** https://github.com/xacnio/yamako/compare/v0.1.2...v0.1.3",
+          "changelog": "## What's new\n\n- Release 0.1.4\n- Make text fields behave like native Android fields\n- Add select all, defaults and select none to patch groups\n- Keep the patcher process alive while a client is bound\n- Read ReVanced-style patch lists\n\n## Download\n\nNot sure which one? Take **arm64-v8a**, it fits almost every phone. The universal APK runs everywhere but is bigger.\n\n| File | For | Size |\n|---|---|---|\n| [`yamako-0.1.4-arm64-v8a.apk`](https://github.com/xacnio/yamako/releases/download/v0.1.4/yamako-0.1.4-arm64-v8a.apk) | Most phones (64-bit ARM) | 22 MB |\n| [`yamako-0.1.4-armeabi-v7a.apk`](https://github.com/xacnio/yamako/releases/download/v0.1.4/yamako-0.1.4-armeabi-v7a.apk) | Older 32-bit phones | 21 MB |\n| [`yamako-0.1.4-x86_64.apk`](https://github.com/xacnio/yamako/releases/download/v0.1.4/yamako-0.1.4-x86_64.apk) | Emulators and Chromebooks | 23 MB |\n| [`yamako-0.1.4-universal.apk`](https://github.com/xacnio/yamako/releases/download/v0.1.4/yamako-0.1.4-universal.apk) | Any device | 42 MB |\n\n<details><summary>SHA-256</summary>\n\n```\nb92eb3ba8e01e7774eb831ba53b7eacd75f4b0d02022de4f0bcdfc18b5476e4a  yamako-0.1.4-arm64-v8a.apk\n258261c5263623fc3ce766586151ac570f2d785bb1481dc0bbf84f3394a6150a  yamako-0.1.4-armeabi-v7a.apk\nbbe4aeccedeeb4313bd9018f4acd9de611b56daa82b0414e405e0941fac5ee14  yamako-0.1.4-universal.apk\n224aae229aff094b9916629e378496983784ed9c8b8a2fcc242bbde6ac4b62b5  yamako-0.1.4-x86_64.apk\n```\n</details>\n\n**Full changelog:** https://github.com/xacnio/yamako/compare/v0.1.3...v0.1.4",
           "icon": "https://raw.githubusercontent.com/xacnio/yamako/a06c4520b09eda91a98c03c0b40044737b7d05c8/android/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -502819,18 +502819,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.1.3",
-          "version": "0.1.3",
-          "versionName": "0.1.3",
-          "versionCode": "10399",
-          "releaseUrl": "https://github.com/xacnio/yamako/releases/tag/v0.1.3",
-          "publishedAt": "2026-12-15T12:04:46Z",
+          "releaseTag": "v0.1.4",
+          "version": "0.1.4",
+          "versionName": "0.1.4",
+          "versionCode": "10499",
+          "releaseUrl": "https://github.com/xacnio/yamako/releases/tag/v0.1.4",
+          "publishedAt": "2026-12-21T22:05:04Z",
           "apk": {
-            "name": "yamako-0.1.3-universal.apk",
-            "id": 884923244,
-            "download": "https://github.com/xacnio/yamako/releases/download/v0.1.3/yamako-0.1.3-universal.apk",
-            "size": 43792287,
-            "sha256": "ff9ecc1655df3012eefe63167edc6daa017ed5081c6c1af6863a551f3a40bf8f",
+            "name": "yamako-0.1.4-universal.apk",
+            "id": 918112340,
+            "download": "https://github.com/xacnio/yamako/releases/download/v0.1.4/yamako-0.1.4-universal.apk",
+            "size": 43798711,
+            "sha256": "bbe4aeccedeeb4313bd9018f4acd9de611b56daa82b0414e405e0941fac5ee14",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9c4db39f215bcdf69269923ef70aded102f597fe4fbbc356d524a3267e36abb3"
@@ -502884,17 +502884,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 14
+            "downloadCount": 0
           },
           "variants": [
             {
-              "name": "yamako-0.1.3-arm64-v8a.apk",
-              "id": 884923236,
-              "download": "https://github.com/xacnio/yamako/releases/download/v0.1.3/yamako-0.1.3-arm64-v8a.apk",
-              "size": 22666643,
-              "sha256": "8983204b126efbc42d7be09981ca92102a75c4726171a255541223ece9004e3a",
-              "versionCode": "10399",
-              "versionName": "0.1.3",
+              "name": "yamako-0.1.4-arm64-v8a.apk",
+              "id": 918112330,
+              "download": "https://github.com/xacnio/yamako/releases/download/v0.1.4/yamako-0.1.4-arm64-v8a.apk",
+              "size": 22669955,
+              "sha256": "b92eb3ba8e01e7774eb831ba53b7eacd75f4b0d02022de4f0bcdfc18b5476e4a",
+              "versionCode": "10499",
+              "versionName": "0.1.4",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "9c4db39f215bcdf69269923ef70aded102f597fe4fbbc356d524a3267e36abb3"
@@ -502948,16 +502948,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 100
+              "downloadCount": 0
             },
             {
-              "name": "yamako-0.1.3-armeabi-v7a.apk",
-              "id": 884923235,
-              "download": "https://github.com/xacnio/yamako/releases/download/v0.1.3/yamako-0.1.3-armeabi-v7a.apk",
-              "size": 21035175,
-              "sha256": "847ef6033516945737806dc9b84df080fb262392dc0ba4905cdef76d67b277ea",
-              "versionCode": "10399",
-              "versionName": "0.1.3",
+              "name": "yamako-0.1.4-armeabi-v7a.apk",
+              "id": 918112333,
+              "download": "https://github.com/xacnio/yamako/releases/download/v0.1.4/yamako-0.1.4-armeabi-v7a.apk",
+              "size": 21040071,
+              "sha256": "258261c5263623fc3ce766586151ac570f2d785bb1481dc0bbf84f3394a6150a",
+              "versionCode": "10499",
+              "versionName": "0.1.4",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "9c4db39f215bcdf69269923ef70aded102f597fe4fbbc356d524a3267e36abb3"
@@ -503011,16 +503011,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 6
+              "downloadCount": 0
             },
             {
-              "name": "yamako-0.1.3-x86_64.apk",
-              "id": 884923237,
-              "download": "https://github.com/xacnio/yamako/releases/download/v0.1.3/yamako-0.1.3-x86_64.apk",
-              "size": 23531001,
-              "sha256": "d773c68049d6d44f86223e7c60eddfea8245014d41dd7c410f190efe59d6f34e",
-              "versionCode": "10399",
-              "versionName": "0.1.3",
+              "name": "yamako-0.1.4-x86_64.apk",
+              "id": 918112334,
+              "download": "https://github.com/xacnio/yamako/releases/download/v0.1.4/yamako-0.1.4-x86_64.apk",
+              "size": 23533605,
+              "sha256": "224aae229aff094b9916629e378496983784ed9c8b8a2fcc242bbde6ac4b62b5",
+              "versionCode": "10499",
+              "versionName": "0.1.4",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "9c4db39f215bcdf69269923ef70aded102f597fe4fbbc356d524a3267e36abb3"
@@ -503074,7 +503074,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 4
+              "downloadCount": 0
             }
           ],
           "publisherMetadataMatched": false
@@ -581695,6 +581695,95 @@
         "deferred_incomplete_scan": 1,
         "unchanged": 1,
         "deferred_update_guard": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T22:16:30.207433+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
