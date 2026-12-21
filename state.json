@@ -492929,7 +492929,7 @@
           "name": "AF File Manager",
           "shortDescription": "I made AF File Manager mainly for my own phone. I wanted a fast, capable file manager without banners, pop-ups, tracking, or a required account. I keep sharing it because it may be",
           "longDescription": "I made AF File Manager mainly for my own phone. I wanted a fast, capable file manager without banners, pop-ups, tracking, or a required account. I keep sharing it because it may be useful to other people who want the same thing.\n\nAF File Manager is built for Android phones and tablets with Kotlin and Jetpack Compose. It contains no ads, analytics, telemetry, or tracking SDKs.\n\nThe main file-management features work without an account and without sending file names or file contents anywhere. Network connections, cloud accounts, sharing, and update checks happen only when their matching feature is used. More detail is available in [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).\n\nAndroid 11 and newer versions may require **All files access** for full shared-storage browsing. Android or the phone manufacturer can still restrict `Android/data` and `Android/obb`.\n\nAF File Manager can optionally use an already running Shizuku service or a compatible root manager. This mode is off by default. The app does not install, start, or configure Shizuku or root, and its local terminal remains an ordinary app shell rather than a root shell.\n\nDownload the newest APK from [GitHub Releases](https://github.com/sinegard/AF-File-Manager/releases/latest). Android will ask for permission to install an APK and will always show its own confirmation before an update.\n\nAF File Manager checks this public repository for a newer stable version at most once every six hours. Before offering an APK, it verifies the repository, version, size, SHA-256 digest, package name, version code, and signing certificate.\n\nThis is first and foremost a personal project, not a commercial product or service. I share the source and APK so other people can use or improve them for personal and other non-commercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires separate permission. Because of that restriction, AF File Manager is source-available rather than open-source in the OSI sense.\n\nAF File Manager can read, move, overwrite, delete, archive, upload, and download files. Keep backups of anything important and check paths, servers, and conflict choices before confirming an operation.\n\nIf you choose to install or use the app, you do so at your own risk and remain responsible for your device, accounts, credentials, files, servers, backups, and the results of your actions. To the fullest extent allowed by applicable law, the software is provided **as is**, without warranty, and the licensor and contributors accept no liability for damage, data loss, service interruption, security incidents, or any other consequences arising from the software or its use. The complete license terms in [LICENSE](LICENSE) control; this summary does not replace them.\n\nRequirements: JDK 21, Android SDK Platform 37 (`platforms;android-37.0`), and Android NDK `27.3.13750724`. Building the bundled Quick Tunnel component also requires Go 1.26.\n\n$env:JAVA_HOME = 'path-to-jdk-21'",
-          "changelog": "- If a file with the same name is already in your receiving folder, you can edit the suggested name, replace the existing file or skip it. The rest of the transfer can continue.\n- Fixed a problem that prevented some phones from starting an encrypted transfer when using certain regional date formats.\n- On Android 10 and newer, scan the temporary group's QR code to join over Wi-Fi Direct without waiting for nearby phones to appear. The receiving phone still asks you to approve the sender.\n- Group sharing now starts in the background service and can retry a failed connection without disconnecting everyone else.\n- Transfer history shows shared group pictures and photos people choose to share. Private photos stay on your phone.\n- AF explains when a selection exceeds the transfer limit or a protected Android folder can't be read. You can adjust the selection without starting over.",
+          "changelog": "- Add the AF Receive tile to Quick Settings to start Wi-Fi Direct reception. You still decide who can send you files.\n- From the Android share menu, find nearby devices, open a file in AF or use the usual phone-to-phone transfer screen.\n- You can now remember a password you enter for receiving files or hosting a group. The two settings are separate. Uncheck the box to forget a password.\n- AF handles transfers more reliably when a device has more than one network address. It also gives the receiver more time to resolve a name conflict after the last byte arrives.\n- Large transfers use less buffering. We also improved certificate compatibility on older Android versions.\n- The option to share your profile photo is now just below the slider for simultaneous transfers.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -492964,18 +492964,18 @@
             "dexComplete": true,
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
-          "releaseTag": "v0.53.0",
-          "version": "0.53.0",
-          "versionName": "0.53.0",
-          "versionCode": "81",
-          "releaseUrl": "https://github.com/sinegard/AF-File-Manager/releases/tag/v0.53.0",
-          "publishedAt": "2026-12-20T08:19:36Z",
+          "releaseTag": "v0.54.0",
+          "version": "0.54.0",
+          "versionName": "0.54.0",
+          "versionCode": "82",
+          "releaseUrl": "https://github.com/sinegard/AF-File-Manager/releases/tag/v0.54.0",
+          "publishedAt": "2026-12-21T19:07:57Z",
           "apk": {
-            "name": "AF-File-Manager-0.53.0-arm64-v8a.apk",
-            "id": 909642748,
-            "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0-arm64-v8a.apk",
-            "size": 23189307,
-            "sha256": "c3d5a56cca29cc2111a57906afdd1efc4d06b69a92aeb7ee3b616ef27941bcbc",
+            "name": "AF-File-Manager-0.54.0-arm64-v8a.apk",
+            "id": 917369633,
+            "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0-arm64-v8a.apk",
+            "size": 23209694,
+            "sha256": "9d443768fd43e7a64815ad1031a334526185f29fb72c8d49a1b101a6120857c0",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -493076,13 +493076,13 @@
           },
           "variants": [
             {
-              "name": "AF-File-Manager-0.53.0-armeabi-v7a.apk",
-              "id": 909642749,
-              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0-armeabi-v7a.apk",
-              "size": 23207759,
-              "sha256": "0af53ada7622fb01eae5119bad76ebbe0f1eecaaec1948087586446a3017e83d",
-              "versionCode": "81",
-              "versionName": "0.53.0",
+              "name": "AF-File-Manager-0.54.0-armeabi-v7a.apk",
+              "id": 917369632,
+              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0-armeabi-v7a.apk",
+              "size": 23228155,
+              "sha256": "8e531b85322ddfe93e7d635d9eba618fb52ce81148c737148a42bdd657dee802",
+              "versionCode": "82",
+              "versionName": "0.54.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -493182,13 +493182,13 @@
               "downloadCount": 1
             },
             {
-              "name": "AF-File-Manager-0.53.0-x86.apk",
-              "id": 909642744,
-              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0-x86.apk",
-              "size": 24601207,
-              "sha256": "0b13ed7f93c3f4afa6d3ce7146feda312abe841ed3f48df9b0d000b224d3273a",
-              "versionCode": "81",
-              "versionName": "0.53.0",
+              "name": "AF-File-Manager-0.54.0-x86.apk",
+              "id": 917369635,
+              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0-x86.apk",
+              "size": 24621597,
+              "sha256": "b881fd31906b7f6cde93a6f2e1d791e9481a1d6e4f8937a11dc79a1ac47ebb45",
+              "versionCode": "82",
+              "versionName": "0.54.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -493288,13 +493288,13 @@
               "downloadCount": 1
             },
             {
-              "name": "AF-File-Manager-0.53.0-x86_64.apk",
-              "id": 909642752,
-              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0-x86_64.apk",
-              "size": 23887451,
-              "sha256": "5033928af55021e2fba13ffffc131ef744c323dfccdd407113e9e3f854f42195",
-              "versionCode": "81",
-              "versionName": "0.53.0",
+              "name": "AF-File-Manager-0.54.0-x86_64.apk",
+              "id": 917369639,
+              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0-x86_64.apk",
+              "size": 23907837,
+              "sha256": "822e27fdd9b5d3a852f5e86fad01f14cc2bde38c12f89c3d0b2079ca94294646",
+              "versionCode": "82",
+              "versionName": "0.54.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -493394,13 +493394,13 @@
               "downloadCount": 1
             },
             {
-              "name": "AF-File-Manager-0.53.0.apk",
-              "id": 909642743,
-              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.53.0/AF-File-Manager-0.53.0.apk",
-              "size": 63950678,
-              "sha256": "478847e4a83ab58f10b96dacb49c685f4670b66d02bbe03a5d34b851e3f76632",
-              "versionCode": "81",
-              "versionName": "0.53.0",
+              "name": "AF-File-Manager-0.54.0.apk",
+              "id": 917369634,
+              "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0.apk",
+              "size": 63971070,
+              "sha256": "441af38cac9e6d05252883b9c37c25b404bb9ee73b5e87a73437bfe9c4d1a935",
+              "versionCode": "82",
+              "versionName": "0.54.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -581070,6 +581070,96 @@
       "results": {
         "updated": 3,
         "not_indexed": 1,
+        "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T19:16:28.495761+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1,
         "deferred_budget": 1
       },
       "status": "Targeted releases verified",
