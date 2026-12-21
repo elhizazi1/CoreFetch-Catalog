@@ -61392,7 +61392,7 @@
           "name": "ADB Captain",
           "shortDescription": "Run `pm`, `am`, `dumpsys`, `settings`, `input`, `logcat` and anything else `adb shell` accepts, straight from an Android app. Inspect apps and their permissions, watch logs live, c",
           "longDescription": "Run `pm`, `am`, `dumpsys`, `settings`, `input`, `logcat` and anything else `adb shell` accepts, straight from an Android app. Inspect apps and their permissions, watch logs live, collect a bug report as a shareable ZIP, and see why an app crashed.\n\nF-Droid users get updates automatically once a new version is published here. GitHub Releases are\n\nsigned with the project key; RuStore ships a separately signed build under its own certificate.\n\nShizuku is required, because that is what gives the app shell permissions without root.\n\nADB Captain runs through [Shizuku](https://shizuku.rikka.app/) - shell permissions via ADB, no root needed.\n\n1. Install Shizuku (F-Droid or GitHub).\n\n3. Open ADB Captain - Shizuku is detected automatically.\n\nAll translations except English are AI-generated and may be inaccurate. Report issues via [Issues](../../issues).\n\nADB Captain is created and maintained by **eatenlamp**.\n\nEvery source file carries an ownership notice. Removing, hiding or replacing\n\nthat notice is a violation of the license terms.\n\nAGPL-3.0-or-later. Copyright © 2026 eatenlamp. See [LICENSE](LICENSE).",
-          "changelog": "Version 1.8\n\nLanguage:\n- Picking any language in Settings now switches the interface in the RuStore build; before, Russian stayed on screen no matter what was selected\n- The RuStore build still starts in Russian, and its home screen name is \"ADB Капитан\", matching the store card\n- GitHub and F-Droid builds keep starting in English\n\nFixes:\n- Russian strings are no longer baked into the default resources of the RuStore flavor, so the chosen language is respected",
+          "changelog": "**ADB Captain** - rootless ADB toolkit powered by Shizuku.\n\n## What's new\n\n\nBug Pack:\n- Personal data is removed before the ZIP is saved: serial number, IMEI, Wi-Fi names, accounts and home paths become placeholders\n- A preview shows what was removed and the start of the cleaned report, so nothing private leaves the phone by accident\n\nAction log:\n- Every change is written down as the equivalent adb shell command; the log can be copied or exported\n- Successful steps become a macro in one tap\n- Deleting files, uninstalling and disabling apps now ask for confirmation\n\nSetup:\n- The Shizuku screen checks the Android version, the app, the service, the permission and battery optimization\n- Each failed check has a button that opens the right screen, including OEM autostart settings\n\nStorage:\n- Shows how much space apps and their cache take and lets you pick how much to free\n- One tap clears app caches only; app data and settings stay\n\nNew Year:\n- Santa hat header, falling snow and holiday emoji from December 1 to January 14\n- The mood can be switched off any time in Settings\n\n## Что нового\n\n\nBug Pack:\n- Перед сохранением ZIP вырезаются личные данные: серийник, IMEI, имена Wi-Fi, аккаунты и домашние пути заменяются заглушками\n- Превью показывает, что именно вырезано и как начинается очищенный отчёт, чтобы приватное не ушло в публичный issue\n\nЖурнал действий:\n- Каждое изменение записывается как эквивалент adb shell; журнал можно скопировать или экспортировать\n- Удачные шаги превращаются в макрос одним нажатием\n- Удаление файлов, удаление приложений и отключение теперь спрашивают подтверждение\n\nНастройка:\n- Экран Shizuku проверяет версию Android, приложение, службу, разрешение и оптимизацию батареи\n- У каждой неудачной проверки есть кнопка, которая открывает нужный экран, включая автозапуск у производителей\n\nХранилище:\n- Показывает, сколько занимают приложения и их кеш, и даёт выбрать, сколько освободить\n- Одно нажатие очищает только кеши приложений; данные и настройки остаются\n\nНовый год:\n- Шапка Санты в заголовке, падающий снег и новогодние эмодзи с 1 декабря по 14 января\n- Настроение в любой момент отключается в настройках\n\n## Downloads\n\n| File | Size | SHA-256 |\n| --- | --- | --- |\n| `adb-captain-v1.9.apk` | 29M | `53375a2ab37b0e56d06fda7bd83b96ee2637bd85897ed42f6da56d7270f174bd` |\n| `adb-captain-rustore-v1.9.apk` | 29M | `212aedd1c49e454420e29b964951a30a4140cc7ec18aa25ab3c412ffa60de4be` |\n\n- `adb-captain-v1.9.apk` is the F-Droid build (`adb.captain`), signed with the project release key.\n- `adb-captain-rustore-v1.9.apk` is the RuStore build (`adb.captain.rustore`), Russian by default. Different package name, so both APKs can be installed side by side.\n\n## Build\n\n- versionName `1.9`, versionCode `11`\n- Commit `e59e34dab6361675e6dd1b17b68c1520610c14bb`\n- AGPL-3.0-or-later. No ads, no analytics, no accounts, no billing.\n- Reproducible: this tag is rebuilt a second time in CI and compared byte for byte against the APK attached here.",
           "icon": "https://raw.githubusercontent.com/eatenlamp/adbcaptain/990322901dac0dc0fecd16c3e1e95fb369fe54cb/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -61431,18 +61431,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.8",
-          "version": "1.8",
-          "versionName": "1.8",
-          "versionCode": "10",
-          "releaseUrl": "https://github.com/eatenlamp/adbcaptain/releases/tag/v1.8",
-          "publishedAt": "2026-12-07T11:02:58Z",
+          "releaseTag": "v1.9",
+          "version": "1.9",
+          "versionName": "1.9",
+          "versionCode": "11",
+          "releaseUrl": "https://github.com/eatenlamp/adbcaptain/releases/tag/v1.9",
+          "publishedAt": "2026-12-21T08:53:16Z",
           "apk": {
-            "name": "adb-captain-rustore-v1.8.apk",
-            "id": 845152254,
-            "download": "https://github.com/eatenlamp/adbcaptain/releases/download/v1.8/adb-captain-rustore-v1.8.apk",
-            "size": 29312842,
-            "sha256": "a5f54f7a91d707dd39bca448bd03ff547dffcd179a2f5d1b6ec10b83cf24eb8f",
+            "name": "adb-captain-rustore-v1.9.apk",
+            "id": 914898615,
+            "download": "https://github.com/eatenlamp/adbcaptain/releases/download/v1.9/adb-captain-rustore-v1.9.apk",
+            "size": 29419462,
+            "sha256": "212aedd1c49e454420e29b964951a30a4140cc7ec18aa25ab3c412ffa60de4be",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6749c6539f8c85019abf66589601a512fe7bb761dbc66f80fb88f54e061c07be"
@@ -61479,6 +61479,9 @@
                 "name": "android.permission.READ_PHONE_STATE"
               },
               {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
                 "name": "android.permission.SYSTEM_ALERT_WINDOW"
               },
               {
@@ -61491,7 +61494,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 37,
-            "downloadCount": 1947
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -61500,7 +61503,7 @@
           "name": "ADB Captain",
           "shortDescription": "Run `pm`, `am`, `dumpsys`, `settings`, `input`, `logcat` and anything else `adb shell` accepts, straight from an Android app. Inspect apps and their permissions, watch logs live, c",
           "longDescription": "Run `pm`, `am`, `dumpsys`, `settings`, `input`, `logcat` and anything else `adb shell` accepts, straight from an Android app. Inspect apps and their permissions, watch logs live, collect a bug report as a shareable ZIP, and see why an app crashed.\n\nF-Droid users get updates automatically once a new version is published here. GitHub Releases are\n\nsigned with the project key; RuStore ships a separately signed build under its own certificate.\n\nShizuku is required, because that is what gives the app shell permissions without root.\n\nADB Captain runs through [Shizuku](https://shizuku.rikka.app/) - shell permissions via ADB, no root needed.\n\n1. Install Shizuku (F-Droid or GitHub).\n\n3. Open ADB Captain - Shizuku is detected automatically.\n\nAll translations except English are AI-generated and may be inaccurate. Report issues via [Issues](../../issues).\n\nADB Captain is created and maintained by **eatenlamp**.\n\nEvery source file carries an ownership notice. Removing, hiding or replacing\n\nthat notice is a violation of the license terms.\n\nAGPL-3.0-or-later. Copyright © 2026 eatenlamp. See [LICENSE](LICENSE).",
-          "changelog": "Version 1.8\n\nLanguage:\n- Picking any language in Settings now switches the interface in the RuStore build; before, Russian stayed on screen no matter what was selected\n- The RuStore build still starts in Russian, and its home screen name is \"ADB Капитан\", matching the store card\n- GitHub and F-Droid builds keep starting in English\n\nFixes:\n- Russian strings are no longer baked into the default resources of the RuStore flavor, so the chosen language is respected",
+          "changelog": "**ADB Captain** - rootless ADB toolkit powered by Shizuku.\n\n## What's new\n\n\nBug Pack:\n- Personal data is removed before the ZIP is saved: serial number, IMEI, Wi-Fi names, accounts and home paths become placeholders\n- A preview shows what was removed and the start of the cleaned report, so nothing private leaves the phone by accident\n\nAction log:\n- Every change is written down as the equivalent adb shell command; the log can be copied or exported\n- Successful steps become a macro in one tap\n- Deleting files, uninstalling and disabling apps now ask for confirmation\n\nSetup:\n- The Shizuku screen checks the Android version, the app, the service, the permission and battery optimization\n- Each failed check has a button that opens the right screen, including OEM autostart settings\n\nStorage:\n- Shows how much space apps and their cache take and lets you pick how much to free\n- One tap clears app caches only; app data and settings stay\n\nNew Year:\n- Santa hat header, falling snow and holiday emoji from December 1 to January 14\n- The mood can be switched off any time in Settings\n\n## Что нового\n\n\nBug Pack:\n- Перед сохранением ZIP вырезаются личные данные: серийник, IMEI, имена Wi-Fi, аккаунты и домашние пути заменяются заглушками\n- Превью показывает, что именно вырезано и как начинается очищенный отчёт, чтобы приватное не ушло в публичный issue\n\nЖурнал действий:\n- Каждое изменение записывается как эквивалент adb shell; журнал можно скопировать или экспортировать\n- Удачные шаги превращаются в макрос одним нажатием\n- Удаление файлов, удаление приложений и отключение теперь спрашивают подтверждение\n\nНастройка:\n- Экран Shizuku проверяет версию Android, приложение, службу, разрешение и оптимизацию батареи\n- У каждой неудачной проверки есть кнопка, которая открывает нужный экран, включая автозапуск у производителей\n\nХранилище:\n- Показывает, сколько занимают приложения и их кеш, и даёт выбрать, сколько освободить\n- Одно нажатие очищает только кеши приложений; данные и настройки остаются\n\nНовый год:\n- Шапка Санты в заголовке, падающий снег и новогодние эмодзи с 1 декабря по 14 января\n- Настроение в любой момент отключается в настройках\n\n## Downloads\n\n| File | Size | SHA-256 |\n| --- | --- | --- |\n| `adb-captain-v1.9.apk` | 29M | `53375a2ab37b0e56d06fda7bd83b96ee2637bd85897ed42f6da56d7270f174bd` |\n| `adb-captain-rustore-v1.9.apk` | 29M | `212aedd1c49e454420e29b964951a30a4140cc7ec18aa25ab3c412ffa60de4be` |\n\n- `adb-captain-v1.9.apk` is the F-Droid build (`adb.captain`), signed with the project release key.\n- `adb-captain-rustore-v1.9.apk` is the RuStore build (`adb.captain.rustore`), Russian by default. Different package name, so both APKs can be installed side by side.\n\n## Build\n\n- versionName `1.9`, versionCode `11`\n- Commit `e59e34dab6361675e6dd1b17b68c1520610c14bb`\n- AGPL-3.0-or-later. No ads, no analytics, no accounts, no billing.\n- Reproducible: this tag is rebuilt a second time in CI and compared byte for byte against the APK attached here.",
           "icon": "https://raw.githubusercontent.com/eatenlamp/adbcaptain/990322901dac0dc0fecd16c3e1e95fb369fe54cb/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -61539,18 +61542,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnIJAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEEAAAABR6CgbRuGP9/un9CIiMAZEEBNJFsNScj3QKgztN8DUrD/al5E/yegRNDXGtASUKlHVek/+u9riP4LqNSikjNBPwBWUDggCgkAABAvAJ0BKrAAsAA+PRyMRKIhoRJpzMggA8Sm7hbcDwWBrqHovyM9p+yv0X8AczGaHs0/N/dn2ofu79wX9KP8T1W/2Y/FX4C/y7+yfsT73vo3/wnqAf2v+49Yn6AH7Fel/+7HwZ/tv+znuZf2P/u5y5/cerr0WPmeV1RP/t/MzvN3iX8m/xn5acH5l/mBetf0X/d+tDNEulePDjz9Az/l8vv0f/5vcL/m/9d/3f9q7Sf7mey9+0Q6Uw4RJE1mZmYhAobTFQYk7wb3tnNMAEbTU5mw//zpoeGtlo/lEi5ONvyRnimOuDTGzeVs5GjL6PAuFBXvZu4bFzj0rK38v/53LAMxvv/bx2t9MT8QGNAN74SMPbmp9mVKq5KekvsPW2hR3y3QVcbSbhyIqxJCGfhVUc9Q/scI0sXwpPFSMfOl89xjUKf41tp0Lg6pUnKyNe1vsXhuzqJyF9hfDpyQRsgneW/fPaIccIbLOdQpGRyaMR5sazMzMzMQWE97MgbTW+OrecgA/tur+h54OC+f+c4mS8erNi6jpR+dFiq2+ohGKTI6eVkyisokX+4Uh+YGsQQdyyDwUqq2/LkfBdkN0LjddT/ZU/AX85je/n6Kz2KuJAOtYfjer3k8QmsiXKGcQQTholatI7fjxwXu1dK0sU4CI1xidp3guJkvYcAGz4GEEJ8DmtzGZtgLdPCBQ1KbCkB+6iPm4mqUq1NKR7dOdGYsk22lvsYkhEd7Zk6LlEp8GSE2G0buNVPVIjgOT9mHiiPAX9o6/3Z/JhRT4f0nxcEMHnBxn4WB0424usk/l709db8oKz7/5m8xz/BZ3O19FHoxyr9wxTySpA6OpDEQ7Sr3nY4NqFs6DFM18pWYfel43rffvueltJ59fGTgY3KK+pST7AZXz+eerjOz1KMgQFEf277bbHK9QMG8hEjr1n/pjtRUZ9+QZvvg7YbzS7vcVlioAxI/wy3ih78rzqTeuGuvrQxskARbKEo5yUGAbuuIZdkCl8BgTIz3uyLFPxi4lZj7W0f+8wW/7m+HvaDyQ++/WavKwmA/a5RQK/7F7wfkq47LZpptOh9nomnNfyfxRC2nNrHGqJ0VMRjVirY+jk1YNK9cGsV2JOHsDaWnF0EqqdF0NAvTLguVkIgaFsic+3Oa3W+hYC/Jv9C9H38wVQmVJ768+LWFV8pMCUyDvnxxLhrc4f1EPVk5QZngJ/7h5YS7kH2LTUoxqyXJB/BxbdzTAxa01BC0ZtWM0sxeXCAYKnkZ6rI9Hvd5gXRZn7NxcwnkY45lal2JiPXp38dILuOA3RkFcb0T8+V3urvofCTxiZKgqUxfTPfV32zmm9gTWgTHNEuuLSGMRhLZ6qVCzxUuErY349eZozPLJzqYAFX3uDJO/5rwknmYqhIsa0uW1FgKAn8SpzXx02Fza8PiV1Z8iPRu6CPWdh/hoOKy3o7l6Pb2i1EDZ9Z7stNnMhuBs9NZ+S+oNZbCeyxXeC+7M0h8H2mEpxdb8uEVBNEKdFZ0q5yQuuKkfdA14+EgkRaCfc50cyThrspFyU2X3dAV5M1oPBwLXjyYjuu8mjRE9i1fK3Qr7Xw4KAeSgjTZCLj1qxVU6Jf8sruAkYLLizAJyWcGNx07ik0ncGgCJEgQPwU+OZopfxQGYJzCYPgAr1lxELhLAHCm4wRQHwbAyZVDuZM2cPYlSVoOmqyvDHzLfW1qQXtYb52xuOMvaSp3h0sfeWNmzide4vqZLPEV3mNsPYn3dat7HyatmgvkJiLe/89+MsH9sD5K/nAkGPS2WIbK9UP9SbsNaRX2dqDtsUf+gEp6Ia2VneiJIhnZR2Enfj9PCPT4ZgcupCPxr/HmVn90HFqfQfHa15jt7HVhLaG2sh8okS/tHhFoK1aSS2tXqJr0aHOmSjMUkC4b/Gl2L8Y1mlXYhUEgVT8l3n2GgyXOPkKctiNE8A5jLaGFczo0pn6B5JNN1T8oKcXA+JV22NZwdlhKXgsh7fPyQQr7heS1Lk/8JNyzedzbIVq//dfwbM0/pLXwUuKqY6vIQ5UUeulHfQHxMwr1DvK5SsPkx6cVnQDa+ZuBYjVhVMFu5Z7NTZZbBHe6nmSr4NYkIptXKcY6QtdTkOKpr68MwdWLtM1pjByrIoIaDHy2g+jxn654dC2WBN1nDMSbDIjrbYdYah4GwnPBx3gCfvVsGo4beZhCcnoRXFdIN0bzq8eCMpY3fPwZ1Wu/rX7CbC70S8kRd8BodPx7c+EHP6xAw7W85LxUSqwz7aT+JiSedO8zqPg6W7T3OY5LNgAvb4p1SJWAAXJqsWA14oh3wZA2WnEXQW33Sm0OFfIe7cDUUFTHpsQ25ZQVvLnjfa4HVu+7YYj5c4razFnPL7JQBapvxItF/89WdvjfMrWROCw8UBJySWGcMVzhixsnGfVMCSXKjp4eGIUmhFhqR3U4x6fFFJ5a/RjG8IX4ttgQKPw4HVcgKcIvDql1MBHjq4iWAU7aQ+wf58omJaOso43f+7wctace/woCNe1v8D8W1ORu4ahjTPcVS2MOF6BLpDIbeZ1fnCM0ztF3O0H2ULfdIMa9lukj/2UbmF4Lt+InRa9VTFMqixeEWambaBdJPc+TJRv6j0GWWN/Le+jxFI1oOxbVbWTCGkSZVQn+pRSimfYEoNEuhPhd1V0MqEezPWlKPbY8LQEOyQ6zjuIorttvCIeL/mRYG3HBPkVMEL57YQPfZrtTSbMTq/JACDClTs/NYAGO61bXY9Yywf5V/58kffoVluR9XT96sqLx0lfyVhR9wKQ8QgbEwE+JAJpz5bTUpPfsCDVjsE9Eiv5aM+8PAqBSGM0OfgmuYjRtbr/cJx+dKy3pHWSkYSV2H583/tl9EoOb/4isOAoeTMMAnU7hW5OHGUSJGT1PM6niD2aeDQ9hIdksp98Kk9jW+jaWxOOl5q3mUZrxa7P8TBU22AVZ7gZsyDNgefM3ngD298viXXFczSPGn0AInR3ji45SjXkiMJz8rr7MrU4Hw0qs7noDoxz17ftLffr2/RAKtbX+UnNvHb+O3s02px99D+9BwTgYc4Nohs7f4aNSfeJLhRsfh24Ud1mAAAA=",
-          "releaseTag": "v1.8",
-          "version": "1.8",
-          "versionName": "1.8",
-          "versionCode": "10",
-          "releaseUrl": "https://github.com/eatenlamp/adbcaptain/releases/tag/v1.8",
-          "publishedAt": "2026-12-07T11:02:58Z",
+          "releaseTag": "v1.9",
+          "version": "1.9",
+          "versionName": "1.9",
+          "versionCode": "11",
+          "releaseUrl": "https://github.com/eatenlamp/adbcaptain/releases/tag/v1.9",
+          "publishedAt": "2026-12-21T08:53:16Z",
           "apk": {
-            "name": "adb-captain-v1.8.apk",
-            "id": 845152251,
-            "download": "https://github.com/eatenlamp/adbcaptain/releases/download/v1.8/adb-captain-v1.8.apk",
-            "size": 29312878,
-            "sha256": "abe2ad80b5a59c6873118ecc3a32058276531788549df0f5de8c8394ce27895a",
+            "name": "adb-captain-v1.9.apk",
+            "id": 914898614,
+            "download": "https://github.com/eatenlamp/adbcaptain/releases/download/v1.9/adb-captain-v1.9.apk",
+            "size": 29419498,
+            "sha256": "53375a2ab37b0e56d06fda7bd83b96ee2637bd85897ed42f6da56d7270f174bd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6749c6539f8c85019abf66589601a512fe7bb761dbc66f80fb88f54e061c07be"
@@ -61587,6 +61590,9 @@
                 "name": "android.permission.READ_PHONE_STATE"
               },
               {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
                 "name": "android.permission.SYSTEM_ALERT_WINDOW"
               },
               {
@@ -61599,7 +61605,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 37,
-            "downloadCount": 2405
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -427189,18 +427195,18 @@
             "dexComplete": true,
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
-          "releaseTag": "symorphe-v1.1.388",
-          "version": "symorphe-v1.1.388",
-          "versionName": "1.1.388",
-          "versionCode": "29963483",
-          "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.388",
-          "publishedAt": "2026-12-20T23:43:24Z",
+          "releaseTag": "symorphe-v1.1.390",
+          "version": "symorphe-v1.1.390",
+          "versionName": "1.1.390",
+          "versionCode": "29964038",
+          "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.390",
+          "publishedAt": "2026-12-21T08:55:23Z",
           "apk": {
-            "name": "SyMorphe-1.1.388-licensed.apk",
-            "id": 913066217,
-            "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.388/SyMorphe-1.1.388-licensed.apk",
-            "size": 48456792,
-            "sha256": "62171aaf81eb141c4e12a252895d4c275e7d88c7450168951ecf8d22601dd197",
+            "name": "SyMorphe-1.1.390-licensed.apk",
+            "id": 914905305,
+            "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.390/SyMorphe-1.1.390-licensed.apk",
+            "size": 48456796,
+            "sha256": "686db6c57f93e85e2704f05f9ec5f786cec63c0d8d97dd8a462885f9eb359556",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7cee829c140e3ba32767e541e98d99a87214b80c7b3095692549131a2d6ebf02"
@@ -427326,18 +427332,18 @@
             "dexComplete": true,
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
-          "releaseTag": "symorphe-v1.1.388",
-          "version": "symorphe-v1.1.388",
-          "versionName": "1.1.388-no-license",
-          "versionCode": "29963494",
-          "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.388",
-          "publishedAt": "2026-12-20T23:43:24Z",
+          "releaseTag": "symorphe-v1.1.390",
+          "version": "symorphe-v1.1.390",
+          "versionName": "1.1.390-no-license",
+          "versionCode": "29964047",
+          "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.390",
+          "publishedAt": "2026-12-21T08:55:23Z",
           "apk": {
-            "name": "SyMorphe-1.1.388-no-license.apk",
-            "id": 913066214,
-            "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.388/SyMorphe-1.1.388-no-license.apk",
-            "size": 48457004,
-            "sha256": "b91949e43f3413c1930d22b1c32420294b271d78fac2591b0ee67880556f4076",
+            "name": "SyMorphe-1.1.390-no-license.apk",
+            "id": 914905306,
+            "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.390/SyMorphe-1.1.390-no-license.apk",
+            "size": 48456996,
+            "sha256": "ecd9e33fbb033ae03784ca8650a96c7025ef982c912018e8dc73141f0c3031d0",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7cee829c140e3ba32767e541e98d99a87214b80c7b3095692549131a2d6ebf02"
@@ -516778,7 +516784,7 @@
           "name": "tRUT",
           "shortDescription": "A small Android front-end that drives the **CVE-2026-98260** POSIX CPU-timer",
           "longDescription": "A small Android front-end that drives the **CVE-2026-98260** POSIX CPU-timer\n\nlocal privilege-escalation PoC on the **Realme GT6T**.\n\nThe exploit itself lives in the backend repository\n\n([`timerROOT_GT6T/timer`](https://github.com/boXken/timerROOT_GT6T/tree/main/timer));\n\nthis app is only the controller. It deploys the prebuilt exploit binary for your\n\nkernel, runs it through **Shizuku** (shell UID), and streams the output to an\n\ndeploys the matching exploit build automatically.\n\nlaunches the fake-cred + KernelSU late-load chain.\n\nfor the detached (`nohup`) run.\n\nThe signed release APK is committed to this repository:\n\n`6.1.157-android14-11-o-gfa18a61ca1b1`) support and switches to the\n\nquad-profile `gt6t_timer` binary (`gt6t-1200`, `gt6t-1310`, `gt6t-1320`,",
-          "changelog": "Signed release build of tRUT.\n\n- Package: `com.fsp.trut`\n- Version: `v1.3`\n- Min SDK: 29 / Target SDK: 35\n- Supported kernels: `6.1.141` (.1200) and `6.1.157` (.1310/.1320/COS17 17.0.1.200)\n\nSee the [README](https://github.com/boXken/tRUT#readme) for setup and usage.\n\n\n**Full Changelog**: https://github.com/boXken/tRUT/compare/v1.2...v1.3",
+          "changelog": "Signed release build of tRUT.\n\n- Package: `com.fsp.trut`\n- Version: `v1.4`\n- Min SDK: 29 / Target SDK: 35\n- Supported kernels: `6.1.141` (.1200) and `6.1.157` (.1310/.1320/COS17 17.0.1.200)\n\nSee the [README](https://github.com/boXken/tRUT#readme) for setup and usage.\n\n\n**Full Changelog**: https://github.com/boXken/tRUT/compare/v1.3...v1.4",
           "icon": "https://raw.githubusercontent.com/boXken/tRUT/3cf4818dc2db81608effa973875b93d2d3bc0228/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -516815,18 +516821,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.3",
-          "version": "1.3",
-          "versionName": "1.3",
-          "versionCode": "3",
-          "releaseUrl": "https://github.com/boXken/tRUT/releases/tag/v1.3",
-          "publishedAt": "2026-12-17T19:04:24Z",
+          "releaseTag": "v1.4",
+          "version": "1.4",
+          "versionName": "1.4",
+          "versionCode": "4",
+          "releaseUrl": "https://github.com/boXken/tRUT/releases/tag/v1.4",
+          "publishedAt": "2026-12-21T08:52:36Z",
           "apk": {
-            "name": "tRUT-v1.3.apk",
-            "id": 897347276,
-            "download": "https://github.com/boXken/tRUT/releases/download/v1.3/tRUT-v1.3.apk",
-            "size": 2013899,
-            "sha256": "7ce1d443faf873516ff77708541d53eb102490ce4e1adde9809cbd091e070416",
+            "name": "tRUT-v1.4.apk",
+            "id": 914896244,
+            "download": "https://github.com/boXken/tRUT/releases/download/v1.4/tRUT-v1.4.apk",
+            "size": 1997515,
+            "sha256": "16b823a93bd47020ba36c077261075c1dc1c73b9e2928aa31be8b0f4dd3553bb",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5630c622d87d77b04a9248ff1bfdb9810976b379decfe5bacfda66e0ef2bbfe3"
@@ -516844,7 +516850,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 13
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -576789,6 +576795,94 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2435,
+      "totalApps": 847,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 475,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 683,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 812,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 614,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T09:01:24.893242+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
