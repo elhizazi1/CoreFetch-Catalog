@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T02:46:27.466604+00:00",
+  "generatedAt": "2026-12-21T03:31:26.698677+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -53145,24 +53145,24 @@
       "name": "FTS Files (FTS File Manager)",
       "shortDescription": "面向开发者的 **Windows 11 Fluent 2 风格 Android 平板优先文件资源管理器**。基于原生 **Kotlin + Jetpack Compose + Android NDK C++20** 从零构建，还原 Win11 24H2 文件资源管理器的多标签、双栏与键鼠/触控交互体验，内建普通存储、`Shizuku`（UID 2000）、`",
       "longDescription": "面向开发者的 **Windows 11 Fluent 2 风格 Android 平板优先文件资源管理器**。基于原生 **Kotlin + Jetpack Compose + Android NDK C++20** 从零构建，还原 Win11 24H2 文件资源管理器的多标签、双栏与键鼠/触控交互体验，内建普通存储、`Shizuku`（UID 2000）、`libsu 6.0.0 RootService`（`uid=0`）以及 **SMB2/3、SFTP (SSH)、FTP / FTPS** 统一虚拟文件系统后端。\n\n实测设备：Xiaomi Pad `24018RPACC`（Android 16 / API 36，`arm64-v8a`，3048×2032，120Hz，KernelSU）。\n\nadb -s '' shell am start -W -n io.github.eltancex.ftsfilemanager/.MainActivity\n\n本项目采用 **[Apache License 2.0](LICENSE)** 开源协议发布。详见仓库根目录下的 [LICENSE](LICENSE) 文件。",
-      "changelog": "## FTS Files v1.6.0 — 触控板双指滚动修复（Issue #4）、Win11 预览窗格与列自定义、PDF 锚点缩放双页及音乐播放器增强\n\n### 核心更新\n\n1. **闭环 GitHub Issue #4 — 平板外设键盘触控板双指滚动兼容性根治**\n   - 新增 `PointerInputGuards` 指针守卫与 `trackpadUnpressedMouseScroll` 桥接，严格区分物理鼠标左键拖拽与 `buttonState == 0` / `CLASSIFICATION_TWO_FINGER_SWIPE` 触控板双指滚动，解决平板外设键盘触控板两指上滑/下滑列表无响应的问题；鼠标左键行拖拽与空白区矩形框选体验保持完整。\n2. **左右侧边栏宽度自由调节与持久化**\n   - 左右分隔线升级为 Win11 风格 `FluentPaneResizeSplitter`，支持 1:1 拖拽调节左侧目录栏、右侧详细信息栏与右侧预览窗格宽度、双击恢复默认宽度、窄屏窗口自适应保护与重启持久化。\n3. **Win11 风格右侧「预览窗格」（与「详细信息窗格」互斥切换）**\n   - 在命令栏「视图」下拉菜单、命令栏右侧快捷按钮以及 `Alt+P` / `Alt+Shift+P` / `Space` 快捷键中支持「详细信息窗格」与「预览窗格」互斥切换。\n   - 选中 PDF 文件后在右侧窗格直接呈现可连续垂直滚动的多页白纸实时预览（支持本地、Root/Shizuku 零拷贝 FD 与 SMB/SFTP 流式直读，150ms 防抖切换与零泄漏释放），同时覆盖图片大图、64 KiB 文本片段与音视频封面预览。\n4. **详细信息视图顶部列头自定义（Win11 表头菜单 +「其他…」列配置弹窗）**\n   - 右键点击表头、触控长按表头或点击表头最右侧 `···` 按钮呼出 Win11 列头菜单，支持「将列调整为合适的大小 (S)」、「将所有列调整为合适的大小 (A)」、常用列快速勾选与「其他 (M)...」完整配置弹窗。\n   - 支持 9 项零额外 I/O 字段（`名称（必选）`、`修改日期`、`类型`、`大小`、`权限`、`所有者`、`扩展名`、`符号链接目标`、`SELinux`）勾选显示、上移/下移重排、单列调宽、恢复默认与持久化；总宽超视口时表头与列表行同步水平滚动。\n5. **内置 PDF 阅读器升级（零漂移锚点缩放 + 35% 缩小下限 + 左右双页视图）**\n   - 缩小下限从 `1.0x` 下探至 **`0.35x`（35%–400%）**，缩小居中显示且降低显存占用。\n   - 新增纯数学零漂移锚点缩放引擎：**双指捏合**以双指中点为中心缩放并同步平移；**单击放大/缩小/适应宽度按钮、快捷键 `+/-`/`0` 与双击**以视口正中点为中心缩放；`Ctrl+滚轮` 以鼠标位置为中心缩放。\n   - 新增 **单页 / 左右双页** 页面视图切换（快捷键 `D`）与工具栏「封面单独」小开关（默认开启：第 1 页封面单独居中，2–3 / 4–5 左右对开；关闭则 1–2 / 3–4 直接对开）。\n6. **内置音乐播放器增强（ExoPlayer 纯音轨内核 + 视频仅播音频 + 混音 + 独立相对音量）**\n   - 底层迁移至项目已引入的 `androidx.media3:media3-exoplayer` 纯音轨内核（禁用视频轨与字幕轨，0 体积增量、更低功耗），接入 `VfsMediaDataSourceFactory` 支持 SMB / SFTP 2 GB+ 零拷贝流式直读，突破原 100 MiB 远程音频缓存限制。\n   - 支持以 **「仅播放音频」** 形式打开视频文件（打通「打开方式」弹窗、右键菜单、详细信息窗格与预览窗格），自动提取视频封面帧、展示 `视频音轨` 徽章并支持混合音视频目录队列续播与收起至迷你条。\n   - 新增持久化 **「允许与其他应用同时播放」** 混音开关与 **独立 `0%–100%` 相对音量控制条**（默认 `100%`，含静音键、`↑`/`↓`/`M` 快捷键并与系统 Ducking 乘算联动）。\n\n---\n\n### 安装包说明与 SHA-256 校验\n\n| 文件名 | 适用架构 | 大小 | SHA-256 |\n| --- | --- | --- | --- |\n| `app-arm64-v8a-release.apk` | 主流 64 位 ARM 安卓平板/手机（推荐） | `8.47 MB` | `a261e1417ce713dd26c3e082e26ecb710429cae7cda17d1ed073345e71c343a6` |\n| `app-x86_64-release.apk` | 64 位 x86 模拟器 / WSA / ChromeOS | `8.46 MB` | `7ee4acb06cd9c864016f118df5f77f08ee07c4177c740ea8aff8a3ca865b69f5` |\n| `app-universal-release.apk` | 通用多架构包 | `9.50 MB` | `ae5d7343024a0c80ce58611732c3cae443c884b85da2c1390ad6fa7063355b7c` |\n| `SHA256SUMS.txt` | 校验清单 | — | — |\n\n> 完整验收数据（`157 / 157` JVM 单元测试、`69 / 69` 真机仪器化全量回归、16 KB ELF `0x4000` 对齐校验、Xiaomi Pad 冷启动 `250 ms`）详见 [`docs/v1.6-release-acceptance.md`](https://github.com/EltanceX/FTS-Files/blob/v1.6.0/docs/v1.6-release-acceptance.md)。",
+      "changelog": "## FTS Files v1.7.0\n\n面向开发者的 **Windows 11 Fluent 2 风格 Android 平板优先文件资源管理器** `v1.7.0`（`versionCode = 170`）正式发布！\n\n### 核心更新亮点\n\n- **触控模式连续多选优化与「全部取消」按钮**\n  - 列表/紧凑视图左侧复选框列热区与大图标网格复选框支持单指滑动连续选择（附 56dp 视口边缘二次曲线自动滚屏与零抖动快照区间算法），完全不干扰内容区 120Hz 原生滚动与长按拖放；\n  - 选中态底部平滑显现零跳动悬浮 Fluent 2 多选操作条（**全选 / 反选 / 范围连选 / 填充区间 / 全部取消**），命令栏 `···` 溢出菜单同步补齐「全部取消」(`Esc`)。\n- **文件与文件夹创建桌面快捷方式**\n  - 支持在右键菜单与命令栏溢出菜单为任意文件或文件夹固定 Android 系统桌面快捷方式；\n  - 支持自定义名称、Fluent 2 `192×192` 自适应分类图标（图片可选真实缩略图）及 HyperOS 权限引导，点击后冷/热启动深链直达目录或按默认打开规则直达文件；严守 Ordinary-First 安全边界，绝不向桌面泄露特权 URI。\n- **内置音频播放器 MIDI 格式支持与可选 NDK `TinySoundFont` `.sf2` 音色库**\n  - 原生支持 `.mid` / `.midi` / `.rmi` / `.smf` 跨后端播放（本地、Root/Shizuku 零拷贝 FD、SMB/SFTP/FTP 内存流），配备纯 Kotlin SMF/RMID Tempo Map 解析器展示格式/轨数/BPM/曲名；\n  - 默认采用零体积 Android 系统 Sonivox GM 128 乐器波表，同时通过 NDK C++20 集成 MIT 协议 `TinySoundFont`（`tsf.h` + `tml.h`），支持在设置页、播放器内或右键 `.sf2` 文件自由指定本地 SoundFont 音色库，获得高保真音质、无变调 `0.5x–2.5x` 倍速与播放中实时热切换。\n- **内置压缩包管理器原生多列窗格与 ZIP 原子增删 / 校验**\n  - 升级为一等公民标签页 / 双栏分屏视图，提供 Bandizip 风格 6 列可排序可调宽表格（**名称 + 精准文件图标/加密徽章、压缩后大小、原始大小、类型、修改日期、压缩率**）、底部统计栏、包内虚拟面包屑、加密内联解锁条、一键「双栏对照」与点击/双击包内文件跨后端即时预览；\n  - 非分卷 `.zip` 支持暂存校验后原子添加/删除（出错/取消零损原包；7Z / TAR.* / APK / 分卷为只读保护），全格式支持无落盘流式完整性校验。\n- **文件夹 ↔ 压缩包双向拖放与 Bandizip 风格「压缩文件选项」弹窗**\n  - 拖入已打开压缩包窗格、归档标签页及列表/网格内 `.zip` 文件行时，弹出 Bandizip 风格 **「压缩文件选项」** 弹窗（`打开压缩文件(O)` / `新建压缩文件(N)` / `添加文件到当前压缩文件(A)` + `使用密码` / `显示密码` / `重新输入密码` / `AES-256 & ZipCrypto`）；\n  - 压缩包行触控长按 / 键鼠左键拖拽及多选「拖出解压 (N)」支持直接拖放到文件夹窗格、子目录行、侧栏导航树、面包屑或标签页，自动剥离当前虚拟子目录前缀定向解压。\n\n### 实机验收基准（Xiaomi Pad, Android 16 / API 36, 3048×2032, 120Hz）\n\n- **自动化测试**：**188 / 188** JVM 单元测试通过 + **79 / 79** 真机仪器化全量回归通过（`172.67s`）\n- **质量红线**：生产 Kotlin (Debug/Release) & C++20 `-Wall -Wextra -Werror` **0 警告**；`lintDebug` & `lintVitalRelease` **0 错误**；全部 `.so` `LOAD` 段严格 **`0x4000` (16 KB)** 对齐\n- **R8 Release 性能**：`arm64-v8a` APK **`8.69 MB`**，冷启动中位数 **`220 ms`**（3 次 `256 / 220 / 214 ms`），Dalvik Heap `6.7 MiB` / Native Heap `29.7 MiB`，`logcat` **`0` 崩溃**\n\n### APK 选型与 SHA-256 校验\n\n- **`app-arm64-v8a-release.apk`** (`8.69 MB`) — 推荐绝大多数 Android 平板与手机安装\n- **`app-x86_64-release.apk`** (`8.69 MB`) — 适用于 x86_64 模拟器 / WSA / Chromebook\n- **`app-universal-release.apk`** (`9.78 MB`) — 通用多 ABI 合包\n\n```text\n85b16cacdc9309d329a486d58c1469e2d1ed7f60b011510f6b7305e7747eb3bf  app-arm64-v8a-release.apk\neefa8b552c76c25b7964e438c1f7a1e630fa95c9daf14b8cf6392bec762dcf2f  app-x86_64-release.apk\nc22b0f02f8b95ff4311732fdebe348a3cb5476af34a53b2163720eb34d4c700f  app-universal-release.apk\n```\n\n完整验收报告见 [docs/v1.7-release-acceptance.md](https://github.com/EltanceX/FTS-Files/blob/main/docs/v1.7-release-acceptance.md)。",
       "package": "io.github.eltancex.ftsfilemanager",
       "repository": "EltanceX/FTS-Files",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.6.0",
-      "version": "1.6.0",
-      "versionName": "1.6.0",
-      "publishedAt": "2026-12-17T10:54:43Z",
-      "versionCode": "160",
-      "releaseUrl": "https://github.com/EltanceX/FTS-Files/releases/tag/v1.6.0",
+      "releaseTag": "v1.7.0",
+      "version": "1.7.0",
+      "versionName": "1.7.0",
+      "publishedAt": "2026-12-21T03:13:52Z",
+      "versionCode": "170",
+      "releaseUrl": "https://github.com/EltanceX/FTS-Files/releases/tag/v1.7.0",
       "embeddedIcon": "data:image/webp;base64,UklGRjAEAABXRUJQVlA4ICQEAAAQHACdASqAAIAAPj0ai0OiIaEYuLQkIAPEshfe5V7z28APCC6Txv8Sf3C/13I79y/mxx9P28vPlH+4fll/kPov+qv4gfIDzAP0P/p3UA8wH8H/qv+d/yHvZfoB7GPQA/XDrE/239gz9afSr/bf4T/2l/4H+q+Aj9Yv+hrOfif+0mB6ei9/p6FZa+RHQ9K2TLEHfgx6q5qEbNK+p20FkyOEEmgO1KR2TqbK1Ss32WKvgz3TFDwzzuUTa3cKZb0OyBrkWA2Nbo6Izzdq1JcAwlx1QQQq4Dqd/5BdzcFj50amUjQAxeEvpZFikAD+9PQ/NoOoExvox+8D1OUm/AWrqBXKR5/ulvC+WIpW39/4kP9BFpjl8b0NqJgZGWyxcJjGJQh4Cjl1sCNwDswD4Tuao+aVzJVEVcQeiah4iMvShPHMIoauZqueGtX/yJX5ErZLoGbV2kSmslktuxjOwu9QLTecMnJ0zO2UhiyFepTtQUbJ38HeSFkc/9p7/r7Tv4em64CjeWToxAnGudpj3v+DAhvBS+q60FiZD1M5Am2JwBHsvNUcG3eptbcw7JGRAW+UM9vq6MuNLBYn2IhG1A98pZQGZTiC5YTE8YST6x02nzH6nrBPy9eAZs14G0SeszVpzjGgc4xuThnWWzxeZjTeJnoXjKr93OYQu9IA1WzEonlC7sMav8XsIguzogU+FSqzts+4IKh1NxQlrm2BaVkKFXdd20kCBcDYppv7uvwxDS4AXpmnxJkV6Kww5CZ7IUa3JJFoDoMN8Khk2K/ZFvUzP/2HLGjHIv/yMaUaxeb8cbIpIIeiJI/kGY/TTJIWKS/nWjMM4ENQbmLeR+PcnHs0+evFvJIwRPa7C4mmuYyzY87Bzow3/91sP7/pysJb5n8DxwYT/hEQ72fA2G0BM7mptYf3e7GgjebMEGs6FN/LdAttNkwtk9PFMGZdkffS2++Yyawo6X4LrzBxyfjoyiygUjKAiQ8yg/aKBy04mTAOpmRGaXZ0e/VS46Ph35ffqezAyI3MqYnAz4uzp/ywKX66jINAjNTyYOm2Vrpmfvrkb4gjrQI+lpkOL/f7iVt44y6jTVpAPZPEYJlx5aKIRIEYt2pRviXv2OhN9z/0INrMnzS/SpXlpCjBlTlhBr4K/MaC9w0sx0bkyCOcYcCHboumz/A4DAyGYAi4y1pSeDV1tFwJJbtYR1yqtrFI9NyJQINtlO159JsTB+URTRuLrWUPphf1e/MHiOE/Wg98KGZ7Igk7M/j9qIbxyF8T/Gal/egbZy9wDMF0NSkkaKwQhd7AgB4BwgRTx2KiC2Z++iawX5LwhjTsDjyopYNc+GJC3vfOQNuxSHUtSbnofdEzrqJn95yBtthqfQCqrQba/evzld2vTkaLLvLVkJPNvU1MkYUvAAAAAAAA",
       "githubStars": 14,
       "apk": {
         "name": "app-arm64-v8a-release.apk",
-        "size": 8878071,
-        "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.6.0/app-arm64-v8a-release.apk",
+        "size": 9115435,
+        "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.7.0/app-arm64-v8a-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -53205,7 +53205,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 36,
-        "downloadCount": 32,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "965b46a17dd3ee2f696a01cfed544fd794b3a5e2b77d307b77fad219c21042a4"
@@ -53214,10 +53214,10 @@
       "variants": [
         {
           "name": "app-universal-release.apk",
-          "size": 9966054,
-          "versionCode": "160",
-          "versionName": "1.6.0",
-          "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.6.0/app-universal-release.apk",
+          "size": 10256994,
+          "versionCode": "170",
+          "versionName": "1.7.0",
+          "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.7.0/app-universal-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -53260,7 +53260,7 @@
           ],
           "minSdkVersion": 29,
           "targetSdkVersion": 36,
-          "downloadCount": 14,
+          "downloadCount": 1,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "965b46a17dd3ee2f696a01cfed544fd794b3a5e2b77d307b77fad219c21042a4"
@@ -53268,10 +53268,10 @@
         },
         {
           "name": "app-x86_64-release.apk",
-          "size": 8867985,
-          "versionCode": "160",
-          "versionName": "1.6.0",
-          "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.6.0/app-x86_64-release.apk",
+          "size": 9109773,
+          "versionCode": "170",
+          "versionName": "1.7.0",
+          "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.7.0/app-x86_64-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -53314,7 +53314,7 @@
           ],
           "minSdkVersion": 29,
           "targetSdkVersion": 36,
-          "downloadCount": 11,
+          "downloadCount": 1,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "965b46a17dd3ee2f696a01cfed544fd794b3a5e2b77d307b77fad219c21042a4"
