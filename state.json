@@ -444669,7 +444669,7 @@
           "name": "HelioLink",
           "shortDescription": "Eine schlanke Android-App für das **Amazfit Helio Strap** – ohne Zepp-Cloud, ohne Konto,",
           "longDescription": "Eine schlanke Android-App für das **Amazfit Helio Strap** – ohne Zepp-Cloud, ohne Konto,\n\nalle Daten bleiben auf dem Handy. Inspiriert von [Gadgetbridge](https://gadgetbridge.org),\n\naber ganz auf einen Strap ohne Display zugeschnitten.\n\nAndroid-Cloud-Sicherung ist ausgeschlossen, Sicherungen lassen sich mit Passwort verschlüsseln\n\n(PBKDF2 + AES-GCM, `core/BackupCrypto.kt`), die App lässt sich sperren. Die einzige Verbindung ins\n\nInternet ist die Update-Suche bei GitHub; sie lässt sich abschalten.\n\nHelioLink auch die HRV (Typ `0x49`, alle 1–2 Minuten, Tag und Nacht), SpO₂ im Schlaf (`0x26`), SDNN (`0x4E`,\n\n3–4 am Tag) und die nächtliche Atemaussetzer-Auswertung des Straps (`0x4A`, Zahl der Sauerstoff-Abfälle und\n\nBewertung; der Strap hebt nur etwa 6 Nächte auf).\n\nDas Protokollwissen stammt aus Gadgetbridge und der Strap-Protokollbeschreibung des Projekts Ridge.\n\nzeigt „Heute“ noch den Vortag, bis du aufgewacht bist (ein paar wache Minuten nach der Nacht, spätestens bis\n\n12 Uhr) – so steht dort nicht plötzlich überall 0. Abgerufene Daten bleiben auf dem Strap; „Verlauf neu laden“",
-          "changelog": "Neu in 1.0.53:\n\n- Einträge für den ganzen Tag, ohne Uhrzeit: Unter „Schnell eintragen“ bei „Wann“ auf „Ganzer Tag“ tippen (heute oder gestern), dann z. B. „Gekifft“ oder einen anderen Knopf.\n- Ein Tipp auf den Eintrag zeigt die Unterschiede: Puls in Ruhe und Stress an dem Tag, Schlaf-Score, Schlafdauer, Tiefschlaf, HRV und Puls in der Nacht danach – gegen deine üblichen Tage und, wenn es öfter vorkam, gegen den Schnitt aller Tage damit.\n- „Beginn schätzen“ sucht, ab wann dein Puls in Ruhe deutlich über deinem üblichen lag, zeigt es im Verlauf des Tages und übernimmt die Uhrzeit auf Wunsch. Bewegung zählt dabei nicht mit.\n- Tages-Einträge zählen auch bei der Auswertung im Schlaf-Tagebuch für die folgende Nacht.",
+          "changelog": "Neu in 1.0.54:\n\n- Wecker: „Mehrere Wecker hintereinander“ ersetzt „Länger wecken“. Nach deinem Wecker klingelt jede Minute noch einer, höchstens 2, 5 oder 10 – als echte Wecker des Straps statt der Such-Vibration, die offenbar schon nach einer Minute aufhörte.\n- Schluss ist, sobald du das Handy entsperrst, HelioLink öffnest, ein paar Schritte gehst oder in der Benachrichtigung auf „Aus“ tippst. Der schon wartende Wecker wird dann vom Strap gelöscht.\n- Auch Antippen am Strap soll alle beenden. Das muss die App erst lernen: Unter Wecker auf „Testen“ tippen, den ersten ausklingen lassen und beim zweiten den Strap antippen. Dann darf kein dritter kommen.\n- Dafür muss einer der 10 Weckerplätze frei sein. Ist das Handy nicht verbunden, weckt wie bisher nur dein eigener Wecker.\n- Wecker: Warst du schon vor dem Wecker auf den Beinen, zum Beispiel weil Smart Wake dich früher geweckt hat, kommen keine weiteren Wecker hinterher.\n- Neu: „Was wirkt bei mir“. Eine Seite zeigt für jeden Eintrag – Gekifft, Nikotin, Koffein, Alkohol, Sport … –, was an diesen Tagen und in den Nächten danach klar anders ist: Schlaf, HRV, Puls und Stress. Zu finden auf „Heute“ unter „Schnell eintragen“ und im Tab „Körper“.\n- Eintragen ohne die App zu öffnen: Die Dauer-Benachrichtigung hat jetzt einen Knopf „Nikotin“, mit „Rückgängig“ für 15 Sekunden. Dasselbe gibt es als Kachel für die Schnelleinstellungen. Welche Einträge das sind, stellst du unter Einstellungen → Benachrichtigungen ein.\n- HelioLink meldet sich, wenn vom Strap nichts mehr ankommt: nach 3 Stunden, abends schon nach einer, mit dem vermuteten Grund.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -444704,18 +444704,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "app-v1.0.53",
-          "version": "app-v1.0.53",
-          "versionName": "1.0.53",
-          "versionCode": "1000053",
-          "releaseUrl": "https://github.com/Waschbeken/Waschbeken1/releases/tag/app-v1.0.53",
-          "publishedAt": "2026-12-16T17:55:55Z",
+          "releaseTag": "app-v1.0.54",
+          "version": "app-v1.0.54",
+          "versionName": "1.0.54",
+          "versionCode": "1000054",
+          "releaseUrl": "https://github.com/Waschbeken/Waschbeken1/releases/tag/app-v1.0.54",
+          "publishedAt": "2026-12-21T23:23:46Z",
           "apk": {
-            "name": "heliolink-1.0.53.apk",
-            "id": 891715853,
-            "download": "https://github.com/Waschbeken/Waschbeken1/releases/download/app-v1.0.53/heliolink-1.0.53.apk",
-            "size": 2012305,
-            "sha256": "d39d1cb648ae838c689ce7b121600a3bc8bf14a7aa989da2aaa0cd1030b3b540",
+            "name": "heliolink-1.0.54.apk",
+            "id": 918422634,
+            "download": "https://github.com/Waschbeken/Waschbeken1/releases/download/app-v1.0.54/heliolink-1.0.54.apk",
+            "size": 2029357,
+            "sha256": "24460fb6215330a7aa809967bbceb7d01f438232073e1a59fe207e7cc545ffd4",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "71bbec58e297722089487d58e10257c9daeb0d61549a623b0d7e9d67bf85bf02"
@@ -444776,6 +444776,9 @@
                 "name": "android.permission.VIBRATE"
               },
               {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
                 "name": "de.waschbeken.heliolink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               },
               {
@@ -444784,7 +444787,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 5
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -581972,6 +581975,96 @@
       "results": {
         "not_indexed": 1,
         "updated": 2,
+        "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T23:31:30.883221+00:00",
+      "checked": 3,
+      "apiRequests": 5,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
+        "updated": 1,
         "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
