@@ -67541,7 +67541,7 @@
           "name": "akiHz",
           "shortDescription": "Switch Android display refresh rates with Shizuku and no root",
           "longDescription": "akiHz switches your display refresh rate from a Quick Settings tile. Root is not needed. The app uses Shizuku for the privileged access Android normally blocks.\n\nThe app reads the rates your display reports, so you pick from real values such as 60 Hz, 90 Hz, and 120 Hz. Choose which rates the tile cycles through, tap the tile, and the change applies right away. Long press the tile to open the app.\n\nFeatures:\n* One-tap refresh rate switching from Quick Settings\n* Automatic detection of supported refresh rates\n* Pick the rates the tile cycles through\n* Background service keeps the tile ready after the app closes\n* Settings keys for Xiaomi, Samsung, OnePlus, OPPO, vivo, realme, ASUS, Motorola, Sony, and Pixel\n* Manual OEM override and custom key profiles when detection fails\n* Live FPS overlay powered by SurfaceFlinger TimeStats\n* FPS pill controls for size, opacity, color, shape, corner radius, outline, and label\n* Daily, every three days, or weekly update checks on a stable or prerelease channel\n* Light, dark, and true black AMOLED themes\n\nFPS monitor:\nThe overlay shows the frames an app actually presents, not the screen refresh rate. A 120 Hz display can still run a game at 30 FPS. Start monitoring from Settings or from the FPS tile. Drag the pill to move it and tap it for options.\n\nRequirements:\n* Android 11 or newer\n* Shizuku installed, running, and authorized\n* A display that supports more than one refresh rate\n* Notification permission for background operation\n* Overlay permission for the FPS monitor\n\nakiHz is open source under the MIT license. It only changes display refresh rate settings.\n\nCompatibility:\nTested on a Xiaomi 12T running Android 15 with HyperOS 2. Other manufacturers use best-effort support because each vendor exposes different settings keys. If detection fails, try Settings > Advanced > OEM override.\n\nThis is a personal project. It is provided as is, with no support or guarantee of device compatibility.",
-          "changelog": "### Fixed\n\n- Fixed an infinite loading screen on startup when Shizuku is not installed, not running, or denied permission. The home screen now shows the exact Shizuku status with direct buttons to get or open Shizuku, check again, or use root.\n\n\n[Full changelog](https://github.com/anlaki-py/akihz/blob/v0.0.58/CHANGELOG.md)",
+          "changelog": "### Added\n\n- Show the app version next to the akiHz title on the Home screen.\n\n### Changed\n\n- Ask for notification permission only when enabling Keep alive notification, FPS Monitor, or automatic update checks instead of on first launch.\n- Disable Keep alive notification by default on fresh installs.\n\n\n[Full changelog](https://github.com/anlaki-py/akihz/blob/v0.0.59/CHANGELOG.md)",
           "icon": "https://raw.githubusercontent.com/anlaki-py/akihz/3874eb17e13aeb3d8e847b4eccde8afb2621e092/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -67560,10 +67560,10 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/anlaki-py/akihz/bd6c5a7e0e0792425490cac1b39b632587564a63/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/anlaki-py/akihz/bd6c5a7e0e0792425490cac1b39b632587564a63/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/anlaki-py/akihz/bd6c5a7e0e0792425490cac1b39b632587564a63/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/anlaki-py/akihz/bd6c5a7e0e0792425490cac1b39b632587564a63/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+            "https://raw.githubusercontent.com/anlaki-py/akihz/8273007a065fbe6bb5668e812a7910808cae95c9/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/anlaki-py/akihz/8273007a065fbe6bb5668e812a7910808cae95c9/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/anlaki-py/akihz/8273007a065fbe6bb5668e812a7910808cae95c9/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/anlaki-py/akihz/8273007a065fbe6bb5668e812a7910808cae95c9/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
           ],
           "package": "akihz.anlaki.dev",
           "repository": "anlaki-py/akihz",
@@ -67588,18 +67588,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRuoCAABXRUJQVlA4IN4CAAAwEwCdASqAAIAAPj0cjEQiIaEUCYSUIAPEs4BqRRNfz/rr/86/tyPMB0JN5P3pOcNoCHYjLeYO3NV4GgiVkG4YCRMFp/KwuuUH1ha3R0KpZhN1suos1LJmujkBBe0jGIS45u+L3BrNp3SFjooXIg7gsE1soFVok/HN2K4HCyeHR1OULP8Hsw+4VJItj0G9S8R6Q/24BqmWvJBn08xpC3fDEwAA/vyH48Dvh+j5WGEIgAACCchh0rjZnEA4aSf22Kzz3SfHBTXVFXJX25M3v7cQhxuhKAaUfOTwJ0sBAgMKDBDvaavj1PzDFL4618L/JyYgfVLIqCahGuxjTtlsavO3Fh25vdwPLxQshcewVUAp+Nsx7oUb+POZDLgQL8nsPxsJjnrcuoQpA1e/GyNx890cRhsEvPOqKgoJfvl4Na+et5+BDG896Id3HQSQu0R96nNeGgVV8uPyjMDExCIOs/9HS6/8M06fNN1G3o0qqxXUA+4viYezrWM9aRDMN8+QNyWX16mJCMDYwywjZdEeTGH62h8ZtU80cheKavHB8kbRK+0epKjzacMu9dQ6ZSMrXWesi4FsHVoYC9AU+QeD7ACImN0FoDO26ta4iuy+fVkKwuxJblXNornm+x5A2SiiACSWIi8ox2bOVeuFv+kcDRXwUIVLJqorPx0jYiWk4i3xeEYIF5tcve8vLx7mFwAVOU4VSw3uZYvbpdNxEFnb/3R9pktdtEYBv9ABXnzJG2fAciXVmrkU3FJtrQ3BEbs9H+jtDXmGr7nafDUSyNEu0AKVaOYoIC8CLhSwKrBYfm1zCmFtTWfiXpz3sZmAMSV8QbIt09MRA8kaH9Lwq2iN3Fw1M9JgnQ23Q/RDmZDtRVtmLceIKmEPMwm/0TiczYq7Fol/deU9z5228KEwHtX5dzl7YPB1/KZUIDk/jZlP2fIqWfj48npI4DYuKUu7fhn7Wf3BPrhckq4nD0oKsgAAAA==",
-          "releaseTag": "v0.0.58",
-          "version": "0.0.58",
-          "versionName": "0.0.58",
-          "versionCode": "93566578",
-          "releaseUrl": "https://github.com/anlaki-py/akihz/releases/tag/v0.0.58",
-          "publishedAt": "2026-12-18T22:49:49Z",
+          "releaseTag": "v0.0.59",
+          "version": "0.0.59",
+          "versionName": "0.0.59",
+          "versionCode": "93782802",
+          "releaseUrl": "https://github.com/anlaki-py/akihz/releases/tag/v0.0.59",
+          "publishedAt": "2026-12-21T10:54:15Z",
           "apk": {
-            "name": "akihz-v0.0.58-universal.apk",
-            "id": 903389103,
-            "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.58/akihz-v0.0.58-universal.apk",
-            "size": 3990084,
-            "sha256": "e6e055f32a2f1c95ae397eb011fd8f9fe469f0178d4ca1e4753c10e3e6f2814f",
+            "name": "akihz-v0.0.59-universal.apk",
+            "id": 915374839,
+            "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.59/akihz-v0.0.59-universal.apk",
+            "size": 3990172,
+            "sha256": "9f84caff07b254f1b29e4b4a90239f3cfeb465eb540e230448ad32a211ba580c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "dc4e2fb73678637f443600a76ce484b52f197a5c8448993e5f047da339795511"
@@ -67644,17 +67644,17 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 36,
-            "downloadCount": 178
+            "downloadCount": 0
           },
           "variants": [
             {
-              "name": "akihz-v0.0.58-arm64-v8a.apk",
-              "id": 903389105,
-              "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.58/akihz-v0.0.58-arm64-v8a.apk",
-              "size": 3940523,
-              "sha256": "f2892bd03bb64c30ee5e0d2613bbe4add055325380c70ee51b7093ac773a47f2",
-              "versionCode": "93566578",
-              "versionName": "0.0.58",
+              "name": "akihz-v0.0.59-arm64-v8a.apk",
+              "id": 915374825,
+              "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.59/akihz-v0.0.59-arm64-v8a.apk",
+              "size": 3940611,
+              "sha256": "b7da726cda935b95dd1fd1f06aeb34769cfdc41014e0c7f5c45d191b6661b822",
+              "versionCode": "93782802",
+              "versionName": "0.0.59",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "dc4e2fb73678637f443600a76ce484b52f197a5c8448993e5f047da339795511"
@@ -67699,16 +67699,16 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 36,
-              "downloadCount": 583
+              "downloadCount": 0
             },
             {
-              "name": "akihz-v0.0.58-armeabi-v7a.apk",
-              "id": 903389106,
-              "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.58/akihz-v0.0.58-armeabi-v7a.apk",
-              "size": 3937797,
-              "sha256": "7d97234008015aaee3ab82ea27329a49f1edbb032da5bbb0e34867278d602037",
-              "versionCode": "93566578",
-              "versionName": "0.0.58",
+              "name": "akihz-v0.0.59-armeabi-v7a.apk",
+              "id": 915374828,
+              "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.59/akihz-v0.0.59-armeabi-v7a.apk",
+              "size": 3937885,
+              "sha256": "53e07c513037514902a9fbd806feb93bcb751c6efaffec635572e8e145920789",
+              "versionCode": "93782802",
+              "versionName": "0.0.59",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "dc4e2fb73678637f443600a76ce484b52f197a5c8448993e5f047da339795511"
@@ -67753,16 +67753,16 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 36,
-              "downloadCount": 33
+              "downloadCount": 0
             },
             {
-              "name": "akihz-v0.0.58-x86.apk",
-              "id": 903389109,
-              "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.58/akihz-v0.0.58-x86.apk",
-              "size": 3938877,
-              "sha256": "4c0a3b6325e9910cf1e5ecb7a30c96be2bb20ab152dd4668473804f4e14cb114",
-              "versionCode": "93566578",
-              "versionName": "0.0.58",
+              "name": "akihz-v0.0.59-x86.apk",
+              "id": 915374827,
+              "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.59/akihz-v0.0.59-x86.apk",
+              "size": 3938965,
+              "sha256": "9cf3e4b4f2a53e98c591adcc2b1791c9929ba70eb5cfbbb6fd1161e0b9100d65",
+              "versionCode": "93782802",
+              "versionName": "0.0.59",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "dc4e2fb73678637f443600a76ce484b52f197a5c8448993e5f047da339795511"
@@ -67807,16 +67807,16 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 36,
-              "downloadCount": 12
+              "downloadCount": 0
             },
             {
-              "name": "akihz-v0.0.58-x86_64.apk",
-              "id": 903389113,
-              "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.58/akihz-v0.0.58-x86_64.apk",
-              "size": 3940672,
-              "sha256": "e460547ef772121c4873cd3481b372ef76dd1dde1e28014e01fea1e14789952f",
-              "versionCode": "93566578",
-              "versionName": "0.0.58",
+              "name": "akihz-v0.0.59-x86_64.apk",
+              "id": 915374832,
+              "download": "https://github.com/anlaki-py/akihz/releases/download/v0.0.59/akihz-v0.0.59-x86_64.apk",
+              "size": 3940760,
+              "sha256": "14c490f3b5f0f4e85432d3c7bfb481dd680e79e1f121393999ca070348e7ca5e",
+              "versionCode": "93782802",
+              "versionName": "0.0.59",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "dc4e2fb73678637f443600a76ce484b52f197a5c8448993e5f047da339795511"
@@ -67861,7 +67861,7 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 36,
-              "downloadCount": 14
+              "downloadCount": 0
             }
           ],
           "publisherMetadataMatched": false
@@ -578516,6 +578516,95 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T11:01:22.953178+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
