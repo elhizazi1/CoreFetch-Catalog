@@ -402734,7 +402734,7 @@
           "name": "BetterSuspend",
           "shortDescription": "Lets an AYN Thor sleep properly with the lid closed, without Android killing the game you left open.",
           "longDescription": "Lets an AYN Thor sleep properly with the lid closed, without Android killing the game you left open.\n\n1. Download the APK from the [latest release](https://github.com/acrylicus/BetterSuspend/releases/latest) and install it, or add BetterSuspend to [Obtainium](https://github.com/ImranR98/Obtainium):\n\n2. Open it, tick **I understand…**, then pick **Use recommended settings** (or set it up yourself).\n\n3. Leave your game on the top screen and close the lid.\n\nNo rooting needed: it uses the Thor's built-in root service (the one behind Settings > Advanced > Run script as Root). That service is blocked while **Force SELinux** is on, so if the app says it has no root access, turn Force SELinux off. The app's Home screen says why it can't get root. [Shizuku](https://github.com/RikkaApps/Shizuku) works too (Settings > Root access in the app).\n\nSwitch it off in the app before uninstalling; that puts everything back to stock.\n\nA few seconds after the screen turns off, it puts the Thor into deep Doze (AYN ships with Doze turned off), and ends it when the lid opens. It also blocks the two things that kill a suspended game in deep Doze on the Thor: Qualcomm's idle-time app recompile and Doze maintenance windows. It adds itself to AYN Game Assistant's whitelist, so the assistant's app cleaning doesn't stop it.\n\n`./gradlew assembleRelease` with JDK 17 and the Android SDK (platform 34).",
-          "changelog": "- **Update prompt:** when there's a new version, BetterSuspend shows what's new in every version since yours, so you can tell whether it's worth it. Update downloads it, checks it and hands it to Android's installer; Later asks again in a day; Skip this version waits for the next one. Settings › What's new shows it any time.\n- **Obtainium:** add BetterSuspend with the link in the README. If Obtainium installed it, BetterSuspend leaves update notices to Obtainium instead of prompting as well. Both install the same signed APK, so you can switch between them.\n- Each release now carries only its own APK, so Obtainium installs it without asking which one. The previous version, 0.3.0, has its own release.\n- The full-charge standby estimate on Home fits on the bottom screen.\n\nInstall over your current version: settings and history are kept.\n\nSHA-256:\n- BetterSuspend-1.0.6.apk: `38f4c92c978b6842677cc779ad34a41e74af849c298c5df55ea7cebed0940068`",
+          "changelog": "- **Says what kept it awake:** if something stops the Thor from really sleeping, the morning notification, Stats and the log name it, for example \"Kept awake by Azahar (sound)\". An app that keeps its sound running while paused keeps the CPU awake all night, and deep sleep can't stop that (Azahar before 2128.0 does this).\n- **Charger in or out while asleep:** the sleep is split at that moment, so only the plugged-in part shows as charging. Unplug and the while-asleep settings that were skipped for charging (Wi-Fi, Bluetooth, Battery Saver and so on) switch off then, instead of staying on all night.\n- **Safer low-battery power-off:** it only acts when the battery drops to your limit during the sleep, never in the first 5 minutes after switching on, and it checks for a charger again just before powering off. Before, it could turn the Thor off seconds after you switched it on at a low level, even as you plugged it in.\n- With \"Hold Play services\" on, a low-battery power-off could leave Play services held after the restart, so notifications arrived late. Fixed.\n- If AYN's \"Clean process when standby\" is on, the game you left on screen is kept out of it, and the morning notification says if an app on screen was closed while asleep, and why.\n\nInstall over your current version: settings and history are kept.\n\nSHA-256:\n- BetterSuspend-1.0.7.apk: `ef5600195d4a9a8272758ce467a42de306d368c2612994d2574f037cb79a8f75`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -402768,18 +402768,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.0.6",
-          "version": "1.0.6",
-          "versionName": "1.0.6",
-          "versionCode": "11",
-          "releaseUrl": "https://github.com/acrylicus/BetterSuspend/releases/tag/v1.0.6",
-          "publishedAt": "2026-12-02T15:56:25Z",
+          "releaseTag": "v1.0.7",
+          "version": "1.0.7",
+          "versionName": "1.0.7",
+          "versionCode": "12",
+          "releaseUrl": "https://github.com/acrylicus/BetterSuspend/releases/tag/v1.0.7",
+          "publishedAt": "2026-12-21T11:40:42Z",
           "apk": {
-            "name": "BetterSuspend-1.0.6.apk",
-            "id": 822963303,
-            "download": "https://github.com/acrylicus/BetterSuspend/releases/download/v1.0.6/BetterSuspend-1.0.6.apk",
-            "size": 39626842,
-            "sha256": "38f4c92c978b6842677cc779ad34a41e74af849c298c5df55ea7cebed0940068",
+            "name": "BetterSuspend-1.0.7.apk",
+            "id": 915563056,
+            "download": "https://github.com/acrylicus/BetterSuspend/releases/download/v1.0.7/BetterSuspend-1.0.7.apk",
+            "size": 39662422,
+            "sha256": "ef5600195d4a9a8272758ce467a42de306d368c2612994d2574f037cb79a8f75",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "c539c4778339b3055a6092c2eebc579a398b730fb116495ce83c72079684df8f"
@@ -402818,7 +402818,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 33,
-            "downloadCount": 488
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -578687,6 +578687,94 @@
     },
     {
       "at": "2026-12-21T11:31:24.661865+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T11:46:17.370555+00:00",
       "checked": 1,
       "apiRequests": 2,
       "newRepositories": 0,
