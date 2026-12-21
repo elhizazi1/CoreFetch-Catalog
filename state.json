@@ -500821,8 +500821,8 @@
         {
           "name": "convbased-app",
           "shortDescription": "The app streams microphone audio to [Convbased](https://weights.chat/) over WebRTC for conversion. **All apps using a supported recording source receive the converted audio.** Cell",
-          "longDescription": "The app streams microphone audio to [Convbased](https://weights.chat/) over WebRTC for conversion. **All apps using a supported recording source receive the converted audio.** Cellular calls and Bluetooth microphones are unsupported.\n\n1. Start [Shizuku](https://shizuku.rikka.app/download/) and authorize Convbased App, or grant the app root access.\n\n2. Create an [API key](https://weights.chat/app/open-center) with the `realtime` scope. Paste it into the app and tap **选择** to pick a voice.\n\n3. Tap **开始变声** (Start). The service notification can appear while the app is still connecting. Wait for **变声中** in the app before recording a voice note.\n\n4. Tap **停止** (Stop) in the app or notification to restore the normal microphone.\n\nPitch, formant and auto-tune changes apply live. Switching voices reconnects the stream. During conversion, the app checks the [web console](https://weights.chat/app/open-center) every 20 seconds for changes to the same key. If streaming is disabled, turn on **实时服务** in the console.\n\nTurn on **降噪** (Noise suppression) to reduce background noise. RNNoise processes your mic audio before the app streams it. This adds 20 ms of latency.\n\nTurn on **监听** (Monitor) to hear the same converted voice other apps receive. Your phone plays it at media volume. Wear headphones so the mic doesn't pick up the voice from the speaker.\n\nStart the virtual microphone with adb\n\nWithout Shizuku or root, open the app and run this command on a connected computer. Repeat it after the app process exits.\n\nadb shell 'pkg=chat.weights.mic\n\napk=$(pm path \"$pkg\" | cut -d: -f2)",
-          "changelog": "Convbased Microphone is now Convbased App.\r\n- Turn on **降噪** (Noise suppression) to reduce background noise with RNNoise before streaming. This adds 20 ms of latency.\r\n- Turn on **监听** (Monitor) to hear the same converted voice other apps receive. Your phone plays it at media volume. The app asks you to wear headphones to prevent feedback between the speaker and microphone.\r\n- Both new switches are off by default.\r\n- On WeChat speakerphone calls, the other person now hears your converted voice instead of your original voice.\r\n- The microphone service starts before the cloud connection is ready. The notification now says the service is running and tells you to open the app to check whether conversion is active.\r\n- Install **Convbased-App-arm64.apk** on Android 10 or later. It installs over v0.1.0 with the same package name and signing key and a higher version code.\r\n- [Setup guide](https://github.com/Convbased/convbased-app/blob/v0.2.0/README.md#try-a-voice)",
+          "longDescription": "The app streams microphone audio to [Convbased](https://weights.chat/) over WebRTC for conversion. **All apps using a supported recording source receive the converted audio.** Cellular calls and Bluetooth microphones are unsupported.\n\n1. Start [Shizuku](https://shizuku.rikka.app/download/) and authorize Convbased App, or grant the app root access.\n\n2. Create an [API key](https://weights.chat/app/open-center) with the `realtime` scope. Paste it into the app and tap **选择** to pick a voice.\n\n3. Tap **开始变声** (Start). The service notification can appear while the app is still connecting. If the network drops, the app reconnects automatically. Wait for **变声中** before you start or resume recording.\n\n4. Tap **停止** (Stop) in the app or notification to restore the normal microphone.\n\nPitch, formant and auto-tune changes apply live. Switching voices reconnects the stream. During conversion, the app checks the [web console](https://weights.chat/app/open-center) every 20 seconds for changes to the same key. If streaming is disabled, turn on **实时服务** in the console.\n\nTurn on **降噪** (Noise suppression) to reduce background noise. RNNoise processes your mic audio before the app streams it. This adds 20 ms of latency.\n\nTurn on **监听** (Monitor) to hear the same converted voice other apps receive. Your phone plays it at media volume. Wear headphones so the mic doesn't pick up the voice from the speaker.\n\nStart the virtual microphone with adb\n\nWithout Shizuku or root, open the app and run this command on a connected computer. Repeat it after the app process exits.\n\nadb shell 'pkg=chat.weights.mic\n\napk=$(pm path \"$pkg\" | cut -d: -f2)",
+          "changelog": "- Brief network interruptions no longer restart the voice session immediately. If the connection fails, the app retries as soon as a new network becomes available.\r\n- The app shows **变声中** only when the audio connection and voice model are both ready. Wait for it to reappear before you resume recording.\r\n- The virtual microphone no longer waits for buffer space when no app is recording.\r\n- R8 removes unused code and resources from the APK.\r\n\r\nInstall **Convbased-App-arm64.apk** on Android 10 or later. [Setup guide](https://github.com/convbased/convbased-app/blob/v0.2.1/README.md#try-a-voice)",
           "icon": "https://raw.githubusercontent.com/Convbased/convbased-app/dcdda549b458d2abd11199d0de43820f70f4ebf6/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -500856,18 +500856,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.2.0",
-          "version": "0.2.0",
-          "versionName": "0.2.0",
-          "versionCode": "7",
-          "releaseUrl": "https://github.com/Convbased/convbased-app/releases/tag/v0.2.0",
-          "publishedAt": "2026-12-15T08:55:19Z",
+          "releaseTag": "v0.2.1",
+          "version": "0.2.1",
+          "versionName": "0.2.1",
+          "versionCode": "2001",
+          "releaseUrl": "https://github.com/convbased/convbased-app/releases/tag/v0.2.1",
+          "publishedAt": "2026-12-21T06:26:28Z",
           "apk": {
             "name": "Convbased-App-arm64.apk",
-            "id": 884217266,
-            "download": "https://github.com/Convbased/convbased-app/releases/download/v0.2.0/Convbased-App-arm64.apk",
-            "size": 41756807,
-            "sha256": "f0400158e4fc92567b8e14ee8f825a1b1a07fc567dc81647997afc276583d70c",
+            "id": 914379930,
+            "download": "https://github.com/convbased/convbased-app/releases/download/v0.2.1/Convbased-App-arm64.apk",
+            "size": 20373371,
+            "sha256": "2ff7137ad48ccf372a7caa2cbf07d6664dca546a3f82faf13017625a0da327fc",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "23ecc84d9d597a95137cba737ea4e45b4e81e5d702c3db54911f027b7a2e3bf5"
@@ -500897,7 +500897,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 34,
-            "downloadCount": 107
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -576430,6 +576430,94 @@
       "newApps": 0,
       "results": {
         "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2435,
+      "totalApps": 847,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 475,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 683,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 812,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 614,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T06:46:30.825156+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
