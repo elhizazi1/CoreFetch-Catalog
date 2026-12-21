@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T19:16:28.495761+00:00",
+  "generatedAt": "2026-12-21T19:31:28.318451+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -52116,24 +52116,24 @@
       "name": "BetterSuspend",
       "shortDescription": "Lets an AYN Thor sleep properly with the lid closed, without Android killing the game you left open.",
       "longDescription": "Lets an AYN Thor sleep properly with the lid closed, without Android killing the game you left open.\n\n1. Download the APK from the [latest release](https://github.com/acrylicus/BetterSuspend/releases/latest) and install it, or add BetterSuspend to [Obtainium](https://github.com/ImranR98/Obtainium):\n\n2. Open it, tick **I understand…**, then pick **Use recommended settings** (or set it up yourself).\n\n3. Leave your game on the top screen and close the lid.\n\nNo rooting needed: it uses the Thor's built-in root service (the one behind Settings > Advanced > Run script as Root). That service is blocked while **Force SELinux** is on, so if the app says it has no root access, turn Force SELinux off. The app's Home screen says why it can't get root. [Shizuku](https://github.com/RikkaApps/Shizuku) works too (Settings > Root access in the app).\n\nSwitch it off in the app before uninstalling; that puts everything back to stock.\n\nA few seconds after the screen turns off, it puts the Thor into deep Doze (AYN ships with Doze turned off), and ends it when the lid opens. It also blocks the two things that kill a suspended game in deep Doze on the Thor: Qualcomm's idle-time app recompile and Doze maintenance windows. It adds itself to AYN Game Assistant's whitelist, so the assistant's app cleaning doesn't stop it.\n\n`./gradlew assembleRelease` with JDK 17 and the Android SDK (platform 34).",
-      "changelog": "- **Says what kept it awake:** if something stops the Thor from really sleeping, the morning notification, Stats and the log name it, for example \"Kept awake by Azahar (sound)\". An app that keeps its sound running while paused keeps the CPU awake all night, and deep sleep can't stop that (Azahar before 2128.0 does this).\n- **Charger in or out while asleep:** the sleep is split at that moment, so only the plugged-in part shows as charging. Unplug and the while-asleep settings that were skipped for charging (Wi-Fi, Bluetooth, Battery Saver and so on) switch off then, instead of staying on all night.\n- **Safer low-battery power-off:** it only acts when the battery drops to your limit during the sleep, never in the first 5 minutes after switching on, and it checks for a charger again just before powering off. Before, it could turn the Thor off seconds after you switched it on at a low level, even as you plugged it in.\n- With \"Hold Play services\" on, a low-battery power-off could leave Play services held after the restart, so notifications arrived late. Fixed.\n- If AYN's \"Clean process when standby\" is on, the game you left on screen is kept out of it, and the morning notification says if an app on screen was closed while asleep, and why.\n\nInstall over your current version: settings and history are kept.\n\nSHA-256:\n- BetterSuspend-1.0.7.apk: `ef5600195d4a9a8272758ce467a42de306d368c2612994d2574f037cb79a8f75`",
+      "changelog": "- **Warns when the Thor can't sleep:** a notification with a sound when an app has kept the Thor awake for 5 minutes with the screen off, or when the battery goes faster than 2 % an hour while asleep. You find out then, not in the morning. On by default (Sleep › Safety), and not while charging.\n- **Can close the app that keeps it awake** (optional, off by default): after 30 minutes, 1 hour or 2 hours. A game that leaves its sound running stops the Thor sleeping all night; closing it loses anything unsaved. Never closed: apps playing media, apps you keep running, apps that came with the Thor, and anything while charging.\n- **Keeps going back to deep sleep after movement:** in a bag, the Thor leaves deep sleep each time it's moved. After five times BetterSuspend used to give up until you opened the lid. Now it keeps trying: after 5, 10 and 20 minutes, then every 30.\n- **Carries on if it's restarted mid-sleep:** after an update, a crash or Android closing it, BetterSuspend picks the same sleep back up. Stats shows one sleep, and Wi-Fi and the rest are still put back on wake.\n- **Checks on a long sleep:** after about 30 minutes, and then every 2 hours, it makes sure deep sleep is still on and switches it back on if not. If root access wasn't ready when the lid closed, it tries again instead of skipping deep sleep for that sleep.\n- A root command that hangs can no longer freeze the app.\n- \"Hold Play services\": if Play services is ever found still held with nothing on record, it's released.\n- A copy you built yourself no longer offers official releases, which can't install over it.\n\nInstall over your current version: settings and history are kept.\n\nSHA-256:\n- BetterSuspend-1.0.8.apk: `c149f6b4924bcabec3564f81fdd2ce9fccc832bb9af814c1ee20ec52bd673977`",
       "package": "io.github.acrylicus.bettersuspend",
       "repository": "acrylicus/BetterSuspend",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.7",
-      "version": "1.0.7",
-      "versionName": "1.0.7",
-      "publishedAt": "2026-12-21T11:40:42Z",
-      "versionCode": "12",
-      "releaseUrl": "https://github.com/acrylicus/BetterSuspend/releases/tag/v1.0.7",
+      "releaseTag": "v1.0.8",
+      "version": "1.0.8",
+      "versionName": "1.0.8",
+      "publishedAt": "2026-12-21T19:15:24Z",
+      "versionCode": "13",
+      "releaseUrl": "https://github.com/acrylicus/BetterSuspend/releases/tag/v1.0.8",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 14,
       "apk": {
-        "name": "BetterSuspend-1.0.7.apk",
-        "size": 39662422,
-        "download": "https://github.com/acrylicus/BetterSuspend/releases/download/v1.0.7/BetterSuspend-1.0.7.apk",
+        "name": "BetterSuspend-1.0.8.apk",
+        "size": 39721694,
+        "download": "https://github.com/acrylicus/BetterSuspend/releases/download/v1.0.8/BetterSuspend-1.0.8.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -52168,7 +52168,7 @@
         ],
         "minSdkVersion": 33,
         "targetSdkVersion": 33,
-        "downloadCount": 0,
+        "downloadCount": 7,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "c539c4778339b3055a6092c2eebc579a398b730fb116495ce83c72079684df8f"
@@ -63679,26 +63679,26 @@
       "name": "nearclip",
       "shortDescription": "Free for Mac, Windows, Android and iPhone — no account, no server, end-to-end encrypted.",
       "longDescription": "Free for Mac, Windows, Android and iPhone — no account, no server, end-to-end encrypted.\n\nhttps://github.com/user-attachments/assets/d8bc854c-e50d-4059-b01a-d28369d9fb0b\n\n39 seconds · turn the sound on · Watch on the website\n\nFiles you copy in Finder or File Explorer paste on your other computer, formatting comes along, and pins and saved\n\nsnippets follow you to every device. Card numbers, API keys and private keys are hidden and deleted everywhere after\n\n10 minutes, App lock guards your history, and Copy text reads the words in any image on the device itself. Drag and\n\ndrop works in every history, iPhone gets a widget, a Control Center control and Shortcuts actions, Android a home-screen\n\nwidget, and the apps speak Japanese, Chinese, Spanish and German too. See the [1.4 release notes](docs/releases/1.4.0.md).\n\nNearclip keeps one clipboard — and one searchable history — across your Mac, Windows PC, Android phone, iPhone and iPad.\n\nMac and iPhone already share a clipboard, and so do some Windows PCs and Android phones. Nearclip connects **every\n\ndevice with every device**, whoever made it.\n\nOn your Wi-Fi the devices find each other and talk directly. Turn on **Remote connection** and they reach each other",
-      "changelog": "# Nearclip 1.4.1\n\n## 한국어\n\n- **Android: 수락을 기다리는 복사한 파일이 쌓이지 않아요.** 휴대폰은 컴퓨터에서 복사한 파일을 받기 전에 물어보는데, 받지 않은 묶음이 계속 쌓이다가 200개를 넘으면 그 뒤로 오는 파일을 모두 거절했어요. 이제 새로 복사한 묶음이 이전 대기 묶음을 대신하고, 보낸 컴퓨터에서도 함께 정리돼요.\n- **Android: 앱 잠금.** 공유 메뉴, 빠른 설정 타일, ‘클립보드 보내기’로 보내도 잠금 시간이 다시 시작되지 않아요. 화면 잠금을 없앤 뒤에도 앱 잠금을 끌 수 있어요.\n- **Windows: 앱 잠금을 끌 때도 Windows Hello를 확인해요.** 잠긴 상태에서 트레이의 설정으로 잠금을 풀 수 있던 문제를 막았어요.\n- **Windows: Mac에서 복사한 파일 이름.** `?`, `:`, `\"` 같은 문자가 든 이름도 Windows에서 쓸 수 있는 이름으로 바꿔 붙여넣어요. 한 파일이 실패해도 나머지는 그대로 붙여넣어요.\n\niPhone·iPad와 Mac 앱은 1.4.0 그대로예요. 이 릴리스의 IPA와 Mac zip은 1.4.0 빌드예요.\n\n## English\n\n- **Android: copied files waiting on the phone no longer pile up.** A phone asks before taking files copied on a computer. Batches nobody accepted used to pile up, and after 200 files every new file was declined. Now a newer copy replaces the older waiting one, and the sending computer closes it too.\n- **Android: App lock.** Sending from the share sheet, the Quick Settings tile or Send clipboard no longer restarts the lock timer, and App lock can be turned off after the screen lock was removed.\n- **Windows: turning App lock off asks for Windows Hello.** Settings in the tray could switch the lock off while history was locked.\n- **Windows: file names from a Mac.** Names with characters such as `?`, `:` or `\"` are made valid for Windows, and one file that cannot be written no longer stops the rest of the batch from pasting.\n\nThe iPhone, iPad and Mac apps stay at 1.4.0; the IPA and Mac zip in this release are the 1.4.0 builds.\n\n\n---\n\n**Mac zip** · Developer ID로 서명했지만 아직 공증 전이에요. 처음 열 때 macOS가 막으면 시스템 설정 › 개인정보 보호 및 보안에서 ‘그래도 열기’를 눌러주세요.\nThe Mac zip is signed with Developer ID but not notarized yet. If macOS blocks the first launch, choose Open Anyway in System Settings › Privacy & Security.",
+      "changelog": "# Nearclip 1.5\n\n## 한국어\n\n**Mac 사용자 안내**  이 릴리스의 Mac ZIP은 임시 서명된 1.5.0 테스트용 빌드입니다. Developer ID 서명과 Apple 공증을 받기 전이라 macOS에서 실행이 차단될 수 있습니다. 일반 설치에는 [Mac App Store](https://apps.apple.com/app/id6826568136?platform=mac)의 최신 승인 버전을 권장합니다.\n\n- 기기를 추가할 때 기존 연결을 유지합니다. 새 기기와 연결한 뒤 다른 컴퓨터가 목록에서 사라지거나 보안 키가 다르다고 나오던 문제를 고쳤습니다.\n- 따로 쓰던 두 그룹을 합칠 수 있습니다. 모든 기기를 1.5로 업데이트하고 연결한 뒤, 각 그룹에서 기기 한 대씩 골라 페어링하세요. 양쪽에서 기기 목록과 코드가 일치하는지 확인하고 승인하면 이후에 복사한 항목부터 공유됩니다. 이전 기록은 각 기기에 남습니다.\n- 기록을 지워도 다른 기기에서 고정한 항목은 유지됩니다. Mac과 Windows에서는 파일을 복사한 직후 이전 항목을 다시 복사할 때도 정상적으로 전송됩니다.\n\n## English\n\n**Mac download**  The Mac ZIP is an ad hoc signed 1.5.0 test build. It lacks a Developer ID signature and Apple notarization, so macOS may block it. For regular use, install the latest approved version from the [Mac App Store](https://apps.apple.com/app/id6826568136?platform=mac).\n\n- Adding a device keeps your existing connections. We fixed an issue that could make a paired computer disappear or show a security key mismatch.\n- Merge two groups by pairing one device from each. Update all devices to 1.5 and keep them connected. Check the device lists and matching code on both sides before approving. New copies reach the combined group. Earlier history stays on each device.\n- Clearing history preserves items pinned on another device. On Mac and Windows, copying the previous item again after copying files now sends it again.",
       "package": "studio.ivlis.nearclip",
       "repository": "ivLis-Studio/nearclip",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.4.1",
-      "version": "1.4.1",
-      "versionName": "1.4.1",
-      "publishedAt": "2026-12-10T20:26:19Z",
-      "versionCode": "9",
+      "releaseTag": "v1.5.0",
+      "version": "1.5.0",
+      "versionName": "1.5.0",
+      "publishedAt": "2026-12-21T19:14:36Z",
+      "versionCode": "10",
       "icon": "https://raw.githubusercontent.com/ivLis-Studio/nearclip/70069b51bec2f415685b22ee899455b9e744292f/apple/macOS/Assets.xcassets/AppIcon.appiconset/icon_128x128.png",
       "banner": "https://raw.githubusercontent.com/ivLis-Studio/nearclip/70069b51bec2f415685b22ee899455b9e744292f/docs/readme/banner-en-dark.png",
-      "releaseUrl": "https://github.com/ivLis-Studio/nearclip/releases/tag/v1.4.1",
+      "releaseUrl": "https://github.com/ivLis-Studio/nearclip/releases/tag/v1.5.0",
       "embeddedIcon": "data:image/webp;base64,UklGRloEAABXRUJQVlA4IE4EAACQGgCdASqAAIAAPj0cjUQiIaGUiVz0IAPEoA1aw1/CfkB0B/PPgzkm0Idff5LpTba3zAfsB+s3vb+jX0AP7N/cusv9ADy0f2Q+GP9w/SZ1Vfy1/T7RfOsDNbLgyZUsNF8jea7vlf6zGF+KiuBLYeVN8RdAAJXRhT3GmiPUIJp8PlNIlV9VhXcEjLgDX8b8KRaDtUu8WL2irQP3yPLgQwkloWcGFnzPHGQEHd39JYYeF5fv9e1GZN3G5VsTK9kDAA8jjQ2Ijf/+FIUgXze85QkAh1B6CXNITVwY5w+IYAD+7v+f//Jf/yX/8l/+S///1XZvpsKAADsQR8MChAc5dJ9twEV29p0CxIG+t0lNX+BzJm294py8tufsSxNCsjziAprYpg+EgV9I4swkKSe1IiMGCI+wavXuP/26Iio/Gv5qOwtXV2GiCfnHl9zcxMLxI3fH34H85wVeRFsQhJHjUjaUtoDDr4DzOGOBQJ+YhkVsMurQIwnAHq/ZZvXBJrILLGQTbdd+gNKe9eTibjA3k+juVGndNaezh5ol/HyX6W3v8qHiZv0wV9jwI8tg/zWsF8ufLPfu82kbzY8m4D00Ov3tnPHJqdi97x2dTJQr4XjHRyKusTk0mVEjc7wG/0jaUW+c8mSikiiAgHQvftS3ssz7dk9G2uDyK/G58KD0z+bYQhCg7grprHkWJluPbu1Z3B1lY16VtObhppCEj46JbSvWjH82q2uYkr/+vyewvTmSx9qzEhUeeyxR1Gi+H9s2v1qfonYRIeRf8Bt1QNR3fjtqIIDB5t8OrIhbEQzSfDOUEA2sunnKEtrKc7YMDoDaKxe/EI/GCY4u2cQEIdnjsCMelhTriPDg6/+v+CD+U2J/RRc2aPfncjvNOR99AR/AdxvCuNCNAtNSjEqYL2ZZhY49SCBQzed/MfqbrtDsVEd+M4+AB9swqm/byQFQWNSPJqlW0ur1w9Rbcf/nFzI5qRtcQV3hhDFpQYJv4V8X1ob3ilAvN4vfDlC1Vh0HL0ljGeEqqH8U8v4/4N3HySkMhmq3MamX6R5qMs3/x4ahxVm4Oa1A0OSgfkrnICEV1SF06a42X4Xdv1gDquYnPga78nwgoGxv8hKaLUCuQ+S8F6R6k5FuyXZxkOJc1v6q6TfOhHGGgiriozN4wxCQViaLmzBQSHJwmo4bEcN3X4cdPoYnEeDkDR84npSIzSTMTJis8SOKIqeYgZnosBT6NntiX05tTitYH2nv9zdgviZn1v5htHntcQ++b2gwUUe4tZ+0xXwTVxtpTQVuto7z3vesnWRpw6ybZ8HtTs1gRNnX9okmok3U+s03gpb2GkiQhmTyf2hfXv4xtNJ2TFO2Det2Tu/yfw4rd5hEAyNp4X0t3j6EhBsR3E+w8Lx2NTbXB1jcwew+IBpY/YqpNpefLN5RLirZSBP6Tg0/UfZfkS52eVRTp/5n5QtHowWAbgAAAAAA",
       "githubStars": 8,
       "apk": {
         "name": "Nearclip-Android.apk",
-        "size": 39956529,
-        "download": "https://github.com/ivLis-Studio/nearclip/releases/download/v1.4.1/Nearclip-Android.apk",
+        "size": 39968817,
+        "download": "https://github.com/ivLis-Studio/nearclip/releases/download/v1.5.0/Nearclip-Android.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -63749,7 +63749,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 22,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "87c78f5fc932e9e3ef24fa02360d4834131f3392f4fee9ee292dce653ec10bb5"
