@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T14:31:31.307376+00:00",
+  "generatedAt": "2026-12-21T14:46:31.459173+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -22392,24 +22392,24 @@
       "name": "Monitor Root",
       "shortDescription": "Source code is available under the [MIT license](LICENSE). Copyright (c) 2026 kevxngg.",
       "longDescription": "Source code is available under the [MIT license](LICENSE). Copyright (c) 2026 kevxngg.\n\nAll screenshots were taken on a real phone with root.\n\nGame mode and performance profiles\n\n1. Download the APK from the link above.\n\n2. Open it and, if Android asks, allow your browser or file manager to install unknown apps.\n\n3. Open Monitor and choose **Connect with root** (accept your root manager's prompt) or **Connect with Shizuku** (start Shizuku first and accept its permission).\n\n4. Future versions arrive with an in-app prompt and install with one tap.\n\nYes, with [Shizuku](https://shizuku.rikka.app/). Monitor reads processes, CPU, memory, network, storage, battery, temperatures and FPS, and can close apps. Anything that changes the system (power mode, CPU and GPU settings, process priority) and a few readings Android blocks (GPU usage and disk activity) still need root, and the app marks them **Root only**.\n\nYes. The app works the same while temporary root is active. Because that kind of root is lost when the phone restarts, you need to enable it again after every restart. Until it's active, the app can't read system data or install updates on its own.\n\nViewing information is safe. Ending system processes or services can restart the phone, so the app asks for confirmation first.\n\nSome processors don't have their own GPU sensor. In that case the app shows the processor temperature, which is on the same chip.\n\nOpen a report in [Issues](https://github.com/kevxngg/monitor-root/issues/new). In the app, under **Settings → About**, you can copy your device information to include it in the report.",
-      "changelog": "## Bugs found\n- Some apps turned off in Startup apps turned themselves back on after a while or after a restart. Reported by @Ozz_Val.\n\n## Fixes\n- Startup apps keeps them off: Monitor checks when the phone starts and every few minutes, and turns off again any app that turned itself back on. Each app shows how many times it did. You can switch this off in More → Keep turned off. Needs root.\n- Apps you had already turned off before this update are kept off too.\n- For apps that keep coming back, the new Hibernate option (hold an app or tap ⋮) stops the app and keeps it closed until you open it yourself. Needs root and Android 12 or newer.\n\n## Improvements\n- Startup apps is now a simple list: one switch per app, with its state and publisher. Idea by @Ozz_Val.\n- New Battery tab: overall battery use since the last full charge and how much each app used, split into on screen, background and CPU, plus the main parts of the phone (screen, CPU, mobile network, Wi‑Fi…). Hold an app to stop it or open its info. Needs root or Shizuku. Idea by @Ozz_Val.\n- Compact floating monitor: the battery is now a main item, with its level and a bar, like the other main items. It turns orange when the battery is low and red when it is almost empty, whatever color you chose for the monitor. Idea by @Ozz_Val.",
+      "changelog": "## Bugs found\n- In Processes, the Disk column always showed 0 MB/s, even for an app that was using the disk a lot. Reported by @Ozz_Val.\n- The Battery tab could not read battery use on Android 11 and older.\n\n## Fixes\n- Disk in Processes, Users and Details: small amounts are now shown in KB/s instead of being rounded down to 0.0 MB/s, so an app that is using the disk no longer looks idle.\n- When Android does not let Monitor read the disk use of each process (for example with Shizuku), the column shows \"—\" instead of a false 0.\n- The disk activity at the top of Processes now watches every storage chip of the phone, not only one of them.\n- Battery now works on Android 11 and older too. Android does not split an app's use into screen and background there, so that column stays empty.\n- Battery explains why it has nothing to show: no root or Shizuku, a format Monitor does not know yet, or no data yet since the last charge.\n- Battery no longer uses the command Android keeps for its own statistics reports, so it never takes a pending report away from the system.\n\n## Improvements\n- The bar and gamer floating monitors also turn the battery orange when it is low and red when it is almost empty, like the compact one.\n- New Check now button in the diagnostics report (Settings): Monitor tries every feature on your phone at that moment and says which ones work, which are not available on it and which fail, and why. The result is saved in the report, so you can send it if something goes wrong.\n- After an update, Monitor points out what is new: the screen goes grey, only the new option stays lit, and a short note explains it. Each note is shown once, and you can skip them.",
       "package": "com.kevxngg.monitorroot",
       "repository": "kevxngg/monitor-root",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "build-142",
-      "version": "build-142",
-      "versionName": "4.7",
-      "publishedAt": "2026-12-17T23:29:12Z",
-      "versionCode": "142",
-      "releaseUrl": "https://github.com/kevxngg/monitor-root/releases/tag/build-142",
+      "releaseTag": "build-149",
+      "version": "build-149",
+      "versionName": "4.7.1",
+      "publishedAt": "2026-12-21T14:38:36Z",
+      "versionCode": "149",
+      "releaseUrl": "https://github.com/kevxngg/monitor-root/releases/tag/build-149",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 32,
       "apk": {
         "name": "MonitorRoot.apk",
-        "size": 2244084,
-        "download": "https://github.com/kevxngg/monitor-root/releases/download/build-142/MonitorRoot.apk",
+        "size": 2268660,
+        "download": "https://github.com/kevxngg/monitor-root/releases/download/build-149/MonitorRoot.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -22453,7 +22453,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 261,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "58f9b49478236810274d270b9a580d45842d856136acb29742648b8e2c4a1631"
@@ -42830,27 +42830,27 @@
     },
     {
       "name": "workbuddy-agent-apk",
-      "shortDescription": "把 Go 网关、账号池面板与 Agent 内核塞进一个 APK",
-      "longDescription": "把 Go 网关、账号池面板与 Agent 内核塞进一个 APK\n\nOne APK that bundles an OpenAI-compatible Go gateway, a native account-pool panel and the DSH agent kernel.\n\nNo PC, no Docker, no server — install it, and the phone is the backend.\n\n内置 Go 网关 · 账号池调度 · OpenAI 兼容 SSE · 原生助手 · DSH 内核 · 虚拟屏 · Shizuku 特权通道 · 插件市场 · 崩溃取证\n\nsubgraph P[\"一台手机 · com.workbuddy2api.panel\"]\n\nUI[\"管理面板 Compose6 个一级 Tab + 6 个二级页\"]\n\nAG -->|\"/v1/chat/completions\"| GW\n\n│   ├─▶ 内置 Go 网关 libwb2api.so ── /panel/api/* · /v1/* ──▶ 上游账号池\n\n│   └─▶ 原生助手（SSE）── /v1/chat/completions ──▶ 内置 Go 网关\n\n├─ DSH 内核（独立 Node 进程 127.0.0.1:8300+）\n\n│   └─ WebView 承载完整控制台：会话 / 工具 / 终端 / 浏览器 / 16,288 文件内核树\n\n└─ 读屏 · 点击 · 输入 · 滚动 · 后台虚拟屏（不影响真机）",
-      "changelog": "# Workbuddy Agent 3.15.0\n\n## 更新\n\n- 修复日志、总览等页面的时间显示，统一按设备本地时区展示；到期时间显示「还有 X 天」。\n- 应用更名为 Workbuddy Agent，通知、无障碍服务、虚拟屏、提示词和文档名称同步更新。\n- 首次打开或更新后弹出官方渠道提示，融合开源免费防骗说明，提供 GitHub 仓库、GitHub 主页和 B 站入口。\n- B 站入口优先打开 B 站 App 的作者主页（小吖么小飞飞），未安装时回退浏览器。\n- 设置 → 外观新增「应用图标」，支持黑色/白色切换，更新后保留选择。\n- 版本 3.15.0 / versionCode 40。\n\n## 校验值\n\n```\n6C0C650E3CD9F4086B080EE7D2BC82573C8E03D6040606051AD67C8465DAF9C7  Workbuddy-Agent-3.15.0.apk\n448DCFE6AFBEF2FAA70D53CAD21E7FACE92745A3FED3D2DD42F6BE7DDC1E28FE  Workbuddy-Agent-3.15.0-debug.apk\n```",
+      "shortDescription": "把 WorkBuddy 账号反代成 OpenAI 兼容 API，给其他 Agent 用。",
+      "longDescription": "把 WorkBuddy 账号反代成 OpenAI 兼容 API，给其他 Agent 用。\n\nWorkBuddy 的账号和额度平时只能在官方客户端里用。这个 App 把账号池放在手机本地，再通过内置的 Go 网关反代成 OpenAI 兼容接口：\n\n1. 在 App 里登录或导入 WorkBuddy 账号，组成账号池。\n\n2. 网关提供 `/v1/models` 和 `/v1/chat/completions`，支持 SSE 流式输出。\n\n3. 其他支持 OpenAI 兼容接口的 Agent 或客户端，填上本机 Base URL 和 API Key 就能用。\n\n不需要电脑、Docker 或自己的服务器。账号、配置、日志和请求记录都留在手机上，网关默认只监听 `127.0.0.1`。\n\nApp 里还带了一个原生助手和一个 DSH 内核控制台，方便直接测试账号池和接口，也能用来做手机自动化。只想拿来做反代的话，可以不用它们。\n\n从 [Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest) 下载 `Workbuddy-Agent-*.apk`，同页有 `SHA256SUMS`。也可以直接：\n\nadb install -r Workbuddy-Agent-*.apk\n\n需要 Android 7.0+（API 24）。debug 包多用于看日志和调试。\n\n网关会随 App 自动启动。默认监听 `http://127.0.0.1:7863`，端口被占用时会顺延，实际端口以 App 显示为准。\n\n在支持 OpenAI 兼容接口的 Agent/客户端里，模型提供方选 OpenAI-Compatible 或自定义接口，填：",
+      "changelog": "# Workbuddy Agent 3.16.0\n\n发布日期：2026-12-21\n\n## 核心更新\n\n- **内置 Go 网关升级到 `yreidev/workbuddy2api-panel` v1.16.0**：从原 `linguo2625469` 1.13.0-panel + 本地 fork 基线直接同步，网关版本号现为 `1.16.0`；React 管理面板也已重新构建并嵌入网关二进制。\n- 上游 v1.10–v1.16 的后端能力随网关入包：账号测活与定时测活、按号代理与代理池、每号 RPM/TPM 限额、批量操作、账号分组与优先级（支持负数）、多平台上游（Trae 国内、Qoder、商汤小浣熊国内）、模型多路由候选池、渠道/分组级模型屏蔽、国际版个人号签到、官方客户端身份与请求头更新等。\n- **原生 Android 界面保持现有页面入口**；代理池、多平台账号、模型路由等新增能力主要位于升级后的网关/内嵌 Web 面板与 API，自定义配置仍可通过原生「服务器配置」编辑。\n\n## 兼容与修复\n\n- 账号凭证导出改接上游 v1.16 的 `POST /panel/api/accounts/export {\"uids\":[...]}`：单号导出仍写单个凭证对象，全量导出仍写可直接再导入的凭证数组；连接旧版远程网关时自动回落旧 GET 接口。\n- 保留本 fork 的 DSH 脱敏与取证：`Tokens prefixed with @` 路径引用说明段在 system / user / assistant / tool 所有角色均改写；拦截取证继续落到 `content-blocks/`；启动目录可写自检和启动补签到继续生效；模型目录错误页继续折叠为单行摘要。上游 v1.16 自带的通用 DSH/品牌净化与 `workspace root` 脱敏同时保留。\n- 网关改用 **Go 1.26.0** 构建；`libwb2api.so`（arm64-v8a / x86_64）强制 16 KB ELF 页对齐，APK 通过 16 KB `zipalign` 校验。\n- 上游 v1.16 行为变更：`socks5://` 由网关本地解析域名，`socks5h://` 才由代理解析；如使用旧代理配置请按需调整。\n\n## 验证\n\n- Android JVM 单测：**15 个测试类 / 103 项，全部通过**（含新增的 v1.16 导出协议、旧网关回落、空账号池导出用例）。\n- `lintDebug`：**0 error**（18 条既有 warning）；`assembleRelease` / `assembleDebug` 成功；APK v2 签名校验通过，签名证书与 3.15.0 相同，可直接覆盖安装。\n- 网关：`go test ./... -run '^$'` 全包编译通过；DSH 脱敏、HTML 错误折叠、取证落盘、启动补签到、版本一致性等定向回归通过；Windows 本机启动冒烟：`/readyz`、`/panel/api/overview`、`/panel/`、导出新路由均符合预期。\n- APK 内 `libwb2api.so` 的 SHA-256 与交叉编译产物一致；已内嵌上游 `LICENSE` 与 `NOTICE`。\n\n## 许可与署名\n\n本项目自研部分仍为 MIT；内置网关基于 [yreidev/workbuddy2api-panel](https://github.com/yreidev/workbuddy2api-panel) v1.16.0 并含本地修改，该部分按 **AGPL-3.0-only** 提供。许可见 `third_party/workbuddy2api-panel/` 与 APK 内 `assets/third_party/workbuddy2api-panel/`；修改后的对应网关源码已公开在 [Hy-ou/workbuddy2api-panel · sync/yreidev-v1.16.0](https://github.com/Hy-ou/workbuddy2api-panel/tree/sync/yreidev-v1.16.0)（提交 `ffad450`）。\n\n## 校验值\n\n```\n16CF7247D80BBFA43F62C95C345442BF2CAB06C85A5808DAA94E5D417BBBF36D  Workbuddy-Agent-3.16.0.apk\n2825357498C6ED15AE5B460A7ECAA31FDB44CB2FB365AAAE093C98675BD39FC5  Workbuddy-Agent-3.16.0-debug.apk\n```\n\n- `Workbuddy-Agent-3.16.0.apk`：122,620,219 字节（116.9 MiB）\n- `Workbuddy-Agent-3.16.0-debug.apk`：135,908,287 字节（129.6 MiB）",
       "package": "com.workbuddy2api.panel",
       "repository": "Hy-ou/workbuddy-agent-apk",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v3.15.0",
-      "version": "3.15.0",
-      "versionName": "3.15.0",
-      "publishedAt": "2026-12-15T12:47:04Z",
-      "versionCode": "40",
+      "releaseTag": "v3.16.0",
+      "version": "3.16.0",
+      "versionName": "3.16.0",
+      "publishedAt": "2026-12-21T14:40:33Z",
+      "versionCode": "41",
       "icon": "https://raw.githubusercontent.com/Hy-ou/workbuddy-agent-apk/07db7064d055dc68b46cced10886a6e6bd54e688/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "releaseUrl": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/tag/v3.15.0",
+      "releaseUrl": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/tag/v3.16.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 92,
       "apk": {
-        "name": "Workbuddy-Agent-3.15.0.apk",
-        "size": 107847512,
-        "download": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.15.0/Workbuddy-Agent-3.15.0.apk",
+        "name": "Workbuddy-Agent-3.16.0.apk",
+        "size": 122620219,
+        "download": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.16.0/Workbuddy-Agent-3.16.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -42893,7 +42893,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 35,
-        "downloadCount": 697,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "d5a91d1e0ebba91f1ed32a0e9dc83c5b347cf9403f1c9c00cbf17b3579e978ce"
