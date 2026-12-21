@@ -379367,8 +379367,8 @@
         {
           "name": "AIDE",
           "shortDescription": "在同一个工作区里读代码、看 Git 差异、运行项目，把构建产物交给系统安装器。需要助手时，可以把正在编辑的几行代码连同文件名和行号带进对话。",
-          "longDescription": "在同一个工作区里读代码、看 Git 差异、运行项目，把构建产物交给系统安装器。需要助手时，可以把正在编辑的几行代码连同文件名和行号带进对话。\n\n1. 在 Android 10 或更高版本安装 AIDE。首次引导中选择工作区目录；运行和安装应用时，再按提示启用所需权限。\n\n2. 点顶栏的项目名，新建项目、打开最近项目，或输入 GitHub 仓库地址。进入「工作区」，从文件树打开源码。切至 Git 面板即可查看工作区变更，点文件在编辑器中对照红绿 diff。\n\n3. 打开「发布」，在顶部选择项目使用的工具链。Android 工程可运行 Gradle 任务、查看日志和 APK，再签名、导出或请求安装。Node.js、Rust 等项目则按方案中列出的命令运行并取回声明的产物。\n\n编辑器、Git 面板和构建页都可以手动使用。第一次在手机上编译 Android 工程时，按开发环境引导配置 Termux、JDK 和 Android SDK，预留下载 Gradle Wrapper 与项目依赖的时间。[手机构建指南](docs/github-gradle.md)\n\n对话 → ＋选择要引用的源码，或运行项目操作发布 → 工具链选择方案，检查实际执行的命令\n\n选中代码后点「问助手」，在工作区半屏浮窗直接提问。文件和行号显示为可移除的附件。打开完整对话时，草稿、附件和执行状态会一同保留。输入 `/` 可以搜索同一组操作。\n\n每个项目保存自己的工具链选择，编辑器的构建按钮也使用该方案。自定义方案用 Scheme v1 声明引擎、命令参数和产物相对路径，可导入、导出并随仓库分享。在「AI 生成方案」中描述需求，例如「测试这个 Go 项目，把命令行程序编译为 cli」，即可预览并编辑草案。保存后点「运行方案」开始执行。[格式、示例与运行条件](docs/toolchain-scheme.md) · [JSON Schema](app/src/main/assets/toolchains/v1.schema.json)\n\n默认构建生成按需下载 Codex 的轻量 APK。项目使用 Gradle Wrapper 9.7.1、AGP 9.5.3、Android SDK 37.2 和 Build Tools 37.0.0，已在 JDK 25 下验证。设置 `ANDROID_HOME`，或在本地 `local.properties` 中指定 `sdk.dir`。\n\ngit clone https://github.com/ALKYH/AIDE.git\n\n./gradlew :app:assembleDebug :app:testDebugUnitTest\n\nadb install -r app/build/outputs/apk/debug/AIDE-debug.apk",
-          "changelog": "AIDE 2.0.0 将工作区、可选的编程助手和多工具链构建整合到同一个手机 IDE。打开项目后，可以直接编辑和提交，也可以让助手带着选中的源码继续工作。\n\n### 这次更新了什么\n\n- **发布页支持多工具链。** 顶部可切换 Android、MicroPython、Node.js、Rust / Cargo 和自定义 Scheme。可以导入、导出或让模型生成方案，预览命令与产物后再运行。\n- **Codex Rust 按需安装。** 默认 APK 内置 AIDE Native。ARM64 设备可在「设置 → 模型服务」选择 Codex，首次下载约 87.5 MiB。应用支持 GitHub 原链与镜像回退，校验通过后复用本地引擎。\n- **助手与编辑器共用上下文。** 从输入框「＋」引用文件和选区，或选中代码后点「问助手」。半屏与完整对话共享草稿，可查看本轮 diff；Codex 支持运行中补充、停止、会话分支与压缩。\n- **长日志阅读更稳定。** 在跟随最新消息时，工具卡出现会一次预留展示空间，后续日志在卡内滚动。完整对话和工作区半屏均已验证工具标题在输出与折叠时保持原位。\n\n### 安装与校验\n\n下载 **AIDE-v2.0.0-release.apk**，支持 Android 10 及以上。包名为 `com.alky.aide`，versionCode 为 `4`。使用官方 1.2.0 的设备可直接覆盖升级。文件校验值见同一发布下的 **SHA256SUMS.txt**。\n\n```text\nde82061369c251e98de48c4e92209489f957e189d58cc658f43dfdd469394de1  AIDE-v2.0.0-release.apk\n```\n\n本次验证通过 53 项单元测试、正式包签名与 16 KiB 对齐检查，并在 Android 17 模拟器从官方 1.2.0 升级，启动并操作了对话和构建界面。\n\n[项目说明与界面实拍](https://github.com/ALKYH/AIDE/blob/v2.0.0/README.md) · [工具链方案](https://github.com/ALKYH/AIDE/blob/v2.0.0/docs/toolchain-scheme.md) · [性能实测](https://github.com/ALKYH/AIDE/blob/v2.0.0/docs/ui-performance-audit.md)",
+          "longDescription": "在同一个工作区里读代码、看 Git 差异、运行项目，把构建产物交给系统安装器。需要助手时，可以把正在编辑的几行代码连同文件名和行号带进对话。\n\n从 Git 差异、代码选区到助手对话和 APK 构建，片中部分功能仍在开发中。\n\n1. 在 Android 10 或更高版本安装 AIDE。首次引导中选择工作区目录；运行和安装应用时，再按提示启用所需权限。\n\n2. 点顶栏的项目名，新建项目、打开最近项目，或输入 GitHub 仓库地址。进入「工作区」，从文件树打开源码。切至 Git 面板即可查看工作区变更，点文件在编辑器中对照红绿 diff。\n\n3. 打开「产出」，从左上角切换到「构建」，选择项目使用的工具链。Android 工程可运行 Gradle 任务、查看日志和 APK，再签名、导出或请求安装。Node.js、Rust 等项目则按方案中列出的命令运行并取回声明的产物。\n\n要先看界面，在「产出」左上角选择「预览」，按文件名或路径搜索 HTML 或 Android 布局 XML。也可以在编辑器的「工作区操作」中点「预览当前文件」。预览工具栏可刷新内容、收起底栏或进入全屏。按返回键退出全屏，从「预览操作」可以回到工作区编辑。\n\n在「工作区操作 → 分屏预览」或「产出 → 预览 → 预览操作 → 分屏编辑」中可以边写边看。拖动分隔条调整两边大小，暂停输入约 320 毫秒后刷新预览。分屏预览直接使用编辑缓冲区，保存仍按编辑器原有规则执行。XML 暂时不完整时保留上一帧并显示提示。\n\n编辑器、Git 面板和构建页都可以手动使用。第一次在手机上编译 Android 工程时，按开发环境引导配置 Termux、JDK 和 Android SDK，预留下载 Gradle Wrapper 与项目依赖的时间。[手机构建指南](docs/github-gradle.md)\n\n对话 → ＋选择要引用的源码，或运行项目操作产出 → 构建 → 工具链选择方案，检查实际执行的命令\n\n选中代码后点「问助手」，在工作区半屏浮窗直接提问。文件和行号显示为可移除的附件。打开完整对话时，草稿、附件和执行状态会一同保留。输入 `/` 可以搜索同一组操作。\n\n每个项目保存自己的工具链选择，编辑器的构建按钮也使用该方案。自定义方案用 Scheme v1 声明引擎、命令参数和产物相对路径，可导入、导出并随仓库分享。在「AI 生成方案」中描述需求，例如「测试这个 Go 项目，把命令行程序编译为 cli」，即可预览并编辑草案。保存后点「运行方案」开始执行。[格式、示例与运行条件](docs/toolchain-scheme.md) · [JSON Schema](app/src/main/assets/toolchains/v1.schema.json)\n\n默认构建生成按需下载 Codex 的 APK。构建机还需提供 Python 3.11+ 的 `python` 命令。首次构建将获取并校验 Termux 的 Bash 入口程序，缓存位于 Gradle 用户目录的 `aide-termux`。项目使用 Gradle Wrapper 9.7.1、AGP 9.5.3、Android SDK 37.2 和 Build Tools 37.0.0，已在 JDK 25 下验证。设置 `ANDROID_HOME`，或在本地 `local.properties` 中指定 `sdk.dir`。",
+          "changelog": "> [!WARNING]\n> **Android 签名调整**　本页 APK 已用与 v1.2.0、v2.0.0 相同的证书重新签发，应用代码、资源和版本号保持不变。先前下载的 v2.0.1 至 v2.2.0 若使用证书 `8e9f6a17…cbc36abd`，无法直接覆盖安装本次更新。请先导出并核对项目、配置、对话及重要文件。卸载会清除应用数据，设备密钥库中的密钥可能无法恢复。仍依赖旧密钥时请保留原安装。\n\n## iOS 2.2.0 · 首个 iPhone 开发预览\n\n- 支持本机文本编辑、代码选区引用、持久对话、模型直连和按次审批。iOS 26 使用原生 Liquid Glass。\n- 可连接个人开发主机查看 Git 差异、提交与同步，运行远程任务，或用独立令牌打开交互式 Bash 终端。\n- 下载 **AIDE-v2.2.0-ios-arm64-resign.ipa**，适用于 iOS 16+ 的 ARM64 真机。**安装前需使用自己的 Apple 开发签名与匹配的描述文件重签**。包内只有完整性签名，未附 Apple 分发授权。请在重签前核对 SHA-256。\n\n[安装与配置](https://github.com/ALKYH/AIDE/blob/port/ios-kmp/iosApp/README.md) · [远程服务](https://github.com/ALKYH/AIDE/blob/port/ios-kmp/remote/README.md) · [iOS 构建源码](https://github.com/ALKYH/AIDE/tree/509a41957276cb2b804ba63712794e2b171c687d) · [IPA 构建记录](https://github.com/ALKYH/AIDE/actions/runs/50805103627)\n\n## Android 2.2.0 · 工具审查与交互式对话\n\n- 右上角打开 Miuix 工具浮窗，默认展示当前工具的参数摘要、运行时间、状态和输出，可切换到终端命令。\n- 在「终端命令 → 管理环境」按需下载或从 ZIP 部署 Termux Bash 5.3.20。内置模式支持 ARM64、x86_64，在项目目录以 AIDE 权限执行手动命令。完整包管理、JDK 和 Gradle 构建仍使用独立 Termux。\n- 在「设置 → 工具安全审查」选择敏感操作审批、逐次审批或只读。可配置单项规则、敏感路径和命令限制，并查看审查记录。批准仅对本次操作有效。请核对命令内容，片段规则无法隔离脚本。\n- 主对话支持点选、自定义回答和跳过，任务清单按轮保存。运行中的工具卡保持固定高度，输出在卡片内滚动，点开可查看详情。\n- 手机操作收起为单图标，展开显示当前输出、输入、返回 AIDE 和语音。支持在已授权的任务内切换普通应用。新增本地普通话识别和模型管理。\n\n## 安装与校验\n\nAndroid 10 及以上使用 **AIDE-v2.2.0-release.apk**，versionCode 9。此 Release 的标签与 GitHub 自动生成的源码压缩包对应 Android 版，iOS 请使用上方单独标注的构建源码。\n\n**SHA256SUMS.txt** 列出 APK、IPA 和 Bash 源码包的校验值。[Bash 对应源码](https://github.com/ALKYH/AIDE/blob/v2.2.0/docs/termux-bash.md)仅供查阅和重建，无需安装。\n\nAndroid 签名证书 SHA-256 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -379404,23 +379404,32 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAQHwCdASqAAIAAPj0ejUQiIaGTyzS8IAPEsYBq2ws/gNiS7vyQHJ+PLScea+e54qH6X9YDzAeAB7mfQA/r/UAegB0mP92/6OEq9MvlLo9/qJgI+pX2r+V++zsB2rd0J9zjjZkHTB6F/+59VO9voAfxj+s/q96+/0P5nfyP/X+wP/H/3R6+RMH0o+AEjvXjQqvIIBwKcV/yv8D0JyLdOsNgg9MC4eD7O02asxr8MpNdVsxaIozNXdUtuRfibfCddkkCXfmqAeZB9VahVATV4IkNgdPO7rCLDIC1nAjyl9ev1JcgkCEgifMvuR7HEgeGtPhqa1ZFbLjxtlDHxHwAkfSIAAD+9w0yC3v0wL/pgX/TAuU0AAA5eimm/8O8/xBkbDyo1T+nLMT3vvV0isP45BLSw+EYsh/uRMcz2SHZAFRoDn073OyW6zw/Gb22ue7IJYBgbyfkGlidc6eu6b6gXpVIF4XpDhTrKb+PcEISPrVb+DU45xF7dHF0pSf2yPT4A8R7umkAqr5uZIGjB/Ax2CDWLPN+9TPIPr6pEL86rVpJHCbGHmN+3e9Ptbh1TlgetWgyq5y8svkvEld29wFW7JluWhK+/j9VYeM/iZt//qPOygsfW9YJ3CBP0n5iyeu142InfJkyqyQwg5hKDl/4efOIFpkcAlmbZZz/no6zL+4camS8GgY+EcaS6ledjPgZxk9IDBmQeiPVAHQNTjlSt3ViUpxx0nnmVfwsNCcdwt+qv+J17AZVVtQJs7MoMX4XSzURt5BMsuSj4lIjf1UC/4uErEqp1lsDqsUqkikAydKpY7ItMcDvMe7zVV8oRy4zpV3bDQ5cvsnWP1VZWPJLtdmgbYZVFdMSlyqAKhUXy+n1ZF7Y1aJ2BD2fx65HNRFsk17J6/nB/DLZVr5HKs3/moPD8lokgF3+FEW3A2ijI5J/jCv0eOlDz5qEH849AqQDgpDjlsyQPMoSRTWXlE4NklXPKOdcGZIG8N57RrlZ5vPKjAaRdlhOV66wgr64BZyeCdHvimSbqruRu2R76YtNkcO8x9D27JxkfEcCGUc3LXCp/sJoaQRbZ3CrHGoGMqslbJCgwqnfK0FGi6ME8I7knmi1CLXVxoANnPQz1v3esU66D7IWdCH/OYstoaj3tBYQhkjBH3qVdFcT3nuaO/82Xgg9cUfvODolv1bcHE0+BMU5XmLRX0WUkwu85+m7OWvFQhRO9cGGiuQ4k2rjSStHHafEA5mx+Oej/kfkdJy7r6d4CjW6bN7kEGPrMOPeZ6cazAGXWhaq1k7i/dwQxPwIv+pCrwqFAWyFSKH67wSSQVG4wQMUpp49zzkmRuVPrDROlQhNncxnDgDKBEz/lILQTHhytE7Nd5OmZVDswgHiD/fgvDVKAXaJUYmm4mONJsn9v0f8R4VrqcLQJoEtpWPP/j/7dFBgHEeYDdCS4lQkmvSOrMV90ZpeBdDKWnmsN8733T+NXlO03hUKbyZ5RoFhsFBgahcH1U8aHxT+Ara+WqZa0006xMVUTXmuPDCI6wgabqNXsIbnUL00CWLjZ+jR3ISm7LtDxdqOy7Mv06KyHqScU6OzY4kbaOi/SFSkTlXULRhh6QsRAjzpWr1+4KamKxSxRZUaprLgDw0u+9fy8YeINnBm7jt0X+Q6hOiADvRohUbhL0mtoMmkzxEtttGPb2HT/2N0xef8QbqGfHdDaOQdOGObltPr8l8tkXqRusr5IenGIP451rnI5Mm2+97uBGvxtPSPf+qsfg6/1fllrppZnrPyz01uANGyVVVZtu8mfY2qxwA0HyYvGa74RSFSwPieYGMQXN3d5c8gpl/WyOGhwDaYqG5j+VhRjfQGfZPexg3DKthsLSF+YYiR4QJryjFDAAUBhSDmMac62QfybWa9ABQryv2Sopk4/u1m0HggAAAAAA==",
-          "releaseTag": "v2.0.0",
-          "version": "2.0.0",
-          "versionName": "2.0.0",
-          "versionCode": "4",
-          "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v2.0.0",
-          "publishedAt": "2026-12-11T12:32:16Z",
+          "releaseTag": "v2.2.0",
+          "version": "2.2.0",
+          "versionName": "2.2.0",
+          "versionCode": "9",
+          "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v2.2.0",
+          "publishedAt": "2026-12-18T14:32:46Z",
           "apk": {
-            "name": "AIDE-v2.0.0-release.apk",
-            "id": 865318158,
-            "download": "https://github.com/ALKYH/AIDE/releases/download/v2.0.0/AIDE-v2.0.0-release.apk",
-            "size": 39332744,
-            "sha256": "de82061369c251e98de48c4e92209489f957e189d58cc658f43dfdd469394de1",
+            "name": "AIDE-v2.2.0-release.apk",
+            "id": 915860730,
+            "download": "https://github.com/ALKYH/AIDE/releases/download/v2.2.0/AIDE-v2.2.0-release.apk",
+            "size": 57046658,
+            "sha256": "f91909513e45747482711927ce80bb22721f280735b49ea05f9d32306bc4c6fb",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f"
             ],
             "manifestPermissions": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
               {
                 "name": "android.permission.INTERNET"
               },
@@ -379428,7 +379437,13 @@
                 "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
               },
               {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
                 "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
               },
               {
                 "name": "android.permission.VIBRATE"
@@ -379452,7 +379467,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 37,
-            "downloadCount": 10
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -579056,6 +579071,96 @@
         "updated": 1,
         "unchanged": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T13:16:21.579082+00:00",
+      "checked": 6,
+      "apiRequests": 10,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "unchanged": 2,
+        "deferred_update_guard": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
