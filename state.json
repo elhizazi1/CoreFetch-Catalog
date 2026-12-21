@@ -316827,8 +316827,8 @@
         {
           "name": "RFTV Launcher",
           "shortDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.",
-          "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe Home screen uses a full-screen photograph from the 20-image day/night wallpaper catalogue, with the clock/date and weather controls placed directly over the selected photo.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens a compact half-screen app grid over the blurred Home backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Burn-in clock drift is a desired requirement but is not implemented yet. Only Back or Home dismisses the manual and RFTV DreamService screensaver; other remote keys do not dismiss it.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.18 uses versionCode 30. Its signed APK is 9,722,591 bytes with SHA-256 `26658dc41f4589bbe15f669438cf5a59d1028c3264f3b721a49a312a57227f35`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
-          "changelog": "## What's Changed\n* docs: finalize v0.9.18 release and TV acceptance checklist by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/107\n* docs: synchronize audit baseline after PR #107 by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/108\n* chore: remove legacy wallpaper pipeline and consolidate screensaver UI by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/109\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.18...v0.9.19",
+          "longDescription": "A lightweight Android TV launcher with a tvOS-inspired Liquid Glass visual direction.\n\nThe primary product is a lightweight, attractive launcher for a broad range of Android TV devices. The Sber SDX-50U4123B (Android 9/API 28, MT9632, ARMv7, approximately 1.4 GB RAM) remains the main physical test target, not the only supported device.\n\nThe Home screen uses a full-screen photograph from the 20-image day/night wallpaper catalogue, with the clock/date and weather controls placed directly over the selected photo.\n\nWeather belongs beside the clock. The city and provider configuration must be changeable; neither is to remain permanently hard-coded. The Dock contains favourites and an All Apps entry. All Apps opens a compact half-screen app grid over the blurred Home backdrop. The gear opens Control Center over a full-screen blurred backdrop. Settings use tvOS-style left navigation and a right content pane, preserving focus when entering and leaving nested screens.\n\nThe screensaver is available from Control Center and, where supported by firmware, as Android DreamService. It shows clock/date, weather, CBR currency rates and Russia/world news. Burn-in clock drift is a desired requirement but is not implemented yet. Only Back or Home dismisses the manual and RFTV DreamService screensaver; other remote keys do not dismiss it.\n\nTV Manager is retained as an existing, lower-priority subsystem. Do not expand it while the primary launcher work is in progress. Its future safety requirements are documented in [TV_MANAGER.md](TV_MANAGER.md).\n\nOpen the project in Android Studio with JDK 17 and Android SDK platform 35, or use Gradle 8.9:\n\ngradle --no-daemon assembleDebug\n\nDebug APK: app/build/outputs/apk/debug/app-debug.apk\n\nStable Release APKs are published through [GitHub Releases](https://github.com/gonscharovd/rftv-launcher/releases). Stable v0.9.19 uses versionCode 31. Its signed APK is 8,020,143 bytes with SHA-256 `128ae71d2f3d5e4c628244d4850e6ada1a2eba419e5e28547658b4408232746c`. Use the in-app OTA updater for upgrades; it verifies SHA-256, package identity, increasing versionCode, ARMv7 compatibility when native libraries are present, and the installed signing certificate before opening Android's installer.\n\nGitHub Actions builds pushes to main and feature/** branches and pull requests targeting main.\n\nThe general cleaner does not silently remove packages or clear another app's private cache. It lists non-system apps and opens Android's native uninstall confirmation.",
+          "changelog": "## What's Changed\n* fix: stabilize screensaver, OTA and TV Manager lifecycles by @gonscharovd in https://github.com/gonscharovd/rftv-launcher/pull/110\n\n\n**Full Changelog**: https://github.com/gonscharovd/rftv-launcher/compare/v0.9.19...v0.9.20",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -316862,18 +316862,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v0.9.19",
-          "version": "0.9.19",
-          "versionName": "0.9.19",
-          "versionCode": "31",
-          "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.19",
-          "publishedAt": "2026-12-20T20:27:54Z",
+          "releaseTag": "v0.9.20",
+          "version": "0.9.20",
+          "versionName": "0.9.20",
+          "versionCode": "32",
+          "releaseUrl": "https://github.com/gonscharovd/rftv-launcher/releases/tag/v0.9.20",
+          "publishedAt": "2026-12-21T01:07:43Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 912425332,
-            "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.19/app-release.apk",
-            "size": 8020143,
-            "sha256": "128ae71d2f3d5e4c628244d4850e6ada1a2eba419e5e28547658b4408232746c",
+            "id": 913336431,
+            "download": "https://github.com/gonscharovd/rftv-launcher/releases/download/v0.9.20/app-release.apk",
+            "size": 8023731,
+            "sha256": "56dd4e8c571517090d4f63ca37a1f2a84ae569255dfc709e637539246819d0dc",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "22b4f71da5f543e933780f05f8573783ad4718036b5bfc1b36fe258695e30917"
@@ -575536,6 +575536,94 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2435,
+      "totalApps": 847,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 475,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 683,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 812,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 614,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-21T01:16:24.399480+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
