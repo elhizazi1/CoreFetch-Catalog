@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T14:01:35.177141+00:00",
+  "generatedAt": "2026-12-21T14:31:31.307376+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -7451,26 +7451,26 @@
     },
     {
       "name": "AIDE",
-      "shortDescription": "在同一个工作区里读代码、看 Git 差异、运行项目，把构建产物交给系统安装器。需要助手时，可以把正在编辑的几行代码连同文件名和行号带进对话。",
-      "longDescription": "在同一个工作区里读代码、看 Git 差异、运行项目，把构建产物交给系统安装器。需要助手时，可以把正在编辑的几行代码连同文件名和行号带进对话。\n\n从 Git 差异、代码选区到助手对话和 APK 构建，片中部分功能仍在开发中。\n\n1. 在 Android 10 或更高版本安装 AIDE。首次引导中选择工作区目录；运行和安装应用时，再按提示启用所需权限。\n\n2. 点顶栏的项目名，新建项目、打开最近项目，或输入 GitHub 仓库地址。进入「工作区」，从文件树打开源码。切至 Git 面板即可查看工作区变更，点文件在编辑器中对照红绿 diff。\n\n3. 打开「产出」，从左上角切换到「构建」，选择项目使用的工具链。Android 工程可运行 Gradle 任务、查看日志和 APK，再签名、导出或请求安装。Node.js、Rust 等项目则按方案中列出的命令运行并取回声明的产物。\n\n要先看界面，在「产出」左上角选择「预览」，按文件名或路径搜索 HTML 或 Android 布局 XML。也可以在编辑器的「工作区操作」中点「预览当前文件」。预览工具栏可刷新内容、收起底栏或进入全屏。按返回键退出全屏，从「预览操作」可以回到工作区编辑。\n\n在「工作区操作 → 分屏预览」或「产出 → 预览 → 预览操作 → 分屏编辑」中可以边写边看。拖动分隔条调整两边大小，暂停输入约 320 毫秒后刷新预览。分屏预览直接使用编辑缓冲区，保存仍按编辑器原有规则执行。XML 暂时不完整时保留上一帧并显示提示。\n\n编辑器、Git 面板和构建页都可以手动使用。第一次在手机上编译 Android 工程时，按开发环境引导配置 Termux、JDK 和 Android SDK，预留下载 Gradle Wrapper 与项目依赖的时间。[手机构建指南](docs/github-gradle.md)\n\n对话 → ＋选择要引用的源码，或运行项目操作产出 → 构建 → 工具链选择方案，检查实际执行的命令\n\n选中代码后点「问助手」，在工作区半屏浮窗直接提问。文件和行号显示为可移除的附件。打开完整对话时，草稿、附件和执行状态会一同保留。输入 `/` 可以搜索同一组操作。\n\n每个项目保存自己的工具链选择，编辑器的构建按钮也使用该方案。自定义方案用 Scheme v1 声明引擎、命令参数和产物相对路径，可导入、导出并随仓库分享。在「AI 生成方案」中描述需求，例如「测试这个 Go 项目，把命令行程序编译为 cli」，即可预览并编辑草案。保存后点「运行方案」开始执行。[格式、示例与运行条件](docs/toolchain-scheme.md) · [JSON Schema](app/src/main/assets/toolchains/v1.schema.json)\n\n默认构建生成按需下载 Codex 的 APK。构建机还需提供 Python 3.11+ 的 `python` 命令。首次构建将获取并校验 Termux 的 Bash 入口程序，缓存位于 Gradle 用户目录的 `aide-termux`。项目使用 Gradle Wrapper 9.7.1、AGP 9.5.3、Android SDK 37.2 和 Build Tools 37.0.0，已在 JDK 25 下验证。设置 `ANDROID_HOME`，或在本地 `local.properties` 中指定 `sdk.dir`。",
-      "changelog": "> [!WARNING]\n> **Android 签名调整**　本页 APK 已用与 v1.2.0、v2.0.0 相同的证书重新签发，应用代码、资源和版本号保持不变。先前下载的 v2.0.1 至 v2.2.0 若使用证书 `8e9f6a17…cbc36abd`，无法直接覆盖安装本次更新。请先导出并核对项目、配置、对话及重要文件。卸载会清除应用数据，设备密钥库中的密钥可能无法恢复。仍依赖旧密钥时请保留原安装。\n\n## iOS 2.2.0 · 首个 iPhone 开发预览\n\n- 支持本机文本编辑、代码选区引用、持久对话、模型直连和按次审批。iOS 26 使用原生 Liquid Glass。\n- 可连接个人开发主机查看 Git 差异、提交与同步，运行远程任务，或用独立令牌打开交互式 Bash 终端。\n- 下载 **AIDE-v2.2.0-ios-arm64-resign.ipa**，适用于 iOS 16+ 的 ARM64 真机。**安装前需使用自己的 Apple 开发签名与匹配的描述文件重签**。包内只有完整性签名，未附 Apple 分发授权。请在重签前核对 SHA-256。\n\n[安装与配置](https://github.com/ALKYH/AIDE/blob/port/ios-kmp/iosApp/README.md) · [远程服务](https://github.com/ALKYH/AIDE/blob/port/ios-kmp/remote/README.md) · [iOS 构建源码](https://github.com/ALKYH/AIDE/tree/509a41957276cb2b804ba63712794e2b171c687d) · [IPA 构建记录](https://github.com/ALKYH/AIDE/actions/runs/50805103627)\n\n## Android 2.2.0 · 工具审查与交互式对话\n\n- 右上角打开 Miuix 工具浮窗，默认展示当前工具的参数摘要、运行时间、状态和输出，可切换到终端命令。\n- 在「终端命令 → 管理环境」按需下载或从 ZIP 部署 Termux Bash 5.3.20。内置模式支持 ARM64、x86_64，在项目目录以 AIDE 权限执行手动命令。完整包管理、JDK 和 Gradle 构建仍使用独立 Termux。\n- 在「设置 → 工具安全审查」选择敏感操作审批、逐次审批或只读。可配置单项规则、敏感路径和命令限制，并查看审查记录。批准仅对本次操作有效。请核对命令内容，片段规则无法隔离脚本。\n- 主对话支持点选、自定义回答和跳过，任务清单按轮保存。运行中的工具卡保持固定高度，输出在卡片内滚动，点开可查看详情。\n- 手机操作收起为单图标，展开显示当前输出、输入、返回 AIDE 和语音。支持在已授权的任务内切换普通应用。新增本地普通话识别和模型管理。\n\n## 安装与校验\n\nAndroid 10 及以上使用 **AIDE-v2.2.0-release.apk**，versionCode 9。此 Release 的标签与 GitHub 自动生成的源码压缩包对应 Android 版，iOS 请使用上方单独标注的构建源码。\n\n**SHA256SUMS.txt** 列出 APK、IPA 和 Bash 源码包的校验值。[Bash 对应源码](https://github.com/ALKYH/AIDE/blob/v2.2.0/docs/termux-bash.md)仅供查阅和重建，无需安装。\n\nAndroid 签名证书 SHA-256 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`",
+      "shortDescription": "Android 可在手机上构建和安装应用。iOS 预览版支持本机编辑、直连模型和远程开发，Git、构建任务与交互式终端由你自己的开发主机提供。",
+      "longDescription": "Android 可在手机上构建和安装应用。iOS 预览版支持本机编辑、直连模型和远程开发，Git、构建任务与交互式终端由你自己的开发主机提供。\n\n在 Android SDK Build Tools 中运行 `apksigner verify --print-certs AIDE-v2.2.2-release.apk`。当前发布证书的 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。各版本文件的 SHA-256 见对应 Release 的校验文件或说明。iOS 包请在重签前校验。\n\niOS 端源码位于 [port/ios-kmp](https://github.com/ALKYH/AIDE/tree/port/ios-kmp)。[共享层和模拟器测试](https://github.com/ALKYH/AIDE/actions/workflows/ios.yml?query=branch%3Aport%2Fios-kmp) · [真机 IPA 构建](https://github.com/ALKYH/AIDE/actions/workflows/ipa.yml?query=branch%3Aios-v2.2.2)\n\n从 Git 差异、代码选区到助手对话和 APK 构建，片中部分功能仍在开发中。\n\n1. 在 Android 10 或更高版本安装 AIDE。首次引导中选择工作区目录；运行和安装应用时，再按提示启用所需权限。\n\n2. 点顶栏的项目名，新建项目、打开最近项目，或输入 GitHub 仓库地址。进入「工作区」，从文件树打开源码。切至 Git 面板即可查看工作区变更，点文件在编辑器中对照红绿 diff。\n\n3. 打开「产出」，从左上角切换到「构建」，选择项目使用的工具链。Android 工程可运行 Gradle 任务、查看日志和 APK，再签名、导出或请求安装。Node.js、Rust 等项目则按方案中列出的命令运行并取回声明的产物。\n\n要先看界面，在「产出」左上角选择「预览」，按文件名或路径搜索 HTML 或 Android 布局 XML。也可以在编辑器的「工作区操作」中点「预览当前文件」。预览工具栏可刷新内容、收起底栏或进入全屏。按返回键退出全屏，从「预览操作」可以回到工作区编辑。\n\n在「工作区操作 → 分屏预览」或「产出 → 预览 → 预览操作 → 分屏编辑」中可以边写边看。拖动分隔条调整两边大小，暂停输入约 320 毫秒后刷新预览。分屏预览直接使用编辑缓冲区，保存仍按编辑器原有规则执行。XML 暂时不完整时保留上一帧并显示提示。\n\n编辑器、Git 面板和构建页都可以手动使用。第一次在手机上编译 Android 工程时，按开发环境引导配置 Termux、JDK 和 Android SDK，预留下载 Gradle Wrapper 与项目依赖的时间。[手机构建指南](docs/github-gradle.md)\n\n对话 → ＋选择要引用的源码，或运行项目操作产出 → 构建 → 工具链选择方案，检查实际执行的命令\n\n选中代码后点「问助手」，在工作区半屏浮窗直接提问。文件和行号显示为可移除的附件。打开完整对话时，草稿、附件和执行状态会一同保留。输入 `/` 可以搜索同一组操作。",
+      "changelog": "## Android 2.2.2 · 从桌面打开 Skydive\n\n- **无需先建项目或对话。** 点桌面的 Skydive，完成授权后即可在浮窗里输入任务。再次点图标可展开现有浮窗。打开应用和点击名称唯一的按钮可在本地执行。\n- **长任务结束前再次核对。** 在多轮调用中保留目标和进度，模型报告完成时重新读取界面，核对可见结果。证据不足时暂停并显示原因。每段上限为 160 次模型请求或 30 分钟，暂停后可在 4 分钟内点「继续原任务」。进度仅保留在当前服务中。\n- **可选实时连接与语音打断。** 兼容的实时模型可复用连接。部署本地语音模型后可开启「说话打断」。共享期间，所选模型服务可能收到屏幕内容并产生费用，请避开敏感页面。\n- **工具卡直接展开。** 点按后在原处展开至视口高度的三分之二，在卡内滚动查看日志。保留执行动画和成功、失败闪光。对话调整字号与留白，Markdown 代码、引用和表格采用圆角样式。\n\n[Skydive 设置与权限](https://github.com/ALKYH/AIDE/blob/v2.2.2/docs/skydive-device.md) · [Android 源码](https://github.com/ALKYH/AIDE/tree/v2.2.2) · [与 2.2.0 比较](https://github.com/ALKYH/AIDE/compare/v2.2.0...v2.2.2)\n\n## 下载与安装\n\n- **Android 10+**　下载 `AIDE-v2.2.2-release.apk`（构建号 10）。已在 Android 17 模拟器上验证从当前公开的 2.2.0 APK 覆盖升级。\n- **iPhone · iOS 16+**　`AIDE-v2.2.2-ios-arm64-resign.ipa`（构建号 2）为同版本开发预览，沿用现有编辑器、对话与远程开发能力。上述 Skydive 和对话界面更新仅适用于 Android。**IPA 仅带完整性签名，安装前需使用自己的 Apple 开发签名和匹配的描述文件重新签名。** 请在重签前核验文件。\n- `SHA256SUMS.txt` 提供 APK、IPA 和 Termux Bash 5.3.20 对应源码包的校验值。Android 发布证书 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。\n\n> [!WARNING]\n> 早期下载的 v2.0.1 至 v2.2.0 若使用 `8e9f6a17…cbc36abd` 证书，无法直接覆盖升级。请先导出并核对项目、配置、对话和重要文件。卸载会清除应用数据，设备密钥库中的密钥可能无法恢复。仍依赖旧密钥时请保留原安装。\n\n[iOS 安装说明](https://github.com/ALKYH/AIDE/blob/ios-v2.2.2/iosApp/README.md) · [iOS 源码](https://github.com/ALKYH/AIDE/tree/ios-v2.2.2) · [IPA 构建记录](https://github.com/ALKYH/AIDE/actions/runs/50817283658) · [iOS 测试](https://github.com/ALKYH/AIDE/actions/runs/50817283425)",
       "package": "com.alky.aide",
       "repository": "ALKYH/AIDE",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.2.0",
-      "version": "2.2.0",
-      "versionName": "2.2.0",
-      "publishedAt": "2026-12-18T14:32:46Z",
-      "versionCode": "9",
-      "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v2.2.0",
+      "releaseTag": "v2.2.2",
+      "version": "2.2.2",
+      "versionName": "2.2.2",
+      "publishedAt": "2026-12-21T14:22:14Z",
+      "versionCode": "10",
+      "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v2.2.2",
       "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAQHwCdASqAAIAAPj0ejUQiIaGTyzS8IAPEsYBq2ws/gNiS7vyQHJ+PLScea+e54qH6X9YDzAeAB7mfQA/r/UAegB0mP92/6OEq9MvlLo9/qJgI+pX2r+V++zsB2rd0J9zjjZkHTB6F/+59VO9voAfxj+s/q96+/0P5nfyP/X+wP/H/3R6+RMH0o+AEjvXjQqvIIBwKcV/yv8D0JyLdOsNgg9MC4eD7O02asxr8MpNdVsxaIozNXdUtuRfibfCddkkCXfmqAeZB9VahVATV4IkNgdPO7rCLDIC1nAjyl9ev1JcgkCEgifMvuR7HEgeGtPhqa1ZFbLjxtlDHxHwAkfSIAAD+9w0yC3v0wL/pgX/TAuU0AAA5eimm/8O8/xBkbDyo1T+nLMT3vvV0isP45BLSw+EYsh/uRMcz2SHZAFRoDn073OyW6zw/Gb22ue7IJYBgbyfkGlidc6eu6b6gXpVIF4XpDhTrKb+PcEISPrVb+DU45xF7dHF0pSf2yPT4A8R7umkAqr5uZIGjB/Ax2CDWLPN+9TPIPr6pEL86rVpJHCbGHmN+3e9Ptbh1TlgetWgyq5y8svkvEld29wFW7JluWhK+/j9VYeM/iZt//qPOygsfW9YJ3CBP0n5iyeu142InfJkyqyQwg5hKDl/4efOIFpkcAlmbZZz/no6zL+4camS8GgY+EcaS6ledjPgZxk9IDBmQeiPVAHQNTjlSt3ViUpxx0nnmVfwsNCcdwt+qv+J17AZVVtQJs7MoMX4XSzURt5BMsuSj4lIjf1UC/4uErEqp1lsDqsUqkikAydKpY7ItMcDvMe7zVV8oRy4zpV3bDQ5cvsnWP1VZWPJLtdmgbYZVFdMSlyqAKhUXy+n1ZF7Y1aJ2BD2fx65HNRFsk17J6/nB/DLZVr5HKs3/moPD8lokgF3+FEW3A2ijI5J/jCv0eOlDz5qEH849AqQDgpDjlsyQPMoSRTWXlE4NklXPKOdcGZIG8N57RrlZ5vPKjAaRdlhOV66wgr64BZyeCdHvimSbqruRu2R76YtNkcO8x9D27JxkfEcCGUc3LXCp/sJoaQRbZ3CrHGoGMqslbJCgwqnfK0FGi6ME8I7knmi1CLXVxoANnPQz1v3esU66D7IWdCH/OYstoaj3tBYQhkjBH3qVdFcT3nuaO/82Xgg9cUfvODolv1bcHE0+BMU5XmLRX0WUkwu85+m7OWvFQhRO9cGGiuQ4k2rjSStHHafEA5mx+Oej/kfkdJy7r6d4CjW6bN7kEGPrMOPeZ6cazAGXWhaq1k7i/dwQxPwIv+pCrwqFAWyFSKH67wSSQVG4wQMUpp49zzkmRuVPrDROlQhNncxnDgDKBEz/lILQTHhytE7Nd5OmZVDswgHiD/fgvDVKAXaJUYmm4mONJsn9v0f8R4VrqcLQJoEtpWPP/j/7dFBgHEeYDdCS4lQkmvSOrMV90ZpeBdDKWnmsN8733T+NXlO03hUKbyZ5RoFhsFBgahcH1U8aHxT+Ara+WqZa0006xMVUTXmuPDCI6wgabqNXsIbnUL00CWLjZ+jR3ISm7LtDxdqOy7Mv06KyHqScU6OzY4kbaOi/SFSkTlXULRhh6QsRAjzpWr1+4KamKxSxRZUaprLgDw0u+9fy8YeINnBm7jt0X+Q6hOiADvRohUbhL0mtoMmkzxEtttGPb2HT/2N0xef8QbqGfHdDaOQdOGObltPr8l8tkXqRusr5IenGIP451rnI5Mm2+97uBGvxtPSPf+qsfg6/1fllrppZnrPyz01uANGyVVVZtu8mfY2qxwA0HyYvGa74RSFSwPieYGMQXN3d5c8gpl/WyOGhwDaYqG5j+VhRjfQGfZPexg3DKthsLSF+YYiR4QJryjFDAAUBhSDmMac62QfybWa9ABQryv2Sopk4/u1m0HggAAAAAA==",
       "githubStars": 2,
       "apk": {
-        "name": "AIDE-v2.2.0-release.apk",
-        "size": 57046658,
-        "download": "https://github.com/ALKYH/AIDE/releases/download/v2.2.0/AIDE-v2.2.0-release.apk",
+        "name": "AIDE-v2.2.2-release.apk",
+        "size": 58095465,
+        "download": "https://github.com/ALKYH/AIDE/releases/download/v2.2.2/AIDE-v2.2.2-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -7518,7 +7518,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 37,
-        "downloadCount": 1,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f"
@@ -62559,26 +62559,26 @@
       "name": "veil-android",
       "shortDescription": "Fast, open-source VPN client powered by veil-core",
       "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
-      "changelog": "### Русский\n\n- **F-Droid**: из universal APK убрана лишняя архитектура `x86` (от `androidx.graphics.path`, без `librynet.so`), чтобы все ABI внутри APK содержали одинаковый набор библиотек.\n\n### English\n\n- **F-Droid**: excluded the stray `x86` ABI (pulled in by `androidx.graphics.path` without `librynet.so`) from universal APKs so every ABI ships the same set of native libraries.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.3...v0.4.4",
+      "changelog": "### Русский\n\n- **F-Droid**: добавлен `rust-toolchain.toml` (Rust `1.95.0` и Android-таргеты), чтобы CI и F-Droid автоматически ставили нужный тулчейн через `rustup show active-toolchain`.\n\n### English\n\n- **F-Droid**: added `rust-toolchain.toml` (Rust `1.95.0` and Android targets) so CI and F-Droid install the exact toolchain automatically via `rustup show active-toolchain`.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.4...v0.4.5",
       "package": "org.veil.app",
       "repository": "The-Veil-Foundation/veil-android",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.4.4",
-      "version": "0.4.4",
-      "versionName": "0.4.4",
-      "publishedAt": "2026-12-21T13:41:27Z",
-      "versionCode": "40499",
+      "releaseTag": "v0.4.5",
+      "version": "0.4.5",
+      "versionName": "0.4.5",
+      "publishedAt": "2026-12-21T14:19:41Z",
+      "versionCode": "40599",
       "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/.github/assets/logo.png",
       "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
-      "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.4",
+      "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.5",
       "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
       "githubStars": 8,
       "apk": {
-        "name": "veil-0.4.4-fdroid-universal.apk",
+        "name": "veil-0.4.5-fdroid-universal.apk",
         "size": 13003260,
-        "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.4/veil-0.4.4-fdroid-universal.apk",
+        "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.5/veil-0.4.5-fdroid-universal.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62613,7 +62613,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 2,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -62621,11 +62621,11 @@
       },
       "variants": [
         {
-          "name": "veil-0.4.4-universal.apk",
-          "size": 13021696,
-          "versionCode": "40499",
-          "versionName": "0.4.4",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.4/veil-0.4.4-universal.apk",
+          "name": "veil-0.4.5-universal.apk",
+          "size": 13021700,
+          "versionCode": "40599",
+          "versionName": "0.4.5",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.5/veil-0.4.5-universal.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62663,18 +62663,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
           ]
         },
         {
-          "name": "veil-0.4.4-arm64-v8a.apk",
-          "size": 5965396,
-          "versionCode": "40499",
-          "versionName": "0.4.4",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.4/veil-0.4.4-arm64-v8a.apk",
+          "name": "veil-0.4.5-arm64-v8a.apk",
+          "size": 5965400,
+          "versionCode": "40599",
+          "versionName": "0.4.5",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.5/veil-0.4.5-arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62712,18 +62712,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
           ]
         },
         {
-          "name": "veil-0.4.4-armeabi-v7a.apk",
-          "size": 5524012,
-          "versionCode": "40499",
-          "versionName": "0.4.4",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.4/veil-0.4.4-armeabi-v7a.apk",
+          "name": "veil-0.4.5-armeabi-v7a.apk",
+          "size": 5524016,
+          "versionCode": "40599",
+          "versionName": "0.4.5",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.5/veil-0.4.5-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62761,18 +62761,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
           ]
         },
         {
-          "name": "veil-0.4.4-x86_64.apk",
-          "size": 6156706,
-          "versionCode": "40499",
-          "versionName": "0.4.4",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.4/veil-0.4.4-x86_64.apk",
+          "name": "veil-0.4.5-x86_64.apk",
+          "size": 6156710,
+          "versionCode": "40599",
+          "versionName": "0.4.5",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.5/veil-0.4.5-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -62810,7 +62810,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -62819,10 +62819,10 @@
       ],
       "detectedPrice": "free",
       "screenshots": [
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d027eb349807e7a49a2dbeb0c6a1dce4d98323ed/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d027eb349807e7a49a2dbeb0c6a1dce4d98323ed/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d027eb349807e7a49a2dbeb0c6a1dce4d98323ed/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d027eb349807e7a49a2dbeb0c6a1dce4d98323ed/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/e868ed549085259740874471f1c58c12ff84af34/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/e868ed549085259740874471f1c58c12ff84af34/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/e868ed549085259740874471f1c58c12ff84af34/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/e868ed549085259740874471f1c58c12ff84af34/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
       ]
     },
     {
