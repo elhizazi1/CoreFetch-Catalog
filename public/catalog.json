@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T10:01:09.272679+00:00",
+  "generatedAt": "2026-12-21T10:16:28.518030+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -16154,23 +16154,23 @@
       "name": "EYU文件管理器",
       "shortDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。",
       "longDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。\n\nRelease 构建需要在 `app/build.gradle.kts` 或环境变量中配置签名信息，请勿将 keystore 提交到仓库。\n\n加密 7z 写入依赖内置 arm64 的 `7zz`（7-Zip 23.01），位于 `app/src/main/jniLibs/arm64-v8a/`。\n\n启动图标为青绿色文件夹 + 白色 EYU 镂空字，采用 Android 自适应图标（前景层 + 背景色 + mask），\n\n兼容新旧启动器。资源位于 `app/src/main/res/mipmap-*`，颜色定义于 `values/ic_launcher_colors.xml`。\n\n图标基于开源文件夹造型（Tabler Icons，MIT / Material Design Icons，Apache-2.0）用代码原创重绘，\n\n字体为 DejaVu Sans Bold；均可商用与再分发。详见 `app/src/main/LAUNCHER_ICON_LICENSE.txt`。\n\n├── MainActivity.kt / AppRoot.kt / MainScreen.kt   # 入口与全屏页面路由\n\n├── MainViewModel.kt + MainViewModel*.kt           # ViewModel 扩展文件（按功能拆分）\n\n├── FilePanel.kt / FilePanelRow.kt / FilePanelToolbar.kt / FileActionDock.kt\n\n├── DrawerContent.kt / DrawerContentGrouped.kt     # 抽屉入口 / 按类型分组折叠版\n\n├── LogViewerScreen.kt / LogViewerScreenFixed.kt   # 日志查看器 / 紧凑布局修复版",
-      "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.20 (UTC+8)\n- **内部版本**：2026.12.20.1754 (Code: 241)\n- **提交**：f77d4e211295c0c1c10a2418d2d7a2c0af910889\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- fix: tar.zst 压缩0b/无内容（改用纯Java zstd，绕开 Android 加载失败的 native so）\n- fix: 压缩文件夹时只打包文件夹不含内容（改用 zip4j addFolder 递归）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
+      "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.21 (UTC+8)\n- **内部版本**：2026.12.21.1750 (Code: 242)\n- **提交**：f77d4e211295c0c1c10a2418d2d7a2c0af910889\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- fix: tar.zst 压缩0b/无内容（改用纯Java zstd，绕开 Android 加载失败的 native so）\n- fix: 压缩文件夹时只打包文件夹不含内容（改用 zip4j addFolder 递归）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
       "package": "com.ertyu",
       "repository": "y3881811-oss/ertyu",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.20-1754",
-      "version": "2026.12.20-1754",
-      "versionName": "2026.12.20.1754",
-      "publishedAt": "2026-12-20T09:57:30Z",
-      "versionCode": "241",
-      "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.20-1754",
+      "releaseTag": "v2026.12.21-1750",
+      "version": "2026.12.21-1750",
+      "versionName": "2026.12.21.1750",
+      "publishedAt": "2026-12-21T09:52:59Z",
+      "versionCode": "242",
+      "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.21-1750",
       "githubStars": 2,
       "apk": {
-        "name": "EYU-FileManager-v2026.12.20-1754.apk",
-        "size": 19670046,
-        "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.20-1754/EYU-FileManager-v2026.12.20-1754.apk",
+        "name": "EYU-FileManager-v2026.12.21-1750.apk",
+        "size": 19670050,
+        "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.21-1750/EYU-FileManager-v2026.12.21-1750.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_FINE_LOCATION"
@@ -36793,25 +36793,25 @@
     {
       "name": "TrueColorOS",
       "shortDescription": "Real Gaussian blur, panoramic always-on display, stacked system animations — on ColorOS these are not hardware-locked, they are switched off behind a handful of hidden keys that th",
-      "longDescription": "Real Gaussian blur, panoramic always-on display, stacked system animations — on ColorOS these are not hardware-locked, they are switched off behind a handful of hidden keys that the framework reads at boot. TrueColorOS flips those keys from an ordinary app, through **Shizuku**, its own built-in **Wireless ADB** pairing, or **root**: no ROM port, no TWRP, no Magisk modules, no bootloader unlock.\n\nMid-range and older OnePlus/Oppo phones often ship with the same SurfaceFlinger and SystemUI that flagship models use. What differs is the configuration: OEMs gate the heavy blur pipeline and the panoramic AOD surface behind build-tier flags so the budget SKUs stay smooth and cool. If your device can render it, you can enable it — that is the whole idea.\n\nThe two `debug.systemui.*` keys are read by SystemUI when it starts, which is why a SystemUI restart (or reboot) is needed before you see the effect.\n\n1. Download the latest APK from [**Releases**](https://github.com/thedeadunknown/TrueColorOS/releases/latest) and install it (allow installs from your browser or file manager).\n\n2. Open the app and give it shell access — tapping **Grant Shizuku, ADB, or root** on the Home tab opens the pairing sheet. Pick whichever suits you:\n\n3. Flip a toggle — or open **Blurs** / **Animations** for the rest.\n\n4. Restart SystemUI (or reboot) when the app tells you to, so the new values are picked up.\n\nRequires **JDK 17** and **Android SDK Platform 37** (`compileSdk 37`, `targetSdk 36`, `minSdk 29`).\n\ngit clone https://github.com/thedeadunknown/TrueColorOS.git\n\nThe APK lands in `app/build/outputs/apk/release/`. Release builds are currently signed with the debug keystore, which is fine for sideloading; supply your own keystore before distributing widely.\n\napp/src/main/java/com/truecoloros/app/\n\n├── AodViewModel.kt          state, shell access, prop backups and restores",
-      "changelog": "## TrueColorOS v1.2.1\r\n\r\n### New: Live blur in control center\r\n\r\nOne switch that sets the three keys the control center wants for live blur:\r\n\r\n| Key | Where | On |\r\n| --- | --- | --- |\r\n| `system_material_blur_enable` | Settings.System | `1` |\r\n| `animationBlurrySwitch` | Settings.System | `1` |\r\n| `debug.systemui.gaussblur_level` | prop | `1` |\r\n\r\nSwitching it off **restores the previous value of each key** (or deletes the setting if it did not exist), so nothing is guessed. The gaussblur key is shared with the glass blur toggle: whichever toggle owns it keeps it, and the two never overwrite each other's restore.\r\n\r\n### New: Contour glow\r\n\r\n* Sets `system_material_stroke_enable` to `1` for the contour glow outline around surfaces.\r\n* Off restores the exact previous value, or deletes the key if it was not there before.\r\n\r\n### Fixes\r\n\r\n- **Restart SystemUI** works with Wireless ADB and Shizuku again — it now crashes SystemUI through the activity manager instead of calling `pkill`, which only root is allowed to use.\r\n- **Control center glass blur** now works only on ColorOS 17 and newer; on older builds the toggle stays locked and shows why.\r\n\r\nRequires ColorOS / OxygenOS. Wireless ADB pairing needs Android 11+; Shizuku or root still works on Android 10.\r\nTested on ColorOS 17 / Android 17 and ColorOS 16 / Android 16\r\n\r\n**SHA-256** `7b23d211a61350a41955d71eb4b65a85d1a697c0031a6c8a072876f591f70961`\r\n\r\nNot affiliated with OPPO, OnePlus, or ColorOS. Use at your own risk.",
+      "longDescription": "Real Gaussian blur, panoramic always-on display, stacked system animations — on ColorOS these are not hardware-locked, they are switched off behind a handful of hidden keys that the framework reads at boot. TrueColorOS flips those keys from an ordinary app, through **Shizuku**, its own built-in **Wireless ADB** pairing, or **root**: no ROM port, no TWRP, no Magisk modules, no bootloader unlock.\n\nMid-range and older OnePlus/Oppo phones often ship with the same SurfaceFlinger and SystemUI that flagship models use. What differs is the configuration: OEMs gate the heavy blur pipeline and the panoramic AOD surface behind build-tier flags so the budget SKUs stay smooth and cool. If your device can render it, you can enable it — that is the whole idea.\n\nThe two `debug.systemui.*` keys are read by SystemUI when it starts, which is why a SystemUI restart (or reboot) is needed before you see the effect.\n\n1. Download the latest APK from [**Releases**](https://github.com/thedeadunknown/TrueColorOS/releases/latest) and install it (allow installs from your browser or file manager).\n\n2. Open the app and give it shell access — tapping **Grant Shizuku, ADB, or root** on the Home tab opens the pairing sheet. Pick whichever suits you:\n\n3. Flip a toggle — or open **Tweaks** / **Animations** for the rest.\n\n4. Restart SystemUI (or reboot) when the app tells you to, so the new values are picked up.\n\nRequires **JDK 17** and **Android SDK Platform 37** (`compileSdk 37`, `targetSdk 36`, `minSdk 29`).\n\ngit clone https://github.com/thedeadunknown/TrueColorOS.git\n\nThe APK lands in `app/build/outputs/apk/release/`. Release builds are currently signed with the debug keystore, which is fine for sideloading; supply your own keystore before distributing widely.\n\napp/src/main/java/com/truecoloros/app/\n\n├── AodViewModel.kt          state, shell access, prop backups and restores",
+      "changelog": "## TrueColorOS v1.3.0\r\n\r\n### New\r\n- **Smallest width (DPI)** slider (`300–600 dp`) and quick presets (**Default 360**, **Compact 420**, **Dense 480**) in **Tweaks** — change DPI without opening Developer options after every reboot.\r\n- **Wallpaper blur** toggle in **Tweaks** (`animationBlurrySwitch`, may not work on all devices).\r\n- **Workshop AOD support** (`oplus_keyguard_workshop_aod_support`) — keeps your seamless partial AOD style when changing wallpapers instead of reverting to the default style.\r\n\r\n### Improved\r\n- **Smaller APK (59.3 MB → 4.5 MB)** via R8 shrinking and trimmed unused dependencies/resources.\r\n- **Tweaks tab** (renamed from Blurs): added **ADB / Shizuku** badges and **press-and-hold** on any row to view the exact keys/commands it modifies.\r\n- **README**: added Google Play Protect sideloading note and workaround.\r\n\r\n### Fixes\r\n- **Auto access priority**: uses **Root** first when available, prompts/uses **Shizuku** when running, and only asks for **Wireless ADB** pairing when Shizuku is off.\r\n\r\nRequires ColorOS / OxygenOS. Wireless ADB pairing needs Android 11+; Shizuku or root still works on Android 10.\r\nTested on ColorOS 17 / Android 17 and ColorOS 16 / Android 16\r\n\r\n**SHA-256** `8a5bcdabc3eec8139ff2726b3c690e87ca631f5d9d497b6af8b5d3a4cf3989c8`\r\n\r\nNot affiliated with OPPO, OnePlus, or ColorOS. Use at your own risk.",
       "package": "com.true.coloros",
       "repository": "thedeadunknown/TrueColorOS",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.2.1",
-      "version": "1.2.1",
-      "versionName": "1.2.1",
-      "publishedAt": "2026-12-11T12:07:07Z",
-      "versionCode": "5",
-      "releaseUrl": "https://github.com/thedeadunknown/TrueColorOS/releases/tag/v1.2.1",
+      "releaseTag": "v1.3.0",
+      "version": "1.3.0",
+      "versionName": "1.3.0",
+      "publishedAt": "2026-12-21T09:45:01Z",
+      "versionCode": "7",
+      "releaseUrl": "https://github.com/thedeadunknown/TrueColorOS/releases/tag/v1.3.0",
       "embeddedIcon": "data:image/webp;base64,UklGRo4EAABXRUJQVlA4IIIEAABwGgCdASqAAIAAPj0ejUQiIaGUyoxwIAPEoGiDQB4WsreH/Hjh+O7XRhn46bv0v3AbxX/XOpX5kv1O/0H+Z96PxQPcA/of8e63L0AP2M9K79u/gm/Zb9j/aEzF3rASNRZAmdq1xoPkG+kf+p6sO+AFV1BDobrQhnyu8g3ocnJQneFZlIud05Qskreznk/u944B0gevZOA8JHB0VWEKSsbNbHORCaRHFiAWNaW5i/2EI+50M7MZ06vd1tNhuETDn454B8L6nwqtvrzFU9tRFg/n1CNJURb58NltlqwAAP79OVTeU47uEGn+bDWwBEhaTvkQpjKp1WB0DidGNzRl6LhZSc/k+lUIH5oRq1eS8gyS2NsXQMO0YDP118oJOYQ485VTQNjOtilowowMx9qXPK2Ztr0ff4e44K5O9sL8Fbvyr3cDdn54ncpNn4Rx7GmDEYavrJu9k27KpTLM0j/LB7//6o5RyAid0N0H25fAc5UNfFO8CNbfQjY5hBznzKLWT8kDvyHZOkxOy8r5DcRb/cSrX8xHtjmVDjsnI3yspsLHGf+uSnj3w8qgAu2zJxrkS9V7S/PJCGsWs+IZvkgcZDRgAXJTGJMNn4YQEatXtpqd3YJDxJhGz7C9mQvQTXReLfJefxxU8/8kil5Ibmbtpx0NQWkUr150Fz/t4+/amfeppkvwvYTIid5iXTfEJy8SlbdCzVWtGygMUHIqOsDOHXsNDlyK49PIY6z4v18AaKEdQ6/6f7hlqUjQxRR1aa21psJJ2Xti/HC3vkWbM3xjbwxqnF19zvXJjLPQ+Fi9PhUU9mw+J+70EolcM341tCazicTWY/DsGLGdt90DHkrynOuFNskmC0Xx34I1z/jyfk29j08zhR8/eHAAVfs58vqpMneb/+z0UHIvU5AVYrq0swiV9JH8vI08VNTcoHhpbptCYFm9XfFVLzh2yEsJswQ+j+FykZbBESAfXAxmWFhBTmr5fYwRX2xy/rzXgx5NZFyRdiI6bYKYQCXjz7nPb1VWTz8ZlIPgACSOX9cu9mZ608eUBs0uBxoI/mv41ylXmmoQf7MeNc3YWPdy7ewL4VSxv/jdwby3fYlOY0go8IbBy080q3XJzCUPoLEpium+i0xLj0JHO4igP6A+v6MDYvX9J9HTePmqmDvwyRaytO2yrvDm75Xn+86AOugCTUwMosDqSsERZ8JSRZdwNSfCcizBf8xPzFjG0C+q68jwXT1q0vZM7I0+34KLOWYc3eW3TE1o+4IcpyuUm3hgNymbF2D3MBlKAMlxddXec0HeZ0b9Z9L/CIHiTjJzxOp7HhWok7s+1/9duPG6wCfhci5I5wk3P8vbnuCQhjoSe9WfwUEqZP37nyqCqRcvBh/+Fu/4owGOnOV2Q2CGNzX0bXBUeKogU96kbsX/kKVzebrA+QoNllKO0HQcytnYyyBHBu/Ryj8YUMQLd+8v3EiYtJLkcmEJQIat/hQV4UKkyeI4ZHv2UVF9QuTIYMhdG1cYTLboOKwOQI4c8S0vbWGg/H6YuaCwRuoAAA==",
       "githubStars": 16,
       "apk": {
-        "name": "TrueColorOS.1.2.1.apk",
-        "size": 62211051,
-        "download": "https://github.com/thedeadunknown/TrueColorOS/releases/download/v1.2.1/TrueColorOS.1.2.1.apk",
+        "name": "TrueColorOS-1.3.0.apk",
+        "size": 4692857,
+        "download": "https://github.com/thedeadunknown/TrueColorOS/releases/download/v1.3.0/TrueColorOS-1.3.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -36840,7 +36840,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 36,
-        "downloadCount": 760,
+        "downloadCount": 10,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "337cd8bfccc562c3eb3e610dca21c768d537ac66a30a8abbb56cefe7dbaf6846"
