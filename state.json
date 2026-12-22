@@ -338349,8 +338349,8 @@
         {
           "name": "深蓝L06工具箱",
           "shortDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装",
-          "longDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装\n\n深蓝L06工具箱（包名 `dev.deepal.toolbox`）是专为**深蓝 L06（WUTONG C518）车机**打造的原生 Android 工具箱，使用 Kotlin 与 Material 3 开发，运行轻量、界面贴合车机横屏大屏。\n\n表中「可用」列为 **2.3.0 正式版**已发布的能力。仍在使用 1.4.0 的用户需先升级，才能使用标有「2.0 新增」的模块（见 [CHANGELOG](CHANGELOG.md)）。\n\n在**手机竖屏**打开工具箱，会自动进入「手机伴侣」形态；横屏、宽屏与车机形态仍保留原来的六个工具界面。手机变成车机的遥控器：连上同一网络的车机后，装应用、传文件、截屏、管应用都在手机上完成，**车机不需要预装工具箱**。底部是「连接 / 安装 / 工具」三项悬浮胶囊导航，右上角 `i` 图标进入独立「更多」页。\n\n更多：右上角 i 进入；车机界面预览、按真实速度测速下载节点、更新与 GitHub 令牌\n\n点击右上角 `i` 图标进入「更多」，打开默认关闭的「车机界面预览」，点进任一示例试用。旋转手机会保留当前页面和示例设置。从子页返回会回到预览首页，再返回或点「退出预览」会清空示例并回到「更多」（按返回回到进入前的主标签）。预览只使用示例数据，不会读取你的安装包、安装应用或更改车机设置。\n\n1. 手机与车机连到**同一 Wi-Fi**，或让车机连接手机的个人热点。\n\n2. 车机侧开启调试授权：首次连接请在 **60 秒内**到车机屏幕点「允许调试」，建议勾选「一律允许」。\n\n3. 车机不需要预装工具箱；手机端工具箱会读取自身安装包，直接推送到车机。\n\n1. 前往 [Releases](https://github.com/yukiryo/deepal-toolbox/releases) 下载对应版本的 `deepal-l06-toolbox-X.Y.Z.apk`。\n\n2. 车机处于 **P 档、车辆静止** 状态下安装（首次需允许「安装未知来源应用」）。\n\n3. 打开工具箱，按首次引导完成执行方式与权限检查（媒体增强相关功能会申请通知使用权，氛围灯律动需录音权限用于混音采集）。",
-          "changelog": "### 新增\n\n- 检查更新新增「更新清单（update.json）」主通道与 Releases Atom 备用通道：优先读取随正式版 Release 发布的 `update.json`（含版本、更新说明、APK 名称/大小/SHA256 与下载地址），不再依赖 `api.github.com` 的匿名 60 次/小时限流；Atom 备用通道不需要 API 配额；GitHub API 降为最后兜底，支持 ETag 条件请求缓存与已填 Token 加速。\n- 下载加速节点列表支持在线更新：App 读取随 Release 发布的 `proxy-nodes.json`（缓存 24 小时，点击测速前自动刷新），解析时只接受 `https://` 前缀并过滤无效或保留条目，拉取失败沿用缓存或内置节点，自定义代理入口保留。\n- 更新面板测速改为真实下载测速：每个候选节点（含直连 raw）使用最新 APK 的真实下载地址，限时 4 秒、最多读取 512KB，计算实际下载速度与首字节延迟；面板按速度排序并显示「速度 · 延迟」，直连 raw 不再测 `api.github.com`。\n\n### 变更\n\n- 下载过程中新增慢速节点自动切换：开始出数据后连续下载满 3 秒平均低于 50KB/s，或满 15 秒仍未下到 1MB，即判定该节点过慢并自动切换下一候选节点，已下部分丢弃重下；文件长度、SHA256 与工具箱包名校验保持不变。\n- 更新下载提示文案与诊断日志同步调整：新增每个通道（更新清单 / Atom 备用 / GitHub API）的成败原因、在线节点列表刷新结果、测速速度与延迟、每个节点过慢或失败原因；全部下载节点失败时提示区分「失败或速度过慢」。\n\n### 修复\n\n- 修复自动测速只比较首字节延迟导致「直连 raw 延迟最低但下载很慢」的节点被排到第一位的问题：实测吞吐量成为排序主键，延迟仅作次要排序与展示；旧测速缓存缺少速度字段时仍可兼容降级为按延迟排序。\n- 修复内置节点列表中已失效节点（ghproxy.net、mirror.ghproxy.com、gh.ddlc.top、ghps.cc）被优先尝试的问题：按实际下载链路实测更新默认节点，并移除失效条目。\n\n完整文件校验值见本版本附件 SHA256.txt。",
+          "longDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装\n\n深蓝L06工具箱（包名 `dev.deepal.toolbox`）是专为**深蓝 L06（WUTONG C518）车机**打造的原生 Android 工具箱，使用 Kotlin 与 Material 3 开发，运行轻量、界面贴合车机横屏大屏。\n\n表中「可用」列为 **2.4.0 正式版**已发布的能力。仍在使用 1.4.0 的用户需先升级，才能使用标有「2.0 新增」的模块（见 [CHANGELOG](CHANGELOG.md)）。\n\n在**手机竖屏**打开工具箱，会自动进入「手机伴侣」形态；横屏、宽屏与车机形态仍保留原来的六个工具界面。手机变成车机的遥控器：连上同一网络的车机后，装应用、传文件、截屏、管应用都在手机上完成，**车机不需要预装工具箱**。底部是「连接 / 安装 / 工具」三项悬浮胶囊导航，右上角 `i` 图标进入独立「更多」页。\n\n更多：右上角 i 进入；车机界面预览、按真实速度测速下载节点、更新与 GitHub 令牌\n\n点击右上角 `i` 图标进入「更多」，打开默认关闭的「车机界面预览」，点进任一示例试用。旋转手机会保留当前页面和示例设置。从子页返回会回到预览首页，再返回或点「退出预览」会清空示例并回到「更多」（按返回回到进入前的主标签）。预览只使用示例数据，不会读取你的安装包、安装应用或更改车机设置。\n\n1. 手机与车机连到**同一 Wi-Fi**，或让车机连接手机的个人热点。\n\n2. 车机侧开启调试授权：首次连接请在 **60 秒内**到车机屏幕点「允许调试」，建议勾选「一律允许」。\n\n3. 车机不需要预装工具箱；手机端工具箱会读取自身安装包，直接推送到车机。\n\n1. 前往 [Releases](https://github.com/yukiryo/deepal-toolbox/releases) 下载对应版本的 `deepal-l06-toolbox-X.Y.Z.apk`。\n\n2. 车机处于 **P 档、车辆静止** 状态下安装（首次需允许「安装未知来源应用」）。\n\n3. 打开工具箱，按首次引导完成执行方式与权限检查（媒体增强相关功能会申请通知使用权，氛围灯律动需录音权限用于混音采集）。",
+          "changelog": "## 本次更新内容\n\n### 新增\n- **氛围灯「专辑封面取色」律动风格（第 7 套风格）**：完全在车机本地离线提取正在播放歌曲的专辑封面主色与辅助点缀色，并按深蓝 L06 256 色灯色特征精准映射。切歌时大跨度色差迅速切入新主色、重鼓点轻弹辅助色呼应，纯黑白封面或未授权媒体读取时平滑回退原车基线色。\n- **氛围灯「采集音源」双通道选择**：默认保留「系统混音（推荐·免打扰）」（开机免弹窗自启、高保真直采），新增可选「车内麦克风」音源（内置二阶 110Hz 抗胎噪/风噪高通滤波器与稳态路噪自适应抑制），方便在蓝牙音频、外部音源或系统混音受限场景使用；通话、语音交互或后台启动无前台权限时自动避让或安全回退系统混音。\n- **新一代实时音频与底鼓分析引擎**：引入 115Hz 二阶巴特沃斯时域低通底鼓检测、快慢双包络防重触、正谱通量兜底、BPM 拍速估测以及自适应曲风对比度（电音/摇滚自动拉开明暗反差，人声/抒情保持通透柔和不发暗）。\n\n### 优化与变更\n- 氛围灯刷新帧率由 12.5fps 提升至 **25fps（40ms）**，系统混音同步开启时域 Waveform 与频域 FFT 双通道高速采集，跟拍响应与拍隙收暗更利落。\n- 完整保留原车氛围灯开关自动静默待机与重连握手、1.8 秒无音源温和呼吸兜底、500ms 淡出归位原车色、通话/语音与 QQ 音乐避让机制。\n- 脱敏诊断日志与状态汇总同步补全采集音源、底鼓分析与封面取色状态，便于实车调优排查。\n\n### 安装与升级说明\n- 与 1.4.0 及 2.x 系列完全同包名（`dev.deepal.toolbox`）同官方签名，可直接覆盖升级并保留全部配置。\n- 使用「专辑封面取色」需授予「通知使用权」以读取正在播放歌曲的专辑封面；使用「车内麦克风」需已授予录音权限。\n- 请在车辆处于 **P 档、静止状态** 下安装与调试。",
           "icon": "https://raw.githubusercontent.com/yukiryo/deepal-toolbox/cab5d9dfab8ce6817144a9dfabbb55a47275de38/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -338393,18 +338393,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.3.0",
-          "version": "2.3.0",
-          "versionName": "2.3.0",
-          "versionCode": "97",
-          "releaseUrl": "https://github.com/yukiryo/deepal-toolbox/releases/tag/v2.3.0",
-          "publishedAt": "2026-12-18T11:54:15Z",
+          "releaseTag": "v2.4.0",
+          "version": "2.4.0",
+          "versionName": "2.4.0",
+          "versionCode": "98",
+          "releaseUrl": "https://github.com/yukiryo/deepal-toolbox/releases/tag/v2.4.0",
+          "publishedAt": "2026-12-22T05:20:59Z",
           "apk": {
-            "name": "deepal-l06-toolbox-2.3.0.apk",
-            "id": 900875609,
-            "download": "https://github.com/yukiryo/deepal-toolbox/releases/download/v2.3.0/deepal-l06-toolbox-2.3.0.apk",
-            "size": 11038114,
-            "sha256": "fbb3dae9e9a88f2fde99a75e8e86357923684134d77ed84429f60eba1eed1c9e",
+            "name": "deepal-l06-toolbox-2.4.0.apk",
+            "id": 919723527,
+            "download": "https://github.com/yukiryo/deepal-toolbox/releases/download/v2.4.0/deepal-l06-toolbox-2.4.0.apk",
+            "size": 11057142,
+            "sha256": "ee610cbf88b161b2cc16b07dbcfb42b066dab709df2e217fa114334f6a28cc53",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "361c01c0b0899958b81aaea42ee2c69aa165d5355638a28d195bad71ba350aa0"
@@ -338418,6 +338418,9 @@
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
@@ -338452,7 +338455,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 120
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -583346,6 +583349,95 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T05:31:24.474168+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
