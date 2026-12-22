@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T17:16:29.641987+00:00",
+  "generatedAt": "2026-12-22T17:46:24.294772+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -19342,26 +19342,26 @@
       "name": "Shevery",
       "shortDescription": "When developing apps that requires root, the most common method is to run some commands in the su shell. For example, there is an app that uses the `pm enable/disable` command to e",
       "longDescription": "When developing apps that requires root, the most common method is to run some commands in the su shell. For example, there is an app that uses the `pm enable/disable` command to enable/disable components.\n\nThis method has very big disadvantages:\n\n1. **Extremely slow** (Multiple process creation)\n\n2. Needs to process texts (**Super unreliable**)\n\n3. The possibility is limited to available commands\n\n4. Even if ADB has sufficient permissions, the app requires root privileges to run\n\nShizuku uses a completely different way. See detailed description below.\n\nFirst, we need to talk about how app use system APIs. For example, if the app wants to get installed apps, we all know we should use `PackageManager#getInstalledPackages()`. This is actually an interprocess communication (IPC) process of the app process and system server process, just the Android framework did the inner works for us.\n\nAndroid uses `binder` to do this type of IPC. `Binder` allows the server-side to learn the uid and pid of the client-side, so that the system server can check if the app has the permission to do the operation.\n\nUsually, if there is a \"manager\" (e.g., `PackageManager`) for apps to use, there should be a \"service\" (e.g., `PackageManagerService`) in the system server process. We can simply think if the app holds the `binder` of the \"service\", it can communicate with the \"service\". The app process will receive binders of system services on start.\n\nShizuku guides users to run a process, Shizuku server, with root or ADB first. When the app starts, the `binder` to Shizuku server will also be sent to the app.\n\nThe most important feature Shevery provides is something like be a middle man to receive requests from the app, sent them to the system server, and send back the results. You can see the `transactRemote` method in `rikka.shizuku.server.ShizukuService` class, and `moe.shizuku.api.ShizukuBinderWrapper` class for the detail.",
-      "changelog": "## Changes\r\n\r\n- Fixed a root startup hang reported on ColorOS and KernelSU by writing the process ID and newline together ([#417](https://github.com/HmnDev-Tech/shevery/issues/417)).\r\n- Fixed custom launcher names in Stealth APKs ([#418](https://github.com/HmnDev-Tech/shevery/issues/418)) and corrected the themed launcher icon ([#413](https://github.com/HmnDev-Tech/shevery/issues/413)).\r\n- Improved ADB discovery and boot recovery, and added support for Headless System User Mode (HSUM) ([#416](https://github.com/HmnDev-Tech/shevery/pull/416)).\r\n- Improved Dhizuku permission forwarding through the compatibility stub, validated grants against the installed caller, and tightened Binder permission checks.\r\n- Added a runtime Permission Manager, restored Device Owner settings controls, and introduced a redesigned Logs screen.\r\n- Expanded Simplified and Traditional Chinese translations ([#411](https://github.com/HmnDev-Tech/shevery/issues/411)) and updated Farsi, Russian, and Kazakh translations.\r\n- Updated Kotlin to 2.5.0, Coil to 3.7.0, and the Rust dependencies used for ADB and APK processing.\r\n\r\n**Full changelog:** https://github.com/HmnDev-Tech/shevery/compare/15.0.r1102...15.0.r1151",
+      "changelog": "## What's new\r\n\r\n- Comput returns with an embedded Termux terminal, ADB commands, persistent terminal sessions and integrated rish.\r\n- Added a Material 3 Expressive, step-by-step guide for configuring rish in external Termux.\r\n- Improved application startup, backup, credentials and update reliability; added APK export and device installer options.\r\n- Fixed Android TV TCP startup, ADB module file access and module session handling.\r\n- Updated Persian translations and Android dependencies.\r\n\r\n**Build:** [GitHub Actions #1197](https://github.com/HmnDev-Tech/shevery/actions/runs/51113435826) — release APK, regression tests and signature verification passed.\r\n\r\n**Full changelog:** https://github.com/HmnDev-Tech/shevery/compare/15.0.r1151...15.0.r1190",
       "package": "com.hamondev.shevery",
       "repository": "HmnDev-Tech/shevery",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "optional",
-      "releaseTag": "15.0.r1151",
-      "version": "15.0.r1151",
-      "versionName": "15.0.r1151",
-      "publishedAt": "2026-12-09T16:15:53Z",
-      "versionCode": "1151",
+      "releaseTag": "15.0.r1190",
+      "version": "15.0.r1190",
+      "versionName": "15.0.r1190",
+      "publishedAt": "2026-12-22T17:32:21Z",
+      "versionCode": "1190",
       "icon": "https://raw.githubusercontent.com/HmnDev-Tech/shevery/0dbe6afacfcf10e321b989b82025ecaa619760eb/manager/src/main/ic_launcher-playstore.png",
       "banner": "https://raw.githubusercontent.com/HmnDev-Tech/shevery/0dbe6afacfcf10e321b989b82025ecaa619760eb/manager/src/main/res/mipmap-xhdpi/banner.png",
-      "releaseUrl": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1151",
+      "releaseUrl": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1190",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 2018,
       "apk": {
-        "name": "shevery-v15.0.r1151-release.apk",
-        "size": 10773607,
-        "download": "https://github.com/HmnDev-Tech/shevery/releases/download/15.0.r1151/shevery-v15.0.r1151-release.apk",
+        "name": "shevery-v15.0.r1190-release.apk",
+        "size": 11586009,
+        "download": "https://github.com/HmnDev-Tech/shevery/releases/download/15.0.r1190/shevery-v15.0.r1190-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -19428,11 +19428,14 @@
           },
           {
             "name": "com.rosan.dhizuku.permission.API"
+          },
+          {
+            "name": "com.termux.permission.RUN_COMMAND"
           }
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 37,
-        "downloadCount": 16180,
+        "downloadCount": 28,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f1673c7e4ecdbaecc134dae9ffd7f8ce0815d58deb4d590d8770f7ed8cd61670"
@@ -72855,27 +72858,27 @@
     {
       "name": "A11yMCP",
       "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`*",
-      "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
-      "changelog": "## A11yMCP v2026.12.23-03\n\n### 주요 변경사항\n- 제어/상태 → 디스플레이 카드에 '화면 리스 (동시 접근 잠금)' 잠금/허용 토글 추가 (허용 시 루틴 실행 중 AI의 실시간 화면·상태 조회 가능)\n\n### 커밋 내역 (v2026.12.23-02..v2026.12.23-03)\n- Bump VERSION to 2026.12.23-03 (`61db012`)\n- Add Screen Lease (lock/allow) toggle to Display settings for live AI inspection during routines (`cb23cd9`)",
+      "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋, 그리고 `제어/상태 → 디스플레이`의 **화면 리스 (`잠금` / `허용`)** 토글(허용 시 루틴 실행 중 AI 실시간 상태 확인 가능)을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
+      "changelog": "## A11yMCP v2026.12.23-04\n\n### 주요 변경사항\n- .a11ymcp 공유 파일 정화: 루틴 실행 기록(run_history)·로그·상태 및 예약작업/트리거 실행 이력·빈 배열을 제거하고 순수 정의만 공유\n- 루틴 로그·스크립트 화면 분리: 로그 진입 시 로그만, 스크립트 진입 시 스크립트만 표시 (상단 원형 ✕ 닫기 버튼 적용)\n- 루틴 로그 뷰에 실행 로그 비우기 버튼 및 디버그 로그(.txt) 공유 버튼 추가\n\n### 커밋 내역 (v2026.12.23-03..v2026.12.23-04)\n- Bump VERSION to 2026.12.23-04 and sync release notes (`3d60799`)\n- Separate routine log and script views with log clear and debug-log share actions (`0e93cab`)\n- Strip run_history, logs, and runtime metadata from exported .a11ymcp bundles (`d8c463f`)\n- Sync documentation through v2026.12.23-03 and clarify CI release signing rules (`223dd02`)",
       "package": "com.djjproject.a11ymcp",
       "repository": "djjproject/a11ymcp",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.23-03",
-      "version": "2026.12.23-03",
-      "versionName": "2026.12.23-03",
-      "publishedAt": "2026-12-22T16:32:05Z",
-      "versionCode": "741",
+      "releaseTag": "v2026.12.23-04",
+      "version": "2026.12.23-04",
+      "versionName": "2026.12.23-04",
+      "publishedAt": "2026-12-22T17:40:03Z",
+      "versionCode": "745",
       "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
       "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
-      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.23-03",
+      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.23-04",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 17,
       "apk": {
         "name": "a11ymcp-full.apk",
-        "size": 19939500,
-        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.23-03/a11ymcp-full.apk",
+        "size": 19943596,
+        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.23-04/a11ymcp-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -73009,7 +73012,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 4,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
