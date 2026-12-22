@@ -676,7 +676,7 @@
     "name": "DualMonetFileManager",
     "shortDescription": "现代 Material 3 莫奈动态取色 × MT 风格双栏高效操控 × APK 逆向与独立翻译插件生态",
     "longDescription": "现代 Material 3 莫奈动态取色 × MT 风格双栏高效操控 × APK 逆向与独立翻译插件生态\n\n🤖 本项目由 Google Gemini（Gemini Agent） 开发构建，由 @huztr 策划维护与实机验证\n\n原生支持 ZIP（含 AES 加密）、7Z、TAR（.gz / .bz2 / .xz）、RAR\n\n解压弹窗支持「解压到当前目录 / 文件夹」及「基于另一窗口路径」\n\nAPK 深度检视：基于 apksig 校验 V1/V2/V3/V3.1 签名与 X.509 证书指纹，支持加固特征识别\n\n分包处理：支持 .apks / .xapk / .apkm 安装、合并与重签名\n\nAXML &amp; ARSC：二进制 AndroidManifest.xml 反编译、resources.arsc 字符串编辑与翻译模式\n\nDEX &amp; Smali：基于 smali/dexlib2 支持多 DEX 编辑、字符串池检索、Smali 互转与批量汉化\n\n打开 App 左侧抽屉 → `工具` → `插件` → `插件仓库`，添加以下订阅 URL 即可在线浏览、一键安装与更新：\n\nhttps://raw.githubusercontent.com/huztr/DualMonetFileManager/main/plugin-repo/index.json\n\nUI[\"🎨 Jetpack Compose UI\\nMaterial 3 Monet · 双栏视图\\n多选过滤 · 媒体/Hex/SQLite 查看器\"]\n\nVM[\"🧠 MainViewModel & State\\n双窗状态机 · 目录缓存 · 任务进度\"]",
-    "changelog": "### 双栏莫奈文件（DualMonet File Manager）v1.0.25 (Build 26)\r\n\r\n#### ✨ 新特性与交互升级\r\n- **新增 Root (`su`) 权限接口（Root / Shizuku / Dhizuku 三通道并存）**：\r\n  - 兼容 Magisk / KernelSU / APatch / SuperSU，自动协商 `su --mount-master` / `su -mm` 全局挂载命名空间，直访 `/`、`/data`、`/system`、`Android/data` 与 `chmod` / Root Shell。\r\n  - 设置页新增独立 Root 授权与断开卡片；APK 安装弹窗与长按工具菜单支持 Root (UID 0) 单包及分包静默安装（支持 `-r` / `-d` / `-g`）。\r\n- **主页上滑「最近 / 书签」1:1 实时跟手**：从底部操作栏上滑或展开后拖动栏框横条/标题栏，栏框顶部实时跟随手指位置并支持自由停靠与快速上抛/下滑收起。\r\n- **已安装应用改为拖动全屏**：移除顶部横条点击切换全屏，改为上下拖动顶部横条/标题栏平滑跟手展开至全屏或拖回半屏，保留列表下滑不关闭与点击外部关闭。\r\n- **设置页改为全屏仅返回键退出**：移除设置页面的下滑关闭与外部点击关闭手势，固定顶部返回按钮并仅通过返回键退出。\r\n\r\n#### 📦 安装包信息\r\n- 文件：`DualMonetFileManager-v1.0.25-release.apk`（3.50 MB · R8 单 DEX 裁剪 · 40/40 单元测试通过）\r\n- SHA-256：`A89D9B9A268395FC73C2820C54578EE9B05AEBD98993E4680D1A44A1382C6A29`",
+    "changelog": "## [v1.0.27] (Build 28) - 2026-12-20\r\n\r\n### 🐛 修复与优化\r\n- **修复 APK 深度结构分析器不显示权限**：\r\n  - 将 `ApkInspector.analyzeDeep` 改为直接解析二进制 `ResXmlDocument`，按 Android 标准属性资源 ID（如 `0x01010003`）与属性名双重匹配提取权限、组件与 SDK/安全配置，彻底避免因框架资源表未命中或混淆属性名（`android:r0x0101xxxx`）导致权限为空的问题。\r\n  - 文本 XML 兜底解析同步兼容 `r0x0101xxxx` 与 `<uses-permission-sdk-m>`，并接入系统 `PackageManager.getPackageArchiveInfo(..., GET_PERMISSIONS)` 作为权限与基础信息的补充兜底。\r\n\r\n### 🧪 质量验证\r\n- 新增未解析资源 ID 属性、`<uses-permission-sdk-m>` 与实包二进制 Manifest 权限解析回归测试，**43 / 43** 项单元测试全部通过，`:app:lintVitalRelease` 零错误。\r\n\r\n### 📦 安装包校验\r\n- 文件：`DualMonetFileManager-v1.0.27-release.apk`（3.61 MiB / 3,789,274 bytes）\r\n- SHA-256：`76bbf3f548a44136c93a7f693052fd37bc939d9c9e7433db1c1fca403d127bea`",
     "icon": null,
     "banner": "https://raw.githubusercontent.com/huztr/DualMonetFileManager/606c3ab3d6ee492829b6c3fe6478f89cb670843b/assets/banner.svg",
     "declaredRequiresShizuku": null,
@@ -714,18 +714,18 @@
       "roleBasis": "Other runtime engine detected; functional scope is inferred"
     },
     "embeddedIcon": "data:image/webp;base64,UklGRnIDAABXRUJQVlA4IGYDAABQGgCdASqwALAAPj0cjEMiIiGXDlQ8IAPEtLdur7eRxlIAAvWPyr/VesLXO/4D5VfZ0u9bjX9MdJP4waJ7/d+oNnq/oBnKH+3KopGq+o2hUdU/rj839wdXooHfgBrgZP/V0PZbzGotxRAMYpqE9hpHOZzRRkxIhecckkux1bbnKfAVmXQybZ7kfxzMiXLviaqYJX9TA2V9WNUYZORFOdJZaCNCQPmY8tArHWF14KiTMVTFHTv/q/BQ7cfTuZQnTqID1V4pTHiDCmwHhJZ+8lvg9Ltlgwemo2hUdOAA/vD6b60iGd/wbJFOHgAAAhuQ253GzQkWtBJT1mtqWQQv2QPEggMQtmkfBHeTN1jo6gMHGtSI9jvTw8QTg0z991Am7q78/uAiLEC7BswQveoRJHSVok7GEaWoSsp1cedU2ZT6WM3ZsPVbEzeT8yV1WtEkyPhH8f4wvomQshcXslwgeJ4rp/ZuoIO4ppS6pMAAbXowwEmxlhuBmDSu32Rj3DzKUCSYhAQZNucm9kVN6Id9FwS2CBgCgsAhdsyRRjf2B+Jqzzgazex+4Ii27keQpN5gMDsxta30gV5FmFyRH8T6w4Wf/h7wv7ZpZeTIy9Jqt4agSoZ4+aywRL+ZSHRRCpp52kHFPmEZYkk7hAHDViRaIsWUbfbdyng2m4b613sgWJU1/1cR11hGQORBm43eLxD4lYoxdaGc8KSwKFOXFPzHbtuN50iZaVA39Xq9hWynhwFYzIXlD7dIZFSCqLjTLJb5Xa/wj/Ij2Mkv6wiSi6ggCrPLb1u5+ZZfwyehs+pVZ2aT6wTi5pBcrVOU93vktiXEGUDD5I0CD1IEnDk8+4rU5XgAU5kHfIClmiy3tgq7WrbtREUTl7ntE9rjUV9Rqpx5fReDkQeMHxKygYSbNcLKGWOjs9wN7jsMBkOs8O4uNk17ZUUskI35W9+Y0GwTvMF083MvrEnmuB9XqfhlqS2sgLFrUhsQqTIKBdehGyqQvHFjHjJMpvy7SQOtZQqn5dDuqkYgo7nokjM3G34+z9Z9o6kMWSCtP1L64Pid/PQXDW/PmxpTROSP7hgCE8a06MhA296LU+kYSplT8IcQvRJk2bgNh3+pG+Agc76ygf+gCwMM92BEo3JGxAjH2kuy1YrrTAAAAAAAAAA=",
-    "releaseTag": "v1.0.25",
-    "version": "1.0.25",
-    "versionName": "1.0.25",
-    "versionCode": "26",
-    "releaseUrl": "https://github.com/huztr/DualMonetFileManager/releases/tag/v1.0.25",
-    "publishedAt": "2026-12-16T11:57:01Z",
+    "releaseTag": "v1.0.27",
+    "version": "1.0.27",
+    "versionName": "1.0.27",
+    "versionCode": "28",
+    "releaseUrl": "https://github.com/huztr/DualMonetFileManager/releases/tag/v1.0.27",
+    "publishedAt": "2026-12-20T12:58:50Z",
     "apk": {
-      "name": "DualMonetFileManager-v1.0.25-release.apk",
-      "id": 890250693,
-      "download": "https://github.com/huztr/DualMonetFileManager/releases/download/v1.0.25/DualMonetFileManager-v1.0.25-release.apk",
-      "size": 3674250,
-      "sha256": "a89d9b9a268395fc73c2820c54578ee9b05aebd98993e4680d1a44a1382c6a29",
+      "name": "DualMonetFileManager-v1.0.27-release.apk",
+      "id": 910688673,
+      "download": "https://github.com/huztr/DualMonetFileManager/releases/download/v1.0.27/DualMonetFileManager-v1.0.27-release.apk",
+      "size": 3789274,
+      "sha256": "76bbf3f548a44136c93a7f693052fd37bc939d9c9e7433db1c1fca403d127bea",
       "signatureStatus": "verified",
       "signerSha256Set": [
         "1b3b8f7d72fe5ccc5be54a9601f3a6ac42f464309a603b6d65f0cf7bc0bbaa26"
@@ -777,67 +777,7 @@
       "targetSdkVersion": 35,
       "downloadCount": 4
     },
-    "variants": [
-      {
-        "name": "DualMonetFileManager_v1.0.25_b26_20261216_195307_release.apk",
-        "id": 890251160,
-        "download": "https://github.com/huztr/DualMonetFileManager/releases/download/v1.0.25/DualMonetFileManager_v1.0.25_b26_20261216_195307_release.apk",
-        "size": 3674250,
-        "sha256": "a89d9b9a268395fc73c2820c54578ee9b05aebd98993e4680d1a44a1382c6a29",
-        "versionCode": "26",
-        "versionName": "1.0.25",
-        "signatureStatus": "verified",
-        "signerSha256Set": [
-          "1b3b8f7d72fe5ccc5be54a9601f3a6ac42f464309a603b6d65f0cf7bc0bbaa26"
-        ],
-        "manifestPermissions": [
-          {
-            "name": "android.permission.ACCESS_NETWORK_STATE"
-          },
-          {
-            "name": "android.permission.INTERNET"
-          },
-          {
-            "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-          },
-          {
-            "name": "android.permission.QUERY_ALL_PACKAGES"
-          },
-          {
-            "name": "android.permission.READ_EXTERNAL_STORAGE",
-            "maxSdk": 32
-          },
-          {
-            "name": "android.permission.READ_MEDIA_AUDIO"
-          },
-          {
-            "name": "android.permission.READ_MEDIA_IMAGES"
-          },
-          {
-            "name": "android.permission.READ_MEDIA_VIDEO"
-          },
-          {
-            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-          },
-          {
-            "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-            "maxSdk": 29
-          },
-          {
-            "name": "com.dualmonet.filemanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-          },
-          {
-            "name": "com.rosan.dhizuku.permission.API"
-          },
-          {
-            "name": "moe.shizuku.manager.permission.API_V23"
-          }
-        ],
-        "minSdkVersion": 26,
-        "targetSdkVersion": 35,
-        "downloadCount": 2
-      }
-    ],
+    "variants": [],
     "publisherMetadataMatched": false,
     "githubStars": 0
   },
@@ -1124,7 +1064,7 @@
     "name": "涟漪（Ripple）",
     "shortDescription": "涟漪是一款支持 **Android 8.0+** 与 **iOS 16.0+（Screen Time API）** 的自控与防沉迷小工具：到点让手机安静下来，给刷不停的 App 定个每日时长；想放松规则或卸载，先等一会儿。无论自己戒短视频，还是家长给孩子管手机都能用。",
     "longDescription": "涟漪是一款支持 **Android 8.0+** 与 **iOS 16.0+（Screen Time API）** 的自控与防沉迷小工具：到点让手机安静下来，给刷不停的 App 定个每日时长；想放松规则或卸载，先等一会儿。无论自己戒短视频，还是家长给孩子管手机都能用。",
-    "changelog": "## What's New (Android v0.1.42)\n\n- Fixed the confirm button at the bottom of Open After Limit being pushed off screen when many apps are allowed.\n- Fixed WeChat Scan, payment and receiving money opened from a home screen shortcut still showing the daily open limit page after today's opens were used up.\n- Fixed vivo phones with app encryption turned on wrongly showing the Private Space block page when opening an encrypted app.\n- Fixed Force stop still working on the app details page opened from Settings on Xiaomi HyperOS. Anti-Uninstall now covers the new Xiaomi app details page.\n\nThis update is Android only. The iPhone app stays at v0.1.5.\n\n## Install and verify\n\n- File: `ripple-v0.1.42.apk` (12,200,994 bytes)\n- SHA-256: `36ca75cd8e6070f63ba65f841992c138ecad6e5e26734a9d466d466e88ac03e4`\n- Check it with `shasum -a 256 ripple-v0.1.42.apk` before you install.\n- Auto-update with Obtainium: add `https://github.com/ripplefocus/ripplefocus.github.io`. Every release is signed with the same certificate, so updates install over the old version. Steps: https://ripplefocus.github.io/en/#obtainium\n- Ripple is not on Google Play because it needs an Accessibility Service and Device Administrator for uninstall protection.\n\n---\n\n## 更新内容（安卓 v0.1.42）\n\n- 修复「用完后打开」里可用 App 较多时，底部的确认按钮被挤出屏幕点不到的问题。\n- 修复微信今日打开次数用完后，从快捷方式打开扫一扫、收付款或收款码时仍会弹出次数用完页的问题。\n- 修复 vivo 手机开启应用加密后，打开加密的 App 时误弹「现在不能用隐私空间」拦截页的问题。\n- 修复小米澎湃 OS 上从系统设置进入应用详情页仍能点强制停用的问题，防卸载现在覆盖新版小米应用详情页。\n\n这次只更新安卓，iPhone 版仍是 v0.1.5。\n\nSHA-256：`36ca75cd8e6070f63ba65f841992c138ecad6e5e26734a9d466d466e88ac03e4`",
+    "changelog": "## What's New (Android v0.1.43)\n\n- Added automatic suggestions for daily limits and focus schedules on the Limits tab based on your past 7 days of usage. Suggestions are calculated locally on your phone and never loosen existing rules.\n- System Settings is now blocked during focus schedules, Complete Lock, daily limits, usage windows, and whole-phone rest breaks, while keeping temporary access when Ripple opens permission setup, Advanced Protection, or Accessibility recovery. You can also allow Settings or set a daily limit for it in the app list.\n- Improved floating window and overlay blocking: tall or wide single floating windows are no longer treated as split-screen, split-screen halves now get an overlay cover with audio pause, restricted apps' own overlay windows are covered, and windows are rechecked right after Accessibility reconnects.\n- Anti-Uninstall now blocks the Reset app preferences / Restore defaults confirmation dialog in Settings and permission management pages.\n- Fixed reason review so entries where you typed your own text without picking a preset option now appear in My Reasons and the Log tab.\n\nThis update is Android only. The iPhone app stays at v0.1.5.\n\n## Install and verify\n\n- File: `ripple-v0.1.43.apk` (12,306,549 bytes)\n- SHA-256: `07fc60d6a2c3ffa5f75a9b8d3362de55a130d2771a7f522e32475b1e76967797`\n- Check it with `shasum -a 256 ripple-v0.1.43.apk` before you install.\n- Auto-update with Obtainium: add `https://github.com/ripplefocus/ripplefocus.github.io`. Every release is signed with the same certificate, so updates install over the old version. Steps: https://ripplefocus.github.io/en/#obtainium\n- Ripple is not on Google Play because it needs an Accessibility Service and Device Administrator for uninstall protection.\n\n---\n\n## 更新内容（安卓 v0.1.43）\n\n- 「自律 APP」页新增按近 7 天使用习惯自动推荐每日限额与自律时段，在本机直接计算，不存文件不上传，且只收紧不放松现有规则。\n- 被限制期间以及整台手机休息时，直接拦截系统「设置」；保留涟漪自身发起的权限引导、高级保护和无障碍恢复跳转放行，也可以在应用选择列表里按需放行设置或单独设限额。\n- 加强小窗与悬浮窗防绕过：竖长或横长单小窗不再误判成分屏，分屏半窗也加遮罩并暂停音频，受限应用自绘的系统悬浮窗纳入遮罩拦截，无障碍重连后立刻补扫窗口。\n- 防卸载新增拦截设置与权限管理页里的「恢复默认设置 / 重置应用偏好设置」确认框。\n- 修复原因回看里只写文字、未选预设选项的记录在「我的原因」和「记录」页不显示的问题。\n\n这次只更新安卓，iPhone 版仍是 v0.1.5。\n\nSHA-256：`07fc60d6a2c3ffa5f75a9b8d3362de55a130d2771a7f522e32475b1e76967797`",
     "icon": "https://raw.githubusercontent.com/ripplefocus/ripplefocus.github.io/372c0d718a99c48ec706723e79a5b5250c382554/logo.png",
     "banner": null,
     "declaredRequiresShizuku": null,
@@ -1160,18 +1100,18 @@
       "roleBasis": "Other runtime engine detected; functional scope is inferred"
     },
     "embeddedIcon": "data:image/webp;base64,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",
-    "releaseTag": "v0.1.42",
-    "version": "0.1.42",
-    "versionName": "0.1.42",
-    "versionCode": "79",
-    "releaseUrl": "https://github.com/ripplefocus/ripplefocus.github.io/releases/tag/v0.1.42",
-    "publishedAt": "2026-12-13T13:18:10Z",
+    "releaseTag": "v0.1.43",
+    "version": "0.1.43",
+    "versionName": "0.1.43",
+    "versionCode": "80",
+    "releaseUrl": "https://github.com/ripplefocus/ripplefocus.github.io/releases/tag/v0.1.43",
+    "publishedAt": "2026-12-20T15:32:24Z",
     "apk": {
-      "name": "ripple-v0.1.42.apk",
-      "id": 874698180,
-      "download": "https://github.com/ripplefocus/ripplefocus.github.io/releases/download/v0.1.42/ripple-v0.1.42.apk",
-      "size": 12200994,
-      "sha256": "36ca75cd8e6070f63ba65f841992c138ecad6e5e26734a9d466d466e88ac03e4",
+      "name": "ripple-v0.1.43.apk",
+      "id": 911286893,
+      "download": "https://github.com/ripplefocus/ripplefocus.github.io/releases/download/v0.1.43/ripple-v0.1.43.apk",
+      "size": 12306549,
+      "sha256": "07fc60d6a2c3ffa5f75a9b8d3362de55a130d2771a7f522e32475b1e76967797",
       "signatureStatus": "verified",
       "signerSha256Set": [
         "cdd6dc8607ac787b0ba29cbce1f77a41d03e2519aa56659376d9070f241006a1"
@@ -1237,11 +1177,11 @@
       ],
       "minSdkVersion": 26,
       "targetSdkVersion": 35,
-      "downloadCount": 87
+      "downloadCount": 3
     },
     "variants": [],
     "publisherMetadataMatched": false,
-    "githubStars": 32
+    "githubStars": 33
   },
   {
     "name": "ZKMNEXT GameSpace",
@@ -1480,7 +1420,7 @@
       "download": "https://github.com/elhizazi1/RawanIDE/releases/download/1.1.0/RawanIDE-release-signed.apk",
       "size": 7302741,
       "sha256": "192aa6a789698e6c46a73dccf6a7963db79c686ab8bc6130e6ed6b1222ccfe90",
-      "downloadCount": 208,
+      "downloadCount": 225,
       "manifestPermissions": [
         {
           "name": "android.permission.ACCESS_LOCAL_NETWORK"
