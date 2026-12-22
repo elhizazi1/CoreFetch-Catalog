@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T13:31:29.191011+00:00",
+  "generatedAt": "2026-12-22T14:01:34.339654+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -22181,24 +22181,24 @@
       "name": "Bulle",
       "shortDescription": "Une « Dynamic Island » pour Android : une bulle animée posée autour du trou de la caméra, qui affiche la musique, les activités en cours et les alertes système, et qui réagit à des",
       "longDescription": "Une « Dynamic Island » pour Android : une bulle animée posée autour du trou de la caméra, qui affiche la musique, les activités en cours et les alertes système, et qui réagit à des gestes.\n\n100 % locale : sans compte, sans serveur, sans analytics. Toutes les fonctions sont gratuites.\n\ncore/island    IslandContent, IslandModule + ModuleRegistry, Priority, ContentHub, IslandArbiter\n\ncore/settings  BulleSettings (JSON, DataStore) — un sous-objet par fonctionnalité\n\ncore/actions   Gestes → actions (ActionExecutor)\n\nisland/        Service d'accessibilité, fenêtre d'overlay, contrôleur d'état, rendu Compose\n\nmodules/       Un dossier par fonctionnalité : music, live, call, alerts, echo, deck, rules, search, volet,\n\nnotifications/ NotificationListenerService partagé\n\nsystem/        Maintien en vie, surveillance, boot, tuiles\n\nChaque contenu de l'île est un **module indépendant** (source + priorité + vue compacte + vue étendue) enregistré dans `modules/Modules.kt` : ajouter un module ne touche pas au cœur.\n\nLes modules **hors île** (Halo, Bords, Veille) implémentent `IslandAddon` et sont enregistrés au même endroit : le service d'accessibilité de l'île les démarre à sa connexion et leur prête ses overlays — aucun autre service n'est créé.\n\nTélécharger le dernier APK depuis les [Releases](https://github.com/karelisio/bulle/releases/latest). L'appli se met ensuite à jour toute seule.",
-      "changelog": "**Corrections (audit)**\n- Veille : la quitter par Accueil ou ouvrir une autre appli rend la main à l'île, aux Bords, au Volet et au Halo. Ils restaient coupés tant que Veille n'était pas fermée.\n- Plein écran : après une oscillation, la détection se met en pause 2 minutes puis reprend. Elle restait coupée jusqu'à la reconnexion du service, et l'île passait par-dessus les vidéos. Seuil relevé pour ne plus réagir à un usage normal.\n- Halo écran éteint : le téléphone n'est plus reverrouillé si tu l'as déverrouillé entre-temps ou si un appel arrive.\n- Halo : un halo interrompu par l'extinction de l'écran ne se rejoue plus au rallumage ; « nouveau morceau » respecte l'écran éteint et l'économie d'énergie.\n- Volet : ses zones ne s'ouvrent plus par-dessus Veille.\n- Bords : un geste interrompu (zone désactivée doigt posé) est annulé proprement.\n\n**Batterie**\n- Animations de l'île compacte (musique, météo, téléchargements, activités, alertes) à 30 images/s au lieu de 120, figées en économie d'énergie.\n- Bords : la fenêtre du retour visuel est retirée après chaque geste.\n- Veille lancée à la main sur batterie : l'écran peut de nouveau s'éteindre après 30 minutes.\n- Veille désactivée : plus aucune surveillance. Activée : capteur d'orientation plus lent, contrôle périodique seulement en charge.\n- Règles automatiques : aucune écoute système sans règle activée.\n- Alertes : permissions revérifiées au changement d'appli, plus toutes les 20 s.\n- Écran : la position de l'île n'est recalculée que si le sens, la définition ou l'encoche changent.\n\n**Nettoyage**\n- Code mort retiré ; expiration des contenus et préparation de l'écran Veille mises en commun.",
+      "changelog": "**Nouveau style : Liquid Glass**\n- Réglages → Style → Interface : « Material » (par défaut, inchangé) ou « Liquid Glass », avec l'intensité des reflets.\n- Volet : tuiles, luminosité, média et notifications en verre. Les bords déforment et renvoient les couleurs de l'écran affiché derrière ; la tuile touchée s'illumine.\n- Fond du Volet : l'écran flouté apparaît derrière, même quand le système n'offre pas le flou des fenêtres (MagicOS). Son opacité suit le réglage du Volet et se renforce sur un écran très clair, pour garder le texte lisible.\n- Île : bulle en verre sombre ; ouverte, elle reflète l'écran.\n- Écrans de Bulle : cartes et barre de navigation en verre sur un fond coloré aux couleurs du thème.\n- Les reflets suivent l'inclinaison du téléphone.\n- Pour les reflets, Bulle capture l'écran une fois à l'ouverture du Volet ou de l'île. L'image reste en mémoire et est effacée à la fermeture ; rien n'est capturé en style Material. La description du service d'accessibilité le précise.\n- Économie d'énergie : ni capture ni capteur, verre simplifié. Contraste élevé : surfaces pleines.",
       "package": "com.karelisio.bulle",
       "repository": "Karelisio/Bulle",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.11.5",
-      "version": "0.11.5",
-      "versionName": "0.11.5",
-      "publishedAt": "2026-12-22T12:02:08Z",
-      "versionCode": "233",
-      "releaseUrl": "https://github.com/Karelisio/Bulle/releases/tag/v0.11.5",
+      "releaseTag": "v0.12.0",
+      "version": "0.12.0",
+      "versionName": "0.12.0",
+      "publishedAt": "2026-12-22T13:54:40Z",
+      "versionCode": "236",
+      "releaseUrl": "https://github.com/Karelisio/Bulle/releases/tag/v0.12.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 1,
       "apk": {
-        "name": "Bulle-v0.11.5.apk",
-        "size": 21072095,
-        "download": "https://github.com/Karelisio/Bulle/releases/download/v0.11.5/Bulle-v0.11.5.apk",
+        "name": "Bulle-v0.12.0.apk",
+        "size": 21109331,
+        "download": "https://github.com/Karelisio/Bulle/releases/download/v0.12.0/Bulle-v0.12.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -82914,35 +82914,35 @@
     {
       "name": "Rapleify",
       "shortDescription": "Turn 5G+ into clean 5G and tweak status bar icons via Shizuku, no root.",
-      "longDescription": "Rapleify turns 5G+ into clean 5G on Android without root or LSPosed, using Shizuku.\n\nYour signal bars, carrier aggregation, and real 5G speeds stay completely untouched. Rapleify only updates the network badge and lets you manage real status bar settings supported by Android.\n\nFeatures:\n- Hide only the \"+\" in 5G+ / 5G++ (keeps 5G and signal bars intact)\n- Strict 5G mode (show 5G only on an active NR cell)\n- Per-SIM CarrierConfig controls (SIM 1, SIM 2, or both)\n- Hide 4G+ / LTE+ plus symbol and hide RAT badge when mobile data is off\n- 17 status bar icon toggles via icon_blacklist (VoLTE, VoWiFi, VoNR, Wi-Fi, Mobile, Clock, Battery, Bluetooth, Alarm, NFC, VPN, Auto-rotate, Hotspot, Data Saver, Headset, Cast, DND)\n- System font weight (Normal / Medium / Bold) and text scale (0.85x - 1.3x)\n- Battery percentage and clock seconds toggles\n- Built-in read-only diagnostics and one-tap log sharing\n- Minimal monochrome OLED and light UI with no ads, trackers, or analytics\n\nCompatibility:\n- Confirmed working on Nothing Phone (2a) Plus (Nothing OS 4.1, Android 16)\n- Works on Android 9 - 16+ devices that respect CarrierConfigManager overrides (including a Shizuku Shell Bridge + UiAutomation broker path for Android 16 / MediaTek)\n- All CarrierConfig overrides are in-memory (persistent = false) and revert automatically on reboot or via Restore carrier defaults.\n\nRequirements:\n- Shizuku (started via Wireless Debugging or ADB)\n\nHonest limits:\n- Hiding only the 5G/4G text while keeping signal bars, hiding mobile icons per SIM, and changing font size/weight for the status bar alone are not possible with Shizuku (UID 2000) without root or LSPosed.",
-      "changelog": "- F-Droid and IzzyOnDroid readiness release\n- Added GPL-3.0-or-later LICENSE file\n- Disabled embedded Play dependenciesInfo metadata block for clean reproducible builds\n- Added Fastlane metadata, changelogs, 512x512 icon, and store screenshots\n- Signed with the same permanent release key (seamless update over v1.0.6)",
+      "longDescription": "Rapleify turns 5G+ into clean 5G on Android without root or LSPosed, using Shizuku.\n\nYour signal bars, carrier aggregation, and real 5G speeds stay completely untouched. Rapleify only updates the network badge and lets you manage real status bar settings supported by Android.\n\nFeatures:\n- Hide only the \"+\" in 5G+ / 5G++ (keeps 5G and signal bars intact)\n- Strict 5G mode (show 5G only on an active NR cell)\n- Per-SIM CarrierConfig controls (SIM 1, SIM 2, or both)\n- Custom carrier name override per SIM (inspired by nullbytepl/CarrierVanityName)\n- Hide 4G+ / LTE+ plus symbol and hide RAT badge when mobile data is off\n- 17 status bar icon toggles via icon_blacklist (VoLTE, VoWiFi, VoNR, Wi-Fi, Mobile, Clock, Battery, Bluetooth, Alarm, NFC, VPN, Auto-rotate, Hotspot, Data Saver, Headset, Cast, DND)\n- System font weight (Normal / Medium / Bold) and text scale (0.85x - 1.3x)\n- Battery percentage and clock seconds toggles\n- Built-in read-only diagnostics and one-tap log sharing\n- Minimal monochrome OLED and light UI with no ads, trackers, or analytics\n\nCompatibility:\n- Confirmed working on Nothing Phone (2a) Plus (Nothing OS 4.1, Android 16)\n- Works on Android 9 - 16+ devices that respect CarrierConfigManager overrides (including a Shizuku Shell Bridge + UiAutomation broker path for Android 16 / MediaTek)\n- All CarrierConfig overrides are in-memory (persistent = false) and revert automatically on reboot or via Restore carrier defaults.\n\nRequirements:\n- Shizuku (started via Wireless Debugging or ADB)\n\nHonest limits:\n- Hiding only the 5G/4G text while keeping signal bars, hiding mobile icons per SIM, and changing font size/weight for the status bar alone are not possible with Shizuku (UID 2000) without root or LSPosed.",
+      "changelog": "## Rapleify v1.0.8\n\nSigned with Rapleify's permanent release keystore so future updates install directly over this version without uninstalling.\n\n*(If you were on an older debug-signed test build, uninstall it once before installing this release.)*\n\n### What's included\n- **New:** Custom carrier provider name override (per-SIM) — credit to [`nullbytepl/CarrierVanityName`](https://github.com/nullbytepl/CarrierVanityName) for the OG idea\n- Hide only the `+` in `5G+` / `5G++` (keeps `5G` and signal bars untouched)\n- Tested working on **Nothing Phone (2a) Plus (Nothing OS 4.1, Android 16)** including proprietary `nt_*` rules\n- Shizuku Shell Bridge (`Shizuku.newProcess()`) + Android 16 `UiAutomation` broker path\n- Per-SIM controls (`SIM 1`, `SIM 2`, `Both`)\n- Real status bar controls: 17 `icon_blacklist` toggles, system font weight & scale, battery %, clock seconds\n- Minimal monochrome OLED UI, zero outlines, zero dividers, solid-black `5G` icon\n- Direct link to source code and credits in Settings (`github.com/duxtami/Rapleify`)\n\n### Verification\n```\nAPK SHA-256: 8ac949f146de93cd1914690f4e43044025d98a5f89fda47053e27dc995057255\nCert SHA-256: 33:D0:2D:9D:77:D3:D8:1E:9C:3B:CA:78:A0:88:68:9E:02:91:D7:BB:E5:08:53:A7:BB:C8:41:C3:60:66:65:A4\n```",
       "package": "com.duxtami.rapleify",
       "repository": "duxtami/Rapleify",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.7",
-      "version": "1.0.7",
-      "versionName": "1.0.7",
-      "publishedAt": "2026-12-22T04:56:44Z",
-      "versionCode": "8",
+      "releaseTag": "v1.0.8",
+      "version": "1.0.8",
+      "versionName": "1.0.8",
+      "publishedAt": "2026-12-22T13:48:36Z",
+      "versionCode": "9",
       "icon": "https://raw.githubusercontent.com/duxtami/Rapleify/e42d690bee208bec821de76c1b4a0dbae191ce2c/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/duxtami/Rapleify/releases/tag/v1.0.7",
+      "releaseUrl": "https://github.com/duxtami/Rapleify/releases/tag/v1.0.8",
       "embeddedIcon": "data:image/webp;base64,UklGRogEAABXRUJQVlA4IHwEAABQGwCdASqAAIAAPj0cjUSiIaESCQU0IAPEtIALZ78S9dn9N/J3oNEi31Q+5/mBpgf8l/yX5S8EdUbxgPqf97/K7WKf1f/T8ZvQA/MP/O/rnrTf7P+T/KP2m/ln9u/4f+Q+AX+U/03/Y9gf9qvZV/WAkT4dy8SKT+rt5rqbYrP1MdO8vS4ox2+kFHROZuQizTqsyQsAo6jU5DA2pj5eLJkK00ZGth0VuHF2SAXqr2idBvX4iPGPNDTnSRS8zG7JpoxbtD9JZzHeXNNUt1LkXqO+1V81s2Trov7uCNXh+Pznw7l4CAD+/keAAFr++tz8PgIBi7am/PtoFqssXO0YnTcAYRUpqRS7/w2sH5pPy6hf4Jxv2/mdS/7J8DuMtpozWZoxv/mCVr7TZD57Hs//HOK6B3NA7pKEUZWy/STbXn4xkGNePOo3eKut95kQa8A9Abyo/p6Bw9F+6581/elvjeqDnqApqeilrOECDr/U3xvDbgLu6Gpjp9O4jP9jbiHdZo+Ur/+89oUMbnL25JODttLm0//8L6DLBMj/fa4s67NY7KkfjeQJij0Foz/h9I8gIySiExeX91Mtr9FG6rTW0ePM0klsoOs0Yg0ewKuF8bVgYa8+n8d+e65x8RaIELOjbKUOd/reF6HFzibW654hLtloPZh63ZeeP3Dngaofp+dTtVDnc4nBRKEXcSVmGd6+dnVDWGZVtpVrR9hiSxBan8nzsXJfKF9nmfOJbYsnG1FDt5EO03Ww74iOc4Y2Mhqa85jJNyrF+tkjXHvYpy6HNWQJyt8MgsbNAlE1eHz8yEfhu2yJyW/Hg8/+0d5HihSP7bTpLAdqdXvThnAKVDv7ZjlEs19UG/pEEGmdqPSdbyNwYFW+teRd6XfNJzP25nfh9lN0lv+fejflf6LSSzIh9FSCKQ9TLW5lcfLiTdM135m4DM/EPrxpRip3HV5tI6+Kw5qtXcOpl5GEW2l5ITijfXjzP58ybef8HdbUYwrcN6inD/Y2YuMMzbz9kUHjjd/jmbGawou3L4iR4LXNjXUfo9CTef+leD5l66ZLsrKn+GxF1NYzaHvipwlGiX9guR3SXVxdg5BFLmYkDWic4v6ZLD1cZQyjQiRdgxYU3NUN24QUtMx/1RyFENRpUXOtaPtnfNOU7rMaNOsM5c9PQc45u4VS7SJt0JdhgOVU4fc1v5k6dwKn0Yo4HEWHKqBeNKOucQWO4qP80QJ9lMUMfdq5wbBIIpU9zCBUFyGquZdayqFgCltVqwN6S+LmkWDN/z2GKNH87QdTRnG9A7FJC66AhvX8FsK/WvR3aSN2+8k2KTzk91AceNAqieaNDJ2dwk3EN3KVqWTxXtA/Vni4SvDMwUp4NUPAhNJFkKmta3cDKJCHoyL3VIpqGP1nfTlN7aNBqX0yYH/RR5UDzlEJeRtK8CZZsM9GjslUyP+hXx404A9FqwZuyl3V/9EKgWYIYBgYdDj3zpG0ezZI38Kru6Ybm8IaBCHvLkSmH4r5PtBpbw1c5eTfAgBG3O6jQAAAAA==",
       "screenshots": [
-        "https://raw.githubusercontent.com/duxtami/Rapleify/e42d690bee208bec821de76c1b4a0dbae191ce2c/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/e42d690bee208bec821de76c1b4a0dbae191ce2c/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/e42d690bee208bec821de76c1b4a0dbae191ce2c/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/e42d690bee208bec821de76c1b4a0dbae191ce2c/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/e42d690bee208bec821de76c1b4a0dbae191ce2c/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/e42d690bee208bec821de76c1b4a0dbae191ce2c/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
+        "https://raw.githubusercontent.com/duxtami/Rapleify/7cc8abf843d0860b4aef6a448b79d952f4cab673/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/7cc8abf843d0860b4aef6a448b79d952f4cab673/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/7cc8abf843d0860b4aef6a448b79d952f4cab673/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/7cc8abf843d0860b4aef6a448b79d952f4cab673/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/7cc8abf843d0860b4aef6a448b79d952f4cab673/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/7cc8abf843d0860b4aef6a448b79d952f4cab673/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
       ],
       "detectedPrice": "free",
       "githubStars": 3,
       "apk": {
-        "name": "Rapleify-v1.0.7-release.apk",
-        "size": 2941395,
-        "download": "https://github.com/duxtami/Rapleify/releases/download/v1.0.7/Rapleify-v1.0.7-release.apk",
+        "name": "Rapleify-v1.0.8-release.apk",
+        "size": 3237147,
+        "download": "https://github.com/duxtami/Rapleify/releases/download/v1.0.8/Rapleify-v1.0.8-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -82959,7 +82959,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 35,
-        "downloadCount": 25,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "33d02d9d77d3d81e9c3bca78a088689e0291d7bbe50853a7bbc841c3606665a4"
