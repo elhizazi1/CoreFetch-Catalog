@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T20:46:44.918828+00:00",
+  "generatedAt": "2026-12-22T21:16:28.223289+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -11245,25 +11245,25 @@
       "name": "pocket-nuts",
       "shortDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.",
       "longDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.\n\nPocket Nuts debloats and tunes AYANEO and Konkr Android handhelds. It recognizes your model, loads\n\na debloat preset made for it, applies system optimizations for gaming and emulation, sets CPU and\n\nGPU limits per game with an optional AutoTDP, and ships fixes for specific models. Every change can\n\nthe ones with side effects are their own list, each saying what stops working; plus search and\n\nper-app restore. Packages are removed with `pm uninstall --user 0` and can be restored at any\n\ntime. Packages the system needs are protected.\n\nPlus, in Tweaks: **Warm tone** (Android's Night Light where it has one, or Pocket Nuts' own tint\n\nwith a Quick Settings tile on the Pocket DMG and Pocket S), and color saturation, black level and\n\ncontrast sliders (root) for IPS screens.\n\nItems that Android resets on reboot are re-applied: after the device is unlocked with xsu or\n\nroot, or the first time you open the app after starting Shizuku.",
-      "changelog": "**Pocket Nuts 0.9.11**: a fix for a crash loop that could end in Android's recovery screen, on Qualcomm models with the Connectivity engine optimization.\n\n### Connectivity engine\n- On some Qualcomm models, Qualcomm's connectivity engine (CNE) shares its process with a certificate service that stays installed. Removing only CNE there made that process crash on Wi-Fi changes until Android showed \"Can't load Android system\" with a factory reset option (seen on a Pocket S mini). If you see that screen, choose **Try again**, never Factory data reset.\n- **Without root** on those models, the item is no longer offered. If CNE was already removed, switching the item off puts it back.\n- **With root** on the Pocket S, S2 Pro and S mini, the item removes CNE together with that certificate service, so the process no longer starts. Nothing is stopped while the device runs: it ends at the next reboot (\"Needs reboot\"), and Pocket Nuts waits until Android has saved the change. GPS may take longer to find a position, since the service provides certificates for its assistance download.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-nuts/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-nuts/blob/main/docs/GUIDE.md).\n\n### Known issues\n- Connectivity engine with root: tested on a Pocket S only (11 reboots); not yet on an S2 Pro or S mini unit, and GPS first fix not measured.\n- Konkr Pocket FIT and FIT Elite: the charge limit, button option and controller fix are still not tested on a unit. If one fails or is missing, please send a device report (Home › Help).\n- Keep the controller on in short sleeps: in a few sleeps the controller can still drop for about half a second.\n- Pocket Micro: the equalizer fix is not tested on a unit yet.\n- The overlay panel is slightly see-through on Android 12 and newer: Android only lets taps pass through a window that is not fully opaque.\n- Pocket MICRO 2: without Shizuku running, FPS, session recording and full device reports still do not work.\n- Pocket AIR: CPU limits and AutoTDP are untested, there is no GPU limit (Mali) and fan control is unknown there.\n- Konkr Pocket Block: the charge limit is not available yet.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on the Home screen installs it in place. Otherwise download `PocketNuts-0.9.11-release.apk` below: it updates earlier versions in place. Requires Android 11 or newer.\n\n### Verify\n- APK SHA-256: `2dd3ccb227b6eb81b4eae4f8e55080409a6b7a432899a78bea479230ac50fae6`\n- Signing certificate SHA-256: `f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110` (same as before)",
+      "changelog": "**Pocket Nuts 0.9.12**: reports open on GitHub already filled in, the app speaks Spanish, and it opens again after updating itself.\n\n### Reports on GitHub\n- **Report a bug** opens the GitHub form with the main parts of the report already in it: model, system, display, CPU and GPU, and for a bug the app's own log. Before, a real report never fit in the link and the form opened empty.\n- The full report is copied to the clipboard, and the form says where to paste it.\n- For a model Pocket Nuts does not know yet, **Report on GitHub (public)** is the main button on Home.\n- The buttons say that the issue is public. The report does not name your files or folders, and Bluetooth controllers are listed without their name.\n- The report now also lists the home screen app, the accessibility services that are on (other apps' are only counted) and the built-in and USB input devices.\n\n### Spanish\n- Pocket Nuts is now in Spanish too. It follows the system language, or the app's own language setting on Android 13 and newer.\n\n### Pocket DS with Pocket Hinge\n- When a game profile holds the screen's refresh rate, Pocket Hinge knows and leaves it alone, so the two apps no longer undo each other's change. It needs Pocket Hinge 0.9.6 or newer.\n\n### Fixes\n- Pocket Nuts opens again after it updates itself. Before, it sometimes stayed closed. This works fully from the update after this one, because the older version still starts the update to 0.9.12.\n- A refresh rate left behind when Pocket Nuts was stopped or crashed is put back the next time it starts.\n\n### Pocket Hardware\n- Pocket Nuts is now part of Pocket Hardware, with [Pocket Bolts](https://github.com/BruhMeh/pocket-bolts) and [Pocket Hinge](https://github.com/BruhMeh/pocket-hinge). The About card links to both.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-nuts/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-nuts/blob/main/docs/GUIDE.md).\n\n### Known issues\n- The overlay shows a steady 60 FPS as 62 or 63 in most games: Android rounds each frame's time down. The same small error reaches AutoTDP.\n- Spanish is not checked yet on the smallest screens (Pocket Micro Classic, Pocket Vert).\n- Connectivity engine with root: tested on a Pocket S only, and the time to a first GPS position is not measured.\n- Konkr Pocket FIT and FIT Elite: the charge limit and the button option are not confirmed on a unit yet. If one fails or is missing, please send a report (Home › Help).\n- Keep the controller on in short sleeps: in a few sleeps the controller can still drop for about half a second.\n- Pocket Micro: the equalizer fix is not tested on a unit yet.\n- The overlay panel is slightly see-through on Android 12 and newer: Android only lets taps pass through a window that is not fully opaque.\n- Pocket MICRO 2: without Shizuku running, FPS, session recording and full device reports still do not work.\n- Pocket AIR: CPU limits and AutoTDP are untested, there is no GPU limit (Mali) and fan control is unknown there.\n- Konkr Pocket Block: the charge limit is not available yet.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on the Home screen installs it in place. Otherwise download `PocketNuts-0.9.12-release.apk` below: it updates earlier versions in place. Requires Android 11 or newer.\n\n### Verify\n- APK SHA-256: `019c778786b0f12b91f589ff527788b9094f5cf692dda4c9d8d03c5c59fdf7ce`\n- Signing certificate SHA-256: `f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110` (same as before)\n- The APK was built from commit `c01c5f2`. Only documentation changed between it and the `v0.9.12` tag.",
       "package": "com.brumeh.pocketnuts",
       "repository": "BruhMeh/pocket-nuts",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.9.11",
-      "version": "0.9.11",
-      "versionName": "0.9.11",
-      "publishedAt": "2026-12-22T15:26:32Z",
-      "versionCode": "24",
+      "releaseTag": "v0.9.12",
+      "version": "0.9.12",
+      "versionName": "0.9.12",
+      "publishedAt": "2026-12-22T20:49:19Z",
+      "versionCode": "25",
       "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-nuts/c8523e65f93968710636f67aebe2b48daff534cf/docs/icon-512.png",
-      "releaseUrl": "https://github.com/BruhMeh/pocket-nuts/releases/tag/v0.9.11",
+      "releaseUrl": "https://github.com/BruhMeh/pocket-nuts/releases/tag/v0.9.12",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 28,
       "apk": {
-        "name": "PocketNuts-0.9.11-release.apk",
-        "size": 3895610,
-        "download": "https://github.com/BruhMeh/pocket-nuts/releases/download/v0.9.11/PocketNuts-0.9.11-release.apk",
+        "name": "PocketNuts-0.9.12-release.apk",
+        "size": 3956910,
+        "download": "https://github.com/BruhMeh/pocket-nuts/releases/download/v0.9.12/PocketNuts-0.9.12-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -11304,7 +11304,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 35,
-        "downloadCount": 0,
+        "downloadCount": 5,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110"
@@ -77149,18 +77149,18 @@
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "symorphe-v1.1.397",
-      "version": "symorphe-v1.1.397",
-      "versionName": "1.1.397",
-      "publishedAt": "2026-12-22T11:26:10Z",
-      "versionCode": "29965632",
+      "releaseTag": "symorphe-v1.1.398",
+      "version": "symorphe-v1.1.398",
+      "versionName": "1.1.398",
+      "publishedAt": "2026-12-22T20:46:31Z",
+      "versionCode": "29966186",
       "icon": "https://raw.githubusercontent.com/SYLONG7708/Morphe/9220aeae1a7046f508b19432f61f0001cb9bdd7c/docs/images/custom-icon/04-icon-creator-empty.jpg",
-      "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.397",
+      "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.398",
       "githubStars": 1,
       "apk": {
-        "name": "SyMorphe-1.1.397-licensed.apk",
-        "size": 48628756,
-        "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.397/SyMorphe-1.1.397-licensed.apk",
+        "name": "SyMorphe-1.1.398-licensed.apk",
+        "size": 48628764,
+        "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.398/SyMorphe-1.1.398-licensed.apk",
         "manifestPermissions": [
           {
             "name": "af.shizuku.plus.permission.API_V23"
@@ -77236,7 +77236,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 0,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "7cee829c140e3ba32767e541e98d99a87214b80c7b3095692549131a2d6ebf02"
@@ -77254,18 +77254,18 @@
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "symorphe-v1.1.397",
-      "version": "symorphe-v1.1.397",
-      "versionName": "1.1.397-no-license",
-      "publishedAt": "2026-12-22T11:26:10Z",
-      "versionCode": "29965638",
+      "releaseTag": "symorphe-v1.1.398",
+      "version": "symorphe-v1.1.398",
+      "versionName": "1.1.398-no-license",
+      "publishedAt": "2026-12-22T20:46:31Z",
+      "versionCode": "29966196",
       "icon": "https://raw.githubusercontent.com/SYLONG7708/Morphe/9220aeae1a7046f508b19432f61f0001cb9bdd7c/docs/images/custom-icon/04-icon-creator-empty.jpg",
-      "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.397",
+      "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.398",
       "githubStars": 1,
       "apk": {
-        "name": "SyMorphe-1.1.397-no-license.apk",
-        "size": 48628804,
-        "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.397/SyMorphe-1.1.397-no-license.apk",
+        "name": "SyMorphe-1.1.398-no-license.apk",
+        "size": 48628800,
+        "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.398/SyMorphe-1.1.398-no-license.apk",
         "manifestPermissions": [
           {
             "name": "af.shizuku.plus.permission.API_V23"
@@ -77341,7 +77341,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 0,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "7cee829c140e3ba32767e541e98d99a87214b80c7b3095692549131a2d6ebf02"
