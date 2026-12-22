@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:01:36.464139+00:00",
+  "generatedAt": "2026-12-22T12:16:26.037744+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -16495,26 +16495,26 @@
     },
     {
       "name": "ExtractKit",
-      "shortDescription": "标定阶段可选走 CVE-2026-98937（`perf_event_open` 的 callchain 绕过）来泄漏 KASLR slide —— 它只做标定，不提供 root；致谢与能力边界见 [`docs/credits.md`](docs/credits.md)。",
-      "longDescription": "标定阶段可选走 CVE-2026-98937（`perf_event_open` 的 callchain 绕过）来泄漏 KASLR slide —— 它只做标定，不提供 root；致谢与能力边界见 [`docs/credits.md`](docs/credits.md)。\n\n界面用 Jetpack Compose + 真实背景采样的「液态玻璃」实现；所有提权动作在 Shizuku 提供的 shell 上下文里执行（也可在 KernelSU 的 `su` 下运行）。\n\n左：主页（真实背景采样 + 液态玻璃）。运行日志在同窗口弹出，不再另开 Dialog。\n\n打开最新一次成功的 run → 页面底部 **Artifacts** → 下载 `ExtractKit-release.zip` → 解压得到 `app-release.apk`。\n\n装之前请确认：Android 12+ / arm64、Shizuku 已授权（或已有 KernelSU 的 `su`）、并在「标定」里导入过本机 boot 镜像（或正好命中内置 profile）。\n\n公开的 98260 exploit 都是「一台机器编一份」，因为下面这些值全在编译期写死：\n\nboot.img / Image  ──►  KallsymsFinder ──►  Btf 解析 / 汇编常量  ──►  device.cfg (336 B)\n\n`device.cfg` 是 336 字节的定长结构（magic `EXKCFG01`），payload 读它就知道该往哪写、写多大。\n\n见 [`docs/supported-kernels.md`](docs/supported-kernels.md)。核心结论：**按 `g` 区分，不是按版本号** —— 同一个 `6.1.157-android14-11` 下，不同 build 的 `k_itimer` 尺寸、`task_struct.cred` 偏移、三个 call site 都可能不同。\n\necho \"sdk.dir=/your/android-sdk\" > local.properties\n\n./gradlew :app:assembleRelease        # 产出 app/build/outputs/apk/release/\n\n./gradlew :app:testDebugUnitTest      # 79 个单测（解析器 / 偏移 / catalog 一致性）",
-      "changelog": "## ExtractKit 9.553 — 99490 整链摘除 · 瘦身稳定版\n\n### 本版变更\n- **移除 CVE-2026-99490 整链**：9.552 的 P3_NOWRITE 纯诊断版在零内核写的情况下仍秒崩，证明 panic 出在 Wacom UAF 竞态本身（上游仅在 6.12.81 验证，本机 6.6.118 跨大版本无解）。砍掉该链，避免提权必 panic。\n- 保留四条经过验证的链路：**99235 / 53361 / 99491 / 98260**。\n- 体积由 16,773,661 B 降至 **16,281,827 B**（瘦身 491,834 B）。\n\n### 校验\n- SHA-256：`32c190344b5a85de12971c04c121e6b9d1f59bd46c37ecc02dc11cde02c5eb88`\n- 大小：16,281,827 字节\n- versionCode 742 / versionName 9.553\n- 单测与 assembleRelease 均 BUILD SUCCESSFUL；classes.dex 中 99490 引用 = 0；两份 SHA256SUMS 各 84 项全部校验通过。\n\n### 说明\n仅限自有设备的授权安全研究。该工具会改写内核凭据并加载内核模块，错误的内核配置可能导致设备重启。详见仓库 SECURITY.md。",
+      "shortDescription": "Android 端内核提权研究与验证工具集：环境探测 → 选链 → 下发资产 → 漏洞提权到 uid=0 → 统一收尾（装载 + 注册管理器 + 还原 enforcing）。界面为原版 Kotlin Compose + glass 玻璃动效（9.731 已完整还原，含首次启动免责声明；`ui-rust` 仅保留 JNI 核心与实验场景代码，不参与生产界面绘制",
+      "longDescription": "Android 端内核提权研究与验证工具集：环境探测 → 选链 → 下发资产 → 漏洞提权到 uid=0 → 统一收尾（装载 + 注册管理器 + 还原 enforcing）。界面为原版 Kotlin Compose + glass 玻璃动效（9.731 已完整还原，含首次启动免责声明；`ui-rust` 仅保留 JNI 核心与实验场景代码，不参与生产界面绘制），包名 `com.extractkit.app`，minSdk 31 / targetSdk 35，arm64-v8a。\n\n成功判据（m01483 最终口径）：`/proc/modules` 存在管理器模块，或本轮日志命中 `[+] ksu ready`，二者任一即成功。三步骤仍严格顺序执行：推所选链文件（同路径直接替换）→ 提权到 uid=0 且 SELinux Permissive → 唯一 `ek_finalize.sh` 按所选装载器注册管理器并恢复 enforcing。屏幕只显示结论与标记，完整原始诊断仅落盘。\n\n选择写入 SharedPreferences `backend.loaderMode`，对 53361 / 99235 / 99491 / 143204 / 98260 五链生效。两种模式均只由 `ek_finalize.sh` 装载、注册、恢复 enforcing。\n\n无在线设备/模拟器，Android 侧结论仅到编译、单测与产物静态检查；真机行为未验证。\n\nsh ./gradlew --offline -q testDebugUnitTest\n\nsh ./gradlew --offline -q assembleRelease\n\npython tools/gen-sums.py --write\n\npython tools/check-artifacts.py --write\n\npython tools/gen-ksu-stage.py --check\n\n已知未收尾：真机验收。CVE-2026-99490 已从五链产品中删除；CVE-2026-98260 改用 YuKongA/CVE-2026-98260 官方 timer 至 uid=0+Permissive，注册与装载仍只由 `ek_finalize.sh` 执行。98260 只编译支持 `D:/boot` 中 22 个 release（`Ek98260Runner.SUPPORTED` 与 vendored kbuilds 一致），不再使用动态 JSON profile、`Ek98260Calib` 生成或旧 M6 资产。",
+      "changelog": "9.731 原版 Compose/glass 界面与免责声明完整还原；五链统一 finalizer，移除 99490；EK-98260 官方 timer 载荷；找包页下载单选居中、内核表标题随所选链路；标签栏入场阴影修复；成功判据 /proc/modules 管理器模块或本轮 ksu ready。",
       "package": "com.extractkit.app",
       "repository": "Subtle-profound/ExtractKit",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v9.553",
-      "version": "9.553",
-      "versionName": "9.553",
-      "publishedAt": "2026-12-06T18:47:13Z",
-      "versionCode": "742",
-      "releaseUrl": "https://github.com/Subtle-profound/ExtractKit/releases/tag/v9.553",
+      "releaseTag": "v9.731",
+      "version": "9.731",
+      "versionName": "9.731",
+      "publishedAt": "2026-12-22T12:03:05Z",
+      "versionCode": "920",
+      "releaseUrl": "https://github.com/Subtle-profound/ExtractKit/releases/tag/v9.731",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 30,
       "apk": {
-        "name": "ExtractKit-9.553.apk",
-        "size": 16281827,
-        "download": "https://github.com/Subtle-profound/ExtractKit/releases/download/v9.553/ExtractKit-9.553.apk",
+        "name": "ExtractKit-9.731.apk",
+        "size": 37761648,
+        "download": "https://github.com/Subtle-profound/ExtractKit/releases/download/v9.731/ExtractKit-9.731.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.INTERNET"
@@ -16531,7 +16531,7 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 35,
-        "downloadCount": 279,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "aeb5e7cff1c8e2bc6812b2324ab13ff87379222a9b00c96c3022789ccde55c92"
@@ -22181,24 +22181,24 @@
       "name": "Bulle",
       "shortDescription": "Une « Dynamic Island » pour Android : une bulle animée posée autour du trou de la caméra, qui affiche la musique, les activités en cours et les alertes système, et qui réagit à des",
       "longDescription": "Une « Dynamic Island » pour Android : une bulle animée posée autour du trou de la caméra, qui affiche la musique, les activités en cours et les alertes système, et qui réagit à des gestes.\n\n100 % locale : sans compte, sans serveur, sans analytics. Toutes les fonctions sont gratuites.\n\ncore/island    IslandContent, IslandModule + ModuleRegistry, Priority, ContentHub, IslandArbiter\n\ncore/settings  BulleSettings (JSON, DataStore) — un sous-objet par fonctionnalité\n\ncore/actions   Gestes → actions (ActionExecutor)\n\nisland/        Service d'accessibilité, fenêtre d'overlay, contrôleur d'état, rendu Compose\n\nmodules/       Un dossier par fonctionnalité : music, live, call, alerts, echo, deck, rules, search, volet,\n\nnotifications/ NotificationListenerService partagé\n\nsystem/        Maintien en vie, surveillance, boot, tuiles\n\nChaque contenu de l'île est un **module indépendant** (source + priorité + vue compacte + vue étendue) enregistré dans `modules/Modules.kt` : ajouter un module ne touche pas au cœur.\n\nLes modules **hors île** (Halo, Bords, Veille) implémentent `IslandAddon` et sont enregistrés au même endroit : le service d'accessibilité de l'île les démarre à sa connexion et leur prête ses overlays — aucun autre service n'est créé.\n\nTélécharger le dernier APK depuis les [Releases](https://github.com/karelisio/bulle/releases/latest). L'appli se met ensuite à jour toute seule.",
-      "changelog": "**Publication**\n- Chaîne de build commune à toutes les applis : tests, lint et APK vérifiés en parallèle, release publiée sans recompiler.",
+      "changelog": "**Corrections (audit)**\n- Veille : la quitter par Accueil ou ouvrir une autre appli rend la main à l'île, aux Bords, au Volet et au Halo. Ils restaient coupés tant que Veille n'était pas fermée.\n- Plein écran : après une oscillation, la détection se met en pause 2 minutes puis reprend. Elle restait coupée jusqu'à la reconnexion du service, et l'île passait par-dessus les vidéos. Seuil relevé pour ne plus réagir à un usage normal.\n- Halo écran éteint : le téléphone n'est plus reverrouillé si tu l'as déverrouillé entre-temps ou si un appel arrive.\n- Halo : un halo interrompu par l'extinction de l'écran ne se rejoue plus au rallumage ; « nouveau morceau » respecte l'écran éteint et l'économie d'énergie.\n- Volet : ses zones ne s'ouvrent plus par-dessus Veille.\n- Bords : un geste interrompu (zone désactivée doigt posé) est annulé proprement.\n\n**Batterie**\n- Animations de l'île compacte (musique, météo, téléchargements, activités, alertes) à 30 images/s au lieu de 120, figées en économie d'énergie.\n- Bords : la fenêtre du retour visuel est retirée après chaque geste.\n- Veille lancée à la main sur batterie : l'écran peut de nouveau s'éteindre après 30 minutes.\n- Veille désactivée : plus aucune surveillance. Activée : capteur d'orientation plus lent, contrôle périodique seulement en charge.\n- Règles automatiques : aucune écoute système sans règle activée.\n- Alertes : permissions revérifiées au changement d'appli, plus toutes les 20 s.\n- Écran : la position de l'île n'est recalculée que si le sens, la définition ou l'encoche changent.\n\n**Nettoyage**\n- Code mort retiré ; expiration des contenus et préparation de l'écran Veille mises en commun.",
       "package": "com.karelisio.bulle",
       "repository": "Karelisio/Bulle",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.11.4",
-      "version": "0.11.4",
-      "versionName": "0.11.4",
-      "publishedAt": "2026-12-16T14:21:16Z",
-      "versionCode": "229",
-      "releaseUrl": "https://github.com/Karelisio/Bulle/releases/tag/v0.11.4",
+      "releaseTag": "v0.11.5",
+      "version": "0.11.5",
+      "versionName": "0.11.5",
+      "publishedAt": "2026-12-22T12:02:08Z",
+      "versionCode": "233",
+      "releaseUrl": "https://github.com/Karelisio/Bulle/releases/tag/v0.11.5",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 1,
       "apk": {
-        "name": "Bulle-v0.11.4.apk",
-        "size": 21063539,
-        "download": "https://github.com/Karelisio/Bulle/releases/download/v0.11.4/Bulle-v0.11.4.apk",
+        "name": "Bulle-v0.11.5.apk",
+        "size": 21072095,
+        "download": "https://github.com/Karelisio/Bulle/releases/download/v0.11.5/Bulle-v0.11.5.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -22303,7 +22303,7 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 36,
-        "downloadCount": 7,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "784d6c5d02858e104254c48dea3e1011514d35b128e5c8c58437bb9d88a4c013"
@@ -53069,24 +53069,24 @@
       "name": "DriveSanity",
       "shortDescription": "Live driving data on your phone and on your car's Android Auto screen: speed, braking,",
       "longDescription": "Live driving data on your phone and on your car's Android Auto screen: speed, braking,\n\ng-force, RPM, gear, fuel economy and engine temperatures.\n\n(open this link on your phone), open it, tap **Install** and allow location. That's all for the phone.\n\nFor the car screen too, start **Shizuku** once (a helper app), then tap **Enable for Android Auto**\n\non Home. DriveSanity installs itself so Android Auto lists it. [Steps and fixes](docs/guide/install.md)\n\nDrag the dots and click through on the [interactive map](docs/map.html), or pick a page below.\n\nNothing here has been verified in a real car unless a page says so.",
-      "changelog": "Share your month on Instagram (1.1.0) (#83)\n\nYou can now post a picture of your month, the same way as a single drive.\n\n- In Trips, under Totals, tap Share Your Month. Pick This month (so far) or Last month, and Story (9:16) or Post (4:5).\n- The picture shows distance, driving time and number of drives; top and average speed; the hardest braking, acceleration and cornering; and a new Fuel panel with fuel used, what it cost and the average economy.\n- Fuel and cost are estimates and only count drives recorded with the adapter connected. Economy is worked out over those drives' distance only. Without any, the Fuel panel is left out and the page says why.\n- It has no path or map, so it can't show where you live.\n- Everything else works like the drive pictures: your own photo behind it, Glass, Solid or no panels, top, middle or bottom, and switching blocks on and off. Instagram opens with the picture and asks whether it's for a Story, a post or a message. Share… and Save work too.\n- Drive and profile pictures can show the Fuel panel too. If you saved your picture choices before, the new Fuel blocks come in switched on.\n- On pictures that add up several drives, the first panel is now called Driving instead of Trip.\n\nNot tried on a real Instagram post yet.\n\nInstall DriveSanity.apk on your phone. Installing over an older version keeps your settings and recordings.",
+      "changelog": "New gauge screens, your own colours, and bug fixes (1.2.0) (#87)\n\n**New car screens**\n- **Midnight**: the revs as one long sweep of LED segments, a row of shift lamps, a glowing speed, and gauges for oil, water, intake air and volts that mark their highest reading. Street lamps go by behind it at the car's speed.\n- **80s Digital**: a 1980s electronic dash with a hill of rev bars, seven-segment digits, wedge gauges and a trip computer.\n\n**Colours**\n- Settings → Colours now has seven presets for the car screens, plus a colour you mix yourself.\n- The phone app can match the car screens or have a colour of its own.\n\n**Changed**\n- Android Auto lists one DriveSanity, which fills the screen. \"DriveSanity + Maps\" is gone, and the app no longer reads Google Maps' directions. The app's own map, search and routes are still there. Opening DriveSanity in the car still ends a route in Google Maps.\n- The old app icon is back.\n- The Expressway startup animation is gone. The old TV one plays instead, and you can still turn it off.\n- When the car's list of screens is too short for all of them, the rest are behind an Extras button. Before, the last ones could be missing.\n\n**Fixed**\n- The app could close by itself if the phone was slow while it was opening.\n- After reconnecting, two OBD2 connections could run at once and fight over the adapter.\n- \"Reading…\" could stay on the fault codes page for ever if the adapter dropped out.\n- Some readings could be missing if the gearbox answered before the engine.\n- LOW BATTERY could show just because the starter motor was turning.\n- Recordings are saved as you drive, so little is lost if Android closes the app. A full phone no longer crashes it.\n- Clearing the map cache did nothing. It works now, saved map tiles are used when there's no signal, and ones older than two months are cleaned up.\n- A route that couldn't be fetched is tried again.\n- Album art that arrives late now shows up.\n- Digits on the Retro screen were wrong in languages that write 13,8 instead of 13.8.\n\nInstall DriveSanity.apk on your phone. Installing over an older version keeps your settings and recordings.",
       "package": "io.github.byjoelsamuel.drivesanity",
       "repository": "byjoelsamuel/DriveSanity",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.1.0",
-      "version": "1.1.0",
-      "versionName": "1.1.0",
-      "publishedAt": "2026-12-19T22:17:11Z",
-      "versionCode": "10100",
-      "releaseUrl": "https://github.com/byjoelsamuel/DriveSanity/releases/tag/v1.1.0",
+      "releaseTag": "v1.2.0",
+      "version": "1.2.0",
+      "versionName": "1.2.0",
+      "publishedAt": "2026-12-22T12:00:05Z",
+      "versionCode": "10200",
+      "releaseUrl": "https://github.com/byjoelsamuel/DriveSanity/releases/tag/v1.2.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
         "name": "DriveSanity.apk",
-        "size": 10392685,
-        "download": "https://github.com/byjoelsamuel/DriveSanity/releases/download/v1.1.0/DriveSanity.apk",
+        "size": 10408765,
+        "download": "https://github.com/byjoelsamuel/DriveSanity/releases/download/v1.2.0/DriveSanity.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -53130,9 +53130,6 @@
             "name": "androidx.car.app.ACCESS_SURFACE"
           },
           {
-            "name": "androidx.car.app.MAP_TEMPLATES"
-          },
-          {
             "name": "androidx.car.app.NAVIGATION_TEMPLATES"
           },
           {
@@ -53144,7 +53141,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 4,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "2b246be763f753a2dc47848e54f6967fc4cea98af06909b27ade39b77faaeffa"
