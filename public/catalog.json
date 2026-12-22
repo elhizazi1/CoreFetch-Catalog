@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T11:01:24.116898+00:00",
+  "generatedAt": "2026-12-22T11:16:19.053081+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -16194,23 +16194,23 @@
       "name": "EYU文件管理器",
       "shortDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。",
       "longDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。\n\nRelease 构建需要在 `app/build.gradle.kts` 或环境变量中配置签名信息，请勿将 keystore 提交到仓库。\n\n加密 7z 写入依赖内置 arm64 的 `7zz`（7-Zip 23.01），位于 `app/src/main/jniLibs/arm64-v8a/`。\n\n启动图标为青绿色文件夹 + 白色 EYU 镂空字，采用 Android 自适应图标（前景层 + 背景色 + mask），\n\n兼容新旧启动器。资源位于 `app/src/main/res/mipmap-*`，颜色定义于 `values/ic_launcher_colors.xml`。\n\n图标基于开源文件夹造型（Tabler Icons，MIT / Material Design Icons，Apache-2.0）用代码原创重绘，\n\n字体为 DejaVu Sans Bold；均可商用与再分发。详见 `app/src/main/LAUNCHER_ICON_LICENSE.txt`。\n\n├── MainActivity.kt / AppRoot.kt / MainScreen.kt   # 入口与全屏页面路由\n\n├── MainViewModel.kt + MainViewModel*.kt           # ViewModel 扩展文件（按功能拆分）\n\n├── FilePanel.kt / FilePanelRow.kt / FilePanelToolbar.kt / FileActionDock.kt\n\n├── DrawerContent.kt / DrawerContentGrouped.kt     # 抽屉入口 / 按类型分组折叠版\n\n├── LogViewerScreen.kt / LogViewerScreenFixed.kt   # 日志查看器 / 紧凑布局修复版",
-      "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.22 (UTC+8)\n- **内部版本**：2026.12.22.1739 (Code: 243)\n- **提交**：f77d4e211295c0c1c10a2418d2d7a2c0af910889\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- fix: tar.zst 压缩0b/无内容（改用纯Java zstd，绕开 Android 加载失败的 native so）\n- fix: 压缩文件夹时只打包文件夹不含内容（改用 zip4j addFolder 递归）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
+      "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.22 (UTC+8)\n- **内部版本**：2026.12.22.1842 (Code: 245)\n- **提交**：95f92c220fb7d7efccc56d0f98ef1ca32255bf80\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- fix: 修正 zstd so 依赖名 libzstd.so.1→libzstd.so（AGP 只打包标准 .so）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
       "package": "com.ertyu",
       "repository": "y3881811-oss/ertyu",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.22-1739",
-      "version": "2026.12.22-1739",
-      "versionName": "2026.12.22.1739",
-      "publishedAt": "2026-12-22T09:41:40Z",
-      "versionCode": "243",
-      "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.22-1739",
+      "releaseTag": "v2026.12.22-1842",
+      "version": "2026.12.22-1842",
+      "versionName": "2026.12.22.1842",
+      "publishedAt": "2026-12-22T10:45:31Z",
+      "versionCode": "245",
+      "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.22-1842",
       "githubStars": 2,
       "apk": {
-        "name": "EYU-FileManager-v2026.12.22-1739.apk",
-        "size": 19670046,
-        "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.22-1739/EYU-FileManager-v2026.12.22-1739.apk",
+        "name": "EYU-FileManager-v2026.12.22-1842.apk",
+        "size": 19920966,
+        "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.22-1842/EYU-FileManager-v2026.12.22-1842.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_FINE_LOCATION"
