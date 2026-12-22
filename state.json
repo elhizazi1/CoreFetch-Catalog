@@ -312156,7 +312156,7 @@
           "name": "PaperPlay",
           "shortDescription": "A music player for Android and desktop (Windows, Linux) that keeps your music in **your own Telegram bot and chats**.",
           "longDescription": "A music player for Android and desktop (Windows, Linux) that keeps your music in **your own Telegram bot and chats**.\n\nYou bring a Telegram API id, API hash and bot token; PaperPlay scans your chats, builds a library and plays the songs.\n\nNothing is sent to any other service.\n\nBuilt with Kotlin and Compose Multiplatform.\n\nbots or your own account. Forum topics show up as lists next to your playlists.\n\nwhich are missing, and copy them into your main chat.\n\nDolby (E-AC-3, Atmos) on Android, and bit-perfect output to USB DACs (Android) or exclusive WASAPI / ALSA (desktop).\n\nand listening sessions others on your Wi-Fi can join.\n\nmini player and tray on desktop.\n\nDownload from the **Releases** page: stable releases (`v1.3.0`) and numbered pre-releases (`v1.3.1-beta.1`).\n\nThe app checks for updates itself (Settings > About), stable by default or beta if you choose.\n\nEnter your Telegram API id, API hash and bot token in the first-run setup. They stay on the device: Android Keystore on",
-          "changelog": "### Other changes\n- Checklist: settings and chip fixes confirmed ([`b92345e`](https://github.com/maxcodl/PaperPlay/commit/b92345efe4648b5f4b1cac77c99ba28df4175cf6))\n- Library upkeep jobs have their own buttons: a spinner while they run, progress and result under the row ([`28e959d`](https://github.com/maxcodl/PaperPlay/commit/28e959dad756818408c4050eb22670b08bf5dfb5))\n- Repair swapped covers no longer runs the app out of memory: each picture is dropped after its comparison ([`64d54cd`](https://github.com/maxcodl/PaperPlay/commit/64d54cd69790995a9ac7f02d7cef6268dfb69d1a))\n- About page in cards like the other settings, arrows end where switches end, room under the last row of every settings card, settings pages keep their scroll when coming back ([`131543d`](https://github.com/maxcodl/PaperPlay/commit/131543d642580ee9ecbd508d05e463d1b9494272))\n- Checklist: Home start time, DAC switch and volume after a kill ([`e1f862a`](https://github.com/maxcodl/PaperPlay/commit/e1f862a7d728288b8169312385c1459a165a8751))\n- DAC volume stays normal after the app is killed in Bit-perfect: the driver is told the DAC's own level instead of closing and taking it again ([`da0d953`](https://github.com/maxcodl/PaperPlay/commit/da0d9535ca1ee95a72dad6b152efe305ca933420))\n- Home shows 2.5 s sooner after a fresh start: the saved page skips reading lyrics for languages, start steps timed in the log ([`f6bf8b1`](https://github.com/maxcodl/PaperPlay/commit/f6bf8b1bddce1bf93ed5b2b727e02f387b22c3cc))\n- Modern Home song cards no longer cut the first letter of the artist: small bottom corners ([`7f4ac1e`](https://github.com/maxcodl/PaperPlay/commit/7f4ac1eb4467fd0feaf2a3f7ad8497bc6a5496f1))\n- A blank line in synced lyrics is a small gap, not an empty row ([`d61fde3`](https://github.com/maxcodl/PaperPlay/commit/d61fde39ecf93f6521748f4976a5021fdf82bfa6))\n- Storage trim leaves alone the bot that holds the song playing or next, cover repair asks Telegram slowly and retries a refused batch, developer options can be turned off ([`2f5f6b1`](https://github.com/maxcodl/PaperPlay/commit/2f5f6b1cf4fbb57a061fe956533150ab643b9a1d))\n- A saved song gets the sharper cover inside its file when it plays, install button shows it is starting, choose an installer app, artist chips no longer cut beside the add button, daily mixes named after an artist only when the artist fills the mix ([`c5849de`](https://github.com/maxcodl/PaperPlay/commit/c5849de2e821fe0bd544b26df4f22c5ebfa8ce69))\n- No Telegram rate limit at start, a deleted song file starts again quickly, hand-chosen covers reach the other device within minutes, Bit-perfect switch back on the phone equalizer, background settings joined with colours ([`3af8f68`](https://github.com/maxcodl/PaperPlay/commit/3af8f6895890b43177d5ea39a5a9afc7505007d6))\n- Telegram sync keeps one file per kind and no longer sends the library on every app switch; full covers for songs added from an index; a chosen song starts sooner; settings shown once; lyrics stay open after an app switch ([`8e3e953`](https://github.com/maxcodl/PaperPlay/commit/8e3e9535cd65d4518f01f528158c068feaa347f9))\n- Bit-perfect finds the DAC again after a replug, shake clears the snow, one chip per artist, songs from indexed chats show their own cover, hide songs repeated in other chats ([`8cc898d`](https://github.com/maxcodl/PaperPlay/commit/8cc898d5088cace917beac3ce089a2f805b76728))\n- Snow draws the PC window half as often ([`f1cdc0a`](https://github.com/maxcodl/PaperPlay/commit/f1cdc0a734ac7c12670def9b12b448d4e123e0f1))\n- Spotify refresh matches all lists once at the end instead of after every list ([`d593a6b`](https://github.com/maxcodl/PaperPlay/commit/d593a6bc9af5a005f135d83c7deeb4822e7a58b2))\n- Checklist and rules for the phone sound and snow work ([`eec0c82`](https://github.com/maxcodl/PaperPlay/commit/eec0c82ad5771713e020e52b7c6f476b15f30c50))\n- PC gives unused memory back sooner and compiles with less work ([`a93b4be`](https://github.com/maxcodl/PaperPlay/commit/a93b4be6b8f5277928de39da7478e0d4e018ff7d))\n- Snow moves smoothly, lies in the full player and piles up from falling flakes; no white blocks on the PC; message when the DAC must be replugged ([`9f3662c`](https://github.com/maxcodl/PaperPlay/commit/9f3662c803a73b64bf7e600d0af2ba979bc19840))\n- Phone sound: bit-perfect no longer freezes or bursts, normal volume is right, the equalizer reacts in under a second; Recently played on Home follows new plays ([`25eb544`](https://github.com/maxcodl/PaperPlay/commit/25eb54422d00937362f3b4f9dabc1df184d1f425))\n- Songs shown as 0:00 match imported playlists, and their length is read while charging ([`30b7e16`](https://github.com/maxcodl/PaperPlay/commit/30b7e161bd23d717a2396ce96235572f24a25af1))\n- Installer and Linux package take the icons from build/icons ([`55025e2`](https://github.com/maxcodl/PaperPlay/commit/55025e28d17db7b6e57b71bedfadb6b01e3b96fe))\n- Christmas icons with a Santa cap, switched by paperplay.christmas ([`8ae583c`](https://github.com/maxcodl/PaperPlay/commit/8ae583c1fef4f62c5e64b9cd276d9fd075faf063))\n- Snow on bars starts with three minutes lying, so it reads as snow at once ([`128599b`](https://github.com/maxcodl/PaperPlay/commit/128599ba477ff1c673a9b42bdb038d5a04d693e2))\n- One switch for the Christmas season: paperplay.christmas in gradle.properties ([`6e01b3d`](https://github.com/maxcodl/PaperPlay/commit/6e01b3dee4ed22e0c342469827042f35e827a50f))\n- PC: snow on the player bar, sidebar and page panel; snow kept across a resize ([`57648c9`](https://github.com/maxcodl/PaperPlay/commit/57648c999ed89c63678a4e56591dff633a9b93ed))\n\n**Full changes:** [v1.29.3...v1.29.4](https://github.com/maxcodl/PaperPlay/compare/v1.29.3...v1.29.4)",
+          "changelog": "### Added\n- Every page goes edge to edge: lists and titles scroll behind the status bar ([`9de3eaa`](https://github.com/maxcodl/PaperPlay/commit/9de3eaac1fa53827c553db8261a242b3c99b9ea4))\n\n### Other changes\n- Home scrolls behind the status bar, with a fade that keeps the clock readable ([`509343e`](https://github.com/maxcodl/PaperPlay/commit/509343ee56ef5bf93c6a5092d74b748c81aa41a7))\n\n**Full changes:** [v1.29.4...v1.30.0](https://github.com/maxcodl/PaperPlay/compare/v1.29.4...v1.30.0)",
           "icon": "https://raw.githubusercontent.com/maxcodl/PaperPlay/fd46fad9ca539790990050f9a9543ceac7635f7b/androidApp/src/main/res/drawable-xxxhdpi/ic_launcher_background.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -312193,18 +312193,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.29.4",
-          "version": "1.29.4",
-          "versionName": "1.29.4",
-          "versionCode": "1288",
-          "releaseUrl": "https://github.com/maxcodl/PaperPlay/releases/tag/v1.29.4",
-          "publishedAt": "2026-12-22T12:37:36Z",
+          "releaseTag": "v1.30.0",
+          "version": "1.30.0",
+          "versionName": "1.30.0",
+          "versionCode": "1292",
+          "releaseUrl": "https://github.com/maxcodl/PaperPlay/releases/tag/v1.30.0",
+          "publishedAt": "2026-12-22T13:14:50Z",
           "apk": {
-            "name": "PaperPlay-1.29.4-android-release.apk",
-            "id": 921545672,
-            "download": "https://github.com/maxcodl/PaperPlay/releases/download/v1.29.4/PaperPlay-1.29.4-android-release.apk",
-            "size": 15075423,
-            "sha256": "42f6d12cb378bc18c768dd661ece88c42c295094a9c28fb452e85a285c21bd54",
+            "name": "PaperPlay-1.30.0-android-release.apk",
+            "id": 921721001,
+            "download": "https://github.com/maxcodl/PaperPlay/releases/download/v1.30.0/PaperPlay-1.30.0-android-release.apk",
+            "size": 15076687,
+            "sha256": "b826f150da90473083e3f5f4c59d17fcd00f09da8b0f904e9f7f529b88ca86c5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "c5c7bd933f406763bd8ef5e8ab837f71224857d9111376a5c1cb03fa303f48a9"
@@ -312262,7 +312262,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 0
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -516418,7 +516418,7 @@
           "name": "A11yMCP",
           "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`*",
           "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
-          "changelog": "## A11yMCP v2026.12.22-23\n\n### 주요 변경사항\nAndroid 13 잠금/화면 꺼짐 가상 디스플레이 검은 화면(Invalid layer stack -1) 수정\n- ShizukuControlService screenOffRun 후보군에서 Android 13 이하(isolateFocus=true)에도 VIRTUAL_DISPLAY_FLAG_TRUSTED(1024)를 ALWAYS_UNLOCKED·OWN_DISPLAY_GROUP과 최우선 결합하도록 수정\n- 기존 비-TRUSTED 조합을 폴백으로 유지하고 LinkedHashSet으로 중복 후보 제거\n\n### 커밋 내역 (v2026.12.22-22..v2026.12.22-23)\n- Bump VERSION to 2026.12.22-23 (`0925e16`)\n- Include VIRTUAL_DISPLAY_FLAG_TRUSTED in screenOffRun candidates for Android 13 locked VD capture (`88e4219`)\n- Sync ARCHITECTURE_AND_HANDOFF.md through v2026.12.22-22 (`4b90389`)",
+          "changelog": "## A11yMCP v2026.12.22-24\n\n### 주요 변경사항\n가상 디스플레이 블랙 화면·force-stop 앱 미기동·숨긴 VD 덤프·배치 대기 수정 (by Book&Life)\n- Android 14~17 가상화면 블랙 현상 수정: ShizukuControlService VDM/Legacy screenOffRun 경로에서 PUBLIC(1)+ALWAYS_UNLOCKED(4096) 동시 결합으로 발생하던 WindowManager DisplayContent 크래시 제거 (ALWAYS_UNLOCKED 시 PUBLIC 비트 제거)\n- force-stop된 앱 VD 미기동 수정: ShizukuBridge.launchOnVirtualDisplay에서 movePkgStackToDisplay 후 조기 반환하지 않고 항상 am start 실행, 런처 alias 캐시 불일치 시 자동 재조회·재시도\n- a11y_launch_app 안정화: 새 VD 생성 후 150ms 안정화 뒤 동기 실행(activity 인자 유지), launched:false 시 1회 재시도 및 vd_alive·hint 진단 반환\n- 숨긴 VD(show_window:false/숨긴 PiP) 덤프 0노드 수정: McpAccessibilityService.collectNodes에서 숨긴 VD의 isVisibleToUser=false 노드 수집 허용\n- a11y_batch 내부 a11y_wait_for_node VD 인식 수정: needsVirtualDisplayAwake 보강 및 executeBatch 진입 시 Shizuku 바인딩·VD 깨우기·활성 패키지 유지 선실행\n\n### 커밋 내역 (v2026.12.22-23..v2026.12.22-24)\n- Bump VERSION to 2026.12.22-24 (`ebedb26`)\n- Fix hidden VD dump returning 0 nodes and wake VD before a11y_batch/wait_for_node (by Book&Life) (`c07e643`)\n- Fix Android 14-17 black VD (PUBLIC+ALWAYS_UNLOCKED WM crash) and force-stopped app launch in VD (by Book&Life) (`eeee4ab`)",
           "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
           "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
           "declaredRequiresShizuku": null,
@@ -516456,18 +516456,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2026.12.22-23",
-          "version": "2026.12.22-23",
-          "versionName": "2026.12.22-23",
-          "versionCode": "729",
-          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.22-23",
-          "publishedAt": "2026-12-22T12:27:42Z",
+          "releaseTag": "v2026.12.22-24",
+          "version": "2026.12.22-24",
+          "versionName": "2026.12.22-24",
+          "versionCode": "732",
+          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.22-24",
+          "publishedAt": "2026-12-22T13:17:46Z",
           "apk": {
             "name": "a11ymcp-full.apk",
-            "id": 921498568,
-            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.22-23/a11ymcp-full.apk",
+            "id": 921736708,
+            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.22-24/a11ymcp-full.apk",
             "size": 19931308,
-            "sha256": "08373a1a302f4daf6d2503aed80d090692576f117e2ff306e98570641f3cb2c2",
+            "sha256": "2b66df608c8674737107f6857cdca433c1cb8ccfc2ae662773b29b0c513ef129",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -516605,7 +516605,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 4
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -538607,7 +538607,7 @@
           "name": "EdgeSwitch",
           "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
           "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-          "changelog": "Wider floating scientific calculator with haptic keys, exact fractions, degree/radian functions, and 200 local calculations. Dismiss or minimize to resume; Close resets the current calculation only. Existing gestures are unchanged.",
+          "changelog": "Fixes frozen website handler discovery using exact installed APK declarations when Android omits the handler. The original URL is revalidated after enabling, with Android-approved automatic routing, remembered defaults, site exceptions and browser fallback preserved.",
           "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -538653,18 +538653,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
-          "releaseTag": "v1.0.51",
-          "version": "1.0.51",
-          "versionName": "1.0.51",
-          "versionCode": "165",
-          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.51",
-          "publishedAt": "2026-12-22T10:19:26Z",
+          "releaseTag": "v1.0.52",
+          "version": "1.0.52",
+          "versionName": "1.0.52",
+          "versionCode": "166",
+          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.52",
+          "publishedAt": "2026-12-22T13:13:48Z",
           "apk": {
-            "name": "EdgeSwitch-1.0.51.apk",
-            "id": 920937163,
-            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.51/EdgeSwitch-1.0.51.apk",
-            "size": 2193230,
-            "sha256": "e3d29e95ace9588ee511740265fbda160dceb62bfe2311e2bea67a5ac5718a77",
+            "name": "EdgeSwitch-1.0.52.apk",
+            "id": 921716195,
+            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.52/EdgeSwitch-1.0.52.apk",
+            "size": 2197326,
+            "sha256": "47671a445b0afe4828929050c1d0572e038a2d341fd7b0f2a1e9f6bb20c42346",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
@@ -583631,6 +583631,95 @@
       "newRepositories": 0,
       "newApps": 0,
       "results": {
+        "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2484,
+      "totalApps": 872,
+      "sourceTypes": {
+        "open_source": 336,
+        "source_available": 492,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 705,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 836,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 542,
+      "verifiedGitHubAPKs": 639,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T13:31:29.191011+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_incomplete_scan": 1,
         "updated": 3
       },
       "status": "Targeted releases verified",
