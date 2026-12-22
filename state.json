@@ -179459,7 +179459,7 @@
           "name": "GameCore",
           "shortDescription": "No root · No account · No backend · No analytics · Sideload only",
           "longDescription": "No root · No account · No backend · No analytics · Sideload only\n\nNo monitoring flow changes: no sampler starts earlier or polls more often, and the cover still honours\n\nThe optimization touches no monitoring flow: no sampler starts earlier or polls more often, and the\n\nshortened cover still respects the animations setting and the 4.5-second ceiling.\n\nthat reads the last sample instead of starting another one.\n\nfifty-one languages GameCore offers, including right-to-left Arabic, Hebrew, Persian and Urdu.\n\nThe MIT licence text stays in English, and a line with no translation yet still falls back to English\n\nThis build also carries 5.15.1's full-screen 3D Stats expansion — the Live performance header on Home\n\nopens the same instrument panel full-screen — because 5.15.1 was never published on its own.\n\nNo reading, sampling interval or reduced-effects rule changed.\n\nvalue, drawn by the same code as the full 3D Stats layout.\n\ngame, with the limits stated rather than papered over.",
-          "changelog": "## GameCore 5.18.1\n\nThe plugin theme no longer waits for the plugin library, and a launch does much less work.\n\n**The theme comes first.** The plugin theme you picked is read on its own before the rest of the\nlibrary, so the first frame after the opening cover already wears it. Previously the theme was applied\nonly after every bundled plugin had been read — seconds of work on a phone, and longer whenever an\nupdate had invalidated the plugin cache. The full library still loads behind it.\n\n**Far fewer file reads.** A cold scan no longer probes 530 single-file sections for directories that\ncan never exist, and it reads several plugins at a time instead of one. The opening cover now waits for\nthe appearance to be decided rather than for the whole library, still capped at 4.5 seconds, and it no\nlonger lifts before a scheduled theme or a glass control can be resolved.\n\n**Caches that survive.** The plugin digest and the new id-to-directory map live in the app's own storage\ninstead of the cache directory, which Android may clear when storage is low. A cleared cache used to\nturn every launch back into a full scan.\n\n**Fixed:** the plugin icon reconcile could read the accepted icon before the catalogue had loaded and\ndrop the user's stored choice.\n\nNo monitoring flow was touched: no sampler starts earlier or polls more often, and the cover still\nrespects the animations setting.\n\n### Install\n\nDownload `GameCore.apk` below, allow installs from your file manager when Android asks, then tap the\nAPK. Android 8.0 or newer. No Play Store listing and no account. Installs over 5.18.0; same signing\ncertificate.\n\n**SHA-256:** `2d3ffcf4c83e6a28087309f2ac8d6d34d100ee3700b35e27c8be600379ab6b3b`",
+          "changelog": "## GameCore 5.19.0\n\nGameCore can now read the FPS and ping a game draws in its own HUD — for the games and devices where no platform counter exists.\n\n**Calibrate once, then read the game's own numbers.** Tap **Counters** in the panel, draw one box over each number, and type the values the game is showing. A two-second pass learns that game's digits from those two crops, and afterwards GameCore reads only those small areas. Nothing else on the screen is stored, and no screenshot or frame is kept: the calibration is two rectangles and the learned digit shapes.\n\n**A vote, not a guess.** Each reading is decided over 20 frames. When the digits do not agree, the stat shows **n/a** with the reason instead of inventing a number. A game with no calibration also shows n/a, rather than falling back to the platform frame rate.\n\n**Kept separate from GameCore's own measurements.** The game's FPS and ping are their own HUD stats, their own session columns and their own report lines. They are never averaged with the platform's frame timing or GameCore's network probe, because those measure different things. The compact pill tags the value **HUD** so a glance cannot mistake it for a platform reading.\n\n**Private by default.** The calibration overlay is hidden from screen capture on secure screens. The projection notice is on its own notification channel, separate from screen recording, and says exactly what is being read.\n\nThe database change is additive: a new calibration table plus nullable screen-read columns on sessions and samples. Existing sessions keep NULL where no on-screen counter was read — the honest value — and nothing is backfilled.\n\n### Install\n\nDownload `GameCore.apk` below, allow installs from your file manager when Android asks, then tap the APK. Android 8.0 or newer. No Play Store listing and no account. Installs over 5.18.1; same signing certificate.\n\n**SHA-256:** `4d41c15c722b320d2061ad28aff4d3e1575634c40946dc5f0685ffb4fd504e59`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -179493,18 +179493,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRmoKAABXRUJQVlA4IF4KAAAwMgCdASqAAIAAPj0YikMiIaEZ+ZzUIAPEtABpzNvu/xR/E/1j9cfy3+U+tf2j7rfklzW6Veqf9J9knwT/t32AfT7zDP0L/x328d5vzH/qp+7HoAe6H/aeoB/cP6d/9eww/ar2APLO/cH4Pf20/bj4Bf2E//P7/6Bf/cu1P+0/0v0h6y8qkw39cfzH5get/en6pPUC9Uf5f8lP51w7YAPqP/qPzK/r3kwehmks0APzH6qv9N/zv7X53/zT/D/9v/A/AX/M/69/wvWA9dX7D///3RP1l//6mpcZ7xjf7r/+PncYGmC8AXf+8RXP63xykbPC8qLf/O8IcXvk2VlVigTuKxUJ2qsg9kN8YjryecRbfJqFSsquGfPJAkqD0sk7VXl1ktRO77rTsFubGvWAzpkGOK53Y2MtSCys6ZQBuNGtVY1lSKUUA36lzZ75C9Hs+111dOkg2UrBEFUmOqZrn02qMKDJoCytxtn1vxvWBsCTpYJJh94sNlQOt/rTq9XCsnPsyDr02cJqJThP16gTtMfFuTL+Qd+0nbloAAD+/oqrjkxwYS44Ccjwgn+Yz/2Amg+NU3h/bxAEb/a2/1jY+5reYFKrrCw340r/n//gGSKLS879dOSsL3fyK/+gPzZLn29KVd8TCfH/8lXAPib+K06SJppJjFhS8A49QABtVloyxnZNeFBNej74L/C84MX2gRyBoObgSn80/NpEjH4MuXX1KV/eQ5N7x01warB+1VbZvNRp2WJf2EzmLWQ6vfMV5aTU4k6d48S8+GFyAgvU8YPT0i+D7TQYangG05kfobP7DvaLQhZi78IyVnu7Qh8FtPjpXOBj1gD3Y3kTpKGxNzKM6Vemv1nyvUJuzRya+cHRmYg4aqfnDURzpHjhrRmI7H1J2NqsUEy5xO0pGmgrEQ/2BjoJ2sh8d7RLgQ9W180DEr7YqMyglcWg7JgODNCejpz6Ud6V9ntNfkNuJKfzK1905ssA+two7Snqicsdvd5dBT6s5gkx+zu+qjxFAnPj0K2ckY2wiWXDcHZX/g7IWO90HHN3gRwtaSuAnYkdlGG1kkwTGFAJMfVZXSRL+6fOjO9jqDIvUubwFs5VK9V0OTIDKYfsEXTaFvFRGnHwUmgCUHgjnbWBL2IQQ48J7XUUgu576nrDE/Gh0+v/ypWBv5YSyqSIdUFvBVq5EG/DInEC7lJmiVabYXe7TdQjcnu1japBaORCoYglIvWdXVlZuX4wf0oIG2QhUNlVuWZbnmIiMgdrY1Ale67sVWh2CuHspPWZBRHWOv3leNW7WzZxYh78pUT4fpuCgr2jojeqe8vpjLvXDEfBVrW01I6qXvs1BVNj/u7Xt99Uaa9Lo1riWvaMgceU6L6YirdMzq0HPmmWmpcl/thJ1r467ldvDsrYwBheX8m/aCg+4NnZjqrWB2+yo20/G8V2BZo/G0716oedUATYnZ33Wdh/QeS81Oa7lyecYmvNl+xnSxVHwwwuOblmP/AaB7M3Jc6VH3ELY+8BgkEFcYs1zDidRCe0auetWX4YJHQKfqEmVFGKeYfAhyMycbxCnCdTSRVLTk1HB3h33db6rgnn2WNxA2dLbAIWXzgQX6FupWUAyTZlz8AdhwKsn/4eXuD/QJZUI9xWz/Ex/8vh6WYbthdeQOn/n5zwZ6l5L2eiOiMW/LfXNLAfmm2b3QfOk2f7yHAaXKdqfJ2rbdhu421xjatRp5xmiy9KWyDGYtIT5DhroxtYzb71wydNOoJ6v9xIuV9OZougIrvMQ6DXIz3u6Gp9BWD8nS3uDHR60RCMB6reZ7Y/S7T4MsHNmnyF/b0zUXBYYUxg9HwnRXFYFeh1Q2LKosMp00ROWVj/VIdk4Ev6uBTVkrxRNI4L+SsodmhkkLtZEevZH8ePX8f3yX93d19aH8PqqQVJm0gP/y/5hHGkJS5FjA2a9NhuSKTzI3LcBgBv2xVF0NCb9Iv7M9EFnTV1r5JxpLhxXskXTdvcefH8FR9lUfgKdT83Q3cj7oyDmHn8n4i/RBN8BuDLvlqV9ghMbFgY3C14CpIirVThWJky/8Gv/jcNckr8OzqXTtk3bSaIUFMkQlV5v47mYXwBMEcCWQkac06DuoiD3gXKbsYNjXpV6BIFb6V+PGGEcRBvIQgUzwPMDIaUlwLVrTtSNbP4SCtC1jGYL4QM5DMmVnf980ljPCoIyaQCvLz4BBOxJm9RW5DaZPmbLShske7gGUdmVrdZaz2XjAS5U8cTyWyUcqmZoUmsEEg1WUnInKDQy2qpi+9kbChr+PK2umQkIAt6sm01CS71K5Xi6rFdB3pRQwClTAi4IFE2UtfiTiu7mr7iCMhB+8tiUWSvvKazUHyJfO9dMUV9xwHmItHFyWxHDqbiSee9wjaq75nilsZH14o/IwaYe4XJOc/b4q2IKZm5HS/J584cIwAgapqW2WDHe5CyGylD8R6QKSsrxmu7+a66yPopdu3IeLgONDlxN7nI5s0J9Hv9Xo/kPS4Oc6m52uzwsDwGVQSjC8zBV5Jzvbz2QVqt8IdrERXLL5K5qVJpAOhkbuhVFLe3gMUmgL/mAPo4mndXIfIcEG05lqOSZRHOxP0eapUkTfQPwawoxF95F7HweRLUSYBmWnre3Mkq/TuvEafMhRZ4aESszz0wTnlkTsjw9GSlitkDg6J17Q2WjN//qqj8pB+xlUGY0qHRrB5CGzD/XeNSgQoQmxGHWlji2pPL3y9WLbB5VhV1wVrtdS2f9Knqdn1eWNGclnkOPrc/IEw8BPVBLkWqs2hmd9Cc7JmavByTm1kO38Wt9u1RXRlJ06lNcpeB3d4jqFsIkdhsw1oMGlhGMA8l3lLGj7sD1wQ4V/afEmvcUxP87gvqdLRfHM9UAsTuCsoY28xqd71Z5YQ4nUoyb6H2xMQ+G6TGWlmLfOcg5fuh40ceFSgqfFBUNeEIiWTbmYOAEHlpxTGn78/0phx17huRgpiv0jEYUvnHqd775mCPLZc1ougxpuwNSbcMbtvDxeN3D6N1TzhXFieBgKTCSqwhBhSUicInLTs/mhlcSGUwHNQktPhqF7k9T+nh+GLJFkVUUemK/3MhZU5+7f8nT3/Ki6xgLQJj8YYEoSUUk/phF/WDjsE1coFGkM1Vt7v6LGt3CDzbnCsprq2l8nJzKpXAaTUG0Lh7ky6+wp0qmKZ+nsH0MRc2lIo3kXnXsp3/wzu8FAxKxYoV2+aeVAl1hHvul4v4btiLKH/K5DSCEQXcPc6C2o1D/pVDSwMA1o5lmUJpA8CrdQ2MjJX72SqdYrfZ9XAhsWoYadi8aL+zw8mSc3m/z62suiZcSUS1dszOohYpwvtWv6Rp1l7rrqMEpQYeHqW8qiTVrhFbugzzrdqsIfXUqYNcoaK13smz45DLmrTRJURgHGMTAa9Yjfiv1xoSFfaX2OyGc69eDKQEtwwAAAuwjPNAkHYbguROizYT8cPIhrU6YNPCODMl7zSROdb8Lo8sHjsOutydwZ9J+g1rlncqLW9lm5Yek2qd3McJbMB16lpmgEUlsAAAAA==",
-          "releaseTag": "v5.18.1",
-          "version": "5.18.1",
-          "versionName": "5.18.1",
-          "versionCode": "82",
-          "releaseUrl": "https://github.com/Dreamucxe/GameCore/releases/tag/v5.18.1",
-          "publishedAt": "2026-12-14T08:21:47Z",
+          "releaseTag": "v5.19.0",
+          "version": "5.19.0",
+          "versionName": "5.19.0",
+          "versionCode": "83",
+          "releaseUrl": "https://github.com/Dreamucxe/GameCore/releases/tag/v5.19.0",
+          "publishedAt": "2026-12-22T09:52:04Z",
           "apk": {
-            "name": "GameCore-5.18.1.apk",
-            "id": 878593365,
-            "download": "https://github.com/Dreamucxe/GameCore/releases/download/v5.18.1/GameCore-5.18.1.apk",
-            "size": 17370331,
-            "sha256": "2d3ffcf4c83e6a28087309f2ac8d6d34d100ee3700b35e27c8be600379ab6b3b",
+            "name": "GameCore-5.19.0.apk",
+            "id": 920814790,
+            "download": "https://github.com/Dreamucxe/GameCore/releases/download/v5.19.0/GameCore-5.19.0.apk",
+            "size": 17407231,
+            "sha256": "4d41c15c722b320d2061ad28aff4d3e1575634c40946dc5f0685ffb4fd504e59",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "8eef17e0163198517f765b91a29aa9414710a852281b5e6fdd6362442586d42b"
@@ -179573,17 +179573,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 228
+            "downloadCount": 4
           },
           "variants": [
             {
               "name": "GameCore.apk",
-              "id": 878593364,
-              "download": "https://github.com/Dreamucxe/GameCore/releases/download/v5.18.1/GameCore.apk",
-              "size": 17370331,
-              "sha256": "2d3ffcf4c83e6a28087309f2ac8d6d34d100ee3700b35e27c8be600379ab6b3b",
-              "versionCode": "82",
-              "versionName": "5.18.1",
+              "id": 920814791,
+              "download": "https://github.com/Dreamucxe/GameCore/releases/download/v5.19.0/GameCore.apk",
+              "size": 17407231,
+              "sha256": "4d41c15c722b320d2061ad28aff4d3e1575634c40946dc5f0685ffb4fd504e59",
+              "versionCode": "83",
+              "versionName": "5.19.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "8eef17e0163198517f765b91a29aa9414710a852281b5e6fdd6362442586d42b"
@@ -179652,7 +179652,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 34,
-              "downloadCount": 75
+              "downloadCount": 3
             }
           ],
           "publisherMetadataMatched": false
@@ -298211,7 +298211,7 @@
           "name": "EYU文件管理器",
           "shortDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。",
           "longDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。\n\nRelease 构建需要在 `app/build.gradle.kts` 或环境变量中配置签名信息，请勿将 keystore 提交到仓库。\n\n加密 7z 写入依赖内置 arm64 的 `7zz`（7-Zip 23.01），位于 `app/src/main/jniLibs/arm64-v8a/`。\n\n启动图标为青绿色文件夹 + 白色 EYU 镂空字，采用 Android 自适应图标（前景层 + 背景色 + mask），\n\n兼容新旧启动器。资源位于 `app/src/main/res/mipmap-*`，颜色定义于 `values/ic_launcher_colors.xml`。\n\n图标基于开源文件夹造型（Tabler Icons，MIT / Material Design Icons，Apache-2.0）用代码原创重绘，\n\n字体为 DejaVu Sans Bold；均可商用与再分发。详见 `app/src/main/LAUNCHER_ICON_LICENSE.txt`。\n\n├── MainActivity.kt / AppRoot.kt / MainScreen.kt   # 入口与全屏页面路由\n\n├── MainViewModel.kt + MainViewModel*.kt           # ViewModel 扩展文件（按功能拆分）\n\n├── FilePanel.kt / FilePanelRow.kt / FilePanelToolbar.kt / FileActionDock.kt\n\n├── DrawerContent.kt / DrawerContentGrouped.kt     # 抽屉入口 / 按类型分组折叠版\n\n├── LogViewerScreen.kt / LogViewerScreenFixed.kt   # 日志查看器 / 紧凑布局修复版",
-          "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.21 (UTC+8)\n- **内部版本**：2026.12.21.1750 (Code: 242)\n- **提交**：f77d4e211295c0c1c10a2418d2d7a2c0af910889\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- fix: tar.zst 压缩0b/无内容（改用纯Java zstd，绕开 Android 加载失败的 native so）\n- fix: 压缩文件夹时只打包文件夹不含内容（改用 zip4j addFolder 递归）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
+          "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.22 (UTC+8)\n- **内部版本**：2026.12.22.1739 (Code: 243)\n- **提交**：f77d4e211295c0c1c10a2418d2d7a2c0af910889\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- fix: tar.zst 压缩0b/无内容（改用纯Java zstd，绕开 Android 加载失败的 native so）\n- fix: 压缩文件夹时只打包文件夹不含内容（改用 zip4j addFolder 递归）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
           "icon": "https://raw.githubusercontent.com/y3881811-oss/ertyu/0e2d942f534795eed14778978b10479c8bceb50a/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -298244,18 +298244,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsIFAABXRUJQVlA4ILYFAABQIwCdASqwALAAPj0ejUSiIaERGQUgIAPEsbdwtuBzbw/s2xk91/Ir9gOr54xkL70+Ybyl/wPs5+enoj8wD9KP836R3qd8w38g/u/+n/xHu0/5T9jPdh6AH67daR6BX7Qemh+1/wl/tp+3ntAf+nNOe1z/OVz/+d4QdqXeAsf/5u2dzJ/Hd9H+jT1tBuzMzMzMzMzMzMzMxZi8WwY/6ztFa78e27tFJv2Y3KMmuJHVkIP3hlRm0GhwMhMFCuFmEoKmh53aIhWoVBFN+v6bFw2IoMdDz56/6Jws06l1MnCXY0JkpGnOvVSa7SelR4UsydpasTOjp8yXS0AyK+L12QlSTz+8mTNI8mWsFs0y+jRwo6Ojo6LbCd7u7u7u7u7u7u7u7cAA/vtO35mvjfSPp/4oksMRCf+JxAAACfmW1PeurbJBJ7w4PvMc2ghgWP/w3/VKRfGr0BK45fMgLvnf83bE/ysaBESECUc+f/g14oGI07x7zPxCdbyUamdafA9EicK2PWI2SjnL5Jl9dhB/8Gv9BDwI//DUin+O+X/ICYzZJlRWBDsRuoQ5ZIZsT0f8psf8+WZfdoL4bMPQHw0Tb1H4iobCA/+fB3J5lv3U0iEaKpXN3Rn7GfbKvgahDeF5TVwpfh5z1PSFmrv2++5rFzwuWD4c6HmIj4xUvyO8djYwjMGoTWeSR6PqzW/ptxwMWbfWJ6uktjgkC1FVyj5PEj4Df4/rAIkho1YN4h16oYD/Fh2GcXPr5HniPSKYlD9ZoS+RLKJl2FBcjX/bmXioZAYnxQpd9Aycp/vgHBSoTZRJjYly+yXazAmPNgw37MGl2M7r5OxSMXQcIYEiomU8tXCtJ/ixX+aHXVXoC5mR44yv/wHncHu3U/QrNiTkam+37Gd7hFHj+Heewr4DYmXDfJxcIc9bc6CrNO2EbqLJOJKOHPiCazKtWeJC/CYd6lelFSnHBwqlCuf4cTYPW0W0Tcz5a4/Aj/c+U/afOZOpo8F88/zXfoj1bUGu5d3UJv/vCpMk9rwXmXHMZZahKVFpTl5eVhJcjhnuWiKxnl8ADGYyQfTnkgpOqJUcmhatIxW0e1KC3uWdwr5jMODV68S8l9w4TNY2x7hZ/o55x/BphXcSbrKOiDr44x23VMBbY2VQOpfAo5V8Y01kQ9cv8lYV8ureb9vEnfMauJ/4tBO1wyOGRyf3f9rh6SpUhv1f1pzKrG27Ddm414AyTdjyue+3GAHvJKL67gFs18ytxYZVFmT0dc3/aBVD8wHgjczPacfQed6Umhx1UTuqNz6CbLI9eqNIf2gC5Y9Vn8fz9MugaO9bP+MOgN/ddaH70/pxDJnKZJeUZy0A5p3TUcT6bDybB8x/y4lWFQZoapT6skDbAuoEswI35ESGYEb8mmmo1U2OA/IWixURt/dDGkkB49/Yp8UtFe+gTW28pxUOMIwVhz/vwor4StuSdYX4fXuqbsVcfkddQmB7G5V36q/Z7XvdJOyH+RfSMX1rLOIWh6T+iFuXPPQL2QvYh341dU8Nc4SZsZQ8ked7b7ch8UFVrbnwiiTCTvPFjTw4A2l1NE07FIlmvyFs5TCyNuAWr0Q/maChpTWkw7kSOXpcstVwvd+pUS1n/sKgf6V6/hBfFDJFyhmhlo+tjVL4Xa+2rgZSk3vVmeusnMaZ2F01uCNytcKRVZFlt8gUDVyZpiifYzL2ZQOZgYsU+B8VvlwfXIub0FqF1RBGz9bK4Txsy7yOFqrT4MnuLVrGLwoeoCM+WhGRpFh9tXqDL8Vk8ME0BKM/6j5iIq6R92u1KKbcfsWWakEdk9f9EfjbdP5N661t5oNCM1GWDyBZkweI3fpQ8vamGwUjM0ahdpwIXMvNT6jpL+zEdDgtdD3599QeuLZ+KLJHp5ddysl+JgmFPa/yKilwHO5yRdLqh2LRqL1RYeCqMKPWIK/+2ZAAAAAA",
-          "releaseTag": "v2026.12.21-1750",
-          "version": "2026.12.21-1750",
-          "versionName": "2026.12.21.1750",
-          "versionCode": "242",
-          "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.21-1750",
-          "publishedAt": "2026-12-21T09:52:59Z",
+          "releaseTag": "v2026.12.22-1739",
+          "version": "2026.12.22-1739",
+          "versionName": "2026.12.22.1739",
+          "versionCode": "243",
+          "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.22-1739",
+          "publishedAt": "2026-12-22T09:41:40Z",
           "apk": {
-            "name": "EYU-FileManager-v2026.12.21-1750.apk",
-            "id": 915126830,
-            "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.21-1750/EYU-FileManager-v2026.12.21-1750.apk",
-            "size": 19670050,
-            "sha256": "299d4a401ab898731fd54c6f635221c33ad4715717ea5b5259bed37e5c50a14f",
+            "name": "EYU-FileManager-v2026.12.22-1739.apk",
+            "id": 920772516,
+            "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.22-1739/EYU-FileManager-v2026.12.22-1739.apk",
+            "size": 19670046,
+            "sha256": "d0893f530eafa4adaa64a3dca01a38f7b82eeceab8015e018f061e868c8fecdf",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7c0ed0ee997b779f669252f10b8d70f17ae289021c4d0322129fb4564a3ce7b3"
@@ -308197,8 +308197,8 @@
         {
           "name": "CallCtrl",
           "shortDescription": "CallCtrl is a full phone app: a keypad with contact search, your call history, your contacts with a number, and the call screen for incoming and ongoing calls. Calls themselves sti",
-          "longDescription": "CallCtrl is a full phone app: a keypad with contact search, your call history, your contacts with a number, and the call screen for incoming and ongoing calls. Calls themselves still go through your phone's own telephony, so your SIM, carrier features and emergency calls work exactly as before. It never goes online.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [latest release](https://github.com/VoidedKN0X/CallCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `CallCtrl-v0.1.1.apk`). The \"Source code\" zip and tar.gz files are not the app; you don't need them.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/CallCtrl` in Obtainium by hand.\n\nSettings and About are behind your profile picture at the top right of every tab. Call screening is in **Settings > Phone app > Call screening**, call recording in **Settings > Phone app > Call recording**.\n\nAndroid doesn't let normal apps record calls. CallCtrl records them through [Shizuku](https://shizuku.rikka.app/), a free, open-source app that lets apps use system features without root. Without Shizuku, CallCtrl doesn't record at all: it explains how to start Shizuku, and never falls back to the microphone.\n\n1. Install Shizuku and start it (with **Wireless debugging** on the phone itself, or with adb from a computer). Start it again after each restart of the phone.\n\n2. In CallCtrl, open **Settings > Phone app > Call recording**. The Shizuku card shows what's missing; tap **Allow** and confirm in Shizuku's dialog.\n\n3. Choose **Record calls**: Off (the default), Ask each call, Always, Only numbers not in your contacts, or Only selected contacts. The first time, CallCtrl shows a short note about the law.\n\nHow it works: while a call is recorded (or about to be), Shizuku starts a small part of CallCtrl in its own process with the rights of Android's debugging shell, which may capture call audio. That part can only capture call audio and hand it to CallCtrl through a pipe: it has no other commands, never records the microphone, and ends when the recording does. CallCtrl encodes and saves the file itself.",
-          "changelog": "## What's new\n\nChecked on a spare test phone with a debug build, made-up contacts and call history before this release was published (no calls were placed): setting CallCtrl as the phone app, the keypad, recents, contacts, Back, the app being closed by Android in the background, large text and display size, landscape, light theme and every language. Incoming and ongoing calls were not tested.\n\n### Fixed\n- **Back tapped twice quickly** (for example on Settings or the profile page) no longer closes the main screen too: it used to leave an empty screen with only the tab bar until you switched tabs.\n- **Switch explanations in Settings are never cut short.** With larger text or a longer translation they ended in \"…\" after three lines; they now show in full.\n\n### Changed\n- **Large text and display size:** every tab in the tab bar keeps its full size, and the selected tab shows its name only when it fits whole (otherwise just its icon). Empty and error messages keep clear of the tab bar and scroll when they don't fit.\n- **Landscape:** screens keep clear of side navigation buttons and the camera cutout on phones that have them at the side.\n\n**Full diff:** https://github.com/VoidedKN0X/CallCtrl/compare/v0.13.1...v0.13.2\n\nSHA-256: `6f1aeafc15da19e1d7811169e74912c9961325c12fafbb054c0bf49e4b948fa7`  CallCtrl-v0.13.2.apk",
+          "longDescription": "CallCtrl is a full phone app: a keypad with contact search, your call history, your contacts with a number, and the call screen for incoming and ongoing calls. Calls themselves still go through your phone's own telephony, so your SIM, carrier features and emergency calls work exactly as before. It never goes online.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [latest release](https://github.com/VoidedKN0X/CallCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `CallCtrl-v0.1.1.apk`). The \"Source code\" zip and tar.gz files are not the app; you don't need them.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/CallCtrl` in Obtainium by hand.\n\nSettings and About are behind your profile picture at the top right of every tab. Call screening is in **Settings > Phone app > Call screening**, call recording in **Settings > Phone app > Call recording**.\n\nAndroid doesn't let normal apps record calls. CallCtrl records them through [Shizuku](https://shizuku.rikka.app/), a free, open-source app that lets apps use system features without root. Without Shizuku, CallCtrl doesn't record at all: it explains how to start Shizuku, and never falls back to the microphone.\n\n1. Install Shizuku and start it (with **Wireless debugging** on the phone itself, or with adb from a computer). Start it again after each restart of the phone. With recording set to start on its own (every call, numbers not in your contacts, or the contacts you picked), CallCtrl reminds you with a notification after a restart or an update when Shizuku isn't running, instead of only when a call should already be recording.\n\n2. In CallCtrl, open **Settings > Phone app > Call recording**. The Shizuku card shows what's missing; tap **Allow** and confirm in Shizuku's dialog.\n\n3. Choose **Record calls**: Off (the default), Ask each call, Always, Only numbers not in your contacts, or Only selected contacts. The first time, CallCtrl shows a short note about the law.\n\nHow it works: while a call is recorded (or about to be), Shizuku starts a small part of CallCtrl in its own process with the rights of Android's debugging shell, which may capture call audio. That part can only capture call audio and hand it to CallCtrl through a pipe: it has no other commands, never records the microphone, and ends when the recording does. CallCtrl encodes and saves the file itself.",
+          "changelog": "## What's new\n\nChecked on a spare test phone without a SIM card before this release was published: no call could be made or received there, so the call screen and a real recording were not part of this check.\n\n### Added\n- **A reminder to start Shizuku again.** Shizuku stops when the phone restarts. With recording set to start on its own (every call, numbers not in your contacts, or the contacts you picked), CallCtrl now tells you with a notification after a restart or an app update when Shizuku isn't running, instead of only when a call should already be recording.\n- **Password-protected call-history export.** Export call history now asks for a password and writes an encrypted `.csv.enc` file. **Open a protected export** turns it back into a CSV with that password. An ordinary CSV is still possible: CallCtrl then tells you first that anyone who gets the file can read it.\n- **Tapping the tab you are already on goes back to the top** of Recents and Contacts.\n\n### Changed\n- **The notes kept with a recording are encrypted too.** Who called and when is stored next to each recording; once the recording is finished that file is now encrypted like the recording itself. Notes from earlier versions are encrypted the first time the app runs, and nothing is lost when that can't be done: the file then stays as it was.\n- **The keyboard is asked not to learn** what you type in the app.\n- **Turning the phone keeps the page you were on** on wide screens.\n\n### Security\n- The **Message** button on missed-call and reminder notifications now opens the phone's default messaging app by name, so no other app can put itself in between.\n- Releases are now signed with APK Signature Scheme v3 as well as v2, with the same key, so they install over earlier versions as before. Every build also checks the app's permissions against a fixed list, checks its libraries for known vulnerabilities and checks that the app writes nothing to the system log.\n\n**Full diff:** https://github.com/VoidedKN0X/CallCtrl/compare/v0.13.2...v0.14.0\n\nSHA-256: `a3f5fd2a4ac83d7d35dccdcaaabae56aa6e78e6ab4ae4e1ca1307905ce51673e`  CallCtrl-v0.14.0.apk",
           "icon": "https://raw.githubusercontent.com/VoidedKN0X/CallCtrl/7b8cf7352078062d3170f4810ac3fc1b7d9d09c1/app/src/main/res/mipmap-hdpi/ic_launcher_object.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -308231,18 +308231,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjwDAABXRUJQVlA4IDADAAAQFgCdASqAAIAAPj0cjkUiIaERCgSIIAPEsrdv8gEcA5v+iFgBqzfcfkz6GvbPvNhzH5n7Zu014kf+H6gHmA/V7qU+gB/XP5z1jHoAfsr6XXsm/ud6OMLVmgQgHKT5tn2kRBlLPzmYdCT9yu/ktdwPkqANj+LmcoPhFMPoC8UiDAfmhVbutPrd2auKJgjPjGklNP42wkn0GwCI9OM4wZnoKznqhMzJnK52rA+bzualq8N3jn+En9wY6AD+8BHYHCP9DOsDJ/+8+flz8uajqOGSSVlkrLJ1NkRlagAz/l4XaCZdpvBRTmRXIBKJVFBMhagxrua6yJyZCZEbeoB07bo5zrJAQJiqIQkWVun/5/lRa+Tcf0a/Mgs1ykIjouy5Rf80t/9wmy1wFP74bXciAAlXB1khsI1opnGBB3GHt+fEDm5VwQ7TPuoSczmxJ+AVWgSredDT8lxjXMctDdEXGec4sIaMLfyukhq0rXmm8iN7Pv21ZLOL6Yq41o492JXVFTjS6gIZSF5mdNMHgCsHnaDYatwRelFuoLFC+8+X3Mz8ca2ljyeHRt+086LjsO0HFCGygeYHNDwTMcUfeD6r3trGV4Ab6yeMFNWh9xiyKaWP/5R3CP+DYvI7HItpp0/PwUKuyvQ7R8A1lf4ET8qMZAnNA/03mHk1dbfy1IHvWHsvNQh6mNzAAdUpAY4LOeh2MBcA5QFWNP9jNu8JiWd0+X0/IpJ7D3IpJ3PRoztH0lv+oQgyQtej5lif+g2od7B0KBfvyQ5p361ke1eCyf8aF6rnz6nANLDJXMGf2O7OrdAoFFBOPDDx5P592SStKeN7Rfh04D8mUbnH7MkN47StiZv/0Nj+i2WrsPXbbe7wptaS86e+HPYLO/U3pGtTjip4cyPu0aXI0r4LlNuPxCovj9zIaHa0ORBtdfuANaOWUJ8MhGTDzA01f4XXeBticEe1/ZsRUcE1Bm87Zw1m+iFDY+2SwG8sJHaJTq7/4s5mOcmsir85lfDhL2UObDd0x6bbT0mGnxrUEczAsZ1u4MuDn9lngNZHvX61zsjMASIFRW52cyMvuyAjbS+NmbmzKv0AAAA=",
-          "releaseTag": "v0.13.2",
-          "version": "0.13.2",
-          "versionName": "0.13.2",
-          "versionCode": "26",
-          "releaseUrl": "https://github.com/VoidedKN0X/CallCtrl/releases/tag/v0.13.2",
-          "publishedAt": "2026-12-16T01:08:05Z",
+          "releaseTag": "v0.14.0",
+          "version": "0.14.0",
+          "versionName": "0.14.0",
+          "versionCode": "27",
+          "releaseUrl": "https://github.com/VoidedKN0X/CallCtrl/releases/tag/v0.14.0",
+          "publishedAt": "2026-12-22T09:38:22Z",
           "apk": {
-            "name": "CallCtrl-v0.13.2.apk",
-            "id": 887991127,
-            "download": "https://github.com/VoidedKN0X/CallCtrl/releases/download/v0.13.2/CallCtrl-v0.13.2.apk",
-            "size": 3581669,
-            "sha256": "6f1aeafc15da19e1d7811169e74912c9961325c12fafbb054c0bf49e4b948fa7",
+            "name": "CallCtrl-v0.14.0.apk",
+            "id": 920759715,
+            "download": "https://github.com/VoidedKN0X/CallCtrl/releases/download/v0.14.0/CallCtrl-v0.14.0.apk",
+            "size": 3647205,
+            "sha256": "a3f5fd2a4ac83d7d35dccdcaaabae56aa6e78e6ab4ae4e1ca1307905ce51673e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "8098044555fd7f3811bb9de739acac33778d22b2dab3c35d9d5e8cb968c51c13"
@@ -308290,7 +308290,7 @@
             ],
             "minSdkVersion": 35,
             "targetSdkVersion": 36,
-            "downloadCount": 11
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -582656,6 +582656,95 @@
         "updated": 3,
         "unchanged": 1,
         "deferred_update_guard": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2484,
+      "totalApps": 872,
+      "sourceTypes": {
+        "open_source": 336,
+        "source_available": 492,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 705,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 836,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 542,
+      "verifiedGitHubAPKs": 639,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T10:31:26.136024+00:00",
+      "checked": 4,
+      "apiRequests": 7,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
