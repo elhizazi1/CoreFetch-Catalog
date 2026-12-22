@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T17:46:24.294772+00:00",
+  "generatedAt": "2026-12-22T18:01:13.476675+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -84238,6 +84238,220 @@
         "signatureStatus": "verified",
         "signerSha256Set": [
           "5ad9f0f9211da7a9911babf918a85d0e025ebb59c87bc8ef7fbe2555c3b07444"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "记账增强 LedgerBoost",
+      "shortDescription": "在手机上轻敲背部或按一下 AI 键，直接打开支持的记账软件（默认 Like记账）的自动记账页，或截屏分享给记账软件识别账单，省掉「解锁 → 找 App → 点记账」的步骤。",
+      "longDescription": "在手机上轻敲背部或按一下 AI 键，直接打开支持的记账软件（默认 Like记账）的自动记账页，或截屏分享给记账软件识别账单，省掉「解锁 → 找 App → 点记账」的步骤。\n\n仓库根目录附有公钥证书 [`ledgerboost-cert.pem`](ledgerboost-cert.pem)（**不含私钥**）。记账增强使用独立签名，与同作者的「快捷手势+」签名不同：\n\napksigner verify --print-certs LedgerBoost-v1.0.9-release.apk\n\n1. 首次打开按引导选择触发方式与动作，并按提示开启需要的权限。\n\n3. 点 App 顶部「测试一次」验证链路；没反应时到「关于」页看诊断日志。\n\n4. 开启「打开应用即触发」后，回设置页请**长按桌面图标 →「设置」**，或 系统设置 → 无障碍 → 记账增强 → 设置。\n\n./gradlew assembleRelease        # 或使用本地 Gradle 8.5 + AGP 8.2\n\n签名信息放在仓库外的 `keystore.properties`（不提交）：",
+      "changelog": "- 检查更新支持 Gitee（国内直连优先）与 GitHub 双源，Gitee 失败自动回退 GitHub\n- 打开 App 自动检查一次更新，发现新版本弹窗提示，不自动下载\n- 弹窗可选「浏览器下载」（打开发布页）或「App 内下载」：显示下载进度，下载完成后调起系统安装器覆盖安装（需允许安装未知应用）\n- 关于页新增 Gitee 国内镜像入口，联网说明同步更新",
+      "package": "com.mohanli1.ledgerboost",
+      "repository": "mohanli1/LedgerBoost",
+      "sourceType": "open_source",
+      "license": "MIT",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v1.2.0",
+      "version": "1.2.0",
+      "versionName": "1.2.0",
+      "publishedAt": "2026-12-22T17:47:40Z",
+      "versionCode": "15",
+      "releaseUrl": "https://github.com/mohanli1/LedgerBoost/releases/tag/v1.2.0",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "githubStars": 0,
+      "apk": {
+        "name": "LedgerBoost-v1.2.0-release.apk",
+        "size": 5598071,
+        "download": "https://github.com/mohanli1/LedgerBoost/releases/download/v1.2.0/LedgerBoost-v1.2.0-release.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NOTIFICATION_POLICY"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+          },
+          {
+            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+          },
+          {
+            "name": "com.mohanli1.ledgerboost.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 26,
+        "targetSdkVersion": 34,
+        "downloadCount": 0,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "c610ccf9b7c57dd7d4068cb5afbbe5a9d48d42ce9865aaf3a7eece31fa30961c"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "DualSIM Guard · 双卡流量守卫",
+      "shortDescription": "为双卡手机共享热点设计。按卡估算剩余流量，在当前卡达到安全余量时尝试切换数据卡。两卡均不足或切换失败时，尝试关闭移动数据并通知你。",
+      "longDescription": "为双卡手机共享热点设计。按卡估算剩余流量，在当前卡达到安全余量时尝试切换数据卡。两卡均不足或切换失败时，尝试关闭移动数据并通知你。\n\n1. 停用旧版守护，手动开启热点。新版可与旧版共存，设置独立。\n\n2. 启动 [Shizuku](https://shizuku.rikka.app/)，按提示授予电话、通知、使用情况访问和 Shizuku 权限。重启后检查授权和后台运行状态。\n\n3. 分别输入套餐总量、当前剩余、安全余量（默认 100 MB）、账期日期和周期。周期填 0 表示每月，1 表示每天。流量三项均为 0 表示没有可用流量。仅手动校准，无短信功能。\n\n4. 开启监测，按需开启热点守护。系统可能限制切卡、关闭数据或恢复热点。切卡前后请核对两卡余额和实际联网状态，分享诊断时请遮盖个人信息。\n\n使用 JDK 21 或 26、Android SDK 37.2 和 Build Tools 37.0.0。建议使用纯英文路径。运行 `bash gradlew --no-configuration-cache :app:assembleFullDebug`，Windows 用 `gradlew.bat` 替代 `bash gradlew`。APK 位于 `app/build/outputs/apk/full/debug/`。\n\n正式包名为 `dev.dualsimguard.android`，调试包另加 `.debug`。[自动构建](.github/workflows/android.yml) 运行策略测试并生成调试包。仅推送 v 开头的标签才会尝试签名并创建预发布草稿。密钥配置见[英文说明](README.en.md#release)。\n\n基于 [Traffic Light](https://github.com/leekleak/traffic-light/tree/bfb551d3ff9c647e0147bb25d3bcaa81f6b32884) 的独立修改版。2026-12-23 修改了桌面入口、图标、应用标识和构建配置，加入双卡守护、手动校准和热点控制。保留原作者版权声明，按 [GNU GPL v3](LICENSE) 分发。发布 APK 时请同时提供对应版本的完整源码及构建脚本。",
+      "changelog": "Verify both SIM balances after switching. See README for known issues.\r\n\r\n### 已知风险\r\n曾出现切换后备用卡余额立即归零、移动数据被误关的情况。新版只比较同一连接的计数，仍需真机复测。首次使用请在旁观察，运营商账单为准。\r\n\r\n### 构建警告\r\nRelease 构建使用不安全的 Kotlin 内部参数 `-XXLanguage:+PropertyParamAnnotationDefaultTargetMode`。构建日志提示该模式不建议用于生产，且不保证编译器或生成代码的稳定性与兼容性。Koin 编译器插件提示 Kotlin 2.5.0 新于其最新验证版本 2.4.20，并使用 2.4.20 适配器。",
+      "package": "dev.dualsimguard.android",
+      "repository": "shuruizhe123456-web/DualSIM-Guard",
+      "sourceType": "source_available",
+      "license": "GPL-3.0",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v1.0.0",
+      "version": "1.0.0",
+      "versionName": "1.0.0",
+      "publishedAt": "2026-12-22T16:58:19Z",
+      "versionCode": "2",
+      "icon": "https://raw.githubusercontent.com/shuruizhe123456-web/DualSIM-Guard/49a90c8cee353a7b29b3cb65cab1839f11cabe9f/app/src/main/ic_launcher-playstore.png",
+      "releaseUrl": "https://github.com/shuruizhe123456-web/DualSIM-Guard/releases/tag/v1.0.0",
+      "embeddedIcon": "data:image/webp;base64,UklGRgQFAABXRUJQVlA4IPgEAACwHwCdASqAAIAAPj0cjUQiIaGUiOT0IAPEoA1BHafon5R7YH0n8ZvyO6TveDuR+Q2ZW8X/6D+fdQD7APcA/RT/AfbJ3EfMB/Hv7L6w39N9SfoAf13qAP2A9gDy1/Yr/bH9svY3/+nWAcKH/QO0T+48kSe9fo84N/g8lu+if6q2jzD/Ff+Sf5v2BP1P/3/rAevb9t/Yw/WkwvxUVwJbCeX9V7l79sbAhERdYywaIqhKkhyTHAti5HrgmsG3FF2ggQF4t0DyfXhQU54WJSwmGrqs//9hT5er6OjlapRhoFZ3DpSRG5iBBrRLQl2sZHj5MdnIX+wmALuUJ6s/BHwcqHHzTtiVFFUgAP78o9MbfMPQ/p32Xp5AAAfbd3f/FyW3yuoXtoV2JTSyKKpcXOFabMkLsOkwLjlVTi7enZ5rQ1SIzoo0BRLhj/4zrA6V+Jadg5MzXQHh2UPcGwp3aQOBtQx8r548NsgONs143T7SV1vga7xMOgCcicTSrdsXrcKb6724ywDgTfx0TK/UOCevBsQvbHsh/TMO8xMsNr4utgPXfn8vNowkoev1TjFryWxoFKlylsLqYTmcxrQuZIx2RdmVy3RQTtQQXihDnF/i9VWYnTyyqtR7q5ESgXz/X0RArGSaWJIMUzy8TSER1qSjHNUmnGGfSuawS60yM0654D/TjHS2wQPYPyv9k+Ok/qh+v3K2BH+gjYJ607fCPjVlfjSzGmMcW6FANbD9jiFEyE0HpumPOgwIH2X2H/f9nSA55/wa/4DzS2AZa6UwrbJv4U8IAxcV8Zo0fklix5xidORICMfyfiLztrN/3DIPh3kQmAoKlt+D/Jx25rETrhYO9+MHMj2jr4agzOHt57xRdmVTusWzV9E24UzP8sqa/ZNYtm6OVVhZBuzIF2WOVxytz+rsmnumXr72ylZ1lTX7JrFs3RyqswZFIXKxtkD2lLUkOlRqYeh8CURdsDS5AU8sRPeFPiPloYdoh7D/9ReZQduvxFCGkDphTYuqjqMXSR/e7fhHvGxhGkjP/uR2mviRbFL+vhIXxOuuzaaU8WXWhpuwTMejhLA/m4nl2s/ZrAki/trvEGGOZoxjpoIiX/4CzTNHPs6V5TpNoFHxSr+mIuXhLjwDLMo55f0uKuhR5d511beaN6N0BmAzot0VetQ+j6h2kzSpfsvmkYh9OkKyBT7Z8HnG/hVR2m+354n/+jBOuRsVgZtNLInWWidFDUKtU62lLUkOluzK2trEYEb8iiwL+ac3TyOSW56SgBZqyRO95Z+JsTtHmTBomqvUqyKFr0X/xYbeFxrxz7oqpggoN199y05HCeANq6n+/rb9OM4lWDyD+P83OC3syDhE/K3NJInS79qiiyXAYwMBCE2PIBjGiUwwe7VWt/zZCtnmPz+14D+Bi7B8bPHKiH8IKPdi58QSgYtK55RA3CRX6Fa5bgvYcT9fyn2a0ttTy4dFNVpiUtyJJn6SgKjICn6AbjgCN78xzzLs1R2spCLuT6CR029XuXxLsXreG+TgS/H5k5ds8embyi/Bv5a1r3H/D1W1jJBux8p4zvf6TfgherOvB0io37uCJaooENFwV5I/NrmgSV1d7Nz+j/StmSE58DwTMLQx1kC1RJu652DbQ9nrJH/c+x05LBXTXPWWvUaZcv4jcFxNbZGlfUy+Oy6Qnk42iUJtWADWAAAAAAA=",
+      "githubStars": 0,
+      "apk": {
+        "name": "DualSIM-Guard.apk",
+        "size": 15561411,
+        "download": "https://github.com/shuruizhe123456-web/DualSIM-Guard/releases/download/v1.0.0/DualSIM-Guard.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.ACCESS_WIFI_STATE"
+          },
+          {
+            "name": "android.permission.CHANGE_WIFI_STATE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.PACKAGE_USAGE_STATS"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.READ_PHONE_STATE"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+          },
+          {
+            "name": "android.permission.SYSTEM_ALERT_WINDOW"
+          },
+          {
+            "name": "android.permission.VIBRATE"
+          },
+          {
+            "name": "android.permission.WAKE_LOCK"
+          },
+          {
+            "name": "dev.dualsimguard.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 28,
+        "targetSdkVersion": 37,
+        "downloadCount": 1,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "6ebec82746072f126baa00d6a6c41ad648b1f33a22a0fd0657a32472137817ca"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "March7thAssistant-Android",
+      "shortDescription": "日常 / 每日实训 / 清体力 / 兑换码、云游戏排队重试额度、息屏唤醒与保活、冻结恢复误断连修复、虚拟屏焦点、启动超时与报错截图等，均沿用上游实现，未做平行重写。上游后续更新时，本仓库尽量只合并不冲突的部分，避免二改补丁被覆盖。",
+      "longDescription": "日常 / 每日实训 / 清体力 / 兑换码、云游戏排队重试额度、息屏唤醒与保活、冻结恢复误断连修复、虚拟屏焦点、启动超时与报错截图等，均沿用上游实现，未做平行重写。上游后续更新时，本仓库尽量只合并不冲突的部分，避免二改补丁被覆盖。\n\n本仓库**不产出 APK**，也不建议整仓拉依赖或本地跑 Gradle。每次推到 `main` 后由云端 [Android CI](https://github.com/whr0115/March7thAssistant-Android/actions) 自动构建：\n\n1. 打开 **Actions → Android CI** 最新一次运行，等它变绿\n\n2. 页面底部 **Artifacts** 下载 `android-ci`\n\n3. 解压后取 **`app-debug.apk`** 安装（`app-release-unsigned.apk` 未签名，装不上）\n\n正式签名版需打与 `assets/config/version.txt` 一致的 tag 并配置签名密钥 secrets；App 内升级只认本仓库 GitHub Release 里的安卓资产（`March7thAssistant_android.apk` / `March7thAssistant_full_android.apk`），把 APK 传到对应 tag 的 Release 即可生效。\n\n打开 App 后按「权限引导」完成授权，再按 [安卓版使用教程](https://m7a.top/docs/#/assets/docs/Android) 配置任务。\n\n「权限引导」里的在线安装已经从上游 Shizuku 发布页换成 **[whr0115/Shizuku-Zako](https://github.com/whr0115/Shizuku-Zako)**，点一次会**先检查更新再下载**最新版：读 `ci-output` 分支最新提交号与本地缓存比对，相同直接复用已下载的安装包，不同才下约 43 MB 的新包；查不到版本也会直接下当前最新版。下载源优先 `raw.githubusercontent.com`，失败自动换备用地址。安装包落到已有的 `shizuku-install/` 缓存目录，用现有 FileProvider 安装，不新增权限。\n\n注意：使用 aarch64 可用，无线调试要 使用 aarch64；3.0 起权限按应用签名证书绑定，撤销即失效；少数老 Shizuku 客户端仍要求「装了」原版 Shizuku 应用（不用运行）；重启后要回 Zako 再点一次「启动」。引导页有可展开的「Zako / AxManager 怎么用」写全了这些步骤。\n\n本仓库已把上游 `moesnow/March7thAssistant` 从 v2026.12.6 到 v2026.12.10 的**安卓相关改动全部合入**：包括启动等待热路径优化、后台冻结监测与解冻抢救、电池优化前置提醒、设备端回包迟到等待、慢请求记录、游戏退出判定与跨屏熔断、Shizuku 中途停止单独识别、使用 aarch64旧版 Shizuku 兼容提示、启动画面缩放/模糊检测、登录网络异常与云大厅跨密度排版、安卓国际服客户端支持与按服务器隔离兑换码，以及 200+ 个安卓运行时/测试文件。冲突处保留本二改的全部功能：付费排队弹窗、GitHub 多线路更新、兑换码填一次记住、免责弹窗、接管游戏、拟人随机点击、Zako 授权服务、可粘贴反馈文本等。PC 端代码与官网资源未搬入。\n\n反馈页的「发到维护者邮箱」会把已脱敏的整段日志、机型、结果、步骤与诊断写成邮件正文，收件人固定为 **wwhhrr0115@outlook.com**，交给系统邮件 App 发送。Android 不允许普通应用静默代发邮件，所以最后一步需要你在邮件 App 里点一下发送；没装邮件 App 就用「复制反馈文本」粘贴到对话里。原来的上游 `api.m7a.top` 上报通道已从界面移除。\n\n「权限引导 → 本机无线调试」这一档由小助手**自己**完成 使用 aarch64 的无线调试激活，不安装、不依赖第二个应用，也不需要电脑和数据线：",
+      "changelog": "v2027.3.0 正式版（本地源码构建，使用固定发行签名密钥签署）。\n\nSHA-256: 7e3b787032e5974ab4bfd08d44fcf1a5a17694ef4806408774500041c8e519d8\n签名证书 SHA-256: D0BBD4FD3ABA7CE5AAD30E249331638A25BFDA09F01FA6158DA23C4AD3781DF9\n包名: top.m7a | versionCode: 1 | ABI: arm64-v8a, x86_64",
+      "package": "top.m7a",
+      "repository": "whr0115/March7thAssistant-Android",
+      "sourceType": "source_available",
+      "license": "GPL-3.0",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v2027.3.0",
+      "version": "2027.3.0",
+      "versionName": "v2027.3.0",
+      "publishedAt": "2026-12-22T13:58:23Z",
+      "versionCode": "1",
+      "icon": "https://raw.githubusercontent.com/whr0115/March7thAssistant-Android/48a5127fcc42ae3e9fa700a6ef5a3c5a04b8546a/Android/app/src/main/assets/moongazer/icons/icon-192.png",
+      "releaseUrl": "https://github.com/whr0115/March7thAssistant-Android/releases/tag/v2027.3.0",
+      "githubStars": 0,
+      "apk": {
+        "name": "March7thAssistant_android.apk",
+        "size": 166481297,
+        "download": "https://github.com/whr0115/March7thAssistant-Android/releases/download/v2027.3.0/March7thAssistant_android.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_DOWNLOAD_MANAGER"
+          },
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.ACCESS_WIFI_STATE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.WAKE_LOCK"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          },
+          {
+            "name": "top.m7a.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          }
+        ],
+        "minSdkVersion": 29,
+        "targetSdkVersion": 37,
+        "downloadCount": 7,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "d0bbd4fd3aba7ce5aad30e249331638a25bfda09f01fa6158da23c4ad3781df9"
         ]
       },
       "variants": []
