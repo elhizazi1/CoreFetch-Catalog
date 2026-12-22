@@ -269796,7 +269796,7 @@
           "name": "Twig",
           "shortDescription": "Dual-pane file manager: archives, SFTP, SMB, WebDAV, S3, restic, Jellyfin",
           "longDescription": "<b>One tree, every source</b>\n\nBrowse local storage, archives, FTP, SFTP, SMB, WebDAV, S3, NFSv3/v4, restic and Jellyfin/Emby. Copy or compress across sources. Archives expand in place.\n\n<b>Small and resource-conscious</b>\n\nThe 1.19.0 libre APK is 11.09 MiB for arm64-v8a + x86_64, including terminal and media player.\n\n<b>Features</b>\n\n<ul>\n<li>Single/dual panes; cross-directory/range/pattern selection; pinned or independent branches; reorder roots, favorites, sites and actions; OLED theme, folder counts, Unix permissions, per-folder views, natural/alphabetical and files-first sorting</li>\n<li>Same-connection server-side copy/move for SFTP, SMB, WebDAV and S3, and server-side moves for FTP, where supported</li>\n<li>Opposite-pane copy/move targets; optional directory structure for transfers/compression; background transfers, retry and resume; local trash with batch restore/purge</li>\n<li>Dual-pane file picking and shared file/text saving; cache remote picks and shares</li>\n<li>Batch rename with text/regex replacement, numbering and previews</li>\n<li>Encrypted ZIP/7z, create tar/tar.gz, Extract to… dialog, faster ZIP/7z batch copies, stream tar.gz/tar.xz/tar.bz2/tar.zst</li>\n<li>File comparison and cross-source folder comparison/sync</li>\n<li>SQLite tables and views, search, CSV export, local row editing and confirmed SQL changes</li>\n<li>File indexes for offline browsing, instant search and space analysis; pinch-zoom treemap and tree usage bars; configurable toolbar and transfer notifications</li>\n<li>Private space excluded from backups and configuration exports; files are deleted when Twig is uninstalled</li>\n<li>Open as… and default apps; text editor with highlighting, RTL and per-file encoding; external editing for writable local/SAF files; hex, PDF, SVG, image and media viewers; animated GIF/WebP on Android 9+; subtitle styling and configurable video auto-loop</li>\n<li>Music playlists, M3U imports, lyrics and background playback</li>\n<li>Git status, history, side-by-side diff, worktrees and submodules for local and remote repositories</li>\n<li>Local, SSH and privileged terminals with sessions, idle dimming and shell-directory navigation</li>\n<li>File, folder, website and terminal shortcuts; path buttons and automatic tree indentation; long-press actions for browsing, music and terminals</li>\n<li>Wi-Fi sharing: Twig becomes an HTTP and WebDAV server, so a desktop can mount it</li>\n<li>Website bookmarks, home-screen shortcuts, per-site settings, JS/CSS, element hiding, resource blocking and debugging; configurable web search and shared domain settings</li>\n<li>Website downloads and background sessions</li>\n<li>Root/Shizuku access within the local tree; Android/data access through saved SAF grants where Android permits it</li>\n<li>Encrypted saved credentials, master-password app lock, fingerprint unlock and configuration backups</li>\n</ul>\n\n<b>Less usual things</b>\n\n<ul>\n<li>Read-only restic backups decrypted on-device, with snapshots as dated folders and recent snapshot locations.</li>\n<li>Videos recognized as a series share remembered opening/ending skip marks; Continue Watching retains the next episode.</li>\n<li>Network MP4/MKV thumbnails fetch keyframes through container indexes.</li>\n<li>Blu-ray M2TS, DTS-HD Master Audio, TrueHD AC-3 cores and PGS subtitles.</li>\n<li>Jellyfin/Emby playback progress syncs to the server; posters, tags, lyrics and external subtitles come from its API.</li>\n</ul>\n\n<b>About this build</b>\n\nF-Droid’s <i>libre</i> reads single-volume RAR4/RAR5 via unrar5j. The developer’s <i>full</i> uses junrar for broader read-only RAR support.\n\nTwig has no ads, analytics or telemetry. Network access follows your actions. Opened websites may load ads or trackers.\n\nOptional microphone, camera and location permissions require your consent for each website and are configured separately. Saved bookmarks can remember decisions; temporary pages always ask.\n\nLicensed under GPL-3.0.",
-          "changelog": "Build or import file indexes for offline browsing, instant search and space analysis. Browse SQLite views, edit local table rows and run SQL changes with confirmation. Customize file menus and edit Unix permissions and ownership. Wi-Fi sharing accepts folder drops and handles upload conflicts. NFSv3/v4 is enabled by default. Libre uses unrar5j for read-only RAR. Adds Swedish and fixes restic access through SAF and zstd decoding.",
+          "changelog": "- Drag the pane scrollbar to jump through lists and grids. Selection checkboxes are easier to tap.\n- View PDF annotations, comments and replies.\n- Instant search restores your query. Results follow the folder’s sort order. Delete libraries from index management.\n- Faster SFTP transfers and streaming WebDAV uploads.\n- Fix remote case-only renames, SMB folder detection, and restic access through SAF.\n- Update Libre’s RAR reader to unrar5j 3.0.0.\n\n\n- 拖动面板滚动条可快速跳转列表和网格，选择框也更容易点按。\n- PDF 查看器可显示批注、评论及回复。\n- 即时搜索会恢复上次的查询，搜索结果遵循目录的排序设置。可在索引管理中删除索引库。\n- 加快 SFTP 传输，对符合条件的 WebDAV 上传使用流式传输。\n- 修复远程文件名仅改大小写、SMB 目录识别及通过 SAF 访问 restic 的问题。\n- Libre 版 RAR 读取库更新至 unrar5j 3.0.0。\n\n\n---\n\n### Which download\n\n| File | For | Size |\n|---|---|---|\n| **`Twig-1.19.1-full.apk`** | **Most people** — 64-bit ARM and x86_64 | 11.22 MB |\n| `Twig-1.19.1-libre.apk` | Free software throughout, with unrar5j for RAR. What F-Droid builds | 11.21 MB |\n| `Twig-1.19.1-full-arm64-v8a.apk` | 64-bit ARM only, smaller download | 9.21 MB |\n| `Twig-1.19.1-full-x86_64.apk` | x86_64 only | 9.33 MB |\n| `Twig-1.19.1-full-armeabi-v7a.apk` | 32-bit ARM only | 8.98 MB |\n\n\nThe `full` builds add read-only RAR through `junrar`, which is under the UnRAR licence and is not free software — see [LICENSE-EXCEPTIONS.md](LICENSE-EXCEPTIONS.md).\n\n\n\nAll APKs are signed with the same key, so any one installs over any other. For automatic updates without a store, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium) and set *Filter APKs by Regular Expression* to `-full\\.apk$` (or `-libre\\.apk$`).\n\n### Verifying the download\n\n```\nTwig-1.19.1-libre.apk                5eaa1035dccdb9dd9e5b58b885bd338862c8f30e6b8f7d34430721f2e4e39d00\nTwig-1.19.1-full.apk                 072717f71a7e8ccbf9db6d81af7987eaeb038b84d89c7550b593d2704fa0fc8f\nTwig-1.19.1-full-arm64-v8a.apk       c832c0bebf4fcd7c76bd1213a605705a47823c3f4a6e1bf331551e61246491e4\nTwig-1.19.1-full-x86_64.apk          0f2891dce7e4a717162778b89608031dd2f58fbe35de7fde3c522a86a5df6f3a\nTwig-1.19.1-full-armeabi-v7a.apk     e8a63bab29607ca01a6820917c0a27562b8613bee258cd7634dc7a1f87dc57bd\n\nSigning cert   CN=Twig, O=Twig\nCert SHA-256   196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62\n```",
           "icon": "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -269820,14 +269820,14 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/phoneScreenshots/01-one-tree.png",
-            "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/phoneScreenshots/02-dual-pane.png",
-            "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/phoneScreenshots/03-restic-repository.png",
-            "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/phoneScreenshots/04-media-server.png",
-            "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/phoneScreenshots/05-directory-compare.png",
-            "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/phoneScreenshots/06-space-map.png",
-            "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/phoneScreenshots/07-wifi-sharing.png",
-            "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/phoneScreenshots/08-terminal.png"
+            "https://raw.githubusercontent.com/dev2ex/twig/207a66dd5726f0c3d47201f7e2945ec62a59885d/fastlane/metadata/android/en-US/images/phoneScreenshots/01-one-tree.png",
+            "https://raw.githubusercontent.com/dev2ex/twig/207a66dd5726f0c3d47201f7e2945ec62a59885d/fastlane/metadata/android/en-US/images/phoneScreenshots/02-dual-pane.png",
+            "https://raw.githubusercontent.com/dev2ex/twig/207a66dd5726f0c3d47201f7e2945ec62a59885d/fastlane/metadata/android/en-US/images/phoneScreenshots/03-restic-repository.png",
+            "https://raw.githubusercontent.com/dev2ex/twig/207a66dd5726f0c3d47201f7e2945ec62a59885d/fastlane/metadata/android/en-US/images/phoneScreenshots/04-media-server.png",
+            "https://raw.githubusercontent.com/dev2ex/twig/207a66dd5726f0c3d47201f7e2945ec62a59885d/fastlane/metadata/android/en-US/images/phoneScreenshots/05-directory-compare.png",
+            "https://raw.githubusercontent.com/dev2ex/twig/207a66dd5726f0c3d47201f7e2945ec62a59885d/fastlane/metadata/android/en-US/images/phoneScreenshots/06-space-map.png",
+            "https://raw.githubusercontent.com/dev2ex/twig/207a66dd5726f0c3d47201f7e2945ec62a59885d/fastlane/metadata/android/en-US/images/phoneScreenshots/07-wifi-sharing.png",
+            "https://raw.githubusercontent.com/dev2ex/twig/207a66dd5726f0c3d47201f7e2945ec62a59885d/fastlane/metadata/android/en-US/images/phoneScreenshots/08-terminal.png"
           ],
           "package": "com.twig.app",
           "repository": "dev2ex/twig",
@@ -269856,18 +269856,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.19.0",
-          "version": "1.19.0",
-          "versionName": "1.19.0",
-          "versionCode": "333",
-          "releaseUrl": "https://github.com/dev2ex/twig/releases/tag/v1.19.0",
-          "publishedAt": "2026-12-14T15:31:17Z",
+          "releaseTag": "v1.19.1",
+          "version": "1.19.1",
+          "versionName": "1.19.1",
+          "versionCode": "338",
+          "releaseUrl": "https://github.com/dev2ex/twig/releases/tag/v1.19.1",
+          "publishedAt": "2026-12-22T01:55:40Z",
           "apk": {
-            "name": "Twig-1.19.0-full-arm64-v8a.apk",
-            "id": 880352971,
-            "download": "https://github.com/dev2ex/twig/releases/download/v1.19.0/Twig-1.19.0-full-arm64-v8a.apk",
-            "size": 9555080,
-            "sha256": "2c48dd6eb7e28055aab96cdc1ff0d6c6fd41f7dee9b9fcb0fb16e83ac2d3ecff",
+            "name": "Twig-1.19.1-full-arm64-v8a.apk",
+            "id": 918970190,
+            "download": "https://github.com/dev2ex/twig/releases/download/v1.19.1/Twig-1.19.1-full-arm64-v8a.apk",
+            "size": 9655740,
+            "sha256": "c832c0bebf4fcd7c76bd1213a605705a47823c3f4a6e1bf331551e61246491e4",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
@@ -269953,17 +269953,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 34,
-            "downloadCount": 839
+            "downloadCount": 0
           },
           "variants": [
             {
-              "name": "Twig-1.19.0-full-armeabi-v7a.apk",
-              "id": 880352975,
-              "download": "https://github.com/dev2ex/twig/releases/download/v1.19.0/Twig-1.19.0-full-armeabi-v7a.apk",
-              "size": 9314552,
-              "sha256": "af14600f0c45003b066c28b6222b13dffa56e7e592763027aa95c7ca7b7fa913",
-              "versionCode": "333",
-              "versionName": "1.19.0",
+              "name": "Twig-1.19.1-full-armeabi-v7a.apk",
+              "id": 918970185,
+              "download": "https://github.com/dev2ex/twig/releases/download/v1.19.1/Twig-1.19.1-full-armeabi-v7a.apk",
+              "size": 9415212,
+              "sha256": "e8a63bab29607ca01a6820917c0a27562b8613bee258cd7634dc7a1f87dc57bd",
+              "versionCode": "338",
+              "versionName": "1.19.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
@@ -270049,16 +270049,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 34,
-              "downloadCount": 39
+              "downloadCount": 0
             },
             {
-              "name": "Twig-1.19.0-full-x86_64.apk",
-              "id": 880352974,
-              "download": "https://github.com/dev2ex/twig/releases/download/v1.19.0/Twig-1.19.0-full-x86_64.apk",
-              "size": 9682214,
-              "sha256": "032462225bc182e87ca71d76fda437409e17285e3ca8f9dba2205b795c030342",
-              "versionCode": "333",
-              "versionName": "1.19.0",
+              "name": "Twig-1.19.1-full-x86_64.apk",
+              "id": 918970183,
+              "download": "https://github.com/dev2ex/twig/releases/download/v1.19.1/Twig-1.19.1-full-x86_64.apk",
+              "size": 9782874,
+              "sha256": "0f2891dce7e4a717162778b89608031dd2f58fbe35de7fde3c522a86a5df6f3a",
+              "versionCode": "338",
+              "versionName": "1.19.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
@@ -270144,16 +270144,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 34,
-              "downloadCount": 18
+              "downloadCount": 0
             },
             {
-              "name": "Twig-1.19.0-full.apk",
-              "id": 880352983,
-              "download": "https://github.com/dev2ex/twig/releases/download/v1.19.0/Twig-1.19.0-full.apk",
-              "size": 11665121,
-              "sha256": "0beb2de38a7ef423c42cfed5323bcc9f8a3a9233ac07a2c01e0687c019f0b0eb",
-              "versionCode": "333",
-              "versionName": "1.19.0",
+              "name": "Twig-1.19.1-full.apk",
+              "id": 918970189,
+              "download": "https://github.com/dev2ex/twig/releases/download/v1.19.1/Twig-1.19.1-full.apk",
+              "size": 11765781,
+              "sha256": "072717f71a7e8ccbf9db6d81af7987eaeb038b84d89c7550b593d2704fa0fc8f",
+              "versionCode": "338",
+              "versionName": "1.19.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
@@ -270239,16 +270239,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 34,
-              "downloadCount": 153
+              "downloadCount": 0
             },
             {
-              "name": "Twig-1.19.0-libre.apk",
-              "id": 880352981,
-              "download": "https://github.com/dev2ex/twig/releases/download/v1.19.0/Twig-1.19.0-libre.apk",
-              "size": 11632353,
-              "sha256": "4cb690e55c7b854a8653fb9ce6725e72b465a1ea2284c7ccb4b3d2d9380e2c1d",
-              "versionCode": "333",
-              "versionName": "1.19.0",
+              "name": "Twig-1.19.1-libre.apk",
+              "id": 918970186,
+              "download": "https://github.com/dev2ex/twig/releases/download/v1.19.1/Twig-1.19.1-libre.apk",
+              "size": 11755200,
+              "sha256": "5eaa1035dccdb9dd9e5b58b885bd338862c8f30e6b8f7d34430721f2e4e39d00",
+              "versionCode": "338",
+              "versionName": "1.19.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
@@ -270334,7 +270334,7 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 34,
-              "downloadCount": 160
+              "downloadCount": 0
             }
           ],
           "publisherMetadataMatched": false
@@ -327392,7 +327392,7 @@
           "name": "Tandem",
           "shortDescription": "The last frontend you'll install: nine layouts, themes, packs, music and widgets",
           "longDescription": "<p>Tandem is a free, open-source game frontend for Android handhelds. Nine home layouts, each its own world, with themes, packs, sounds and music to dress them. On a two-screen handheld like the AYN Thor, the bottom screen keeps working while you play. Press Home mid-game, pick the game again, and you are back where you left off instead of at the title screen.</p>\n\n<p><b>Nine layouts, each its own world</b></p>\n<ul>\n<li><b>Console</b> gives every system a world of its own: its colour, its art, its own tabs.</li>\n<li><b>Carousel</b> shows one game at a time, and X turns the box round to read the back.</li>\n<li><b>Library</b> puts every game in one list, with filters and orders. <b>Orbit</b> spins your systems on a ring.</li>\n<li>Plus Shelves, an icon grid, Spotlight, Stage and Prism, each tried live from Start › Layout.</li>\n</ul>\n\n<p><b>Dress it all the way down</b></p>\n<ul>\n<li>Three built-in themes, theme packs, animated wallpapers and drawn art sets for every system.</li>\n<li>Android icon packs (the ones made for Nova and Lawnchair) on every app icon.</li>\n<li>Nine UI sound packs, three original background grooves, or your own music.</li>\n<li>15 widgets on either screen, plus your Android widgets. Share your whole look as one file.</li>\n</ul>\n\n<p><b>The bottom screen keeps working</b></p>\n<ul>\n<li>While you browse, it shows the highlighted game's art, story and play time; swap the screens with X.</li>\n<li>While you play: Pip's companion with quick controls, your notes, the game's manual, its RetroAchievements, or a guide or map app you pick.</li>\n<li>Tandem Monitor shows the frame rate that really reached the screen, judder and a one-line verdict.</li>\n<li>One screen? Everything else works the same.</li>\n</ul>\n\n<p><b>Your library</b></p>\n<ul>\n<li>Reads your games from any folder, on the device or an SD card; over 100 systems, with the emulators you have installed offered for each.</li>\n<li>Art and details from LaunchBox and libretro (no account), ScreenScraper, IGDB, SteamGridDB and HowLongToBeat.</li>\n<li>Play time, stats, a journal, Tandem's own trophies, RetroAchievements and Steam achievements.</li>\n<li>Resume a game that is still open, and a game switcher for every running game (needs Shizuku, optional).</li>\n<li>Bump: pass another Tandem over Bluetooth and their character comes to live in your Plaza. Off until you turn it on.</li>\n</ul>\n\n<p><b>Private</b>: no analytics, no ads, no accounts. Tandem goes online only for things you start, plus a daily update check you can turn off and Steam store pictures for Steam shortcuts that have no art.</p>\n\n<p>Tandem doesn't include or download any games, BIOS files or emulators.</p>\n\n<p><b>Permissions</b>: All files access, to read your games folder and save artwork. See all installed apps, to find your emulators. Internet and network state, for optional scraping and achievements. Wi-Fi state and Modify system settings, for the quick panel. Bluetooth, for Bump and pairing controllers. Shizuku (optional), to tell whether an emulator is still running.</p>",
-          "changelog": "**You asked on Reddit**\n- **Systems open where you want:** Settings › Home & layout › How games show › Systems open on picks the tab a Console system opens on: Recent, All games, or Where I left off.\n- **Add a widget from a gallery:** every widget drawn live with your own games, battery and clock. The highlighted one shows on a sketch of the grid at its real size; L1 / R1 (or a tap) picks the size, A puts it on the grid.\n- **Calmer Settings:** a tile's little sketch moves only while it's highlighted. The rest hold still.\n\n**Bump, hardened**\n- **Signed cards:** cards are signed with Tink's constant-time Ed25519, and every swap is bound to a fresh number from the other side, so a card can't be faked or replayed.\n- **Limits:** twelve swaps an hour each way, attempts that prove nothing get a small budget of their own, and the radio is capped and timed out so no one can hog it.\n- **Start fresh:** if the keystore can no longer open your Bump key, Settings › Play & system › Bump says so and offers a new one.\n- Bump is still off until you turn it on. No internet, no account.\n\n**Polish**\n- **Button hints live on the bottom screen,** as little pictures (magnifier for search, arrows to swap, three lines for a menu). Prefer words? Settings › Controls › Button hints › Words.\n- **A leaner Start menu:** Tools is now the one home for all of Tandem's own apps (Plaza, Stats, Trophies, Journal, Gallery, Up next, Files, Notes and more), even with the system bar off.\n- **Details read cleaner:** the facts are one quiet line instead of a row of pills, on the details screen and the icon grid's title card. Spotlight lists genres once, under Genres.\n- **Icon grid:** picture buttons for X and Y in the corners, the dock keeps clear of them and scrolls when it's long, and the Y menu no longer gets cut off.\n- **Console** shows the game's system beside the tabs, and section headings are in normal case everywhere.\n- **Muted bar buttons:** Settings › Home & layout › Dock & widgets › Bar buttons › Muted turns the system bar's buttons a quiet grey. Colourful stays the default.\n- The Plaza no longer shows a banner before you've met anyone, and lots of small spacing fixes.\n\n**Smoother**\n- **The Start menu opens smoothly:** it stays ready and builds its pages after the slide.\n- **Even the first open after an update** is quicker: Tandem gets the menu ready while the home is idle.\n- **Text over bright art reads:** tabs, names and the top bar get a soft shade only as deep as the art needs. Dark art looks exactly as before, and it costs nothing in speed.\n\n**From the community**\n- **AynRamScript in Settings:** its last report and your app watchlist in Play & system › Performance & sleep, shown only when AynRamScript is installed, in every language. Thanks @TheRealBeaw! (#70)\n\n**Checking the file**\n\nInstall `tandem-0.14.13.apk` on Android 11 or newer.\n\nSigning certificate SHA-256: `97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827`\n\nThe workflow that built this file recorded where it came from: this repository, this tag and this commit. GitHub signed that record, so you can check it. It shows where the file was built, not that the code is safe.\n\nTo check it:\n\n```sh\ngh attestation verify tandem-0.14.13.apk -R ZahakJ/tandem \\\n  --signer-workflow ZahakJ/tandem/.github/workflows/release.yml \\\n  --source-ref refs/tags/v0.14.13 --deny-self-hosted-runners\n```\n\nWhat this proves, and what it doesn't: [Checking a release](https://github.com/ZahakJ/tandem/blob/v0.14.13/docs/RELEASING.md#checking-a-release).\n\n\n## What's Changed\n* Settings: show AynRamScript status and manage its app watchlist by @TheRealBeaw in https://github.com/ZahakJ/tandem/pull/70\n* Switch: keep loose Peanuts .nup games visible alongside unrelated dumps by @TheRealBeaw in https://github.com/ZahakJ/tandem/pull/71\n\n\n**Full Changelog**: https://github.com/ZahakJ/tandem/compare/v0.14.12...v0.14.13",
+          "changelog": "**A new Gallery**\n- **A shelf of albums:** the Gallery opens on piles of prints (All, This week, On this day, Favorites, Screenshots, Clips, then one per game), with your most-captured games getting a little cup. The top screen plays the highlighted pile as a slow slideshow.\n- **A stage on top, a contact sheet below:** the picture floats in its true shape, lit by its own colours. A zooms from print to full screen to 2× to 4×. The edge scrubber ticks as you pass each day.\n\n**Make it yours**\n- **Settings is right in Start,** second row.\n- **Get a look** leads Look & feel: six ready-made looks to try on.\n- **Fine-tune:** seven small dials, each shown as a picture of itself (highlight thickness, focus zoom, corners, dock icons and more).\n- **Setups:** save whole homes and switch between them, with live miniatures and undo.\n\n**Icon grid**\n- **Hold A to move** a tile or a widget. A quick drop swaps two items; rest on one for a second to make a folder, or to drop it into a folder.\n- Drops settle from where you let go, and the grid no longer jumps while you move things.\n\n**Fixes**\n- **The AYN button is left alone** unless Tandem is your home app, and an AYN panel switched off by an older Tandem comes back. Thanks @Gheovgos! (#73)\n- **Console's Continue row holds every game,** most recently played first. You can cap it in Home & layout › How games show. (#74)\n- **The bottom screen's clock** sits right on your wallpaper, no more box.\n- **Game details** show your play time once, and This week's picks say something about the game itself.\n- **Text reads on any art and any theme,** including bright art and light themes.\n- **A bigger Start menu** with Pip beside it. Back from a tool or a bar app keeps your place.\n- **Memory:** X closes background apps from anywhere on the page, and its lists scroll smoothly.\n- **Lighter on memory:** the Gallery and Plaza let go of big pictures when you leave.\n\n**From the community**\n- **RetroArch cores:** with Shizuku running as root, a core that isn't downloaded shows \"Get the core\" instead of a black screen. Thanks @btd1337! (#78)\n- **Tandem (Dev):** debug builds install next to the real app. Thanks @btd1337! (#76)\n\n**Checking the file**\n\nInstall `tandem-0.14.14.apk` on Android 11 or newer.\n\nSigning certificate SHA-256: `97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827`\n\nThe workflow that built this file recorded where it came from: this repository, this tag and this commit. GitHub signed that record, so you can check it. It shows where the file was built, not that the code is safe.\n\nTo check it:\n\n```sh\ngh attestation verify tandem-0.14.14.apk -R ZahakJ/tandem \\\n  --signer-workflow ZahakJ/tandem/.github/workflows/release.yml \\\n  --source-ref refs/tags/v0.14.14 --deny-self-hosted-runners\n```\n\nWhat this proves, and what it doesn't: [Checking a release](https://github.com/ZahakJ/tandem/blob/v0.14.14/docs/RELEASING.md#checking-a-release).\n\n\n## What's Changed\n* Debug builds: \"Tandem (Dev)\" name and installing next to the app by @btd1337 in https://github.com/ZahakJ/tandem/pull/76\n* RetroArch: a core that is not downloaded counts as not installed by @btd1337 in https://github.com/ZahakJ/tandem/pull/78\n\n\n**Full Changelog**: https://github.com/ZahakJ/tandem/compare/v0.14.13...v0.14.14",
           "icon": "https://raw.githubusercontent.com/ZahakJ/tandem/191ad2c9fceeedb4f55ad5d43ff6765249a11c0e/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/ZahakJ/tandem/191ad2c9fceeedb4f55ad5d43ff6765249a11c0e/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -327447,18 +327447,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.14.13",
-          "version": "0.14.13",
-          "versionName": "0.14.13",
-          "versionCode": "37",
-          "releaseUrl": "https://github.com/ZahakJ/tandem/releases/tag/v0.14.13",
-          "publishedAt": "2026-12-21T07:06:02Z",
+          "releaseTag": "v0.14.14",
+          "version": "0.14.14",
+          "versionName": "0.14.14",
+          "versionCode": "38",
+          "releaseUrl": "https://github.com/ZahakJ/tandem/releases/tag/v0.14.14",
+          "publishedAt": "2026-12-22T01:45:20Z",
           "apk": {
-            "name": "tandem-0.14.13.apk",
-            "id": 914493685,
-            "download": "https://github.com/ZahakJ/tandem/releases/download/v0.14.13/tandem-0.14.13.apk",
-            "size": 25650519,
-            "sha256": "4e7188550297de5a6af16822a694fad610756f877a3e01ac5af8049e8df3e1b2",
+            "name": "tandem-0.14.14.apk",
+            "id": 918932516,
+            "download": "https://github.com/ZahakJ/tandem/releases/download/v0.14.14/tandem-0.14.14.apk",
+            "size": 25961815,
+            "sha256": "28354f172fbf9f0ffdca58f9dfc7dce3839130a81f0576391fab6a8fd84fd6a6",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "97383009c1824f4052dd04ba2b815dcc7851271e1cb04336d5dac3e68fb69827"
@@ -327548,7 +327548,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 34,
-            "downloadCount": 1
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -582695,6 +582695,94 @@
         "updated": 3,
         "deferred_update_guard": 1,
         "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T02:01:40.561043+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
