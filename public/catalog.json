@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T14:31:30.750733+00:00",
+  "generatedAt": "2026-12-22T15:16:28.497326+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -21342,25 +21342,25 @@
       "name": "凚（Jin）",
       "shortDescription": "冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。",
       "longDescription": "冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。\n\n环境：JDK 17、Android SDK（compileSdk 35）、Gradle 8.9。\n\nWindows 下用 `gradlew.bat`。工程根目录的 `gradle.properties` 已关闭 AGP 的非 ASCII 路径检查，可放在中文路径下。\n\n`app/build.gradle` 的 release 构建默认使用 `signingConfigs.debug`，方便直接出包自测。\n\nstoreFile file(System.getenv(\"JIN_KEYSTORE\") ?: \"release.jks\")\n\nstorePassword System.getenv(\"JIN_STORE_PASS\")\n\nkeyAlias System.getenv(\"JIN_KEY_ALIAS\")\n\nkeyPassword System.getenv(\"JIN_KEY_PASS\")\n\nrelease { signingConfig signingConfigs.release }\n\n`*.jks` / `keystore.properties` / `local.properties` 已在 `.gitignore` 中排除。\n\n│   ├── core/     # 权限通道、冻结/暂停/隐藏、备份、壁纸、拼音检索\n\n│   ├── lite/     # Shizuku UserService（在 shell 进程里代执行 pm）",
-      "changelog": "v2.10.71 ·更新日志\n新增：特殊功能-压解记录；\n新增：快面板-压解记录卡片；\n新增：压制次数、解禁次数、统计数据统计列表；\n说明1：统计数据包含压制时长、压制次数、解禁次数；\n说明2：压解记录支持今日/近7日切换；\n调整：统计列表最多显示4个，其余滑动查看；\n调整：Dhizuku/无授权时隐藏压解记录入口；\n优化：正在运行/耗电审计详细记录可看完；",
+      "changelog": "v2.10.72 更新日志\n新增：点击特权服务运行中可查看注入状态；\n说明1：LSPosed特权逐项显示各Hook是否注入成功；\n说明2：Shizuku/RootFlash特权显示服务自检功能项；\n修复：ColorOS等系统划卡不冻结的问题；\n修复：流体云/隐式跳转拉不起冻结淘宝的问题；\n调整：网页免解 / 无感跳转合并成网页免解与无感跳转；\n调整：shizk/lsp/rootf快捷方式免解合并进无感跳转；",
       "package": "com.jin.freeze",
       "repository": "by32mu/JIN-Freeze",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "optional",
-      "releaseTag": "v2.10.71",
-      "version": "2.10.71",
-      "versionName": "2.10.71",
-      "publishedAt": "2026-12-22T05:49:09Z",
-      "versionCode": "325",
+      "releaseTag": "v2.10.72",
+      "version": "2.10.72",
+      "versionName": "2.10.72",
+      "publishedAt": "2026-12-22T15:02:28Z",
+      "versionCode": "326",
       "icon": "https://raw.githubusercontent.com/by32mu/JIN-Freeze/79d73bba2466ee1e5143ae5242ce8aabf3695a9a/app/src/main/res/drawable-nodpi/ic_sc_logo.webp",
-      "releaseUrl": "https://github.com/by32mu/JIN-Freeze/releases/tag/v2.10.71",
+      "releaseUrl": "https://github.com/by32mu/JIN-Freeze/releases/tag/v2.10.72",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 8,
       "apk": {
-        "name": "Jin-2.10.71.apk",
-        "size": 2661859,
-        "download": "https://github.com/by32mu/JIN-Freeze/releases/download/v2.10.71/Jin-2.10.71.apk",
+        "name": "Jin-2.10.72.apk",
+        "size": 2667544,
+        "download": "https://github.com/by32mu/JIN-Freeze/releases/download/v2.10.72/Jin-2.10.72.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -46886,25 +46886,25 @@
     {
       "name": "深蓝L06工具箱",
       "shortDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装",
-      "longDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装\n\n深蓝L06工具箱（包名 `dev.deepal.toolbox`）是专为**深蓝 L06（WUTONG C518）车机**打造的原生 Android 工具箱，使用 Kotlin 与 Material 3 开发，运行轻量、界面贴合车机横屏大屏。\n\n表中「可用」列为 **2.4.0 正式版**已发布的能力。仍在使用 1.4.0 的用户需先升级，才能使用标有「2.0 新增」的模块（见 [CHANGELOG](CHANGELOG.md)）。\n\n在**手机竖屏**打开工具箱，会自动进入「手机伴侣」形态；横屏、宽屏与车机形态仍保留原来的六个工具界面。手机变成车机的遥控器：连上同一网络的车机后，装应用、传文件、截屏、管应用都在手机上完成，**车机不需要预装工具箱**。底部是「连接 / 安装 / 工具」三项悬浮胶囊导航，右上角 `i` 图标进入独立「更多」页。\n\n更多：右上角 i 进入；车机界面预览、按真实速度测速下载节点、更新与 GitHub 令牌\n\n点击右上角 `i` 图标进入「更多」，打开默认关闭的「车机界面预览」，点进任一示例试用。旋转手机会保留当前页面和示例设置。从子页返回会回到预览首页，再返回或点「退出预览」会清空示例并回到「更多」（按返回回到进入前的主标签）。预览只使用示例数据，不会读取你的安装包、安装应用或更改车机设置。\n\n1. 手机与车机连到**同一 Wi-Fi**，或让车机连接手机的个人热点。\n\n2. 车机侧开启调试授权：首次连接请在 **60 秒内**到车机屏幕点「允许调试」，建议勾选「一律允许」。\n\n3. 车机不需要预装工具箱；手机端工具箱会读取自身安装包，直接推送到车机。\n\n1. 前往 [Releases](https://github.com/yukiryo/deepal-toolbox/releases) 下载对应版本的 `deepal-l06-toolbox-X.Y.Z.apk`。\n\n2. 车机处于 **P 档、车辆静止** 状态下安装（首次需允许「安装未知来源应用」）。\n\n3. 打开工具箱，按首次引导完成执行方式与权限检查（媒体增强相关功能会申请通知使用权，氛围灯律动需录音权限用于混音采集）。",
-      "changelog": "## 本次更新内容\n\n### 新增\n- **氛围灯「专辑封面取色」律动风格（第 7 套风格）**：完全在车机本地离线提取正在播放歌曲的专辑封面主色与辅助点缀色，并按深蓝 L06 256 色灯色特征精准映射。切歌时大跨度色差迅速切入新主色、重鼓点轻弹辅助色呼应，纯黑白封面或未授权媒体读取时平滑回退原车基线色。\n- **氛围灯「采集音源」双通道选择**：默认保留「系统混音（推荐·免打扰）」（开机免弹窗自启、高保真直采），新增可选「车内麦克风」音源（内置二阶 110Hz 抗胎噪/风噪高通滤波器与稳态路噪自适应抑制），方便在蓝牙音频、外部音源或系统混音受限场景使用；通话、语音交互或后台启动无前台权限时自动避让或安全回退系统混音。\n- **新一代实时音频与底鼓分析引擎**：引入 115Hz 二阶巴特沃斯时域低通底鼓检测、快慢双包络防重触、正谱通量兜底、BPM 拍速估测以及自适应曲风对比度（电音/摇滚自动拉开明暗反差，人声/抒情保持通透柔和不发暗）。\n\n### 优化与变更\n- 氛围灯刷新帧率由 12.5fps 提升至 **25fps（40ms）**，系统混音同步开启时域 Waveform 与频域 FFT 双通道高速采集，跟拍响应与拍隙收暗更利落。\n- 完整保留原车氛围灯开关自动静默待机与重连握手、1.8 秒无音源温和呼吸兜底、500ms 淡出归位原车色、通话/语音与 QQ 音乐避让机制。\n- 脱敏诊断日志与状态汇总同步补全采集音源、底鼓分析与封面取色状态，便于实车调优排查。\n\n### 安装与升级说明\n- 与 1.4.0 及 2.x 系列完全同包名（`dev.deepal.toolbox`）同官方签名，可直接覆盖升级并保留全部配置。\n- 使用「专辑封面取色」需授予「通知使用权」以读取正在播放歌曲的专辑封面；使用「车内麦克风」需已授予录音权限。\n- 请在车辆处于 **P 档、静止状态** 下安装与调试。",
+      "longDescription": "应用自动缩放 · 强制锁定横屏 · 媒体增强（HUD 歌词 / 主页媒体卡片 / 氛围灯律动 / 桌面灵动岛）· APK 适配与安装\n\n深蓝L06工具箱（包名 `dev.deepal.toolbox`）是专为**深蓝 L06（WUTONG C518）车机**打造的原生 Android 工具箱，使用 Kotlin 与 Material 3 开发，运行轻量、界面贴合车机横屏大屏。\n\n表中「可用」列为 **2.5.0 正式版**已发布的能力。仍在使用 1.4.0 的用户需先升级，才能使用标有「2.0 新增」的模块（见 [CHANGELOG](CHANGELOG.md)）。\n\n在**手机竖屏**打开工具箱，会自动进入「手机伴侣」形态；横屏、宽屏与车机形态仍保留原来的六个工具界面。手机变成车机的遥控器：连上同一网络的车机后，装应用、传文件、截屏、管应用都在手机上完成，**车机不需要预装工具箱**。底部是「连接 / 安装 / 工具」三项悬浮胶囊导航，右上角 `i` 图标进入独立「更多」页。\n\n更多：右上角 i 进入；车机界面预览、按真实速度测速下载节点、更新与 GitHub 令牌\n\n点击右上角 `i` 图标进入「更多」，打开默认关闭的「车机界面预览」，点进任一示例试用。旋转手机会保留当前页面和示例设置。从子页返回会回到预览首页，再返回或点「退出预览」会清空示例并回到「更多」（按返回回到进入前的主标签）。预览只使用示例数据，不会读取你的安装包、安装应用或更改车机设置。\n\n1. 手机与车机连到**同一 Wi-Fi**，或让车机连接手机的个人热点。\n\n2. 车机侧开启调试授权：首次连接请在 **60 秒内**到车机屏幕点「允许调试」，建议勾选「一律允许」。\n\n3. 车机不需要预装工具箱；手机端工具箱会读取自身安装包，直接推送到车机。\n\n1. 前往 [Releases](https://github.com/yukiryo/deepal-toolbox/releases) 下载对应版本的 `deepal-l06-toolbox-X.Y.Z.apk`。\n\n2. 车机处于 **P 档、车辆静止** 状态下安装（首次需允许「安装未知来源应用」）。\n\n3. 打开工具箱，按首次引导完成执行方式与权限检查（媒体增强相关功能会申请通知使用权，氛围灯律动需录音权限用于混音采集）。",
+      "changelog": "### 新增\n\n- 氛围灯音乐律动新增「实车暗槽光刃」实时效果预览卡：还原深蓝 L06 仪表台暗槽纤细导光条与向下漫反射柔光，点选任意效果或颜色即时切换演示；未开启或无音源时按 120 BPM 模拟演示当前所选效果，开启跟拍后自动实时镜像当前亮度与灯色，轻点预览条可随时切换「实时同步 / 模拟演示」。\n\n### 变更\n\n- 氛围灯音乐律动交互与界面全面收束重构（遵循 Material Design 3 规范）：将原本互相重叠的 4 个折叠下拉框（7 种风格 × 5 种亮度 × 3 种换色）精简为「4 项律动效果单选 Chip（动感跟拍 / 重低音爆闪 / 柔和流光 / 温和呼吸）+ 3 项灯光颜色分段按钮（顺滑变色 / 锁定原车色 / 专辑封面色）」，一键直点、零多余层级。\n- 「采集音源（系统混音 / 车内麦克风）」与「接管 QQ 音乐原生律动」收纳进默认折叠的「高级设置」（分隔线 + 双行展开项），日常主操作区更清爽；沿用原有存储键，老版本升级后自动平滑映射为对应新预设、100% 向后兼容。\n\n### 修复\n\n- 修复 v2.4.0 在深蓝 L06 实车上切换专辑封面色后亮度停止闪烁卡死的问题：彻底移除运行态换色时发送 `NODE_CLOSE` 并短暂停顿的逻辑，仅在原车灯重握手与退出恢复时释放占位，保证后续亮度帧持续正常驱动。\n- 修复 v2.4.0 开启「专辑封面色」时绿色等单色封面在强拍瞬间乱闪成橙色等杂色的问题：改为全程稳锁当前歌曲封面主色（取消强拍跳辅助色），切歌直接落位目标主色、不经过无关中间色，同时去除封面缓存签名中易变的 Bitmap 内存标识以消除同曲重复取色抖动。\n\n安装前请核对附件 `SHA256.txt` 中的校验值。",
       "package": "dev.deepal.toolbox",
       "repository": "yukiryo/deepal-toolbox",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.4.0",
-      "version": "2.4.0",
-      "versionName": "2.4.0",
-      "publishedAt": "2026-12-22T05:20:59Z",
-      "versionCode": "98",
-      "releaseUrl": "https://github.com/yukiryo/deepal-toolbox/releases/tag/v2.4.0",
+      "releaseTag": "v2.5.0",
+      "version": "2.5.0",
+      "versionName": "2.5.0",
+      "publishedAt": "2026-12-22T15:08:32Z",
+      "versionCode": "99",
+      "releaseUrl": "https://github.com/yukiryo/deepal-toolbox/releases/tag/v2.5.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 7,
       "apk": {
-        "name": "deepal-l06-toolbox-2.4.0.apk",
-        "size": 11057142,
-        "download": "https://github.com/yukiryo/deepal-toolbox/releases/download/v2.4.0/deepal-l06-toolbox-2.4.0.apk",
+        "name": "deepal-l06-toolbox-2.5.0.apk",
+        "size": 11068774,
+        "download": "https://github.com/yukiryo/deepal-toolbox/releases/download/v2.5.0/deepal-l06-toolbox-2.5.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -46951,7 +46951,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 6,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "361c01c0b0899958b81aaea42ee2c69aa165d5355638a28d195bad71ba350aa0"
@@ -79959,25 +79959,25 @@
       "name": "EdgeSwitch",
       "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
       "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-      "changelog": "Fixes frozen website handler discovery using exact installed APK declarations when Android omits the handler. The original URL is revalidated after enabling, with Android-approved automatic routing, remembered defaults, site exceptions and browser fallback preserved.",
+      "changelog": "Recovers frozen website apps using verified Android domain associations and exact post-thaw resolution, including a certificate-checked Gmail association. Adds search within incoming web/email app choosers while preserving Remember, Clear default, Auto links and browser fallback.",
       "package": "za.co.edgeswitch.sidebar",
       "repository": "tbzmike/edgeswitch",
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.0.52",
-      "version": "1.0.52",
-      "versionName": "1.0.52",
-      "publishedAt": "2026-12-22T13:13:48Z",
-      "versionCode": "166",
+      "releaseTag": "v1.0.53",
+      "version": "1.0.53",
+      "versionName": "1.0.53",
+      "publishedAt": "2026-12-22T15:03:59Z",
+      "versionCode": "167",
       "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.52",
+      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.53",
       "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
       "githubStars": 0,
       "apk": {
-        "name": "EdgeSwitch-1.0.52.apk",
-        "size": 2197326,
-        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.52/EdgeSwitch-1.0.52.apk",
+        "name": "EdgeSwitch-1.0.53.apk",
+        "size": 2201422,
+        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.53/EdgeSwitch-1.0.53.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -83184,25 +83184,25 @@
     {
       "name": "快捷手势+",
       "shortDescription": "把系统手势（小米 / Redmi HyperOS 的背部轻敲，或其他系统的快捷方式、手势映射、自动化触发）变成打开任意 URL Scheme 的快捷指令（默认 `likejz://ai-scan`）。不需要 Root 即可使用；可选 Root / Shizuku 保活无障碍。",
-      "longDescription": "把系统手势（小米 / Redmi HyperOS 的背部轻敲，或其他系统的快捷方式、手势映射、自动化触发）变成打开任意 URL Scheme 的快捷指令（默认 `likejz://ai-scan`）。不需要 Root 即可使用；可选 Root / Shizuku 保活无障碍。\n\n仓库根目录附有公钥证书 [`quickgesture-cert.pem`](quickgesture-cert.pem)（**不含私钥**）。下载 APK 后可核对签发证书：\n\napksigner verify --print-certs QuickGesturePlus-v3.6-release.apk\n\n本应用不采集手势、不常驻传感器，只负责接收「触发」并打开 URL Scheme：\n\n本应用不读取传感器、不截图、不依赖 HTTP；除方式 B 的铃声广播与误触过滤外不读取任何无障碍事件（`canRetrieveWindowContent=false`）；没有网络权限。\n\n先安装并打开「快捷手势+」，在「概览 → 跳转目标」填写 URL Scheme 并保存、测试，然后按你的触发来源二选一。\n\n1. 打开「快捷手势+」→「概览 → 触发方式」切到「打开应用跳转」。\n\n3. 完成。触发后静默执行跳转并立即退出；此模式下桌面图标也会静默跳转，进入设置请点通知栏通知或长按图标 →「打开设置」。不需要无障碍服务、勿扰权限或后台保活。\n\n1. 打开「快捷手势+」→「概览 → 触发方式」切到「静音触发」。\n\n3. 开启无障碍服务（Android 13+ 若开关灰色，先到 应用信息 → 右上角 ⋮ → 允许受限设置）。\n\n4. 授予「勿扰」权限（`setRingerMode` 还原铃声需要）。\n\n5. 应用信息 → 权限管理 → 允许「后台弹出界面」，并打开自启动、省电设为无限制。",
-      "changelog": "**Full Changelog**: https://github.com/mohanli1/QuickGesturePlus/compare/v3.6...v3.7",
+      "longDescription": "把系统手势（小米 / Redmi HyperOS 的背部轻敲，或其他系统的快捷方式、手势映射、自动化触发）变成打开任意 URL Scheme 的快捷指令（默认 `likejz://ai-scan`）。不需要 Root 即可使用；可选 Root / Shizuku 保活无障碍。\n\n仓库根目录附有公钥证书 [`quickgesture-cert.pem`](quickgesture-cert.pem)（**不含私钥**）。下载 APK 后可核对签发证书：\n\napksigner verify --print-certs QuickGesturePlus-v3.9-release.apk\n\n本应用不采集手势、不常驻传感器，只负责接收「触发」并打开 URL Scheme：\n\n本应用不读取传感器、不截图、不依赖 HTTP；除方式 B 的铃声广播与误触过滤外不读取任何无障碍事件（`canRetrieveWindowContent=false`）；没有网络权限。\n\n先安装并打开「快捷手势+」，在「概览 → 跳转目标」填写 URL Scheme 并保存、测试，然后按你的触发来源二选一。\n\n1. 打开「快捷手势+」→「概览 → 触发方式」切到「打开应用跳转」。\n\n3. 完成。触发后静默执行跳转并立即退出；此模式下桌面图标也会静默跳转，进入设置请点通知栏通知或长按图标 →「打开设置」。不需要无障碍服务、勿扰权限或后台保活。\n\n1. 打开「快捷手势+」→「概览 → 触发方式」切到「静音触发」。\n\n3. 开启无障碍服务（Android 13+ 若开关灰色，先到 应用信息 → 右上角 ⋮ → 允许受限设置）。\n\n4. 授予「勿扰」权限（`setRingerMode` 还原铃声需要）。\n\n5. 应用信息 → 权限管理 → 允许「后台弹出界面」，并打开自启动、省电设为无限制。",
+      "changelog": "快捷手势+ v3.9\n\n- 修复「关于」页应用图标不显示的问题（改用蓝色渐变底 + 白色波纹）\n- 底部标签栏加大：标签项高度提升到 46dp，左右边距缩小，更容易点中\n- 版本号 3.9\n\n校验：`apksigner verify --print-certs` 应为 `a511d458487825b9daa9185720ce8a9478fb2ec6dace61519e0f0aeb6ce2b23d`",
       "package": "com.mohanli1.quickgestureplus",
       "repository": "mohanli1/QuickGesturePlus",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v3.7",
-      "version": "3.7",
-      "versionName": "3.7",
-      "publishedAt": "2026-12-22T06:41:19Z",
-      "versionCode": "13",
-      "releaseUrl": "https://github.com/mohanli1/QuickGesturePlus/releases/tag/v3.7",
+      "releaseTag": "v3.9",
+      "version": "3.9",
+      "versionName": "3.9",
+      "publishedAt": "2026-12-22T15:16:19Z",
+      "versionCode": "15",
+      "releaseUrl": "https://github.com/mohanli1/QuickGesturePlus/releases/tag/v3.9",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 1,
       "apk": {
-        "name": "QuickGesturePlus-v3.7-release.apk",
-        "size": 5504143,
-        "download": "https://github.com/mohanli1/QuickGesturePlus/releases/download/v3.7/QuickGesturePlus-v3.7-release.apk",
+        "name": "QuickGesturePlus-v3.9-release.apk",
+        "size": 5520527,
+        "download": "https://github.com/mohanli1/QuickGesturePlus/releases/download/v3.9/QuickGesturePlus-v3.9-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NOTIFICATION_POLICY"
@@ -83212,6 +83212,9 @@
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.INTERNET"
           },
           {
             "name": "android.permission.MODIFY_AUDIO_SETTINGS"
@@ -83234,7 +83237,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 1,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "a511d458487825b9daa9185720ce8a9478fb2ec6dace61519e0f0aeb6ce2b23d"
