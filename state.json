@@ -335525,7 +335525,7 @@
           "name": "DriveSanity",
           "shortDescription": "Live driving data on your phone and on your car's Android Auto screen: speed, braking,",
           "longDescription": "Live driving data on your phone and on your car's Android Auto screen: speed, braking,\n\ng-force, RPM, gear, fuel economy and engine temperatures.\n\n(open this link on your phone), open it, tap **Install** and allow location. That's all for the phone.\n\nFor the car screen too, start **Shizuku** once (a helper app), then tap **Enable for Android Auto**\n\non Home. DriveSanity installs itself so Android Auto lists it. [Steps and fixes](docs/guide/install.md)\n\nDrag the dots and click through on the [interactive map](docs/map.html), or pick a page below.\n\nNothing here has been verified in a real car unless a page says so.",
-          "changelog": "New gauge screens, your own colours, and bug fixes (1.2.0) (#87)\n\n**New car screens**\n- **Midnight**: the revs as one long sweep of LED segments, a row of shift lamps, a glowing speed, and gauges for oil, water, intake air and volts that mark their highest reading. Street lamps go by behind it at the car's speed.\n- **80s Digital**: a 1980s electronic dash with a hill of rev bars, seven-segment digits, wedge gauges and a trip computer.\n\n**Colours**\n- Settings → Colours now has seven presets for the car screens, plus a colour you mix yourself.\n- The phone app can match the car screens or have a colour of its own.\n\n**Changed**\n- Android Auto lists one DriveSanity, which fills the screen. \"DriveSanity + Maps\" is gone, and the app no longer reads Google Maps' directions. The app's own map, search and routes are still there. Opening DriveSanity in the car still ends a route in Google Maps.\n- The old app icon is back.\n- The Expressway startup animation is gone. The old TV one plays instead, and you can still turn it off.\n- When the car's list of screens is too short for all of them, the rest are behind an Extras button. Before, the last ones could be missing.\n\n**Fixed**\n- The app could close by itself if the phone was slow while it was opening.\n- After reconnecting, two OBD2 connections could run at once and fight over the adapter.\n- \"Reading…\" could stay on the fault codes page for ever if the adapter dropped out.\n- Some readings could be missing if the gearbox answered before the engine.\n- LOW BATTERY could show just because the starter motor was turning.\n- Recordings are saved as you drive, so little is lost if Android closes the app. A full phone no longer crashes it.\n- Clearing the map cache did nothing. It works now, saved map tiles are used when there's no signal, and ones older than two months are cleaned up.\n- A route that couldn't be fetched is tried again.\n- Album art that arrives late now shows up.\n- Digits on the Retro screen were wrong in languages that write 13,8 instead of 13.8.\n\nInstall DriveSanity.apk on your phone. Installing over an older version keeps your settings and recordings.",
+          "changelog": "Round dials for 80s Digital, game footage for Midnight (1.3.0) (#88)\n\n80s Digital is now a cluster of round dials lit magenta, with red needles. Two large ones show speed and revs, three\nsmall ones show water, oil and intake temperature, and two green wedges show fuel and battery volts. The gear, your exact\nspeed and the trip distance are on the dials too. The rim flashes red at the redline, and a reading that's too high or\ntoo low turns red and blinks.\n\nMidnight now plays footage of a night drive across the whole screen in place of the drawn street. It was recorded in\nTORCS, an open-source racing game, and speeds up with your car and stops when you stop. Speed, gear, revs, oil, water,\nintake and volts are along the bottom. The track and car are used under the Free Art License and credited in\nSettings, About.\n\nThe footage adds about 3.7 MB to the download. Some places don't allow moving pictures where the driver can see them, so\ncheck your local rules before using Midnight on the road.\n\nInstall DriveSanity.apk on your phone. Installing over an older version keeps your settings and recordings.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -335561,18 +335561,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.2.0",
-          "version": "1.2.0",
-          "versionName": "1.2.0",
-          "versionCode": "10200",
-          "releaseUrl": "https://github.com/byjoelsamuel/DriveSanity/releases/tag/v1.2.0",
-          "publishedAt": "2026-12-22T12:00:05Z",
+          "releaseTag": "v1.3.0",
+          "version": "1.3.0",
+          "versionName": "1.3.0",
+          "versionCode": "10300",
+          "releaseUrl": "https://github.com/byjoelsamuel/DriveSanity/releases/tag/v1.3.0",
+          "publishedAt": "2026-12-22T21:20:27Z",
           "apk": {
             "name": "DriveSanity.apk",
-            "id": 921375685,
-            "download": "https://github.com/byjoelsamuel/DriveSanity/releases/download/v1.2.0/DriveSanity.apk",
-            "size": 10408765,
-            "sha256": "59b778926b439ebeb722ff8180fecf2b3254c31869c62e4efb67b65f561e5d56",
+            "id": 924000219,
+            "download": "https://github.com/byjoelsamuel/DriveSanity/releases/download/v1.3.0/DriveSanity.apk",
+            "size": 14114825,
+            "sha256": "e540714422e6a5406fe43f278c353802051b1d762bfc2ce0fcc056862a0bd96a",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "2b246be763f753a2dc47848e54f6967fc4cea98af06909b27ade39b77faaeffa"
@@ -365633,7 +365633,7 @@
           "name": "SaneLink",
           "shortDescription": "Strips trackers and junk from links, offline and on your device",
           "longDescription": "SaneLink removes tracking parameters, referral tokens and redirect wrappers from links, so the links you share and open are just the links. Everything runs on your phone: SaneLink has no internet permission, no analytics and no ads.\n\n<b>Ways to clean a link</b>\n<ul>\n<li><b>Copy it.</b> With background auto-clean on, a copied link is cleaned before you paste it.</li>\n<li><b>Share it</b> to SaneLink, and the clean link is copied for you.</li>\n<li><b>Select text</b> and tap <i>Clean Link</i> to fix it in place.</li>\n<li><b>Open it</b> with <i>Open clean link</i>, and it opens in your browser without the trackers.</li>\n<li><b>Quick Settings tile</b> cleans whatever is on the clipboard.</li>\n<li><b>Test &amp; Clean</b> on the dashboard shows exactly what gets removed.</li>\n</ul>\n\n<b>Rules</b>\n<ul>\n<li>200+ built-in rules from the ClearURLs project, plus SaneLink's own patches.</li>\n<li>Your own rules without regex: type a website, the parameters to remove and, optionally, a site to open instead (for example reddit.com to a Redlib instance).</li>\n<li>Patch any built-in rule to keep or strip extra parameters, with a live preview.</li>\n<li>Export and import your rules and settings as text or a file.</li>\n</ul>\n\n<b>Background auto-clean</b>\nAndroid 10+ only lets the app on screen read the clipboard. SaneLink uses an accessibility service to notice copies, and optionally Shizuku or a one-time ADB command to catch every copy in every app. The setup page in the app walks you through it and shows the live status.\n\n<b>Private by design</b>\n<ul>\n<li>No internet access, by design.</li>\n<li>No analytics, no telemetry, no ads.</li>\n<li>Recent links stay on your phone and are never included in exports.</li>\n</ul>",
-          "changelog": "## Downloads\n* **SaneLink-1.5.0.apk**: the full app. Catches copied links with the accessibility service, and with Shizuku or device logs as extras.\n* **SaneLink-Lite-1.5.0.apk**: no accessibility service, for phones where Play Protect or banking apps object to one. Catches copied links with Shizuku, or with device logs when Shizuku is off.\n\nBoth are the same app, so either one installs over the other and keeps your rules.\n\n## What's Changed\n* chore: bump version to 1.5.0 by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/7b87c29\n* chore: run release tests and build in parallel with Gradle's CI cache by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/321aa2e\n* chore: enable the Gradle configuration cache by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/424170b\n* chore: build releases on JDK 25 by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/e4be1ff\n* feat: offer to clean a tracking link found in the clipboard by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/487cc82\n* feat: show rule saves, backups and an empty clipboard in the dock by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/b03b0ab\n* feat: offer undo after turning all built-in rules off by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/6c3e337\n* feat: delete custom rules at once with undo instead of a dialog by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/1516c14\n* feat: dock messages with undo on top of the navigation bar by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/7761cf8\n* feat: replace the bottom bar with a floating expressive toolbar by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/8179526\n* feat: restore a deleted custom rule where it was by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/9f21473\n* feat: add an in-app source for links cleaned inside SaneLink by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/89f9315\n* feat: add donate and star cards to the About popup by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/85a4c90\n\n**Full Changelog**: https://github.com/GamerJagdish/sanelink/compare/v1.4.0...v1.5.0",
+          "changelog": "## Downloads\n* **SaneLink-1.6.0.apk**: the full app. Catches copied links with the accessibility service, and with Shizuku or device logs as extras.\n* **SaneLink-Lite-1.6.0.apk**: no accessibility service, for phones where Play Protect or banking apps object to one. Catches copied links with Shizuku, or with device logs when Shizuku is off.\n\nBoth are the same app, so either one installs over the other and keeps your rules.\n\n## What's Changed\n* chore: bump version to 1.6.0 by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/2c1c0a8\n* fix: center the About popup fact rows by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/c99b6d8\n* feat: keep the About popup cookie turning by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/f231335\n* refactor: simplify the About popup text by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/ebcf728\n* refactor: remove unused UI components and domain swap options by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/2cdd4a2\n* feat: use the expressive text field for pasting a backup by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/adb4a57\n* chore: sync ClearURLs rules (#2) by @github-actions[bot] in https://github.com/GamerJagdish/sanelink/commit/75a19a3\n* feat: sync ClearURLs rules weekly through a pull request by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/3b09c45\n* test: check that every ClearURLs regex compiles by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/96d04da\n* feat: grow nav labels in step with the moving pill and keep nav icons filled by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/8c2eb2b\n\n## New Contributors\n* @github-actions[bot] made their first contribution in https://github.com/GamerJagdish/sanelink/commit/75a19a3\n\n**Full Changelog**: https://github.com/GamerJagdish/sanelink/compare/v1.5.0...v1.6.0",
           "icon": "https://raw.githubusercontent.com/GamerJagdish/sanelink/97feaf61e2372c46c8e9c51c5e69df4f86481483/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/GamerJagdish/sanelink/97feaf61e2372c46c8e9c51c5e69df4f86481483/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -365647,12 +365647,12 @@
             "changelog": "GitHub Release"
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/7b87c29c4be2feace14160e0377448da103f9977/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/7b87c29c4be2feace14160e0377448da103f9977/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/7b87c29c4be2feace14160e0377448da103f9977/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/7b87c29c4be2feace14160e0377448da103f9977/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/7b87c29c4be2feace14160e0377448da103f9977/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/7b87c29c4be2feace14160e0377448da103f9977/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
           ],
           "package": "com.gamerjagdish.sanelink",
           "repository": "GamerJagdish/sanelink",
@@ -365676,18 +365676,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.5.0",
-          "version": "1.5.0",
-          "versionName": "1.5.0",
-          "versionCode": "15",
-          "releaseUrl": "https://github.com/GamerJagdish/sanelink/releases/tag/v1.5.0",
-          "publishedAt": "2026-12-17T15:02:42Z",
+          "releaseTag": "v1.6.0",
+          "version": "1.6.0",
+          "versionName": "1.6.0",
+          "versionCode": "16",
+          "releaseUrl": "https://github.com/GamerJagdish/sanelink/releases/tag/v1.6.0",
+          "publishedAt": "2026-12-22T21:11:33Z",
           "apk": {
-            "name": "SaneLink-1.5.0.apk",
-            "id": 896352988,
-            "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.5.0/SaneLink-1.5.0.apk",
-            "size": 4242426,
-            "sha256": "f3e88e7fd1f80f33cd7c9a9454dd3424cef51da12515d801b8cdca4164e380e3",
+            "name": "SaneLink-1.6.0.apk",
+            "id": 923961734,
+            "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.6.0/SaneLink-1.6.0.apk",
+            "size": 4226082,
+            "sha256": "8d73d611f039159dc1c2608d1dc89fb0b4e16699aa6e23d4eada93cdcc3257b1",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "12b6bb77589bae42753ef91296c96fa5b4d52bcf7ed7fe66b3ba0deb3e3f7459"
@@ -365711,17 +365711,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 5
+            "downloadCount": 1
           },
           "variants": [
             {
-              "name": "SaneLink-Lite-1.5.0.apk",
-              "id": 896352992,
-              "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.5.0/SaneLink-Lite-1.5.0.apk",
-              "size": 4242938,
-              "sha256": "4b6c7f9181252113e44fc968c3be4f7744586674212eac7b8dd5ceb6ea39587f",
-              "versionCode": "15",
-              "versionName": "1.5.0-lite",
+              "name": "SaneLink-Lite-1.6.0.apk",
+              "id": 923961731,
+              "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.6.0/SaneLink-Lite-1.6.0.apk",
+              "size": 4241810,
+              "sha256": "89e6342d5351928257f428b5e686745f7ae2dc23e6acdc4ad9751375aefbaec0",
+              "versionCode": "16",
+              "versionName": "1.6.0-lite",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "12b6bb77589bae42753ef91296c96fa5b4d52bcf7ed7fe66b3ba0deb3e3f7459"
@@ -365760,7 +365760,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 35,
-              "downloadCount": 5
+              "downloadCount": 2
             }
           ],
           "publisherMetadataMatched": false,
@@ -586181,6 +586181,96 @@
       "results": {
         "updated": 2,
         "deferred_incomplete_scan": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2486,
+      "totalApps": 875,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 494,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 708,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 839,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 642,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T21:46:18.876585+00:00",
+      "checked": 5,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "unchanged": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
