@@ -559097,7 +559097,7 @@
           "name": "NextTools",
           "shortDescription": "Privacidad 100 % local, visor PDF, claves, escáner QR y diagnóstico Android.",
           "longDescription": "NextTools es una caja de herramientas todo en uno para Android pensada para cuidar tu privacidad, diagnosticar tu teléfono y resolver tareas diarias sin anuncios, sin cuentas y funcionando 100 % sin Internet por defecto.\n\n¿Qué incluye NextTools?\n\n• Mi Equipo y Salud: estado real de batería, temperatura, memoria, procesador, pruebas rápidas de pantalla/audio/táctil y ficha completa de hardware (pantalla, cámaras, códecs, GPU y almacenamiento).\n• Escudo de Privacidad APK: revisa qué permisos y rastreadores tienen tus aplicaciones instaladas sin subir archivos a ningún servidor.\n• Limpieza y Modo Juegos: calcula el espacio y caché real por aplicación, detecta archivos duplicados en carpetas que tú elijas y reduce distracciones mientras juegas.\n• Claves y Mensajes Privados: crea contraseñas seguras, frases fáciles o PIN con auto-borrado del portapapeles en 45 segundos, y protege o abre mensajes con doble candado y segunda llave opcional.\n• Privacidad de Fotos (EXIF) y Caja PDF Local: elimina ubicación GPS, modelo de cámara, fecha y metadatos ocultos antes de compartir tus fotos o documentos PDF, con visor integrado sin publicidad.\n• Escáner y Generador QR/Barras: lectura rápida sin conexión con alertas ante enlaces sospechosos y generación de códigos QR nítidos en tu teléfono.\n• Sensores y GPS: brújula, nivel de burbuja, sonómetro en RAM (sin grabar voz), detector de metales, luxómetro, barómetro y linterna LED con modo SOS.\n• Internet y Cortafuegos Local: revisa canales Wi-Fi saturados, calidad de señal móvil, dispositivos cercanos en tu red local / Bluetooth BLE y bloquea Internet por aplicación mediante VPN 100 % local (sin servidores externos).\n\nPrivacidad por diseño:\n- Sin anuncios, sin analíticas y sin cuentas obligatorias.\n- Tu historial se guarda únicamente en tu dispositivo.\n- Al exportar o compartir reportes se ocultan por defecto GPS, Wi-Fi, IP y MAC.\n- Opcionalmente soporta Shizuku (Nivel 2) para acciones avanzadas sin Root y edición Power Root (Nivel 3) compilada aparte.\n\nSoftware libre bajo licencia GNU GPL v3.0.",
-          "changelog": "## NextTools v3.0.0 (Compilación 40 · Android 17 API 37)\n\n### Novedades principales\n- **Migración completa a Android 17 (API 37):** compileSdk = 37, \targetSdk = 37, minSdk = 26, Compose BOM 2026.12.00, CameraX 1.7.0, AndroidX Core 1.20.0, Lifecycle 2.11.1 y ZXing 3.6.0.\n- **Remediaciones de auditoría y cumplimiento:**\n  - LocalNetworkPermissionPolicy para permisos de red local.\n  - DiagnosticExportFormatters y SemanticColors desacoplados respetando ≤ 450 líneas por archivo .kt.\n  - Mejoras en HardwareActuatorController, FirewallPersistenceReceiver, ApkInstallStatusReceiver, QrUrlReputationSupport y PdfPrivacyToolboxEngine.\n  - WhatsNewHistoricalEntries separado para mantener WhatsNewChangelogCatalog ágil y limpio.\n- **Compilación oficial R8 + Baseline Profile verificada en PC:**\n  - \u000berifyQuickLocal: Detekt",
+          "changelog": "## NextTools v3.1.0 (Compilación 41 · Diseño Calmo Material 3, Radares y Perfiles Rápidos)\n\n### Novedades principales\n- **Diseño calmo Material 3 (CalmGroupedSection + secciones dedicadas):** agrupación visual limpia en *Salud*, *Limpieza*, *Red* y *Utilidades*, con detección pasiva de Root sin saltos visuales.\n- **Perfiles Rápidos (Ahorro / Equilibrado / Juego):** sincronizados en *Salud* y *Limpieza y Juegos* con protección ante EMERGENCY_THROTTLE y Modo Offline.\n- **Alerta inteligente de carga (80 / 85 / 90 %):** notificación silenciosa de progreso con ProgressStyle y píldora en vivo (Android 16–17) sin requerir Root.\n- **Radares de privacidad y almacenamiento:**\n  - **Archivos pesados SAF (≥ 20 MB):** clasificación en 6 categorías sin doble recorrido de disco.\n  - **Inicio automático y permisos en 2º plano:** auditoría 100 % offline con restricción por lote seguro (≤ 8 apps bajo UadSafetyCatalog).\n- **Visor PDF y utilidades ampliadas:** zoom HD hasta 3.5×, modos de lectura GPU (*Normal / Nocturno / Sepia*), *Ir a página*, unión de PDF, compresión local de fotos y comparador DNS DoH.\n- **Nuevos mosaicos rápidos del sistema:** *Bloqueo Red* y *Monitor Salud*.\n\n### Firma e Integridad SHA-256\n- **Certificado oficial v2 (CN=sthanfv):** `b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55`\n- **NextTools-v3.1.0-R8-instalable.apk** (3,104,395 bytes / 2.96 MB): `E0093842A9CC1106510206F76E617600297673D3D65B372F7F6B107EB9E68725`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -559139,18 +559139,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjAEAABXRUJQVlA4ICQEAACwFgCdASqAAIAAPj0cikOiIaEWTMwcIAPEsYN8cwPwIeTzPqPw5eh/I3qiT0+AB7Pf8/u6twxvTnoAdMF+0GCAewjfJ/Gax1IJPpiZysqLrq/sAJDq2g23LHWILItfQ55oPcRTKjD14pdCkjvTnygVmqsvnOzavStG8kdyIQkX5G6uoVI4apV1cmLYjzs2qwEMrtYCyDhSAx+KNEco2JtpcOE6mJeKqbBERFbjgfpRPK0O8x5MaL9eYLbhh8MwAP76XchBT522jNnY/5SrfTfsDi25AKHKqW9WA9cV4hmWIQm1zqWfACziRdLziczd8UuB6tNIgud2L5U0taaM6oScUWPZUmbd8XJnECjptDCL8TCQOxoC6b4caGJGD1aC5OWIuCmniix7V/h8MT/bxn4NXfeBhrxh5j/8Rn+FPaofUlc+EaDe22BlSaWVUOtZL9pHJf/v+paJYsLOs0uRPv6sZA0zraxyuOJUxRsWukaqaaqIfGtoGWw2Gt3SWJ1Z16aEV/hOysDt0K79xtWk8uvi7BvcjR+WLq8KXdev/2CfDKb//yNG/f/5r2/+f/+2Ex7AVcZbKiaiP0bcGp7JA86tCodDz3AJvnHDe8tMp9m5s0cbS6ZrK3wtsA9Ny9tD4N091XAQHTbCf5GM9Pv/8yg/u5v+YAR//Xv0dfS5fPpNDs37m78xn/ByZ/AFZ1VM9bO1nrMcwU6a9P24TNZYw9G0T5mcvL96sd8ncQGohvlNbFviD2sM8+o+/u16yxws9N1fiTyXXkwlOMGesVpLI77Ftmr7ph+Gb2s/75Mvpc3Lh/yr/6HJimd6n+/nt/+3/P/S6vxzvsjnOCdOnuNqyd3O5Xr+m3+8icvf/jEY4e7XynP7R/uPN2hmsQTJC360H2G3K/slr7wF6eD4JG3lJDdzP474Px0LUcazV/z7qMmGFYnKnkAYt4Bl71n96AICJB9Kj96Jvtd72YHUbawzssY8in4rnJzMuOs0no8wMl/sHo0kEaNxBAaYK1W1x2az6mG72bWOwEiwQelD0tTelZK8VrFzs86CPizf0abPThxarMusVz/WGvo9lks6oveV1RytWX4O3AcVU/ZxX31G9yz8tJNE8f14VkJAxwAhU8Kz0RQCLlF7Y51kh6kJQfR+WFQ6kYiBioUDDypioTc3g4dDid9SJfvTyXONaiiExediTXWayrBpbpBabaw2e4oTBeOf3XEf+D5oWf9zkeC1+owRJZ+0q4lgSuF5aCdemmtoaiuZeHKbL/jrGUDFF+v67bD7DbKkB+l0Jf4BaLdZzhlUc0y81P6ieZnC7SDTr+hOsT6oqxk1RZc1SWz/JJrQT0woQk+2Htlm/3ItM8JhOO8bpuUF69lqQB4lqA1HeltqV0LFtoC4IzXlHcCfu1EqR75+OAAA",
-          "releaseTag": "v3.0.0",
-          "version": "3.0.0",
-          "versionName": "3.0.0",
-          "versionCode": "40",
-          "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v3.0.0",
-          "publishedAt": "2026-12-22T03:10:10Z",
+          "releaseTag": "v3.1.0",
+          "version": "3.1.0",
+          "versionName": "3.1.0",
+          "versionCode": "41",
+          "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v3.1.0",
+          "publishedAt": "2026-12-22T11:35:23Z",
           "apk": {
             "name": "NextTools-R8-instalable.apk",
-            "id": 919243876,
-            "download": "https://github.com/sthanfv/NextTools/releases/download/v3.0.0/NextTools-R8-instalable.apk",
-            "size": 3021055,
-            "sha256": "9dc6d066565925ce358b9b6651fdc1944cf2fe00d90b6f04bb78d0770aff5743",
+            "id": 921269710,
+            "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.0/NextTools-R8-instalable.apk",
+            "size": 3104395,
+            "sha256": "e0093842a9cc1106510206f76e617600297673d3d65b372f7f6b107eb9e68725",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55"
@@ -559240,13 +559240,13 @@
           },
           "variants": [
             {
-              "name": "NextTools-v3.0.0-R8-instalable.apk",
-              "id": 919243875,
-              "download": "https://github.com/sthanfv/NextTools/releases/download/v3.0.0/NextTools-v3.0.0-R8-instalable.apk",
-              "size": 3021055,
-              "sha256": "9dc6d066565925ce358b9b6651fdc1944cf2fe00d90b6f04bb78d0770aff5743",
-              "versionCode": "40",
-              "versionName": "3.0.0",
+              "name": "NextTools-v3.1.0-R8-instalable.apk",
+              "id": 921269711,
+              "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.0/NextTools-v3.1.0-R8-instalable.apk",
+              "size": 3104395,
+              "sha256": "e0093842a9cc1106510206f76e617600297673d3d65b372f7f6b107eb9e68725",
+              "versionCode": "41",
+              "versionName": "3.1.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55"
@@ -559332,18 +559332,18 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 0
+              "downloadCount": 1
             }
           ],
           "screenshots": [
-            "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/1.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/2.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/3.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/4.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/5.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/6.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/7.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/8.jpg"
+            "https://raw.githubusercontent.com/sthanfv/NextTools/439338806f48110196971b9fdb62c373e627afd5/fastlane/metadata/android/es-ES/images/phoneScreenshots/1.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/439338806f48110196971b9fdb62c373e627afd5/fastlane/metadata/android/es-ES/images/phoneScreenshots/2.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/439338806f48110196971b9fdb62c373e627afd5/fastlane/metadata/android/es-ES/images/phoneScreenshots/3.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/439338806f48110196971b9fdb62c373e627afd5/fastlane/metadata/android/es-ES/images/phoneScreenshots/4.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/439338806f48110196971b9fdb62c373e627afd5/fastlane/metadata/android/es-ES/images/phoneScreenshots/5.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/439338806f48110196971b9fdb62c373e627afd5/fastlane/metadata/android/es-ES/images/phoneScreenshots/6.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/439338806f48110196971b9fdb62c373e627afd5/fastlane/metadata/android/es-ES/images/phoneScreenshots/7.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/439338806f48110196971b9fdb62c373e627afd5/fastlane/metadata/android/es-ES/images/phoneScreenshots/8.jpg"
           ],
           "publisherMetadataMatched": false
         }
@@ -583099,6 +583099,95 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2484,
+      "totalApps": 872,
+      "sourceTypes": {
+        "open_source": 336,
+        "source_available": 492,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 705,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 836,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 542,
+      "verifiedGitHubAPKs": 639,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T11:46:28.233506+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
