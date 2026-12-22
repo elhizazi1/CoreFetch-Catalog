@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T21:46:18.876585+00:00",
+  "generatedAt": "2026-12-22T22:16:27.993165+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -51592,26 +51592,26 @@
     {
       "name": "droid-mcp",
       "shortDescription": "Let an AI use your Android phone.",
-      "longDescription": "Let an AI use your Android phone.\n\nAn app and an SDK that turn calendar, contacts, SMS, files, camera, notifications, screen control and more\n\ninto MCP tools for Claude, Codex, Cursor or an on-device model.\n\nThere are 160+ tools in 50+ modules, each with only its own permissions. See [all tools](docs/TOOLS.md).\n\n1. **Install the app.** Download `droid-mcp--arm64-v8a.apk` from the [latest release](https://github.com/stixez/droid-mcp/releases/latest) (older 32-bit phones: `armeabi-v7a`). [Obtainium](https://github.com/ImranR98/Obtainium) can keep it updated.\n\n2. **Allow what clients may use.** The setup screen explains each permission and how many tools it unlocks. Only notifications are needed.\n\n3. **Start the server and copy the command** into a terminal on your computer:\n\nclaude mcp add --transport http phone http://192.168.1.20:8080/mcp --header \"Authorization: Bearer \"\n\nThe same card has config for Codex and JSON for other clients. Phone and computer must share a Wi-Fi, use USB with `adb forward tcp:8080 tcp:8080`, or reach each other over [Tailscale](docs/PAIRING.md#tailscale-and-other-vpns). With HTTPS on, one command per shell also saves the phone's certificate and starts Claude Code trusting it.\n\nThen ask *\"What's on my calendar today?\"*\n\nThe app asks you before a client sends, deletes or changes anything (once, for an hour, or always; per computer, if you like), logs every call with totals and CSV export, can give each computer its own token and its own set of tools, can pause itself off your home Wi-Fi or outside set hours, and can stop when unused. Clients can subscribe to your notifications and text messages to hear when they change. With HTTPS it answers as `droid-mcp.local` on Wi-Fi, moves to a new phone through a password-protected backup, and is in English, Chinese (Simplified), Spanish and German. It isn't on Google Play, whose policies don't allow AI control through accessibility or SMS access, so the app checks GitHub once a day and notifies you of a new version (Settings > Check for updates).\n\nFor steps only you should do, the agent can point at the right spot on your screen and wait until you've done it (`guide_user`, the clip on the right). Your taps go through to the app underneath.",
-      "changelog": "## droid-mcp 0.19.0\n\nThe phone's MCP server now speaks the new MCP revision, **2026-07-28**, and only that one. The protocol no longer has a handshake or sessions, clients get notified through `subscriptions/listen`, and tools ask the user something through a retry instead of a request from the server. Download `droid-mcp-0.19.0-arm64-v8a.apk` below (`armeabi-v7a` for older 32-bit phones), or update through Obtainium.\n\n### Before you upgrade\n\n- **App and SDK, MCP clients:** the server accepts only clients that speak MCP 2026-07-28. Claude Code speaks it (checked with 2.1.351). Other clients (Cursor, Codex, Claude Desktop and others) work once they support it. Until then they can't connect: their `initialize` gets 400 with error `-32022`, which names the version to use. Check your clients before updating.\n- **SDK, `McpProtocolImpl`:** if you call `handleMessage` yourself, every request needs `params._meta` with `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities`. `initialize`, `ping`, `resources/subscribe` and `resources/unsubscribe` are gone.\n- **SDK, error codes:** an unknown resource is `-32602` (was `-32002`). A `resources/read` declined by the host is `-31001` (was `-32001`), also available as `McpProtocolImpl.REQUEST_DECLINED`.\n- **SDK, HTTP:** `GET /mcp` and `DELETE /mcp` return 405, and `Mcp-Session-Id` is ignored.\n\n### SDK (`droid-mcp-core`)\n\n- **Requests stand alone:** each one carries its protocol version and the client's capabilities. `server/discover` describes the server. Every result carries `resultType` and `serverInfo`. Lists, `resources/read` and `server/discover` also carry caching hints, and `tools/list` comes in the same order every time.\n- **Checked headers:** `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` must match the body, so a proxy can't be shown one tool while another runs. Errors use the HTTP statuses the spec asks for.\n- **`subscriptions/listen`:** one stream per subscription carries only the list changes and resource updates asked for. The live notifications and SMS resources work as before. Revoking or replacing a computer's token ends its subscriptions.\n- **Asking the user (`elicit`):** a tool's question comes back as `input_required`. The tool waits on the phone, and the client's retry with the answer resumes it. The retry must come from the same client with the same tool and arguments, and only once. The wait ends with the tool's timeout. Each client can have 8 questions waiting.\n- **Fix:** two computers using the same token can no longer cancel each other's calls by reusing a request id.\n\n### App\n\n- **Server:** speaks MCP 2026-07-28 (see above). Nothing to change in the app itself. The one-line Claude Code setup works as before.\n\nAPK signing certificate SHA-256: `F3:E3:41:7A:90:50:1E:BC:23:45:44:68:01:CB:20:BB:57:47:6E:04:A5:93:20:D7:7C:AC:E6:25:0E:03:78:D4`\n\n---\n\n## What's Changed\n* Release 0.19.0 by @stixez in https://github.com/stixez/droid-mcp/pull/34\n\n**Full Changelog**: https://github.com/stixez/droid-mcp/compare/v0.18.0...v0.19.0",
+      "longDescription": "Let an AI use your Android phone.\n\nAn app and an SDK that turn calendar, contacts, SMS, files, camera, notifications, screen control and more\n\ninto MCP tools for Claude, Codex, Cursor or an on-device model.\n\nThere are 160+ tools in 50+ modules, each with only its own permissions. See [all tools](docs/TOOLS.md).\n\n1. **Install the app.** Download `droid-mcp--arm64-v8a.apk` from the [latest release](https://github.com/stixez/droid-mcp/releases/latest) (older 32-bit phones: `armeabi-v7a`). [Obtainium](https://github.com/ImranR98/Obtainium) can keep it updated.\n\n2. **Allow what clients may use.** The setup screen explains each permission and how many tools it unlocks. Only notifications are needed.\n\n3. **Start the server and copy the command** into a terminal on your computer:\n\nclaude mcp add --transport http phone http://192.168.1.20:8080/mcp --header \"Authorization: Bearer \"\n\nThe same card has config for Codex and JSON for other clients. Clients on older MCP versions work too. Phone and computer must share a Wi-Fi, use USB with `adb forward tcp:8080 tcp:8080`, or reach each other over [Tailscale](docs/PAIRING.md#tailscale-and-other-vpns). With HTTPS on, one command per shell also saves the phone's certificate and starts Claude Code trusting it.\n\nThen ask *\"What's on my calendar today?\"*\n\nThe app asks you before a client sends, deletes or changes anything (once, for an hour, or always; per computer, if you like), logs every call with totals and CSV export, can give each computer its own token and its own set of tools (picked by hand or from ready-made sets), can pause itself off your home Wi-Fi or outside set hours, and can stop when unused. Clients can subscribe to your notifications and text messages to hear when they change. With HTTPS it answers as `droid-mcp.local` on Wi-Fi, moves to a new phone through a password-protected backup, and is in English, Chinese (Simplified), Spanish and German. It isn't on Google Play, whose policies don't allow AI control through accessibility or SMS access, so the app checks GitHub once a day and notifies you of a new version (Settings > Check for updates).\n\nFor steps only you should do, the agent can point at the right spot on your screen and wait until you've done it (`guide_user`, the clip on the right). Your taps go through to the app underneath.",
+      "changelog": "## droid-mcp 0.20.0\n\nOlder MCP clients can connect again, next to those that speak 2026-07-28. Clients can also read your health data, record the screen and place calls you approve, and each computer can get a ready-made set of tools. Download `droid-mcp-0.20.0-arm64-v8a.apk` below (`armeabi-v7a` for older 32-bit phones), or update through Obtainium.\n\n### Before you upgrade\n\n- **App and SDK, older MCP clients:** the server accepts them again. Clients that speak 2024-11-05 to 2025-11-25 don't send the `Mcp-Method` and `Mcp-Name` headers, so those checks apply only to 2026-07-28 clients. Token, Origin, approvals and per-computer limits apply to everyone. A proxy that relies on the headers should refuse requests without them.\n- **App, networks (HTTP only):** a network you approved while Android hid its name may ask once more. A phone connected to two networks at once (Wi-Fi and cable) serves only when both are trusted.\n- **App and SDK, closed connections:** a client that disconnects cancels its running call, including one that waits for your OK.\n- **SDK, permissions:** `droid-mcp-telephony` now declares `CALL_PHONE`, so it also reaches apps that use `droid-mcp-all`. Remove it with `tools:node=\"remove\"` if you don't want it; `make_call` then isn't registered.\n- **SDK, service:** the app now also declares the `camera` and `location` foreground service types. Your own service keeps `specialUse` unless you override `extraForegroundTypes()`.\n- **SDK, stricter calls:** `pairClient` refuses a blank name and `primary`. `create_alarm` refuses unknown days, and `create_event` a calendar that doesn't exist or is read-only. `ShellPolicy.RECOMMENDED` also refuses the proxy, private DNS, autofill, credential and assistant settings.\n\n### SDK\n\n- **Older clients:** `/mcp` also serves clients that open with `initialize` (2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25), without a proxy in between ([#37](https://github.com/stixez/droid-mcp/issues/37)). They get no sessions, questions from tools or change notifications; see [PAIRING.md](https://github.com/stixez/droid-mcp/blob/main/docs/PAIRING.md#older-clients).\n- **New module `droid-mcp-health-connect`** (opt-in, Android 14+): `get_health_summary` and `read_health_records` read steps, distance, sleep, heart rate, workouts and weight from Health Connect.\n- **`record_screen`** saves a video of the screen, for up to 60 seconds.\n- **`make_call`** places a call. It refuses emergency numbers, with or without a `+`, and codes with `*` or `#`.\n- **`list_installed_apps`** takes a `query` and says when the list was cut. **`search_media`** finds files without a capture date by the date they changed.\n- **Fixes:** permissions and limits are checked again after an approval, `write_file` never leaves a half-written file, `capture_video` and `set_wallpaper` respect rotation, `install_apk` works with files the shell can't read, `get_call_state` covers both SIMs, and Android's own app folders can't be reached by changing the case of a path.\n\n- **Fix, minified apps:** `droid-mcp-mlkit` and `droid-mcp-qr` ship the R8 rule ML Kit needs with AGP 9. Without it their tools fail in release builds.\n\n### App\n\n- **Tool sets:** pick \"Messages and calendar\", \"Screen control\", \"Photos and files\" or \"Phone status\" for a computer instead of ticking tools one by one.\n- **Health data, screen recording and calls** are new under Permissions. Every call asks for your OK, whatever the settings.\n- **Camera and location** also work while the app is in the background, as long as it was opened since the server started.\n- **NFC:** hold a tag to the phone while the app is open and clients can read it. Not tested on a real tag yet.\n- **Fix:** `recognize_text`, `label_image`, `detect_faces` and the barcode scanners work again. They failed in the released 0.19.0 APK.\n- **Fix:** no tool can tap or type while an approval waits on the screen.\n\nAPK signing certificate SHA-256: `F3:E3:41:7A:90:50:1E:BC:23:45:44:68:01:CB:20:BB:57:47:6E:04:A5:93:20:D7:7C:AC:E6:25:0E:03:78:D4`\n\n---\n\n## What's Changed\n* Release 0.20.0 by @stixez in https://github.com/stixez/droid-mcp/pull/38\n\n\n**Full Changelog**: https://github.com/stixez/droid-mcp/compare/v0.19.0...v0.20.0",
       "package": "io.droidmcp.app",
       "repository": "stixez/droid-mcp",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.19.0",
-      "version": "0.19.0",
-      "versionName": "0.19.0",
-      "publishedAt": "2026-12-17T18:40:11Z",
-      "versionCode": "1900",
+      "releaseTag": "v0.20.0",
+      "version": "0.20.0",
+      "versionName": "0.20.0",
+      "publishedAt": "2026-12-22T21:56:19Z",
+      "versionCode": "2000",
       "icon": "https://raw.githubusercontent.com/stixez/droid-mcp/32e4208030e617b6f69e4cca2d88a11f8a6d6478/docs/images/logo-512.png",
-      "releaseUrl": "https://github.com/stixez/droid-mcp/releases/tag/v0.19.0",
+      "releaseUrl": "https://github.com/stixez/droid-mcp/releases/tag/v0.20.0",
       "embeddedIcon": "data:image/webp;base64,UklGRkAEAABXRUJQVlA4IDQEAADQGQCdASqAAIAAPj0ajEOiIaGUC4WUIAPEsoBq1kBWPC/+dGdFtzbAAso3xh/T+0D+0cpdJjMGfXr8Twr7Wm7EDuY7PPT/yPKb8/f+D3Ef5Z/YP+Z19/3A9jP9gBod3dilRJhJCtdo+Z+m5aje7qsMa7Mb/bQ1pvmMCTN3r5iNBwPhtwxGRD7pwb1qJwsv0YeKwxrvDJ3lejOyKnHGDOJzTFyn6qpOFRNDjhh3zG8DszWifv9Wixr47IAdTmllCpyLjgXrUQKYjInrsnXTRe3Yf2a2bYweEAD++9Fl/+Vfjz9D5rAAxZDdgmJBuRiLF9fC/HP99FB1v6Y3tp0CW5nb9GQL9aouwwG07g9exZUzqIrp+fFrDlOgmYMMc9zdo6pYe7tuDXG+/UdQJden1h++kg6Dxa/UADqXiZX6y/2yRFvH9re1r3IObe0E/vIn+EHD/iw6BvkV3rNnbbbdvg10IjB8kZSJ61Hr4lzp6oTh23N+nKXRsSPib0uD2IXpokPJpRit6fXJpRv8553aZ3uOBrZ0sTUW/R1P8fM5AYayHkCa8V3OHQJmdrmsWMny7/ME8Sz9/Dy3v8+2jf1t4qwVGkRI3ARa5bdbO20elPsBJcUpB7HA+AnzzacNM1fUo9P5Ee9mcpuSGhkHOrSo+sM1S2JgqNLpdC1YUG1Pn2YBdgaS9E2NoBm7lr4cz6K22jkcwEaLX7elbuX//Gpb3bjxEDk2e2s0mp16HoTLmx9us/QKc9m7mqan2s68p9t/42u+sIvgfSoe8poZfn8IlOac+KKbYPhf3mHSeQT/bfFQXRImwIMinhw8AodUakalB3JFFeu0FLd5+yfUHjt7+DVrFN9oRCWkHsmq4wK7jd8rn5X6xm03qF0dhwqJsh6WHwl9EfbDwr/+K6lRY5F7pBfR+43gz6VP1cv6Z+jSOsOLn2AgQFERYepo8JHnjHCLHc2+KgWkmNnB+Mv/7zg0Vw/Hi9tPPfArtCSQWMYjfvhqVsMKsKHPx3C7K7UXGmi/qj3DPX8ORECbDP0hLBxDgjd1bCsiNsB3BBG3xAn/eB/bFoB2itXBL3jgpGbzLtoqlM0vMsaFz9zkHKGyLzvisexmbG5wEYQes8q/IR+r+GUAbOFTzB8kl5b+U7YSUt9wojKSHByhEPMeU5HzkC4ZEaEy1UMM3imwRR9kz0Eq2Cs7BjFJCVk7+B9dobwUW9QfTXKDSvV3KyiK/QaBRnl/oPoG3tfrVHyWuYPg1H1nup//liZzfcagYeeb7cXSp97mRj+/+qlzxdMWpFtc5IRrulTyzrf7CrWLmokoCtwB3M+RhGDS35qmMbYfCXgnlmWnxPXbh3/xzxCgdmg7V/Nrmt1zOl7jDLzqYQuEPW0UWoNFavVpvu3xebj944yvuBcH+WKf3b81jMKTABBb3BbCYmAAAAAAAA==",
       "githubStars": 84,
       "apk": {
-        "name": "droid-mcp-0.19.0-arm64-v8a.apk",
-        "size": 45670715,
-        "download": "https://github.com/stixez/droid-mcp/releases/download/v0.19.0/droid-mcp-0.19.0-arm64-v8a.apk",
+        "name": "droid-mcp-0.20.0-arm64-v8a.apk",
+        "size": 45819227,
+        "download": "https://github.com/stixez/droid-mcp/releases/download/v0.20.0/droid-mcp-0.20.0-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -51642,6 +51642,9 @@
             "name": "android.permission.BLUETOOTH_CONNECT"
           },
           {
+            "name": "android.permission.CALL_PHONE"
+          },
+          {
             "name": "android.permission.CAMERA"
           },
           {
@@ -51652,6 +51655,12 @@
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_CAMERA"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_LOCATION"
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
@@ -51737,6 +51746,30 @@
             "name": "android.permission.WRITE_SETTINGS"
           },
           {
+            "name": "android.permission.health.READ_DISTANCE"
+          },
+          {
+            "name": "android.permission.health.READ_EXERCISE"
+          },
+          {
+            "name": "android.permission.health.READ_HEALTH_DATA_HISTORY"
+          },
+          {
+            "name": "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
+          },
+          {
+            "name": "android.permission.health.READ_HEART_RATE"
+          },
+          {
+            "name": "android.permission.health.READ_SLEEP"
+          },
+          {
+            "name": "android.permission.health.READ_STEPS"
+          },
+          {
+            "name": "android.permission.health.READ_WEIGHT"
+          },
+          {
             "name": "com.android.alarm.permission.SET_ALARM"
           },
           {
@@ -51748,7 +51781,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 36,
-        "downloadCount": 100,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
@@ -51756,11 +51789,11 @@
       },
       "variants": [
         {
-          "name": "droid-mcp-0.19.0-armeabi-v7a.apk",
-          "size": 43126267,
-          "versionCode": "1900",
-          "versionName": "0.19.0",
-          "download": "https://github.com/stixez/droid-mcp/releases/download/v0.19.0/droid-mcp-0.19.0-armeabi-v7a.apk",
+          "name": "droid-mcp-0.20.0-armeabi-v7a.apk",
+          "size": 43274779,
+          "versionCode": "2000",
+          "versionName": "0.20.0",
+          "download": "https://github.com/stixez/droid-mcp/releases/download/v0.20.0/droid-mcp-0.20.0-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -51791,6 +51824,9 @@
               "name": "android.permission.BLUETOOTH_CONNECT"
             },
             {
+              "name": "android.permission.CALL_PHONE"
+            },
+            {
               "name": "android.permission.CAMERA"
             },
             {
@@ -51801,6 +51837,12 @@
             },
             {
               "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_CAMERA"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_LOCATION"
             },
             {
               "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
@@ -51886,6 +51928,30 @@
               "name": "android.permission.WRITE_SETTINGS"
             },
             {
+              "name": "android.permission.health.READ_DISTANCE"
+            },
+            {
+              "name": "android.permission.health.READ_EXERCISE"
+            },
+            {
+              "name": "android.permission.health.READ_HEALTH_DATA_HISTORY"
+            },
+            {
+              "name": "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
+            },
+            {
+              "name": "android.permission.health.READ_HEART_RATE"
+            },
+            {
+              "name": "android.permission.health.READ_SLEEP"
+            },
+            {
+              "name": "android.permission.health.READ_STEPS"
+            },
+            {
+              "name": "android.permission.health.READ_WEIGHT"
+            },
+            {
               "name": "com.android.alarm.permission.SET_ALARM"
             },
             {
@@ -51897,18 +51963,18 @@
           ],
           "minSdkVersion": 28,
           "targetSdkVersion": 36,
-          "downloadCount": 10,
+          "downloadCount": 2,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
           ]
         },
         {
-          "name": "droid-mcp-0.19.0-x86_64.apk",
-          "size": 46742625,
-          "versionCode": "1900",
-          "versionName": "0.19.0",
-          "download": "https://github.com/stixez/droid-mcp/releases/download/v0.19.0/droid-mcp-0.19.0-x86_64.apk",
+          "name": "droid-mcp-0.20.0-x86_64.apk",
+          "size": 46891137,
+          "versionCode": "2000",
+          "versionName": "0.20.0",
+          "download": "https://github.com/stixez/droid-mcp/releases/download/v0.20.0/droid-mcp-0.20.0-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -51939,6 +52005,9 @@
               "name": "android.permission.BLUETOOTH_CONNECT"
             },
             {
+              "name": "android.permission.CALL_PHONE"
+            },
+            {
               "name": "android.permission.CAMERA"
             },
             {
@@ -51949,6 +52018,12 @@
             },
             {
               "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_CAMERA"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_LOCATION"
             },
             {
               "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
@@ -52034,6 +52109,30 @@
               "name": "android.permission.WRITE_SETTINGS"
             },
             {
+              "name": "android.permission.health.READ_DISTANCE"
+            },
+            {
+              "name": "android.permission.health.READ_EXERCISE"
+            },
+            {
+              "name": "android.permission.health.READ_HEALTH_DATA_HISTORY"
+            },
+            {
+              "name": "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
+            },
+            {
+              "name": "android.permission.health.READ_HEART_RATE"
+            },
+            {
+              "name": "android.permission.health.READ_SLEEP"
+            },
+            {
+              "name": "android.permission.health.READ_STEPS"
+            },
+            {
+              "name": "android.permission.health.READ_WEIGHT"
+            },
+            {
               "name": "com.android.alarm.permission.SET_ALARM"
             },
             {
@@ -52045,7 +52144,7 @@
           ],
           "minSdkVersion": 28,
           "targetSdkVersion": 36,
-          "downloadCount": 9,
+          "downloadCount": 3,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
@@ -80902,26 +81001,26 @@
       "name": "Pocket Hinge",
       "shortDescription": "Pocket Hinge makes the **AYANEO Pocket DS**'s two screens and its controls work as one device, then adds tools for",
       "longDescription": "Pocket Hinge makes the **AYANEO Pocket DS**'s two screens and its controls work as one device, then adds tools for\n\nthe bottom screen while you play. It runs only on the Pocket DS.\n\nGame in the screenshots: Raposa do Sol by tibonev (MIT licence).\n\nscreen off with a way back always shown.\n\nscreenshot of both screens, swap, controller, brightness, touchpad and keyboard.\n\nmap and read it on the bottom screen, offline, while you play.\n\nmouse (games with their own cursor get real mouse movement) or as a pointer that taps the top screen.\n\nBottom off, with the way back always shown:\n\nType into the top app with keys on the bottom screen:\n\nThe bottom screen as a mouse for the top one:\n\nA saved guide on the bottom screen, with Find:\n\nThe full guide: [docs/GUIDE.md](docs/GUIDE.md).",
-      "changelog": "**Pocket Hinge 0.9.5 (beta)**: turning a screen off keeps the game's controller connected. 0.9.3 announced this, but it never worked in the published app. Please update if you use screen off.\n\n### Fixes\n- **Screen off keeps the controller, now also in the published app** (with root).\n  - The published builds of 0.9.3 and 0.9.4 had lost the command that powers a panel off. Testing had only covered the development build, which still had it. Sorry about that.\n  - In 0.9.3, Bottom off said \"That change did not take\".\n  - In 0.9.4, the screen went off through AYANEO's mode switch, which reconnects every controller, so games such as those in RetroArch could stop reacting to the buttons.\n- **Hinge opens again by itself** after an update installed from its Update card. This works from the update after this one.\n- **A crash while Hinge is starting** now also puts the settings it changed back.\n\n### For contributors\n- With `RELEASE_APK` set, the regression suite also installs and opens the release build and checks that the commands run as root by class name are still in it.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-hinge/blob/main/CHANGELOG.md). How screen off works: [guide](https://github.com/BruhMeh/pocket-hinge/blob/main/docs/GUIDE.md).\n\n### Known issues\n- **Hinge closes right after opening** ([issue 1](https://github.com/BruhMeh/pocket-hinge/issues/1)): not reproduced yet. If it happens to you, please add your device, its firmware and the Hinge version to the issue.\n- **Without root**, turning a screen off still switches AYANEO's screen mode, so a running game can lose the controller.\n- **Sleep and wake:** the Pocket DS cuts the controller's USB power while it sleeps, with or without Hinge. The controller comes back a few seconds after a wake.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on Hinge's Home installs it in place. Otherwise, download `PocketHinge-0.9.5-release.apk` below. It needs the AYANEO Pocket DS (Android 13).\n\n### Verify\n- APK SHA-256: `eb2c9856bebba3820b0c561022173ba2118e91bb48dcfc6a4041090584faf18c`\n- Signing certificate SHA-256: `76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e` (same as before)",
+      "changelog": "**Pocket Hinge 0.9.6 (beta)**: Hinge and Pocket Nuts no longer undo each other's refresh rate, a problem report opens on GitHub already filled in, and Hinge joins Pocket Hardware.\n\n### New\n- **Report on GitHub**, in Settings › About, opens the issue form with your model, Hinge's version and the diagnostics filled in.\n  - You read it and submit it yourself. It needs a GitHub account, and issues are public.\n  - The diagnostics hold nothing personal: any path in your storage is replaced by \"<user path>\".\n  - Copy diagnostics is still there.\n- **Pocket Hardware.** Pocket Hinge is now part of Pocket Hardware, with [Pocket Nuts](https://github.com/BruhMeh/pocket-nuts) and [Pocket Bolts](https://github.com/BruhMeh/pocket-bolts). About links to both. The app's name, icon and address stay the same.\n\n### Fixes\n- **Refresh rate with Pocket Nuts.** If a Nuts profile set the top screen to 60 Hz and you set 120 Hz in Hinge, undoing it later could leave the screen at 60 Hz. Now, while Nuts holds the rate, Hinge leaves it alone and says so on the Touch page. Needs Pocket Nuts 0.9.12 or later.\n- **Safety** no longer lists a screen as off after Hinge was stopped and the screen came back on.\n- **Warnings and confirmations** look the same in every place, their buttons stack when a label is long, and the hint bar says \"Ⓑ Cancel\" while one is open.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-hinge/blob/main/CHANGELOG.md).\n\n### Known issues\n- **Hinge closes right after opening** ([issue 1](https://github.com/BruhMeh/pocket-hinge/issues/1)): not reproduced yet. If it happens to you, please add your device, its firmware and the Hinge version to the issue.\n- **Without root**, turning a screen off still switches AYANEO's screen mode, so a running game can lose the controller.\n- **Sleep and wake:** the bottom screen takes about 5 seconds to light up after the top one, and the controller comes back a few seconds after a wake. Both are the Pocket DS's own, with or without Hinge.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on Hinge's Home installs it in place. Otherwise, download `PocketHinge-0.9.6-release.apk` below. It needs the AYANEO Pocket DS (Android 13).\n\n### Verify\n- APK SHA-256: `0dadc1eed883b55101e399fd126c56405ae68421a79bf227fc2a89cf67cbbee9`\n- Signing certificate SHA-256: `76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e` (same as before)",
       "package": "com.brumeh.pockethinge",
       "repository": "BruhMeh/pocket-hinge",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.9.5",
-      "version": "0.9.5",
-      "versionName": "0.9.5",
-      "publishedAt": "2026-12-22T19:25:22Z",
-      "versionCode": "14",
+      "releaseTag": "v0.9.6",
+      "version": "0.9.6",
+      "versionName": "0.9.6",
+      "publishedAt": "2026-12-22T22:05:36Z",
+      "versionCode": "15",
       "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-hinge/6f9948c4abf6f324ce2582ac92a93fbd2252c5d6/docs/icon.svg",
-      "releaseUrl": "https://github.com/BruhMeh/pocket-hinge/releases/tag/v0.9.5",
+      "releaseUrl": "https://github.com/BruhMeh/pocket-hinge/releases/tag/v0.9.6",
       "embeddedIcon": "data:image/webp;base64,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",
       "detectedPrice": "free",
       "githubStars": 1,
       "apk": {
-        "name": "PocketHinge-0.9.5-release.apk",
-        "size": 3793805,
-        "download": "https://github.com/BruhMeh/pocket-hinge/releases/download/v0.9.5/PocketHinge-0.9.5-release.apk",
+        "name": "PocketHinge-0.9.6-release.apk",
+        "size": 3816233,
+        "download": "https://github.com/BruhMeh/pocket-hinge/releases/download/v0.9.6/PocketHinge-0.9.6-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -80959,7 +81058,7 @@
         ],
         "minSdkVersion": 33,
         "targetSdkVersion": 35,
-        "downloadCount": 0,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e"
