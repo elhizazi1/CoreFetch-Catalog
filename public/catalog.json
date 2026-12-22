@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:31:23.485337+00:00",
+  "generatedAt": "2026-12-22T10:01:09.989009+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -84171,6 +84171,70 @@
         "signatureStatus": "verified",
         "signerSha256Set": [
           "d05c5c5f31ad1ac63859f722912cb9a43fb136f3c1633a80b46e101009d6516a"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "5G SA 체크",
+      "shortDescription": "Android 12 이상 · 전화 기능이 있는 기기 · 한국어 · 인터넷 권한 없음",
+      "longDescription": "Android 12 이상 · 전화 기능이 있는 기기 · 한국어 · 인터넷 권한 없음\n\n화면은 에뮬레이터에서 촬영했습니다. 통신사 이름, 밴드, 전환 시간은 테스트 환경의 예시입니다.\n\n1. [Releases](https://github.com/hostkimjang/5g-sa-check/releases/latest)에서 `.apk` 파일을 내려받아 설치합니다. 기존 공개판을 업데이트할 때는 앱을 지우지 말고 **감지 중지** 후 설치하세요.\n\n2. **실시간 감지 시작**을 누르고 전화 권한과 알림 권한을 허용합니다. 기본 감지와 통계에는 Shizuku나 위치 권한이 필요하지 않습니다.\n\n3. 상단바에서 모드를 확인합니다. 알림창을 내리면 데이터 SIM과 판정 근거가 보입니다. **데이터 설정**을 누르면 시스템 인터넷 패널을 열 수 있습니다.\n\n4. **통계**에서 오늘·7일·30일과 회선을 선택합니다. 밴드까지 보려면 **설정 → 주파수 밴드 → 밴드 기록**을 켜세요. 이때만 정확한 위치 권한이 필요합니다.\n\nNSA는 LTE를 기반으로 5G NR을 함께 쓸 수 있는 방식입니다. **LTE 기반** 합계 아래에 **NSA 추정**과 **LTE 표시**를 나눠 보여줍니다. 예를 들어 NSA 10분과 LTE 20분이면 LTE 기반은 30분입니다. 합계를 다시 더하지 않습니다.\n\n통신사의 [5G 표시 조건](https://source.android.com/docs/core/connect/5g-nsa)에 따라 아이콘과 실제 무선 연결이 다를 수 있습니다. SA 표시만으로 네트워크 슬라이싱이나 우선순위 부스터 적용 여부를 알 수 없습니다.\n\n기기에 최근 30일의 회선별 모드, 전환 시각, 재연결 결과와 선택한 밴드 기록을 저장합니다. 좌표, 기지국 ID, 전화번호와 통화 내역은 저장하지 않습니다. **설정 → 통계 및 기록 삭제**로 지울 수 있습니다. 인터넷 권한과 백그라운드 위치 권한을 요청하지 않습니다.",
+      "changelog": "## 5G SA 체크 첫 공개판\n\nAndroid 12 이상 휴대폰에서 **5G-SA-Check-1.1.0.apk**를 설치하세요. 기본 모드 감지와 통계에는 전화·알림 권한만 있으면 됩니다.\n\n- 상단바에서 SA, NSA 추정, LTE 상태를 확인하고 현재 데이터 SIM의 이탈·복귀 시간을 기록합니다.\n- **LTE 기반** 합계 아래에 **NSA 추정**과 **LTE 표시**를 나눠 보여줍니다.\n- **설정 → 밴드 기록**을 켜면 밴드별 시간과 변경 이력을 확인할 수 있습니다. 셀 정보를 읽을 때만 정확한 위치 권한이 필요합니다. 좌표와 기지국 ID는 저장하지 않습니다.\n- **설정 → 재연결 진단**은 데이터를 끄지 않고 Shizuku 권한과 회선을 점검합니다.\n- **VPN 사용 중 재연결 허용**을 선택할 수 있습니다. 모바일 데이터 경로가 확인될 때만 자동 시도하며 Wi-Fi나 복수 경로에서는 보류합니다. 경로 미확인 시 수동 확인만 가능합니다.\n\n기본값은 감지와 알림입니다. Shizuku로 모바일 데이터를 재연결하면 VPN과 진행 중인 통신이 잠시 끊길 수 있습니다. SA 선택은 단말과 통신망에 따라 달라지며, 슬라이싱이나 부스터 적용 여부는 확인할 수 없습니다.\n\n다른 키로 서명한 개인 빌드에서 업데이트하는 경우 앱을 삭제하기 전에 [서명과 업데이트 안내](https://github.com/hostkimjang/5g-sa-check/blob/v1.1.0/docs/BUILD.md#업데이트와-서명)를 확인하세요. 삭제하면 기기 내 기록도 사라집니다.\n\n[사용 안내](https://github.com/hostkimjang/5g-sa-check/blob/v1.1.0/docs/GUIDE.md) · [검증 범위](https://github.com/hostkimjang/5g-sa-check/blob/v1.1.0/docs/BUILD.md) · [소스 코드](https://github.com/hostkimjang/5g-sa-check/tree/v1.1.0)",
+      "package": "kr.sacheck.android",
+      "repository": "hostkimjang/5g-sa-check",
+      "sourceType": "source_available",
+      "license": null,
+      "shizukuRole": "mandatory",
+      "releaseTag": "v1.1.0",
+      "version": "1.1.0",
+      "versionName": "1.1.0",
+      "publishedAt": "2026-12-22T09:10:12Z",
+      "versionCode": "2",
+      "releaseUrl": "https://github.com/hostkimjang/5g-sa-check/releases/tag/v1.1.0",
+      "embeddedIcon": "data:image/webp;base64,UklGRr4HAABXRUJQVlA4ILIHAABQJwCdASqAAIAAPj0cjEOiIaGVzCzIIAPEsYBqgMzgB5OVm/zf4T5HS6/mA7dO3N8wH66fqr7s3og9AD9t+t99DPy1f23+GT90MJM/u3Z7/esd+EO+P/VD8p/Rv3B9We8/gBfin8x3W0AHUjakeBX+p/7DjRaAH5n+gD4mv9T/A/mL7UPpb/tf434Dv5h/Xf+v64Hr1/a32Mv1mNn23PSA1oj5iJUWN77UaGG4WBLJv+FUuZGcB6vunG2a1GtXWjpJMD71qEOBFC0T7q3MQeF1E2ix3SJINbRIGfmGxMxKeWq5R/2rKYck4g/cEeUHmWhoYL3OyMMOBhmgsJsQAWznfLGQ5jyuElywecwNGx9V6vIzhCVbYGxOw5y56XkO00oOLqzhOFjGotlYqXGWXjYP9Ek8JiP5dsbUj65BxG6wE24MAAD+/QnHUGhEYvxv1a5n7wOhmM38mrAjya1Z8dnlM/3A7lLSGf45FHxM2kvNiGKgN41Ocr+VhoVeNJJv/zcBxCnGa5Tu0PRS2lz7oquo3neMnA6dP1KUf8jIAKYAGzZWQ0pMwsib/4+7QBJXWtxNuzK6rFxmV9j0phq/A4IdkB7HYQzEAcotFWmG4kR0RNatrs+J87B+/8jg2OosShf6+bnHbuHeRZfc5EJK8rp5VjY1bnNOuFiFM+qSNXARIyOfPppcgbppy+PbsUdjxCezSj9ZQ2nyycE9xTvroO6bYIrGLqIFM3I3xEFB8NYxongV1hu/dGvRNTbQk8VjusmF0bSDJNFQIltnzIsbULrkAd4fia3ccWa2hWf8Kwl0w4iZlplo17NFllXlwnf9HhXTyAh7JnOulzMxhvAbzzIHqiUU8GfXZdueEQdbjfJwcaHlL0za2rq1VmUqFJLFfO+ygAsLhcYodpvCcxO0zgeHJL3N74hRUcP46T5tDTuPwE66askIM/42vnyFpiQdOnrJQxK1WH70izjCEx5OcfL/D831gDZoOwpJscHCCtEAKr8q0DPujAFcmjXbCjOizKmB/GWbGR+znD+aZ4PVC35n3tukQlWzUskLrpdubgtkrTj50fAaqTfX7KMq5+4umS7qcL8H8v0xU6VUhxtMcuzrxNXWx5tjCylF+MC29Ox2XiqMEji//Drh57EiC+4ufXqSqAAf509D684zcWuvj1Am7epaH7utvE4kvMvUs6XI1id2LRHu7XMkibAJQw9LPTKPDUG4YNv+859LaTh9JJE9/ZUDy1j/4EBX6QZ4w7iFeoRJ23WLahGztU5IDMVbZ8zVQwrS9Jqbugjyp++czvK/W3w+GgJ2FM9n0pygOF0F9oia57NHq7t6Lrc49pXJ45hMiVI1HQFrQHT9f478iLcGKpBwgSRk3+vx9sZ/pHnfK4CL1+9DCasfv1wj02gGltlKW+e19kwq1DAyyDKRCNpVmEqA/0Lz/1Sj4Qyx7tdbNgr8eShxra76jYsZPiXaK8YJ573Sf4a/QtC0jbhzX6f/kYmRge2erjFqNp5s9E5LBBpfEGPy5oru87Fih45nrEyX/sYIuDLHYwyujOM9E9X+tYQeDaczTTU1gae827jWpr+cHaQncfFHqc+x/LdWE+cWB9AJvhTuZ7tal1S8PB0R972onCWYhd7kSq8HPPCYYaLi6gxawipFm/K+Aa1+evV8J+rlTClJChNei7j9rbYhOIvE6cz2gf+cSSrC/3S7ms4luuF5Lbl36a5Z0EL4gdgWQb9UelHN/+u9bZsjWDY+4XPglb2eSV5nH92D7ME+hI3Q2HL7jj4aDKoS4nVVlOCKMdxLvIaX3005kyQNAUdu+kSm0W/XM27hQxLsdRELEX/DvdDtloS/teiv9QzEv7szvxid6Zyw/IxPoFLSfANwAGxolNyx304T7MyCdapl0glze1LOPQUXL17oAmjdKQoXH/yya6RudINMnX/jDoIIPNsWJs+a+ir3+ICDHBv9jh079D08R0yHjWCDCuIIoX5WhYqQ826sgnfk38fglKYhuyyTL+uT3NPN/j9Tj6HSuuhWu0AoiW7X2ZQPiJBxocw+RNGhWTKAV7/rhFNfdCYX8WbNcKCKuyCi8OX1Zg0e1cNy6Gq/704Hm7BHlh7vQfN3pFsI3yBohnqZJfGr88CfeYWEOZFdN3Xb2HPvV8qGQBtHVjUIARHRWpJZ60n79KhhE1NHxSw4kn4MeqXRxpqKSQn4TU31diimUH/MvvaMqSuKhW6pWAsByBDSP2WiQ0O9Z4kWA73Y1MJcvXeuLShh2nCWue3/xejrp5TjYaU8vkcnBpF0o8/hfNQXIDYX31lR2lbME7b+GyfVlA1kYZw/GPlVExYDFPXbtRiQzS8RLBK7G37o3/9XWkkePc/Xwl+CF0DNwxMo1dNK7T+kzcIczwgLd+W8zf52ER+pZSr0MOJma45dcE5wQDBTfIni3KuqHfJ6nd279cd5Q3ext/Fdn7SQuOjH6/BxLXdXWn/dBK8L0Y8ZTSFS0mJMMNuPoAXRzHDh4wqF4gUpFG+r9nHo645KZOQXjlJzdi473LE8/5EhsdYzzvcCQ3U1ormqoCkRXZz4zxJ8Tz2ay8Qf9Wxj1HW1uHg3CHfBwAuzsYhrMOWc+fDiN/0kRDGW9IEpRgAAAA==",
+      "githubStars": 0,
+      "apk": {
+        "name": "5G-SA-Check-1.1.0.apk",
+        "size": 2385816,
+        "download": "https://github.com/hostkimjang/5g-sa-check/releases/download/v1.1.0/5G-SA-Check-1.1.0.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_COARSE_LOCATION"
+          },
+          {
+            "name": "android.permission.ACCESS_FINE_LOCATION"
+          },
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_LOCATION"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.READ_PHONE_STATE"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 31,
+        "targetSdkVersion": 36,
+        "downloadCount": 3,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "5ad9f0f9211da7a9911babf918a85d0e025ebb59c87bc8ef7fbe2555c3b07444"
         ]
       },
       "variants": []
