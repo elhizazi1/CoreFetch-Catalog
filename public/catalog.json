@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T10:01:09.989009+00:00",
+  "generatedAt": "2026-12-22T10:16:24.862567+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -19445,25 +19445,25 @@
       "name": "Nexio 课程表",
       "shortDescription": "周视图与时间轴随课表切换，外观可逐项调到像素级；数据只存在本机的一个 SQLite 库里，备份走你自己选的本地目录或 WebDAV。",
       "longDescription": "周视图与时间轴随课表切换，外观可逐项调到像素级；数据只存在本机的一个 SQLite 库里，备份走你自己选的本地目录或 WebDAV。\n\n外观页是一个独立的开洞页面：主课表缩进屏幕中央的洞里，改完即时预览，点「应用」才落盘。\n\n卡片与洞共用同一套连续曲率圆角（Squircle）轮廓，玻璃部分的模糊、折射与边缘高光由独立库 [SoftGlass](https://github.com/HaoZai000/SoftGlass) 实现。\n\n导入前可选择「增量添加」或「覆盖导入」，并预览「当前课表 N 门 + 新增 M 门 → 共 X 门」。\n\n设置页内置「添加到桌面」引导：长按桌面空白处 → 小部件 → 找到「Nexio课程表」并添加。\n\n开启应用偏好里的「莫奈取色」后，小部件的容器、卡片与文字配色跟随系统壁纸变化（Android 12+）。\n\n平板端为双栏布局，左栏直接列出「学期与周次 / 文件口令导入 / AI 文本导入 / 教务系统导入 / 本地备份 / WebDAV 云同步 / 捐赠支持 / 问题反馈」等目的地。\n\n到 [Releases](https://github.com/HaoZai000/NexioSchedule/releases/latest) 下载最新 APK 安装即可，无需 Google 服务。\n\n./gradlew :androidApp:assembleDebug\n\n./gradlew :androidApp:minifyReleaseWithR8\n\n构建需要 JDK 25、Android SDK 37，以及 **Rust + cargo-ndk + Android NDK**（原生算子 `libnexio_native.so` 负责柔光玻璃的模糊金字塔、壁纸模糊与原始像素缓存、图片明暗采样，是运行时必需项，缺工具链会直接构建失败）。iOS 与鸿蒙的构建方式见 [AGENT.md](AGENT.md)。\n\nKotlin Multiplatform + Compose Multiplatform，四个 Gradle 模块：`androidApp` / `ui-shared` / `core` / `desktopApp`。",
-      "changelog": "日程支持重复规则，可按天／周／月／年或自定义循环，并设置结束方式\r\n全量备份与恢复带上日程，恢复时逐条写回系统日历\r\n周视图与时间轴支持拖拽调课\r\n自定义时间课程支持拖拽调课\r\n新增 2×2 课程提醒小组件\r\n平板顶栏新增「日 / 时间轴」切换\r\n平板导航形态冷启动后保持上次状态\r\n重构预测性返回手势，更优雅\r\n添加课程支持上课星期多选与滑选\r\nMCP 新增支持特殊课程增删改与查询\r\n重新设计更新页 UI 界面\r\n重新设计学期课表预览页\r\n优化学期首尾空档显示「放假中」\r\n优化课程卡文字排版与稳定性\r\n优化应用静止时的功耗\r\n优化 Morph 连贯动画效果\r\n修复设置搜索按本机可见性裁剪\r\n统一 / 修正部分文本文案\r\n小组件预览图按布局重新渲染\r\n修复滚动边缘跳闪与材质错位\r\n修复时间设置页按钮重复触发触感\r\n修复今日页滚动跳变与多处玻璃采样异常",
+      "changelog": "新增「校园生活」页，从今日与课程表页面顶部下拉即可进入，提供学校登录、考试安排、成绩查询、课表更新与学分查询\r\n新增考试安排，在今日与课程表展示\r\n新增 CalDAV 日历导入与定时同步\r\n全新材质，全新全局融球动效上线\r\n全新连贯动画支持连续打断，并行动画\r\n今日页格言卡升级为今日简报卡，结合农历、节气、假期与当天安排生成简报\r\n新增加号卡片拖拽增加课程，更便捷\r\n周视图课程卡片支持午休、晚休与越界\r\n课程卡时间徽标按可容纳空间自动显隐，文字排版更稳定\r\n优化课程详情浮层动画流畅度\r\n优化材质档位按设备能力分档降级\r\n优化 Lottie 动画帧率，更流畅\r\n重写 Baseline Profile，动画进度改为绘制期惰性读取，邻页分批挂载，切页更流畅\r\n主页面横移不再整屏重录玻璃采样，展开浮层共享模糊改半分辨率\r\n备份导出精简冗余字段，并兼容旧格式恢复\r\n统一各页面空态样式，重绘考试、成绩、课表更新与学分图标\r\n统一分割线样式，修正部分文案\r\n修复从设置搜索结果进入子页后预测性返回丢失\r\n修复未打开 App 时小组件停留在旧上课状态\r\n修复低版本安卓课程卡显示异常\r\n修复回到前台后不重跑每日更新检查\r\n修复拖拽调课后落点可能算到错误周次\r\n修复 WebVPN 截断 gzip 响应\r\n修复手环课表分片超限写入失败\r\n修复课程管理课程被折叠无法编辑\r\n修复 iOS 设置页搜索失效",
       "package": "com.haooz.chedule",
       "repository": "HaoZai000/NexioSchedule",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.0.3-1212",
-      "version": "2.0.3-1212",
-      "versionName": "2.0.3-1212",
-      "publishedAt": "2026-12-12T08:33:34Z",
-      "versionCode": "203",
+      "releaseTag": "v2.0.2-1122",
+      "version": "2.0.2-1122",
+      "versionName": "2.0.5-1222",
+      "publishedAt": "2026-12-22T09:23:59Z",
+      "versionCode": "205",
       "icon": "https://raw.githubusercontent.com/HaoZai000/NexioSchedule/10ac804d041e2d3308977eb3f7374f4481395d3e/docs/picture/app-icon.jpg",
-      "releaseUrl": "https://github.com/HaoZai000/NexioSchedule/releases/tag/v2.0.3-1212",
+      "releaseUrl": "https://github.com/HaoZai000/NexioSchedule/releases/tag/v2.0.2-1122",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 245,
       "apk": {
         "name": "androidApp-release.apk",
-        "size": 5965757,
-        "download": "https://github.com/HaoZai000/NexioSchedule/releases/download/v2.0.3-1212/androidApp-release.apk",
+        "size": 6352195,
+        "download": "https://github.com/HaoZai000/NexioSchedule/releases/download/v2.0.2-1122/androidApp-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -19546,7 +19546,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 236,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "97c76321365a3cd16ebb49ee7f547a34ee6858056c0fbdc24e417248a51cf881"
@@ -46704,32 +46704,32 @@
       "name": "FreeFileManager",
       "shortDescription": "A duel panel file manager for Android",
       "longDescription": "<p>Duel panel file manager for android</p>\n\n<h3>Features</h3>\n\n<ul>\n<li>Completely free</li>\n<li>Everything basic of a file manager</li>\n<li>Powerful duel panel file manager</li>\n<li>Hex editor</li>\n<li>Built-in image viewer</li>\n<li>Root/Shizuku support</li>\n<li>Bookmarks</li>\n<li>External mounts support</li>\n</ul>",
-      "changelog": "Update deps\n\nBug fixes:\n- Fix SSH challenge dialog",
+      "changelog": "New features:\n- Add recycle bin\n- Add MiXplorer-like tabbed mode\n\nUI/UX changes:\n- Disable symlink and chmod in local storage\n- Display two lines of filenames in file pane\n- Add animation to the remote LAN server config screen",
       "package": "dev.cubewhy.freefilemanager",
       "repository": "cubewhy/FreeFileManager",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.8.3",
-      "version": "1.8.3",
-      "versionName": "1.8.3",
-      "publishedAt": "2026-12-17T02:54:24Z",
-      "versionCode": "19",
+      "releaseTag": "v1.9.0",
+      "version": "1.9.0",
+      "versionName": "1.9.0",
+      "publishedAt": "2026-12-22T09:17:32Z",
+      "versionCode": "20",
       "icon": "https://raw.githubusercontent.com/cubewhy/FreeFileManager/7f9ff8a85401be3349919d1e6a3168296b77f688/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/cubewhy/FreeFileManager/releases/tag/v1.8.3",
+      "releaseUrl": "https://github.com/cubewhy/FreeFileManager/releases/tag/v1.9.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "screenshots": [
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/7f9ff8a85401be3349919d1e6a3168296b77f688/fastlane/metadata/android/en-US/images/phoneScreenshots/0.png",
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/7f9ff8a85401be3349919d1e6a3168296b77f688/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/7f9ff8a85401be3349919d1e6a3168296b77f688/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/7f9ff8a85401be3349919d1e6a3168296b77f688/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/7f9ff8a85401be3349919d1e6a3168296b77f688/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2bb0f8427454bfbab20ab971439dad04da43ad87/fastlane/metadata/android/en-US/images/phoneScreenshots/0.png",
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2bb0f8427454bfbab20ab971439dad04da43ad87/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2bb0f8427454bfbab20ab971439dad04da43ad87/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2bb0f8427454bfbab20ab971439dad04da43ad87/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2bb0f8427454bfbab20ab971439dad04da43ad87/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
       ],
       "githubStars": 24,
       "apk": {
         "name": "app-release.apk",
-        "size": 19370845,
-        "download": "https://github.com/cubewhy/FreeFileManager/releases/download/v1.8.3/app-release.apk",
+        "size": 19560029,
+        "download": "https://github.com/cubewhy/FreeFileManager/releases/download/v1.9.0/app-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -83997,25 +83997,25 @@
       "name": "⬇ Unduh APK rilis terbaru",
       "shortDescription": "Opt Mobileku mengatur preset performa, bloatware, Doze, dan skala animasi",
       "longDescription": "Opt Mobileku mengatur preset performa, bloatware, Doze, dan skala animasi\n\nlewat [Shizuku](https://shizuku.rikka.app/), hal-hal yang biasanya butuh\n\nroot, di sini tanpa root dan tanpa iklan. Setiap perubahan dicatat nilai\n\nasalnya lebih dulu, jadi **Pulihkan Semua** mengembalikan pengaturan yang\n\ntercatat ke nilai asalnya; profil aplikasi, cache yang sudah dipangkas,\n\ndan aplikasi tercopot dipulihkan lewat jalurnya masing-masing.\n\nAplikasinya tidak punya izin internet sama sekali, dan antarmukanya\n\nBahasa Indonesia/English mengikuti bahasa sistem atau pilihanmu di\n\nPratinjau tema Kuning Dirapikan (mockup), bukan screenshot aplikasi.\n\n1. Unduh APK dari [rilis terbaru](https://github.com/qioceky/optmobileku/releases/latest) dan pasang (Android 8.0 ke atas).\n\n2. Pasang Shizuku resmi, aktifkan lewat debugging nirkabel (Android 11+) atau ADB dari PC.\n\n3. Buka Opt Mobileku, setujui permintaan izin Shizuku.",
-      "changelog": "## Perbaikan\n\n- Memperbaiki crash saat aplikasi dibuka pada v1.3.0. Komponen ikon Font Awesome dan chip pilihan tidak lagi memakai pengukuran layout yang tidak didukung di dalam baris sama-tinggi.\n- Pemuatan font ikon dan format teks kini punya jalur cadangan, dan pemeriksaan paritas format teks Indonesia/English berjalan di CI.\n\nIkon Font Awesome dan teks ringkas dari v1.3.0 tetap ada. Pasang menimpa versi sebelumnya tanpa uninstall; data dan snapshot tetap.\n\n## Fixes\n\n- Fixed the startup crash in v1.3.0. The Font Awesome icon and choice-chip components no longer use a layout measurement that is unsupported inside equal-height rows.\n- Icon-font loading and text formatting now have fallbacks, and Indonesian/English text-format parity is checked in CI.\n\nThe Font Awesome icons and shorter copy from v1.3.0 remain. Install over the previous version without uninstalling; data and snapshots are kept.",
+      "changelog": "## Bahasa Indonesia\n\nOpt Mobileku v1.3.2 adalah rilis perbaikan dari audit menyeluruh v1.3.1.\n\n### Diperbaiki\n- Crash saat membuka Log Eksekusi bila perintah yang sama tercatat dua kali dalam satu menit.\n- Tab Aplikasi, Rahasia, dan Terminal tetap bisa dipakai di landscape dan saat keyboard tampil: daftar, konsol, dan kolom input tidak lagi terdesak keluar layar.\n- Redaksi log diperluas: kunci majemuk seperti access_token, pasangan JSON, cookie di tengah baris, kredensial curl, header Authorization, JWT, dan kunci hex kini tersamar, dengan tes untuk tiap bentuk.\n- Pratinjau impor cadangan merinci entri jurnal, profil, dan pembatasan per aplikasi; kartu jurnal menampilkan kind dan target, dan Urungkan aksi destruktif meminta konfirmasi yang menyebut targetnya.\n- Detail aplikasi tidak lagi tertimpa hasil aplikasi lain dan tidak macet di status memuat.\n- Tombol Berhenti Terminal kini membatalkan perintah yang masih antre, dan aksi tab Rahasia tidak hilang saat pindah tab.\n- Tile preset tidak lagi macet permanen; preset terakhir dibersihkan sesudah Pulihkan Semua; pengingat restart dipertahankan bila terapkan ulang gagal.\n- Nilai asal yang sah (timeout layar maksimum, skala animasi 10, refresh rate 0) tidak lagi ditolak saat pulihkan; optimasi ART dan status preset tidak lagi mengaku sukses tanpa bukti.\n- Teks Indonesia/Inggris dirapikan, label navbar tidak terpotong pada font besar, dan label chip boleh dua baris.\n- CI kini menegaskan package, versi, ketiadaan izin INTERNET, dan sidik jari penanda tangan sebelum artefak diterbitkan.\n\n### Catatan\n- versionCode 25, ditandatangani keystore yang sama seperti rilis sebelumnya, tanpa izin INTERNET.\n- SHA-256 APK: a3491fabad8f58a5f44211bd1badea7652422ed472bd4a1369f2fedbac0c165c\n\n## English\n\nOpt Mobileku v1.3.2 is a fix release from a full audit of v1.3.1.\n\n### Fixed\n- Crash when opening the Execution Log if the same command was recorded twice within one minute.\n- The Apps, Hidden, and Terminal tabs stay usable in landscape and with the keyboard open: lists, console, and input are no longer pushed off screen.\n- Log redaction expanded: compound keys such as access_token, JSON pairs, mid-line cookies, curl credentials, Authorization headers, JWTs, and hex keys are now masked, with tests for each form.\n- Backup import preview details journal entries, profiles, and per-app restrictions; journal cards show kind and target, and undoing a destructive action asks for confirmation naming its target.\n- App details are no longer overwritten by another app's result and no longer get stuck loading.\n- The Terminal Stop button now cancels a still-queued command, and Hidden tab actions no longer vanish when switching tabs.\n- The preset tile no longer gets permanently stuck; the last preset is cleared after Restore All; the restart reminder is kept if re-applying fails.\n- Legitimate original values (maximum screen timeout, animation scale 10, refresh rate 0) are no longer rejected on restore; ART optimization and preset status no longer claim success without evidence.\n- Indonesian/English copy cleaned up, navbar labels no longer clip at large font sizes, and chip labels may wrap to two lines.\n- CI now asserts package, version, absence of the INTERNET permission, and signer fingerprint before publishing the artifact.\n\n### Notes\n- versionCode 25, signed with the same keystore as previous releases, no INTERNET permission.\n- APK SHA-256: a3491fabad8f58a5f44211bd1badea7652422ed472bd4a1369f2fedbac0c165c",
       "package": "id.optmobileku",
       "repository": "qioceky/optmobileku",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.3.1",
-      "version": "1.3.1",
-      "versionName": "1.3.1",
-      "publishedAt": "2026-12-22T08:37:02Z",
-      "versionCode": "24",
+      "releaseTag": "v1.3.2",
+      "version": "1.3.2",
+      "versionName": "1.3.2",
+      "publishedAt": "2026-12-22T09:17:51Z",
+      "versionCode": "25",
       "banner": "https://raw.githubusercontent.com/qioceky/optmobileku/3994ee9820d9bf97358a4f549f66215884f496b8/docs/assets/banner-dark.png",
-      "releaseUrl": "https://github.com/qioceky/optmobileku/releases/tag/v1.3.1",
+      "releaseUrl": "https://github.com/qioceky/optmobileku/releases/tag/v1.3.2",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 2,
       "apk": {
-        "name": "optmobileku-v1.3.1.apk",
-        "size": 8132105,
-        "download": "https://github.com/qioceky/optmobileku/releases/download/v1.3.1/optmobileku-v1.3.1.apk",
+        "name": "optmobileku-v1.3.2.apk",
+        "size": 8164881,
+        "download": "https://github.com/qioceky/optmobileku/releases/download/v1.3.2/optmobileku-v1.3.2.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.POST_NOTIFICATIONS"
@@ -84038,7 +84038,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 0,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "a34a3196f98848af36a5ec8a217e5e69189fade495a21084c21aaea84267764d"
