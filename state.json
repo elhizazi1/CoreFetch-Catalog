@@ -64764,8 +64764,8 @@
         {
           "name": "DroidBridge",
           "shortDescription": "An MCP server that runs on your Android phone, so Claude, Gemini, ChatGPT and other agents can use it.",
-          "longDescription": "An MCP server that runs on your Android phone, so Claude, Gemini, ChatGPT and other agents can use it.\n\nNo PC, no ADB. Free and open source.\n\nInstall · Connect an agent · Automations · Tools · Security and privacy\n\nGemini on the phone, at original speed, with some of the waiting cut out.\n\nOnce connected, tell your agent what you want in plain words:\n\nYou need Android 13 to 17. Pick an edition:\n\nBoth editions can be installed on the same phone without getting in each other's way.\n\nThe **Execution & access** page in the app lists what is still missing and opens the right settings page for each item.\n\nOpen **Agent connection** in the app and choose by the agent you use:\n\nFirst give the phone a public address, in one of three ways:\n\n1. Open **Remote connection** and choose **Built-in Tailscale · Public Funnel**. If the agent is in the same Tailscale network as the phone, choose **Tailnet only**.\n\n2. Tap **Save and start Tailscale** and sign in. If you are asked to enable Funnel, follow the link.",
-          "changelog": "**DroidBridge 0.8.5, the App for phones without root.** Install `droidbridge-0.8.5-arm64-v8a.apk` on ARM64 phones, or `droidbridge-0.8.5-x86_64.apk` on x86_64 devices/emulators. For the root edition, see [`magisk-v0.8.5`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.8.5).\n\n**卓爱桥 0.8.5，面向未 Root 手机的 App。** 主流手机安装 `droidbridge-0.8.5-arm64-v8a.apk`，x86_64 设备或模拟器安装 `droidbridge-0.8.5-x86_64.apk`。Root 版请见 [`magisk-v0.8.5`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.8.5)。\n\n### English\n- While an agent works on the main screen, a small window shows its name with an End button. A notification takes its place when the window cannot be shown.\n- Home tells \"on, waiting for an agent\" apart from \"connected\"; tasks show which agent asked and for what.\n- The approval page says what the agent will be able to do, and missing permissions say what they are for.\n- You can name the phone in Tailscale, and a failed authorization now gives its reason.\n- Root edition: after this version, module updates no longer need a reboot.\n\n### 中文\n- 智能体操作主屏时，屏幕上显示小悬浮窗，标明智能体名称并可“终止对话”；悬浮窗无法显示时改为通知。\n- 首页区分“已开启，等待智能体”与“已连接”；任务记录显示由哪个智能体发起及操作对象。\n- 授权页说明智能体可使用的权限范围；未授予的权限注明用途。\n- 可自定义手机在 Tailscale 中的名称；授权失败时显示具体原因。\n- Root 版：此版本之后，更新模块无需重启。",
+          "longDescription": "An MCP server that runs on your Android phone, so Claude, Gemini, ChatGPT and other agents can use it.\n\nNo PC, no ADB. Free and open source.\n\nInstall · Connect an agent · Automations · Tools · Security and privacy\n\nGemini on the phone, at original speed, with some of the waiting cut out.\n\nOnce connected, tell your agent what you want in plain words:\n\nYou need Android 13 to 17. Pick an edition:\n\nBoth editions can be installed on the same phone without getting in each other's way.\n\n1. **Choose a connection.** Open DroidBridge, tap **Start setup** and choose by the agent you use; see [Connect an agent](#connect-an-agent).\n\n2. **Turn on permissions.** Each item has a button that opens the right settings page. All of them are optional: an agent can do what you turn on. For the second screen, install and start Shizuku first, then allow it here.\n\n3. **Connect the agent.** Follow the steps on the page. A remote connection also asks for the 6-digit pairing code from the phone.\n\n4. **Say something.** Ask the agent \"How is my phone doing?\" If it can tell you, you are set.\n\nThe root edition needs neither of the first two steps: open **DroidBridge Root** and start at **Agent connection**.",
+          "changelog": "**DroidBridge 0.9.0, the App for phones without root.** Install `droidbridge-0.9.0-arm64-v8a.apk` on ARM64 phones, or `droidbridge-0.9.0-x86_64.apk` on x86_64 devices/emulators. For the root edition, see [`magisk-v0.9.0`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.0).\n\n**卓爱桥 0.9.0，面向未 Root 手机的 App。** 主流手机安装 `droidbridge-0.9.0-arm64-v8a.apk`，x86_64 设备或模拟器安装 `droidbridge-0.9.0-x86_64.apk`。Root 版请见 [`magisk-v0.9.0`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.0)。\n\n### English\n- Agents can reply to a notification; the root edition can also press its buttons.\n- An automation can start when an app shows a notification.\n- Settings > Activity lists the last 500 things agents did on this phone.\n- An agent reads a long list in one call instead of scrolling page by page.\n- Press volume down three times quickly to stop an agent on the main screen. This and the on-screen stop button each have a switch in Settings.\n- Back, Home, Recents and the D-pad work without Shizuku once accessibility is on.\n- A new look: Home shows every state in one card, and changing pages is much smoother.\n- The App is available in Japanese, based on a translation by yuan-dev39.\n- Fix: connections recover after the phone loses or changes its network; an outdated certificate library is replaced.\n\n### 中文\n- 智能体可以回复通知；Root 版还可以点击通知上的按钮。\n- 自动化可在应用弹出通知时运行。\n- 设置 > 操作记录：查看智能体最近 500 次操作。\n- 智能体一次调用即可读完长列表，无需逐页滚动。\n- 快速连按三次音量减键，可停止操作主屏幕的智能体；此功能与画面停止按钮可在设置中分别开关。\n- 开启无障碍后，返回、主页、最近任务和方向键无需 Shizuku。\n- 新界面：首页用一张卡片显示全部状态，切换页面更流畅。\n- 新增日语界面，基于 yuan-dev39 的翻译。\n- 修复：断网或切换网络后，连接自动恢复；更新存在漏洞的证书库。",
           "icon": "https://raw.githubusercontent.com/zephyr7030/DroidBridge/655ac6759f822932dcecc4786235d180831bf5a3/.github/assets/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -64800,18 +64800,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "apk-v0.8.5",
-          "version": "apk-v0.8.5",
-          "versionName": "0.8.5",
-          "versionCode": "8005",
-          "releaseUrl": "https://github.com/zephyr7030/DroidBridge/releases/tag/apk-v0.8.5",
-          "publishedAt": "2026-12-22T07:14:28Z",
+          "releaseTag": "apk-v0.9.0",
+          "version": "apk-v0.9.0",
+          "versionName": "0.9.0",
+          "versionCode": "9000",
+          "releaseUrl": "https://github.com/zephyr7030/DroidBridge/releases/tag/apk-v0.9.0",
+          "publishedAt": "2026-12-22T17:02:03Z",
           "apk": {
-            "name": "droidbridge-0.8.5-arm64-v8a.apk",
-            "id": 920156774,
-            "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.8.5/droidbridge-0.8.5-arm64-v8a.apk",
-            "size": 42310913,
-            "sha256": "16fd2a81982c6e80ef0a22e3392c296dfaf843d87782bfaf0c0a5685d03c6ddb",
+            "name": "droidbridge-0.9.0-arm64-v8a.apk",
+            "id": 922818226,
+            "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.0/droidbridge-0.9.0-arm64-v8a.apk",
+            "size": 42552914,
+            "sha256": "d89204d7d4bf48ce8e209f7f68c43f6c58a892fda86cf59fea6f223d3fb2dcd0",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f4220a0f1672a43ec8dab46102ba9c9600116f2ef1bb94033b1f64dee8126e68"
@@ -64862,17 +64862,17 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 37,
-            "downloadCount": 3
+            "downloadCount": 1
           },
           "variants": [
             {
-              "name": "droidbridge-0.8.5-x86_64.apk",
-              "id": 920156751,
-              "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.8.5/droidbridge-0.8.5-x86_64.apk",
-              "size": 43543794,
-              "sha256": "50a1b3ea06a1f7cdaeb5b3b99001efe93d0fe9ef40f6b9bc661cf519bc9ca5e8",
-              "versionCode": "8005",
-              "versionName": "0.8.5",
+              "name": "droidbridge-0.9.0-x86_64.apk",
+              "id": 922818221,
+              "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.0/droidbridge-0.9.0-x86_64.apk",
+              "size": 43814467,
+              "sha256": "5be7428f080b288290ee360890104bf8ab122e3b4b455aef5206367e4e29da0a",
+              "versionCode": "9000",
+              "versionName": "0.9.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f4220a0f1672a43ec8dab46102ba9c9600116f2ef1bb94033b1f64dee8126e68"
@@ -516418,7 +516418,7 @@
           "name": "A11yMCP",
           "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`*",
           "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
-          "changelog": "## A11yMCP v2026.12.22-25\n\n### 주요 변경사항\nv2026.12.22-25\n- 안드로이드 13 가상 디스플레이 접근성 노드 복구 (PUBLIC 플래그 유지 및 PUBLIC 디스플레이 setShouldShowWithInsecureKeyguard 예외 호출 생략)\n- 안드로이드 17 및 재부팅 직후 가상 디스플레이 생성 실패 방지 (오버레이 불가·예외·서피스 타임아웃 시 headless 폴백 및 Shizuku 선행 바인딩/대기 보강)\n- 가상 디스플레이 실패 원인 진단 강화 (vd_error_detail 응답 필드 및 A11yMCP-VD logcat 출력, launch_failed_on_vd 분리)\n\n### 커밋 내역 (v2026.12.22-24..v2026.12.22-25)\n- Restore PUBLIC virtual display flag for A11y visibility and add headless fallback with VD diagnostics (`3df87e0`)",
+          "changelog": "## A11yMCP v2026.12.23-03\n\n### 주요 변경사항\n- 제어/상태 → 디스플레이 카드에 '화면 리스 (동시 접근 잠금)' 잠금/허용 토글 추가 (허용 시 루틴 실행 중 AI의 실시간 화면·상태 조회 가능)\n\n### 커밋 내역 (v2026.12.23-02..v2026.12.23-03)\n- Bump VERSION to 2026.12.23-03 (`61db012`)\n- Add Screen Lease (lock/allow) toggle to Display settings for live AI inspection during routines (`cb23cd9`)",
           "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
           "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
           "declaredRequiresShizuku": null,
@@ -516456,18 +516456,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2026.12.22-25",
-          "version": "2026.12.22-25",
-          "versionName": "2026.12.22-25",
-          "versionCode": "733",
-          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.22-25",
-          "publishedAt": "2026-12-22T14:25:27Z",
+          "releaseTag": "v2026.12.23-03",
+          "version": "2026.12.23-03",
+          "versionName": "2026.12.23-03",
+          "versionCode": "741",
+          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.23-03",
+          "publishedAt": "2026-12-22T16:32:05Z",
           "apk": {
             "name": "a11ymcp-full.apk",
-            "id": 922057862,
-            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.22-25/a11ymcp-full.apk",
-            "size": 19935404,
-            "sha256": "d898beb39ebc97a26f879757d8bddafa2cc8cdaf544b7c37b735a831099b4473",
+            "id": 922677656,
+            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.23-03/a11ymcp-full.apk",
+            "size": 19939500,
+            "sha256": "629207e9533223aa52cc3bbdb2db3e264163248f12ed500dd1f782c6b2f4e807",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -516605,7 +516605,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 0
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -559098,7 +559098,7 @@
           "name": "NextTools",
           "shortDescription": "Privacidad 100 % local, visor PDF, claves, escáner QR y diagnóstico Android.",
           "longDescription": "NextTools es una caja de herramientas todo en uno para Android pensada para cuidar tu privacidad, diagnosticar tu teléfono y resolver tareas diarias sin anuncios, sin cuentas y funcionando 100 % sin Internet por defecto.\n\n¿Qué incluye NextTools?\n\n• Mi Equipo y Salud: estado real de batería, temperatura, memoria, procesador, pruebas rápidas de pantalla/audio/táctil y ficha completa de hardware (pantalla, cámaras, códecs, GPU y almacenamiento).\n• Escudo de Privacidad APK: revisa qué permisos y rastreadores tienen tus aplicaciones instaladas sin subir archivos a ningún servidor.\n• Limpieza y Modo Juegos: calcula el espacio y caché real por aplicación, detecta archivos duplicados en carpetas que tú elijas y reduce distracciones mientras juegas.\n• Claves y Mensajes Privados: crea contraseñas seguras, frases fáciles o PIN con auto-borrado del portapapeles en 45 segundos, y protege o abre mensajes con doble candado y segunda llave opcional.\n• Privacidad de Fotos (EXIF) y Caja PDF Local: elimina ubicación GPS, modelo de cámara, fecha y metadatos ocultos antes de compartir tus fotos o documentos PDF, con visor integrado sin publicidad.\n• Escáner y Generador QR/Barras: lectura rápida sin conexión con alertas ante enlaces sospechosos y generación de códigos QR nítidos en tu teléfono.\n• Sensores y GPS: brújula, nivel de burbuja, sonómetro en RAM (sin grabar voz), detector de metales, luxómetro, barómetro y linterna LED con modo SOS.\n• Internet y Cortafuegos Local: revisa canales Wi-Fi saturados, calidad de señal móvil, dispositivos cercanos en tu red local / Bluetooth BLE y bloquea Internet por aplicación mediante VPN 100 % local (sin servidores externos).\n\nPrivacidad por diseño:\n- Sin anuncios, sin analíticas y sin cuentas obligatorias.\n- Tu historial se guarda únicamente en tu dispositivo.\n- Al exportar o compartir reportes se ocultan por defecto GPS, Wi-Fi, IP y MAC.\n- Opcionalmente soporta Shizuku (Nivel 2) para acciones avanzadas sin Root y edición Power Root (Nivel 3) compilada aparte.\n\nSoftware libre bajo licencia GNU GPL v3.0.",
-          "changelog": "## NextTools v3.1.2 (Compilación 42 · Endurecimiento de Seguridad y QA)\n\n### Novedades y mejoras principales\n- **Escritura verificada SAF (SafVerifiedDocumentWriter):** guardado atómico y verificado en PDFs, fotos comprimidas, fotos sin EXIF y reportes exportados.\n- **Blindaje de seguridad y concurrencia:**\n  - shouldClearClipboardOnTimer para limpieza confiable de portapapeles en Android 10–17.\n  - Subcarpetas aisladas job_<nanoTime> bajo \u0007pk_stage/ para evitar colisiones entre inspecciones e instalaciones de APK simultáneas.\n  - Endurecimiento de UadSafetyCatalog, SystemGovernanceRepository, LocalFirewallVpnService, QrUrlReputationSupport y IncomingShareIntentResolver.\n  - Reglas actualizadas en \backup_rules.xml y data_extraction_rules.xml.\n- **Validación en PC:** \u000berifyQuickLocal (",
+          "changelog": "## NextTools v3.1.3 (Compilación 43 · Edición Completa con Root Opcional por Defecto)\n\n### Novedades y mejoras principales\n- **Edición completa con soporte Root opcional habilitado por defecto (\u001bnablePowerRoot):**\n  - El APK oficial de GitHub ya incluye el motor Root opcional (RootPowerBackend + PowerRootGuard), manteniendo la edición Estándar aislada para Play Store / F-Droid (-PplayStoreStrict=true o -PenablePowerRoot=false).\n- **Claridad de interfaz y privilegios:**\n  - Mejoras de redacción en PrivilegeStatusIndicator, HardwarePrivilegeCards, HardwareRootControlCard, WhatsNewChangelogCatalog y WhatsNewHistoricalEntries.\n  - Nueva guía de usuario: [docs/GUIA_HERRAMIENTAS_PERMISOS_Y_ROOT.md](https://github.com/sthanfv/NextTools/blob/main/docs/GUIA_HERRAMIENTAS_PERMISOS_Y_ROOT.md).\n- **Validación en PC:** \u000berifyQuickLocal (",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -559140,18 +559140,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjAEAABXRUJQVlA4ICQEAACwFgCdASqAAIAAPj0cikOiIaEWTMwcIAPEsYN8cwPwIeTzPqPw5eh/I3qiT0+AB7Pf8/u6twxvTnoAdMF+0GCAewjfJ/Gax1IJPpiZysqLrq/sAJDq2g23LHWILItfQ55oPcRTKjD14pdCkjvTnygVmqsvnOzavStG8kdyIQkX5G6uoVI4apV1cmLYjzs2qwEMrtYCyDhSAx+KNEco2JtpcOE6mJeKqbBERFbjgfpRPK0O8x5MaL9eYLbhh8MwAP76XchBT522jNnY/5SrfTfsDi25AKHKqW9WA9cV4hmWIQm1zqWfACziRdLziczd8UuB6tNIgud2L5U0taaM6oScUWPZUmbd8XJnECjptDCL8TCQOxoC6b4caGJGD1aC5OWIuCmniix7V/h8MT/bxn4NXfeBhrxh5j/8Rn+FPaofUlc+EaDe22BlSaWVUOtZL9pHJf/v+paJYsLOs0uRPv6sZA0zraxyuOJUxRsWukaqaaqIfGtoGWw2Gt3SWJ1Z16aEV/hOysDt0K79xtWk8uvi7BvcjR+WLq8KXdev/2CfDKb//yNG/f/5r2/+f/+2Ex7AVcZbKiaiP0bcGp7JA86tCodDz3AJvnHDe8tMp9m5s0cbS6ZrK3wtsA9Ny9tD4N091XAQHTbCf5GM9Pv/8yg/u5v+YAR//Xv0dfS5fPpNDs37m78xn/ByZ/AFZ1VM9bO1nrMcwU6a9P24TNZYw9G0T5mcvL96sd8ncQGohvlNbFviD2sM8+o+/u16yxws9N1fiTyXXkwlOMGesVpLI77Ftmr7ph+Gb2s/75Mvpc3Lh/yr/6HJimd6n+/nt/+3/P/S6vxzvsjnOCdOnuNqyd3O5Xr+m3+8icvf/jEY4e7XynP7R/uPN2hmsQTJC360H2G3K/slr7wF6eD4JG3lJDdzP474Px0LUcazV/z7qMmGFYnKnkAYt4Bl71n96AICJB9Kj96Jvtd72YHUbawzssY8in4rnJzMuOs0no8wMl/sHo0kEaNxBAaYK1W1x2az6mG72bWOwEiwQelD0tTelZK8VrFzs86CPizf0abPThxarMusVz/WGvo9lks6oveV1RytWX4O3AcVU/ZxX31G9yz8tJNE8f14VkJAxwAhU8Kz0RQCLlF7Y51kh6kJQfR+WFQ6kYiBioUDDypioTc3g4dDid9SJfvTyXONaiiExediTXWayrBpbpBabaw2e4oTBeOf3XEf+D5oWf9zkeC1+owRJZ+0q4lgSuF5aCdemmtoaiuZeHKbL/jrGUDFF+v67bD7DbKkB+l0Jf4BaLdZzhlUc0y81P6ieZnC7SDTr+hOsT6oqxk1RZc1SWz/JJrQT0woQk+2Htlm/3ItM8JhOO8bpuUF69lqQB4lqA1HeltqV0LFtoC4IzXlHcCfu1EqR75+OAAA",
-          "releaseTag": "v3.1.2",
-          "version": "3.1.2",
-          "versionName": "3.1.2",
-          "versionCode": "42",
-          "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v3.1.2",
-          "publishedAt": "2026-12-22T15:35:14Z",
+          "releaseTag": "v3.1.3",
+          "version": "3.1.3",
+          "versionName": "3.1.3",
+          "versionCode": "43",
+          "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v3.1.3",
+          "publishedAt": "2026-12-22T17:00:25Z",
           "apk": {
             "name": "NextTools-R8-instalable.apk",
-            "id": 922405114,
-            "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.2/NextTools-R8-instalable.apk",
-            "size": 3120719,
-            "sha256": "6c769593fc68002d1ec546fc9e1a720b102bec5ed2b9e35c8c0224f64cf3866f",
+            "id": 922812922,
+            "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.3/NextTools-R8-instalable.apk",
+            "size": 3137251,
+            "sha256": "45db8eed7e11cfce5a2c65de9161331bc017ac8f39c22eb87ab0d900d21a3745",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55"
@@ -559237,17 +559237,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 2
+            "downloadCount": 1
           },
           "variants": [
             {
-              "name": "NextTools-v3.1.2-R8-instalable.apk",
-              "id": 922405113,
-              "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.2/NextTools-v3.1.2-R8-instalable.apk",
-              "size": 3120719,
-              "sha256": "6c769593fc68002d1ec546fc9e1a720b102bec5ed2b9e35c8c0224f64cf3866f",
-              "versionCode": "42",
-              "versionName": "3.1.2",
+              "name": "NextTools-v3.1.3-R8-instalable.apk",
+              "id": 922812927,
+              "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.3/NextTools-v3.1.3-R8-instalable.apk",
+              "size": 3137251,
+              "sha256": "45db8eed7e11cfce5a2c65de9161331bc017ac8f39c22eb87ab0d900d21a3745",
+              "versionCode": "43",
+              "versionName": "3.1.3",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55"
@@ -559337,14 +559337,14 @@
             }
           ],
           "screenshots": [
-            "https://raw.githubusercontent.com/sthanfv/NextTools/59a66cf149fe32b7d784283566c272ab3adbd4df/fastlane/metadata/android/es-ES/images/phoneScreenshots/1.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/59a66cf149fe32b7d784283566c272ab3adbd4df/fastlane/metadata/android/es-ES/images/phoneScreenshots/2.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/59a66cf149fe32b7d784283566c272ab3adbd4df/fastlane/metadata/android/es-ES/images/phoneScreenshots/3.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/59a66cf149fe32b7d784283566c272ab3adbd4df/fastlane/metadata/android/es-ES/images/phoneScreenshots/4.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/59a66cf149fe32b7d784283566c272ab3adbd4df/fastlane/metadata/android/es-ES/images/phoneScreenshots/5.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/59a66cf149fe32b7d784283566c272ab3adbd4df/fastlane/metadata/android/es-ES/images/phoneScreenshots/6.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/59a66cf149fe32b7d784283566c272ab3adbd4df/fastlane/metadata/android/es-ES/images/phoneScreenshots/7.jpg",
-            "https://raw.githubusercontent.com/sthanfv/NextTools/59a66cf149fe32b7d784283566c272ab3adbd4df/fastlane/metadata/android/es-ES/images/phoneScreenshots/8.jpg"
+            "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/1.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/2.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/3.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/4.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/5.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/6.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/7.jpg",
+            "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/8.jpg"
           ],
           "publisherMetadataMatched": false
         }
@@ -584434,6 +584434,94 @@
         "updated": 1,
         "deferred_incomplete_scan": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2484,
+      "totalApps": 872,
+      "sourceTypes": {
+        "open_source": 336,
+        "source_available": 492,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 705,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 836,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 542,
+      "verifiedGitHubAPKs": 639,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T17:16:29.641987+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
