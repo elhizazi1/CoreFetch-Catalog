@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T02:16:27.104730+00:00",
+  "generatedAt": "2026-12-22T02:31:33.445003+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -45623,24 +45623,24 @@
       "name": "HelioLink",
       "shortDescription": "Eine schlanke Android-App für das **Amazfit Helio Strap** – ohne Zepp-Cloud, ohne Konto,",
       "longDescription": "Eine schlanke Android-App für das **Amazfit Helio Strap** – ohne Zepp-Cloud, ohne Konto,\n\nalle Daten bleiben auf dem Handy. Inspiriert von [Gadgetbridge](https://gadgetbridge.org),\n\naber ganz auf einen Strap ohne Display zugeschnitten.\n\nAndroid-Cloud-Sicherung ist ausgeschlossen, Sicherungen lassen sich mit Passwort verschlüsseln\n\n(PBKDF2 + AES-GCM, `core/BackupCrypto.kt`), die App lässt sich sperren. Die einzige Verbindung ins\n\nInternet ist die Update-Suche bei GitHub; sie lässt sich abschalten.\n\nHelioLink auch die HRV (Typ `0x49`, alle 1–2 Minuten, Tag und Nacht), SpO₂ im Schlaf (`0x26`), SDNN (`0x4E`,\n\n3–4 am Tag) und die nächtliche Atemaussetzer-Auswertung des Straps (`0x4A`, Zahl der Sauerstoff-Abfälle und\n\nBewertung; der Strap hebt nur etwa 6 Nächte auf).\n\nDas Protokollwissen stammt aus Gadgetbridge und der Strap-Protokollbeschreibung des Projekts Ridge.\n\nzeigt „Heute“ noch den Vortag, bis du aufgewacht bist (ein paar wache Minuten nach der Nacht, spätestens bis\n\n12 Uhr) – so steht dort nicht plötzlich überall 0. Abgerufene Daten bleiben auf dem Strap; „Verlauf neu laden“",
-      "changelog": "Neu in 1.0.54:\n\n- Wecker: „Mehrere Wecker hintereinander“ ersetzt „Länger wecken“. Nach deinem Wecker klingelt jede Minute noch einer, höchstens 2, 5 oder 10 – als echte Wecker des Straps statt der Such-Vibration, die offenbar schon nach einer Minute aufhörte.\n- Schluss ist, sobald du das Handy entsperrst, HelioLink öffnest, ein paar Schritte gehst oder in der Benachrichtigung auf „Aus“ tippst. Der schon wartende Wecker wird dann vom Strap gelöscht.\n- Auch Antippen am Strap soll alle beenden. Das muss die App erst lernen: Unter Wecker auf „Testen“ tippen, den ersten ausklingen lassen und beim zweiten den Strap antippen. Dann darf kein dritter kommen.\n- Dafür muss einer der 10 Weckerplätze frei sein. Ist das Handy nicht verbunden, weckt wie bisher nur dein eigener Wecker.\n- Wecker: Warst du schon vor dem Wecker auf den Beinen, zum Beispiel weil Smart Wake dich früher geweckt hat, kommen keine weiteren Wecker hinterher.\n- Neu: „Was wirkt bei mir“. Eine Seite zeigt für jeden Eintrag – Gekifft, Nikotin, Koffein, Alkohol, Sport … –, was an diesen Tagen und in den Nächten danach klar anders ist: Schlaf, HRV, Puls und Stress. Zu finden auf „Heute“ unter „Schnell eintragen“ und im Tab „Körper“.\n- Eintragen ohne die App zu öffnen: Die Dauer-Benachrichtigung hat jetzt einen Knopf „Nikotin“, mit „Rückgängig“ für 15 Sekunden. Dasselbe gibt es als Kachel für die Schnelleinstellungen. Welche Einträge das sind, stellst du unter Einstellungen → Benachrichtigungen ein.\n- HelioLink meldet sich, wenn vom Strap nichts mehr ankommt: nach 3 Stunden, abends schon nach einer, mit dem vermuteten Grund.",
+      "changelog": "Neu in 1.0.55:\n\n- Wecker-Test repariert: Er brach ab, sobald das Handy entsperrt oder die App wieder geöffnet wurde, und zeigte nicht, dass er bis zur nächsten vollen Minute wartet. Jetzt zählt er herunter, der Bildschirm bleibt an, und nur „Stoppen“ beendet ihn.\n- Danach fragt HelioLink, ob der Strap vibriert hat. Bis du „Ja“ sagst, weckt morgens nach deinem Wecker die Such-Vibration: jede Minute 40 Sekunden, bis du auf bist.\n- Nimmt der Strap einen der zusätzlichen Wecker nicht an, probiert die App einen anderen Platz und danach die Such-Vibration. Es muss dafür kein Weckerplatz mehr frei sein.",
       "package": "de.waschbeken.heliolink",
       "repository": "Waschbeken/Waschbeken1",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "app-v1.0.54",
-      "version": "app-v1.0.54",
-      "versionName": "1.0.54",
-      "publishedAt": "2026-12-21T23:23:46Z",
-      "versionCode": "1000054",
-      "releaseUrl": "https://github.com/Waschbeken/Waschbeken1/releases/tag/app-v1.0.54",
+      "releaseTag": "app-v1.0.55",
+      "version": "app-v1.0.55",
+      "versionName": "1.0.55",
+      "publishedAt": "2026-12-22T02:23:52Z",
+      "versionCode": "1000055",
+      "releaseUrl": "https://github.com/Waschbeken/Waschbeken1/releases/tag/app-v1.0.55",
       "embeddedIcon": "data:image/webp;base64,UklGRqQIAABXRUJQVlA4IJgIAAAQLACdASqAAIAAPj0ajEOiIaGVidVsIAPEsQBhWi/Ig+y/ID2lbR/hPw969PI6R72Y/rPuZ+GvrL/Pn+q9wX9OP9l/Tf7F2kvMj+uf7Se+d6OP+J6gH+S/lfo5ezT6AHlmftB8IX+B/6367ez1/87stmRwC/2k/OcMO1t/l98Wuw40Pkr12GOv0JP+nzGfSXsF/rX/0Ou/6IH6qnzIML5d4+fRaHDiZCV+rEVbybhBcbOMXdrGQm1zxinXabRpaD8XVZk2iDk+Y/6oHrzYNq7wSREYTGFqJbt/4zmfwiQLEhxM9Bbpd1TunevNVrZnCG5A/upSDV+6mo9QD94/ilYjPZlcBGenOKsC/1n//ajJHz1tn00jc+F6uwUZnI9A/eTkXAoULZWDTr6wzN4uHOoWpTO068tP+eObtaBl0p32bRLBrQPm1/faMGs0/GTbKcm+fnNWu6bV1Xh+I+3UEiKnqIDU7Ssm5xkAAP788LH/5le4BHiep9XeXjKw8ZxM/ZQA7/N62aY+DruHN7YSyvujfG3oJ7/uNSFPLPKjtynUEdoYyOlIyNidpBr2qWqnlad7siUq/z/dciD7Is9wDm8Hw4Exf2WtOmBnrezEg7FqSAanRwaRX2jKGwdZZJJq0n0+7JC/EW/oaN+h8dxI4Hk8o7aK9nD/+u+laW/JHxftklfcEE6/71sk268OFxkQHGTxpQcElLLios7bbtD1cXbacksHXmAwacVSKDOjLJwRy0tW8/1wafloSvpKDuBltdO2TJheiuiBup+fHbf+oTGSrF9+qpef/EOAqk99LJHlOvRbYznVzx3SkU+eV1/BuVxbKj3peXHsYZJPF0RP3a35HtSTNiBrYtupz7bNjFs5PKDefzbRx7eiZdJ64mSfuPTisto97FTgmPfAV4Y77ZrJ055my73n/Ohbbj3s8h5e+X78+TZERJoDUO+As88k/+KMkQO1Pqkyn/iIXAfT835ilKQqxgaNG1fJiz8pJf4eGN23FjDzlJkYxNWtZkMThpUuNO4mBBxRHjelxtRyvOMp73zebcN768LdgvOWPyNbNujxosBucfdXfe7tnhYwubTF8IJR36zDJR5n3wZs1oATleLQgJrTPUUjz1lE+G02FlrExcQIGVb7iFWIF3eRPiwBU+mNHkG3OFBMQNArPdPhkbo5LOUmJtVKSmMRJKUdRn/xbbH/2N9eKZy3/EFbKaw5io+/n1IIEcg7zUbmkeWvs4U2s5yT1swqmU7m1K1Dj3gF8YPQwz/x2/4Ne+ZOo5rPg4yplqkyKxo43e6USRDgxAJZekSyb/TAeHeLwoCj+cGsYFn42bFVFYHGoal6EoYC4rgtExGvKRSOOP+8s3cb96CYmC4jbxZ8Wyeez33MHYdcxB30wTXBCMgN9+oWSiCX7wljEvSTuOkZNs5nQvZxXmxvsNj5UzQI8t6h7OWZCJ2I8JUxmOGJ9/IhSGXc1jaiX/UwCPgt87tUX6woL7Qm5isQyvk7tmaTKJMGijwyzCVfr3+N82K0af+EBiexT8XP5otefF0/n6HsNQfaBqwdir/Uhs8s3lw4bm+r2cBstz/7Gy8BkFxf8v8unl/j2t/q//GsxIEDPq9fjfrjScSSYUE/0LWkoulhgX2afArhXg4K0n5Lc6as0n0AAstIszfYQ4/+OyFMUMAsZHOo0Rj/LfkuzBg6btppc7baVXdI4Qu8LQLCUfNTKvqS+RrpQubRfERe2eXqIlJubmf1oQVmh4A9vYIApDuuTZtkFse4yoG0u1vkNp9WOL69lzxagEMRlO9LDtBZ/Fa/WUBI502yobFOlRFu51Cv1eN38fuFH/M26S+/uaka1UnDTfDLGVK+grdCc9AOMjtQLYd/3AVYFWsrni8/hKJCED+Y7615AoPnxVCjYnsyHrNOZIvucvzYOrG3WTIpiM2PjkwqHOzxTFEbGd7ZAtfZXppNlPbYNjB+Q2tES+Scd4dlEUa7R6w+nklkZw7nIx6a5mwWv57yC+Y+amtFSpu6mxFhTTMNl6TS/QoPXUhDgiZW0fnFQSnAM0hijB7tiKovmlTVPhuupuns0/klKK6zoejo/JcA/jNJ3YWDjJbDYVp5Er/8Meg4aYHspn6hhOKJcBEbJJZ0IqbPRIc+kTcSKjujSbHKY7B6SY3WBhpav5h7TepwMwSIt606qk4VGPkxwanJtrjo8OEKV4OBGQUDQZKOVbvVMhknt6NSnvaJVvt5mNLCgyV0gMfHFPW2c8/MwXuiKlQHeB/XNT8AnOmBq3Nnv1z81vEfqXC34ADhDdhw17TnDZz+c6XNhYR0ismatWMO8sXfLIq3ttg5xbMspam1KIrL/Tov99TzstyiD1OLoE6QDfxg8xHgsfacZJ+ql4iePSXoSLut+LMg5GwB5Rwab2VyuIFf7ByMP5VRueHbp+5sRXzDaVX+vbrLpBLYoS4vXbMlqaHt/lfaHX75BV6jNQ6yyILYWz8ERbhpOQwz4aPftGtL/EwDuEq4leKp501dZjAk+CvGVdRcXBaMcnkdUfXKVFlXv69dL2Dko1dHiTlPhbwX8v2rgB4uywL7RP0+7j3gs533iy+qXHqMJGcvFz6ujo5W3hYR1ot4gBw0nJamxxgdBAt2wggTTioBunktnwPtIgXcoHChFgq/l4HlGuB3LNx16UUM3TGF72dA0FDrgRP4qxB4dN81r8cPES+G+AHv+oZAogc7rc2bW81Iyw+8WKGp6TCZ36mVBx8gk2qs020pDjrFrJwwPRS0rOiTLHzWBcARboPpHSY24sNBD/7Hf6s9j6Qq8+HwmdN9zxu9zDsMbWKO7U3HMme8a4tMHTgqq1du+7W4rMWwJfVL3/yQsEEvnEYdUP7oSly1qMfiwUKX9IIVS3KIRisQqESa8JVJ8GZsOwPiMdtmwl7rZwg+8OK62nskAAAA",
       "githubStars": 0,
       "apk": {
-        "name": "heliolink-1.0.54.apk",
-        "size": 2029357,
-        "download": "https://github.com/Waschbeken/Waschbeken1/releases/download/app-v1.0.54/heliolink-1.0.54.apk",
+        "name": "heliolink-1.0.55.apk",
+        "size": 2029545,
+        "download": "https://github.com/Waschbeken/Waschbeken1/releases/download/app-v1.0.55/heliolink-1.0.55.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -72583,26 +72583,26 @@
       "name": "A11yMCP",
       "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`*",
       "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, 송금·이체 차단(`RiskGuard`), 한국 금융·인증 앱 26종 차단 프리셋을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
-      "changelog": "## A11yMCP v2026.12.22-17\n\n### 주요 변경사항\n- TsnetBridge/tsnet_jni: 셀룰러 환경에서 동일 시스템 DNS 중복 갱신 및 로그 스팸 제거\n- build_apk.sh/release.yml: versionCode 계산식(+200)을 build_apk.sh로 통일하고 중복 가산 제거\n- AGENTS.md: versionCode 통일 규칙, 얕은 클론 금지 및 git pull --rebase 주의사항 기록\n\n### 커밋 내역 (v2026.12.22-16..v2026.12.22-17)\n- Bump VERSION to 2026.12.22-17 (`185e6a9`)\n- Document versionCode shallow clone and rebase caveats in AGENTS.md (`33f52b6`)\n- Unify versionCode offset (+200) in build_apk.sh and release.yml (`6477376`)\n- Skip duplicate system DNS updates in TsnetBridge and tsnet_jni (`8f1ecad`)",
+      "changelog": "## A11yMCP v2026.12.22-18\n\n### 주요 변경사항\n실단계 MCP 진행률 스트리밍(a11y_batch · 스크립트 내부 호출) 추가\n- a11y_batch: executeBatch 각 스텝 실행 시 notifications/progress(progress, total, message) 실시간 발행\n- a11y_script_run / a11y_automation_run: 스크립트 내부 call()(/internal/script/call) 호출마다 notifications/progress 실시간 발행\n- docs/AI_GUIDE.md 및 docs/API.md에 MCP Streamable HTTP(2025-03-26) 및 Last-Event-ID SSE 재전송 규격 반영\n\n### 커밋 내역 (v2026.12.22-17..v2026.12.22-18)\n- Bump VERSION to 2026.12.22-18 (`ef3f979`)\n- Emit real-step MCP notifications/progress for a11y_batch and script internal calls (`3a9e3b6`)\n- Document MCP Streamable HTTP (2025-03-26) and Last-Event-ID SSE replay in AI_GUIDE.md and API.md (`ce44b3b`)\n- Document Funnel dual-ingress troubleshooting steps in AI_GUIDE.md (`1b656cf`)",
       "package": "com.djjproject.a11ymcp",
       "repository": "djjproject/a11ymcp",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.22-17",
-      "version": "2026.12.22-17",
-      "versionName": "2026.12.22-17",
-      "publishedAt": "2026-12-22T01:34:32Z",
-      "versionCode": "713",
+      "releaseTag": "v2026.12.22-18",
+      "version": "2026.12.22-18",
+      "versionName": "2026.12.22-18",
+      "publishedAt": "2026-12-22T02:15:32Z",
+      "versionCode": "717",
       "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/logo.svg",
       "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/728e253d80f8a11d2a47eac2b07ecc010b387053/docs/hero_banner.jpg",
-      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.22-17",
+      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.22-18",
       "embeddedIcon": "data:image/webp;base64,UklGRq4FAABXRUJQVlA4IKIFAAAwIQCdASqAAIAAPj0ci0QiIaEUiOWQIAPEoG+OeGwkiS/kB4g3o+4fj1+VXZx8q9/OngOp1JflPuZ+Ev909jn3Aepx0uPMB/J/7t+m3vB/4b9Rvej6AH9V/wHWfegb+yXppey9+5H7c2IT19PrmHJuq+ljANUe6sVubafDnJbkS2AZ//CI8lV1lZaSUIqgpqV9XpCQNXdiYDNnKU84msocGVD7MJItLF0/Gqa94LaG3ttsFX5my2PSrXeQaWSlmXsca3de5qspdHAq/0DomPQW5mh5PHTYLPF9Fgmc8CMWmTgH7vQQ39/C1Q/gcUG+PkA1e92A7CZ7WxfGBcr7jp2qealx+pkSxMcvlnmfF7DS9awAAP7t3FXrPH5vZ+b2fN7OcJ9u/C7qq79Dn5l00zrvKngrX7px7Wsu6v/G2WCWjGoi/jyx9QvhKdolNnUMVncgIXhVzKhAwHdZY/7mHZirJKJd3MRepncIkzuB3m1xh281/Aq9fiWMz77YF5Mi1Skid3lguPmG7dEYb9Hcfk/+HXOatWQYR+evZYgvCUWPOXqNnBMu8K6qaxIvBnCRiSqJthjw3JyqsLU7rudQmnkR5o0LsSmu+FIQ0NqnHwrJvlRI7CGJ24mUuxJSoYLT36QeVKLYyuqKDTPgjJ3R3S2lH1rU1R/smarjMFo5Vde6Z132TkxJyvYHcgzPur2fRsBqMQJBIh86JlW+i0kMiHmPKWa3ErTU84qnFGexNx9psitGGsBLASvlB7IkfzwqmmyCtQYVGZRO9pTGrHVkDCA6atCaFfpmeNiHIGJ+7z1x1Er4PfkrNB4atCyAWRmiaPKfpDIEGLfbBFU2E8vp+0Yha4JCp7TGfl/PCx2si7hRX4B6AAbE5ruOFeZL3Rv9BbjwEA9WUo617kp1WD9joN3K5F5vgZUF5Ave41wCLs710waqUSK9NyARUPSAwK720iK9fT93o5peqxULI4hwLk3Mfq34RXT2vODG+bEBZPhvRt+bI5XCTdLXHy0SD27Wz6E4GkFRqMmdsIo/5EUmqhwA5gGk7mCLXy3o2iMKOcsISkDmh1sW+8xdrSb2AwQwEOwjZaKFvZiR+qoPd4VL53+uyL+SwFEgZyr+Br/bAQcAnmCj7Fk3Cr4H5i5set2UFT5gDPw31B5FTQ6ouddOtzt6jRFXUqyxeBBXex/gzh9hYR+b0Ghv+8Y4rquqgCJotos4RkaiIqc9FvEwWL5VmP7doIaRQ7DPIX/XgNGWmDlS4RN/bdFtkcdJXuA9tTcVk7XU3ceJKUbqj8wViU/ZQh8uQEIfJrrQT1Jwrt3I9xDxVrJnvkJoX6DnwTB4eJxzix1LONCiSKn0HWDpjXCVazXQIXzycqViIUaF5oj9UmMbW+WvCpRXY4xxB9J+/DuDgGGpXd45FLYvdSM0ELDWfMfjlT4bUI+jxeb6OPO2c92lLoTl62WbKqB1mgAMkq6ojES9g5FCxrP5iPNRqmgyvkV2Lj7HVAfQquHahCT80C8YXNF70pst4h2a5ub9/sLrreM/SMh8stA8PQ4yHLn805jXkHgfdbnbDsxKr8xGOxX+JxouRsb4KXieozbKrc0ZjaHzJyLm88rWruWHalL0On4Dv4fLPjZptJYfgnjyIAk9hZH2+bOCowHIbGzEgHtrIRB3lb7Yl5p5fmfjBwN9CfZLbJE2xFD3/92ufVFwPUYtcsyinWSUDAQEwcMzRZrmTpiPqZV5UtuY+Pnd7w2rwnH82lv/KqfOi/Vqd0B+QRnibRtiyxFc7HKfCt4f96h70+MXiYF2a+wvqv+deafE19/AUiEkQ4u+XVv21oTnERhyVg3FoHjsN0TkZf+4fi+CbEeCoHwLS8XdMbAEfN/SnLTj08+A6pcAErBl0Ug0pizxggYMm4zqDch9glSjITWIjsAQAA==",
       "githubStars": 17,
       "apk": {
         "name": "a11ymcp-full.apk",
         "size": 19923116,
-        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.22-17/a11ymcp-full.apk",
+        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.22-18/a11ymcp-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -72736,7 +72736,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 0,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
