@@ -87434,7 +87434,7 @@
           "name": "⚡ FlowPilot",
           "shortDescription": "Automate your device with event-driven triggers, privileged system actions via Shizuku, and a fluid Material 3 interface. No telemetry or cloud accounts, with battery-efficient dem",
           "longDescription": "Automate your device with event-driven triggers, privileged system actions via Shizuku, and a fluid Material 3 interface. No telemetry or cloud accounts, with battery-efficient demand-driven listeners.\n\nMost Android automation tools force you to choose between steep complexity, heavy battery drain, or intrusive cloud logins. **FlowPilot was built to fix this.**\n\n🔋 Battery-First &amp; Event-Driven\n\nThe running engine periodically processes events. Hardware sensors and relevant broadcast receivers register only when enabled rules need them and unregister when no longer needed.\n\nNo analytics, telemetry, or remote accounts. Release builds check GitHub for updates by default; this can be disabled in Settings. Webhook and SMS actions send the data you configure.\n\nHarness the power of Shizuku to toggle Mobile Data, Airplane Mode, GPS, Dark Mode, and Force Stop apps using elevated ADB permissions—without rooting or voiding warranties.\n\n🎨 Modern Material 3 &amp; Compose\n\nCrafted completely in native Jetpack Compose. Experience fluid 60/120 FPS transitions, dynamic Material You theming, haptic feedback, and glanceable Home Screen widgets.\n\nLet your phone speak notification text, SMS codes, caller names, battery levels, and other trigger data with on-device TTS. Messages synthesize on demand and are cached offline—zero internet required.\n\n🔐 JSON Export &amp; Encrypted Backups\n\nBasic (plain JSON) exports leave out phone numbers, SMS sender filters, webhook details, JSON command source, and calendar accounts; SMS text, Wi-Fi names, and locations stay in the file, so review before sharing. Protect full backups with AES-256-GCM password encryption (PBKDF2 with 600,000 iterations, 8+ character password).\n\nFlowPilot follows a clear, intuitive 3-step mental model:",
-          "changelog": "FlowPilot 2.5.0 adds named place search, Google Maps link sharing, new device/hotspot/flashlight triggers, in-app `Import JSON` with `Copy AI prompt`, a `Find My Phone` preset, refreshed EN/TR screenshots, and a broad round of UI, security, and documentation fixes.\n\n---\n\n## ✨ Highlights\n\n- **Place Search & Google Maps Share:** Search named locations via Android and OpenStreetMap (Photon) with an optional \"Prefer nearby places\" toggle, or share a pin straight from Google Maps (`ACTION_SEND`). Thanks to **@narauone** (PR #111) for place search and automation fixes!\n- **New Triggers, Conditions & Options:** Wi-Fi hotspot (Android 16+), flashlight (torch), Wi-Fi on/off, device state switches, and **Stop when unlocked** (`stopOnUnlock`) for `PLAY_SOUND` (with `ALARM` now using the Android alarm stream).\n- **UI & Ripple Polish:** Compact side-by-side `Presets` & `Import JSON` cards in `Create automation`, `AND`/`OR` controls hidden until 2+ conditions are added, clean `GridView`/`Bolt`/`Hub` icons (no more repeated sparkles), one-screen `About` dialog, clipped card ripples across pickers/sheets/editors, Turkish uppercase fixes (`PİL`/`BİLDİRİM`), and `Ellipsis` on `TopAppBar` titles.\n- **Presets & Localization:** New **Find My Phone** preset (`preset_find_phone`), simplified Full Battery alert, and localized preset defaults/placeholders (`Home Wi-Fi`/`Ev Wi-Fi`, `WHEREAREYOU`/`NEREDESIN`, SMS placeholders).\n- **Docs & Website:** Refreshed EN/TR screenshots, Mermaid diagram and Downloads badge in README, and updated `skills/flowpilot-json-command/` reference.\n\n## 🤖 Import JSON & AI Prompt\n\n- Open **Create automation → Import JSON** to paste a `CREATE_RULE` JSON directly or tap **Copy AI prompt** to copy a ready-to-use prompt linking to the [JSON command reference](https://github.com/emi-ran/flowpilot/blob/v2.5.0/skills/flowpilot-json-command/references/json-commands.md).\n- Imported rules always start **disabled** so you review permissions before turning them on.\n\n## 🛡️ Fixes & Security\n\n- Legacy **v1 encrypted backups** (6–7 character passwords) can be decrypted again in `BackupDisclosureDialog`.\n- Hardened `PlaceLookup` (case-insensitive `maps.app.goo.gl`, `BuildConfig.VERSION_NAME` User-Agent, clamped reader), `GoogleWire`, `JsonCommandParser` (`OPEN_URL` scheme/`userInfo`), `BackupManager` (zeroing `keyBytes`), and `AutomationRepository` (`MERGE` rule cap).\n- Fixed `HomeScreen` multi-select title wrapping (`2 selected`) and kept the `home_presets` tutorial anchor working on empty lists.\n- **Basic backup note:** Plain/basic backups keep locations and Wi-Fi names while stripping phone numbers, SMS sender filters, webhooks, JSON command sources, and calendar accounts.\n\n## 🧪 Verification\n\n- The release workflow requires successful main-branch CI for `d41cfad77ede711a044eb07f0b0b81b89ca857db`, runs JVM unit tests and lint, and verifies the signed APK's package, version, signing certificate, and checksum before publication.\n- Google Maps share (`ACTION_SEND`), Photon/OpenStreetMap place search, and hotspot/flashlight triggers were manually tested on device; the `Import JSON` dialog, UI polish, and tutorial anchor were verified on an Android emulator. **The signed release APK is not tested on a device by this workflow.**\n\n## 📥 Installation\n\n1. Download **`FlowPilot-v2.5.0.apk`** and its accompanying checksum from the release assets.\n2. Compare the APK's SHA-256 with the published checksum before installing. See [supply-chain verification](https://github.com/emi-ran/flowpilot/blob/v2.5.0/docs/security/supply-chain.md).\n3. Install on Android 8.0+ (API 26). Updates an existing release install in place.\n\n### SHA-256 Checksum\n\n```text\nSHA256 (FlowPilot-v2.5.0.apk) = 0159b50ae3afefdb14fdb728b9b0896bd7a821e144bb65e5fadd35c9ddb1610f\n```\n\n## 📱 Compatibility\n\nAndroid behavior varies by device, OS version, permissions, installed apps, and OEM background restrictions. Primary physical testing is on Xiaomi HyperOS (Xiaomi 15T Pro).\n\n---\n\n## 🇹🇷 Türkçe Özet\n\n- **Yer Arama & Google Maps Paylaş:** API anahtarsız Android + OpenStreetMap (Photon) yer arama, \"Yakındaki yerlere öncelik ver\" ve Google Maps'ten doğrudan paylaşım (`ACTION_SEND`). Katkıları için **@narauone**'a (PR #111) teşekkürler!\n- **Yeni Tetikleyiciler & Ses:** Hotspot (Android 16+), fener, Wi-Fi aç/kapa, cihaz durumları ve `PLAY_SOUND` için \"Kilit açılınca durdur\" (`stopOnUnlock`; `ALARM` artık alarm ses kanalını kullanıyor).\n- **JSON İçe Aktar & AI Prompt:** **Otomasyon oluştur → JSON İçe Aktar** penceresinden doğrudan `CREATE_RULE` JSON yapıştırabilir veya **AI prompt'u kopyala** ile rehber bağlantılı prompt alabilirsiniz. Kurallar her zaman **kapalı** gelir.\n- **Arayüz & Görsel Cila:** Yan yana `Hazır Şablonlar` / `JSON İçe Aktar` kartları, tek ekrana sığan `Hakkında` penceresi, temizlenen `AutoAwesome` ikonları, yuvarlatılmış kartlarda taşmayan dokunma vurguları, Türkçe büyük harf düzeltmesi (`PİL`/`BİLDİRİM`), `TopAppBar` başlık taşma koruması ve yenilenen EN/TR ekran görüntüleri.\n- **Güvenlik & Düzeltmeler:** Eski v1 şifreli yedeklerde (6–7 karakter) şifre çözme düzeltildi; `PlaceLookup`, `GoogleWire`, `JsonCommandParser`, `BackupManager` ve `AutomationRepository` sertleştirildi. Temel yedekte konum ve Wi-Fi adları kalır; telefon no, SMS gönderen filtresi, webhook, JSON komut kaynağı ve takvim hesabı silinir.\n- Kurulumdan önce `FlowPilot-v2.5.0.apk` dosyasının SHA-256 değerini `0159b50ae3afefdb14fdb728b9b0896bd7a821e144bb65e5fadd35c9ddb1610f` ile karşılaştırın.",
+          "changelog": "FlowPilot 2.6.0 adds one-tap Quick Settings tiles for your own rules, wait and if/else flow options, and a set of import, screenshot and Shizuku fixes.\n\n---\n\n## ✨ Highlights\n\n- **Rule tiles:** Add up to 10 automations as their own Quick Settings tiles, each with an icon. One tap runs the rule; a locked device asks to unlock first. Home screen shortcuts still ask for confirmation.\n- **Editor polish:** Reorder actions from a drag handle.\n\n## 🔀 Flow Options\n\n- Wait before continuing, run `if`/`else` actions on a condition, require a hotspot or flashlight state to last, and cancel pending flows from history.\n\n## 🛡️ Fixes & Security\n\n- The screenshot action no longer fails with \"command not allowed\". Thanks to **@DurchEins** (PR #117).\n- Imported or stored device-state rules with out-of-range targets no longer crash the app. Thanks to **@DurchEins** (PR #118).\n- Well-formed JSON that is not a `CREATE_RULE` command is no longer reported as a syntax error.\n- Shizuku background-optimisation commands were silently rejected; they are now allowed for FlowPilot's own package.\n- Screenshots taken by a rule run from a shortcut no longer include the progress dialog.\n\n## 🧪 Verification\n\n- The release workflow requires successful main-branch CI for `bba9b58b1567b09e64b935281a027607880d6b56`, runs JVM unit tests and lint, and verifies the signed APK's package, version, signing certificate, and checksum before publication.\n- Rule tiles (locked and unlocked), wait + if/else branches and JSON import messages were tried on a Xiaomi 15T Pro with a debug build. Background-optimisation commands, pending waits across a reboot and hotspot/flashlight hold durations were not verified on a device. **The signed release APK is not tested on a device by this workflow.**\n\n## 📥 Installation\n\n1. Download **`FlowPilot-v2.6.0.apk`** and its accompanying checksum from the release assets.\n2. Compare the APK's SHA-256 with the published checksum before installing. See [supply-chain verification](https://github.com/emi-ran/flowpilot/blob/v2.6.0/docs/security/supply-chain.md).\n3. Install on Android 8.0+ (API 26). Updates an existing release install in place.\n\n### SHA-256 Checksum\n\n```text\nSHA256 (FlowPilot-v2.6.0.apk) = 6ff8d09186d3d5b9661dff34157570f6d6004ac0bca57bfba7d4d637258658c5\n```\n\n## 📱 Compatibility\n\nAndroid behavior varies by device, OS version, permissions, installed apps, and OEM background restrictions. Primary physical testing is on Xiaomi HyperOS (Xiaomi 15T Pro).\n\n---\n\n## 🇹🇷 Türkçe Özet\n\n- **Kural kutucukları:** En fazla 10 otomasyon kendi ikonuyla hızlı ayar kutucuğu olur. Tek dokunuş kuralı çalıştırır; kilitli cihazda önce kilit açılır. Ana ekran kısayolu onay istemeye devam eder.\n- **Akış seçenekleri:** Bekleme, eğer/değilse koşulu, hotspot ve fener için süre şartı, bekleyen akışı geçmişten iptal etme.\n- **Düzeltmeler:** Ekran görüntüsü eylemi artık çalışıyor; hatalı cihaz durumu kuralları uygulamayı çökertmiyor (katkıları için **@DurchEins**'e teşekkürler); JSON hata mesajı ve Shizuku pil komutları düzeltildi; eylemler tutamaçtan sürüklenerek sıralanıyor.\n- Kurulumdan önce `FlowPilot-v2.6.0.apk` dosyasının SHA-256 değerini `6ff8d09186d3d5b9661dff34157570f6d6004ac0bca57bfba7d4d637258658c5` ile karşılaştırın.",
           "icon": "https://raw.githubusercontent.com/emi-ran/flowpilot/a98ce2317d71cd8afd01a01b8d2e69585a7359a8/docs/assets/favicon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -87470,18 +87470,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRgYEAABXRUJQVlA4IPoDAAAwGQCdASqwALAAPj0ejkSiIaGSDEQoIAPEs7dwuv342Mv+O4/7pHwjxQ1Vf7L+kdQDxOvMA9UvmA6CXoAdIR6DXlueyB9wFkifRuUNPR/vtcDLA0omODzrP9Ty9fUm+2EYGmbmkiXulC4tOQ0vcEB3DXvdKFqwDDQRTFedfWGLXcAT4Duz4EP9pSWnIZ/wPdNuZqm88Ym50105Ro/RIQ6S90s89iZGpm/YuRc+kWrGbhluulzlxeCX/aKjNwy9U3Y0DNc6wQ0zc0kS90oXFpyGegAA/v/ZJoA4b7gtCHQ1S99rYnmX9VsfpJa/FGbxlIrdX9IDR8f4IcPexRr6FWOKz2fhT6arT9FvERmS0NJGhAEppug0LvGmH7qdVM2MjVr9cW0/c4CCrbJ3ZVGehgrkzt1bSQVB6cluAvsG5OEzosoZAk14CDYdbHc8EepHThOjw8kKG90MN1+8ud1Ln3v92ehjzBz3YkMuuAeqZ6do0/WusJo9fEw/nreAqmuCK8J/ZCuOlsOnjHMx1D4HBAoAhpl0xZCKw0qDqcurb7xMM+zxT3IW9dP7QDwVY+/3dtJo6m0c+gaEVZi35zp56Y2AoFicuikrvRop/BN2P9SyXrEZ9CZn7IgXLU7t+GzqYfF1sItQ8C6jRCybwoQ+XP2SEfmvH/nHPJQI6u/fVx/AG/BKwl4TLC8zEO89rf1TOrVm9eopqtzrkM8M5N/pE4MfVb//0Ov2LR2BLL/tVxzu2MWqk/ellEEghI1oJriU4skVxywwXS48SalmSNk2p5qPNCMXDfJM3R0xY0w3RiY8m5eawcCtvCkmvdo/1X2vgmC7u0Jn4glTovYk+4AlIwuJ3Mzl9i8261gH8J2ozCOsR6DM32UdlD9+Lm0xD15XMPM/wz3fpqc6cfXLY+xmRSiAxl2bk8K9WHhBNu4h5/9kV9IVBxSljxapOjbugR62LFXP0Io5VbeFLhH/mKkmWnS31pICXKBn2tvN49cFOduQpMVdC+TolUV+/GcnnljukJG46H8CiMuq6XoK1rj/EuS4OTwveRHWBPysqUoEVlmrHiDTHy1F0nkh1+9xWNKIgwT8aqtct3vu/XFJr/NoZwcOx3G9UR78SY7vIJwq70KwuWqefQd22b2PebVYAT7Nh++sGieBjk5HPcg65RkCl4LSpPWNbtNjh/sdilnN1glhTmh0Z37NU2CP5J4/xmbdogNPRgFyVp8PZqUYYCFm1We4TXXsrt1h8HVoNnO3aOSlSRCJOPMHvpjbkTSFyftW9kHA+PFbNTu6bVo/WbcGMYnTfnHRzg2ESW2avmf+JMW9SJ7z86YexLGzoZFMUNBAZ9k/R2C9m0AAAAAA",
-          "releaseTag": "v2.5.0",
-          "version": "2.5.0",
-          "versionName": "2.5.0",
-          "versionCode": "11",
-          "releaseUrl": "https://github.com/emi-ran/flowpilot/releases/tag/v2.5.0",
-          "publishedAt": "2026-12-20T09:12:19Z",
+          "releaseTag": "v2.6.0",
+          "version": "2.6.0",
+          "versionName": "2.6.0",
+          "versionCode": "12",
+          "releaseUrl": "https://github.com/emi-ran/flowpilot/releases/tag/v2.6.0",
+          "publishedAt": "2026-12-22T13:11:45Z",
           "apk": {
-            "name": "FlowPilot-v2.5.0.apk",
-            "id": 909866638,
-            "download": "https://github.com/emi-ran/flowpilot/releases/download/v2.5.0/FlowPilot-v2.5.0.apk",
-            "size": 3329212,
-            "sha256": "0159b50ae3afefdb14fdb728b9b0896bd7a821e144bb65e5fadd35c9ddb1610f",
+            "name": "FlowPilot-v2.6.0.apk",
+            "id": 921705978,
+            "download": "https://github.com/emi-ran/flowpilot/releases/download/v2.6.0/FlowPilot-v2.6.0.apk",
+            "size": 3379296,
+            "sha256": "6ff8d09186d3d5b9661dff34157570f6d6004ac0bca57bfba7d4d637258658c5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f1e45d3a669954ddfb858d5d3a964a2fa7ba3d00bcb0e65b5ced1ca6d5a79f2b"
@@ -338914,7 +338914,7 @@
           "name": "FreeFileManager",
           "shortDescription": "A duel panel file manager for Android",
           "longDescription": "<p>Duel panel file manager for android</p>\n\n<h3>Features</h3>\n\n<ul>\n<li>Completely free</li>\n<li>Everything basic of a file manager</li>\n<li>Powerful duel panel file manager</li>\n<li>Hex editor</li>\n<li>Built-in image viewer</li>\n<li>Root/Shizuku support</li>\n<li>Bookmarks</li>\n<li>External mounts support</li>\n</ul>",
-          "changelog": "New features:\n- Add textmate support to text editor\n\nUI/UX changes:\n- Search button now opens filter in the file picker\n- Display full task list in tabbed mode\n- Change gesture threshold to open/close history bottom sheet",
+          "changelog": "This is a hotfix release:\n\nBugfixes:\n- Ensure grammar loaded before initialize sora editor\n\nChangelog from v1.9.1:\n\nNew features:\n- Add textmate support to text editor\n\nUI/UX changes:\n- Search button now opens filter in the file picker\n- Display full task list in tabbed mode\n- Change gesture threshold to open/close history bottom sheet",
           "icon": "https://raw.githubusercontent.com/cubewhy/FreeFileManager/7f9ff8a85401be3349919d1e6a3168296b77f688/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -338933,11 +338933,11 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2601cfeffc98a01da79382d8fce2315806b730a5/fastlane/metadata/android/en-US/images/phoneScreenshots/0.png",
-            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2601cfeffc98a01da79382d8fce2315806b730a5/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2601cfeffc98a01da79382d8fce2315806b730a5/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2601cfeffc98a01da79382d8fce2315806b730a5/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/2601cfeffc98a01da79382d8fce2315806b730a5/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/ae0de4d8176cdb597e56b049f89d0d725abc2edb/fastlane/metadata/android/en-US/images/phoneScreenshots/0.png",
+            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/ae0de4d8176cdb597e56b049f89d0d725abc2edb/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/ae0de4d8176cdb597e56b049f89d0d725abc2edb/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/ae0de4d8176cdb597e56b049f89d0d725abc2edb/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/cubewhy/FreeFileManager/ae0de4d8176cdb597e56b049f89d0d725abc2edb/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
           ],
           "package": "dev.cubewhy.freefilemanager",
           "repository": "cubewhy/FreeFileManager",
@@ -338968,18 +338968,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.9.1",
-          "version": "1.9.1",
-          "versionName": "1.9.1",
-          "versionCode": "21",
-          "releaseUrl": "https://github.com/cubewhy/FreeFileManager/releases/tag/v1.9.1",
-          "publishedAt": "2026-12-22T12:13:48Z",
+          "releaseTag": "v1.9.2",
+          "version": "1.9.2",
+          "versionName": "1.9.2",
+          "versionCode": "22",
+          "releaseUrl": "https://github.com/cubewhy/FreeFileManager/releases/tag/v1.9.2",
+          "publishedAt": "2026-12-22T13:07:03Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 921436624,
-            "download": "https://github.com/cubewhy/FreeFileManager/releases/download/v1.9.1/app-release.apk",
+            "id": 921683463,
+            "download": "https://github.com/cubewhy/FreeFileManager/releases/download/v1.9.2/app-release.apk",
             "size": 23417813,
-            "sha256": "c31b35bbcc1ab5d9da0b2c52210d85fec6b9795fcb7edb352459210a0adf3497",
+            "sha256": "6e1840125dba0e9b51f9c0323c95e897e1cf1adf677379b1d9159dcf5a98aebd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffe06d891e47f6e518a731f35855ef7f19c70a01673b23fa26a8ec7350d0af95"
@@ -339035,7 +339035,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 37,
-            "downloadCount": 2
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -488492,7 +488492,7 @@
           "name": "BloatGuard",
           "shortDescription": "Strip Google & OEM bloat safely without root, with FOSS alternatives & recovery.",
           "longDescription": "BloatGuard helps you disable or remove preinstalled Google, OEM, and unused user apps on Android without root using Shizuku (or ADB on Desktop).\n\nFeatures:\n* 5,400+ package database combining UAD-ng with curated FOSS/F-Droid alternatives\n* Clear safety flags: Recommended, Safe to Remove, Caution, and Not Safe to Remove\n* Reversible by default (pm disable-user) with a dedicated Recover tab\n* Optional unlisted system package view and last-used timestamps for user apps\n* Supports Shizuku and compatible forks (including custom package names)\n* Theme Studio with 26 built-in themes and a 5-colour custom theme editor",
-          "changelog": "Initial release:\n- Shizuku UserService integration with support for custom-named Shizuku forks\n- 5,400+ UAD-ng package catalog with FOSS alternative recommendations\n- Safety flags, multi-action batching, and Recover tab\n- Theme Studio with custom theme editor and encrypted preference storage",
+          "changelog": "## v1.1.0 - 2026-12-22\n\n### Safety & Reliability\n- **Scan completeness tracking:** Required `pm list packages` queries (`-e`, `-d`, `-3`, `-u`, and `-s` when enabled) are now tracked as `Complete`, `Partial`, or `Failed`. Failed queries are no longer treated as empty sets; partial scans show which query failed and lock the UI into read-only mode.\n- **Post-action state verification:** After every `disable`, `uninstall`, or `restore` command exits `0`, BloatGuard re-queries the exact `package:<name>` line and raises an error if the device state did not actually change.\n- **Full bulk confirmation review:** Replaced the 8-item truncation with a full scrollable package list showing system vs user counts, safety level breakdown, separate Disable vs Uninstall consequence descriptions, and an explicit acknowledgment checkbox before bulk uninstall.\n- **Unsafe guard enforced everywhere:** `_executeBatch()` now blocks `SafetyLevel.unsafe` packages for all non-restore actions, including imported snapshots.\n- **Explicit `--user <id>` support:** Added `AndroidUser` and `fetchAndroidUsers()` (`pm list users`) and passed `--user <id>` consistently across package queries, actions, and verification (repository layer ready for multi-user UI).\n\n### New Features\n- **Package snapshots & OTA diff:** Export deterministic, validated JSON snapshots of disabled and uninstalled system package states (`userId`, device model, Android version, timestamp). Import via paste/clipboard to preview the exact diff (`Disable`, `Uninstall`, `Restore`, missing on device, user ID mismatch) and apply actions through the confirmation dialog.\n- **On-demand UAD-ng catalog sync:** Sync upstream `uad_lists.json` directly from **Settings → Catalog → Sync UAD-ng package list**, keeping original bundled names, FOSS alternatives, and offline fallback intact across repeated syncs.\n- **Catalog provenance model:** Added optional `source`, `sourceVersion`, `confidence` (`Verified`, `Conditional`, `Unverified`), `androidVersions`, `testedDevices`, and `dependencies` fields plus a full schema/uniqueness validation test over `assets/bloat_catalog.json`.\n\n### UI & UX Polish\n- Replaced the launcher icon with a minimal adaptive shield icon (radial charcoal background, muted teal gradient, rounded check, `<monochrome>` layer for themed icons, and regenerated mipmap PNGs).\n- Separated `All` / `System` / `User` into a Material 3 `SegmentedButton`, compacted safety filter chips, and moved bulk selection actions (`Select Low Risk`, `Select Visible`, `Clear`) to their own row.\n- Updated safety labels to honest risk-based names (`Low Risk (UAD)`, `Optional`, `Caution`, `Unsafe`) with matching compact badge labels.\n- Fixed Recover tab filter chip counts to reflect the active tab instead of Apps-tab counts, and added `Disabled` / `Uninstalled` / `User` pills across list rows and the detail sheet.\n- Added subtle error tinting on Uninstall buttons, `\"Scanning packages…\"` status text during initial scan, bottom `viewPadding` clearance on bottom sheets, tooltip on the FOSS alternative icon, and plain-word Settings toggle subtitles.\n\n### Tests\n- Expanded automated test suite from 4 to 45 tests covering scan completeness, bulk confirm dialog, post-action verification, multi-user command construction, catalog schema validation, UAD-ng sync, snapshots, and UX audit fixes.\n\n**SHA-256 (`bloatguard-1.1.0-release.apk`):** `f20be665ee552f057b6a15cc91db7b8c17e95697a0e3dc085573bdc38f990caf`",
           "icon": "https://raw.githubusercontent.com/revdfdev/bloatguard/a742c4fe4626bf6d26bf60b58d74c2c66d564b89/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -488511,11 +488511,12 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/revdfdev/bloatguard/a742c4fe4626bf6d26bf60b58d74c2c66d564b89/fastlane/metadata/android/en-US/images/phoneScreenshots/1-apps.png",
-            "https://raw.githubusercontent.com/revdfdev/bloatguard/a742c4fe4626bf6d26bf60b58d74c2c66d564b89/fastlane/metadata/android/en-US/images/phoneScreenshots/2-details.png",
-            "https://raw.githubusercontent.com/revdfdev/bloatguard/a742c4fe4626bf6d26bf60b58d74c2c66d564b89/fastlane/metadata/android/en-US/images/phoneScreenshots/3-recover.png",
-            "https://raw.githubusercontent.com/revdfdev/bloatguard/a742c4fe4626bf6d26bf60b58d74c2c66d564b89/fastlane/metadata/android/en-US/images/phoneScreenshots/4-settings.png",
-            "https://raw.githubusercontent.com/revdfdev/bloatguard/a742c4fe4626bf6d26bf60b58d74c2c66d564b89/fastlane/metadata/android/en-US/images/phoneScreenshots/5-themes.png"
+            "https://raw.githubusercontent.com/revdfdev/bloatguard/be2b83477b9b54493a9be38f67656dcc0227ef22/fastlane/metadata/android/en-US/images/phoneScreenshots/1-apps.png",
+            "https://raw.githubusercontent.com/revdfdev/bloatguard/be2b83477b9b54493a9be38f67656dcc0227ef22/fastlane/metadata/android/en-US/images/phoneScreenshots/2-details.png",
+            "https://raw.githubusercontent.com/revdfdev/bloatguard/be2b83477b9b54493a9be38f67656dcc0227ef22/fastlane/metadata/android/en-US/images/phoneScreenshots/3-recover.png",
+            "https://raw.githubusercontent.com/revdfdev/bloatguard/be2b83477b9b54493a9be38f67656dcc0227ef22/fastlane/metadata/android/en-US/images/phoneScreenshots/4-settings.png",
+            "https://raw.githubusercontent.com/revdfdev/bloatguard/be2b83477b9b54493a9be38f67656dcc0227ef22/fastlane/metadata/android/en-US/images/phoneScreenshots/5-themes.png",
+            "https://raw.githubusercontent.com/revdfdev/bloatguard/be2b83477b9b54493a9be38f67656dcc0227ef22/fastlane/metadata/android/en-US/images/phoneScreenshots/6-snapshots.png"
           ],
           "package": "io.github.revdfdev.bloatguard",
           "repository": "revdfdev/bloatguard",
@@ -488543,23 +488544,26 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.0.0",
-          "version": "1.0.0",
-          "versionName": "1.0.0",
-          "versionCode": "1",
-          "releaseUrl": "https://github.com/revdfdev/bloatguard/releases/tag/v1.0.0",
-          "publishedAt": "2026-12-07T17:20:28Z",
+          "releaseTag": "v1.1.0",
+          "version": "1.1.0",
+          "versionName": "1.1.0",
+          "versionCode": "2",
+          "releaseUrl": "https://github.com/revdfdev/bloatguard/releases/tag/v1.1.0",
+          "publishedAt": "2026-12-22T12:56:45Z",
           "apk": {
-            "name": "bloatguard-1.0.0-release.apk",
-            "id": 846609016,
-            "download": "https://github.com/revdfdev/bloatguard/releases/download/v1.0.0/bloatguard-1.0.0-release.apk",
-            "size": 50788679,
-            "sha256": "a6fec9b0ee6ca9b2bc07fbd0a2ecbf9027ae5893ecba821fca475b1ff5da03dd",
+            "name": "bloatguard-1.1.0-release.apk",
+            "id": 921633720,
+            "download": "https://github.com/revdfdev/bloatguard/releases/download/v1.1.0/bloatguard-1.1.0-release.apk",
+            "size": 52763119,
+            "sha256": "f20be665ee552f057b6a15cc91db7b8c17e95697a0e3dc085573bdc38f990caf",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "39d533d4931a0eb4344edeb5f90882b4a09e933fe974a360d4acacd8fbc50986"
             ],
             "manifestPermissions": [
+              {
+                "name": "android.permission.INTERNET"
+              },
               {
                 "name": "android.permission.QUERY_ALL_PACKAGES"
               },
@@ -488572,7 +488576,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 21
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -583540,6 +583544,94 @@
         "not_indexed": 1,
         "updated": 2,
         "deferred_update_guard": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2484,
+      "totalApps": 872,
+      "sourceTypes": {
+        "open_source": 336,
+        "source_available": 492,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 705,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 836,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 542,
+      "verifiedGitHubAPKs": 639,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T13:16:28.097087+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
