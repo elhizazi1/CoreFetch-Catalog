@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T14:01:34.339654+00:00",
+  "generatedAt": "2026-12-22T14:16:26.343096+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -16194,23 +16194,23 @@
       "name": "EYU文件管理器",
       "shortDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。",
       "longDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。\n\nRelease 构建需要在 `app/build.gradle.kts` 或环境变量中配置签名信息，请勿将 keystore 提交到仓库。\n\n加密 7z 写入依赖内置 arm64 的 `7zz`（7-Zip 23.01），位于 `app/src/main/jniLibs/arm64-v8a/`。\n\n启动图标为青绿色文件夹 + 白色 EYU 镂空字，采用 Android 自适应图标（前景层 + 背景色 + mask），\n\n兼容新旧启动器。资源位于 `app/src/main/res/mipmap-*`，颜色定义于 `values/ic_launcher_colors.xml`。\n\n图标基于开源文件夹造型（Tabler Icons，MIT / Material Design Icons，Apache-2.0）用代码原创重绘，\n\n字体为 DejaVu Sans Bold；均可商用与再分发。详见 `app/src/main/LAUNCHER_ICON_LICENSE.txt`。\n\n├── MainActivity.kt / AppRoot.kt / MainScreen.kt   # 入口与全屏页面路由\n\n├── MainViewModel.kt + MainViewModel*.kt           # ViewModel 扩展文件（按功能拆分）\n\n├── FilePanel.kt / FilePanelRow.kt / FilePanelToolbar.kt / FileActionDock.kt\n\n├── DrawerContent.kt / DrawerContentGrouped.kt     # 抽屉入口 / 按类型分组折叠版\n\n├── LogViewerScreen.kt / LogViewerScreenFixed.kt   # 日志查看器 / 紧凑布局修复版",
-      "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.22 (UTC+8)\n- **内部版本**：2026.12.22.1842 (Code: 245)\n- **提交**：95f92c220fb7d7efccc56d0f98ef1ca32255bf80\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- fix: 修正 zstd so 依赖名 libzstd.so.1→libzstd.so（AGP 只打包标准 .so）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
+      "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.22 (UTC+8)\n- **内部版本**：2026.12.22.1936 (Code: 247)\n- **提交**：fc8ccbeca64b9ea30b53056b47cebc19601793a9\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- fix: zstd JNI so 补编 ffm_zstd.c（修复 zstd_java_createCDict 未定义）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
       "package": "com.ertyu",
       "repository": "y3881811-oss/ertyu",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.22-1842",
-      "version": "2026.12.22-1842",
-      "versionName": "2026.12.22.1842",
-      "publishedAt": "2026-12-22T10:45:31Z",
-      "versionCode": "245",
-      "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.22-1842",
+      "releaseTag": "v2026.12.22-1936",
+      "version": "2026.12.22-1936",
+      "versionName": "2026.12.22.1936",
+      "publishedAt": "2026-12-22T11:38:51Z",
+      "versionCode": "247",
+      "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.22-1936",
       "githubStars": 2,
       "apk": {
-        "name": "EYU-FileManager-v2026.12.22-1842.apk",
-        "size": 19920966,
-        "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.22-1842/EYU-FileManager-v2026.12.22-1842.apk",
+        "name": "EYU-FileManager-v2026.12.22-1936.apk",
+        "size": 19926610,
+        "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.22-1936/EYU-FileManager-v2026.12.22-1936.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_FINE_LOCATION"
@@ -16280,7 +16280,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 28,
-        "downloadCount": 1,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "7c0ed0ee997b779f669252f10b8d70f17ae289021c4d0322129fb4564a3ce7b3"
@@ -35959,24 +35959,24 @@
       "name": "王者骑行助手（tailg-cast）",
       "shortDescription": "面向支持无线投屏 / BLE 互联的电动车 TFT 仪表开发板与车机的 Android 客户端，基于 **Kotlin + Jetpack Compose + Material 3** 构建。",
       "longDescription": "面向支持无线投屏 / BLE 互联的电动车 TFT 仪表开发板与车机的 Android 客户端，基于 **Kotlin + Jetpack Compose + Material 3** 构建。\n\n./gradlew :protocol:test :app:testDebugUnitTest :app:assembleDebug\n\nadb install -r app/build/outputs/apk/debug/app-debug.apk\n\n构建环境要求：**JDK 17**、**Android SDK 36**（首次运行由 Gradle Wrapper 自动配置）。\n\n仓库配置了 GitHub Actions 工作流（[.github/workflows/ci-release.yml](.github/workflows/ci-release.yml)）：",
-      "changelog": "### 修复\n- **修复 ColorOS 17 / Android 17（API 37）下仪表无法进入投屏模式**：显式声明并运行时申请 Android 17 新增的 `ACCESS_LOCAL_NETWORK`（本地网络）权限，解决手机连上车机热点后 `192.168.10.x` 局域网通信被系统拦截、车机无法接入 `17818`/`15456`/`18888` 端口的问题。",
+      "changelog": "### 修复\n- **修复 ColorOS 17 / Android 17 手机息屏后投屏全黑**：Android 17 的 `DisplayGroupAllocator` 会将常规虚拟屏强制归入主屏 `DisplayGroup 0`，导致主屏息屏时虚拟屏随之一并进入 `DOZE_SUSPEND` 黑屏。现改为在 Android 17+ 以 `shell (uid=2000)` 身份通过 `VirtualDeviceManager`（绑定 `COMPANION_DEVICE_APP_STREAMING` 并去掉 `FLAG_OWN_DISPLAY_GROUP`）创建虚拟屏，获得独立 `DisplayGroup` 与 `PowerGroup`，手机息屏后持续推送清晰地图画面。\n- **修复 `PrivKitBridge` 已连接时 `RootShell` 被未连接的 `ShizukuBridge` 覆盖**：`CastApp` 订阅 `PrivKitBridge.connected`，特权服务在线时优先绑定 `PrivKitBridge`，避免 `id -u` / 布局检测 / 自动导航拉起报错 `Shizuku 未连接/未授权`。\n- **修复独立 `app_process` 助手跳过输入/保活初始化**：修复 `VdHelperMain.main()` 在调用 `init()` 前提前赋值 `sCtx` 导致 `prepareInput()` 与 `preparePower()` 被跳过的问题，恢复自动点击「开始导航」与内嵌预览小窗触控。",
       "package": "com.tailg.cast",
       "repository": "moonheart/tailg-cast",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.6.1",
-      "version": "0.6.1",
-      "versionName": "0.6.1",
-      "publishedAt": "2026-12-17T13:50:31Z",
-      "versionCode": "601",
-      "releaseUrl": "https://github.com/moonheart/tailg-cast/releases/tag/v0.6.1",
+      "releaseTag": "v0.6.2",
+      "version": "0.6.2",
+      "versionName": "0.6.2",
+      "publishedAt": "2026-12-22T14:01:16Z",
+      "versionCode": "602",
+      "releaseUrl": "https://github.com/moonheart/tailg-cast/releases/tag/v0.6.2",
       "embeddedIcon": "data:image/webp;base64,UklGRjwLAABXRUJQVlA4IDALAADQMACdASqAAIAAPj0ci0OiIaEUix2QIAPEtQN8QocIHuAd8mmm+fP/i17Mdffv34V9eHnRy16K/J3+V/sf48fAz/SewvzAP1O/23VG8wH65f87/C+8B/aP2W9yn7D+wB/Qv7d1g3oJfzH/femP+5Pwj/2n/Zft77PWYW9lv9k+1Hpo0i/2J/BfmPyG8AL8U/nH+Z/Kj8leN4AB82HGV9gPRT+z/GDecewB/Mv6x/0/7n62X+//nfOn+df4r/tf4L4C/5h/Zv+P19f3I9jD9Wf/+c/NBf6ZkvX67i7P/9xOMXkVw+7ES9RcTXqslDkL8D9rpPAwfXYv/zj9vxrkz+CBgbl85fua8ergDvkjQv1FcUjqMMsh+QAh1ePk9YFYultJt9/H3ssF6BEm+r0XhgjebAbCE5TCzAPDQwkS4kAwWbvV91W63EL1tGK7nOl6ZZVsnl9/AW0W1NcdTXODQiobBEpArTLHCMBYYmbAXo9VNClbFCq7bgWnLOL/b0Cz7eDWpB8yfkZ1ofsQ83Dy1gAA/vq0zAG//diHtiHtiG5h/8ou5FeBEWKO5YIDdKtHHSTp0rKRxNhgfClmk7cWUJg0h4haXX3hiS621JotMr0BYejdokH+4NapSipHuncaL7tzbhNGNABIEWsc2/WNEgvy0uuMhmaevLhTwpATXkdGdPaFRIbQKs3XOXT6ECupcoKreNA2urCb94r8oYeSk9ZqYxPy3giA3r0LD8XqZ7zgFXDibnIC0lX8Besub3j3jWe7aTB9tPHKd/SLKzR2xtHqGEbUAWSgfIbLjOP+XlHMzk7AQ94morlFJRN3SgOXdkOjnF3d9bTGMhQpYaCJ/LtlByGmBdo6GDcUoBI+PkYqKWlf+mB3hSbiR8LpiPj/m9Azn5oaFH01gz/zu+p0GwYP0zUtydfk6bUWOaYYBHj4KJade0iMdkYXqEpqfJNwYV1TQrkjT1+8StdAZEUD8iU4Y/4kZFGc9znIW4Smi0KD5tCKJ318wfdK9xIWylec9EYrJKvXNtFFtH65bXkCyrjd2lQmSTawM3i5OpFIpT46bhwj92uhQvRfETvzcV1YDoPzUXHWv7Td6xT406nAnn/YZNYTXjBLVKIeawBZ8YMGMr3CC7baXK3Li0KNagKFidv76h2yGzlnXQwnfZ/3TgEn0KzFoU2PzrVk4V6VLx4zulbFrCHHwSQUph4UCAbNSyRAT8gUroYvWeW2H/z1AQuWE6/5zf2+zTRfxRfFhueH/I84AWJNVjhIbXmNBgpx2p4/b92KX2VOVP68e+KC7UWFXwIXiEYcCXCCYze+jNvddjwsirdRcmbdPrRReABYdsIyQrcXFUaUVE+VdiTvEl1XqpNIF7KwUXoZsCuzuWQ125TQpDBhJNkysIHrkGT/OQnOVm/csM5aM/mFoYCC+zF+wcO0E7/OOh6nnTwMrCQYXzy2BPAkrcMJ6dm9ZStfsjaRCL910c23vDNrOCjXWuTT9Z5866B8dRLFBqPZuyUbnj7pVhixyv+xyQT5dPSP+8S/BHXrP8dvxyanFs8fB4z/YwdzXwQ8x3769HUb0pup5i8xPS8f5xC5H4dzPXSF9PGCPBbXW2EKQF05kusLFpQqAmxlEZbiJWHhyS02j+jYhbz6ywjDvlaJA02N2uT+S/tqcYZy+jFpptw4T38K7pZo91FEb0xRFgx7fhqkVkp9x2SqTGwHNkNWyK+mplp9+12c4fsff2XRrQan8z8gvhTDXA3FhRg71D9BC/v2OH56dAq6WXelV/ts2gmvpRrMr5b5d16b+/JMUwnoKjKY5yRMNQ1gsrRY1y2aD7AB1cr8MlJTXDZLRLlHGwh/RH/7EIQqK589oD0niHQN0YIDuZ/Pftcn3j6zRy1l+zjamoutslleiBDtnqhEQgAJjZ2poMPElgSGzCCOIT65asOeKPr1obOYyTjG38t9JQQWuFtODgR5PstgUX0q8LeoD2ZVU1lGRDWDL6T53vx6b18nXPy4rTnpV2n68y9Pe817f9/gtbupj+zZzQkApEDqIMW1Sisp0EvMMrkSwLVSpRi/f+Sw6BJOaSuM1XSrbR5zuuFBPuRrMrBMdWDUqZ2FjM506NQK1chTrJuHv/qNfJEGgk1+2x91wY/7bm7fd1BHgQW9GgQdwVduXm4ynzQeQcwYsl0g1SV5oMSfq0joyf+uJlX1FkvsxKy1wmRjzogerefjJ+tTqH4Rk2O4I1NKt4Ivfa5uwyIxJvIZObr68xZFyuCFdCPgijsQTCXNMNDTBAXOOzvn5f6dwhLEHsUofh71icc0qf2FUnXaL8x79nMCrXNVr6Xc/fwNpbzP/8A3idW2yq/whfnOsxSG+A6EBrN+5q9KsHjkOplmG+70HGMURfPyQMUU3AZ7/6e4tHeFwod6fD441lfBeRVjrbgGc7o+HdiOZd8bKoZjhiq1TOMSx7YVtQW9FteD11Caiq8omv5bs/OTNheV98/DvaT5P2MsnpMz9003//0semDqbj/xUHjphIlNTa7mg9/YtvHUE2RF15r9KgzSS+IMIas2V1Lk4e86gbFK6NyRFSCq2EZ4I9nY2EJRdpkgS0LhkyZt+wfeCuCVaCQWIyjzEagBNddG2p6sYopyDl8uRol423dj1tIYhZUvcP60CWT/GyUtb9M90iWeLvMi/TUJWpRayST+1zho4fxT8KK9qaU4Gay+p2rTcB7sJzdgr89yf3bQSoFpR3/1TBWi08O7ZL0i+Y8mWToQpARoYy5LHJ1/DTwAyi0ysn9HxpHrfiLo1aatX0SinTh5eUGjY0SVRPQEX8Sw0+x1q3lx/qCIDbeVI0l4gc9ClZDXovcUyr1GkITFMVSNVAJguKHePffAhQYWWpP1vfym2GV315swQ8zs/oLeEWLndIFV1v6Om2+cBijd9tgk1298p42FeSPKZ0QurNjbyhlHjvfgF/OuEEMg7ARa77VlYlAusVO3z6B0S3tTm7x/QAqpm9kh9osoBz//dm4ODUvPbpnHvb2DMLEFC0CmU0KXro1Jmg/uSXq8BIOnwXq+76NKURplPFTHGNaZbP89i71CWl7QhyuTLnkZkhCPNP4pMiG4ezvnMVmuGCQgvr2ybTz2qb2dP+2yQAfMcGZbGzZ82pd9LqM6OaZ5vejFaVwwXZqSgwlc/o5KJSr/NayL6QRyb02GstF50Vsf89hJk64xorW8no08B7HXXOOqqw+usrVwYCI75xBJUYu6lELfa3js/P9Nh0oxofxZu9zvXhOsAs3XjcUNmHBr1LUvpOiShKNnVziKPQGfKUDdOedzK1tlgwsckUIXSScXcfqnK+Wfm+NS+58CC5mDvjgrlKc8bZGf1EoZdr07PVubN7J1NI5ZE2SJ+Ro7Kvvgqh9R4qW8jYKIF0mqStCA7Vz2R4ZJ5LkYDjgEqsrxzHYz95S8uT8ht8MBuJYzMz2EYOhg854o+1758n7OoL8lFBmJS0OQaj4rzb/MrizD7d6aZ4lPjPkvlXTbPnikmPMvPVkAudS5TBpQLFEzaq7y9fdwhP8JtXXRCgPcQjAXY0ANktdSPrB4xtnT0fUG8GO2ZFvzBOc07RuKTerwru+FIF09MSrxwkvqnwojgy2LhuHAZrHWmkCpay6dvPNesVPTL0tKcGxQfnMDCH+VgI0jP+Ue39eeMvFBfRniXgQ2ESnf9JDklY4AMkUxWL4dEMvwwAcyPjbZVfeb0xXf4zCXrfKNsyv2hoQwi9pkjMHRjmwaRKlh7UcfOem1qmi7oqrgsq+LR2QvViRUgiRu+HQWrgBc6khTnsRWMGuIlmnb4cUK2gAAAA==",
       "githubStars": 2,
       "apk": {
-        "name": "tailg-cast-v0.6.1-release.apk",
+        "name": "tailg-cast-v0.6.2-release.apk",
         "size": 29437400,
-        "download": "https://github.com/moonheart/tailg-cast/releases/download/v0.6.1/tailg-cast-v0.6.1-release.apk",
+        "download": "https://github.com/moonheart/tailg-cast/releases/download/v0.6.2/tailg-cast-v0.6.2-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_FINE_LOCATION",
@@ -36071,7 +36071,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 36,
-        "downloadCount": 7,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "e961fa37226871742183cbf469f5466ef1d45d2eed28918396c09fbdb8e011cb"
@@ -60562,26 +60562,26 @@
       "name": "kiosk-satellite",
       "shortDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.",
       "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
-      "changelog": "## What's new in Kiosk Satellite 2026.12.29\r\n\r\nThis update lets plugins add their own full-screen views to Compass navigation and adds a Hungarian localization. It also adds a role picker to the Home Assistant user import and fixes the floating player not showing over Native Dashboards.\r\n\r\n### New Feature: Full-screen plugin views\r\n\r\nPlugins could already draw floating windows, native overlays and native dashboard cards. Full-screen views in the Compass cross were limited to Kiosk Satellite's built-in screens. Plugins that declare the new `view` capability can now add up to four full-screen views under `\"views\"` in their manifest.\r\n\r\n- **Java or JSON templates.** Views can be built in Java with Android views (`PluginViewFactory`, `KsViewContext`, `KsViewHeader` and `KsTheme`) or declaratively with JSON templates. Code-less plugins without `entryClass` or `plugin.jar` can use templates too.\r\n- **Shared host chrome.** Every plugin view gets the same chrome as the built-in screens in either `\"standard\"` or `\"full_bleed\"` layout mode. The chrome includes the top-left eyebrow with live profile switching and breadcrumb trails, centered mode tabs, header action buttons, sub-step Back navigation and a Close button that hides automatically at the Compass center. Tabs and the primary action move to a second row and a floating action button on narrow portrait screens.\r\n- **Touch handling that works with Compass.** Scroll containers hand off to Compass at their scroll boundaries and `SeekBar` controls claim horizontal drags automatically. Custom canvases or pads can claim horizontal or vertical drags with `KsViewContext.claimTouch`.\r\n- **Richer templates.** Standalone template views add `scroll` and responsive `grid` blocks, `user`, `view` and local `state` bindings, `view-state` sub-steps with Back history, `view-tab`, `view-back` and `plugin-command` actions and root header `\"tabs\"` and `\"actions\"`.\r\n- **Available everywhere.** Plugin views can be placed in **Settings > Navigation** (multiple views per Compass layout), added as **Quick Controls items** and opened from **Settings > Gestures** with **Open a plugin view**, **Close the plugin view** and **Toggle the plugin view**. They also work with `ks://view/<pluginId>/<viewKey>` and `ks://view/close` links and the `getPluginViews`, `openPluginView` and `hidePluginView` commands. Access is controlled per role in **Settings > Users & Roles** with **Allow all plugin views** or per-view switches. See [Plugin views](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/views.md) for details.\r\n\r\n### Improvements\r\n\r\n- **Hungarian localization.** Magyar is available during onboarding and in Settings on the device and in the remote admin. All 6,206 current messages are translated. Thanks to gnagy78!\r\n- **Role selection and admin detection when importing users.** **Import from Home Assistant** used to show only on and off switches and gave the **Admin** role to the first person in alphabetical order. The import dialog and the setup **Users** step now have an **Admin** and **Household** role picker on every selected row. **Admin** is pre-selected for the owner of Kiosk Satellite's Home Assistant access token and for Home Assistant administrators. If no match is found, you need to choose at least one **Admin** user before continuing.\r\n- **Vietnamese wording updates.** Tan Tran reworded 49 Vietnamese messages across the alarm, Music Library, native dashboard, setup and Users & Roles screens. Lockdown Mode is now called Chế độ khóa chặt everywhere in Vietnamese.\r\n\r\n### Fixes\r\n\r\n- **Floating player not appearing over Native Dashboards (#2044).** Since 2026.12.28, native start dashboards open in a layer above the floating player, which left the player hidden underneath. The floating player is now drawn above opened Native Dashboards and dashboard plugin overlays and keeps its state. It hides while a Native Dashboard is in edit mode on the device. Dragging or flinging the player no longer triggers a Compass swipe.\r\n\r\n### Thank you for your support\r\n\r\nPlease consider supporting my work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea). I test everything on real hardware, which means buying devices to reproduce issues and check changes across different manufacturers and Android flavors. Your contributions help cover those purchases and make that testing possible.",
+      "changelog": "## What's new in Kiosk Satellite 2026.12.30\r\n\r\nThis update adds a Fan card, a Time Alarm card and many new popup options to Native Dashboards. The dashboard carousel is back for Home Assistant dashboards, and a new return button brings you back from apps opened on the kiosk. Compass swipes now start from the screen edges by default, which keeps them out of the way of sliders, carousels and cards with their own swipes.\r\n\r\n### New Feature: Fan card for Native Dashboards (#2069)\r\n\r\nThe new **Fan** card is under **Controls** in **Add card**.\r\n\r\n- **All the fan's controls on one card.** The card shows speed, preset modes, oscillation, direction and power, depending on what the fan supports. **Light** adds the light of a ceiling fan with its brightness.\r\n- **Three layouts.** Choose **Horizontal**, **Vertical** or **Compact**. A **Ring** lets you drag to set the speed and **Animate icon** turns the icon while the fan runs.\r\n- **More fan controls elsewhere.** Tile cards have new **Preset modes**, **Oscillation** and **Direction** features. The fan's more info dialog has all three controls too. See [Native Dashboards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#fan-card) for details.\r\n\r\n### New Feature: Time Alarm card for Native Dashboards (#2061)\r\n\r\nThe new **Time Alarm** card shows the kiosk's alarms on a native dashboard. You no longer need to open the Alarms view to see or set them.\r\n\r\n- **Seven layouts.** Choose **List**, **Tiles**, **Next alarm**, **Ring**, **Flip Clock**, **Week** or **Compact**. **Accent color** changes the color of the icon, switches, days and dial.\r\n- **Set and change alarms on the card.** Tap the plus to set an alarm with a wheel or a keypad. Use the switches to turn alarms on and off and tap an alarm to open its details.\r\n- **Skip the next ring.** **Skip** leaves out the next ring and **Undo** brings it back until its time is past. The `esphome.kiosk_satellite_alarm` event has a new `unskipped` type for a ring that was brought back. See [Native Dashboards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#time-alarm-card) for details.\r\n\r\n### New Feature: Popup size, position and appearance (#2056)\r\n\r\nNative dashboard popups used to have a fixed width and only two positions. You can now change how they look and where they open. Existing popups stay as they are.\r\n\r\n- **Position.** Pick one of nine places on the screen or turn on **Open where tapped** to open the popup next to the card you tapped. **Margins** keeps room free at the edges of the screen, such as above a dock.\r\n- **Size.** Set the **Width**, **Height** and **Maximum height** in pixels or as a percent of the screen.\r\n- **Appearance.** Change the **Corner radius**, **Background**, **Backdrop dim** and **Backdrop blur**. Blur is off on devices with about 1 GB of memory.\r\n- **Header.** Hide the header or add a **Subtitle** template and **Sub-buttons**. You can also choose whether to show a close button and whether a tap outside closes the popup.\r\n- **Defaults for a whole dashboard.** Most of these options are also under **Popup** in **Dashboard settings**, where they apply to all the dashboard's popups. See [Native Dashboards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#popups) for details.\r\n\r\n### New Feature: Dashboard carousel for Home Assistant dashboards\r\n\r\nSwipe left or right on a Home Assistant dashboard to move between its views, as you can on a native dashboard. A swipe past the first or last view moves to the Compass view on that side. Swipes on sliders, maps, pop-ups and cards with their own swipes stay with that card.\r\n\r\nTurn on **Enable dashboard carousel** under **Settings > Home Assistant > User Interface**. It is off by default, so you need to turn it on again if you used it before 2026.12.28. See [Navigation](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/navigation.md#dashboard-carousel) for details.\r\n\r\n### New Feature: Return button over apps opened from the kiosk (#2076)\r\n\r\nTurn on **Show return button** under **Settings > App Launcher** to show a round button over apps opened from the kiosk. Tap it to go back to the kiosk or drag it to another spot. It fades after a few seconds so it does not stand out over a video.\r\n\r\nThe button is off by default and needs the **Display over other apps** permission. It works with or without **Return automatically**. See [Kiosk and Lockdown](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/kiosk.md#staying-in-front) for details.\r\n\r\n### Improvements\r\n\r\n- **Compass swipes from the screen edges (#2051).** A new **Swipe trigger** setting under **Settings > Navigation > Compass options** now defaults to **Screen edges**. Choose **Anywhere on screen** to go back to how swipes worked before or **Two-finger swipe only** to leave all one-finger touches to the view. **Edge swipe width** sets how far from the edge a swipe can start, which helps with tablets in recessed wall frames. Two-finger swipes work anywhere on the screen and can be turned off with **Enable two-finger swipe**.\r\n- **No Compass swipes with a single view (#2077).** Compass no longer takes swipes when its layout has only one view. This leaves them to dashboards with their own swipe navigation.\r\n- **Bounce when there is no view to swipe to.** Swiping in a direction with no view now pulls the current view and springs it back. The dot on the position map moves the same way.\r\n- **Native dashboard carousel moves on to Compass.** With **Swipe trigger** set to **Screen edges**, a swipe past the first or last view now moves to the Compass view on that side from anywhere on the screen.\r\n- **Pictures in the Entity widget (#2073).** The screensaver's **Entity** widget now shows the picture of an `image` entity, such as a guest Wi-Fi QR code. Pick the entity under **Settings > Screensaver > Widgets**. See [Screensavers](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/screensavers",
       "package": "me.jxl.kiosk_satellite",
       "repository": "jxlarrea/kiosk-satellite",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "2026.12.29",
-      "version": "2026.12.29",
-      "versionName": "2026.12.29",
-      "publishedAt": "2026-12-21T05:54:23Z",
-      "versionCode": "410",
+      "releaseTag": "2026.12.30",
+      "version": "2026.12.30",
+      "versionName": "2026.12.30",
+      "publishedAt": "2026-12-22T13:42:38Z",
+      "versionCode": "411",
       "icon": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
       "banner": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/remote-ui/static/ks_banner_dark.svg",
-      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.29",
+      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.30",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 3286,
       "apk": {
-        "name": "kiosk-satellite-2026.12.29.apk",
-        "size": 271806558,
-        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.29/kiosk-satellite-2026.12.29.apk",
+        "name": "kiosk-satellite-2026.12.30.apk",
+        "size": 273029534,
+        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.30/kiosk-satellite-2026.12.30.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60712,7 +60712,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 3,
+        "downloadCount": 9,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -60720,11 +60720,11 @@
       },
       "variants": [
         {
-          "name": "kiosk-satellite-2026.12.29.arm64-v8a.apk",
-          "size": 118422033,
-          "versionCode": "410",
-          "versionName": "2026.12.29",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.29/kiosk-satellite-2026.12.29.arm64-v8a.apk",
+          "name": "kiosk-satellite-2026.12.30.arm64-v8a.apk",
+          "size": 118825809,
+          "versionCode": "411",
+          "versionName": "2026.12.30",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.30/kiosk-satellite-2026.12.30.arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60855,18 +60855,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 62,
+          "downloadCount": 17,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2026.12.29.armeabi-v7a.apk",
-          "size": 96493743,
-          "versionCode": "410",
-          "versionName": "2026.12.29",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.29/kiosk-satellite-2026.12.29.armeabi-v7a.apk",
+          "name": "kiosk-satellite-2026.12.30.armeabi-v7a.apk",
+          "size": 96932071,
+          "versionCode": "411",
+          "versionName": "2026.12.30",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.30/kiosk-satellite-2026.12.30.armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -60997,18 +60997,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 39,
+          "downloadCount": 18,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2026.12.29.x86_64.apk",
-          "size": 108929060,
-          "versionCode": "410",
-          "versionName": "2026.12.29",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.29/kiosk-satellite-2026.12.29.x86_64.apk",
+          "name": "kiosk-satellite-2026.12.30.x86_64.apk",
+          "size": 109330524,
+          "versionCode": "411",
+          "versionName": "2026.12.30",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.30/kiosk-satellite-2026.12.30.x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -61139,7 +61139,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -81739,27 +81739,27 @@
       "name": "Hinter",
       "shortDescription": "Hinter lets you tuck full Android apps and games into a sleek edge sidebar powered by private virtual displays. Keep apps alive in the background — even with the phone screen off —",
       "longDescription": "Hinter lets you tuck full Android apps and games into a sleek edge sidebar powered by private virtual displays. Keep apps alive in the background — even with the phone screen off — swipe them open with fluid **Liquid Drop** and **Iris Reveal** animations, or hand them straight back to full screen without restarting.\n\nIf a tap fails or a panel stutters, export the log soon afterwards and include the approximate time in your report. Touch failures now show the action and separate queue and dispatch times without adding tap coordinates. Frame reports distinguish callback timing from frame timestamps, and FPS checks separate the requested limit from what the reader received. Each service start marks the app version.\n\nOpen the app menu to see which settings follow **Global** defaults and which are **Custom**. Expand a row to change it. Games can use a separate limit while another game is in the panel (15 fps by default). Panel power options include 60 Hz and steady performance on supported devices. Hidden apps can be muted independently. Hinter removes its limits when you move a game to full screen.\n\nFor troubleshooting, the device report and exported log include display and compatibility information. Reader rates describe frames received by the virtual display, not the game's internal rendering rate.\n\nOther phones may work but are untested. Phone makers stop background apps in their own ways; the Status screen shows tips for Samsung, Xiaomi and OPPO/OnePlus/realme phones. If Hinter misbehaves on your phone, open a **[Device report](https://github.com/Grumb13/Hinter/issues/new?template=device_report.yml)** and attach the exported log (Logs → Export): its first lines and the `[Device]` line say what your phone offers Hinter.\n\n1. Install and start **[Shizuku](https://shizuku.rikka.app/)**.\n\n2. Download the latest `Hinter-v*.apk` from **[GitHub Releases](https://github.com/Grumb13/Hinter/releases)**. Each release also lists a `.sha256` checksum.\n\n3. Open **Hinter** and allow it in Shizuku. The bubble then switches on by itself (Hinter grants its own overlay permission through Shizuku); the round power button on the Status screen turns it off and on.\n\n4. Swipe inward from the edge handle to add your first app.\n\nRequires **JDK 21** and the **Android SDK** (`compileSdk = 37`).\n\nHINTER_RELEASE_KEYSTORE=/path/to/hinter-release.jks \\\n\nHINTER_RELEASE_STORE_PASSWORD=... \\",
-      "changelog": "**Full Changelog**: https://github.com/Grumb13/Hinter/compare/v1.7.1...v1.8.0",
+      "changelog": "**Full Changelog**: https://github.com/Grumb13/Hinter/compare/v1.8.0...v1.9.0",
       "package": "dev.grumb13.hinter",
       "repository": "Grumb13/Hinter",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.8.0",
-      "version": "1.8.0",
-      "versionName": "1.8.0",
-      "publishedAt": "2026-12-21T21:02:12Z",
-      "versionCode": "99",
+      "releaseTag": "v1.9.0",
+      "version": "1.9.0",
+      "versionName": "1.9.0",
+      "publishedAt": "2026-12-22T14:09:44Z",
+      "versionCode": "102",
       "icon": "https://raw.githubusercontent.com/Grumb13/Hinter/6fa0f18cd7b8154f27704c3d12724a148b8ce0ea/docs/logo.png",
       "banner": "https://raw.githubusercontent.com/Grumb13/Hinter/6fa0f18cd7b8154f27704c3d12724a148b8ce0ea/docs/banner.png",
-      "releaseUrl": "https://github.com/Grumb13/Hinter/releases/tag/v1.8.0",
+      "releaseUrl": "https://github.com/Grumb13/Hinter/releases/tag/v1.9.0",
       "embeddedIcon": "data:image/webp;base64,UklGRiYEAABXRUJQVlA4IBoEAADwGACdASqAAIAAPj0ci0SiIaETCVzsIAPEsoHYDvWq/77988OS/AfcBkHfMB0IPQA/wHUAehL5ansjr/QazLO0gTOO8FI/Lkshvcm97uBh9CnwBfKRfrjKRwkXR9J9bhV7EdZPBK4mY9DzZaq2HFVySaw/adfgs2kHQ9tfn7qt01pDZZ6wmtC729IjKU9xB1P6duOaMkpAZjmDdIhWaZp+E481Iw459XRmciphEhSy8dAnWhjP2vVRnaQqv16dm4FIuft/e/HP8DetQ6W0s1rAAP7+RQ6TnnxXI1r2tP7VuAvMxpoH6X62aMh9uybVeQsrZhQpjbuCLwNmey51Ed8/+ryf7P3EC9+VvmYf5WG9Ol+z3TwYwITnaxPQ3HrwzeRhrULZOrkFVx5qJKHonWO2yMVegifn/D30t7wdd46UccQwViW9d81NfezRMLebnmdMyZrrkC8De/4nUeL0gpgS2dNzgCikHI6xIfOU03nkAnKqw9mORczHnv/M9f9eZIGRRGpLb9l4k4LLgrmxbIgj3KPhY5ZuB05ReYIQWPHPUC9q+OQjZee9XuyQkbAiZTqvifa7kFeRM//HxdAHBVsX0EHYRTHGSqVDCiLUjOmbRKVc1cEjyetTFndg7icR4YNX5InIncau1j9TAAnJFBPiWbliqQT1JD8RFYCDDCcjC1ItRvG5gteoq1xWMlMVSZ4Sk3vhlKUEFEcF3HqN92nzVm9yLsNswiwECoEysZzDMYw5l/WOT63RSxGChro8uYh52kmnYSfzq3IkQSNvfivgaaaJNWqYjolaVc5TPOm9nDqBSMpjyBfhTImr4wt+Im9IAvQ/Ymb3805owGiKrWxd2UzltvLgamqxav8pj8mMEOvK9CgjCrwS37uTnGQ4dsi7bzngCnwv4tZeoAd/dR98F2Wrdxw94rnh9iNB4ben6Wim4MB3QWEy0e4rgRlOfWfyIh8Z6tPm79bEmxZC0nuQa/LDg4kk5zqJ/pdl4911BsXNTORzfEB51GFaoJJS0mrNmtJCXnJV9vud9ee7I1cqWXnUTQGkmXAzubP011eS/jVxDEd2VL46NH/f+h/ELXnXOJG7vGgGrOO8K8JVSh7ffGljeqfSlsP3QE1S77Z8jc3L5z+BiZtn0R10uJFJT4nj1IgzTLjlO3DeHup941hD/3rwC6Cdh6y2/SfIJ6+KH9P+DWuuGV+bLeNeEHsUZtXOWyUmShHm4eVqypRoF7gbMoeyuUDTYmnUqqfSRFj3Xh8ZWwjmamAwFgzScF8Gb0K1GBvGuQLMuW926gU3F0lfB2Ruvp6IO36z8+md90by+LqJ4R8PP/v+J+ovzo2Q/xN9IC2XiltRns5cfv9+VFNE/jXSyaNKDqtsp9v1jgXSAB2oEaHHtItUAAA=",
       "detectedPrice": "free",
       "githubStars": 0,
       "apk": {
-        "name": "Hinter-v1.8.0.apk",
-        "size": 2935674,
-        "download": "https://github.com/Grumb13/Hinter/releases/download/v1.8.0/Hinter-v1.8.0.apk",
+        "name": "Hinter-v1.9.0.apk",
+        "size": 2936734,
+        "download": "https://github.com/Grumb13/Hinter/releases/download/v1.9.0/Hinter-v1.9.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -81781,7 +81781,7 @@
           }
         ],
         "minSdkVersion": 29,
-        "targetSdkVersion": 36,
+        "targetSdkVersion": 37,
         "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
