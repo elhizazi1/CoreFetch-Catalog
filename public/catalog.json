@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T02:46:29.177331+00:00",
+  "generatedAt": "2026-12-22T03:16:26.751445+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -14534,27 +14534,27 @@
     },
     {
       "name": "DSHBox",
-      "shortDescription": "当前版本 **v1.6.1**（2026-12-08）：**Debian层导入修复 · 工作区整体导入与导出。**",
-      "longDescription": "当前版本 **v1.6.1**（2026-12-08）：**Debian层导入修复 · 工作区整体导入与导出。**\n\n1. **整个工作区（`/root/projects`）一键导入与导出**：导出到共享区 `projects-backup`，支持覆盖与增量两种导入方式；\n\n2. **修复 Debian 运行环境层导入失败**：修复升级后导入 Debian 运行环境失败的问题；\n\n3. **运行环境失败提示**：换层失败时不再误报为「软件包索引获取失败」，并新增运行环境安装日志，可在「诊断与日志」中查看与导出。\n\n各版本完整变更见 **[CHANGES.md](CHANGES.md)**。\n\na.局域网网关：同一网络内的设备可打开本机 DSH 页面；支持访问密钥、含/不含密钥的地址、二维码、在线设备数与「全部断开并重置密钥」。\n\nb.访问控制：密钥持久化、常量时间比较、门禁 Cookie 签名校验与失败限速；密钥轮换后旧链接与旧会话同步失效。\n\nc.网络适配：检测 Wi-Fi 私网地址并绑定；系统 VPN 占用时绕行非 VPN 网络并给出提示。\n\n首页新增「远程」页签，用于连接电脑或其他设备上的 DSH。远程会话与本地 DSH 共用同一套宿主、文件交付与诊断能力。\n\n独立的内置浏览器工作区，通过随包 `browser-use` 插件与沙箱 CLI 向 DSH 开放 **24 项工具**。新用户默认装配，可在首页 Cordis 页签的「DSH浏览器自动化」开关中独立控制。\n\nBrowser 负责**内置网页**，Pilot 负责**手机原生应用**，由 DSH 选择调用。复杂跨页面任务恢复、长时流式响应及部分媒体、站点兼容场景仍待完善，不保证所有任务均可全自动完成。\n\n内建 **40 项普通手机操控能力**，另有 **完全 Shizuku** 独立特权开关，并在内嵌沙箱与安卓应用层之间建立一条**信箱通道**（文件投递，无网络、无共享内存），让沙箱内的 DSH 安全可控地操控与连接手机。采用「UI 适配 + 内核平台」两层结构嵌入；内核以 **Apache-2.0** 独立发布于 [interlock-relay](https://github.com/WSK-build/interlock-relay) 仓库，本仓库调用并做 UI 层适配。",
-      "changelog": "## v1.6.1（versionCode 17）— Debian层导入修复 · 工作区整体导入与导出\r\n\r\n**新增**\r\n\r\n- **整个工作区（root/projects）一键导入与导出**：导出到共享区 projects-backup，导入支持覆盖与增量两种方式。\r\n\r\n**修复**\r\n\r\n- **Debian 运行环境层导入失败**：修复升级后导入 Debian 运行环境失败的问题。\r\n\r\n**优化**\r\n\r\n- **运行环境失败提示**：换层失败时不再误报为「软件包索引获取失败」，并新增运行环境安装日志，可在「诊断与日志」中查看与导出。\r\n\r\n## 四个包说明\r\n\r\n| 包 | 作用 |\r\n|---|---|\r\n| `dshbox-v1.6.1-system-release.apk` | 系统 WebView 版，约 39 MB；体积较小，适合系统 WebView 较新的设备 |\r\n| `dshbox-v1.6.1-gecko-release.apk` | 内置 Gecko 版，约 128 MB；不依赖系统 WebView，适合低版本或特殊 WebView 环境 |\r\n\r\n两个 APK 选择其中一个安装即可，同包名、同签名，可互相覆盖安装；\r\n\r\n---\r\n以下两包为运行环境包构建资产，不用下载：\r\n\r\n| 包 | 作用 |\r\n|---|---|\r\n| `dshapp-runtime-debian-arm64-0.1.0.tar.zst` | 运行环境整包，在设置页「离线导入运行环境包」中导入 |\r\n| `0.2.2-rc.5.tar.zst` | 官方 DSH 离线更新包，在设置页「更新 DSH（离线）」中导入 |\r\n\r\n感谢你使用 DSHBox！如果使用中遇到问题或有改进建议，欢迎通过 [Issues](https://github.com/WSK-build/DSHBox/issues) 反馈。\r\n\r\n**用户交流QQ群：2163082322**\r\n\r\n---\r\n\r\n## v1.6.1 (versionCode 17) — Debian layer import fix · Whole-workspace import and export\r\n\r\n**Highlights**: The whole workspace can now be exported and imported with one tap from the file manager, and importing the Debian runtime layer no longer fails after an upgrade. Runtime failures now report the real cause and write a dedicated install log.\r\n\r\n**New**\r\n\r\n- **One-tap import and export of the whole workspace (root/projects)**: export to the shared-area projects-backup, and import back with either overwrite or incremental mode.\r\n\r\n**Fixes**\r\n\r\n- **Debian runtime layer import failure**: fixed failed Debian runtime imports after an upgrade.\r\n\r\n**Optimizations**\r\n\r\n- **Clearer runtime failure reporting**: a layer swap failure is no longer misreported as a package index failure, and the runtime install log is now available for viewing and export in Diagnostics.\r\n\r\n## Four packages\r\n\r\n| Package | Purpose |\r\n|---|---|\r\n| `dshbox-v1.6.1-system-release.apk` | System WebView build, about 39 MB; smaller, for devices with a recent system WebView |\r\n| `dshbox-v1.6.1-gecko-release.apk` | Embedded Gecko build, about 128 MB; no system WebView dependency, for older or special WebView environments |\r\n\r\nInstall either APK; both share the same package name and signature and can overwrite each other.\r\n\r\n---\r\nThe following two packages are runtime build assets and do not need to be downloaded:\r\n\r\n| Package | Purpose |\r\n|---|---|\r\n| `dshapp-runtime-debian-arm64-0.1.0.tar.zst` | Full runtime package; import via “Offline runtime package import” in Settings |\r\n| `0.2.2-rc.5.tar.zst` | Official DSH offline update package; import via “Update DSH (offline)” in Settings |\r\n\r\nThanks for using DSHBox! If you run into problems or have suggestions, please report them via [Issues](https://github.com/WSK-build/DSHBox/issues).\r\n\r\n**QQ group: 2163082322**",
+      "shortDescription": "当前版本 **v1.6.2**（2026-12-22）：**DSH 0.3.0 适配修复 · 健康探活凭证写入修复。**",
+      "longDescription": "当前版本 **v1.6.2**（2026-12-22）：**DSH 0.3.0 适配修复 · 健康探活凭证写入修复。**\n\n1. **修复 DSH 升级 0.3.0-rc.x 后崩溃**：DSH 0.3.0 起会把每次 token 兑换持久化为一条设备凭证并重写整份 `.credentials.yaml`，原有健康探活每 2 秒携带 token 探测一次，导致凭证账本持续膨胀、DSH 响应变慢直至被判定无响应并反复重启。健康探活改为先用 launchToken 兑换一次浏览器 Cookie，之后复用该 Cookie 探测，不再持续写入凭证账本；Cookie 失效时自动重新兑换，并保留端口占用者识别。\n\n各版本完整变更见 **[CHANGES.md](CHANGES.md)**。\n\na.局域网网关：同一网络内的设备可打开本机 DSH 页面；支持访问密钥、含/不含密钥的地址、二维码、在线设备数与「全部断开并重置密钥」。\n\nb.访问控制：密钥持久化、常量时间比较、门禁 Cookie 签名校验与失败限速；密钥轮换后旧链接与旧会话同步失效。\n\nc.网络适配：检测 Wi-Fi 私网地址并绑定；系统 VPN 占用时绕行非 VPN 网络并给出提示。\n\n首页新增「远程」页签，用于连接电脑或其他设备上的 DSH。远程会话与本地 DSH 共用同一套宿主、文件交付与诊断能力。\n\n独立的内置浏览器工作区，通过随包 `browser-use` 插件与沙箱 CLI 向 DSH 开放 **24 项工具**。新用户默认装配，可在首页 Cordis 页签的「DSH浏览器自动化」开关中独立控制。\n\nBrowser 负责**内置网页**，Pilot 负责**手机原生应用**，由 DSH 选择调用。复杂跨页面任务恢复、长时流式响应及部分媒体、站点兼容场景仍待完善，不保证所有任务均可全自动完成。\n\n内建 **40 项普通手机操控能力**，另有 **完全 Shizuku** 独立特权开关，并在内嵌沙箱与安卓应用层之间建立一条**信箱通道**（文件投递，无网络、无共享内存），让沙箱内的 DSH 安全可控地操控与连接手机。采用「UI 适配 + 内核平台」两层结构嵌入；内核以 **Apache-2.0** 独立发布于 [interlock-relay](https://github.com/WSK-build/interlock-relay) 仓库，本仓库调用并做 UI 层适配。\n\n从 Pilot 进入独立的“开发者模式”面板。该面板提供的是面向高级用户的完整能力，不属于 Pilot 手机助手的受控审批体系：\n\n插件市场内置 **awesome-dsh-plugin** 与 **[awesome-dsh-mobile-plugins](https://github.com/WSK-build/awesome-dsh-mobile-plugins)** 两大实时数据源，后者为 DSHBox 专为移动端 DSH 插件生态新建的仓库，用户可以提交 PR，共建生态。",
+      "changelog": "## v1.6.2（versionCode 18）— DSH 0.3.0 适配修复 · 健康探活凭证写入修复\r\n\r\n**修复**\r\n\r\n- **DSH 升级 0.3.0-rc.x 后凭证账本持续膨胀、崩溃、反复重启**：DSH 0.3.0 起会把每次 token 兑换持久化为一条设备凭证并重写整份 `.credentials.yaml`，原有健康探活每 2 秒携带 token 探测一次，导致凭证账本持续膨胀、DSH 响应变慢直至被判定无响应并反复重启。健康探活改为先用 launchToken 兑换一次浏览器 Cookie，之后复用该 Cookie 探测，不再持续写入凭证账本；Cookie 失效时自动重新兑换，并保留端口占用者识别。\r\n\r\n## 四个包说明\r\n\r\n| 包 | 作用 |\r\n|---|---|\r\n| `dshbox-v1.6.2-system-release.apk` | 系统 WebView 版，约 39 MB；体积较小，适合系统 WebView 较新的设备 |\r\n| `dshbox-v1.6.2-gecko-release.apk` | 内置 Gecko 版，约 128 MB；不依赖系统 WebView，适合低版本或特殊 WebView 环境 |\r\n\r\n两个 APK 选择其中一个安装即可，同包名、同签名，可互相覆盖安装；\r\n\r\n---\r\n以下两包为运行环境包构建资产，不用下载：\r\n\r\n| 包 | 作用 |\r\n|---|---|\r\n| `dshapp-runtime-debian-arm64-0.1.0.tar.zst` | 运行环境整包，在设置页「离线导入运行环境包」中导入 |\r\n| `0.3.0-rc.4.tar.zst` | 官方 DSH 离线更新包，在设置页「更新 DSH（离线）」中导入 |\r\n\r\n感谢你使用 DSHBox！如果使用中遇到问题或有改进建议，欢迎通过 [Issues](https://github.com/WSK-build/DSHBox/issues) 反馈。\r\n\r\n**用户交流QQ群：2163082322**\r\n\r\n---\r\n\r\n## v1.6.2 (versionCode 18) — DSH 0.3.0 compatibility fix · Health-probe credential write fix\r\n\r\n**Highlights**: Fixed crashes and restart loops after upgrading DSH to 0.3.0-rc.x; the health probe now exchanges for a browser cookie once and reuses it instead of writing a new device credential on every check.\r\n\r\n**Fixes**\r\n\r\n- **Credential ledger growth, crashes and restart loops after upgrading DSH to 0.3.0-rc.x**: Starting with DSH 0.3.0, every token exchange is persisted as a device credential and rewrites the entire `.credentials.yaml`; the previous health probe sent a token every 2 seconds, so the credential ledger kept growing, DSH became slow and was eventually judged unresponsive and restarted repeatedly. The health probe now exchanges the launch token for a browser cookie once and reuses that cookie, so it no longer keeps writing to the credential ledger; when the cookie becomes invalid it automatically exchanges again while preserving port-occupant detection.\r\n\r\n## Four packages\r\n\r\n| Package | Purpose |\r\n|---|---|\r\n| `dshbox-v1.6.2-system-release.apk` | System WebView build, about 39 MB; smaller, for devices with a recent system WebView |\r\n| `dshbox-v1.6.2-gecko-release.apk` | Embedded Gecko build, about 128 MB; no system WebView dependency, for older or special WebView environments |\r\n\r\nInstall either APK; both share the same package name and signature and can overwrite each other.\r\n\r\n---\r\nThe following two packages are runtime build assets and do not need to be downloaded:\r\n\r\n| Package | Purpose |\r\n|---|---|\r\n| `dshapp-runtime-debian-arm64-0.1.0.tar.zst` | Full runtime package; import via “Offline runtime package import” in Settings |\r\n| `0.3.0-rc.4.tar.zst` | Official DSH offline update package; import via “Update DSH (offline)” in Settings |\r\n\r\nThanks for using DSHBox! If you run into problems or have suggestions, please report them via [Issues](https://github.com/WSK-build/DSHBox/issues).\r\n\r\n**QQ group: 2163082322**",
       "package": "com.dshbox.app",
       "repository": "WSK-build/DSHBox",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.6.1",
-      "version": "1.6.1",
-      "versionName": "1.6.1",
-      "publishedAt": "2026-12-08T08:46:42Z",
-      "versionCode": "17",
+      "releaseTag": "v1.6.2",
+      "version": "1.6.2",
+      "versionName": "1.6.2",
+      "publishedAt": "2026-12-22T03:05:26Z",
+      "versionCode": "18",
       "icon": "https://raw.githubusercontent.com/WSK-build/DSHBox/e999c89378a37df141910fb0b3915451c5969332/app/src/main/res/drawable-nodpi/ic_launcher_fg_empty.png",
-      "releaseUrl": "https://github.com/WSK-build/DSHBox/releases/tag/v1.6.1",
+      "releaseUrl": "https://github.com/WSK-build/DSHBox/releases/tag/v1.6.2",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 903,
       "apk": {
-        "name": "dshbox-v1.6.1-gecko-release.apk",
-        "size": 133939069,
-        "download": "https://github.com/WSK-build/DSHBox/releases/download/v1.6.1/dshbox-v1.6.1-gecko-release.apk",
+        "name": "dshbox-v1.6.2-gecko-release.apk",
+        "size": 133940029,
+        "download": "https://github.com/WSK-build/DSHBox/releases/download/v1.6.2/dshbox-v1.6.2-gecko-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -14650,7 +14650,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 36,
-        "downloadCount": 3482,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "dccfb95cf42a441e6c78868617942c29a6c63d30c2da806a438249e0777f9053"
@@ -14658,11 +14658,11 @@
       },
       "variants": [
         {
-          "name": "dshbox-v1.6.1-system-release.apk",
-          "size": 40609187,
-          "versionCode": "17",
-          "versionName": "1.6.1",
-          "download": "https://github.com/WSK-build/DSHBox/releases/download/v1.6.1/dshbox-v1.6.1-system-release.apk",
+          "name": "dshbox-v1.6.2-system-release.apk",
+          "size": 40607711,
+          "versionCode": "18",
+          "versionName": "1.6.2",
+          "download": "https://github.com/WSK-build/DSHBox/releases/download/v1.6.2/dshbox-v1.6.2-system-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -14758,7 +14758,7 @@
           ],
           "minSdkVersion": 29,
           "targetSdkVersion": 36,
-          "downloadCount": 4202,
+          "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "dccfb95cf42a441e6c78868617942c29a6c63d30c2da806a438249e0777f9053"
@@ -81874,30 +81874,33 @@
       "name": "NextTools",
       "shortDescription": "Privacidad 100 % local, visor PDF, claves, escáner QR y diagnóstico Android.",
       "longDescription": "NextTools es una caja de herramientas todo en uno para Android pensada para cuidar tu privacidad, diagnosticar tu teléfono y resolver tareas diarias sin anuncios, sin cuentas y funcionando 100 % sin Internet por defecto.\n\n¿Qué incluye NextTools?\n\n• Mi Equipo y Salud: estado real de batería, temperatura, memoria, procesador, pruebas rápidas de pantalla/audio/táctil y ficha completa de hardware (pantalla, cámaras, códecs, GPU y almacenamiento).\n• Escudo de Privacidad APK: revisa qué permisos y rastreadores tienen tus aplicaciones instaladas sin subir archivos a ningún servidor.\n• Limpieza y Modo Juegos: calcula el espacio y caché real por aplicación, detecta archivos duplicados en carpetas que tú elijas y reduce distracciones mientras juegas.\n• Claves y Mensajes Privados: crea contraseñas seguras, frases fáciles o PIN con auto-borrado del portapapeles en 45 segundos, y protege o abre mensajes con doble candado y segunda llave opcional.\n• Privacidad de Fotos (EXIF) y Caja PDF Local: elimina ubicación GPS, modelo de cámara, fecha y metadatos ocultos antes de compartir tus fotos o documentos PDF, con visor integrado sin publicidad.\n• Escáner y Generador QR/Barras: lectura rápida sin conexión con alertas ante enlaces sospechosos y generación de códigos QR nítidos en tu teléfono.\n• Sensores y GPS: brújula, nivel de burbuja, sonómetro en RAM (sin grabar voz), detector de metales, luxómetro, barómetro y linterna LED con modo SOS.\n• Internet y Cortafuegos Local: revisa canales Wi-Fi saturados, calidad de señal móvil, dispositivos cercanos en tu red local / Bluetooth BLE y bloquea Internet por aplicación mediante VPN 100 % local (sin servidores externos).\n\nPrivacidad por diseño:\n- Sin anuncios, sin analíticas y sin cuentas obligatorias.\n- Tu historial se guarda únicamente en tu dispositivo.\n- Al exportar o compartir reportes se ocultan por defecto GPS, Wi-Fi, IP y MAC.\n- Opcionalmente soporta Shizuku (Nivel 2) para acciones avanzadas sin Root y edición Power Root (Nivel 3) compilada aparte.\n\nSoftware libre bajo licencia GNU GPL v3.0.",
-      "changelog": "## NextTools v2.9.8 (Compilación 38)\n\n### Novedades principales\n- **Cartelera de novedades de 3 pestañas (WhatsNewChangelogDialog + WhatsNewTabsContent):** pestañas **Actual**, **Funciones** (índice completo desde QuickToolSearchCatalog con salto en 1 toque) e **Historial**, etiquetas *Keep a Changelog* y acceso permanente en *Mi Equipo → Ficha → Acerca de NextTools y Legal*.\n- **Auditoría Wi-Fi proactiva en la app (WifiSecurityAuditDialog, TrustedWifiNetworksSection):** diálogo con nivel de riesgo, recomendación práctica y gestión de redes confiables mediante huella SHA-256 local.\n- **Indicador dinámico Shizuku/Root y limpieza interna:** transiciones NextToolsPrivilegeMotion, cancelación cooperativa en ExtendedDeviceTelemetryRepository, blindaje \u0007pplicationContext en ResourceBudgetGovernor y corrección Detekt (WhatsNewDialogTab.kt).\n- **Actualización directa sobre compilación 37 (\u000b2.9.8):** \u000bersionCode = 38, firmado con la llave oficial definitiva (CN=sthanfv, huella SHA-256 \b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55).\n\n### Integridad SHA-256\n- **NextTools-v2.9.8-build38-R8-instalable.apk** (2,612,211 bytes): `3E3D5189DC5C2807D6D509756C8140DD51EA88132342F7B3686398D7B3FA988D`\n- **NextTools-v2.9.8-build38-debug.apk** (16,025,326 bytes): `2A6DCC7A34884ECA5D5C0059CA179632C154D1B8CE33F0C6CE66CA26B594F663`",
+      "changelog": "## NextTools v3.0.0 (Compilación 40 · Android 17 API 37)\n\n### Novedades principales\n- **Migración completa a Android 17 (API 37):** compileSdk = 37, \targetSdk = 37, minSdk = 26, Compose BOM 2026.12.00, CameraX 1.7.0, AndroidX Core 1.20.0, Lifecycle 2.11.1 y ZXing 3.6.0.\n- **Remediaciones de auditoría y cumplimiento:**\n  - LocalNetworkPermissionPolicy para permisos de red local.\n  - DiagnosticExportFormatters y SemanticColors desacoplados respetando ≤ 450 líneas por archivo .kt.\n  - Mejoras en HardwareActuatorController, FirewallPersistenceReceiver, ApkInstallStatusReceiver, QrUrlReputationSupport y PdfPrivacyToolboxEngine.\n  - WhatsNewHistoricalEntries separado para mantener WhatsNewChangelogCatalog ágil y limpio.\n- **Compilación oficial R8 + Baseline Profile verificada en PC:**\n  - \u000berifyQuickLocal: Detekt",
       "package": "com.nexttools.app",
       "repository": "sthanfv/NextTools",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.9.8-b38",
-      "version": "2.9.8-b38",
-      "versionName": "2.9.8",
-      "publishedAt": "2026-12-20T22:58:40Z",
-      "versionCode": "38",
-      "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v2.9.8-b38",
+      "releaseTag": "v3.0.0",
+      "version": "3.0.0",
+      "versionName": "3.0.0",
+      "publishedAt": "2026-12-22T03:10:10Z",
+      "versionCode": "40",
+      "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v3.0.0",
       "embeddedIcon": "data:image/webp;base64,UklGRjAEAABXRUJQVlA4ICQEAACwFgCdASqAAIAAPj0cikOiIaEWTMwcIAPEsYN8cwPwIeTzPqPw5eh/I3qiT0+AB7Pf8/u6twxvTnoAdMF+0GCAewjfJ/Gax1IJPpiZysqLrq/sAJDq2g23LHWILItfQ55oPcRTKjD14pdCkjvTnygVmqsvnOzavStG8kdyIQkX5G6uoVI4apV1cmLYjzs2qwEMrtYCyDhSAx+KNEco2JtpcOE6mJeKqbBERFbjgfpRPK0O8x5MaL9eYLbhh8MwAP76XchBT522jNnY/5SrfTfsDi25AKHKqW9WA9cV4hmWIQm1zqWfACziRdLziczd8UuB6tNIgud2L5U0taaM6oScUWPZUmbd8XJnECjptDCL8TCQOxoC6b4caGJGD1aC5OWIuCmniix7V/h8MT/bxn4NXfeBhrxh5j/8Rn+FPaofUlc+EaDe22BlSaWVUOtZL9pHJf/v+paJYsLOs0uRPv6sZA0zraxyuOJUxRsWukaqaaqIfGtoGWw2Gt3SWJ1Z16aEV/hOysDt0K79xtWk8uvi7BvcjR+WLq8KXdev/2CfDKb//yNG/f/5r2/+f/+2Ex7AVcZbKiaiP0bcGp7JA86tCodDz3AJvnHDe8tMp9m5s0cbS6ZrK3wtsA9Ny9tD4N091XAQHTbCf5GM9Pv/8yg/u5v+YAR//Xv0dfS5fPpNDs37m78xn/ByZ/AFZ1VM9bO1nrMcwU6a9P24TNZYw9G0T5mcvL96sd8ncQGohvlNbFviD2sM8+o+/u16yxws9N1fiTyXXkwlOMGesVpLI77Ftmr7ph+Gb2s/75Mvpc3Lh/yr/6HJimd6n+/nt/+3/P/S6vxzvsjnOCdOnuNqyd3O5Xr+m3+8icvf/jEY4e7XynP7R/uPN2hmsQTJC360H2G3K/slr7wF6eD4JG3lJDdzP474Px0LUcazV/z7qMmGFYnKnkAYt4Bl71n96AICJB9Kj96Jvtd72YHUbawzssY8in4rnJzMuOs0no8wMl/sHo0kEaNxBAaYK1W1x2az6mG72bWOwEiwQelD0tTelZK8VrFzs86CPizf0abPThxarMusVz/WGvo9lks6oveV1RytWX4O3AcVU/ZxX31G9yz8tJNE8f14VkJAxwAhU8Kz0RQCLlF7Y51kh6kJQfR+WFQ6kYiBioUDDypioTc3g4dDid9SJfvTyXONaiiExediTXWayrBpbpBabaw2e4oTBeOf3XEf+D5oWf9zkeC1+owRJZ+0q4lgSuF5aCdemmtoaiuZeHKbL/jrGUDFF+v67bD7DbKkB+l0Jf4BaLdZzhlUc0y81P6ieZnC7SDTr+hOsT6oqxk1RZc1SWz/JJrQT0woQk+2Htlm/3ItM8JhOO8bpuUF69lqQB4lqA1HeltqV0LFtoC4IzXlHcCfu1EqR75+OAAA",
       "githubStars": 0,
       "apk": {
         "name": "NextTools-R8-instalable.apk",
-        "size": 2612211,
-        "download": "https://github.com/sthanfv/NextTools/releases/download/v2.9.8-b38/NextTools-R8-instalable.apk",
+        "size": 3021055,
+        "download": "https://github.com/sthanfv/NextTools/releases/download/v3.0.0/NextTools-R8-instalable.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
           },
           {
             "name": "android.permission.ACCESS_FINE_LOCATION"
+          },
+          {
+            "name": "android.permission.ACCESS_LOCAL_NETWORK"
           },
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -81941,6 +81944,9 @@
             "name": "android.permission.POST_NOTIFICATIONS"
           },
           {
+            "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+          },
+          {
             "name": "android.permission.RECEIVE_BOOT_COMPLETED"
           },
           {
@@ -81966,8 +81972,8 @@
           }
         ],
         "minSdkVersion": 26,
-        "targetSdkVersion": 36,
-        "downloadCount": 2,
+        "targetSdkVersion": 37,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55"
@@ -81975,17 +81981,20 @@
       },
       "variants": [
         {
-          "name": "NextTools-v2.9.8-build38-R8-instalable.apk",
-          "size": 2612211,
-          "versionCode": "38",
-          "versionName": "2.9.8",
-          "download": "https://github.com/sthanfv/NextTools/releases/download/v2.9.8-b38/NextTools-v2.9.8-build38-R8-instalable.apk",
+          "name": "NextTools-v3.0.0-R8-instalable.apk",
+          "size": 3021055,
+          "versionCode": "40",
+          "versionName": "3.0.0",
+          "download": "https://github.com/sthanfv/NextTools/releases/download/v3.0.0/NextTools-v3.0.0-R8-instalable.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
             },
             {
               "name": "android.permission.ACCESS_FINE_LOCATION"
+            },
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
             },
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -82029,6 +82038,9 @@
               "name": "android.permission.POST_NOTIFICATIONS"
             },
             {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
               "name": "android.permission.RECEIVE_BOOT_COMPLETED"
             },
             {
@@ -82054,13 +82066,23 @@
             }
           ],
           "minSdkVersion": 26,
-          "targetSdkVersion": 36,
+          "targetSdkVersion": 37,
           "downloadCount": 0,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55"
           ]
         }
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/1.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/2.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/3.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/4.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/5.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/6.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/7.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/92199b6e54875ae987d8925e97b86b6b37350d4d/fastlane/metadata/android/es-ES/images/phoneScreenshots/8.jpg"
       ]
     },
     {
