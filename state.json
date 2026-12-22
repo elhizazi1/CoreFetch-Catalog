@@ -159917,7 +159917,7 @@
           "name": "OpenManager",
           "shortDescription": "Dual-panel file manager with APK, DEX/Smali, hex and archive tools",
           "longDescription": "<b>OpenManager</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.\n\n<b>Files</b>\n• Two panels side by side: copy, move and compare between them\n• Archives: browse, extract and create ZIP, 7z, RAR, TAR and more; edit inside a ZIP or APK like a folder (cut, copy, paste, delete, rename, create)\n• FTP, SFTP, SMB and WebDAV, bookmarks, recycle bin, search, checksums\n• Encrypted vault (.om4) for private files\n• Icon packs (Classic, 3D, Paper, Material, Duotone and more) and Material You themes\n\n<b>APK and reverse engineering</b>\n• APK info, install, extract, sign (v1–v3) and AntiSplit (APKS/XAPK/APKM to APK)\n• DEX/Smali editor, Java decompiler (JADX), Apktool round trip\n• ARSC and AXML editors, hex editor with data inspector, ELF viewer, SQLite browser\n\n<b>Tools</b>\n• Code editor with syntax highlighting for dozens of languages\n• Terminal with root or Shizuku, and a script auditor that warns before a script touches the system\n• App manager and debloater, running processes, RAM and CPU monitor\n• Image, video (including AV1), audio and PDF viewers\n\n<b>Privacy</b>\nNo ads, no trackers, no Google services. The app only goes online for the servers you add.\n\nSource code (GPL-3.0): https://github.com/uamo11/OpenManager",
-          "changelog": "# OpenManager v3.6.15: Una terminal más rápida y estable, tamaños en unidades de 1024 y escribir sobre la lista para filtrar\n\n### ⚡ Terminal más rápida\n- Procesar la salida de un comando es mucho más rápido. En una prueba con 60000 líneas (medida en un PC, no en el teléfono), el texto chino tarda 19 veces menos, los acentos combinados 5 veces menos, el dibujo de cajas 3 veces menos y el texto ASCII la mitad.\n- El ancho de cada carácter (chino, japonés, coreano, emoji, acentos, dibujo de cajas) sale ahora de una tabla en lugar de dos búsquedas por carácter. La terminal lo consulta por cada carácter que recibe y por cada celda que pinta.\n- Las líneas con caracteres anchos o combinados ya no se recorren desde el principio por cada celda que se escribe en ellas.\n- Una línea de ideogramas, kana o hangul, de dibujo de cajas o de Braille (las gráficas de `btop` y similares) se pinta de una vez y no carácter a carácter. El ancho de los caracteres que no son ASCII se recuerda entre fotogramas.\n- Abrir una pestaña nueva ya no consulta el root en el hilo principal. Con `su` instalado pero sin conceder, la pestaña se quedaba esperando al aviso de root.\n- Volver a la terminal ya no vuelve a medir la fuente.\n\n### 🛡️ Terminal más estable\n- Se corrigen secuencias que cerraban la app:\n  - restablecer un color con una palabra o con un número fuera de la tabla (`\\e]104;x\\a`);\n  - cambiar los atributos de un área con el modo origen y márgenes;\n  - un carácter ancho a la derecha del margen derecho;\n  - una imagen sixel con un tamaño inventado en la cabecera, que pedía gigabytes de memoria.\n- Si una secuencia falla, la terminal se salta solo ese byte y sigue mostrando el resto de la salida, en lugar de cerrar la app.\n- Al agrandar una imagen sixel se reservaba cuatro veces la memoria necesaria.\n\n### 📏 Tamaños en unidades de 1024 en toda la app (#20)\n- Propiedades decía 1,07 GB de un archivo que la lista mostraba como 1,00 GB: Android cuenta en unidades de 1000 y la lista en unidades de 1024. Ahora toda la app usa 1024: Propiedades, menús, operaciones, apps, bóveda y visores. Propiedades añade además los bytes exactos, por ejemplo «1.00 MB (1048576 B)».\n- Con varios archivos seleccionados, el menú de pulsación larga cuenta las carpetas aparte («12 MB + 2 carpetas»), como la barra de selección, en vez de sumar el tamaño de su entrada.\n\n### ⌨️ Teclado físico, búsqueda y panel activo (#21)\n- Escribir con un teclado sobre la lista abre el filtro rápido con esas letras y filtra al instante, como en MT Manager. La tecla «/» abre el filtro vacío.\n- «Saltar a ruta» y «Buscar archivos» se abren con el teclado ya visible, e Intro confirma (antes pasaba al campo siguiente). En «Saltar a ruta» basta con escribir el nombre de una carpeta de la actual y pulsar Intro.\n- En los diálogos de nombre (crear, renombrar), de contraseña de un archivo comprimido y en el campo de crear archivo, soltar Intro ya no mueve el foco a otro campo.\n- Nuevo ajuste en Apariencia: «Línea bajo el panel activo». Muestra una línea del color del tema en el borde inferior del panel activo, para ver de un vistazo sobre cuál actúa la barra inferior. Viene desactivado.\n\n### 🧩 Apps editadas que vuelven a abrir en Android 10 y anteriores\n- Las apps a las que se quitaban o añadían Toasts y diálogos, o cuyo DEX se editaba (cadenas, clases, paquetes, Smali), dejaban de abrir en Android 10 y anteriores: el DEX se guardaba siempre en el formato 040, que solo aceptan Android 11 y posteriores («Dex version 040 is not supported»). Ahora cada DEX conserva su formato original (035, 037, 038 o 039) y solo pasa a uno más nuevo si el código añadido usa una instrucción que el original no tiene.\n\n### 🔀 Copiar, editar y borrar cambios al comparar archivos (#22)\n- En «Comparar», tocar un cambio abre sus acciones, como en MT Manager: copiar izquierda → derecha o derecha → izquierda, borrar las líneas de un lado, editarlas en un diálogo o copiarlas al portapapeles.\n- Los botones Deshacer y Guardar de la barra escriben solo el archivo cambiado. El nombre de un archivo sin guardar lleva un asterisco, y salir con cambios pregunta si guardarlos.\n- Las líneas que no se tocan se escriben igual, byte a byte: se respetan CRLF/LF, también mezclados, y la falta de salto final.\n- Un archivo de solo lectura (dentro de un comprimido, por ejemplo) o que no es UTF-8 solo deja copiar sus líneas, nunca reescribirlo.\n\n### 🌙 Tema de lectura en páginas HTML y MHTML\n- El visor de páginas web tiene ⋮ → «Tema de lectura»: Original, Día, Sepia, Noche y AMOLED. Colorea el fondo, el texto, los títulos, los enlaces, las tablas, los bordes y el código. Las imágenes, los SVG y los vídeos no se invierten.\n- La elección se guarda para todas las páginas (.html, .mht, .mhtml) y se vuelve a aplicar al recargar. Mientras no se elija ninguno, la página se abre oscura si el sistema está en modo oscuro.\n- El resaltado de la lectura en voz alta y el de la búsqueda se siguen viendo con cualquier tema.\n\n### 📄 El PDF de un libro se lee bien en voz alta\n- Imprimir a PDF desde el lector de libros con un tema oscuro daba un PDF con texto en imagen: sombras, fondo oscuro y la fuente variable se convertían en dibujos. Al imprimir se usan ahora texto negro sobre blanco, una fuente serif del sistema y sin sombras ni filtros.\n- El lector de PDF lee el texto de los PDF que crean Chrome y Android (Skia), también en cirílico y otros alfabetos. Antes salían letras sueltas, palabras pegadas o letras equivocadas. Ahora se ordena por su posición en la página, se usan los anchos reales de cada letra, se leen los rangos ToUnicode con lista y el texto dentro de formularios (Form XObject) y de flujos de objetos.\n---\n### SHA-256\n```\n0af0da20c216651939c79e1f7380c099a0c2d86f8838efc951a73c2296fc7e81  OpenManager-v3.6.15-release.apk\n38ad26230eaadeb77db0a730a9bd90497c4bda9cf757335c426bc02bd245475d  OpenManager-v3.6.15-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalle",
+          "changelog": "# OpenManager v3.6.16: SFTP y SSH más rápidos y eficientes, terminal fluida bajo ráfagas, y cálculo de carpetas en paralelo\n\n### ⚡ SFTP y SSH más eficientes y con menos consumo\n- **Ventana SFTP adaptativa:** antes se enviaban siempre 32 peticiones a la vez. Ahora el controlador mide el RTT (RFC 6298) y el ancho de banda real para ajustar las peticiones en vuelo:\n  - En archivos pequeños (16 KiB con 180 ms de latencia) pasa de 64 peticiones a 9.\n  - En enlaces WAN de 180 ms la lectura sube de 5,70 a 10,20 MB/s y la escritura de 5,41 a 10,04 MB/s (menos tiempo con la radio encendida).\n  - Bajo *bufferbloat* el RTT medio cae de 937,9 a 133,5 ms manteniendo el mismo rendimiento; con servidores que limitan a 16 KiB la lectura pasa de 2,84 a 8,52 MB/s.\n- **Cifrados AEAD primero:** SSH prioriza `chacha20-poly1305` y AES-GCM (más rápidos y seguros en móviles; 66–84 MB/s frente a 55 MB/s de `aes128-ctr + hmac-sha1`), manteniendo los cifrados heredados al final por compatibilidad.\n- **Reconexión con espera aleatoria (*decorrelated jitter*):** evita tormentas de reconexión al volver la red (retraso medio de 4064 a 2659 ms; con 16 pestañas a la vez, como mucho 5 reintentan en los mismos 100 ms).\n- **Eco local y reloj de ejecución:** se corrige el truncado del estimador de RTT en el eco local (25 ms reales ya no se quedaban en 18 ms) y el contador de la barra de la terminal se alinea al segundo exacto (de 41 segundos saltados en 3600 ticks a 0).\n\n### 🖥️ Terminal más fluida bajo ráfagas y caché de glifos\n- La salida masiva se procesa en cortes de hasta `4 ms` (`8 KiB`) por mensaje para que la interfaz siga respondiendo al tacto; el p99 de bloqueo baja de 11,1 a 5,8 ms en CJK, de 3,1 a 2,3 ms en Braille y de 4,0 a 3,1 ms en ANSI.\n- El renderizador usa una tabla de 4096 ranuras con hash de Fibonacci y direccionamiento abierto (vacía al 50% de carga), elimina todas las divisiones en coma flotante por celda y omite los espacios vacíos al final de cada racha (hasta un 71% menos de caracteres enviados al motor de texto).\n\n### 📁 Carpetas más rápidas y mejoras de interfaz\n- **Cálculo de tamaño de carpetas en paralelo (#24):** en carpetas planas grandes (p. ej. fotos o cachés con miles de archivos), el caminante nativo en Rust reparte ahora las llamadas `fstatat` en lotes entre varios hilos en lugar de hacerlas una a una en un solo hilo, usa `fstatat` también para enlaces simbólicos y evita despertares innecesarios de hilos. Además, la pestaña Básica de Propiedades ya no bloquea el hilo nativo al refrescar el progreso.\n- **Indicador de cálculo en Propiedades (#23):** un punto rojo indica que se está calculando el tamaño de la carpeta y cambia a verde al terminar. (El renombrado por lotes de archivos y carpetas ya está disponible en Selección → ⋮ → «Renombrar por lotes».)\n- **Tirador para redimensionar paneles opcional:** ahora viene desactivado por defecto para dejar ambos paneles iguales; se puede activar en **Preferencias → Apariencia → Tirador para redimensionar paneles**.\n- **Carpeta vacía más limpia:** se quitó el icono gigante de 240 dp sobre «Sin archivos».\n---\n### SHA-256\n```\n4735ccfd25c59aa99028b4a463110fd08a30a561df2fcc6911173719f0c15926  OpenManager-v3.6.16-release.apk\ne5d162ce9671ee07a9170b38b53058ee0fe362df04f4d13ebcd7a84e74668fb7  OpenManager-v3.6.16-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
           "icon": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -159945,14 +159945,14 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/uamo11/OpenManager/62b5a4d0fe9f3cb203b3c26b5be7df8f0d784186/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/62b5a4d0fe9f3cb203b3c26b5be7df8f0d784186/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/62b5a4d0fe9f3cb203b3c26b5be7df8f0d784186/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/62b5a4d0fe9f3cb203b3c26b5be7df8f0d784186/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/62b5a4d0fe9f3cb203b3c26b5be7df8f0d784186/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/62b5a4d0fe9f3cb203b3c26b5be7df8f0d784186/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/62b5a4d0fe9f3cb203b3c26b5be7df8f0d784186/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/62b5a4d0fe9f3cb203b3c26b5be7df8f0d784186/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+            "https://raw.githubusercontent.com/uamo11/OpenManager/c08680ecdcf3d7c055c6c861b3607efb896f57d1/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/c08680ecdcf3d7c055c6c861b3607efb896f57d1/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/c08680ecdcf3d7c055c6c861b3607efb896f57d1/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/c08680ecdcf3d7c055c6c861b3607efb896f57d1/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/c08680ecdcf3d7c055c6c861b3607efb896f57d1/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/c08680ecdcf3d7c055c6c861b3607efb896f57d1/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/c08680ecdcf3d7c055c6c861b3607efb896f57d1/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/c08680ecdcf3d7c055c6c861b3607efb896f57d1/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
           ],
           "package": "com.y.om",
           "repository": "uamo11/OpenManager",
@@ -159985,18 +159985,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.6.15",
-          "version": "3.6.15",
-          "versionName": "3.6.15",
-          "versionCode": "234",
-          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.6.15",
-          "publishedAt": "2026-12-21T13:24:58Z",
+          "releaseTag": "v3.6.16",
+          "version": "3.6.16",
+          "versionName": "3.6.16",
+          "versionCode": "235",
+          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.6.16",
+          "publishedAt": "2026-12-22T00:44:39Z",
           "apk": {
-            "name": "OpenManager-v3.6.15-release.apk",
-            "id": 915984856,
-            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.6.15/OpenManager-v3.6.15-release.apk",
-            "size": 29874411,
-            "sha256": "0af0da20c216651939c79e1f7380c099a0c2d86f8838efc951a73c2296fc7e81",
+            "name": "OpenManager-v3.6.16-release.apk",
+            "id": 918716917,
+            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.6.16/OpenManager-v3.6.16-release.apk",
+            "size": 29884092,
+            "sha256": "4735ccfd25c59aa99028b4a463110fd08a30a561df2fcc6911173719f0c15926",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "31db402d37caaf085204e622271068c9a46471b9973270bba4605a259be6c428"
@@ -160072,7 +160072,7 @@
             ],
             "minSdkVersion": 23,
             "targetSdkVersion": 36,
-            "downloadCount": 10
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -582338,6 +582338,94 @@
       "newApps": 0,
       "results": {
         "deferred_update_guard": 2,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2437,
+      "totalApps": 850,
+      "sourceTypes": {
+        "open_source": 328,
+        "source_available": 478,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 686,
+        "optional": 160,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 815,
+      "pendingArtworkTracked": 197,
+      "pendingArtworkAvailable": 171,
+      "publisherClassified": 1,
+      "reviewEntries": 523,
+      "verifiedGitHubAPKs": 617,
+      "pendingVerifiedDownloads": 196,
+      "betaVerifiedBuilds": 121,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-19",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 8
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 321,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 131,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-22T01:01:40.575141+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
         "updated": 1
       },
       "status": "Targeted releases verified",
