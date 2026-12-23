@@ -564305,17 +564305,18 @@
       "apps": [
         {
           "name": "skypilot-android",
-          "shortDescription": "U[\"Voice + Redacted Screen\\n(16kHz PCM + Set-of-Marks JPEG)\"] --> IR{\"0ms Local Instant Router\\n& Spoken Stop-Word\"}",
-          "longDescription": "U[\"Voice + Redacted Screen\\n(16kHz PCM + Set-of-Marks JPEG)\"] --> IR{\"0ms Local Instant Router\\n& Spoken Stop-Word\"}\n\nIR -- \"Simple local cmd\" --> SG\n\nIR -- \"Complex task\" --> MP[\"Multi-Provider Engine\\nGemini Live · OpenAI Realtime\\nClaude · OpenRouter · Ollama\"]\n\nMP --> SG[\"Code-Enforced SafetyGuard\\n• 4-Tier Trust Dial\\n• Prompt-Injection Taint\\n• Homoglyph Button Floor\\n• Split-Screen Privacy Shield\"]\n\nSG -- \"Sensitive / Tainted\" --> HUD[\"Anti-Tapjacking HUD Card\\n(FLAG_SECURE + 1.0s Physical Hold)\"]\n\nSG -- \"Approved\" --> EX[\"39-Tool Executor\\n(Accessibility + Optional Shizuku)\"]\n\nEX --> V[\"Fresh Annotated Screenshot\\n+ Diff Payload Verification\"]\n\nSwitch providers seamlessly from the **Model Picker**:\n\nRead the full threat model in [SECURITY.md](SECURITY.md) and egress disclosure in [PRIVACY.md](PRIVACY.md):\n\nOptional owner-configured local unlock supporting **Swipe**, **PIN (4–16 digits)**, **Alphanumeric Password**, and **3×3 Pattern Lock** (interactive Pattern Pad UI):\n\nWorks **out of the box with AccessibilityService alone** on any Android 11+ device, with **optional Shizuku** for sub-25ms `InputManagerGlobal` injection and direct radio toggles. Includes a built-in **OEM Compatibility Doctor** for:\n\ngit clone https://github.com/omarourrami0-droid/skypilot-android.git",
-          "changelog": "## Highlights\n- **Multi-Provider AI Support:** Google Gemini Live (Interactions & Bidi), OpenAI Realtime WebSocket (gpt-realtime), Anthropic Claude (claude-sonnet-4-6 / haiku-4-5), OpenRouter, and 100% Local/LAN servers (Ollama, LM Studio, vLLM, Groq, DeepSeek).\n- **Code-Enforced Security Fortress:** Indirect prompt-injection taint tracking, homoglyph-hardened risky-button confirmation floor, multi-window Privacy Shield (banking/2FA/password vaults), StrongBox/TEE isolated Keystore encryption, hardware-backed CryptoObject biometric gate, Root-CA TLS certificate pinning, FLAG_SECURE, anti-tapjacking 1.0s physical hold, header-only TLS with redirects disabled, and idempotent call_id deduplication.\n- **Universal Lock Screen Support:** Swipe, PIN, Password, and interactive 3x3 Pattern Lock (biometric-gated, SystemUI-verified, 2-failure lockout fuse).\n- **Dynamic Multilingual Sync + 0ms Local Instant Commands + Spoken Stop-Word Kill Switch** across 70+ spoken languages.\n- **Cross-OEM Compatibility Doctor:** Android 11–15+ (Samsung OneUI, Xiaomi HyperOS/MIUI, OPPO/OnePlus/Realme, Vivo, Huawei/Honor, Pixel/AOSP) with optional Shizuku sub-25ms turbo mode.\n- **Verified Release Build:** R8-minified signed Release APK, 56/56 unit & security tests passing, and cryptographic checksums in SHA256SUMS.txt.",
+          "shortDescription": "Talk to your phone and it does the tapping. Works with a free Gemini key.",
+          "longDescription": "You talk, SkyPilot does the tapping. It hears you, looks at your screen and works inside the apps you already have.\n\n\"Tell Mina I'm ten minutes late.\" \"Every weekday at eight, read me my notifications.\" \"Find that song on YouTube and play it.\"\n\n- Works in real apps: it taps, types, scrolls and searches, and checks the result on the screen.\n- Finishes, then stops: a second check of the final screen, then hands off until you ask again.\n- Asks before it sends or calls, and shows the real name and number.\n- Films every task, on your phone only.\n- Automations at a time or when a notification arrives.\n- Say \"stop\", or take over and let it carry on.\n- Your choice of model: Gemini (a free key is enough to start), OpenAI, Claude, OpenRouter, or your own computer with Ollama, LM Studio or vLLM.\n\nGood to know: SkyPilot uses the Accessibility permission to read the screen and press buttons. While a session runs, your voice and screen go to the AI provider you chose, and nowhere else. Banking and password apps stay hidden. No ads, no analytics, no account. Open source under the MIT license.",
+          "changelog": "**You talk. Your phone does the tapping.** This is the biggest update so far: a new look, automations, a film of every task, and an agent that finishes the whole job and then really stops.\n\n### New\n- A pointer with a face shows where SkyPilot is and what it is doing.\n- **Automations** at a time or when a notification arrives.\n- **Every task is filmed**, on your phone only. Watch or share it under Activity.\n- **A second check** of the final screen before a task counts as done (with a Gemini key).\n- **Take over**, do a step yourself, and let it carry on.\n- **Show me** points at the place instead of pressing it.\n- **Use the phone from Claude Code or Cursor:** an [MCP server](https://github.com/omarourrami0-droid/skypilot-android/blob/main/docs/MCP.md) on the phone, off by default.\n- **Skills:** Markdown files that explain an app. Six are included, and you can write your own.\n- When the free daily limit of Gemini Live 1 is used up, it continues with Gemini 4 Live.\n\n### Fixed\n- It stopped halfway, or went on after the task was done.\n- The floating bar caught SkyPilot's own touches. It is now a small button that lets them pass.\n- \"Don't send it\" could count as a yes, and \"stop\" did not stop the running step.\n- Extra words such as \"Message\" in front of your text.\n- After a search it pressed the search field instead of the result.\n\nAll changes: [CHANGELOG.md](https://github.com/omarourrami0-droid/skypilot-android/blob/main/CHANGELOG.md)\n\n### Install\nAndroid 11 or newer. If Play Protect or a grey Accessibility switch gets in the way, see [Install](https://github.com/omarourrami0-droid/skypilot-android#install). Check the file with `SHA256SUMS.txt`.\n\nIf you update from 3.5, your keys and settings stay.\n\n### Tested\nNine tasks on a Galaxy A25 with both Gemini Live models. OpenAI, Claude, OpenRouter and local models were not tried on a phone in this version: please report how they behave.",
           "icon": null,
           "banner": "https://raw.githubusercontent.com/omarourrami0-droid/skypilot-android/bb7457138d5895a64f5f8fc6b83a6b06044f2b72/assets/skypilot-banner-dark.svg",
           "declaredRequiresShizuku": null,
           "sources": {
-            "shortDescription": "README",
-            "longDescription": "README",
+            "shortDescription": "Fastlane",
+            "longDescription": "Fastlane",
             "banner": "repository asset",
-            "changelog": "GitHub Release"
+            "changelog": "GitHub Release",
+            "screenshots": "Fastlane"
           },
           "package": "com.skypilot.agent",
           "repository": "omarourrami0-droid/skypilot-android",
@@ -564339,18 +564340,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.5.0",
-          "version": "3.5.0",
-          "versionName": "3.5.0",
-          "versionCode": "5",
-          "releaseUrl": "https://github.com/omarourrami0-droid/skypilot-android/releases/tag/v3.5.0",
-          "publishedAt": "2026-12-21T16:11:09Z",
+          "releaseTag": "v3.6.0",
+          "version": "3.6.0",
+          "versionName": "3.6.0",
+          "versionCode": "6",
+          "releaseUrl": "https://github.com/omarourrami0-droid/skypilot-android/releases/tag/v3.6.0",
+          "publishedAt": "2026-12-23T00:11:48Z",
           "apk": {
-            "name": "SkyPilot-v3.5.0-android.apk",
-            "id": 918048528,
-            "download": "https://github.com/omarourrami0-droid/skypilot-android/releases/download/v3.5.0/SkyPilot-v3.5.0-android.apk",
-            "size": 4301025,
-            "sha256": "0a4a26919fc9a7a281fe6812cc3f1301adbdb06ced2ec1befeacf9b990a80ce1",
+            "name": "SkyPilot-v3.6.0-android.apk",
+            "id": 924697395,
+            "download": "https://github.com/omarourrami0-droid/skypilot-android/releases/download/v3.6.0/SkyPilot-v3.6.0-android.apk",
+            "size": 4133368,
+            "sha256": "6bf253f2f0f7959e77592eb10cca550be6e5178d57ac406cbc0e1539ac1b58c7",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "049199dd6668bb4face2eac88f4028c875286e22abe27b6ca8d9c2398b4c178f"
@@ -564390,10 +564391,16 @@
                 "name": "android.permission.READ_CONTACTS"
               },
               {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
                 "name": "android.permission.RECORD_AUDIO"
               },
               {
                 "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
               },
               {
                 "name": "android.permission.SEND_SMS"
@@ -564428,10 +564435,16 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 34,
-            "downloadCount": 4
+            "downloadCount": 0
           },
           "variants": [],
-          "publisherMetadataMatched": false
+          "publisherMetadataMatched": false,
+          "screenshots": [
+            "https://raw.githubusercontent.com/omarourrami0-droid/skypilot-android/488d3780c008466f448b6233dd7c0897f6cf0d77/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/omarourrami0-droid/skypilot-android/488d3780c008466f448b6233dd7c0897f6cf0d77/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/omarourrami0-droid/skypilot-android/488d3780c008466f448b6233dd7c0897f6cf0d77/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/omarourrami0-droid/skypilot-android/488d3780c008466f448b6233dd7c0897f6cf0d77/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+          ]
         }
       ],
       "reviews": [],
@@ -586725,6 +586738,95 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2486,
+      "totalApps": 875,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 494,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 708,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 839,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 642,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T00:16:29.776306+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
