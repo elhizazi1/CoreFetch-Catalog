@@ -60472,8 +60472,8 @@
         {
           "name": "ExtractKit",
           "shortDescription": "Android 端内核提权研究与验证工具集：环境探测 → 选链 → 下发资产 → 漏洞提权到 uid=0 → 统一收尾（装载 + 注册管理器 + 还原 enforcing）。界面为原版 Kotlin Compose + glass 玻璃动效（9.731 已完整还原，含首次启动免责声明；`ui-rust` 仅保留 JNI 核心与实验场景代码，不参与生产界面绘制",
-          "longDescription": "Android 端内核提权研究与验证工具集：环境探测 → 选链 → 下发资产 → 漏洞提权到 uid=0 → 统一收尾（装载 + 注册管理器 + 还原 enforcing）。界面为原版 Kotlin Compose + glass 玻璃动效（9.731 已完整还原，含首次启动免责声明；`ui-rust` 仅保留 JNI 核心与实验场景代码，不参与生产界面绘制），包名 `com.extractkit.app`，minSdk 31 / targetSdk 35，arm64-v8a。\n\n成功判据（m01483 最终口径）：`/proc/modules` 存在管理器模块，或本轮日志命中 `[+] ksu ready`，二者任一即成功。三步骤仍严格顺序执行：推所选链文件（同路径直接替换）→ 提权到 uid=0 且 SELinux Permissive → 唯一 `ek_finalize.sh` 按所选装载器注册管理器并恢复 enforcing。屏幕只显示结论与标记，完整原始诊断仅落盘。\n\n选择写入 SharedPreferences `backend.loaderMode`，对 53361 / 99235 / 99491 / 143204 / 98260 五链生效。两种模式均只由 `ek_finalize.sh` 装载、注册、恢复 enforcing。\n\n无在线设备/模拟器，Android 侧结论仅到编译、单测与产物静态检查；真机行为未验证。\n\nsh ./gradlew --offline -q testDebugUnitTest\n\nsh ./gradlew --offline -q assembleRelease\n\npython tools/gen-sums.py --write\n\npython tools/check-artifacts.py --write\n\npython tools/gen-ksu-stage.py --check\n\n已知未收尾：真机验收。CVE-2026-99490 已从五链产品中删除；CVE-2026-98260 改用 YuKongA/CVE-2026-98260 官方 timer 至 uid=0+Permissive，注册与装载仍只由 `ek_finalize.sh` 执行。98260 只编译支持 `D:/boot` 中 22 个 release（`Ek98260Runner.SUPPORTED` 与 vendored kbuilds 一致），不再使用动态 JSON profile、`Ek98260Calib` 生成或旧 M6 资产。",
-          "changelog": "9.731 原版 Compose/glass 界面与免责声明完整还原；五链统一 finalizer，移除 99490；EK-98260 官方 timer 载荷；找包页下载单选居中、内核表标题随所选链路；标签栏入场阴影修复；成功判据 /proc/modules 管理器模块或本轮 ksu ready。",
+          "longDescription": "Android 端内核提权研究与验证工具集：环境探测 → 选链 → 下发资产 → 漏洞提权到 uid=0 → 统一收尾（装载 + 注册管理器 + 还原 enforcing）。界面为原版 Kotlin Compose + glass 玻璃动效（9.731 已完整还原，含首次启动免责声明；`ui-rust` 仅保留 JNI 核心与实验场景代码，不参与生产界面绘制），包名 `com.extractkit.app`，minSdk 31 / targetSdk 35，arm64-v8a。\n\n成功判据（9.740）：本轮必须命中该链的 uid=0 + Permissive 窗口证据，并由唯一 `ek_finalize.sh` 输出唯一一行 `EK_FINALIZE=OK mode= mgr= enforce=1 registered=verified`。`/proc/modules` 里出现模块、载荷打印 `[+] ksu ready`、`ksud` 静默返回 rc=0 单独都不算注册成功。三步骤严格顺序执行：推所选链文件（同路径直接替换）→ 提权到 uid=0 且 SELinux Permissive → 唯一 `ek_finalize.sh` 按所选装载器注册管理器并回读 enforce=1。\n\n导入 `boot.img` 并完成标定后，标定页直接回答下面两类问题：\n\n选择写入 SharedPreferences `backend.loaderMode`，对 53361 / 99235 / 99491 / 143204 / 98260 五链生效。两种模式均只由 `ek_finalize.sh` 装载、注册、恢复 enforcing。\n\n标定页只读取镜像并计算参数，**不执行提权，不需要 root，也不会下发文件到设备**。运行链仍在主页点「开始提权」；标定只是提前知道这台内核哪几条链有可用参数。\n\n1. 点「导入 boot.img」，选择**与当前系统对应的 boot.img**（`boot.img` 或内核 raw Image，App 能识别的压缩容器会自动解开）。不要去选 OTA 整包 zip，也不要选 recovery/vendor_boot。文件选择器用系统文档界面，无需存储权限。\n\n2. 等待解析。解析日志框会显示内核 release、符号表、偏移和跳过原因，内容可上下滚动。解析失败时日志会写明原因（例如不是 boot/内核镜像、缺少 BTF、缺少 kallsyms）。\n\n3. 看「链路可用性」。未解析时五行都是「未标定」；解析后每行给出结论：行首 **● + 行内 `✓`** 表示该链有可用参数，**○** 表示该链缺输入或不适配，行尾就是具体原因。至少一条链为 ● 时，下方会汇总「✓ 本机有 N/5 条链拿到了可用参数」。\n\n98260 不再内置编译期地址表；随包 23 份 profile 是离线档，标定成功的新内核会保存到应用内部并可运行期下发。标定只是可用性结论，不代表每次运行都成功：漏洞窗口、SELinux enforcing、授权和所选装载器仍会影响实际提权。\n\n找包页把本机 `Build.MANUFACTURER` / `Build.MODEL` 与内核 `os.version` 对照随包内核索引，找到对应的荣耀官方 OTA 条目，再从官方 CDN 下载 boot 分区或整包。需要联网；不需要 root，也不需要先标定。\n\n1. 进「找包」，在「本机 · 设备与内核」核对机型与内核字符串（内核取自系统实际运行的 `os.version`，不需要手输）。\n\n2. 点「匹配全量包」。匹配后同一颗玻璃胶囊会展开成「匹配结果」卡，显示机型码（`-AN00`）、系统版本、`version_id`、patch/SP 号、包大小，以及 boot.img 会保存到 `Download/ExtractKit`。",
+          "changelog": "ExtractKit 9.741（versionCode 930，com.extractkit.app，minSdk 31 / targetSdk 35，arm64-v8a）\n\n标定页\n- 导入 boot 并完成标定后，五条链逐条显示统一的「√该链路可跑」或「×该链路不可跑」；详细失败原因仍写入解析日志。\n- 移除下方旧的「可提权 / 可以直接跑」结论。\n- 新增「是否内核强制签名」：从本次导入 boot 解析出的完整 kallsyms 全符号表查找精确符号 sig_enforce，存在显示「是」，不存在显示「否」，尚未解析显示「未标定」；不加 √ / ×，不用近似符号或旧 profile 推测。\n\n9.732–9.741 累计更新\n- 五条启用链各自完成 uid=0 + Permissive 窗口内的 sig_enforce 清零并回读，随后交唯一 ek_finalize.sh 选择装载器、注册管理器、恢复 enforcing；非 53361 链不再下发或调用 EK-53361。\n- 标定可从导入 boot 推导各链 profile：98260 运行期读取 17 项 profile；53361/99235 按本机完整符号表现场生成；缺符号的链单独拒绝。\n- 随包 31 份完整 kallsyms 全符号表；重复的 .ksg 不再进入 APK；去除旧 99490 残留。\n- 离线全量测试 454 项通过；五道静态闸门与 Release 构建通过；APK v2 签名验证通过。无真机连接，未做真机运行验证。\n\n资产\n- ExtractKit-9.741.apk\n- 大小：40,484,239 字节\n- SHA-256：4b7142ca4d3ff4a4fe911c651bdeb71efa0801ee5e3775a955c847650bff903d",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -60509,18 +60509,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v9.731",
-          "version": "9.731",
-          "versionName": "9.731",
-          "versionCode": "920",
-          "releaseUrl": "https://github.com/Subtle-profound/ExtractKit/releases/tag/v9.731",
-          "publishedAt": "2026-12-22T12:03:05Z",
+          "releaseTag": "v9.741",
+          "version": "9.741",
+          "versionName": "9.741",
+          "versionCode": "930",
+          "releaseUrl": "https://github.com/Subtle-profound/ExtractKit/releases/tag/v9.741",
+          "publishedAt": "2026-12-23T16:15:18Z",
           "apk": {
-            "name": "ExtractKit-9.731.apk",
-            "id": 921389582,
-            "download": "https://github.com/Subtle-profound/ExtractKit/releases/download/v9.731/ExtractKit-9.731.apk",
-            "size": 37761648,
-            "sha256": "24663cddbc6ee9485f73dc7e53f9019ea2c8d852e736bca288fbdc27b5d9cece",
+            "name": "ExtractKit-9.741.apk",
+            "id": 929045585,
+            "download": "https://github.com/Subtle-profound/ExtractKit/releases/download/v9.741/ExtractKit-9.741.apk",
+            "size": 40484239,
+            "sha256": "4b7142ca4d3ff4a4fe911c651bdeb71efa0801ee5e3775a955c847650bff903d",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "aeb5e7cff1c8e2bc6812b2324ab13ff87379222a9b00c96c3022789ccde55c92"
@@ -60541,7 +60541,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 35,
-            "downloadCount": 2
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -592291,6 +592291,94 @@
     },
     {
       "at": "2026-12-23T16:46:28.121290+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2489,
+      "totalApps": 878,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 497,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 710,
+        "optional": 164,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 842,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 645,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T17:01:45.510194+00:00",
       "checked": 1,
       "apiRequests": 2,
       "newRepositories": 0,
