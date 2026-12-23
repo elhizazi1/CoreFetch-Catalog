@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T13:16:32.865399+00:00",
+  "generatedAt": "2026-12-23T13:31:23.077612+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -51604,26 +51604,26 @@
     {
       "name": "droid-mcp",
       "shortDescription": "Let an AI use your Android phone.",
-      "longDescription": "Let an AI use your Android phone.\n\nAn app and an SDK that turn calendar, contacts, SMS, files, camera, notifications, screen control and more\n\ninto MCP tools for Claude, Codex, Cursor or an on-device model.\n\nThere are 160+ tools in 50+ modules, each with only its own permissions. See [all tools](docs/TOOLS.md).\n\n1. **Install the app.** Download `droid-mcp--arm64-v8a.apk` from the [latest release](https://github.com/stixez/droid-mcp/releases/latest) (older 32-bit phones: `armeabi-v7a`). [Obtainium](https://github.com/ImranR98/Obtainium) can keep it updated.\n\n2. **Allow what clients may use.** The setup screen explains each permission and how many tools it unlocks. Only notifications are needed.\n\n3. **Start the server and copy the command** into a terminal on your computer:\n\nclaude mcp add --transport http phone http://192.168.1.20:8080/mcp --header \"Authorization: Bearer \"\n\nThe same card has config for Codex and JSON for other clients. Clients on older MCP versions work too. Phone and computer must share a Wi-Fi, use USB with `adb forward tcp:8080 tcp:8080`, or reach each other over [Tailscale](docs/PAIRING.md#tailscale-and-other-vpns). With HTTPS on, one command per shell also saves the phone's certificate and starts Claude Code trusting it.\n\nThen ask *\"What's on my calendar today?\"*\n\nThe app asks you before a client sends, deletes or changes anything (once, for an hour, or always; per computer, if you like), logs every call with totals and CSV export, can give each computer its own token and its own set of tools (picked by hand or from ready-made sets), can pause itself off your home Wi-Fi or outside set hours, and can stop when unused. Clients can subscribe to your notifications and text messages to hear when they change. With HTTPS it answers as `droid-mcp.local` on Wi-Fi, moves to a new phone through a password-protected backup, and is in English, Chinese (Simplified), Spanish and German. It isn't on Google Play, whose policies don't allow AI control through accessibility or SMS access, so the app checks GitHub once a day and notifies you of a new version (Settings > Check for updates).\n\nFor steps only you should do, the agent can point at the right spot on your screen and wait until you've done it (`guide_user`, the clip on the right). Your taps go through to the app underneath.",
-      "changelog": "## droid-mcp 0.20.0\n\nOlder MCP clients can connect again, next to those that speak 2026-07-28. Clients can also read your health data, record the screen and place calls you approve, and each computer can get a ready-made set of tools. Download `droid-mcp-0.20.0-arm64-v8a.apk` below (`armeabi-v7a` for older 32-bit phones), or update through Obtainium.\n\n### Before you upgrade\n\n- **App and SDK, older MCP clients:** the server accepts them again. Clients that speak 2024-11-05 to 2025-11-25 don't send the `Mcp-Method` and `Mcp-Name` headers, so those checks apply only to 2026-07-28 clients. Token, Origin, approvals and per-computer limits apply to everyone. A proxy that relies on the headers should refuse requests without them.\n- **App, networks (HTTP only):** a network you approved while Android hid its name may ask once more. A phone connected to two networks at once (Wi-Fi and cable) serves only when both are trusted.\n- **App and SDK, closed connections:** a client that disconnects cancels its running call, including one that waits for your OK.\n- **SDK, permissions:** `droid-mcp-telephony` now declares `CALL_PHONE`, so it also reaches apps that use `droid-mcp-all`. Remove it with `tools:node=\"remove\"` if you don't want it; `make_call` then isn't registered.\n- **SDK, service:** the app now also declares the `camera` and `location` foreground service types. Your own service keeps `specialUse` unless you override `extraForegroundTypes()`.\n- **SDK, stricter calls:** `pairClient` refuses a blank name and `primary`. `create_alarm` refuses unknown days, and `create_event` a calendar that doesn't exist or is read-only. `ShellPolicy.RECOMMENDED` also refuses the proxy, private DNS, autofill, credential and assistant settings.\n\n### SDK\n\n- **Older clients:** `/mcp` also serves clients that open with `initialize` (2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25), without a proxy in between ([#37](https://github.com/stixez/droid-mcp/issues/37)). They get no sessions, questions from tools or change notifications; see [PAIRING.md](https://github.com/stixez/droid-mcp/blob/main/docs/PAIRING.md#older-clients).\n- **New module `droid-mcp-health-connect`** (opt-in, Android 14+): `get_health_summary` and `read_health_records` read steps, distance, sleep, heart rate, workouts and weight from Health Connect.\n- **`record_screen`** saves a video of the screen, for up to 60 seconds.\n- **`make_call`** places a call. It refuses emergency numbers, with or without a `+`, and codes with `*` or `#`.\n- **`list_installed_apps`** takes a `query` and says when the list was cut. **`search_media`** finds files without a capture date by the date they changed.\n- **Fixes:** permissions and limits are checked again after an approval, `write_file` never leaves a half-written file, `capture_video` and `set_wallpaper` respect rotation, `install_apk` works with files the shell can't read, `get_call_state` covers both SIMs, and Android's own app folders can't be reached by changing the case of a path.\n\n- **Fix, minified apps:** `droid-mcp-mlkit` and `droid-mcp-qr` ship the R8 rule ML Kit needs with AGP 9. Without it their tools fail in release builds.\n\n### App\n\n- **Tool sets:** pick \"Messages and calendar\", \"Screen control\", \"Photos and files\" or \"Phone status\" for a computer instead of ticking tools one by one.\n- **Health data, screen recording and calls** are new under Permissions. Every call asks for your OK, whatever the settings.\n- **Camera and location** also work while the app is in the background, as long as it was opened since the server started.\n- **NFC:** hold a tag to the phone while the app is open and clients can read it. Not tested on a real tag yet.\n- **Fix:** `recognize_text`, `label_image`, `detect_faces` and the barcode scanners work again. They failed in the released 0.19.0 APK.\n- **Fix:** no tool can tap or type while an approval waits on the screen.\n\nAPK signing certificate SHA-256: `F3:E3:41:7A:90:50:1E:BC:23:45:44:68:01:CB:20:BB:57:47:6E:04:A5:93:20:D7:7C:AC:E6:25:0E:03:78:D4`\n\n---\n\n## What's Changed\n* Release 0.20.0 by @stixez in https://github.com/stixez/droid-mcp/pull/38\n\n\n**Full Changelog**: https://github.com/stixez/droid-mcp/compare/v0.19.0...v0.20.0",
+      "longDescription": "Let an AI use your Android phone.\n\nAn app and an SDK that turn calendar, contacts, SMS, files, camera, notifications, screen control and more\n\ninto MCP tools for Claude, Codex, Cursor or an on-device model.\n\nThere are 170+ tools in 50+ modules, each with only its own permissions. See [all tools](docs/TOOLS.md).\n\n1. **Install the app.** Download `droid-mcp--arm64-v8a.apk` from the [latest release](https://github.com/stixez/droid-mcp/releases/latest) (older 32-bit phones: `armeabi-v7a`). [Obtainium](https://github.com/ImranR98/Obtainium) can keep it updated.\n\n2. **Allow what clients may use.** The setup screen explains each permission and how many tools it unlocks. Only notifications are needed.\n\n3. **Start the server and copy the command** into a terminal on your computer:\n\nclaude mcp add --transport http phone http://192.168.1.20:8080/mcp --header \"Authorization: Bearer \"\n\nThe same card has config for Codex and JSON for other clients. Clients on older MCP versions work too. Phone and computer must share a Wi-Fi, use USB with `adb forward tcp:8080 tcp:8080`, or reach each other over [Tailscale](docs/PAIRING.md#tailscale-and-other-vpns). With HTTPS on, one command per shell also saves the phone's certificate and starts Claude Code trusting it.\n\nThen ask *\"What's on my calendar today?\"*\n\nThe app asks you before a client sends, deletes or changes anything (once, for an hour, or always; per computer, if you like), copies files of any size between phone and computer, takes photos, files and links you send it with the Share button of any app, logs every call with totals and CSV export, can give each computer its own token and its own set of tools (picked by hand or from ready-made sets), can pause itself off your home Wi-Fi or outside set hours, and can stop when unused. Clients can subscribe to your notifications and text messages to hear when they change. With HTTPS it answers as `droid-mcp.local` on Wi-Fi, moves to a new phone through a password-protected backup, and is in English, Chinese (Simplified), Spanish and German. It isn't on Google Play, whose policies don't allow AI control through accessibility or SMS access, so the app checks GitHub once a day and notifies you of a new version (Settings > Check for updates).\n\nFor steps only you should do, the agent can point at the right spot on your screen and wait until you've done it (`guide_user`, the clip on the right). Your taps go through to the app underneath.",
+      "changelog": "## droid-mcp 0.21.0\n\nMove files of any size between your computer and phone, share things from any app straight to your AI, and send pictures and group messages. Screen control now tells the model what changed after each tap. Download `droid-mcp-0.21.0-arm64-v8a.apk` below (`armeabi-v7a` for older 32-bit phones), or update through Obtainium.\n\n### Before you upgrade\n\n- **App and SDK, messages:** `read_messages` and `search_messages` now include picture and group messages (MMS). Each message has a `type`; an `id` is unique only together with it.\n- **App, new permission:** `HIDE_OVERLAY_WINDOWS`, so no other app can cover a question the Share screen asks. Android grants it without asking.\n- **SDK, `droid-mcp-sms`:** adds a content provider, `${applicationId}.droidmcp.mms`, not exported, which hands one outgoing MMS at a time to Android.\n- **SDK, `droid-mcp-all`:** includes the new `droid-mcp-share`. Its tools find nothing until your app has an activity for the Share menu; see [TOOLS.md](https://github.com/stixez/droid-mcp/blob/main/docs/TOOLS.md).\n\n### App\n\n- **Share to your computer:** tap Share in any app and pick droid-mcp, then ask your AI about it. Items stay on the phone for 7 days. When droid-mcp can't tell whether the sending app may read a file itself, as with contacts, it asks you before saving.\n- **File links setup:** Home and Computers have a command to copy that sets `DROID_MCP_TOKEN` on the computer (bash and PowerShell), which the download and upload commands use.\n\n### SDK and tools\n\n- **`create_download_link` and `create_upload_link`** give a temporary URL for one file of any type or size, with a ready `curl` command. A link works only with the token of the client that asked for it. Downloads can be resumed. See [File links](https://github.com/stixez/droid-mcp/blob/main/docs/PAIRING.md#file-links).\n- **New module `droid-mcp-share`:** `list_shared_items`, `get_shared_item` and `delete_shared_items`.\n- **`send_mms`** sends a picture, video, sound or contact card, or a message to a group. `list_conversations` and `get_message_attachment` read group conversations and attachments. Sending hasn't been tested over a real SIM yet.\n- **`return_changes`** on the screen control and keyboard tools returns what changed on screen, so the model doesn't have to read the screen again after each step.\n- **Release checks:** a version is published only after end-to-end tests of the minified app pass on Android 9 and 15.\n\nAPK signing certificate SHA-256: `F3:E3:41:7A:90:50:1E:BC:23:45:44:68:01:CB:20:BB:57:47:6E:04:A5:93:20:D7:7C:AC:E6:25:0E:03:78:D4`\n\n---\n\n## What's Changed\n* Release 0.21.0 by @stixez in https://github.com/stixez/droid-mcp/pull/39\n\n\n**Full Changelog**: https://github.com/stixez/droid-mcp/compare/v0.20.0...v0.21.0",
       "package": "io.droidmcp.app",
       "repository": "stixez/droid-mcp",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.20.0",
-      "version": "0.20.0",
-      "versionName": "0.20.0",
-      "publishedAt": "2026-12-22T21:56:19Z",
-      "versionCode": "2000",
+      "releaseTag": "v0.21.0",
+      "version": "0.21.0",
+      "versionName": "0.21.0",
+      "publishedAt": "2026-12-23T13:04:26Z",
+      "versionCode": "2100",
       "icon": "https://raw.githubusercontent.com/stixez/droid-mcp/32e4208030e617b6f69e4cca2d88a11f8a6d6478/docs/images/logo-512.png",
-      "releaseUrl": "https://github.com/stixez/droid-mcp/releases/tag/v0.20.0",
+      "releaseUrl": "https://github.com/stixez/droid-mcp/releases/tag/v0.21.0",
       "embeddedIcon": "data:image/webp;base64,UklGRkAEAABXRUJQVlA4IDQEAADQGQCdASqAAIAAPj0ajEOiIaGUC4WUIAPEsoBq1kBWPC/+dGdFtzbAAso3xh/T+0D+0cpdJjMGfXr8Twr7Wm7EDuY7PPT/yPKb8/f+D3Ef5Z/YP+Z19/3A9jP9gBod3dilRJhJCtdo+Z+m5aje7qsMa7Mb/bQ1pvmMCTN3r5iNBwPhtwxGRD7pwb1qJwsv0YeKwxrvDJ3lejOyKnHGDOJzTFyn6qpOFRNDjhh3zG8DszWifv9Wixr47IAdTmllCpyLjgXrUQKYjInrsnXTRe3Yf2a2bYweEAD++9Fl/+Vfjz9D5rAAxZDdgmJBuRiLF9fC/HP99FB1v6Y3tp0CW5nb9GQL9aouwwG07g9exZUzqIrp+fFrDlOgmYMMc9zdo6pYe7tuDXG+/UdQJden1h++kg6Dxa/UADqXiZX6y/2yRFvH9re1r3IObe0E/vIn+EHD/iw6BvkV3rNnbbbdvg10IjB8kZSJ61Hr4lzp6oTh23N+nKXRsSPib0uD2IXpokPJpRit6fXJpRv8553aZ3uOBrZ0sTUW/R1P8fM5AYayHkCa8V3OHQJmdrmsWMny7/ME8Sz9/Dy3v8+2jf1t4qwVGkRI3ARa5bdbO20elPsBJcUpB7HA+AnzzacNM1fUo9P5Ee9mcpuSGhkHOrSo+sM1S2JgqNLpdC1YUG1Pn2YBdgaS9E2NoBm7lr4cz6K22jkcwEaLX7elbuX//Gpb3bjxEDk2e2s0mp16HoTLmx9us/QKc9m7mqan2s68p9t/42u+sIvgfSoe8poZfn8IlOac+KKbYPhf3mHSeQT/bfFQXRImwIMinhw8AodUakalB3JFFeu0FLd5+yfUHjt7+DVrFN9oRCWkHsmq4wK7jd8rn5X6xm03qF0dhwqJsh6WHwl9EfbDwr/+K6lRY5F7pBfR+43gz6VP1cv6Z+jSOsOLn2AgQFERYepo8JHnjHCLHc2+KgWkmNnB+Mv/7zg0Vw/Hi9tPPfArtCSQWMYjfvhqVsMKsKHPx3C7K7UXGmi/qj3DPX8ORECbDP0hLBxDgjd1bCsiNsB3BBG3xAn/eB/bFoB2itXBL3jgpGbzLtoqlM0vMsaFz9zkHKGyLzvisexmbG5wEYQes8q/IR+r+GUAbOFTzB8kl5b+U7YSUt9wojKSHByhEPMeU5HzkC4ZEaEy1UMM3imwRR9kz0Eq2Cs7BjFJCVk7+B9dobwUW9QfTXKDSvV3KyiK/QaBRnl/oPoG3tfrVHyWuYPg1H1nup//liZzfcagYeeb7cXSp97mRj+/+qlzxdMWpFtc5IRrulTyzrf7CrWLmokoCtwB3M+RhGDS35qmMbYfCXgnlmWnxPXbh3/xzxCgdmg7V/Nrmt1zOl7jDLzqYQuEPW0UWoNFavVpvu3xebj944yvuBcH+WKf3b81jMKTABBb3BbCYmAAAAAAAA==",
       "githubStars": 84,
       "apk": {
-        "name": "droid-mcp-0.20.0-arm64-v8a.apk",
-        "size": 45819227,
-        "download": "https://github.com/stixez/droid-mcp/releases/download/v0.20.0/droid-mcp-0.20.0-arm64-v8a.apk",
+        "name": "droid-mcp-0.21.0-arm64-v8a.apk",
+        "size": 45962771,
+        "download": "https://github.com/stixez/droid-mcp/releases/download/v0.21.0/droid-mcp-0.21.0-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -51679,6 +51679,9 @@
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.HIDE_OVERLAY_WINDOWS"
           },
           {
             "name": "android.permission.INTERNET"
@@ -51793,7 +51796,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 36,
-        "downloadCount": 2,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
@@ -51801,11 +51804,11 @@
       },
       "variants": [
         {
-          "name": "droid-mcp-0.20.0-armeabi-v7a.apk",
-          "size": 43274779,
-          "versionCode": "2000",
-          "versionName": "0.20.0",
-          "download": "https://github.com/stixez/droid-mcp/releases/download/v0.20.0/droid-mcp-0.20.0-armeabi-v7a.apk",
+          "name": "droid-mcp-0.21.0-armeabi-v7a.apk",
+          "size": 43418323,
+          "versionCode": "2100",
+          "versionName": "0.21.0",
+          "download": "https://github.com/stixez/droid-mcp/releases/download/v0.21.0/droid-mcp-0.21.0-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -51863,185 +51866,7 @@
               "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
             },
             {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.NFC"
-            },
-            {
-              "name": "android.permission.PACKAGE_USAGE_STATS"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.READ_CALENDAR"
-            },
-            {
-              "name": "android.permission.READ_CALL_LOG"
-            },
-            {
-              "name": "android.permission.READ_CONTACTS"
-            },
-            {
-              "name": "android.permission.READ_EXTERNAL_STORAGE",
-              "maxSdk": 32
-            },
-            {
-              "name": "android.permission.READ_MEDIA_IMAGES"
-            },
-            {
-              "name": "android.permission.READ_MEDIA_VIDEO"
-            },
-            {
-              "name": "android.permission.READ_PHONE_NUMBERS"
-            },
-            {
-              "name": "android.permission.READ_PHONE_STATE"
-            },
-            {
-              "name": "android.permission.READ_SMS"
-            },
-            {
-              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-            },
-            {
-              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-            },
-            {
-              "name": "android.permission.SEND_SMS"
-            },
-            {
-              "name": "android.permission.SET_WALLPAPER"
-            },
-            {
-              "name": "android.permission.SYSTEM_ALERT_WINDOW"
-            },
-            {
-              "name": "android.permission.USE_BIOMETRIC"
-            },
-            {
-              "name": "android.permission.USE_FINGERPRINT"
-            },
-            {
-              "name": "android.permission.VIBRATE"
-            },
-            {
-              "name": "android.permission.WRITE_CALENDAR"
-            },
-            {
-              "name": "android.permission.WRITE_CONTACTS"
-            },
-            {
-              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-              "maxSdk": 28
-            },
-            {
-              "name": "android.permission.WRITE_SETTINGS"
-            },
-            {
-              "name": "android.permission.health.READ_DISTANCE"
-            },
-            {
-              "name": "android.permission.health.READ_EXERCISE"
-            },
-            {
-              "name": "android.permission.health.READ_HEALTH_DATA_HISTORY"
-            },
-            {
-              "name": "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
-            },
-            {
-              "name": "android.permission.health.READ_HEART_RATE"
-            },
-            {
-              "name": "android.permission.health.READ_SLEEP"
-            },
-            {
-              "name": "android.permission.health.READ_STEPS"
-            },
-            {
-              "name": "android.permission.health.READ_WEIGHT"
-            },
-            {
-              "name": "com.android.alarm.permission.SET_ALARM"
-            },
-            {
-              "name": "io.droidmcp.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            }
-          ],
-          "minSdkVersion": 28,
-          "targetSdkVersion": 36,
-          "downloadCount": 2,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
-          ]
-        },
-        {
-          "name": "droid-mcp-0.20.0-x86_64.apk",
-          "size": 46891137,
-          "versionCode": "2000",
-          "versionName": "0.20.0",
-          "download": "https://github.com/stixez/droid-mcp/releases/download/v0.20.0/droid-mcp-0.20.0-x86_64.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
-            },
-            {
-              "name": "android.permission.ACCESS_COARSE_LOCATION"
-            },
-            {
-              "name": "android.permission.ACCESS_FINE_LOCATION"
-            },
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.ACCESS_NOTIFICATION_POLICY"
-            },
-            {
-              "name": "android.permission.ACCESS_WIFI_STATE"
-            },
-            {
-              "name": "android.permission.ACTIVITY_RECOGNITION"
-            },
-            {
-              "name": "android.permission.BLUETOOTH",
-              "maxSdk": 30
-            },
-            {
-              "name": "android.permission.BLUETOOTH_CONNECT"
-            },
-            {
-              "name": "android.permission.CALL_PHONE"
-            },
-            {
-              "name": "android.permission.CAMERA"
-            },
-            {
-              "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
-            },
-            {
-              "name": "android.permission.CHANGE_WIFI_STATE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_CAMERA"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_LOCATION"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              "name": "android.permission.HIDE_OVERLAY_WINDOWS"
             },
             {
               "name": "android.permission.INTERNET"
@@ -52157,6 +51982,190 @@
           "minSdkVersion": 28,
           "targetSdkVersion": 36,
           "downloadCount": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
+          ]
+        },
+        {
+          "name": "droid-mcp-0.21.0-x86_64.apk",
+          "size": 47034681,
+          "versionCode": "2100",
+          "versionName": "0.21.0",
+          "download": "https://github.com/stixez/droid-mcp/releases/download/v0.21.0/droid-mcp-0.21.0-x86_64.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
+            },
+            {
+              "name": "android.permission.ACCESS_COARSE_LOCATION"
+            },
+            {
+              "name": "android.permission.ACCESS_FINE_LOCATION"
+            },
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_NOTIFICATION_POLICY"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.ACTIVITY_RECOGNITION"
+            },
+            {
+              "name": "android.permission.BLUETOOTH",
+              "maxSdk": 30
+            },
+            {
+              "name": "android.permission.BLUETOOTH_CONNECT"
+            },
+            {
+              "name": "android.permission.CALL_PHONE"
+            },
+            {
+              "name": "android.permission.CAMERA"
+            },
+            {
+              "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+            },
+            {
+              "name": "android.permission.CHANGE_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_CAMERA"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_LOCATION"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.HIDE_OVERLAY_WINDOWS"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.NFC"
+            },
+            {
+              "name": "android.permission.PACKAGE_USAGE_STATS"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.READ_CALENDAR"
+            },
+            {
+              "name": "android.permission.READ_CALL_LOG"
+            },
+            {
+              "name": "android.permission.READ_CONTACTS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 32
+            },
+            {
+              "name": "android.permission.READ_MEDIA_IMAGES"
+            },
+            {
+              "name": "android.permission.READ_MEDIA_VIDEO"
+            },
+            {
+              "name": "android.permission.READ_PHONE_NUMBERS"
+            },
+            {
+              "name": "android.permission.READ_PHONE_STATE"
+            },
+            {
+              "name": "android.permission.READ_SMS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.SEND_SMS"
+            },
+            {
+              "name": "android.permission.SET_WALLPAPER"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "android.permission.USE_BIOMETRIC"
+            },
+            {
+              "name": "android.permission.USE_FINGERPRINT"
+            },
+            {
+              "name": "android.permission.VIBRATE"
+            },
+            {
+              "name": "android.permission.WRITE_CALENDAR"
+            },
+            {
+              "name": "android.permission.WRITE_CONTACTS"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 28
+            },
+            {
+              "name": "android.permission.WRITE_SETTINGS"
+            },
+            {
+              "name": "android.permission.health.READ_DISTANCE"
+            },
+            {
+              "name": "android.permission.health.READ_EXERCISE"
+            },
+            {
+              "name": "android.permission.health.READ_HEALTH_DATA_HISTORY"
+            },
+            {
+              "name": "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
+            },
+            {
+              "name": "android.permission.health.READ_HEART_RATE"
+            },
+            {
+              "name": "android.permission.health.READ_SLEEP"
+            },
+            {
+              "name": "android.permission.health.READ_STEPS"
+            },
+            {
+              "name": "android.permission.health.READ_WEIGHT"
+            },
+            {
+              "name": "com.android.alarm.permission.SET_ALARM"
+            },
+            {
+              "name": "io.droidmcp.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 28,
+          "targetSdkVersion": 36,
+          "downloadCount": 4,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
