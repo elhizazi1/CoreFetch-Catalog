@@ -126473,7 +126473,7 @@
           "name": "pocket-nuts",
           "shortDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.",
           "longDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.\n\nPocket Nuts debloats and tunes AYANEO and Konkr Android handhelds. It recognizes your model, loads\n\na debloat preset made for it, applies system optimizations for gaming and emulation, sets CPU and\n\nGPU limits per game with an optional AutoTDP, and ships fixes for specific models. Every change can\n\nthe ones with side effects are their own list, each saying what stops working; plus search and\n\nper-app restore. Packages are removed with `pm uninstall --user 0` and can be restored at any\n\ntime. Packages the system needs are protected.\n\nPlus, in Tweaks: **Warm tone** (Android's Night Light where it has one, or Pocket Nuts' own tint\n\nwith a Quick Settings tile on the Pocket DMG and Pocket S), and color saturation, black level and\n\ncontrast sliders (root) for IPS screens.\n\nItems that Android resets on reboot are re-applied: after the device is unlocked with xsu or\n\nroot, or the first time you open the app after starting Shizuku.",
-          "changelog": "**Pocket Nuts 0.9.12**: reports open on GitHub already filled in, the app speaks Spanish, and it opens again after updating itself.\n\n### Reports on GitHub\n- **Report a bug** opens the GitHub form with the main parts of the report already in it: model, system, display, CPU and GPU, and for a bug the app's own log. Before, a real report never fit in the link and the form opened empty.\n- The full report is copied to the clipboard, and the form says where to paste it.\n- For a model Pocket Nuts does not know yet, **Report on GitHub (public)** is the main button on Home.\n- The buttons say that the issue is public. The report does not name your files or folders, and Bluetooth controllers are listed without their name.\n- The report now also lists the home screen app, the accessibility services that are on (other apps' are only counted) and the built-in and USB input devices.\n\n### Spanish\n- Pocket Nuts is now in Spanish too. It follows the system language, or the app's own language setting on Android 13 and newer.\n\n### Pocket DS with Pocket Hinge\n- When a game profile holds the screen's refresh rate, Pocket Hinge knows and leaves it alone, so the two apps no longer undo each other's change. It needs Pocket Hinge 0.9.6 or newer.\n\n### Fixes\n- Pocket Nuts opens again after it updates itself. Before, it sometimes stayed closed. This works fully from the update after this one, because the older version still starts the update to 0.9.12.\n- A refresh rate left behind when Pocket Nuts was stopped or crashed is put back the next time it starts.\n\n### Pocket Hardware\n- Pocket Nuts is now part of Pocket Hardware, with [Pocket Bolts](https://github.com/BruhMeh/pocket-bolts) and [Pocket Hinge](https://github.com/BruhMeh/pocket-hinge). The About card links to both.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-nuts/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-nuts/blob/main/docs/GUIDE.md).\n\n### Known issues\n- The overlay shows a steady 60 FPS as 62 or 63 in most games: Android rounds each frame's time down. The same small error reaches AutoTDP.\n- Spanish is not checked yet on the smallest screens (Pocket Micro Classic, Pocket Vert).\n- Connectivity engine with root: tested on a Pocket S only, and the time to a first GPS position is not measured.\n- Konkr Pocket FIT and FIT Elite: the charge limit and the button option are not confirmed on a unit yet. If one fails or is missing, please send a report (Home › Help).\n- Keep the controller on in short sleeps: in a few sleeps the controller can still drop for about half a second.\n- Pocket Micro: the equalizer fix is not tested on a unit yet.\n- The overlay panel is slightly see-through on Android 12 and newer: Android only lets taps pass through a window that is not fully opaque.\n- Pocket MICRO 2: without Shizuku running, FPS, session recording and full device reports still do not work.\n- Pocket AIR: CPU limits and AutoTDP are untested, there is no GPU limit (Mali) and fan control is unknown there.\n- Konkr Pocket Block: the charge limit is not available yet.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on the Home screen installs it in place. Otherwise download `PocketNuts-0.9.12-release.apk` below: it updates earlier versions in place. Requires Android 11 or newer.\n\n### Verify\n- APK SHA-256: `019c778786b0f12b91f589ff527788b9094f5cf692dda4c9d8d03c5c59fdf7ce`\n- Signing certificate SHA-256: `f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110` (same as before)\n- The APK was built from commit `c01c5f2`. Only documentation changed between it and the `v0.9.12` tag.",
+          "changelog": "**Pocket Nuts 0.9.13**: fixes the AYANEO/Konkr button and leftover CPU limits on the Pocket Air Mini and the Konkr Pocket Advance, and the FPS reading on every model.\n\n### Pocket Air Mini and Konkr Pocket Advance\n- **AYANEO/Konkr button**: changing CPU limits in Pocket Nuts could make Android turn off AYANEO's accessibility service. The button then no longer opened the side panel outside AYANEO's launcher. Pocket Nuts now keeps the service on through each change.\n- **One automatic repair**: if the service is off when this version first runs, usually right after the update, Pocket Nuts turns it on once. It can't tell whether an earlier version or you turned it off. If you want it off, turn it off again in Android's Settings › Accessibility and Pocket Nuts leaves it alone.\n- **CPU limits left in your AYANEO mode**: if Pocket Nuts was closed or crashed while it changed the limits, its values could stay in your own AYANEO mode. They now go back right away, or the next time the app starts.\n- After Pocket Nuts was stopped or crashed with a limit on, the next start did not set it again. Now it does.\n\n**Does the device feel slower than before, even with Clock control off?** An earlier version may have left its limits in your mode, and this update can't know your old values. Check the CPU limits of your mode in AYANEO's settings and set them back.\n\n**Does the button still not work after updating?** Check that AYANEO's service is on in Settings › Accessibility. On the Konkr Pocket Advance, pressing the button once in AYANEO's launcher also turns it on.\n\n### FPS\n- The overlay, recordings and Pocket Hinge now count the frames over the measured time. A game held at 60 reads 60, not 62 or 63.\n\n### Updates in the app\n- Pocket Nuts now opens again after an update through root or Shizuku, when one of them is running. Without them, and without \"Display over other apps\", it shows a notification to tap.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-nuts/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-nuts/blob/main/docs/GUIDE.md).\n\n### Known issues\n- Spanish is not checked yet on the smallest screens (Pocket Micro Classic, Pocket Vert).\n- Connectivity engine with root: tested on a Pocket S only, and the time to a first GPS position is not measured.\n- Konkr Pocket FIT and FIT Elite: the charge limit and the button option are not confirmed on a unit yet. If one fails or is missing, please send a report (Home › Help).\n- Keep the controller on in short sleeps: in a few sleeps the controller can still drop for about half a second.\n- Pocket Micro: the equalizer fix is not tested on a unit yet.\n- The overlay panel is slightly see-through on Android 12 and newer: Android only lets taps pass through a window that is not fully opaque.\n- Pocket MICRO 2: without Shizuku running, FPS, session recording and full device reports still do not work.\n- Pocket AIR: CPU limits and AutoTDP are untested, there is no GPU limit (Mali) and fan control is unknown there.\n- Konkr Pocket Advance: if Pocket Nuts is force-stopped, Android turns off its volume steps while Tweaks still shows them on. Choose the number of steps again to turn them back on.\n- Konkr Pocket Block: the charge limit is not available yet.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on the Home screen installs it in place. Otherwise download `PocketNuts-0.9.13-release.apk` below: it updates earlier versions in place. Requires Android 11 or newer.\n\n### Verify\n- APK SHA-256: `af1ee5a221897f0944dafce58f92403753071b5c47bcabdcc638985e6fbd3eb9`\n- Signing certificate SHA-256: `f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110` (same as before)",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-nuts/c8523e65f93968710636f67aebe2b48daff534cf/docs/icon-512.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -126505,18 +126505,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.9.12",
-          "version": "0.9.12",
-          "versionName": "0.9.12",
-          "versionCode": "25",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-nuts/releases/tag/v0.9.12",
-          "publishedAt": "2026-12-22T20:49:19Z",
+          "releaseTag": "v0.9.13",
+          "version": "0.9.13",
+          "versionName": "0.9.13",
+          "versionCode": "26",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-nuts/releases/tag/v0.9.13",
+          "publishedAt": "2026-12-23T08:21:10Z",
           "apk": {
-            "name": "PocketNuts-0.9.12-release.apk",
-            "id": 923868693,
-            "download": "https://github.com/BruhMeh/pocket-nuts/releases/download/v0.9.12/PocketNuts-0.9.12-release.apk",
-            "size": 3956910,
-            "sha256": "019c778786b0f12b91f589ff527788b9094f5cf692dda4c9d8d03c5c59fdf7ce",
+            "name": "PocketNuts-0.9.13-release.apk",
+            "id": 926732810,
+            "download": "https://github.com/BruhMeh/pocket-nuts/releases/download/v0.9.13/PocketNuts-0.9.13-release.apk",
+            "size": 3990726,
+            "sha256": "af1ee5a221897f0944dafce58f92403753071b5c47bcabdcc638985e6fbd3eb9",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110"
@@ -126561,7 +126561,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 5
+            "downloadCount": 8
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -188677,7 +188677,7 @@
           "name": "Restoid - Backup Tool",
           "shortDescription": "All-in-one encrypted, deduplicated Android data backup powered by [`restic`](https://github.com/restic/restic/).",
           "longDescription": "All-in-one encrypted, deduplicated Android data backup powered by [`restic`](https://github.com/restic/restic/).\n\nRestoid is a free, open-source backup app for Android built on restic. Backups are encrypted, deduplicated, and stored in a standard restic repository that you can open on any computer with the `restic` CLI.\n\nOfficial F-Droid updates may be delayed. For instant updates directly from CI, add the custom repository\n\nIf you find a bug, have a feature request, or want to help clean up the code, please:\n\n1.  **Open an issue** to discuss the change.\n\n2.  Fork the repository and submit a pull request.\n\nTranslations are managed on [Crowdin](https://crowdin.com/project/restoid) and synced to this repository automatically.\n\nRestoid is free and open-source with no ads or tracking. If you find it useful and want to support its development, you can donate via:\n\nThis project is licensed under the **GNU General Public License v3.0**. See the `LICENSE` file for details.",
-          "changelog": "## Highlights\n\n* Back up and restore SoftKeystore software keys and identity\n* Data-only system apps backup and restore\n* Wallpaper backup and restore in Device Data\n* Redesigned Operation Logs with filters and retention limits\n* Preserve full path on custom folder restores and browse other users' storage with root\n* Collapsing top app bars, UI polish, and complete Ukrainian translation\n* Trust Android user-installed CA certificates in restic and rclone\n\n\n## Full Changelog\n\n### New Features & Improvements\n\n- **SoftKeystore backup & restore** – On rooted devices with the optional SoftKeystore module, Restoid can now back up and restore each app's software-backed Android Keystore keys alongside the SoftKeystore identity, keeping Keystore-encrypted app data readable on another device or after a factory reset. Software keys are enabled by default when the module is installed, and restores stop safely if the identity or keys cannot be restored.\n- **Data-only system apps backup & restore** – Back up and restore system app data in a dedicated **System apps** section without touching APKs, with same-device and same-ROM rollback warnings and a restore confirmation prompt.\n- **Wallpaper backup & restore** – Back up and restore your home and lock screen wallpapers from **Device Data**.\n- **Redesigned Operation Logs** – Rebuilt Operation Logs with Material 3 Expressive styling, day grouping, filters for status, trigger, repository, schedule or preset, and date range, configurable log retention limits, and clearing of matching logs.\n- **Preserve full path on custom folder restores** – A new **Preserve full path** option keeps the original directory hierarchy inside your chosen custom restore folder.\n- **Multi-user storage roots in the folder picker** – On rooted devices, the folder browser now lists storage roots for other Android users.\n- **Collapsing top app bars & UI polish** – Adopted collapsing large top app bars across screens, updated the Tasks help and guide sheets to two-step modals, tightened directory screen spacing, and clarified the Applications backup title and missing snapshot information message.\n- **Ukrainian translation** – Added a complete Ukrainian translation along with updated translations from Crowdin.\n\n### Bug Fixes\n\n- **Trust user-installed CA certificates in restic and rclone** – Restoid now sets `SSL_CERT_DIR` by default to include Android user-installed CA certificates and Android 14+ APEX system roots, fixing TLS verification errors with self-hosted repositories signed by custom CAs.\n\n\n<details>\n<summary>What's Changed</summary>\n\n* feat: back up and restore software keys from the softkeystore module by @hddq in https://github.com/hddq/restoid/pull/522\n* chore(release): prepare v1.4.0-beta.1 by @hddq in https://github.com/hddq/restoid/pull/523\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/521\n* feat(ui): add softkeystore identity info bottom sheet by @hddq in https://github.com/hddq/restoid/pull/524\n* feat(ui): update tasks help sheet and migrate guide sheet to two-step modal by @hddq in https://github.com/hddq/restoid/pull/525\n* fix(snapshot): clarify missing backup information message by @hddq in https://github.com/hddq/restoid/pull/528\n* fix(snapshots): show softkeystore identity badge by @hddq in https://github.com/hddq/restoid/pull/529\n* chore(strings): capitalize SoftKeystore references by @hddq in https://github.com/hddq/restoid/pull/530\n* feat(ui): use collapsing LargeFlexibleTopAppBar across screens by @hddq in https://github.com/hddq/restoid/pull/531\n* feat(softkeystore): clarify keystore backup type label and enable by default when module is installed by @hddq in https://github.com/hddq/restoid/pull/527\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/532\n* fix: trust Android user-installed CA certificates in restic and rclone by @hddq in https://github.com/hddq/restoid/pull/536\n* feat(restore): add option to preserve full path for custom folder destinations by @hddq in https://github.com/hddq/restoid/pull/537\n* fix(tasks): use Applications title on backup config top bar by @hddq in https://github.com/hddq/restoid/pull/539\n* fix(files): tighten directory screen spacing by @hddq in https://github.com/hddq/restoid/pull/540\n* test(screenshots): capture collapsed app bars by @hddq in https://github.com/hddq/restoid/pull/542\n* feat(picker): expose other Android user storage roots when rooted by @hddq in https://github.com/hddq/restoid/pull/543\n* ci: aggregate F-Droid download stats to orphan branch by @hddq in https://github.com/hddq/restoid/pull/538\n* fix(ui): keep background color for scrolled top app bar by @hddq in https://github.com/hddq/restoid/pull/545\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/546\n* feat(backup): add data-only system apps backup and restore by @hddq in https://github.com/hddq/restoid/pull/547\n* chore(release): bump version to 1.4.0-beta.2 by @hddq in https://github.com/hddq/restoid/pull/549\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/550\n* feat(device-data): add wallpaper backup and restore by @hddq in https://github.com/hddq/restoid/pull/548\n* feat(logs): rewrite operation logs with filtering, retention, and M3E UI by @hddq in https://github.com/hddq/restoid/pull/551\n* fix(device-data): fix root wallpaper backup and add built-in fallback by @hddq in https://github.com/hddq/restoid/pull/553\n* test(screenshots): show multiple daily backups matching forget policy by @hddq in https://github.com/hddq/restoid/pull/554\n* docs: update README and Fastlane metadata for v1.4.0 by @hddq in https://github.com/hddq/restoid/pull/556\n* chore(release): prepare v1.4.0 by @hddq in https://github.com/hddq/restoid/pull/555\n* docs(metadata): update phone screenshots by @github-actions[bot] in https://github.com/hddq/restoid/pull/",
+          "changelog": "## Highlights\n\n* Fixed snapshots being forgotten automatically when \"Forget Snapshots\" is turned off\n* Prevented scheduled backups from starting while another operation is already running\n* Distinct beta app icon and minor UI polish\n\n\n## Full Changelog\n\n### Bug Fixes\n\n- **Fixed unexpected snapshot deletion** – Snapshots are no longer automatically forgotten after backups when **Forget Snapshots** is turned off.\n- **Prevented overlapping scheduled backups** – Scheduled tasks can no longer start while another operation is already running or stopping, disabled schedules are reliably skipped, and scheduled runs always use the selected preset.\n\n### Improvements\n\n- **Beta icon & UI polish** – Beta builds now have a distinct app icon and label on the home screen, and the What's New sheet has been cleaned up by removing its redundant dismiss button.\n\n\n<details>\n<summary>What's Changed</summary>\n\n* feat(branding): distinguish beta icon and sync home screen app name by @hddq in https://github.com/hddq/restoid/pull/560\n* refactor(ui): remove dismiss-only changelog action by @hddq in https://github.com/hddq/restoid/pull/561\n* fix(schedules): block runs during active operations by @hddq in https://github.com/hddq/restoid/pull/562\n* fix(restic): match both restoid and metadata tags when forgetting metadata snapshots by @hddq in https://github.com/hddq/restoid/pull/564\n* chore(release): prepare v1.4.1 by @hddq in https://github.com/hddq/restoid/pull/565\n\n\n**Full Changelog**: https://github.com/hddq/restoid/compare/v1.4.0...v1.4.1\n\n</details>\n\n---\n\n### Which APK should I download?\n\n- **`standalone` (`app-standalone-*.apk`)**: Includes a built-in in-app updater. Recommended if you install APKs directly from GitHub.\n- **`standard` (`app-standard-*.apk`)**: No built-in updater. Recommended for **F-Droid** and **Obtainium** users (Obtainium APK filter regex: `app-standard-.*\\.apk`).\n- **Architecture**: Choose `arm64-v8a` for most modern phones, `x86_64` for emulators/x86 devices, or `universal` if unsure.",
           "icon": "https://raw.githubusercontent.com/hddq/restoid/b0aff280f954747c4bc8352a036a01c6d9b6755c/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -188723,18 +188723,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.4.0",
-          "version": "1.4.0",
-          "versionName": "1.4.0",
-          "versionCode": "481",
-          "releaseUrl": "https://github.com/hddq/restoid/releases/tag/v1.4.0",
-          "publishedAt": "2026-12-23T05:11:05Z",
+          "releaseTag": "v1.4.1",
+          "version": "1.4.1",
+          "versionName": "1.4.1",
+          "versionCode": "491",
+          "releaseUrl": "https://github.com/hddq/restoid/releases/tag/v1.4.1",
+          "publishedAt": "2026-12-23T08:13:15Z",
           "apk": {
             "name": "app-standalone-arm64-v8a-release.apk",
-            "id": 925922483,
-            "download": "https://github.com/hddq/restoid/releases/download/v1.4.0/app-standalone-arm64-v8a-release.apk",
-            "size": 50816263,
-            "sha256": "1bcd0e4e0294c853622506a2af10fc89740d1d86933279367523fceb430d17b5",
+            "id": 926696264,
+            "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standalone-arm64-v8a-release.apk",
+            "size": 50816127,
+            "sha256": "3c28837d42cdac05683de52ba1474ba7fdc68c10062ec453048e0afe0555216f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -188832,17 +188832,17 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 37,
-            "downloadCount": 5
+            "downloadCount": 4
           },
           "variants": [
             {
               "name": "app-standalone-universal-release.apk",
-              "id": 925922477,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.0/app-standalone-universal-release.apk",
-              "size": 105591856,
-              "sha256": "c64f364b8cb9229626768149c1c405c943e83428be9510494d6f95b2f7693185",
-              "versionCode": "480",
-              "versionName": "1.4.0",
+              "id": 926696271,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standalone-universal-release.apk",
+              "size": 105591720,
+              "sha256": "573461e5c4fa8fe34eba958e4f79d1195b223acbc3afacf315da8db2274e7b9f",
+              "versionCode": "490",
+              "versionName": "1.4.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -188944,12 +188944,12 @@
             },
             {
               "name": "app-standalone-x86_64-release.apk",
-              "id": 925922498,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.0/app-standalone-x86_64-release.apk",
-              "size": 63176943,
-              "sha256": "cac67c812d95d251e4e1d4178212c6258f350e6cee8e589132c5e6d862f8777c",
-              "versionCode": "482",
-              "versionName": "1.4.0",
+              "id": 926696269,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standalone-x86_64-release.apk",
+              "size": 63176807,
+              "sha256": "4016a73f54af68783b13bb247f47cefac57c6676daf77e5c1eea0d286d3b6838",
+              "versionCode": "492",
+              "versionName": "1.4.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -189051,12 +189051,12 @@
             },
             {
               "name": "app-standard-arm64-v8a-release.apk",
-              "id": 925922482,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.0/app-standard-arm64-v8a-release.apk",
-              "size": 50775311,
-              "sha256": "0c017f2669c89560e3fe6bd46284abaf11afda901ad8b24eaad4d41a6192e95b",
-              "versionCode": "481",
-              "versionName": "1.4.0",
+              "id": 926696265,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standard-arm64-v8a-release.apk",
+              "size": 50774091,
+              "sha256": "8e2d0ffff0d0c47df7095d1044de72d0cf9d04f0c4f0ab2c1c6f3fa4f6384d6c",
+              "versionCode": "491",
+              "versionName": "1.4.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -189154,16 +189154,16 @@
               ],
               "minSdkVersion": 29,
               "targetSdkVersion": 37,
-              "downloadCount": 7
+              "downloadCount": 11
             },
             {
               "name": "app-standard-universal-release.apk",
-              "id": 925922478,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.0/app-standard-universal-release.apk",
-              "size": 105550904,
-              "sha256": "3e71847e7f8b0196ce8a99e6ed147a9435f65236c93abc39830ccad8eb0b1a64",
-              "versionCode": "480",
-              "versionName": "1.4.0",
+              "id": 926696274,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standard-universal-release.apk",
+              "size": 105549684,
+              "sha256": "aaaae5c7073cf92530135524dec2d0acccae8f2438a195426162cf3648bae14a",
+              "versionCode": "490",
+              "versionName": "1.4.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -189265,12 +189265,12 @@
             },
             {
               "name": "app-standard-x86_64-release.apk",
-              "id": 925922487,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.0/app-standard-x86_64-release.apk",
-              "size": 63135995,
-              "sha256": "3b1ddd8f56f60fd2d8975ee64d43d551224c3ec8f4ea154424a1e262c1775d63",
-              "versionCode": "482",
-              "versionName": "1.4.0",
+              "id": 926696272,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standard-x86_64-release.apk",
+              "size": 63134775,
+              "sha256": "8badda55fbb122fe2d366929d0f59c579e2d7929bab2c0ad79545348b1ea0258",
+              "versionCode": "492",
+              "versionName": "1.4.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -493174,7 +493174,7 @@
           "name": "pocket-bolts",
           "shortDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.",
           "longDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.\n\nPocket Bolts sets up RetroArch and the standalone emulators on AYANEO and Konkr Android handhelds,\n\nand you drive the whole thing with the built-in controller. It installs the emulators from their\n\nofficial sources, creates the folders, picks a core for every system, tunes the settings for your\n\nchip, maps your controller once for every system and signs you in to RetroAchievements. It never\n\nincludes games, BIOS files or any copyrighted material.\n\nFree homebrew games in RetroArch on a Pocket S, with the filters Pocket Bolts sets for it.\n\nThe screenshots of CC BY-SA games are shared under CC BY-SA 4.0. Pocket Bolts does not include or\n\nRecognized models get picks made for each. Any other Android handheld works too: Pocket Bolts picks by\n\nthe chip's power. Treat untested devices as unverified and please tell us how it goes\n\n([Report a problem](#report-a-problem)).\n\nroot (AYANEO's built-in helper, Magisk or KernelSU), AYANEO's own system service, or",
-          "changelog": "**Your hotkeys work in PPSSPP and Azahar too, reporting a problem is one press away, and Controls and Organize ROMs got fixes.**\n\n### New\n- **Same hotkeys in PPSSPP and Azahar** (Azahar RF too): quit, save state and load state use the buttons you chose in Controls. Press Apply on the emulator's recommended settings to get them.\n- **Report on GitHub**: opens an issue with your model, the app version and the device report already filled in. Issues are public; the report never holds your sign-in, and your file and folder names are hidden. It is in About, and on the first start on a device Pocket Bolts does not know.\n- **AYANEO Pocket Micro** (the original) is recognized and gets its own picks. Not tested on a unit yet: reports are welcome.\n- **Pocket Hardware**: Pocket Bolts is part of a family of free and open-source apps with Pocket Nuts and Pocket Hinge. About links to both.\n\n### Fixed\n- **Controls** shows the hotkey button and the confirm button you saved. It used to show Select and bottom confirms, and mapping the pad again and saving put those back over your choice.\n- **Organize ROMs** keeps the result on screen after a move, copy or undo. If files fail, it warns and names up to three of them.\n- **Guided setups** no longer risk turning off another app's accessibility service, such as the one behind the AYANEO button.\n- **Restore my config** works when RetroArch's config file was deleted.\n- **Questions before a delete or a restore** show their whole text.\n- **Updating from inside the app**: with system access, one press installs the update and Pocket Bolts opens again by itself. Without it, the screen says to open it again.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Known issues\n- Updating from 0.9.5 or older on Android 11 with system access: the first press of Update may close Pocket Bolts without installing. Open it and press Update again. Fixed from this version on.\n- Updating from 0.9.5 or older may not reopen the app by itself: that part is new in this version.\n- Dolphin for Android has no hotkeys for save, load and quit, so it keeps its own menu.\n\n### Install\n- From 0.9.0 to 0.9.5: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.6.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `e750a36d593c8fc4e192ddbd3ba92c054c789c11e22ca7fb031d9112c2546f3e`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
+          "changelog": "**A fix for Looks: applying a change in Systems and cores no longer undoes the screen shape and the menu you chose.**\n\n### Fixed\n- **Looks stays as you set it.** After a change in Systems and cores that needed no new core, pressing Apply put RetroArch back on whole pixels and the Ozone menu. With Fit, NES, SNES and Mega Drive games could look small on some screens, with wide borders; Stretched could show borders, and another menu was replaced. Pocket Bolts 0.9.6 and older have this problem.\n- **About** opens at its top on small screens in every language.\n\n### If your games look small\n1. Update to 0.9.7 and open Pocket Bolts.\n2. If your Looks were undone, Setup shows Looks as a step again, with the choices you had. Open it and press **Use these looks**.\n\nOn 0.9.6 or older, the same button in Looks also fixes it, until the next change you apply in Systems and cores. No games or saves are affected.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Install\n- From 0.9.0 to 0.9.6: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.7.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `bb6b8a907332aa1d94bbd7353d490f4cd4fc9e99f5e2bf1191e32e5e41720e47`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-bolts/3ca4e2511c82175dbd3669173844e68a46609d07/docs/icon-512.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -493206,18 +493206,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRqYEAABXRUJQVlA4IJoEAADwHgCdASqAAIAAPj0ai0MiIaEYuv08IAPEsQBo2mso899/IfiVe4HTJ01+QPyA9gDpAP0g/t38A3gH6AejN+gHuA9AD/Mf3TrSfRP8tf2Q/uA9kD///v/sNnjL+xdovMCsHfGHhP11fyA4JnG+53xAaSmdK/qP1x86H0H7AX60+iT7APQlTt9ThJnMmt+cHs/Qg9VHHGSRpdvZ5+hlaI01fSzoMNUWteV7q6dbgwil5LU+hBjT1tTh3eVjUiN+OLobSSGHl/IZMbNqLo8xS2fy01GM7tQGU1HXJwBoStoO6Cyu+uhtJfQnfTQrPkc3e//hj/gVGYet/urDU/h+XSIAAP7+P0UCtnCPuKNJUkTVNZ2zmIUwZe5HtCfVo1QFXWrVtbLa3WaQP/aIAry/ta70ljZCBGyvdnqb8m+JJUXRvXhsvRaGcMUXcsdFOS62Y9HFdBBHm4TDcNduKBrJ9vmf9o17cOMcVebKkm/32WQwGbs9jTCoZBZdftWmKmKV2S9ROySJh+hO/5VqqXSz0legLbxic3BoZaA4mF5nW89wZWOIveYQNq2ZXdiGSsDmx6HHAx+w2Oe3+uzmqvslYfFkeWdGHFiM14OC3xP7J1f9wrjxHNPXBJY7zY6LP97QQXJGYpbevO1a2DOwCg2yIzsOiofxs7hXM9TJEd2XJjlZ55aSRxDWzN4kLTXU0uBvSAd7IopYo/ihTr5zpkdf/eyGAarsJG1UTd9xbA2tLQ+gDi+Mcfd9qGmC8j/tdU32LqEpcunz4SUhrlmUNPGzPY10BvrJMeZ/Tf/jvX/m3coexkZG5XDIzgdY2uafQr6gYdBf/1Id/6XTr/NBghBdBbcdQEMu5vdQVaejCUHAXOAocNclN8UVIQwYAIxgJYwWF6+APRi2ZM9Phaf/+r08dLdgCYvjE0VJquKquTfXtqDv1BKSAzhX7jovHKnYg06712lZwHgyeejyuumqvuhK5X+YGvVC0NuPcHoeLH3piUCn//1TPYq1RnjquKkyYTipMmA4pUeOU5sLL6faB2j4rmQGVRCJO44GDWeg9dsM8TKJ2fHSwsTAG7n3lH8Ni6QmoCnWT4AveKQKnO0dKu2kap06UvFkJATpUbYSD2VrF6NXOMDYAIhApSSpC3Sql+WcqDqCXQlkMyLZGTV+l1hJkU91t9iFT30QWPAkCpCj8ar5C/8b8AZKVaqYNtsMawWbmOr8nNVMrQPW0o9L5G37CcJxKOIVXLJOweVLspKhd6Vui2aHRscZ0lRF8J43Lhq3vt9/KKd5XmGf6Lrbv/RqKiuDZXpoWkSbwT86arp/g6Pd80RCCbmzwzyIzjzgqycaaHu634f0Lc45N7x/je2KpPBwh5TVXA56Jl8v2KR2j71FDC9j5Vd0bYt1rAmEcV0xLEEp1dWERjH8PJYt3gFqPVpZe3mNWAdAE5eLAAD/MUKaV9lLmKaHP7kp8yLErnakMvAN9KMAMQTah35NZdw1xPQAaWUcqGZXONSTi8tzR9uTim4V+Z9DxkAlHR5j/4I0vC4bf+LE6Hn4XEMAHfFfANfnO563onwdcAAAAA==",
-          "releaseTag": "v0.9.6",
-          "version": "0.9.6",
-          "versionName": "0.9.6",
-          "versionCode": "7",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.6",
-          "publishedAt": "2026-12-23T01:57:05Z",
+          "releaseTag": "v0.9.7",
+          "version": "0.9.7",
+          "versionName": "0.9.7",
+          "versionCode": "8",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.7",
+          "publishedAt": "2026-12-23T08:20:56Z",
           "apk": {
-            "name": "PocketBolts-0.9.6.apk",
-            "id": 925140228,
-            "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.6/PocketBolts-0.9.6.apk",
+            "name": "PocketBolts-0.9.7.apk",
+            "id": 926731785,
+            "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.7/PocketBolts-0.9.7.apk",
             "size": 5803686,
-            "sha256": "e750a36d593c8fc4e192ddbd3ba92c054c789c11e22ca7fb031d9112c2546f3e",
+            "sha256": "bb6b8a907332aa1d94bbd7353d490f4cd4fc9e99f5e2bf1191e32e5e41720e47",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd"
@@ -493247,7 +493247,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 5
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -524669,7 +524669,7 @@
           "name": "Freefall",
           "shortDescription": "Use OpenAI Skydive by voice with Shizuku and on-screen annotations",
           "longDescription": "Ask Skydive to point out a control, set a timer or draw an explanation over the app you’re using. Freefall runs directly on your Android device. Tap through the drawings and use the floating controls to mute the microphone, hide annotations or stop the session.\n\nFreefall is an unofficial open-source client. You need a ChatGPT account with Skydive access, Shizuku or local Portal for screen capture and control, and permission to display over other apps.\n\nLive sessions share your screen and enabled microphone with OpenAI, can interact with signed-in apps and use account quota. Close sensitive apps before connecting.",
-          "changelog": "## What's Changed\n* Add an iOS mode driven through WebDriverAgent by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/86\n* Show Skydive's drawings and replies in iOS mode by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/87\n* Harden the iOS mirror window and text-only replies by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/88\n* Fix Linux tray shutdown panic outside the Tokio runtime by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/91\n* Pin the Wayland control bar across GNOME workspaces by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/90\n* Tolerate transient capture stalls and grim timeouts by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/89\n* Add opt-in task memory across Skydive sessions on Linux and Windows by @moongomon in https://github.com/colonelpanic8/freefall/pull/85\n* Restyle the control bar and pin it across GNOME workspaces by @blessonkb in https://github.com/colonelpanic8/freefall/pull/83\n\n## New Contributors\n* @moongomon made their first contribution in https://github.com/colonelpanic8/freefall/pull/85\n* @blessonkb made their first contribution in https://github.com/colonelpanic8/freefall/pull/83\n\n**Full Changelog**: https://github.com/colonelpanic8/freefall/compare/v0.14.0...v0.15.0",
+          "changelog": "## What's Changed\n* Report Skydive usage limits before the session startup timeout by @NN1985 in https://github.com/colonelpanic8/freefall/pull/108\n* Dismiss one Windows annotation from the overlay by @moongomon in https://github.com/colonelpanic8/freefall/pull/100\n* Fix black corners on the Windows control bar by @moongomon in https://github.com/colonelpanic8/freefall/pull/94\n* Add optional Windows shortcuts to show the bar and stop a session by @moongomon in https://github.com/colonelpanic8/freefall/pull/98\n* Set Windows action speed separately from reasoning effort by @moongomon in https://github.com/colonelpanic8/freefall/pull/103\n* Search and delete local task history from the Context pane by @moongomon in https://github.com/colonelpanic8/freefall/pull/101\n* Support Unicode text input and virtual-display replacement on Android Shizuku by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/112\n* Fix KDE full-workspace multi-monitor EIS pointer mapping by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/110\n* Add persistent custom instructions setting on Android by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/111\n* Fix Hyprland text input, edge eraser crashes and multi-monitor overlay previews by @programmingxpert in https://github.com/colonelpanic8/freefall/pull/95\n* Fix Hyprland multi-monitor grim timeouts when a monitor is DPMS-off by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/113\n* Keep the prompt selection when opening and closing the bar by @moongomon in https://github.com/colonelpanic8/freefall/pull/104\n* Pause local actions without disconnecting the Windows bar by @moongomon in https://github.com/colonelpanic8/freefall/pull/99\n* Check Skydive usage across saved profiles without switching accounts by @moongomon in https://github.com/colonelpanic8/freefall/pull/102\n* fix(bar): prevent cropped pill and blank dropdown on Wayland, keep width   steady by @blessonkb in https://github.com/colonelpanic8/freefall/pull/109\n* Show Skydive usage and optional reminders in the control bar by @moongomon in https://github.com/colonelpanic8/freefall/pull/97\n* Pin the floating control bar across Hyprland workspaces by @pyushjain in https://github.com/colonelpanic8/freefall/pull/106\n* Use Inter and label the expanded control bar's session controls by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/114\n* Yield to local mouse and keyboard input on Windows by @moongomon in https://github.com/colonelpanic8/freefall/pull/96\n\n## New Contributors\n* @NN1985 made their first contribution in https://github.com/colonelpanic8/freefall/pull/108\n* @programmingxpert made their first contribution in https://github.com/colonelpanic8/freefall/pull/95\n* @pyushjain made their first contribution in https://github.com/colonelpanic8/freefall/pull/106\n\n**Full Changelog**: https://github.com/colonelpanic8/freefall/compare/v0.15.0...v0.16.0",
           "icon": "https://raw.githubusercontent.com/colonelpanic8/freefall/b3fd82fb309a49c66202992eadacea4a610fe633/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -524688,7 +524688,7 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/colonelpanic8/freefall/dd52886d4fc7290bb656aebaf342dcdae73efb2e/fastlane/metadata/android/en-US/images/phoneScreenshots/01-ink.png"
+            "https://raw.githubusercontent.com/colonelpanic8/freefall/5cd6e9289c941002a437d3bf3246d81c02684b25/fastlane/metadata/android/en-US/images/phoneScreenshots/01-ink.png"
           ],
           "package": "io.github.colonelpanic8.freefall",
           "repository": "colonelpanic8/freefall",
@@ -524715,18 +524715,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.15.0",
-          "version": "0.15.0",
-          "versionName": "0.15.0",
-          "versionCode": "15000",
-          "releaseUrl": "https://github.com/colonelpanic8/freefall/releases/tag/v0.15.0",
-          "publishedAt": "2026-12-22T05:50:45Z",
+          "releaseTag": "v0.16.0",
+          "version": "0.16.0",
+          "versionName": "0.16.0",
+          "versionCode": "16000",
+          "releaseUrl": "https://github.com/colonelpanic8/freefall/releases/tag/v0.16.0",
+          "publishedAt": "2026-12-23T08:25:29Z",
           "apk": {
             "name": "freefall.apk",
-            "id": 919835314,
-            "download": "https://github.com/colonelpanic8/freefall/releases/download/v0.15.0/freefall.apk",
+            "id": 926752870,
+            "download": "https://github.com/colonelpanic8/freefall/releases/download/v0.16.0/freefall.apk",
             "size": 59029140,
-            "sha256": "1053ec7589fe6b1ca7a06975ccbef304a4bfc9ebcadeae979a4c659378bca96f",
+            "sha256": "a9546534d4bfbe2bcb07130d944d73d6df5450fe4ad6a465c006738d38f2f258",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "d14f3a7305168a939fd0a110cbb334fe56953cfb188920738f60f01ea73866ec"
@@ -524774,7 +524774,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 37,
-            "downloadCount": 0
+            "downloadCount": 10
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -551562,7 +551562,7 @@
           "name": "Pocket Hinge",
           "shortDescription": "Pocket Hinge makes the **AYANEO Pocket DS**'s two screens and its controls work as one device, then adds tools for",
           "longDescription": "Pocket Hinge makes the **AYANEO Pocket DS**'s two screens and its controls work as one device, then adds tools for\n\nthe bottom screen while you play. It runs only on the Pocket DS.\n\nGame in the screenshots: Raposa do Sol by tibonev (MIT licence).\n\nscreen off with a way back always shown.\n\nscreenshot of both screens, swap, controller, brightness, touchpad and keyboard.\n\nmap and read it on the bottom screen, offline, while you play.\n\nmouse (games with their own cursor get real mouse movement) or as a pointer that taps the top screen.\n\nBottom off, with the way back always shown:\n\nType into the top app with keys on the bottom screen:\n\nThe bottom screen as a mouse for the top one:\n\nA saved guide on the bottom screen, with Find:\n\nThe full guide: [docs/GUIDE.md](docs/GUIDE.md).",
-          "changelog": "**Pocket Hinge 0.9.6 (beta)**: Hinge and Pocket Nuts no longer undo each other's refresh rate, a problem report opens on GitHub already filled in, and Hinge joins Pocket Hardware.\n\n### New\n- **Report on GitHub**, in Settings › About, opens the issue form with your model, Hinge's version and the diagnostics filled in.\n  - You read it and submit it yourself. It needs a GitHub account, and issues are public.\n  - The diagnostics hold nothing personal: any path in your storage is replaced by \"<user path>\".\n  - Copy diagnostics is still there.\n- **Pocket Hardware.** Pocket Hinge is now part of Pocket Hardware, with [Pocket Nuts](https://github.com/BruhMeh/pocket-nuts) and [Pocket Bolts](https://github.com/BruhMeh/pocket-bolts). About links to both. The app's name, icon and address stay the same.\n\n### Fixes\n- **Refresh rate with Pocket Nuts.** If a Nuts profile set the top screen to 60 Hz and you set 120 Hz in Hinge, undoing it later could leave the screen at 60 Hz. Now, while Nuts holds the rate, Hinge leaves it alone and says so on the Touch page. Needs Pocket Nuts 0.9.12 or later.\n- **Safety** no longer lists a screen as off after Hinge was stopped and the screen came back on.\n- **Warnings and confirmations** look the same in every place, their buttons stack when a label is long, and the hint bar says \"Ⓑ Cancel\" while one is open.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-hinge/blob/main/CHANGELOG.md).\n\n### Known issues\n- **Hinge closes right after opening** ([issue 1](https://github.com/BruhMeh/pocket-hinge/issues/1)): not reproduced yet. If it happens to you, please add your device, its firmware and the Hinge version to the issue.\n- **Without root**, turning a screen off still switches AYANEO's screen mode, so a running game can lose the controller.\n- **Sleep and wake:** the bottom screen takes about 5 seconds to light up after the top one, and the controller comes back a few seconds after a wake. Both are the Pocket DS's own, with or without Hinge.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on Hinge's Home installs it in place. Otherwise, download `PocketHinge-0.9.6-release.apk` below. It needs the AYANEO Pocket DS (Android 13).\n\n### Verify\n- APK SHA-256: `0dadc1eed883b55101e399fd126c56405ae68421a79bf227fc2a89cf67cbbee9`\n- Signing certificate SHA-256: `76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e` (same as before)",
+          "changelog": "**Pocket Hinge 0.9.7 (beta)**: Hinge opens again by itself after an update, also without \"Show over other apps\", and its messages are clearer while Pocket Nuts holds the refresh rate.\n\n### Fixes\n- **Reopening after an update.** Android stops an app from opening itself in the background, so 0.9.5 and 0.9.6 only came back after an update from the Update card if \"Show over other apps\" was allowed. Now:\n  - with root or Shizuku, Hinge opens again without that permission;\n  - without either, you get a notification: \"Updated to 0.9.7. Tap to open.\" It needs Android's notification permission.\n- **Safety with Pocket Nuts.** While Pocket Nuts holds the top screen's refresh rate, Safety lists the rate Hinge set and says Pocket Nuts holds it, instead of saying Hinge hasn't changed anything. \"Put everything back\" then says the rest is back, instead of reporting a failure.\n- **Touch page.** The top screen's refresh rate updates if it changes while the page is open.\n- **Report on GitHub** says up front that sending needs a GitHub account.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-hinge/blob/main/CHANGELOG.md).\n\n### Known issues\n- **Not tested on the Pocket DS yet:** the whole update from the Update card (it needs this version published), reopening through Shizuku, and the \"Tap to open\" notification. Reopening with root was tested.\n- **Hinge closes right after opening** ([issue 1](https://github.com/BruhMeh/pocket-hinge/issues/1)): not reproduced yet. If it happens to you, please add your device, its firmware and the Hinge version to the issue.\n- **PC games and the panel's Performance tab.** If Pocket Nuts has a separate profile for a Windows game, changes made in Hinge's panel go to the app's profile, not the game's. Until this is fixed, change that game's profile in Pocket Nuts.\n- **Without root**, turning a screen off still switches AYANEO's screen mode, so a running game can lose the controller.\n- **Sleep and wake:** the bottom screen takes about 5 seconds to light up after the top one, and the controller comes back a few seconds after a wake. Both are the Pocket DS's own, with or without Hinge.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on Hinge's Home installs it in place. Otherwise, download `PocketHinge-0.9.7-release.apk` below. It needs the AYANEO Pocket DS (Android 13).\n\n### Verify\n- APK SHA-256: `6ad12391fc14d49278468d69449ee415cde4eb83f98b246c4069ab981aedc494`\n- Signing certificate SHA-256: `76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e` (same as before)",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-hinge/6f9948c4abf6f324ce2582ac92a93fbd2252c5d6/docs/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -551595,18 +551595,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.9.6",
-          "version": "0.9.6",
-          "versionName": "0.9.6",
-          "versionCode": "15",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-hinge/releases/tag/v0.9.6",
-          "publishedAt": "2026-12-22T22:05:36Z",
+          "releaseTag": "v0.9.7",
+          "version": "0.9.7",
+          "versionName": "0.9.7",
+          "versionCode": "16",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-hinge/releases/tag/v0.9.7",
+          "publishedAt": "2026-12-23T08:21:21Z",
           "apk": {
-            "name": "PocketHinge-0.9.6-release.apk",
-            "id": 924187871,
-            "download": "https://github.com/BruhMeh/pocket-hinge/releases/download/v0.9.6/PocketHinge-0.9.6-release.apk",
-            "size": 3816233,
-            "sha256": "0dadc1eed883b55101e399fd126c56405ae68421a79bf227fc2a89cf67cbbee9",
+            "name": "PocketHinge-0.9.7-release.apk",
+            "id": 926733647,
+            "download": "https://github.com/BruhMeh/pocket-hinge/releases/download/v0.9.7/PocketHinge-0.9.7-release.apk",
+            "size": 3833405,
+            "sha256": "6ad12391fc14d49278468d69449ee415cde4eb83f98b246c4069ab981aedc494",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e"
@@ -551648,7 +551648,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 35,
-            "downloadCount": 2
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -589291,6 +589291,95 @@
       "results": {
         "updated": 1,
         "deferred_incomplete_scan": 1,
+        "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2486,
+      "totalApps": 875,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 494,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 708,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 839,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 642,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T09:01:30.801389+00:00",
+      "checked": 6,
+      "apiRequests": 12,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 5,
         "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
