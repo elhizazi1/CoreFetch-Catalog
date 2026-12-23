@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T22:46:30.093560+00:00",
+  "generatedAt": "2026-12-23T23:01:23.461413+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -9408,24 +9408,24 @@
       "name": "Aura",
       "shortDescription": "Aura is an open-source Android app for **custom LEDs on the POCO X8 Pro**. It drives the **RGB LED rings** on the back of the phone (Xiaomi / **HyperOS 3**) and shows a different *",
       "longDescription": "Aura is an open-source Android app for **custom LEDs on the POCO X8 Pro**. It drives the **RGB LED rings** on the back of the phone (Xiaomi / **HyperOS 3**) and shows a different **color** and **animation** per **app**, per **contact** and per **group** — **while the screen is off**. It replaces HyperOS's default notification light, which is limited to a single global color with no sender distinction.\n\nIf you are looking for a **custom notification LED**, **RGB notification ring**, **back LED effect** or a way to customize the **rear lights on a POCO X8 Pro**, Aura provides per-app and per-sender rules without root. The **POCO X8 Pro Max** (also known as **Redmi Turbo 5 Max**) is supported by the same LED hardware and has been confirmed working by users.\n\nEn français : Aura permet de personnaliser la **LED arrière**, la **lumière de notification** et les **anneaux RGB** du POCO X8 Pro sous HyperOS, avec une couleur différente pour chaque application, contact ou groupe.\n\nGet the latest signed APK from the [releases page](https://github.com/tgvdufuture/Aura/releases/latest):\n\napp/build/outputs/apk/debug/app-debug.apk\n\nadb install -r app/build/outputs/apk/debug/app-debug.apk\n\nAura needs a few one-time permissions to take control of the ring. Do these in order.\n\n1. Download the latest `app-release.apk` from the [releases page](https://github.com/tgvdufuture/Aura/releases/latest).\n\n2. Open the APK and allow the install when your browser / file manager asks (\"Install unknown apps\").\n\nAura drives the LED through **Shizuku** or a root shell. Root users do not need Shizuku; Aura detects root automatically and shows it in Settings.\n\n1. Install **Shizuku** from the [Play Store](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) or [shizuku.rikka.app](https://shizuku.rikka.app/).\n\n3. Wait until Shizuku shows **\"Shizuku is running\"**.",
-      "changelog": "# Aura 0.8.8\n\nSmoother emulated animations on HyperOS 4, plus a fuller rainbow.\n\n## Rainbow, Alert and Police on HyperOS 4\n\n- On HyperOS 4 the rainbow, alert and police animations now change colour in place instead of clearing the ring between frames: no more blinking or dark gaps.\n- The rainbow animation steps through 24 hues instead of 12, so the transition is finer.\n\n## Compatibility\n\n- Same signing key as 0.8.7, no new permission, nothing to reconfigure. Rules, colours and settings are kept.",
+      "changelog": "# Aura 0.8.9\n\nFixes for older HyperOS 4 builds and truer colours on the ring.\n\n## Rainbow, Alert and Charging on HyperOS 4.0.3.0\n\n- On HyperOS 4 builds before 4.0.8.0, Rainbow and Alert no longer stay dark: they use the clear-then-colour steps those builds still accept.\n- The Charging animation now lights one second and goes dark for one second for the whole duration, instead of stopping after the first flash.\n- HyperOS 4.0.8.0 and newer keep the smooth in-place recolour, and HyperOS 3 is unchanged.\n\n## Colours that match the swatch\n\n- The eight quick colours on each app card (red, orange, yellow, green, cyan, blue, purple) are now fully saturated, so the ring lights red, green and purple instead of pink, mint and light blue.\n\n## Compatibility\n\n- Same signing key as 0.8.8, no new permission, nothing to reconfigure. Rules, colours and settings are kept.",
       "package": "com.aura.led",
       "repository": "tgvdufuture/Aura",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.8.8",
-      "version": "0.8.8",
-      "versionName": "0.8.8",
-      "publishedAt": "2026-12-21T13:20:07Z",
-      "versionCode": "27",
+      "releaseTag": "v0.8.9",
+      "version": "0.8.9",
+      "versionName": "0.8.9",
+      "publishedAt": "2026-12-23T22:00:12Z",
+      "versionCode": "28",
       "icon": "https://raw.githubusercontent.com/tgvdufuture/Aura/ef69020fb0dae9a652c7166dd7f4a2ce3d202375/app/src/main/res/drawable-hdpi/ic_launcher_foreground.png",
-      "releaseUrl": "https://github.com/tgvdufuture/Aura/releases/tag/v0.8.8",
+      "releaseUrl": "https://github.com/tgvdufuture/Aura/releases/tag/v0.8.9",
       "githubStars": 36,
       "apk": {
         "name": "app-release.apk",
         "size": 9173532,
-        "download": "https://github.com/tgvdufuture/Aura/releases/download/v0.8.8/app-release.apk",
+        "download": "https://github.com/tgvdufuture/Aura/releases/download/v0.8.9/app-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -9463,7 +9463,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 2,
+        "downloadCount": 5,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "6087623cb07b109bc06627cad66321f41a07d3dca2b6cb00a34062a6101d6517"
