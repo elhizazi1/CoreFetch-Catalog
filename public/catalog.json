@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T05:31:19.747972+00:00",
+  "generatedAt": "2026-12-23T05:46:17.243604+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -14020,24 +14020,24 @@
       "name": "Droidance",
       "shortDescription": "Droidance **只靠一个多模态大模型 API Key 就能跑起来**：不用 Root，不用连电脑，也不用开无障碍服务。任务在手机的**虚拟空间**里后台执行，你照常聊天、刷视频、接电话，它在另一块\"看不见的屏幕\"上安静干活。它**依靠截图理解界面**，不读取 UI 层级、不依赖无障碍树，人能看懂的界面，它就能尝试操作。",
       "longDescription": "Droidance **只靠一个多模态大模型 API Key 就能跑起来**：不用 Root，不用连电脑，也不用开无障碍服务。任务在手机的**虚拟空间**里后台执行，你照常聊天、刷视频、接电话，它在另一块\"看不见的屏幕\"上安静干活。它**依靠截图理解界面**，不读取 UI 层级、不依赖无障碍树，人能看懂的界面，它就能尝试操作。\n\n不需要 Root、电脑、数据线或额外硬件。装好 App，完成无线调试配对，填一个多模态大模型的 API Key，就能开始下达任务。已 Root 的设备也可以选择 Root 连接。已启动 Shizuku 的用户也可以选择 Shizuku 并授权。\n\n任务运行在独立的虚拟空间里，不占用主屏幕。你用你的手机，它干它的活；需要时也能随时切过去围观或接手。\n\n不 Dump XML 层级，不使用无障碍服务。自绘控件、WebView 等无障碍树不完整的界面，也能像人一样看着屏幕操作。\n\n通知栏无法填写无线调试配对码时，在无线调试页面打开「其他配对方式」。可让 Droidance 与系统设置分屏或小窗同屏，也可从快捷设置的「Droidance 配对」磁贴打开输入框。\n\n完成。任务会在后台执行，你可以通过顶部的运行岛随时查看进度、暂停或接手操作。\n\n需要 JDK 17 与 Android SDK 35。在仓库根目录的 `local.properties` 中配置 `sdk.dir`（该文件已被 Git 忽略），然后：\n\ngit clone https://github.com/YbbLab/Droidance.git\n\n选择内置服务商，填写 API 密钥和模型 ID 后保存即可启用。API 地址和协议已预填，不预置模型 ID；也可以添加自定义地址。已有配置会保留。构建过程不会将本机 Key 注入 APK。\n\n公开源码检查（架构、资源、原生依赖、Lint 与 Debug APK；本地保留测试时也会运行测试）：\n\n开发约定与验证方式见 [CONTRIBUTING](CONTRIBUTING.md)。\n\n跨平台比价比较拼多多、天猫旗舰店和京东自营的 iPhone 到手价",
-      "changelog": "## 中文\n\n- 改善 Root 连接的启动兼容性，启动失败时保留关键错误信息。\n- 修复 Android 11 无线配对通知输入配对码的问题，改善 Android 17 无线调试设置的跳转。\n- 修复系统权限弹窗不可用时可能出现的闪退，改善 HyperOS 和 ColorOS 的已安装应用列表读取。\n- 改善系统后台限制下任务服务的停止处理。\n\n## English\n\n- Improve Root startup compatibility and preserve key error details when startup fails.\n- Fix pairing code entry from notifications on Android 11 and improve navigation to wireless debugging settings on Android 17.\n- Prevent crashes when system permission prompts are unavailable and improve installed app discovery on HyperOS and ColorOS.\n- Improve task service shutdown under Android background restrictions.",
+      "changelog": "- Add experimental Skydive live mode using WebRTC and Droidance's Shell sidecar (no MediaProjection prompt), with browser PKCE sign-in and Keystore-encrypted tokens. *Experimental: Android is not yet officially supported; avoid your primary account.*\n- Unify the Shell-hosted control island (no overlay permission) with task checklists, live captions, manual takeover, physical touch override recovery, and faster pointer animations.\n- Improve offline SenseVoice recognition with Silero VAD, verified HF-Mirror download fallback, and custom per-API speech settings.\n- Streamline the pure-vision loop with `0..1000` normalized coordinates, unmarked screenshots, `notes` scratchpad, cycle detection, interrupted-turn continuation, and direct Android 14+ typing inside the virtual-space viewer.\n- Fix Skydive frame invalidation during `safety.started` checks and cancelled moves, island occlusion blocking taps, stale pointer reuse, and crashes or slowdowns from running local ASR in parallel with WebRTC.\n\n*Skydive currently negotiates using the desktop evaluation platform parameter (`macos`). Release APK targets `arm64-v8a`.*",
       "package": "com.droidance",
       "repository": "ybblab/Droidance",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.5.1",
-      "version": "0.5.1",
-      "versionName": "0.5.1",
-      "publishedAt": "2026-12-11T02:58:21Z",
-      "versionCode": "22",
+      "releaseTag": "v0.6.0",
+      "version": "0.6.0",
+      "versionName": "0.6.0",
+      "publishedAt": "2026-12-23T05:21:11Z",
+      "versionCode": "23",
       "icon": "https://raw.githubusercontent.com/ybblab/Droidance/1c1fbc1b480498794517e247f4811840ed2097eb/app/src/main/res/drawable-nodpi/droidance_launcher_icon.png",
-      "releaseUrl": "https://github.com/ybblab/Droidance/releases/tag/v0.5.1",
+      "releaseUrl": "https://github.com/ybblab/Droidance/releases/tag/v0.6.0",
       "githubStars": 240,
       "apk": {
-        "name": "droidance-0.5.1.apk",
-        "size": 21968672,
-        "download": "https://github.com/ybblab/Droidance/releases/download/v0.5.1/droidance-0.5.1.apk",
+        "name": "droidance-0.6.0.apk",
+        "size": 57555489,
+        "download": "https://github.com/ybblab/Droidance/releases/download/v0.6.0/droidance-0.6.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -14056,6 +14056,9 @@
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
@@ -14099,6 +14102,9 @@
           },
           {
             "name": "android.permission.RECEIVE_SMS"
+          },
+          {
+            "name": "android.permission.RECORD_AUDIO"
           },
           {
             "name": "android.permission.REORDER_TASKS"
@@ -14152,7 +14158,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 35,
-        "downloadCount": 646,
+        "downloadCount": 5,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "e3ea9cb4c9325325012d0056a87fa3ccb4fa1ce9622db261b1b08e39993362ae"
