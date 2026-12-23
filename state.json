@@ -279332,7 +279332,7 @@
           "name": "Shelter",
           "shortDescription": "Isolate and run multiple instances of apps using Work Profiles",
           "longDescription": "Shelter is a Free and Open-Source (FOSS) app that leverages the \"Work Profile\" feature of Android to provide an isolated space that you can install or clone apps into.\n\nFor a full description, please read <https://cgit.typeblog.net/Shelter/about/> from the Git repository of Shelter. A summary is provided below.\n\nThe main use-cases of Shelter include:\n\n- Installing apps inside a work profile for isolation\n- \"Freeze\" apps inside the work profile to prevent them from running or being woken up when you are not actively using them\n- Installing two copies of the same app on the same device\n\nNote that Shelter depends on the Work Profile feature of the Android system, so any bugs related to Work Profiles in the Android-derived system you are using will affect Shelter. In addition, Shelter can only be as secure as the Work Profile implementation.",
-          "changelog": "Shelter Plus 2.1.1 fixes problems found while testing on Android 7 to 16 (without 9). Many of them were in \"Lock Shelter\", the setting that asks for your fingerprint, face or screen lock before Shelter opens. It also adds one switch for people who installed the Samsung Keyboard port.\n\n## Before you update: macros for emergencies\nThis matters only if MacroDroid, Tasker or a similar app reacts to Shelter's emergency events (panic button, emergency code, wrong unlocks, border and repair-shop mode, the spyware alert), to the freezing they cause, or asks Shelter for the emergency status. These no longer go to every app on the phone, only to the apps you choose.\n\nSo choose your automation app once after the update: Plus tab, \"Auto Freeze and rules\" (if you do not see it, tap \"Your work profile\" first), Other apps, \"Who may get answers\", \"Only the apps I choose\", tick the app, OK. Until then they are not sent, and Shelter does not tell you so. The apps you choose there also get the other answers and events; apps you do not choose get none. If you already use \"Only the apps I choose\", nothing changes.\n\n## What's new\n- \"Samsung Keyboard: sync clipboard between profiles\" (Settings, Work profile, Sharing between profiles). That keyboard keeps a list of what you copied, one in each profile. With this switch on, an entry you delete in one list is deleted in the other too. An entry you pinned in the other list stays there, and while the work profile is paused the delete waits.\n- It needs release v5 or later of the Samsung Keyboard port in both profiles (https://github.com/essammubashir474/samsung-keyboard-android17). To switch it on or off, Shizuku must be running and \"Copy apps with Shizuku\" must be on; afterwards the sync works without them. If something is missing, Shelter says what when you tap the switch.\n- It gives the keyboard a strong Android permission: the keyboard can then reach apps and data in your other profile, not only what you copied. The Keys Cafe and Theme Park ports get it too. Shelter asks before giving it and never reads what you copied.\n- You see the switch only if the port is installed. It is not for the keyboard of a Samsung phone.\n\n## Fixes worth knowing\n\"Lock Shelter\" (needs Android 9 or later and a screen lock on the phone):\n- It asks again when you left Shelter for a minute or the screen went off. Before, a Shelter you had not closed opened from the recent apps without a question, even an hour later. On Android 14 and later it can ask sooner than after a minute.\n- While it is on, screenshots and the small pictures in the recent apps do not show what is in Shelter.\n- Android 9: when no fingerprint can be used, it asks for the phone's PIN, pattern or password. Before, it could lock you out of Shelter permanently.\n\nWork profile:\n- After you restart the phone, a work profile with its own PIN is shown as locked, with an \"Unlock\" button. Before, Shelter said that work mode was off, and closed.\n- Setting up the work profile no longer fails with \"Can't set up device\" on phones without the Play Store (Android 13 and later).\n- Apps that came with the phone, such as Clock or the camera, and that you copied into the work profile now show as work apps on the Plus tab, in the widget and in work folders (Android 13 and later).\n\nOther:\n- While \"Let other apps control Shelter\" is off, commands from other apps are refused at once, without a question. A command that needs the lock no longer runs twice when you turn the phone.\n- Android 12: timers and daily times start at the exact minute.\n- Bedtime shows its times. Before, it always said \"Off\".\n- Turning the phone no longer leaves the main screen empty for some seconds.\n\nFull list: https://github.com/essammubashir474/Shelter-Plus/blob/2.1.1/CHANGELOG.md\n\n## Internet access and permissions\nNothing new goes online. There is one new permission, used on Android 12 only: \"exact alarms\", for the timers above.\n\n## Updating\n- From 2.0.0 or 2.1.0: Plus tab, Updates (if you do not see it, tap \"Help and settings\" first), \"Check now\" (in 2.0.0: \"Check for an update\"), then install. Android asks you to confirm. The work profile and your settings stay.\n- From a version whose name starts with 1.9.1-honor: download the file below and open it. Do not uninstall the old version first; the new one installs over it and keeps the work profile. Coming from honor1 to honor4, restart the phone once afterwards.\n- With Obtainium: tap \"Add app\" and paste https://github.com/essammubashir474/Shelter-Plus\n- From the original Shelter: Shelter Plus cannot be installed over it. You have to delete the old work profile with everything in it and then uninstall the original Shelter, so save what you need first. Before that, unfreeze your work apps and install the Switcher app: it saves the list of your work apps (not their data) and shows you the steps. When Shelter Plus is set up: Plus tab, Apps, \"Rebuild the work profile from a list\". It copies the apps that are also in your personal profile; apps you had only in the work profile you install again. Switcher: https://github.com/essammubashir474/Shelter-Plus/releases/download/2.0.0/Shelter-Plus-Switcher-1.0.apk\n\n## Tested\nOn emulators (phones simulated on a computer) with Android 7.0, 8.0 and 10 to 16, also as an update from 2.1.0, 2.0.0 and 1.9.1-honor7. The keyboard switch was tested on Android 15 and 16 with the real keyboard port. Not tested on Android 9, and not on a real phone yet.\n\n## Files\nShelter-Plus-2.1.1.apk\nSHA-256, to check that the download is unchanged: 0c2d05c888670b5f3f6798cd836b6e5a27a62e76257389c67ee539f823a7f778",
+          "changelog": "From now on Shelter Plus tells you when a new version is out, and what is new in it. Two problems a user reported are fixed: the notice \"Automatic freezing is on\" although nothing was set, and the set-up guide that got stuck on a step. Three small buttons on the Plus tab lead to who makes the app, to support, and to reporting a problem.\n\n## News about new versions\n- The first time you open this version, a window asks about it, and nothing goes online by itself before you have answered. \"Got it\" switches it on, \"Leave it off\" keeps it off. You can change it at any time: Plus tab, Updates, \"Tell me about new versions\".\n- When a new version is out you get a notification with what is new, once for each version, and a card on the Plus tab with an Install button.\n- For this Shelter asks GitHub about four times a day and when you open it. GitHub sees your internet address, as every website does. Nothing about you, your phone or your apps is sent.\n- If you had already switched \"Check once a day\" on or off, your choice stays and the window does not come.\n\n## Fixed\n- The notice of the work profile now names the setting that keeps Shelter running, for example \"Needed for: Strict start for new apps\". It said \"Automatic freezing is on\" for all of them. On Android 13 and later, once you have swiped it away, it no longer comes back each time you close Shelter.\n- Set-up guide: below the next step there is now \"Mark this step as done\", which also skips it; under \"Done\" you can put it back. Next to the goals there is \"No guide\" for people who want to look around on their own.\n- The health check no longer calls it an error when Android closes one half of Shelter while the other is telling it something.\n- What Shelter watches for in the work profile (apps left, new apps, limits) goes on without a gap when you close Shelter.\n- With Shizuku: a swipe on the Personal tab can no longer switch off Android's settings, Shizuku, or your phone, messages or home screen app.\n- With Shizuku: after battery limits, \"Stop all work apps\" and \"Updates in Download\", the work profile is closed to Shizuku and computers again when \"Copy apps with Shizuku\" is off. Before, it stayed open.\n- Apps under \"Keep alive\" are no longer frozen when the screen locks.\n- Calculator disguise: the secret code has at most 15 digits. A longer one could never be typed.\n\n## New on the Plus tab\nThree small round buttons in the corner of the top card: \"Shelter Plus by Essam\", \"Support Shelter Plus\" and \"Report a problem\". A long press says what a button is.\n\n## New website\nShelter Plus has a website now, with a guide of 30 illustrated pages that explains every feature step by step: https://essammubashir474.github.io/Shelter-Plus/\n\n## For MacroDroid, Tasker and others\nThe event `update_available` comes once for each new version. New command `plus.guide.goalStep`. `main.updateCheck` also answers `news`.\n\nFull list: https://github.com/essammubashir474/Shelter-Plus/blob/2.1.2/CHANGELOG.md\n\n## Updating\n- From 2.0.0 or later: Plus tab, Updates (if you do not see it, tap \"Help and settings\" first), \"Check now\" (in 2.0.0: \"Check for an update\"), then install. Android asks you to confirm. The work profile and your settings stay. Open Shelter again afterwards.\n- From a version whose name starts with 1.9.1-honor: download the file below and open it. Do not uninstall the old version first.\n- With Obtainium: tap \"Add app\" and paste https://github.com/essammubashir474/Shelter-Plus\n- From the original Shelter: Shelter Plus cannot be installed over it. Read this first: https://github.com/essammubashir474/Shelter-Plus/blob/2.1.2/docs/DETAILS.md\n\n## Tested\nOn emulators (phones simulated on a computer) with Android 7.0, 8.0, 13 and 16, including the complete update inside the app. Not on a real phone yet.\n\n## Files\nShelter-Plus-2.1.2.apk\nSHA-256, to check that the download is unchanged: 775474c50e7efbc52465940a0660425416c2fa07440b79c9941c458ec1a1aaaf",
           "icon": "https://raw.githubusercontent.com/essammubashir474/Shelter-Plus/4a017411f06850a71b183cb39968bad33e452523/metadata/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -279365,18 +279365,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "2.1.1",
-          "version": "2.1.1",
-          "versionName": "2.1.1",
-          "versionCode": "786",
-          "releaseUrl": "https://github.com/essammubashir474/Shelter-Plus/releases/tag/2.1.1",
-          "publishedAt": "2026-12-23T05:07:27Z",
+          "releaseTag": "2.1.2",
+          "version": "2.1.2",
+          "versionName": "2.1.2",
+          "versionCode": "793",
+          "releaseUrl": "https://github.com/essammubashir474/Shelter-Plus/releases/tag/2.1.2",
+          "publishedAt": "2026-12-23T19:39:15Z",
           "apk": {
-            "name": "Shelter-Plus-2.1.1.apk",
-            "id": 925906045,
-            "download": "https://github.com/essammubashir474/Shelter-Plus/releases/download/2.1.1/Shelter-Plus-2.1.1.apk",
-            "size": 11126772,
-            "sha256": "0c2d05c888670b5f3f6798cd836b6e5a27a62e76257389c67ee539f823a7f778",
+            "name": "Shelter-Plus-2.1.2.apk",
+            "id": 930049202,
+            "download": "https://github.com/essammubashir474/Shelter-Plus/releases/download/2.1.2/Shelter-Plus-2.1.2.apk",
+            "size": 11162972,
+            "sha256": "775474c50e7efbc52465940a0660425416c2fa07440b79c9941c458ec1a1aaaf",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1b59f203f85aaa930f82648bb566c005e8cdf3a976794617247fac1f3b17b6bc"
@@ -279484,7 +279484,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 35,
-            "downloadCount": 3
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -594385,6 +594385,96 @@
         "deferred_update_guard": 1,
         "updated": 1,
         "not_indexed": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2492,
+      "totalApps": 881,
+      "sourceTypes": {
+        "open_source": 338,
+        "source_available": 499,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 711,
+        "optional": 166,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 844,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 648,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T20:31:26.688118+00:00",
+      "checked": 4,
+      "apiRequests": 10,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 3,
+        "deferred_budget": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
