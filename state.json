@@ -157829,7 +157829,7 @@
           "name": "Déchaîner",
           "shortDescription": "Device Owner restrictions, an Accessibility Service and an on-device ML model working together,",
           "longDescription": "Device Owner restrictions, an Accessibility Service and an on-device ML model working together,\n\nbuilt so that your future self can't simply turn it off.\n\nPanic button &amp; Focus mode, reachable before unlocking\n\nSystem restrictions via Device Owner\n\nPer-app limits, groups and time windows\n\nOrganized settings with grouped sections &amp; search\n\nThemes: Material You, Liquid Glass &amp; palettes\n\nVisual blocking with on-device ML\n\nStatistics &amp; Streak tracking\n\nImpulse lock and access challenges\n\nA regular Android app lives in a sandbox. It can't see what other apps show, can't stop you from changing system settings, and can be uninstalled with two taps. That's why most blockers are so easy to get around.\n\nDéchaîner is granted two special powers that ordinary apps never get:",
-          "changelog": "### New Features\r\n- **Quarantine Mode (48h Monitoring):** Automatically monitors eligible newly installed 14+ non-game apps with sensitive Play Store descriptors (*Impacting Content*, *Inappropriate Language*, *Users Interact*) for 48 hours under Visual Blocking and active Forbidden Words protection. Includes a dedicated **Quarantine mode** screen with live status and history (*In quarantine*, *Confirmed*, and *Released*), immediate confirmation for auto-suspended apps, and support for locking under Permanent Restrictions.\r\n- **Curated App & Deep-Link Blocklist:** Automatically blocks newly installed apps matching a curated list of packages (e.g., Telegram X) and deep-link handlers for Telegram (`tg://`, `t.me`, `telegram.me`) and Reddit (`reddit://`, `reddit.com`, `old.reddit.com`, `redd.it`) clients and forks that bypass Play Store rating checks.\r\n- **Forbidden Words App Suspension:** Added an option to temporarily suspend an app after repeated forbidden word triggers (with configurable trigger threshold and suspension duration) instead of only closing it on each detection, including backup export/import and suspension log support.\r\n- **Disallow Screenshots in Visual Blocking (Android 14+):** Added an option using a secure overlay on Android 14+ to block screenshots and screen recording while a monitored app is in the foreground, automatically restoring them when leaving.\r\n\r\n### Fixes & Improvements\r\n- **Visual Blocking Threshold Adjustments:** Fixed an issue preventing Visual Blocking threshold adjustments with a recovery code when Visual Blocking is set as permanent.\r\n- **App Picker & Live Target Sync:** Added a *Selected* filter chip to the app picker dialog, unified the Forbidden Words app picker, synced monitored app lists live with preference changes (such as Quarantine Mode updates), and automatically pruned uninstalled apps from Visual Blocking and Forbidden Words targets.",
+          "changelog": "### MASSIVE Bug Fix in Trusted Apps\r\n- **Blocked restricted apps from being added to Trusted Apps**: Apps with active restrictions — including Visual Blocking, Word Blocking and any other restriction can no longer be added to the Trusted Apps list.\r\n- **Automatic pruning & runtime enforcement**: Any previously trusted app that receives a restriction is automatically pruned from Trusted Apps and can no longer pause the Accessibility Service.\r\n- **Suspend accessibility-restricted apps during pauses**: While a Trusted Apps pause temporarily turns off the Accessibility Service, all accessibility-restricted apps are automatically suspended via Device Owner.",
           "icon": "https://raw.githubusercontent.com/warleysr/dechainer/9aa2833412ef73c3ba9c408c97ed633be8284c28/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -157842,15 +157842,15 @@
             "changelog": "GitHub Release"
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/1_lock_screen.png",
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/2_restrictions.png",
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/3_apps.png",
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/4_config.png",
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/5_appearance.png",
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/6_visual_blocking.png",
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/7_stats_dashboard.png",
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/8_focus_mode.png",
-            "https://raw.githubusercontent.com/warleysr/dechainer/ede8e3cb6014f1b03856b03a0002863d466a8f66/fastlane/metadata/android/en-US/images/phoneScreenshots/9_impulse_lock.png"
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/1_lock_screen.png",
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/2_restrictions.png",
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/3_apps.png",
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/4_config.png",
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/5_appearance.png",
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/6_visual_blocking.png",
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/7_stats_dashboard.png",
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/8_focus_mode.png",
+            "https://raw.githubusercontent.com/warleysr/dechainer/0d6749028448d324c3cf42b4adf68c5aeea4e642/fastlane/metadata/android/en-US/images/phoneScreenshots/9_impulse_lock.png"
           ],
           "package": "io.github.warleysr.dechainer",
           "repository": "warleysr/dechainer",
@@ -157875,18 +157875,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.22.0",
-          "version": "1.22.0",
-          "versionName": "1.22.0",
-          "versionCode": "34",
-          "releaseUrl": "https://github.com/warleysr/dechainer/releases/tag/v1.22.0",
-          "publishedAt": "2026-12-23T20:26:17Z",
+          "releaseTag": "v1.22.1",
+          "version": "1.22.1",
+          "versionName": "1.22.1",
+          "versionCode": "35",
+          "releaseUrl": "https://github.com/warleysr/dechainer/releases/tag/v1.22.1",
+          "publishedAt": "2026-12-23T21:23:54Z",
           "apk": {
-            "name": "Dechainer-v1.22.0.apk",
-            "id": 930245503,
-            "download": "https://github.com/warleysr/dechainer/releases/download/v1.22.0/Dechainer-v1.22.0.apk",
-            "size": 34604569,
-            "sha256": "7e400c9b935f3528c6ab99d5c26e61107b50b2a3471226cb59dc3e9042a2d92a",
+            "name": "Dechainer-v1.22.1.apk",
+            "id": 930534015,
+            "download": "https://github.com/warleysr/dechainer/releases/download/v1.22.1/Dechainer-v1.22.1.apk",
+            "size": 34605825,
+            "sha256": "a94ea76f324257f9daa5ab2f43da28b178796dde3670670514706fed3591bc45",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ed151332938ec789e3f6a062676e28bf2f943d72eac845555266dac1e7b3f459"
@@ -157953,7 +157953,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 36,
-            "downloadCount": 11
+            "downloadCount": 10
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -485775,7 +485775,7 @@
           "name": "BatteryPulse",
           "shortDescription": "An open-source, zero-background, strictly read-only Android battery tracker that captures `dumpsys batterystats` (and Samsung SDHMS overnight tables) on demand and renders a self-c",
           "longDescription": "An open-source, zero-background, strictly read-only Android battery tracker that captures `dumpsys batterystats` (and Samsung SDHMS overnight tables) on demand and renders a self-contained interactive HTML report.\n\n1. **Shizuku (Recommended):** Uses a short-lived Shizuku `UserService` with a strict read-only command allowlist (`/system/bin/dumpsys batterystats`, `sdhms`, `battery`, `/system/bin/pm list packages`) streamed over a `ParcelFileDescriptor` pipe with 45s watchdogs.\n\n2. **One-time ADB `DUMP` + `BATTERY_STATS` + `PACKAGE_USAGE_STATS` fallback:** Survives reboots without Shizuku via `IBinder.dump()`:\n\nadb shell pm grant io.github.batterypulse android.permission.DUMP\n\nadb shell pm grant io.github.batterypulse android.permission.BATTERY_STATS\n\nadb shell pm grant io.github.batterypulse android.permission.PACKAGE_USAGE_STATS\n\nadb shell appops set io.github.batterypulse GET_USAGE_STATS allow\n\nDownload the latest signed APK (and verify its `.sha256` checksum) from [GitHub Releases](https://github.com/ma-04/batterypulse/releases).\n\nRequirements: JDK 17, Android SDK (API 35).\n\n./gradlew testDebugUnitTest assembleDebug\n\nadb install -r app/build/outputs/apk/debug/app-debug.apk\n\nSigned release build (optional local signing via environment variables):",
-          "changelog": "**Full Changelog**: https://github.com/ma-04/batterypulse/compare/v1.0.0...v1.1.0",
+          "changelog": "## What's Changed\n* Add hourly usage tab with mobile data split out by @ma-04 in https://github.com/ma-04/batterypulse/pull/1\n\n## New Contributors\n* @ma-04 made their first contribution in https://github.com/ma-04/batterypulse/pull/1\n\n**Full Changelog**: https://github.com/ma-04/batterypulse/compare/v1.1.0...v1.2.0",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -485811,18 +485811,18 @@
             "roleBasis": "reviewed submission: Upstream overview identifies Shizuku and DUMP as the basis of battery tracking."
           },
           "embeddedIcon": "data:image/webp;base64,UklGRgoFAABXRUJQVlA4IP4EAACwHwCdASqAAIAAPj0cjEQiIaETCgXYIAPEoNuuWs5I/2DXSO48izDvnuTW9N33b7s/g7+gHuA8wD9SekB+13qH/Y31vv6B+mfua9AD9Rf//2AHoAfsN6Xv7ifCF+4v7ne1xmnvZD/lbIb9yInx2+lnxAaQLGl6BOiH+HMJhlbpAP+c58JmZFPO//Wp0PlcvlaKDU1MtW9MfwdO5aVxSmUOMw0TDWsk4kIJfGwxJdLxkzkox8v9A0CynxfGpd9sFdAhuCJsoWXK49e1MA97nL2f/+5sxEfV87unGGW95/DhABP0iB/j8VSKWw4ZOp4oZhXF/QgoXYJEginZhd0/SCx/duXF2QBAAP79+4XOpVC+HvkUdYJegAdAX/24ETc6a9sCS95OQv9Xd/7xPPB/6uGn3gtNOvHkXGxgt6kdCZPNwmieUTw4soUVrV3dCIA5lfpu4/5QI/lbSwPQJusPCEDpRcLzA3rnn4IZkImXHrxusDkbQEVxKs5IlehUIGvEQw5daaUB/wAP1UypcFeZwyPubC4ODzrL8//ke4gOY5gk2hRsDY5vLsJYMB/61HiJK/O2eQkArk8qmrKWouivM1q9wua40dp1mCA2nxVGJ38/eAA2D++T//3z/4E+/GpBSp8oPysxHW082f/vrgW/arNRvpN1bBT740kbhG/JfddiAea6fDnbH6NkH4VanBWZPfYgyfyS8qqUyMM9N4GmVLB5RYPzWZlUhfBl+Sz/0Z/ZVTjEvLmqh/MtfgzTjgbwrFZJEiSHliQ6wwahVLmVdGn78V+vsmUoKNjBGHRO16Sj2z0SY4thHdj4thCDzrZZxuk6u5arv6A3G/7+S8Xw8PMmm3iEdlAyM9TLoku+3jikm7gS/CjK/cDmDhNQ+2SzrierrIhr0Xu/mZlBHAK2S5MOjjzKiHcJTg6adxpOCJoM6qLwBgSlVWP5/lzHQ9mS6c9c2htU+68OzHZ+tzaurPdSfuDZel8N01SRXembejNBm+G9halNQDrZIrg6OJQCvwIHxaBunBUr82bajCRGX7KJnVAPgudPVKts+SyH0xe24+3LHjhihak2vstO4fhEH6CmH4ok+ZH6rUkmkgPVMiS77GUrt3rzS7pe3cDf5h/UmgKFq8UmS3c73Gca80WMSJ6LbLwLd5l9hMnlHumMdK4rwWVzP9BC73u4yb9b9LdC27jdJEKzguaRkDngMAMlugfucQcm81zndhPcSbxz9iy+IfFK/GPb4JgP4hWSQZ1af+DMUkMkM38H6Kj9c008PPX6oJhgsUN7uoU9CLskAYwjvowt+vhbFbIT8isx5Al2gO2T5XNGH6g+MYvzFyqvFQe6wtwO4n65CHcyObz48kCm71VBX6qumXttNklMywc6oIzTExwP3fW1Wft/X/f+Y13jmBxFL6+yhujciY/br33s8+56HBjlTAj+u+CFnAds/xP7Bt89pn6W1/+VtQoMqbHX7+GXf9dBUq4Df/dfh1qbD7Jz88gcWM3Asbpb72PEOFO9qwxNkVNoEVQ37lPUCp/hYDjURqW5W/6mHg4zt4uOAMao0864ClcCX9lswnlRFQ3BPaWnXDtSbFOzddEh7EVt7mQQAkPPK4YUevtd7NrTUjPgPkztrpVpcM8vvoQ3wVh6TrTsKDsq2EFkWko1tPav98F2tUcyHHazWGw0jX6Sn00LAuZQwZTekD9AAAA=",
-          "releaseTag": "v1.1.0",
-          "version": "1.1.0",
-          "versionName": "1.1.0",
-          "versionCode": "10100",
-          "releaseUrl": "https://github.com/ma-04/batterypulse/releases/tag/v1.1.0",
-          "publishedAt": "2026-11-28T10:12:21Z",
+          "releaseTag": "v1.2.0",
+          "version": "1.2.0",
+          "versionName": "1.2.0",
+          "versionCode": "10200",
+          "releaseUrl": "https://github.com/ma-04/batterypulse/releases/tag/v1.2.0",
+          "publishedAt": "2026-12-23T21:28:41Z",
           "apk": {
-            "name": "BatteryPulse-1.1.0.apk",
-            "id": 804119325,
-            "download": "https://github.com/ma-04/batterypulse/releases/download/v1.1.0/BatteryPulse-1.1.0.apk",
-            "size": 2293781,
-            "sha256": "e4be12a3191fbdec85eb304699fcefc645c297e59c3aea06a0eac070fd781968",
+            "name": "BatteryPulse-1.2.0.apk",
+            "id": 930556572,
+            "download": "https://github.com/ma-04/batterypulse/releases/download/v1.2.0/BatteryPulse-1.2.0.apk",
+            "size": 2327541,
+            "sha256": "13088f97350e7ee3275db77321249d6bd87601f154a041b8d736ba232cf2d905",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9f076ba780eefa9c1925cb220268758ca5e495a8990572d6a7871b9604240c71"
@@ -485849,7 +485849,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 18
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -594832,6 +594832,94 @@
       "results": {
         "unchanged": 1,
         "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2492,
+      "totalApps": 881,
+      "sourceTypes": {
+        "open_source": 338,
+        "source_available": 499,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 711,
+        "optional": 166,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 844,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 648,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T22:16:43.406936+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
