@@ -404190,7 +404190,7 @@
           "name": "MCleaner",
           "shortDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэ",
           "longDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэш, не трогая навигацию, музыку и системные приложения машины.\n\nВ интернет приложение ходит только за обновлениями: к GitHub (`api.github.com`, `github.com`). Аналитики и рекламы нет.\n\nВ полном режиме у раздела «Диагностика» пять вкладок:\n\nИз каждой вкладки можно открыть отчёт приложения или остановить его. У системных приложений, приложений машины и GMC кнопки «Остановить» нет; для приложений из белого списка MCleaner сначала спросит.\n\n«Очистка» → «Чистить мусор автоматически» — раз в день, 3 дня, неделю или месяц (по умолчанию выключено). Удаляются только логи, временные файлы, миниатюры и пустые папки старше суток; APK, корзины, рекламные папки, остатки приложений, белый список и приложения машины остаются. Галочка «И старые логи системы» добавляет старые журналы прошивки в `/data/log` и отчёты о сбоях (последние сутки остаются). Очистка начинается не раньше чем через 10 минут после включения магнитолы, нужен полный режим. Итог — в строке «Последняя автоочистка» и в «Журнале».\n\nРаздел «Место» показывает, что занимает внутреннюю память. «Приложения» — список по размеру; у выбранного приложения — программа, данные и кэш отдельно. «Папки» — папки памяти по размеру с переходом внутрь, плюс крупнейшие файлы. Без полного режима часть папок может быть посчитана не полностью — MCleaner так и пишет. Удалять здесь нельзя: кэш и мусор чистятся в «Очистке», приложения удаляются в «Приложениях».\n\nВ карточке приложения («Приложения» → нажать на приложение):\n\nКнопка «APK» над списком открывает сохранённые файлы: установить снова (нужен полный режим), удалить один файл или все.\n\nMCleaner ведёт журнал своей работы: что сделал и с каким результатом. Хранится до 8 МБ в закрытой папке приложения, старое удаляется. Чтобы разобрать проблему: «Журнал» → «На телефон по QR» (телефон в той же Wi-Fi-сети или магнитола подключена к точке доступа телефона), «Сохранить в файл…» или «В папку MCleaner». Получится zip с журналом, сводкой об устройстве и настройках, кэшем и данными каждого приложения, а в полном режиме — ещё системный журнал, память, накопитель, папки с логами магнитолы, список запущенных, история процессора, статистика трафика, содержимое папок приложений (`app-files.txt`) и признаки root (`root.txt`, без вызова `su`). Паролей в журнале нет, но в системном журнале и последних строках журнала прошивки (`data-log-tail.txt`) могут быть названия приложений, устройств Bluetooth, сетей Wi-Fi и другие сообщения системы — учитывайте это, пересылая выгрузку.\n\nНовые версии ставятся из самого приложения. При запуске MCleaner сам проверяет [релизы на GitHub](https://github.com/harms-danil/MonjaroCleaner/releases). Если интернета нет, делает до 5 попыток с паузой 15 секунд и молча продолжает работу. Если вышла новая версия, появится окно со списком изменений и кнопкой «Скачать и установить». Проверить вручную: «О программе» → «Проверить обновления».\n\nБелый список, замороженные приложения, автоускорение и остановка Google-сервисов сохраняются в `/sdcard/MCleaner/settings.json` после каждого изменения. Если MCleaner удалить и поставить заново, настройки вернутся из этого файла (версии 1.2.0 и новее). Для записи нужен доступ ко всем файлам: в полном режиме MCleaner выдаёт его себе сам.\n\nФайл `MCleaner-.apk` — на странице [релизов](https://github.com/harms-danil/MonjaroCleaner/releases/latest). Ставится один раз, дальше приложение обновляется само.",
-          "changelog": "MCleaner 1.16.0 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Добавлено\n- Полный режим через root магнитолы, без Shizuku. Если на магнитоле есть менеджер root (например, SuperSU), в «Настройках» в блоке «Полный режим» появляется часть «Через root» с кнопкой «Включить root». До нажатия MCleaner root не запрашивает; после разрешения подключается сам при каждом старте. На Monjaro с SuperSU root включается и работает; после настоящей перезагрузки магнитолы ещё не проверено — если root не заработает, MCleaner продолжит работать через Shizuku.\n- MCleaner может сам удалить Shizuku, когда он больше не нужен. После включения root «Обзор» один раз спрашивает об этом, ответ можно поменять в «Настройках» → «Полный режим». Shizuku удаляется через минуту после того, как root снова заработал после перезагрузки магнитолы, об этом приходит уведомление. Если root хоть раз не подключился, проверка перезагрузкой начинается заново. Без вашего согласия ничего не удаляется.\n- Если root пропал и полный режим не работает, приходит уведомление с подсказкой, как вернуть root или Shizuku.\n- Кнопка «Удалить Shizuku» (с подтверждением) в том же разделе. Она появляется, только когда root пережил настоящую перезагрузку магнитолы (когда Android перезапускается сам, без перезагрузки, это не считается) и Shizuku не нужен другим приложениям.\n- «Очистка» → «Чистить мусор автоматически»: выключено (по умолчанию), каждый день, раз в 3 дня, раз в неделю или раз в месяц. Удаляются только логи, временные файлы, миниатюры и пустые папки старше суток. APK, корзины, рекламные папки, остатки приложений, белый список и приложения машины не трогаются. Проверка — через 10 минут после включения магнитолы и потом каждые 3 часа; пропущенная очистка пройдёт в следующей поездке. Нужен полный режим. Итог — в строке «Последняя автоочистка» и в «Журнале».\n- Отдельная галочка «И старые логи системы» (по умолчанию выключена): автоочистка удаляет и старые журналы прошивки в `/data/log`, отчёты о зависаниях и падениях. Последние сутки и журнал текущего запуска остаются. Удалённое не вернуть — перед визитом к дилеру лучше выключить.\n- «Найти мусор»: новые группы «Рекламные папки» (только точные имена папок известных рекламных библиотек, отмечаются сами), «Корзины и потерянные файлы» (`LOST.DIR`, `.Trash*` и подобные), «Старые логи системы» и «Записи сетевого трафика» (`/data/tcpdump`). Последние три вы отмечаете сами. Отчёты о падениях на общей памяти попадают в «Логи».\n- «Обслуживание» → «Ускорение приложений»: раскрывается плашка «Уже подготовлены» — приложения, которые компилировать не нужно, и их состояние. Раньше готовый навигатор просто пропадал из списка.\n- Там же кнопка «Откатить»: возвращает состояние, которое было до компиляции (не скомпилированное станет облегчённым), и освобождает место; куда вернётся, написано на кнопке. Если прежнее состояние неизвестно (компилировала старая версия MCleaner или сам Android), своё приложение вернётся в облегчённое, а у системного кнопки нет. Откаченное приложение MCleaner не компилирует ни вручную, ни раз в неделю, пока вы не нажмёте «Вернуть в список».\n- Там же список «Системные приложения»: те, что прошивка скомпилировала не полностью, теперь тоже можно ускорить. Ничего не отмечено заранее, раз в неделю они не компилируются (кроме лаунчера и белого списка, как и раньше). Счёт «N из M» теперь идёт только по приложениям, которые можно ускорить, без служб прошивки. «Замерить запуск до и после» работает и для них, кроме приложений машины. На реальной магнитоле ещё не проверено.\n- Там же можно выбрать, как компилировать приложение, пока оно не скомпилировано полностью: нажмите на режим и выберите «Авто» (как решает MCleaner), «По профилю» или «Полностью». Выбор запоминается, для своих приложений он действует и в запуске раз в неделю.\n- Кнопки «i» с пояснениями у «Накопителя» и «Без фона».\n- «Настройки» → «Автоматика» → «Автоочистка»: та же автоочистка, что и в «Очистке».\n- В выгрузке журнала: почему Android перезапустился сам (`system-restarts.txt`) — какой системный поток завис. Стеки потоков видны только с root.\n- «Обзор»: плашка «Ядра» — загрузка каждого ядра (в полном режиме).\n- Ход компиляции показан в самом блоке «Ускорение приложений»: значок и время текущего приложения, полоса с отрезком на каждое приложение и состояние каждого — «ждёт», «готово» или «не удалось». После завершения экран сам прокручивается к результату.\n\n### Изменено\n- «Обзор»: загрузка процессора и память обновляются раз в секунду, раньше — раз в 2 секунды.\n- «Настройки»: блоки сворачиваются, на каждом видно главное: «root включён», «не хватает 1», «включено 3 из 5». Оранжевым — то, что требует внимания. Выбор запоминается; сначала всё свёрнуто, кроме «Полного режима», если он не работает.\n- «Обслуживание» → «Ускорение приложений»: «Мои приложения», «Системные приложения», «Уже подготовлены» и «Вы откатили» — плашки одного вида, раскрываются нажатием.\n- «Очистка»: список файлов группы раскрывается нажатием на неё, выбрать группу целиком — галочкой.\n- «Обслуживание»: блоки «Ускорение приложений», «Накопитель» и «Без фона» сворачиваются нажатием на заголовок. В свёрнутом виде видно главное, выбор запоминается; «Накопитель» и «Без фона» сначала свёрнуты.\n- Установить Shizuku MCleaner предлагает, только если root на магнитоле нет, его не разрешили или он не работает. У тех, кто пользуется Shizuku, всё работает как раньше.\n- Менеджер root (SuperSU, Magisk и подобные) защищён так же, как Shizuku: MCleaner его не останавливает, не чистит, не замораживает и не удаляет.\n- Приложения машины без `com.` в имени (`ecarx.launcher3`, `ecarx.settings`, климат, SOS и другие) и CarbitLink теперь защищены так же, как `com.ecarx.*`: MCleaner их не останавливает, не чистит, не замораживает и не удаляет.\n- Видеорегистратор (`com.cam.geely`) MCleaner сам не останавливает и не чистит при «Ускорить» и не предлагает ограничить в фоне. Вручную его по-прежнему можно закрыть или удалить.\n- Если прошивка не даёт чистить кэш по од",
+          "changelog": "MCleaner 1.16.1 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Исправлено\n- MCleaner не предлагал удалить Shizuku, если на магнитоле есть приложение, которое только умеет с ним работать (например, ZArchiver). Теперь Shizuku удерживают лишь приложения, которым вы дали к нему доступ. Остальные названы в вопросе и не мешают.\n\n### Добавлено\n- Если Shizuku остаётся из-за другого приложения, «Обзор» говорит, из-за какого. Там же и в «Полном режиме» есть кнопка «Всё равно удалить» с подтверждением; она появляется, когда root пережил перезагрузку магнитолы.\n- В журнале и его выгрузке видно, можно ли удалить Shizuku и что этому мешает.\n\n### Проверено\n- На Monjaro с SuperSU root подключается сам после настоящей перезагрузки магнитолы.\n\n**Установка:** скачайте `MCleaner-1.16.1.apk` и установите через `adb install -r MCleaner-1.16.1.apk` или с флешки.\nПолный режим работает через root магнитолы или [Shizuku](https://github.com/RikkaApps/Shizuku/releases); быстрая настройка — `scripts/setup-monjaro.sh` (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `d58282895cf7db51604570c5f1af4d21466682d1ca1fbf711ad8a102bfce435a`\n\nНа реальной магнитоле ещё не проверено — чек-лист в README.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -404226,18 +404226,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.16.0",
-          "version": "1.16.0",
-          "versionName": "1.16.0",
-          "versionCode": "42",
-          "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.16.0",
-          "publishedAt": "2026-12-23T14:43:03Z",
+          "releaseTag": "v1.16.1",
+          "version": "1.16.1",
+          "versionName": "1.16.1",
+          "versionCode": "43",
+          "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.16.1",
+          "publishedAt": "2026-12-23T17:08:10Z",
           "apk": {
-            "name": "MCleaner-1.16.0.apk",
-            "id": 928575696,
-            "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.16.0/MCleaner-1.16.0.apk",
-            "size": 5839698,
-            "sha256": "89aee1ad5b9b25d54771260db019803f44b8b7c550ea20c7798135c40abc35c1",
+            "name": "MCleaner-1.16.1.apk",
+            "id": 929317888,
+            "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.16.1/MCleaner-1.16.1.apk",
+            "size": 5856082,
+            "sha256": "d58282895cf7db51604570c5f1af4d21466682d1ca1fbf711ad8a102bfce435a",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7f894f56fff5d39f3dc3fb24710ae9768dbf33867088dcc10825f21548040144"
@@ -410470,8 +410470,8 @@
         {
           "name": "Shizuku-nfc (支付宝“碰一下”免 Root NFC 事件模拟器)",
           "shortDescription": "基于 **ADB Shell / Shizuku 权限 (UID 2000)**，在免 Root 环境下模拟触发包含 2 条 Record 的支付宝“碰一下” NFC NDEF 事件，使支付宝能成功通过 `NdefMessage[]` 与 `Tag` 校验并跳转到对应的小程序界面。",
-          "longDescription": "基于 **ADB Shell / Shizuku 权限 (UID 2000)**，在免 Root 环境下模拟触发包含 2 条 Record 的支付宝“碰一下” NFC NDEF 事件，使支付宝能成功通过 `NdefMessage[]` 与 `Tag` 校验并跳转到对应的小程序界面。\n\n1. `am start -a android.nfc.action.NDEF_DISCOVERED -d \"...\"` 只会打开支付宝首页，因为支付宝 `20002153` 碰一下引擎强制校验 Intent 中的 `NfcAdapter.EXTRA_NDEF_MESSAGES` (`Parcelable[]`) 和 `NfcAdapter.EXTRA_TAG` (`Tag`)。\n\n2. 直接 `am start` 跳转 `alipays://platformapi/startapp?appId=20002153...` 或 `20000067` 均会报错或 404。\n\n双击运行 `tools/trigger-nfc.bat` 即可一键推送 dex 并模拟触发。\n\nadb push tools/nfc-dispatcher.dex /data/local/tmp/test_dispatch.dex\n\nadb push app/src/main/assets/xiaoyuanpao-extracted.ndef /data/local/tmp/test.ndef\n\nadb shell \"export CLASSPATH=/data/local/tmp/test_dispatch.dex; app_process /data/local/tmp TestDispatch\"\n\n基于 Shizuku 权限与 Material 3 现代化 UI（样式参考并复刻自 `shizuku-ftp`）：\n\n产物位于 `app/build/outputs/apk/debug/app-debug.apk`。",
-          "changelog": "## v1.1.3\n\n- 开启 Release 代码和资源压缩，减小安装包体积。\n- 使用与 v1.1.2 相同的签名，可覆盖安装。",
+          "longDescription": "基于 **ADB Shell / Shizuku 权限 (UID 2000)**，在免 Root 环境下模拟触发包含 2 条 Record 的支付宝“碰一下” NFC NDEF 事件，使支付宝能成功通过 `NdefMessage[]` 与 `Tag` 校验并跳转到对应的小程序界面。\n\n1. `am start -a android.nfc.action.NDEF_DISCOVERED -d \"...\"` 只会打开支付宝首页，因为支付宝 `20002153` 碰一下引擎强制校验 Intent 中的 `NfcAdapter.EXTRA_NDEF_MESSAGES` (`Parcelable[]`) 和 `NfcAdapter.EXTRA_TAG` (`Tag`)。\n\n2. 直接 `am start` 跳转 `alipays://platformapi/startapp?appId=20002153...` 或 `20000067` 均会报错或 404\n\n双击运行 `tools/trigger-nfc.bat` 即可一键推送 dex 并模拟触发。\n\nadb push tools/nfc-dispatcher.dex /data/local/tmp/test_dispatch.dex\n\nadb push app/src/main/assets/xiaoyuanpao-extracted.ndef /data/local/tmp/test.ndef\n\nadb shell \"export CLASSPATH=/data/local/tmp/test_dispatch.dex; app_process /data/local/tmp TestDispatch\"\n\n基于 Shizuku 权限与 Material 3 现代化 UI（样式参考并复刻自 `shizuku-ftp`）：\n\n产物位于 `app/build/outputs/apk/debug/app-debug.apk`。",
+          "changelog": "- 新增 NFC URL / Scheme 载荷输入，可生成标准 NDEF URI Record。\n- 新增靠近 NFC 标签读取 NDEF 的载荷来源，支持开始、停止读取和 Record 解析，离开页面自动停止监听。\n- 新增全局弹簧阻尼、刚度分档调节，侧边栏、载荷选中色块等动画共用参数并保存设置。\n- 优化载荷来源的移动背景色块与同步反色，修复输入框背景遮挡色块的问题。\n- 修复切换 NDEF 载荷来源时解析结果刷新和界面抖动。\n- 修复侧边栏缩回时弹簧回弹产生负间距导致的崩溃。\n- 改善日夜模式的文字和背景对比度，移除功能与工具中重复的 NDEF 入口。",
           "icon": "https://raw.githubusercontent.com/xusu616/Shizuku-nfc/5605c9dcf9fb562fea2cb7cc2fa6d61fd5efb845/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -410508,18 +410508,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.1.3",
-          "version": "1.1.3",
-          "versionName": "1.1.3",
-          "versionCode": "6",
-          "releaseUrl": "https://github.com/xusu616/Shizuku-nfc/releases/tag/v1.1.3",
-          "publishedAt": "2026-12-08T05:51:05Z",
+          "releaseTag": "v1.1.8",
+          "version": "1.1.8",
+          "versionName": "1.1.8",
+          "versionCode": "11",
+          "releaseUrl": "https://github.com/xusu616/Shizuku-nfc/releases/tag/v1.1.8",
+          "publishedAt": "2026-12-23T17:03:04Z",
           "apk": {
             "name": "shizuku-nfc-release.apk",
-            "id": 848975646,
-            "download": "https://github.com/xusu616/Shizuku-nfc/releases/download/v1.1.3/shizuku-nfc-release.apk",
-            "size": 4390589,
-            "sha256": "a6c8e0b8212749fb5c0e9684bee3405c17b24cbd79cf990c4db7fd8f3885a261",
+            "id": 929290446,
+            "download": "https://github.com/xusu616/Shizuku-nfc/releases/download/v1.1.8/shizuku-nfc-release.apk",
+            "size": 4407117,
+            "sha256": "9edeb280988581dabc44f334135efdeb02571954ac4feecacb9109ae6f9038d1",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1818a700494eaeb58a2f6b92631e2ec361c5c9d8d999da5f50cf69b2d087b546"
@@ -410543,7 +410543,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 14
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -538930,7 +538930,7 @@
           "name": "EdgeSwitch",
           "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
           "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-          "changelog": "Opt-in HONOR Shizuku watchdog using a single event-driven fallback after verified unexpected low-memory or SIGKILL termination. Android 15+ and authorized non-root Shizuku required. Manual and Android stop controls preserved. No polling, wake locks or system-package changes. Verified on an Android 16 emulator simulating HONOR, not physical MagicOS.",
+          "changelog": "Direct Shizuku watchdog setting on every device, off by default. Android 15+ and authorized non-root Shizuku required. HONOR automatic recovery unchanged. Manual and Android stop controls preserved. Verified on Android 16 emulator with generic and simulated HONOR identities; physical phones not tested.",
           "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -538976,18 +538976,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
-          "releaseTag": "v1.0.61",
-          "version": "1.0.61",
-          "versionName": "1.0.61",
-          "versionCode": "175",
-          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.61",
-          "publishedAt": "2026-12-23T14:31:15Z",
+          "releaseTag": "v1.0.62",
+          "version": "1.0.62",
+          "versionName": "1.0.62",
+          "versionCode": "176",
+          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.62",
+          "publishedAt": "2026-12-23T17:03:21Z",
           "apk": {
-            "name": "EdgeSwitch-1.0.61.apk",
-            "id": 928515462,
-            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.61/EdgeSwitch-1.0.61.apk",
+            "name": "EdgeSwitch-1.0.62.apk",
+            "id": 929292009,
+            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.62/EdgeSwitch-1.0.62.apk",
             "size": 2246552,
-            "sha256": "33a3b50a5ad063579da4c09ccc1abb258422755146b2ed16b4996790dbb21775",
+            "sha256": "63850419b513cd1ec6ea6d02ae0fc2e97a8122891ca08b839ca2cb3a9677d947",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
@@ -592561,6 +592561,95 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2489,
+      "totalApps": 878,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 497,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 710,
+        "optional": 164,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 842,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 645,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T17:46:32.899804+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3,
+        "deferred_incomplete_scan": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
