@@ -381989,7 +381989,7 @@
           "name": "xdesx",
           "shortDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen",
           "longDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen.\n\n1. Install the APK. Pair via wireless debugging or use Shizuku to let xdesx send input to other apps. Reactivate after restarting the phone.\n\n2. Connect a monitor or tap **More → Use desktop on phone**.\n\n3. For Linux apps, install Ubuntu under **Settings → Ubuntu / Linux**.\n\nA[\"Android apps\"] -->|Virtual displays| X[\"xdesx desktop · X11 / xdesx-wm / xdesx-panel\"]\n\nU[\"Ubuntu apps · Burrow\"] -->|X11| X\n\nM[\"Mac on LAN\"] -->|Screen Sharing| X\n\nHow to choose Turnip for a single program\n\nAfter passing the render test under \"Settings → Ubuntu / Linux\", you can switch to the Qualcomm vendor driver. Save your work first, then restart Ubuntu.\n\nIn a vendor-driver session, fully quit Firefox, then run the following command in the desktop terminal to launch it with Turnip alone. Other programs continue to use the vendor driver.\n\nxdesx shares its origins with [XDesk](https://github.com/n2ray/xdesk) and is released independently. The xdesx team develops Burrow, integrates desktop windows and displays, and maintains the panel plugins and graphics, media and input bridges.\n\nWe thank the developers and maintainers of these projects.",
-          "changelog": "## xdesx 1.1.2\n\n**升级前请先保存工作。** 在手机上覆盖安装 `xdesx.apk`，安装会结束当前桌面，已有的 Ubuntu 环境会保留。从 1.1.1 或更早版本升级时，使用无线调试的用户仍需连接一次 Wi-Fi 来启动输入服务。\n\n- **在应用内更新**　打开「更多 → 更新」可以查看正式版说明、下载并安装。首次安装更新时，Android 可能会要求允许 xdesx 安装应用，安装前仍需你确认。默认每天自动检查一次，每个新版本只提示一次，可在同一页关闭自动检查。测试版不会触发提示。\n- **升级后自动接手输入服务**　从这个版本开始，如果通过无线调试启动的输入服务仍在运行，下次覆盖升级时它会尝试把工作交给新版本，通常无需再连 Wi-Fi。手机重启后仍需连接 Wi-Fi 来启动服务。\n- **统一主题基础**　手机控件、外屏面板和窗口装饰共用一套主题定义。保留现有布局、明暗模式和动态配色行为。\n\n无线接收端功能与 1.1.1 相同，已安装的接收设备可以继续使用。\n\n[使用手册](https://github.com/n2ray/xdesx/blob/v1.1.2/MANUAL.zh-CN.md) · [完整改动](https://github.com/n2ray/xdesx/compare/v1.1.1...v1.1.2)\n\n## English\n\n**Save your work before upgrading.** Install `xdesx.apk` over the existing app on your phone. The desktop session will end, and your Ubuntu environment will be kept. If you use wireless debugging and are upgrading from 1.1.1 or earlier, connect to Wi-Fi once to start the input service.\n\n- **In-app updates** Open **More → Updates** to read the release notes and download a stable release. Android may ask you to allow installs from xdesx the first time. You confirm each installation. By default, xdesx checks daily and announces each new stable version once. You can turn off automatic checks on the same screen. Beta releases are excluded.\n- **Input service handover** On future upgrades, a running input service started via wireless debugging will try to start its replacement automatically. This usually works without Wi-Fi. You still need Wi-Fi to start the service after rebooting your phone.\n- **Shared theme definitions** Phone controls, the external display panel and window decorations now share theme definitions. Layouts, light and dark modes, and dynamic colors retain their existing behavior.\n\nThe wireless receiver works as it did in 1.1.1. Existing receiver installations can stay in place.\n\n[Manual](https://github.com/n2ray/xdesx/blob/v1.1.2/MANUAL.md) · [Full changelog](https://github.com/n2ray/xdesx/compare/v1.1.1...v1.1.2)",
+          "changelog": "## 简体中文\n\n**升级前请先保存工作。** 在手机上用 `xdesx.apk` 覆盖安装，当前桌面会话将结束，应用数据和 Ubuntu 环境会保留。请勿先卸载。升级后如桌面未自动恢复，请从手机主屏幕重新打开 xdesx 启动桌面，无需重装 Ubuntu。使用 Android 接收端时，也请在接收设备上更新 `xdesx-receiver.apk`，以同步滚动设置。\n\n**Android 17 及以上的本地网络权限**　首次使用无线显示、Mac 屏幕共享、局域网发现或向局域网开放 Ubuntu SSH 时，xdesx 会按需请求「本地网络」权限。拒绝后仍可使用不依赖局域网的功能。\n\n### 桌面与手机\n\n- **启动菜单与设置**　重新设计顶栏、启动菜单、控制中心、通知和全局设置，并更新车机、网页和接收端图标。点击顶栏中带数字的应用图标可切换同一应用的多个窗口。图标下的短横线标记当前应用。「自然滚动」和「记住窗口布局」在窄窗口里也使用滑动开关。\n- **小组件与背景**　右键桌面空白处，按应用浏览或搜索 Android 原生小组件。可直接在桌面移动、调整大小或移除，放置时吸附网格并避开其他组件。手机横屏、竖屏和各外屏分别保存布局。背景可选内置明暗壁纸、自选图片或纯色。共享屏幕前请检查小组件里的私人信息。\n- **直接触屏**　手机、车机、触控外屏和获准控制的浏览器、Android 接收端共用桌面触控逻辑。接收端需更新两端并在手机「无线显示」中允许本次触控。手指按下时以小圆点提示落点，抬手后圆点消失，移动触摸板或鼠标即可恢复箭头。更容易拖动窗口边角和点中桌面小按钮，关闭按钮保留原来的点击范围。顶栏和启动菜单不再弹出重复的文字提示。\n- **手机工具条**　按钮避开摄像头开孔，浅色和深色模式下都更容易辨认激活状态。竖屏功能键条位于触摸板上方，横屏时可拖动左侧抓手移动。横滑可查看更多按键。\n- **全屏与网页控制**　应用全屏时移除了顶部下拉菜单。点手机工具条的「退出全屏」，或在连接手机的实体键盘上按 Super + F11 返回窗口。使用浏览器无线显示时，点击页面顶部中央的箭头展开工具条，鼠标经过时保持收起。\n\n### 显示、输入与连接\n\n- **键盘输入**　点击 Android 应用的输入框后，如果软键盘没有自动弹出，可点手机工具条的「键盘」按钮手动打开，再点一次收起。改善了切换窗口时的输入焦点交接。蓝牙或 USB 键盘断开后，xdesx 会清理旧窗口关联，避免重连后按键仍发往已关闭的窗口。\n- **无线激活**　找不到无线调试连接端口时会保留配对，可更换 Wi-Fi 后重试。若 Shizuku 已运行，可直接使用已有授权或点「改用 Shizuku」授权。\n- **滚动方向**　在「全局设置 → 输入与触摸板」中关闭「自然滚动」，双指下滑可查看下方内容。开启后内容跟手移动。该偏好同步到 Android 接收端，也适用于 Mac 共享窗口。鼠标滚轮和电脑已处理的滚动沿用原方向。触摸板统一使用优化后的加速曲线，鼠标和触摸板速度仍可分别调整。\n- **显示**　调整 Android 应用窗口大小、最小化或关闭窗口时，及时释放不再使用的画面资源。改善部分有线外屏的上下黑边、手机竖屏低分辨率下的明暗闪烁和放大桌面后返回时的顶栏布局。统一网页端电脑鼠标与手机触摸板的光标大小。\n- **Android Auto**　打开或返回桌面时会请求全屏。若车机保留系统导航栏，桌面和触控区域会按系统提供的边距避让。仅在安全停车时使用。\n- **Ubuntu 与音频**　Ubuntu 设置按系统管理、文件与存储、图形驱动、语言与时区、SSH 分组。改进外屏插拔后的音频输出选择和电池优化提示。Mac 高性能屏幕共享改进了启动和暂停恢复时的音画同步。网络长时间停顿时仍可能短暂断音。\n- **诊断**　帧时钟日志中回调和节拍的间隔单位已从误标的微秒（`us`）更正为纳秒（`ns`）。采样数值和渲染节奏不变。\n\n[使用手册](https://github.com/n2ray/xdesx/blob/v1.2.0/MANUAL.zh-CN.md) · [完整改动](https://github.com/n2ray/xdesx/compare/v1.1.2...v1.2.0)\n\n## English\n\n**Save your work before upgrading.** Install `xdesx.apk` over the existing phone app. The desktop session will end. Your app data and Ubuntu environment will be kept. Do not uninstall first. If you use an Android receiver, update `xdesx-receiver.apk` on that device too so it can sync your scrolling preference.\n\n**Local network permission on Android 17 and later** — xdesx requests access when you first use wireless display, Mac screen sharing, local device discovery or Ubuntu SSH over the LAN. If you decline, features that do not need local network access remain available.\n\n### Desktop and phone\n\n- **Launcher and settings** — The top panel, launcher, Control Center, notifications and settings have a new layout. The car, web and receiver icons have been updated. Select a numbered app icon to switch between its windows. A short line marks the active app. Natural scrolling and Remember window layout now use switches even in narrow windows.\n- **Widgets and backgrounds** — Right-click the desktop to browse Android widgets by app or search for one. Move, resize or remove widgets on the desktop. They snap to a grid and avoid overlaps. Portrait, landscape and each external display keep separate layouts. Choose the built-in light or dark wallpaper, your own image or a solid color. Check widgets for private information before sharing your screen.\n- **Direct touch** — The same desktop gestures work on the phone, Android Auto, external touchscreens and authorized browsers and Android receivers. For receiver touch, update both apps and allow touch in Wireless display for this connection. A dot marks your fingertip while you touch the desktop. The pointer stays hidden until you move the mouse or use the touchpad. Window edges, corners and small desktop buttons are easier to hit. The close button keeps its original target size. The top panel and launcher no longer show redundant tooltips.\n- **Phone toolbar** — Controls fit around the camera cutout. Active icons are easier to see in both light and dark modes. The function key strip sits above the touchpad in portrait. In landscape, drag its left handle to move it. Swipe horizontally for more keys.\n- **Full-screen apps and browser controls** — The pull-down menu in full-screen apps has been removed. Tap **Exit Fullscreen** on the phone toolbar or press Super + F11 on a physical keyboard connected to the phone to return to a window. On the wireless display page, click the top-center arrow to open the toolbar. Hovering leaves it closed.\n\n### Display, input and connections\n\n- **Keyboard input** — If the on-screen keyboard doesn’t appear when you tap a text field in an Android app, tap **Keyboard** on the phone toolbar to open it. Tap again to hide it. This release improves input focus when switching windows. When a Bluetooth or USB keyboard disconnects, xdesx clears stale window associations so keystrokes won’t go to a closed window on reconnection.\n- **Wireless activation** — If the wireless debugging connection port is unavailable, xdesx keeps your pairing. Retry on another Wi-Fi network or authorize a running Shizuku instance. Existing Shizuku access works automatically.\n- **Scrolling** — In Settings → Mouse & Trackpad, turn Natural scrolling off to swipe down with two fingers and see content farther down the page. Turn it on to move content with your fingers. This preference syncs to the Android receiver and applies to Mac sharing windows. Mouse wheels and scroll events already processed by the computer keep their direction. The touchpad uses one tuned acceleration curve. Mouse and trackpad speeds remain independent.\n- **Displays** — Resizing, minimizing or closing an Android app window now releases unused graphics resources promptly. Reduced black bars on affected wired monitors and flicker in portrait at reduced resolution. Fixed panel layout when returning to a zoomed desktop. The browser pointer stays the same size when switching between a computer mouse and the phone touchpad.\n- **Android Auto** — xdesx requests full screen when opening or returning to the desktop. If the car keeps its navigation bar visible, the desktop and touch coordinates follow the insets reported ",
           "icon": "https://raw.githubusercontent.com/n2ray/xdesx/3b84c4acb4d449f2c4d1890e65c25d5650b24a47/docs/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -382032,18 +382032,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.1.2",
-          "version": "1.1.2",
-          "versionName": "1.1.2",
-          "versionCode": "11102999",
-          "releaseUrl": "https://github.com/n2ray/xdesx/releases/tag/v1.1.2",
-          "publishedAt": "2026-12-20T21:19:45Z",
+          "releaseTag": "v1.2.0",
+          "version": "1.2.0",
+          "versionName": "1.2.0",
+          "versionCode": "11200999",
+          "releaseUrl": "https://github.com/n2ray/xdesx/releases/tag/v1.2.0",
+          "publishedAt": "2026-12-23T21:04:01Z",
           "apk": {
             "name": "xdesx.apk",
-            "id": 912601789,
-            "download": "https://github.com/n2ray/xdesx/releases/download/v1.1.2/xdesx.apk",
-            "size": 27625154,
-            "sha256": "094f0eac9ffb4d48aeea707b0bd5e582c681879b41f5834926871933c57baf87",
+            "id": 930446327,
+            "download": "https://github.com/n2ray/xdesx/releases/download/v1.2.0/xdesx.apk",
+            "size": 27422316,
+            "sha256": "2950fb246b2b494c1188eec9832f5a971ecd760af45cef26f9500305d5200cb0",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "889f083c828739d982442bed6fed02d69f7a381830709827dc919fa891b606d9"
@@ -382054,6 +382054,9 @@
               },
               {
                 "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_LOCAL_NETWORK"
               },
               {
                 "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -382101,9 +382104,6 @@
                 "name": "android.permission.RECORD_AUDIO"
               },
               {
-                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-              },
-              {
                 "name": "android.permission.REQUEST_INSTALL_PACKAGES"
               },
               {
@@ -382129,7 +382129,7 @@
               }
             ],
             "minSdkVersion": 30,
-            "targetSdkVersion": 34,
+            "targetSdkVersion": 37,
             "downloadCount": 4
           },
           "variants": [],
@@ -407498,7 +407498,7 @@
           "name": "veil-android",
           "shortDescription": "Fast, open-source VPN client powered by veil-core",
           "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
-          "changelog": "### Русский\n\n- **Быстрое подключение**: убран блокирующий вызов `VeilCore.bootstrapHosts(...)` до старта VPN-сервиса (`AndroidContainer`, `SavedVpnProfile`), а запуск туннеля и ядра (`openTun` / `startCore`) вынесен с главного потока на `Dispatchers.IO`.\n- **Автозапрос подписок**: если пользователь не задал свой `User-Agent`, подписка сначала запрашивается с `Happ/3.0.0`; если ответ содержит полный конфиг с нодами — используется он, иначе выполняется откат на `Veil/<version>`.\n- **UI**: исправлено подрезание левой ножки буквы «П» в подписи «Подключить» на карточке статуса (добавлены внутренние отступы и уменьшен радиус клипа).\n\n### English\n\n- **Faster connection**: removed the blocking `VeilCore.bootstrapHosts(...)` call before starting the VPN service (`AndroidContainer`, `SavedVpnProfile`), and moved `openTun` / `startCore` off the main thread onto `Dispatchers.IO`.\n- **Automatic subscription fetch**: when no custom `User-Agent` is set, subscriptions now probe with `Happ/3.0.0` first and use the response when it contains a full config with nodes, falling back to `Veil/<version>` otherwise.\n- **UI**: fixed clipping on the left stroke of the \"П\" in \"Подключить\" on the status card by adding inner padding and reducing the click clip corner radius.\n\n\n\n## What's Changed\n* Faster connect, Happ-first auto fetch, status card fix (0.4.6) by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/24\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.5...v0.4.6",
+          "changelog": "### Русский\n\n- **Полный редизайн в стиле Material 3 Expressive (MD3E)**: все экраны переведены на `MaterialExpressiveTheme`, пружинную физику `MotionScheme.expressive()`, официальные формы `MaterialShapes` (`Cookie9Sided`, `Cookie12Sided`, `Clover4Leaf`, `Gem`), морфящиеся кнопки (`ButtonDefaults.shapes()`, `IconButtonDefaults.shapes()`, `TonalToggleButton`), волновые индикаторы прогресса (`LinearWavyProgressIndicator`) и `ContainedLoadingIndicator` для pull-to-refresh.\n- **Чистая навигация и первый запуск**: в нижней панели остались 4 основные вкладки (`Главная · Статистика · Маршрут · Настройки`); при первом запуске без серверов нижний докбар скрывается, оставляя экран приветствия с полем URL, вставкой из буфера, импортом конфига из файла (SAF), сканером QR и быстрым доступом к Spoofer/HWID и настройкам.\n- **Главный экран**: добавлен компактный переключатель подписок с MD3E-шейпом и шторкой выбора, обновлённая строка поиска (`SearchPill`) с морфингом и счётчиком совпадений, живая анимированная кнопка подключения (в том числе при прокрутке списка) и отображение флагов стран внутри MD3E-шейпов, когда нет фонового пейзажа.\n- **Новый раздел «Статистика» (`Stats`)**: столбчатый график трафика за 7 дней с детализацией по дням, плитки загрузки/отдачи, показатели потерь пакетов и счётчики ядра (`veil-stats`) в реальном времени + активная проверка потерь и быстрый переход к логам ядра.\n- **Темы и иконки приложения**: добавлены 7 цветовых тем (`Material You`, `Стандартная`, `Океан`, `Лес`, `Закат`, `Лаванда`, `Монохром`) и 4 переключаемые иконки приложения (`Классическая`, `Тёмная`, `Светлая`, `Монохром`).\n- **Подключение и Спуфер**: добавлены автопереподключение при обрыве (`Auto-reconnect` с экспоненциальной паузой и возможностью отмены), случайный локальный порт (`Random local port`), объединённый экран **Спуфер** (`Happ` / `Veil` / свой User-Agent + `Send HWID`, копирование и перегенерация Identity) и обновлённый экран **О приложении** со ссылками на Telegram-канал и GitHub.\n\n### English\n\n- **Full Material 3 Expressive (MD3E) redesign**: migrated every screen to `MaterialExpressiveTheme`, spring physics via `MotionScheme.expressive()`, official `MaterialShapes` (`Cookie9Sided`, `Cookie12Sided`, `Clover4Leaf`, `Gem`), morphing buttons (`ButtonDefaults.shapes()`, `IconButtonDefaults.shapes()`, `TonalToggleButton`), wavy progress indicators (`LinearWavyProgressIndicator`), and `ContainedLoadingIndicator` pull-to-refresh.\n- **Cleaner navigation & first-run experience**: streamlined the bottom bar to 4 core tabs (`Home · Stats · Routing · Settings`); on first launch with no servers, the bottom bar stays hidden to focus on the welcome screen with direct URL input, clipboard paste, config file import (SAF), QR scan, and quick Spoofer/HWID and Settings access.\n- **Home screen upgrades**: added a compact MD3E subscription switcher and bottom sheet, expressive `SearchPill` with morphing badge and live result count, animated power controls (both full and compact on scroll), and country flags inside MD3E shapes whenever no scenery illustration is available.\n- **New Stats tab**: 7-day interactive bar chart with daily breakdown, download/upload cards, real-time packet loss and core health counters (`veil-stats`), an active 5-packet loss probe, and one-tap access to core logs.\n- **Themes & app icons**: added 7 color themes (`Material You`, `Default`, `Ocean`, `Forest`, `Sunset`, `Lavender`, `Monochrome`) and 4 switchable launcher icons (`Classic`, `Dark`, `Light`, `Monochrome`).\n- **Connection & Spoofer**: added automatic reconnect with backoff and cancel support, random local proxy port, a unified **Spoofer** screen (`Happ` / `Veil` / custom User-Agent + `Send HWID`, copy and regenerate identity), and a refreshed **About** screen with Telegram and GitHub links.\n\n\n\n## What's Changed\n* Release 0.5.0: Material 3 Expressive redesign by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/25\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.4.6...v0.5.0",
           "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/.github/assets/logo.png",
           "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/d0680e801d60d6d9dc3a9939b707ffd901e73823/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
           "declaredRequiresShizuku": null,
@@ -407533,18 +407533,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
-          "releaseTag": "v0.4.6",
-          "version": "0.4.6",
-          "versionName": "0.4.6",
-          "versionCode": "40699",
-          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.4.6",
-          "publishedAt": "2026-12-21T15:24:08Z",
+          "releaseTag": "v0.5.0",
+          "version": "0.5.0",
+          "versionName": "0.5.0",
+          "versionCode": "50099",
+          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.5.0",
+          "publishedAt": "2026-12-23T21:10:17Z",
           "apk": {
-            "name": "veil-0.4.6-fdroid-universal.apk",
-            "id": 916495048,
-            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.6/veil-0.4.6-fdroid-universal.apk",
-            "size": 13003628,
-            "sha256": "13a165197899d67dcba21a1a71be41abd24f431f6787228fde54517e93504f65",
+            "name": "veil-0.5.0-fdroid-universal.apk",
+            "id": 930473826,
+            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-fdroid-universal.apk",
+            "size": 13062916,
+            "sha256": "06096d8b13c008718fe94095f3bc3ec188c129591d943d1b780cd675a630e89e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -407583,17 +407583,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 0
+            "downloadCount": 1
           },
           "variants": [
             {
-              "name": "veil-0.4.6-universal.apk",
-              "id": 916495056,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.6/veil-0.4.6-universal.apk",
-              "size": 13021188,
-              "sha256": "e2413feecc704d309dc97aa933e1858a2dae6891d79a5c800abf1f0687986bdf",
-              "versionCode": "40699",
-              "versionName": "0.4.6",
+              "name": "veil-0.5.0-universal.apk",
+              "id": 930473817,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-universal.apk",
+              "size": 13079528,
+              "sha256": "20fa5978a119636f3615ee07e98204aae11fc6e423ed90b847e6cfc5efdc5019",
+              "versionCode": "50099",
+              "versionName": "0.5.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -407635,16 +407635,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 0
+              "downloadCount": 1
             },
             {
-              "name": "veil-0.4.6-arm64-v8a.apk",
-              "id": 916495054,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.6/veil-0.4.6-arm64-v8a.apk",
-              "size": 5964888,
-              "sha256": "e7f04ef6c88c19bc7ef2139220689b8cf3b9d9d05ce3175d7defb34392fc95e6",
-              "versionCode": "40699",
-              "versionName": "0.4.6",
+              "name": "veil-0.5.0-arm64-v8a.apk",
+              "id": 930473824,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-arm64-v8a.apk",
+              "size": 6023228,
+              "sha256": "64fca5f42322a7a3546e56026b5b600e03d906cd68777062d44640bb546b41ad",
+              "versionCode": "50099",
+              "versionName": "0.5.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -407686,16 +407686,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 0
+              "downloadCount": 1
             },
             {
-              "name": "veil-0.4.6-armeabi-v7a.apk",
-              "id": 916495046,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.6/veil-0.4.6-armeabi-v7a.apk",
-              "size": 5523504,
-              "sha256": "b2e204a371508b72a13a31fcfd3c26e688c852039426d2329710386500f6caf8",
-              "versionCode": "40699",
-              "versionName": "0.4.6",
+              "name": "veil-0.5.0-armeabi-v7a.apk",
+              "id": 930473821,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-armeabi-v7a.apk",
+              "size": 5581844,
+              "sha256": "ca0caf8578ba7f38f1abdfc5989efc856a0d9c5238f173da51f1fb6cf4f167f9",
+              "versionCode": "50099",
+              "versionName": "0.5.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -407737,16 +407737,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 0
+              "downloadCount": 1
             },
             {
-              "name": "veil-0.4.6-x86_64.apk",
-              "id": 916495052,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.4.6/veil-0.4.6-x86_64.apk",
-              "size": 6156198,
-              "sha256": "d7324c7cbd63b985cd293e4dffe119f6417bf6d99f358022fbc093c964eeaaee",
-              "versionCode": "40699",
-              "versionName": "0.4.6",
+              "name": "veil-0.5.0-x86_64.apk",
+              "id": 930473825,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-x86_64.apk",
+              "size": 6214538,
+              "sha256": "288f603455af2fc2abdf83a25a848f9805ff7d54220d59c94ae6a087ed7399eb",
+              "versionCode": "50099",
+              "versionName": "0.5.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -407788,15 +407788,15 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 0
+              "downloadCount": 1
             }
           ],
           "publisherMetadataMatched": false,
           "screenshots": [
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/1abb6ca6cfcd3a85b812eb5da8b6fdc27df51d43/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/1abb6ca6cfcd3a85b812eb5da8b6fdc27df51d43/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/1abb6ca6cfcd3a85b812eb5da8b6fdc27df51d43/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/1abb6ca6cfcd3a85b812eb5da8b6fdc27df51d43/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
           ]
         }
       ],
@@ -570186,8 +570186,8 @@
         {
           "name": "Metron",
           "shortDescription": "See what drains your battery, app by app. No internet access.",
-          "longDescription": "Metron shows what drains your battery, app by app, including use in the background.\n\n<b>Four pages</b>\n• Overview: where the power went in the current period\n• History: battery level, screen, mobile network, CPU and GPS over time\n• Findings: what stands out, what you can do about it, and whether it is less since then. With Shizuku, Metron restricts apps after you confirm, and takes it back\n• Battery: health, charge cycles, temperature and capacity\n\n<b>Access, step by step</b>\nWithout any access, Metron shows the battery level, temperature and, where the phone reports it, battery health.\nWith usage access, it adds time on screen, long-running services and data per app.\nUse per app shows each app's share of the battery use, and why. Metron leads you there on the phone, step by step, without a computer. No root needed.\n\n<b>Your data stays on the phone</b>\nMetron has no internet permission, no account, no ads and no tracking. Reports leave the phone only when you share them yourself.\n\n<b>Good to know</b>\n• Android 14 or newer\n• Values are estimates by Android. Some phones report fewer of them; Metron then says so.\n• Free software under GPL-3.0-or-later, in English and German",
-          "changelog": "- A setup guide shows what each level brings and leads you there on the phone, one step per screen, without a\n  computer. Once Shizuku is connected, Metron can keep the reading rights: use per app then stays after a restart.\n- Recommendations open the fitting settings page. With Shizuku, Metron restricts an app or its background data after\n  you confirm, and takes it back. When a change fails, it says what applies and lets you try again.\n- Apps that must keep running get no recommendation: VPN, phone, alarm clock, calendar, keyboard, home screen,\n  accessibility services and apps that read notifications. Neither do apps you have already restricted.\n- Recommendations without a measured saving are marked \"saving not proven\" and name what stops working.\n- Results under Followed say \"Less than before\" instead of \"It helped\" and stay provisional until they rest on 28 days.\n- Metron itself does less in the background: no WorkManager, fewer usage events, and hardly any readings while the\n  battery rests on the charger.\n- The wheel at the top turns only when you pull down, and recommendations no longer vanish for a moment on return.\n- Fixed: a restriction you lift in Android's settings yourself no longer stays under Followed.\n- Fixed: a change can be tried again or taken back when it broke off or Metron does not understand the current setting.\n- Fixed: wake-ups, Wi-Fi scans and jobs say \"per hour\", and a newly sorted list no longer mixes up icons.",
+          "longDescription": "Metron shows what drains your battery, app by app, including use in the background.\n\n<b>Four pages</b>\n• Overview: where the power went in the current period\n• History: battery level, screen, mobile network, CPU and GPS over time\n• Findings: what stands out, what you can do about it, which settings of your phone could save, and whether it is less since then. With Shizuku, Metron restricts apps after you confirm, and takes it back\n• Battery: health, charge cycles, temperature and capacity\n\n<b>Access, step by step</b>\nWithout any access, Metron shows the battery level, temperature and, where the phone reports it, battery health.\nWith usage access, it adds time on screen, long-running services and data per app.\nUse per app shows each app's share of the battery use, and why. Metron leads you there on the phone, step by step, without a computer. No root needed.\n\n<b>Your data stays on the phone</b>\nMetron has no internet permission, no account, no ads and no tracking. Reports leave the phone only when you share them yourself.\n\n<b>Good to know</b>\n• Android 14 or newer\n• Values are estimates by Android. Some phones report fewer of them; Metron then says so.\n• Free software under GPL-3.0-or-later, in English and German",
+          "changelog": "- A short tour shows the main places in at most five steps: your apps, History, Findings, the way to more detail and\n  the settings. It starts once by itself, also after this update.\n- **Tour** in the settings shows it again. Later updates show only the steps that are new.",
           "icon": "https://raw.githubusercontent.com/Weegee/metron/bed838e6fa4c9c088e7517e126c2f0dc112e23b9/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -570210,11 +570210,11 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/Weegee/metron/6de6ff515eef1a2156ec2c4e1bafccaa3efbfe31/fastlane/metadata/android/en-US/images/phoneScreenshots/1_overview.jpg",
-            "https://raw.githubusercontent.com/Weegee/metron/6de6ff515eef1a2156ec2c4e1bafccaa3efbfe31/fastlane/metadata/android/en-US/images/phoneScreenshots/2_history.jpg",
-            "https://raw.githubusercontent.com/Weegee/metron/6de6ff515eef1a2156ec2c4e1bafccaa3efbfe31/fastlane/metadata/android/en-US/images/phoneScreenshots/3_findings.jpg",
-            "https://raw.githubusercontent.com/Weegee/metron/6de6ff515eef1a2156ec2c4e1bafccaa3efbfe31/fastlane/metadata/android/en-US/images/phoneScreenshots/4_battery.jpg",
-            "https://raw.githubusercontent.com/Weegee/metron/6de6ff515eef1a2156ec2c4e1bafccaa3efbfe31/fastlane/metadata/android/en-US/images/phoneScreenshots/5_app.jpg"
+            "https://raw.githubusercontent.com/Weegee/metron/c43e21548e80ad98e83f8e97584b38487899e6d1/fastlane/metadata/android/en-US/images/phoneScreenshots/1_overview.jpg",
+            "https://raw.githubusercontent.com/Weegee/metron/c43e21548e80ad98e83f8e97584b38487899e6d1/fastlane/metadata/android/en-US/images/phoneScreenshots/2_history.jpg",
+            "https://raw.githubusercontent.com/Weegee/metron/c43e21548e80ad98e83f8e97584b38487899e6d1/fastlane/metadata/android/en-US/images/phoneScreenshots/3_findings.jpg",
+            "https://raw.githubusercontent.com/Weegee/metron/c43e21548e80ad98e83f8e97584b38487899e6d1/fastlane/metadata/android/en-US/images/phoneScreenshots/4_battery.jpg",
+            "https://raw.githubusercontent.com/Weegee/metron/c43e21548e80ad98e83f8e97584b38487899e6d1/fastlane/metadata/android/en-US/images/phoneScreenshots/5_app.jpg"
           ],
           "package": "de.wg.metron",
           "repository": "Weegee/metron",
@@ -570238,18 +570238,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.3.0",
-          "version": "0.3.0",
-          "versionName": "0.3.0",
-          "versionCode": "300",
-          "releaseUrl": "https://github.com/Weegee/metron/releases/tag/v0.3.0",
-          "publishedAt": "2026-12-23T17:55:59Z",
+          "releaseTag": "v0.5.0",
+          "version": "0.5.0",
+          "versionName": "0.5.0",
+          "versionCode": "500",
+          "releaseUrl": "https://github.com/Weegee/metron/releases/tag/v0.5.0",
+          "publishedAt": "2026-12-23T20:53:41Z",
           "apk": {
-            "name": "metron-0.3.0.apk",
-            "id": 929652343,
-            "download": "https://github.com/Weegee/metron/releases/download/v0.3.0/metron-0.3.0.apk",
-            "size": 3704005,
-            "sha256": "a7e09614e8d773699268870ce3cc327f36e73c27281725329346cf520fe0e122",
+            "name": "metron-0.5.0.apk",
+            "id": 930445127,
+            "download": "https://github.com/Weegee/metron/releases/download/v0.5.0/metron-0.5.0.apk",
+            "size": 3883941,
+            "sha256": "a85d7ac838cb2ef3343ef476909577b0075a8d88a4768483f550d04b17b444e5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "bf40b73ca14c1017d80b05cee710f3169e0c9c5b84fe0efcf479430c10daeaaf"
@@ -570285,7 +570285,7 @@
             ],
             "minSdkVersion": 34,
             "targetSdkVersion": 37,
-            "downloadCount": 3
+            "downloadCount": 2
           },
           "variants": []
         }
@@ -594743,6 +594743,95 @@
       "results": {
         "unchanged": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2492,
+      "totalApps": 881,
+      "sourceTypes": {
+        "open_source": 338,
+        "source_available": 499,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 711,
+        "optional": 166,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 844,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 648,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T22:01:35.179600+00:00",
+      "checked": 4,
+      "apiRequests": 7,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
+        "updated": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
