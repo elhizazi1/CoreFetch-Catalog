@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:01:52.660829+00:00",
+  "generatedAt": "2026-12-23T14:16:28.766688+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -20495,34 +20495,34 @@
       "name": "Input Leaf",
       "shortDescription": "Use your PC's mouse and keyboard on your Android phone over Wi-Fi",
       "longDescription": "Input Leaf turns your Android phone or tablet into an extra screen in your desktop setup. Move your PC's mouse off the edge of the monitor and it glides onto your phone; the keyboard follows. It is a client for <b>Input Leap</b> and <b>Deskflow</b> (and compatible Synergy/Barrier-style servers) on Windows, macOS and Linux.\n\n<b>Three ways to inject input</b>\n• <b>Shizuku</b>: native, low-latency mouse and keyboard without root.\n• <b>Root</b>: the same native path, using su directly.\n• <b>Accessibility</b>: no setup beyond one permission, with its own on-screen cursor and keyboard, a button to switch to your phone's keyboard, and a choice of cursor style, size and colour.\n\n<b>Features</b>\n• Finds servers on every network the phone is on, including its own hotspot\n• Follows your PC when its address changes (with auto-connect and an encrypted connection you have already trusted)\n• Quick Settings tile to connect or disconnect from the notification shade\n• Full mouse: left, right, middle and side buttons, smooth scrolling with adjustable speed\n• Full keyboard: modifiers, shortcuts, number pad, and non-Latin scripts\n• Clipboard sharing in both directions\n• TLS encryption with trust-on-first-use certificate pinning\n• Android TV support: click apps on the launcher, scroll and navigate with the mouse\n• Material 3 design with dynamic colour, light and dark themes\n• 100% local: nothing leaves your network, no accounts, no ads, no tracking\n\n<b>Good to know</b>\nShizuku or root is recommended for the smoothest mouse. On Android 10 and below, Shizuku has to be started from a computer after every restart; Accessibility mode needs no computer at all. The app checks GitHub for new releases only on builds that were not installed from F-Droid, and F-Droid builds update through F-Droid.\n\nInput Leaf is free software under the Apache License 2.0.",
-      "changelog": "• Shizuku and root: no more \"Copied\" popup when your PC's clipboard arrives, for text and images\n• New \"Simple\" pointer for phones where the virtual mouse jumps or misses the screen edges\n• Stylus pointer now reaches the whole screen on Android 13 and older, and works in landscape\n• New \"Keep reconnecting\" switch: wait for your PC after a drop and reconnect when it's back\n• Settings are grouped into cards, and the trickier options have a ? that explains them",
+      "changelog": "## 🍃 Input Leaf v1.4.9\n\nConnect from anywhere over Tailscale or a VPN, or over a USB cable with no network at all, with a new guided Add Server screen. The Mouse pointer also lands where it should on Android 15 and older.\n\n### Highlights & Improvements\n\n#### New Ways to Connect\n- **Over the Internet**: Servers → Other ways to connect → **Over the internet** works with Tailscale, ZeroTier or WireGuard. Enter the PC's tunnel address (like `100.x.y.z` or `pc.tailnet.ts.net`). If Tailscale only covers selected apps, add Input Leaf to its list.\n- **Over a USB Cable**: Servers → Other ways to connect → **Over a USB cable**. Turn on USB debugging, plug in, run `adb reverse tcp:24800 tcp:24800` on the PC and connect to `127.0.0.1`. No Wi-Fi needed. Run the command again after replugging.\n- **Guided Add Server**: Adding a server opens a sheet where you pick Same Wi-Fi, Tailscale or VPN, or USB. Each shows its own setup steps, and **Test** checks the address and tells you what's wrong before you save.\n\n#### Pointer (Shizuku and Root)\n- **Mouse Pointer on Android 15 and Older**: The cursor used to land at about half the distance and jump near the screen edges, because Input Leaf assumed Android 16's mouse acceleration on every phone. It now uses the right one for your Android version. Android 16 is unchanged (#104).\n\n#### Keep Reconnecting\n- Works over tunnels and USB too, even with Wi-Fi off.\n- Turning it on or off while connected takes effect right away.\n\n#### Home Screen\n- **Readable Title**: The \"input leaf\" title is no longer white on light themes.\n\n### Contributors\nThanks to everyone who contributed to this release!\n- **@rlqnwkd**: the Galaxy A22 reports, logs and rotation analysis that led to the Mouse fix (#104).\n\n### Installation\n1. Download the APK matching your device architecture (or `universal.apk`).\n2. Install the APK on your Android device.\n3. If using Shizuku (Recommended), ensure Shizuku is running before connecting. Rooted devices can use root injection instead.",
       "package": "com.inputleaf.android",
       "repository": "anasvhora284/input-leaf",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.4.8",
-      "version": "1.4.8",
-      "versionName": "1.4.8",
-      "publishedAt": "2026-12-16T09:21:03Z",
-      "versionCode": "22",
+      "releaseTag": "v1.4.9",
+      "version": "1.4.9",
+      "versionName": "1.4.9",
+      "publishedAt": "2026-12-23T13:39:01Z",
+      "versionCode": "25",
       "icon": "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/anasvhora284/input-leaf/releases/tag/v1.4.8",
+      "releaseUrl": "https://github.com/anasvhora284/input-leaf/releases/tag/v1.4.9",
       "embeddedIcon": "data:image/webp;base64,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",
       "screenshots": [
-        "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
-        "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
-        "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
-        "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
-        "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
-        "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg"
+        "https://raw.githubusercontent.com/anasvhora284/input-leaf/8f531df1f97912bccd0b55ed2592e5dfe9e1d416/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+        "https://raw.githubusercontent.com/anasvhora284/input-leaf/8f531df1f97912bccd0b55ed2592e5dfe9e1d416/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+        "https://raw.githubusercontent.com/anasvhora284/input-leaf/8f531df1f97912bccd0b55ed2592e5dfe9e1d416/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
+        "https://raw.githubusercontent.com/anasvhora284/input-leaf/8f531df1f97912bccd0b55ed2592e5dfe9e1d416/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
+        "https://raw.githubusercontent.com/anasvhora284/input-leaf/8f531df1f97912bccd0b55ed2592e5dfe9e1d416/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
+        "https://raw.githubusercontent.com/anasvhora284/input-leaf/8f531df1f97912bccd0b55ed2592e5dfe9e1d416/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg"
       ],
       "githubStars": 85,
       "apk": {
-        "name": "input-leaf_1.4.8_universal.apk",
-        "size": 2697868,
-        "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.8/input-leaf_1.4.8_universal.apk",
+        "name": "input-leaf_1.4.9_universal.apk",
+        "size": 2738669,
+        "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.9/input-leaf_1.4.9_universal.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -20566,7 +20566,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 22,
+        "downloadCount": 4,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
@@ -20574,11 +20574,11 @@
       },
       "variants": [
         {
-          "name": "input-leaf_1.4.8_arm64-v8a.apk",
-          "size": 2673696,
-          "versionCode": "22",
-          "versionName": "1.4.8",
-          "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.8/input-leaf_1.4.8_arm64-v8a.apk",
+          "name": "input-leaf_1.4.9_arm64-v8a.apk",
+          "size": 2714493,
+          "versionCode": "25",
+          "versionName": "1.4.9",
+          "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.9/input-leaf_1.4.9_arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -20622,18 +20622,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 34,
-          "downloadCount": 44,
+          "downloadCount": 8,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
           ]
         },
         {
-          "name": "input-leaf_1.4.8_armeabi-v7a.apk",
-          "size": 2673092,
-          "versionCode": "22",
-          "versionName": "1.4.8",
-          "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.8/input-leaf_1.4.8_armeabi-v7a.apk",
+          "name": "input-leaf_1.4.9_armeabi-v7a.apk",
+          "size": 2713893,
+          "versionCode": "25",
+          "versionName": "1.4.9",
+          "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.9/input-leaf_1.4.9_armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -20677,18 +20677,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 34,
-          "downloadCount": 7,
+          "downloadCount": 3,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
           ]
         },
         {
-          "name": "input-leaf_1.4.8_x86.apk",
-          "size": 2673900,
-          "versionCode": "22",
-          "versionName": "1.4.8",
-          "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.8/input-leaf_1.4.8_x86.apk",
+          "name": "input-leaf_1.4.9_x86.apk",
+          "size": 2714701,
+          "versionCode": "25",
+          "versionName": "1.4.9",
+          "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.9/input-leaf_1.4.9_x86.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -20732,18 +20732,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 34,
-          "downloadCount": 6,
+          "downloadCount": 3,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
           ]
         },
         {
-          "name": "input-leaf_1.4.8_x86_64.apk",
-          "size": 2673682,
-          "versionCode": "22",
-          "versionName": "1.4.8",
-          "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.8/input-leaf_1.4.8_x86_64.apk",
+          "name": "input-leaf_1.4.9_x86_64.apk",
+          "size": 2714483,
+          "versionCode": "25",
+          "versionName": "1.4.9",
+          "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.4.9/input-leaf_1.4.9_x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -20787,7 +20787,7 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 34,
-          "downloadCount": 6,
+          "downloadCount": 3,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
@@ -77315,18 +77315,18 @@
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "symorphe-v1.1.398",
-      "version": "symorphe-v1.1.398",
-      "versionName": "1.1.398",
-      "publishedAt": "2026-12-22T20:46:31Z",
-      "versionCode": "29966186",
+      "releaseTag": "symorphe-v1.1.401",
+      "version": "symorphe-v1.1.401",
+      "versionName": "1.1.401",
+      "publishedAt": "2026-12-23T13:35:35Z",
+      "versionCode": "29967200",
       "icon": "https://raw.githubusercontent.com/SYLONG7708/Morphe/9220aeae1a7046f508b19432f61f0001cb9bdd7c/docs/images/custom-icon/04-icon-creator-empty.jpg",
-      "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.398",
+      "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.401",
       "githubStars": 1,
       "apk": {
-        "name": "SyMorphe-1.1.398-licensed.apk",
-        "size": 48628764,
-        "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.398/SyMorphe-1.1.398-licensed.apk",
+        "name": "SyMorphe-1.1.401-licensed.apk",
+        "size": 48628748,
+        "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.401/SyMorphe-1.1.401-licensed.apk",
         "manifestPermissions": [
           {
             "name": "af.shizuku.plus.permission.API_V23"
@@ -77402,7 +77402,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 3,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "7cee829c140e3ba32767e541e98d99a87214b80c7b3095692549131a2d6ebf02"
@@ -77420,18 +77420,18 @@
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "symorphe-v1.1.398",
-      "version": "symorphe-v1.1.398",
-      "versionName": "1.1.398-no-license",
-      "publishedAt": "2026-12-22T20:46:31Z",
-      "versionCode": "29966196",
+      "releaseTag": "symorphe-v1.1.401",
+      "version": "symorphe-v1.1.401",
+      "versionName": "1.1.401-no-license",
+      "publishedAt": "2026-12-23T13:35:35Z",
+      "versionCode": "29967208",
       "icon": "https://raw.githubusercontent.com/SYLONG7708/Morphe/9220aeae1a7046f508b19432f61f0001cb9bdd7c/docs/images/custom-icon/04-icon-creator-empty.jpg",
-      "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.398",
+      "releaseUrl": "https://github.com/SYLONG7708/Morphe/releases/tag/symorphe-v1.1.401",
       "githubStars": 1,
       "apk": {
-        "name": "SyMorphe-1.1.398-no-license.apk",
-        "size": 48628800,
-        "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.398/SyMorphe-1.1.398-no-license.apk",
+        "name": "SyMorphe-1.1.401-no-license.apk",
+        "size": 48628792,
+        "download": "https://github.com/SYLONG7708/Morphe/releases/download/symorphe-v1.1.401/SyMorphe-1.1.401-no-license.apk",
         "manifestPermissions": [
           {
             "name": "af.shizuku.plus.permission.API_V23"
@@ -82807,37 +82807,37 @@
     {
       "name": "Klipino",
       "shortDescription": "Offline clipboard history for text and images, with Shizuku for recording",
-      "longDescription": "An offline clipboard you can customise down to the smallest detail. Free, forever. No ads, no telemetry.\n\nKlipino is a private clipboard history manager for Android. Save text and images on your phone, find earlier copies and paste them again.\n\nIt is an app, not a keyboard. Keep the keyboard you use.\n\n<b>Copy and paste</b>\n• Tap the Clipboard tile in Quick Settings to open Quick copy over your app. Choose from pinned and recent copies, search your history or filter by folder. Tap an entry to copy it and, in supported apps, paste it. You can turn pasting off.\n• Quick copy also opens from the notification and the app icon shortcut. The notification can also pause recording. The home screen widget copies an entry with one tap, and the text-selection menu replaces the selected text with a saved one.\n• Keep up to 10, 20, 50, 100 or 200 images, or none. Images are limited to 64 MB each and 1 GB in total.\n\n<b>Organise</b>\n• Search the whole saved text, with matches highlighted. Settings can be searched too.\n• Pin entries and put them in your own order, give them titles, file them in folders, edit them, merge several into one, and write your own notes.\n• Give All, Pinned and every folder a colour of its own: one of nine, or one you mix.\n• Copy just a link, email address, phone number or code from a saved text. Show short texts as QR codes.\n• Undo a deletion or a cleared history.\n• Set a history limit from 50 entries to unlimited (5,000 by default). Count, age and storage limits spare pinned and filed entries. Sensitive text can still expire.\n• Keep one entry per exact text, or skip only consecutive repeats. Tidy extra spaces and remove tracking tags from the links Klipino saves.\n\n<b>Private by design</b>\n• No internet permission, account, advertising, analytics or cloud service.\n• History and images are encrypted on the device with AES-256-GCM; the key is protected by the Android Keystore.\n• By default, text marked sensitive is saved, visible and searchable. You can hide it, exclude it from search or set a deletion timer. Turning on “Skip passwords and other sensitive text” deletes marked entries already saved. The widget and notifications never show it.\n• Exclude apps from recording. While any app is excluded, Klipino also skips copies whose source is unknown.\n• Block screenshots and screen recording. App lock also blocks both on Android 11 and 12.\n• Optional app lock: your fingerprint or the phone's PIN, pattern or password before saved text is shown.\n\n<b>Backup and export</b>\n• Password-protected encrypted backups include your texts, pins, titles, folders, chip colours and settings. You can leave out images and sensitive text.\n• Optional daily backups go to a folder you choose. The last 7 are kept.\n• With the recorder connected, restore Klipino backups or import compatible exports from other clipboard apps. Text, CSV and JSON exports are unencrypted and omit sensitive text unless you include it.\n\n<b>Requirements</b>\nUse Android 11 or newer on the main profile. Background recording needs a separate helper with Shizuku API 13 or newer and UserService support. Install Shizuku-Next, Shizuku or a compatible service and start it with wireless debugging or ADB. No root is needed. Rooted phones can use Sui in Shell mode. The helper grants broad shell access that you can revoke. The guide links to the Shizuku-Next APK in your browser. Some phones need you to start the helper again after a restart.\n\n<b>Good to know</b>\nKlipino skips text over 64 KiB and copies containing several texts. Some apps leave passwords unmarked. If a field does not accept a keyboard paste, paste manually from the clipboard. Encryption protects stored files. Text stays readable in the app and on the clipboard while in use. Android's internal clipboard interface can vary across devices and updates. Work profiles are not supported.\n\nSource and issue tracker: https://github.com/saroo98/klipino",
-      "changelog": "ClipHistory is now Klipino. Search saved text, organise it in coloured folders and keep pictures. Quick copy shows pins alongside recent copies. Move your history and settings with a password-protected backup. Find release notes under Settings → About → Updates on GitHub.\n\nKlipino installs separately from ClipHistory 1.4.9. Old history cannot transfer. Keep ClipHistory until you have copied anything you need. Existing Klipino users can update in place.",
+      "longDescription": "An offline clipboard you can customise down to the smallest detail. Free, forever. No ads, no telemetry.\n\nKlipino is a private clipboard history manager for Android. Save text and images on your phone, find earlier copies and paste them again.\n\nIt is an app, not a keyboard. Keep the keyboard you use.\n\n<b>Copy and paste</b>\n• Tap the Klipino tile in Quick Settings to open Quick copy over your app. Choose from pinned and recent copies, search your history or filter by folder. Tap an entry to copy it and, in supported apps, paste it. You can turn pasting off.\n• Quick copy also opens from the notification and the app icon shortcut. The notification can also pause recording. The home screen widget copies an entry with one tap, and the text-selection menu replaces the selected text with a saved one.\n• Keep up to 10, 20, 50, 100 or 200 images, or none. Images are limited to 64 MB each and 1 GB in total.\n\n<b>Organise</b>\n• Search the whole saved text, with matches highlighted. Settings can be searched too.\n• Pin entries and put them in your own order, give them titles, file them in folders, edit them, merge several into one, and write your own notes.\n• Give All, Pinned and every folder a colour of its own: one of nine, or one you mix.\n• Copy just a link, email address, phone number or code from a saved text. Show short texts as QR codes.\n• Undo a deletion or a cleared history.\n• Set a history limit from 50 entries to unlimited (5,000 by default). Count, age and storage limits spare pinned and filed entries. Sensitive text can still expire.\n• Keep one entry per exact text, or skip only consecutive repeats. Tidy extra spaces and remove tracking tags from the links Klipino saves.\n\n<b>Private by design</b>\n• No internet permission, account, advertising, analytics or cloud service.\n• History and images are encrypted on the device with AES-256-GCM; the key is protected by the Android Keystore.\n• By default, text marked sensitive is saved, visible and searchable. You can hide it, exclude it from search or set a deletion timer. Turning on “Skip passwords and other sensitive text” deletes marked entries already saved. The widget and notifications never show it.\n• Exclude apps from recording. While any app is excluded, Klipino also skips copies whose source is unknown.\n• Block screenshots and screen recording. App lock also blocks both on Android 11 and 12.\n• Optional app lock: your fingerprint or the phone's PIN, pattern or password before saved text is shown.\n\n<b>Backup and export</b>\n• Password-protected encrypted backups include your texts, pins, titles, folders, chip colours and settings. You can leave out images and sensitive text.\n• Optional daily backups go to a folder you choose. The last 7 are kept.\n• With the recorder connected, restore Klipino backups or import compatible exports from other clipboard apps. Text, CSV and JSON exports are unencrypted and omit sensitive text unless you include it.\n\n<b>Requirements</b>\nUse Android 11 or newer on the main profile. Background recording needs a separate helper with Shizuku API 13 or newer and UserService support. Install Shizuku-Next, Shizuku or a compatible service and start it with wireless debugging or ADB. No root is needed. Rooted phones can use Sui in Shell mode. The helper grants broad shell access that you can revoke. The guide links to the Shizuku-Next APK in your browser. Some phones need you to start the helper again after a restart.\n\n<b>Good to know</b>\nKlipino skips text over 64 KiB and copies containing several texts. Some apps leave passwords unmarked. If a field does not accept a keyboard paste, paste manually from the clipboard. Encryption protects stored files. Text stays readable in the app and on the clipboard while in use. Android's internal clipboard interface can vary across devices and updates. Work profiles are not supported.\n\nSource and issue tracker: https://github.com/saroo98/klipino",
+      "changelog": "The Quick Settings tile is now called **Klipino**. If you already have the tile, it stays in place.\n\n- If you decline access once in Shizuku or Shizuku-Next, tap **Allow access** in Klipino to ask again.\n- The setup guide explains what to check when a Xiaomi, Redmi or POCO phone reports limited ADB access.\n- If you force stop Klipino before finishing setup, the app still shows how to install or start the helper.\n\n**Updating from 2.0.0?** Download [Klipino.apk](https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk) and install it over your current version. Your history and settings stay in place.\n\n[Setup guide](https://github.com/saroo98/klipino#set-up) · [Verify the APK](https://github.com/saroo98/klipino/blob/v2.0.1/VERIFICATION.md) · [Release checks](https://github.com/saroo98/klipino/blob/v2.0.1/docs/release-2.0.1/RELEASE.md)",
       "package": "app.klipino",
       "repository": "saroo98/klipino",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.0.0",
-      "version": "2.0.0",
-      "versionName": "2.0.0",
-      "publishedAt": "2026-12-21T22:54:38Z",
-      "versionCode": "21",
+      "releaseTag": "v2.0.1",
+      "version": "2.0.1",
+      "versionName": "2.0.1",
+      "publishedAt": "2026-12-23T13:36:37Z",
+      "versionCode": "22",
       "icon": "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/saroo98/klipino/releases/tag/v2.0.0",
+      "releaseUrl": "https://github.com/saroo98/klipino/releases/tag/v2.0.1",
       "embeddedIcon": "data:image/webp;base64,UklGRrgEAABXRUJQVlA4IKwEAADwGACdASqAAIAAPj0cjUQiIaGSiZ1AIAPEs4BqIkPm+bIwvfmA/Xb1hP8tqS3oATXN935RA/1/B8Lev5vj8CfmA12EwT/reVb6p/8XuGfyT+09aD9mfZe/RYqLeMweXrnQnGwIGEpG7cZPV7YertGA9x6B4RM9lZL1e17ZSc1x8PaIzKtDlq96B63MkOVSGJSmE/jwAEp8s7REaWAEihSKPKzxAeF7tyBTKN0z+8NUdDl5d5VOCx9eXLpYNfW71ocarKkdxRsZ8eltXD36U3hgAP71uF0DT/8W+OfaN1wAHsNdgoTj8JXdx38U4YbBb7mx6pm/liHt1ddv84yEblPTQMa913ErKCWzoD2Zc2pk64A8rg3T8JQFj/l67kBZz/OZ2k5/6GG/HwN9/DrHgdQTPv8I+yPjfnVS8fLMdi5mtoWTysxZFmciHp8V3dTAl51yWSsb/syyHt4EFAt2q07tp8/HCbOXMfmuslBnmWQ2cs+9ToAbQRvBKxlBlb2KccVgNo6yNRyP/A3QW8WgZ40BV5zubeYz50nctrCphLwxk9n5T+O9T9//q/UwEES6stKpgp6tHb/4vm2CFk/eVyYqa6R/vi9/n2/LE8S277tgbpSv4dv6ShJRC9dPUTxP5ddtz/nbYurOEocsFaLWYjfF9Y94+56MHJy7gcQ2HDn3zXUPobjc0hCPHmNU+/S3Fd7m3+6+gMBvMn6uSRftDJD59nzTtHshJT85OPMoWFdChI/8m8rUCindpWHYw7W+2cCxmh18SiyUcofuyfHVroOEwquhvZyO2DB7VsWBAdeEejV3nlT/S7Z24/tlZfpOt1ZLuGhRcqw5jXWAvxQGl22i4co2SZ/7/BQfHBD9CsGj9hhhNSooiNgs7+yEe9RrIS6ytMlfJv7BoTs9r8G2eADBW0mvCZG2/2a//cIic+MYgNb9/fx+b0YRflIqiYVgQmAYtttr+p+vi6+wR13LFLKs4HLsBWgjr7zB08dyCyfZKcilvCQ4U5DcHwIn4lOpT8pUzMAIZx/+aMFRPf7Zjvezo6BGN69pw54u8Bfc1mEIp9/E3JyxMh5dsuFgBnFYKFGtD9JyPFBuM9Rcd677AJHOvBlDkb3LJkVOlbMz8hriUnouU4ggt2GlMA+A5hYbnOUEFLoEXI5wIpGEBMiGHl0U3MbnNuErcKM/AuPfBzFYUKc1v791+LU2bkpfUJ2V/zaj6DGbwL+9e+Bg82nSCEBfrXrw20ehV9B95a0ufnO/QEhcnbjjfb6tuelDC6VmwlmW25Lne27QAHOppCS33qylJ590QAfviLPpLDbEdgZIjl7RzrytEH77mWM2Ghs3PBHR51WIgiF74sfxztLUg/d/+LCLvm/3SFOl7vD4WOFrjFhzk6WFCa0rYObooADIvkV+I/duEbQTgWv/SxruzMgy0oSL7yAm4kH5loCBdDrUK3kLUdF4Z2uvHvdLFj4VKfxdjC3lXLxgO/pHjaSKqA6NTUCOVL6MqZwLP6WlUWddElE7gvQbGP3yVue8Asy9rQxOdJiEvF3l3CT3y/7tz+2l8SuEFbu5maNmt24QMdPR90ZOfzIIssOAAAAAAA==",
       "screenshots": [
-        "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-        "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-        "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-        "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-        "https://raw.githubusercontent.com/saroo98/klipino/bb74cf824f030f5e3842cd52a597a963af0b014b/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+        "https://raw.githubusercontent.com/saroo98/klipino/198e0fa97d60d55ce6d6e138b4479a3a3fc8d029/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/saroo98/klipino/198e0fa97d60d55ce6d6e138b4479a3a3fc8d029/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/saroo98/klipino/198e0fa97d60d55ce6d6e138b4479a3a3fc8d029/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/saroo98/klipino/198e0fa97d60d55ce6d6e138b4479a3a3fc8d029/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+        "https://raw.githubusercontent.com/saroo98/klipino/198e0fa97d60d55ce6d6e138b4479a3a3fc8d029/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+        "https://raw.githubusercontent.com/saroo98/klipino/198e0fa97d60d55ce6d6e138b4479a3a3fc8d029/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+        "https://raw.githubusercontent.com/saroo98/klipino/198e0fa97d60d55ce6d6e138b4479a3a3fc8d029/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+        "https://raw.githubusercontent.com/saroo98/klipino/198e0fa97d60d55ce6d6e138b4479a3a3fc8d029/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
       ],
       "githubStars": 41,
       "apk": {
         "name": "Klipino.apk",
-        "size": 3715133,
-        "download": "https://github.com/saroo98/klipino/releases/download/v2.0.0/Klipino.apk",
+        "size": 3715749,
+        "download": "https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -82863,7 +82863,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 37,
-        "downloadCount": 74,
+        "downloadCount": 17,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "daa1229f6dc205668ccb0ffe53966110b8bef5ea69dcca1e8d8cdfc8cdbb366f"
