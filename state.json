@@ -202168,7 +202168,7 @@
           "name": "ES-DE Overlay",
           "shortDescription": "ES-DE Overlay adds an in-game menu to [ES-DE](https://es-de.org) on Android. Press **Back** or **Menu** on your controller during a game you launched from ES-DE, and the menu opens",
           "longDescription": "ES-DE Overlay adds an in-game menu to [ES-DE](https://es-de.org) on Android. Press **Back** or **Menu** on your controller during a game you launched from ES-DE, and the menu opens over it in your ES-DE theme's colours and font. From it you can find guides and maps for the game, save them to read offline, read the game's manual, save a screenshot or clip straight into ES-DE's media, see the game's ES-DE info, and quit. Back in ES-DE, the same button can open a switcher for the games you played last.\n\nBack is the Android Back button beside Home on Retroid and AYN handhelds. Menu is for controllers that have one. You can choose another button in settings, or open the menu from its notification.\n\nThe same menu in six ES-DE themes. The first is a [fork of minui-menu-es-de](https://github.com/clintonium-119/minui-menu-overlay-es-de), and [Theme](https://clintonium-119.github.io/es-de-overlay/theme.html) explains how the app takes each theme's look.\n\nTurn it on, and the menu button in ES-DE lists the games you played last, each with a picture of where you left it: a save state's picture from RetroArch, PPSSPP or ARMSX2, or one the app kept when you quit. Pick a game and ES-DE starts it. Setup offers to turn it on, and it needs [Shizuku](https://clintonium-119.github.io/es-de-overlay/shizuku.html) and four ES-DE settings. [More about the Game Switcher](https://clintonium-119.github.io/es-de-overlay/use.html#game-switcher).\n\nThe app was developed and tested on a Retroid Pocket Nova.\n\nOpen ES-DE Overlay. Its first run walks you through picking your ES-DE and ROMs folders, three permissions and the menu button, offers Shizuku and the game switcher, then starts the service. Then press Back or Menu in a game. After a restart, the app starts again by itself. The [setup guide](https://clintonium-119.github.io/es-de-overlay/setup.html) walks you through it, says what each permission is for, and covers the optional settings, including [Shizuku](https://clintonium-119.github.io/es-de-overlay/shizuku.html) for quitting games directly.\n\nYou need JDK 17 and the Android SDK, platform 36.\n\n./gradlew testDebugUnitTest assembleDebug\n\nadb install -r app/build/outputs/apk/debug/app-debug.apk\n\nadb logcat -G 16M && adb logcat -s ESDEShot   # the app's debug log\n\nES-DE Overlay asks for broad permissions. It captures the screen and sound, intercepts one controller button (Back or Menu, or the one you choose) during games through an accessibility service, and draws over other apps. With Shizuku, it can also end other apps. [Privacy and safety](https://clintonium-119.github.io/es-de-overlay/privacy.html) lists what it can access and when it goes online. It adds no analytics, accounts or ads of its own.\n\nES-DE Overlay is written with an AI coding assistant and reviewed by its author. The code has been checked for the ways an app with these permissions could be misused, and each finding was fixed or accepted with a reason; [Privacy and safety](https://clintonium-119.github.io/es-de-overlay/privacy.html) says what was checked. Every push runs the unit tests and Android Lint, and CodeQL and OpenSSF Scorecard scan the main branch. There's no warranty (it's MIT-licensed), so use it at your own risk. To report a security problem privately, see [SECURITY.md](SECURITY.md).",
-          "changelog": "- Setup offers Shizuku after the menu button, on a screen you can skip. It says where Shizuku stands, with one button to get it further: **Get Shizuku-Next** opens its download page, **Open Shizuku** and **How to Start It** help start it, and **Allow** shows Shizuku's own question. Once Shizuku is ready, setup moves on by itself.\n- Then it offers the game switcher: the screen ticks the five things it needs, Shizuku and four ES-DE settings, under the ES-DE menus that hold them. **Turn On** turns the switcher on and **Skip** leaves it off; neither waits for the ticks.\n- With the switcher on, Try It lists what ES-DE still needs for it. Welcome says setup offers Shizuku and the game switcher, which you can skip.\n- The two show in a first run only while they're not ready, and skipping them never brings setup back. An update over a working install shows no setup and leaves the switcher as it was. **Run Setup Again** walks them too.\n\n\n### Check the download\n\nSHA-256:\n\n    625278a1242054c3d8fe9c4b7081a50f031dc572d420781900a9a0f2e0969fd8  es-de-overlay-1.5.1.apk\n\nSigning certificate SHA-256:\n\n    c88e6bb16214286ce6c31f786c7c3d9441b3cf926cda43af0b85e6f4bd973a75\n\nTo check that this APK was built by this repository's release workflow from v1.5.1:\n\n    gh attestation verify es-de-overlay-1.5.1.apk --repo clintonium-119/es-de-overlay",
+          "changelog": "- StrategyWiki guides no longer repeat the site's navigation links at the top and bottom of every section, and their contents are in the wiki's order again. The wiki changed how it writes its pages in November. A guide saved with the links in it is fixed by saving it again from **Find Guides**.\n\n\n### Check the download\n\nSHA-256:\n\n    3a2a29da158e51fe0537691d4e0623c449afb9817aecc3d3e77dfae51b29cf68  es-de-overlay-1.5.2.apk\n\nSigning certificate SHA-256:\n\n    c88e6bb16214286ce6c31f786c7c3d9441b3cf926cda43af0b85e6f4bd973a75\n\nTo check that this APK was built by this repository's release workflow from v1.5.2:\n\n    gh attestation verify es-de-overlay-1.5.2.apk --repo clintonium-119/es-de-overlay",
           "icon": "https://raw.githubusercontent.com/clintonium-119/es-de-overlay/934f37b0eb7232d8615cd142856f16f25b046091/docs/images/menu-iconic.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -202203,23 +202203,22 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnADAABXRUJQVlA4IGQDAABQGACdASqAAIAAPj0ai0MiIaEY+cwAIAPEtIBqaFVXlXsO/vv4zWM/+D4Qd4N/MN1s5B/TtIr+0nGDR6eqb/e/6ry3fQH/L9wn+V/1X/d9eT0cP1VMfhK+L3821QguQ/9gW0DkneY+M1DLMNzh73xRF5PjgQP78k42a+L1Xj48cE4P+UAn55yTFQbHRlCVSJxaekZ4com79k6tl/fmITLtOvvM7B20Ffc20L7y1eldAX5OsmY3JQgsD8wea/C/2VmnuuMPOkeqncygAAD+/Z2jtEmSAC/mxUzKT4EXiRGDB2BfjVpX/4fu1Z8Yuji6k7S4dNflTbf2D4jb2CnRf3PvSl+g1mhv218D5leyYWzcSibVcQgJeGkRmZMg8l9zXPaKLfCm8ki8Cx83XWKdGiqhkCsWBYW2w6Em49uYR/A+/+XL9KP/b/44+PA7FyrxpisdjCsHYgT3HOkB29nQxzK36ySyeslM8CRR2F0C4o0MbQn6IMATddixyB0Y6iJoZEHoPaUVlxFsGOidMraJi8ZCnKKFnqPJ0BCz78jF9bpm5iNhVvLM9BJWKoZ8dv/vdZLFbFik+f4O5P0sdz+aCin/e9+HPX4HlTNc2tDZAd92+kyXCanPYP4ny7MqJRIz/8iv/vdZNB67QUp8VxJyWuob6Zu5x8kgk7k/U53CJ9GH4mDKKjRzgTfvqkI8YqbLI06ziL+B+TFhCWnhm13zzJQk60By5wzXMqF+ehtZLUFyWZafC9zC6ebmOeDtmGBGIYOd+zhB/V+d+zwAQrclwVq1C4oiSxMGyjoDhpG6NE4Ov4BgdZFFl/S/uktf8FdQmyWObHnVru6DLNKWM82rJDaIlt1J4aPtkS2te/Pi9FJ8GRHXnVoBAtBJgmohhQVxHXy5D8oQtbNG3cOcMm1ai4R9CZkXLHu6TKN2LaCZlUodhtdqMfCxCC6zGyuQ7lozMRxKJoqlVmrNBwuVorKrVLkp+YKZHI39mDXQY83D0slPK1PFB7FMxfAhzRYwVy6bXuQ7ARbpYMRp+koBPUPwdmvDxBP+B/vlyf/CsbiXH/sATMDWIT8f0rmm/7A2bxH73cQeP3ewNl6RQhpBV+zPdi6uPHvZ23gNXRHTA3xv1hNNpcI2H4oQMxLOxp7LRuIkJDOAAAAA",
-          "releaseTag": "v1.5.1",
-          "version": "1.5.1",
-          "versionName": "1.5.1",
-          "versionCode": "11",
-          "releaseUrl": "https://github.com/clintonium-119/es-de-overlay/releases/tag/v1.5.1",
-          "publishedAt": "2026-12-01T19:40:23Z",
+          "releaseTag": "v1.5.2",
+          "version": "1.5.2",
+          "versionName": "1.5.2",
+          "versionCode": "12",
+          "releaseUrl": "https://github.com/clintonium-119/es-de-overlay/releases/tag/v1.5.2",
+          "publishedAt": "2026-12-23T18:52:14Z",
           "apk": {
-            "name": "es-de-overlay-1.5.1.apk",
-            "id": 818933342,
-            "download": "https://github.com/clintonium-119/es-de-overlay/releases/download/v1.5.1/es-de-overlay-1.5.1.apk",
+            "name": "es-de-overlay-1.5.2.apk",
+            "id": 929822677,
+            "download": "https://github.com/clintonium-119/es-de-overlay/releases/download/v1.5.2/es-de-overlay-1.5.2.apk",
             "size": 22680332,
-            "sha256": "625278a1242054c3d8fe9c4b7081a50f031dc572d420781900a9a0f2e0969fd8",
+            "sha256": "3a2a29da158e51fe0537691d4e0623c449afb9817aecc3d3e77dfae51b29cf68",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "c88e6bb16214286ce6c31f786c7c3d9441b3cf926cda43af0b85e6f4bd973a75"
             ],
-            "downloadCount": 24,
             "manifestPermissions": [
               {
                 "name": "android.permission.FOREGROUND_SERVICE"
@@ -202259,7 +202258,8 @@
               }
             ],
             "minSdkVersion": 33,
-            "targetSdkVersion": 33
+            "targetSdkVersion": 33,
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -594119,6 +594119,94 @@
         "deferred_update_guard": 2,
         "updated": 2,
         "unchanged": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2492,
+      "totalApps": 881,
+      "sourceTypes": {
+        "open_source": 338,
+        "source_available": 499,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 711,
+        "optional": 166,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 844,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 648,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T19:46:23.688130+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
