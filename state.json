@@ -181419,7 +181419,7 @@
           "name": "unicanta",
           "shortDescription": "Based on the upstream Canta project, powered by",
           "longDescription": "Based on the upstream Canta project, powered by\n\ninternal codename **unicanta**.\n\nUpstream Canta is \"pick an app → hit the trash icon → uninstall\". This fork fills in what\n\nhappens **before and after** that: know what you are about to remove (device rules +\n\ncommunity plans), notice when a removal went wrong (rescue signal + batch guard),\n\nand run **without upstream's servers** (self-hosted telemetry, fully offline capable).\n\nThe client (`util/Telemetry.kt`) speaks exactly four RPCs, so switching backends is two constants:\n\nTwo server implementations behind the same contract. The published repository only ships the\n\nself-hosted one; **the hosted-database side (schema, migrations, scoring fixture and its deployment\n\nnotes) is kept local and is not published here.**\n\nno native modules). Run `node server.mjs`; env: `PORT`, `DB_PATH`, `RETENTION_DAYS`, `POW_K`.\n\nThe app points at the self-hosted project by default; override at build time:",
-          "changelog": "Canta 4.3.57\n\n更新内容：\n- chore(release): bump version to 4.3.57 (eb88c225c)\n- fix(update): 切换更新通道时自动把自动更新拨到该通道默认值 (9b3199b74)\n- feat(store): gate airport entry behind 30 check-in points and add Me tab (b0f5a5cc4)\n\n下载页：https://303562915.github.io/unicanta/\n包名：io.github.a303562915.unicanta\n校验和：见本 Release 的 SHA256SUMS.txt",
+          "changelog": "Canta 4.3.58\n\n更新内容：\n- chore(release): bump version to 4.3.58 (921b8ca2f)\n- fix(tools): 调试开关分区块标题改名，避开同包 SectionLabel 冲突 (77194b49b)\n- feat(tools): 调试开关改为只关开发者选项即可，重做页面布局更清晰 (8e5bf6d58)\n- feat(recommend): 分类 chip 一行四个并美化，推荐表单输入框统一圆角样式 (02f032c95)\n- feat(tools): 调试开关加 USB 安装与 USB 调试（安全设置） (e519014cb)\n- chore(icons): 新上榜条目的图标 (4fd331a67)\n- fix(recommend): 补齐 BakaSU / MemeKit 的图标来源 (988ec9cb3)\n- fix(bloat): 合并级别修正与用户上报的新包（投票通过的与 issue 确认的） (9b7a4b817)\n- chore(apps): 推荐应用最新版镜像清单 43 条镜像 / 4 条跳过 (910a22c94)\n- chore(icons): 新上榜条目的图标 (ce64f1ed6)\n- feat(recommend): 推荐 JSON 只走服务器+磁盘缓存，提交时图标转存图床，修复分类 chip 宽度 (d4f8047b1)\n- feat(recommend): 去掉随包推荐 JSON 改走服务器+磁盘缓存，修正 Xime 名称并自动取名 (a580171e2)\n- feat(level-fix): show app header only on vote tab and fold judgment into voting (acfc2443c)\n- feat(recommend): 上传时解析图标、去掉推荐快照 5 分钟缓存，并加入 violet_Box (5a9a16b4c)\n- fix(level-fix): format percent signs in code like other strings (861e53794)\n- feat(level-fix): lower vote bar to 10/80 and add three dock tabs (63ab0d422)\n- feat(tools): 调试开关加保持关闭模式与手动恢复，安全启动先杀旧进程 (81ccf3be1)\n- fix(recommend): strip HTML tags and autolinks in README outside code blocks (56e1b4e51)\n- feat(tools): 调试开关加退出延时恢复、可关开发者选项、先关调试再启动 (c251fb8d8)\n- chore(icons): 新上榜条目的图标 (0c4c6cdbc)\n- fix: 去掉导航参数重复声明 (3ae2fb936)\n- fix(app): remove duplicate CantaNavigation parameters (3c586dc77)\n- fix: 把名单更新依赖传入导航层 (a2c239497)\n- fix(app): pass navigation dependencies into CantaNavigation (6a69b99c6)\n- fix: 打开名单自动更新开关时立即检查并提示 (2342834fe)\n- feat(description): lower approval bar to 10 votes and mark own fixes (f5b529c4e)\n- fix(tools): 调试开关加自动刷新与监听心跳，补使用情况访问授权与前台检测兜底 (bc999fc61)\n- chore(apps): 推荐应用最新版镜像清单 43 条镜像 / 4 条跳过 (d351a6c43)\n- fix: 紫罗兰工具箱审查修复（root 门禁、缓存清理与确认） (bddaff8b4)\n- feat: 工具页增加紫罗兰工具箱（SELinux/传感器/ID/伪装/分区/模块） (98c2dd56b)\n- feat(tools): 工具页新增调试开关，直切 USB/无线调试并按应用自动关 (4f6cfa044)\n- refactor(store): four-tab store layout and remove airport lock hint (c95e23257)\n\n下载页：https://303562915.github.io/unicanta/\n包名：io.github.a303562915.unicanta\n校验和：见本 Release 的 SHA256SUMS.txt",
           "icon": "https://raw.githubusercontent.com/303562915/unicanta/f8e8512bfa404d009c4246c6f1a441cddb7be2c6/metadata/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -181464,18 +181464,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v4.3.57",
-          "version": "4.3.57",
-          "versionName": "4.3.57",
-          "versionCode": "297",
-          "releaseUrl": "https://github.com/303562915/unicanta/releases/tag/v4.3.57",
-          "publishedAt": "2026-12-22T16:17:04Z",
+          "releaseTag": "v4.3.58",
+          "version": "4.3.58",
+          "versionName": "4.3.58",
+          "versionCode": "298",
+          "releaseUrl": "https://github.com/303562915/unicanta/releases/tag/v4.3.58",
+          "publishedAt": "2026-12-23T08:05:31Z",
           "apk": {
             "name": "androidApp-release.apk",
-            "id": 922605926,
-            "download": "https://github.com/303562915/unicanta/releases/download/v4.3.57/androidApp-release.apk",
-            "size": 23596463,
-            "sha256": "f6f99e3e51126852d2fac6cee0b3018929d52bb84de2b26f58efd606e6690e0c",
+            "id": 926662682,
+            "download": "https://github.com/303562915/unicanta/releases/download/v4.3.58/androidApp-release.apk",
+            "size": 23544695,
+            "sha256": "f5bd4a7d0cf8858c374fa8cb304c29b428a1ba0c0865e8714acc0ef6428d1b66",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "b08333e17aa2f727c66cec55c013da6380a33f7baa0974cf54ac9f654fbfe5f1"
@@ -181495,6 +181495,9 @@
               },
               {
                 "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
               },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
@@ -181535,6 +181538,9 @@
                 "maxSdk": 28
               },
               {
+                "name": "android.permission.WRITE_SECURE_SETTINGS"
+              },
+              {
                 "name": "com.android.permission.GET_INSTALLED_APPS"
               },
               {
@@ -181549,7 +181555,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 37,
-            "downloadCount": 9
+            "downloadCount": 26
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -589196,6 +589202,96 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2486,
+      "totalApps": 875,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 494,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 708,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 839,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 642,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T08:46:21.136638+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_incomplete_scan": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
