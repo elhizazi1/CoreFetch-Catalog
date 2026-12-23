@@ -569333,7 +569333,7 @@
           "name": "记账增强 LedgerBoost",
           "shortDescription": "在手机上轻敲背部或按一下 AI 键，直接打开支持的记账软件（默认 Like记账）的自动记账页，或截屏分享给记账软件识别账单，省掉「解锁 → 找 App → 点记账」的步骤。",
           "longDescription": "在手机上轻敲背部或按一下 AI 键，直接打开支持的记账软件（默认 Like记账）的自动记账页，或截屏分享给记账软件识别账单，省掉「解锁 → 找 App → 点记账」的步骤。\n\n仓库根目录附有公钥证书 [`ledgerboost-cert.pem`](ledgerboost-cert.pem)（**不含私钥**）。记账增强使用独立签名，与同作者的「快捷手势+」签名不同：\n\napksigner verify --print-certs LedgerBoost-v1.0.9-release.apk\n\n1. 首次打开按引导选择触发方式与动作，并按提示开启需要的权限。\n\n3. 点 App 顶部「测试一次」验证链路；没反应时到「关于」页看诊断日志。\n\n4. 开启「打开应用即触发」后，回设置页请**长按桌面图标 →「设置」**，或 系统设置 → 无障碍 → 记账增强 → 设置。\n\n./gradlew assembleRelease        # 或使用本地 Gradle 8.5 + AGP 8.2\n\n签名信息放在仓库外的 `keystore.properties`（不提交）：",
-          "changelog": "去掉额外的跳转逻辑：快捷指令模式只打开保存的指令（likejz:// 始终显式交给 Like记账），分享截图模式只按保存的包名发送；不再因无障碍状态/前台检测/服务状态改变目标，也不再自动改开其它界面。同步刷新已固定的桌面快捷方式，日志新增入口来源与 Intent 明细。",
+          "changelog": "支持长期静音/振动下轻敲触发：小米背部轻敲「静音」为切换式，已静音/振动时再敲会切回响铃；开启「静音/振动下轻敲也触发」后，这一变化也会触发动作，并自动把铃声设回原来的静音/振动。新增该开关与说明文案，日志的设置摘要显示开关状态。",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -569370,18 +569370,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRgAHAABXRUJQVlA4IPQGAADwJwCdASqAAIAAPj0cjESiIaERySUwIAPEoAzUEBCZfDciZ0jLpeu8yf7X7oPnv6DPMA/Vj/RdQ/zAfs3+0fvLemH0AP5V/gOsn9ADy2P2O+Ej9vf2w9nb//1+ogrtlbd7orOVV+TTfMV9U7qSRzGhK8rQTcbAWFzRv6Ma8YCzg9kCOOeJ1w0CNaHWT/zHiJo2nljqwy5jt3EHR6klxDU7dPOSKjrKFqo697Ig47yFPvVVvNOtdzKUKxRNKX6ycYffVOXNjSAR9PMbVCPMgMb4LNuVbXrr9I9v/wHj6aG7NebKKOdkLX1s+l6i81XImRpNMJTu6fcFiv5WyLkWRbO5b+Pak9O1oAmP3WCYWqwFRfFh8jBEKd5WKiEDxuqa8zBVaIKSjA3yQujM7TsRp1veenSbme8oCDFpKqVshvUtWkOk/ewo3hIAAP79wxgr6TV+OrwUIsSmBqvtIAHYcTLlm7tQTOVVTTyDN2K4wTg3L1B4IO3uqn6K004mGZO7GZxEca4UrS981ws3CQ9ceo2DwfVZKjGghLz8NclKI8+FdDhoACcsE3N/KFr+WepgIGA2JpJRzhZ5yT7leg8ZiejlvUgpXs2KRnRjhpvgqG3wGeaMcG/Tjn06engxT5mlT2ui/3iCBaPbFCcn9rxuA0J05MI2+wd8T5070lfICWrAY2khYn2b7ndJWKv4Zv9zqmAAfniIcksVMx+OuB5oK7cv3m0GW3l926xWE5rf+edO/IUI8Oxyvxn4aHVrBbsPJ1QrVB7jU3Mxyywkz47egOYiVsCf7ZC2rRgV1b2C0vN0UeiozqXDbZYSP0M69GWQ3dIRnpRf14S17sVsEBBzKUpynFA19s2/wCYBuUpxRuB0R1paSzJmFwGUm4nbWfZdPQw9/Vc7IV383/L/sqAk8tPnf89TcXE5JJZxFl6e+iFnCVqy0PXdNTGdhaMidpJS2Eqhwia+9X5KrhzSjF9972alKrtlcctZ0g+H0IkbrYFJq0K4bOhe6v5smiaozZRicOK9zSN+bNg2Gp1Omf9u6G0QPX6fUxENNB2jxTutfbfhqT+ZJ26RWwRY5zbnHcBFxUBYS2ilTUf/TUNkgPTiJMI7emSjBR/I4raTLMfzx3QmIFCZvmZf/H/zDnRYq/z0EV3BOsOiik+eO8A74nzKifvJUMYT7xTiUpXvarK9J0yJyw3aGzLmg8bP9DvWMYO8mKPBlp6ULubc5bAZNnsGas28CvMPxLm1Q+vx1cncJ4h1smhXZK9b7maYJltyJIx2fNQbHg7XMz1J0htro7p19UIeArS9Yb4Kzr3afjvqQylUTWIDDAPEFv6ZVv9VT3BB43NYaAbrg23iBK8onOPb8FUgJA0uehRKct2Kci25cylCLVP/FetisX+YI59kaWU+Wl7/SxzOMQIZHufv9h6F7ezgv0mebX+IZ7+Wjrme/Bdr75NvqYWVdorZ0thaQuU//hSFBaKDOTCafjWXVrxcobVb2aacOsPzkQ1hTyZZvjWP7z9P/B90jcC3HcUnnxbqVKBP2U/HJMKHgrPn0n/v6P/kV3pJLb+3KEzwrV5TyvONQ6Cz+8+HA6D/y9jhDCs4Ud3Y727xeme9ommDzlgrJytTUiz/aU0p+EGSfnXCkwVjQ8f1Uyc972qLQMQh6Wd2psG+FqhA3Sx/owoFYMIOxB3Pf/0n83+SJAVLduD+4eftPNN/5Pi8zWR/1rAqaQgYkJEPdH7y3BtP+BVPo6x7ag+zv86PTGAnt4VPL+1PaZDl1NRnwOyx09ISAUFe27eAa+enWLguZC1sFh1S423ZYEmmcK/rokfDvtXILSa5ziny6pvWtYVNogb1emQrvAT+o01XAiE21zdhGsQ2DQTnc73/xtfG/ZM133P+MDTiBoWmDWrvp0by5m+YfK/uBZ6vbpi6JSprQabhiBjiSM+LT9DtcYeX9AheSUXOvdr//kpEvSHA/C/OJ+2K//kaZjiqrZGrpu36LcOwVUH8YFwHm63cD1yCbM0FNrhF8hfRQbq5XoOSwTC6b1ifTyRsczg/TH96kTE0DjfXVuoyVyRzN+19oQbIvbs4+j2Xb8s0Tgklkgu4GWQPV7SMBSNjkfiIeoqdztemsQDEDT5BkjBwcoqdvN0yIpYEPYsmIYQfyk9rKpJGPwSSu7dAjjLnT495SvEq81pmM5QWT+2VzT+hj4aXvRJu/4jE2TwD1vyLeF2FItFWPQCuo7i51ak6AeYaWt7PmoAsIA8v0lh6UgyT5zP1V0mcgkIArPhMBbF4gBad6j/FqpbLTosotDNwskIuQmc2AySKlVc/Ot7XPBqrE71HIPjDojPskkwRP+fV0cMEDZwJ5AGubCIvplzffiRKQqZ4AAAA",
-          "releaseTag": "v1.2.4",
-          "version": "1.2.4",
-          "versionName": "1.2.4",
-          "versionCode": "19",
-          "releaseUrl": "https://github.com/mohanli1/LedgerBoost/releases/tag/v1.2.4",
-          "publishedAt": "2026-12-23T01:48:01Z",
+          "releaseTag": "v1.2.5",
+          "version": "1.2.5",
+          "versionName": "1.2.5",
+          "versionCode": "21",
+          "releaseUrl": "https://github.com/mohanli1/LedgerBoost/releases/tag/v1.2.5",
+          "publishedAt": "2026-12-23T13:12:34Z",
           "apk": {
-            "name": "LedgerBoost-v1.2.4-release.apk",
-            "id": 925102918,
-            "download": "https://github.com/mohanli1/LedgerBoost/releases/download/v1.2.4/LedgerBoost-v1.2.4-release.apk",
+            "name": "LedgerBoost-v1.2.5-release.apk",
+            "id": 928119394,
+            "download": "https://github.com/mohanli1/LedgerBoost/releases/download/v1.2.5/LedgerBoost-v1.2.5-release.apk",
             "size": 5614511,
-            "sha256": "f021623f78c259452a3accb694c666ca61bb6700fe41f95a1485db23df79e648",
+            "sha256": "5bf3f844590dbf311f8a4455850bc8af9368c8987541e47257176ad35663dbac",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "c610ccf9b7c57dd7d4068cb5afbbe5a9d48d42ce9865aaf3a7eece31fa30961c"
@@ -569423,7 +569423,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 1
+            "downloadCount": 2
           },
           "variants": []
         }
@@ -591318,6 +591318,95 @@
       "newApps": 0,
       "results": {
         "deferred_update_guard": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2489,
+      "totalApps": 878,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 497,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 710,
+        "optional": 164,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 842,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 645,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T13:46:36.617696+00:00",
+      "checked": 2,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "not_indexed": 1,
         "updated": 1
       },
       "status": "Targeted releases verified",
