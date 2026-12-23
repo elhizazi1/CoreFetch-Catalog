@@ -312437,7 +312437,7 @@
           "name": "PaperPlay",
           "shortDescription": "A music player for Android and desktop (Windows, Linux) that keeps your music in **your own Telegram bot and chats**.",
           "longDescription": "A music player for Android and desktop (Windows, Linux) that keeps your music in **your own Telegram bot and chats**.\n\nYou bring a Telegram API id, API hash and bot token; PaperPlay scans your chats, builds a library and plays the songs.\n\nNothing is sent to any other service.\n\nBuilt with Kotlin and Compose Multiplatform.\n\nbots or your own account. Forum topics show up as lists next to your playlists.\n\nwhich are missing, and copy them into your main chat.\n\nDolby (E-AC-3, Atmos) on Android, and bit-perfect output to USB DACs (Android) or exclusive WASAPI / ALSA (desktop).\n\nand listening sessions others on your Wi-Fi can join.\n\nmini player and tray on desktop.\n\nDownload from the **Releases** page: stable releases (`v1.3.0`) and numbered pre-releases (`v1.3.1-beta.1`).\n\nThe app checks for updates itself (Settings > About), stable by default or beta if you choose.\n\nEnter your Telegram API id, API hash and bot token in the first-run setup. They stay on the device: Android Keystore on",
-          "changelog": "### Added\n- Every page goes edge to edge: lists and titles scroll behind the status bar ([`9de3eaa`](https://github.com/maxcodl/PaperPlay/commit/9de3eaac1fa53827c553db8261a242b3c99b9ea4))\n\n### Other changes\n- Home scrolls behind the status bar, with a fade that keeps the clock readable ([`509343e`](https://github.com/maxcodl/PaperPlay/commit/509343ee56ef5bf93c6a5092d74b748c81aa41a7))\n\n**Full changes:** [v1.29.4...v1.30.0](https://github.com/maxcodl/PaperPlay/compare/v1.29.4...v1.30.0)",
+          "changelog": "### Other changes\n- PC in the tray uses less than half the memory: songs are shared, covers and freed blocks are given back, played audio is not kept ([`7bf0d26`](https://github.com/maxcodl/PaperPlay/commit/7bf0d26634641fb51f84d9096e9eecbb33a3d7ef))\n- Sync checks for changes song by song and writes the library in pieces, with far less memory ([`f8b3fad`](https://github.com/maxcodl/PaperPlay/commit/f8b3fad182390e5748f6b544d908b3c11af4b385))\n- Modern player and mini player say which device the song plays on, and the Play on sheet names it only there ([`30cf410`](https://github.com/maxcodl/PaperPlay/commit/30cf4107c1f551426e33f89bc3b1e533b137e7b7))\n\n**Full changes:** [v1.30.0...v1.30.1](https://github.com/maxcodl/PaperPlay/compare/v1.30.0...v1.30.1)",
           "icon": "https://raw.githubusercontent.com/maxcodl/PaperPlay/fd46fad9ca539790990050f9a9543ceac7635f7b/androidApp/src/main/res/drawable-xxxhdpi/ic_launcher_background.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -312474,18 +312474,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.30.0",
-          "version": "1.30.0",
-          "versionName": "1.30.0",
-          "versionCode": "1292",
-          "releaseUrl": "https://github.com/maxcodl/PaperPlay/releases/tag/v1.30.0",
-          "publishedAt": "2026-12-22T13:14:50Z",
+          "releaseTag": "v1.30.1",
+          "version": "1.30.1",
+          "versionName": "1.30.1",
+          "versionCode": "1297",
+          "releaseUrl": "https://github.com/maxcodl/PaperPlay/releases/tag/v1.30.1",
+          "publishedAt": "2026-12-23T10:47:59Z",
           "apk": {
-            "name": "PaperPlay-1.30.0-android-release.apk",
-            "id": 921721001,
-            "download": "https://github.com/maxcodl/PaperPlay/releases/download/v1.30.0/PaperPlay-1.30.0-android-release.apk",
-            "size": 15076687,
-            "sha256": "b826f150da90473083e3f5f4c59d17fcd00f09da8b0f904e9f7f529b88ca86c5",
+            "name": "PaperPlay-1.30.1-android-release.apk",
+            "id": 927426077,
+            "download": "https://github.com/maxcodl/PaperPlay/releases/download/v1.30.1/PaperPlay-1.30.1-android-release.apk",
+            "size": 15080915,
+            "sha256": "69930f405e237c6ff88ea0758a326e0aa3f6b1d2aa45e6da2ee961857aa62022",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "c5c7bd933f406763bd8ef5e8ab837f71224857d9111376a5c1cb03fa303f48a9"
@@ -312543,7 +312543,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 3
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -590597,6 +590597,94 @@
       "newApps": 0,
       "results": {
         "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2489,
+      "totalApps": 878,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 497,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 710,
+        "optional": 164,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 842,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 645,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T11:16:28.972062+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
