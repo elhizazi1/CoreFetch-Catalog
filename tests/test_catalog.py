@@ -143,3 +143,11 @@ class TestCatalog(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
+
+
+class PublicTopicsTest(unittest.TestCase):
+    def test_keeps_valid_github_topics_only(self):
+        import bot
+        self.assertEqual(bot.public_topics(['shizuku','App-Manager','apk-installer','apk','shizuku',7,'bad topic','-x']),['shizuku','apk-installer','apk'])
+        self.assertEqual(bot.public_topics(None),[])
+        self.assertEqual(len(bot.public_topics([f't{i}' for i in range(30)])),12)

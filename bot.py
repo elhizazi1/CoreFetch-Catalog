@@ -181,8 +181,20 @@ def register(st,repo):
     cm.copy_count(row['repo'],'githubStars',repo.get('stargazers_count'))
     if isinstance(repo.get('topics'),list):
         row['repo']['topics']=rc.topics(repo['topics'])
+        # Every GitHub topic of the repository, for the Tags row in the app (topics above keeps only discovery topics).
+        row['repo']['allTopics']=public_topics(repo['topics'])
     elif isinstance(old_topics,list):
         row['repo']['topics']=old_topics
+        if isinstance(old_repo.get('allTopics'),list):row['repo']['allTopics']=old_repo['allTopics']
+
+def public_topics(values):
+    """GitHub topics are lowercase letters, digits and hyphens (max 50 chars); keep at most 12 in catalog order."""
+    if not isinstance(values,list):return []
+    out=[]
+    for v in values:
+        if isinstance(v,str) and re.fullmatch(r'[a-z0-9][a-z0-9-]{0,49}',v) and v not in out:out.append(v)
+    return out[:12]
+
 
 def seeds(api,st):
     for p in sorted((ROOT/'submissions').glob('*.json')):
@@ -1618,6 +1630,8 @@ def emit(st,out,run,repo_renames=None):
             if (r.get('priceHint') or {}).get('value') in ('free','iap','paid'):
                 app['detectedPrice']=r['priceHint']['value']
             cm.copy_count(app,'githubStars',r['repo'].get('githubStars'))
+            topics=public_topics(r['repo'].get('allTopics'))
+            if topics:app['topics']=topics
             public=apply_repo_rename(app,repo_id,repo_renames) if repo_renames else app
             groups.setdefault(app['package'],[]).append((app['repository'],public))
     # Hold the previous repository owner of a package when still present.
