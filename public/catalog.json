@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T00:16:29.776306+00:00",
+  "generatedAt": "2026-12-23T00:46:24.674504+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -44076,36 +44076,36 @@
       "name": "OpenManager",
       "shortDescription": "Dual-panel file manager with APK, DEX/Smali, hex and archive tools",
       "longDescription": "<b>OpenManager</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.\n\n<b>Files</b>\n• Two panels side by side: copy, move and compare between them\n• Archives: browse, extract and create ZIP, 7z, RAR, TAR and more; edit inside a ZIP or APK like a folder (cut, copy, paste, delete, rename, create)\n• FTP, SFTP, SMB and WebDAV, bookmarks, recycle bin, search, checksums\n• Encrypted vault (.om4) for private files\n• Icon packs (Classic, 3D, Paper, Material, Duotone and more) and Material You themes\n\n<b>APK and reverse engineering</b>\n• APK info, install, extract, sign (v1–v3) and AntiSplit (APKS/XAPK/APKM to APK)\n• DEX/Smali editor, Java decompiler (JADX), Apktool round trip\n• ARSC and AXML editors, hex editor with data inspector, ELF viewer, SQLite browser\n\n<b>Tools</b>\n• Code editor with syntax highlighting for dozens of languages\n• Terminal with root or Shizuku, and a script auditor that warns before a script touches the system\n• App manager and debloater, running processes, RAM and CPU monitor\n• Image, video (including AV1), audio and PDF viewers\n\n<b>Privacy</b>\nNo ads, no trackers, no Google services. The app only goes online for the servers you add.\n\nSource code (GPL-3.0): https://github.com/uamo11/OpenManager",
-      "changelog": "# OpenManager v3.6.20: Tienda de plugins `.omplugin` y temas `.omtheme`, barra inferior del menú lateral fija y repo oficial en GitHub\n\n### 🧩 Plugins `.omplugin` y temas `.omtheme` (seguros y en < 0,1 s)\n- Nuevo ecosistema declarativo de extensiones sin código DEX/SO arbitrario ni reflexión:\n  - **`.omplugin`**: añade acciones para archivos (ej. **Ejecutar Python** al tocar un `.py`, lanzando la terminal con ruta escapada con comillas simples POSIX) y acciones de selección en el editor de texto (ej. **Traducir (Plugin)** vía HTTPS con SSRF guard y timeout acotado).\n  - **`.omtheme`**: sobrescribe la paleta completa (`OpenManagerPalette`) y hasta **17 iconos personalizados PNG/WebP** (incluyendo **`terminal_send`** en la barra de composición de la terminal, barra superior/inferior de la terminal, menú lateral, barra superior y barra inferior) desde un `LruCache` en memoria.\n- **Tienda integrada (`Plugins y Temas`)** accesible desde el menú lateral: pestañas **Instalados**, **Tienda** y **Repos**, importación local tocando cualquier `.omplugin`/`.omtheme`, vista previa de permisos antes de instalar, verificación **SHA-256** en tiempo constante y soporte para múltiples repositorios de GitHub (`registry.json` con varios plugins/temas por repo).\n- **Repositorio oficial preconfigurado:** `https://github.com/uamo11/OpenManager-Plugins` con:\n  - `run-python-1.0.0.omplugin`\n  - `text-translator-1.0.0.omplugin`\n  - `cyber-emerald-1.0.0.omtheme` (con 17 iconos PNG 96×96 propios, incluyendo `terminal_send`).\n- **Seguridad reforzada (`OmPackageSecurity`):** lectura directa del directorio central del ZIP (bloquea zip-slip, enlaces simbólicos, bombas de compresión > 50×, nombres duplicados y cabeceras contradictorias), comprobación SSRF IPv4/IPv6 y escapado estricto POSIX.\n\n### 📌 Menú lateral\n- La barra inferior (**Acerca de** / **Salir**) queda ahora **siempre fijada al borde inferior** de la pantalla independientemente de cuántos marcadores o secciones haya (eliminado `drawerBottomSpace` / `fitDrawerContent()`), respetando el inset de la barra de navegación.\n---\n### SHA-256\n```\n1e3e0f75a2651266f090620d4ac62cb687fcc339c613f5d52898abfc6de25c4f  OpenManager-v3.6.20-release.apk\nd6edcbbacb4858a7a25c4bd1e97cb99e192fa6f1659c3276244eec3e6c438707  OpenManager-v3.6.20-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
+      "changelog": "# OpenManager v3.6.21: Tienda de plugins renovada (iconos, categorías, ajustes y vista de detalle), Python Runner v1.1.0 y pulido de `.omtheme`\n\n### 🛍️ Tienda de plugins y temas renovada\n- **Cuadrado de icono** (`52–54 dp`) en cada tarjeta de **Tienda** e **Instalados** (icono local o remoto con caché acotada `OmMediaCache` por HTTPS con protección SSRF).\n- **Chips de categoría** en la Tienda (`Todos`, `Plugins`, `Themes` y categorías dinámicas como `Scripting`, `Editor`).\n- **Botón de ajustes (⚙)** junto a Instalar/Reinstalar/Interruptor para plugins que declaren `settings` (`string`, `bool`, `select`, `int`), guardados en `index.json` y sustituidos de forma segura con comillas POSIX `{setting.<clave>}`.\n- **Vista de detalle al tocar el nombre o icono:** metadatos, permisos, SHA-256 y galería de **capturas de pantalla** con vista a pantalla completa.\n\n### 🐍 Fix de Python Runner (`v1.1.0`)\n- Diagnóstico claro cuando `python3` no está en el shell del sistema Android (con soporte para ruta personalizada `python_bin`, salida sin buffer `unbuffered`, ejecución opcional con root para Termux `use_root`, y detección automática de `python3`, `python`, `$PREFIX/bin/python3` y `/data/data/com.termux/files/usr/bin/python3` ajustando `LD_LIBRARY_PATH`).\n- Tanto el toque normal como el menú de pulsación larga (`MtFileMenuHelper`) respetan los ajustes guardados del plugin.\n\n### 🎨 Temas `.omtheme` completos y restauración limpia\n- Los **17 iconos** personalizables se aplican ahora también a los botones `toolbar_menu` y `toolbar_more` del explorador.\n- Al cambiar o desactivar un tema, tanto el explorador como la terminal restauran los iconos y tintes vectoriales originales según el estilo de iconos activo (corregido también que abrir una sesión de terminal pisara los iconos de detener y auditar).\n- Actualización en vivo en el explorador aunque dos temas compartan colores y solo cambien sus iconos.\n\n### 🧩 Plugins `.omplugin` en pulsación larga y traductor mejorado\n- El menú de pulsación larga (`MtFileMenuHelper`) muestra las acciones de terminal de los plugins activos (p. ej. **Run Python · Python Runner** sobre `.py`).\n- El diálogo de traducción por plugin en el editor de texto se abre al instante con selector de **11 idiomas** (`OmTranslateLanguages`), recuerda el último elegido y reutiliza en memoria los idiomas ya traducidos sin repetir llamadas de red.\n- Nuevas pruebas unitarias para el esquema real `registry.json` v1, cambios de tema, tamaño de iconos y selección de idioma.\n---\n### SHA-256\n```\nc0bbb27cccd537065890aa52ed0ae989c9d254d3359227602e0605953188b994  OpenManager-v3.6.21-release.apk\nd0db20efcd17b13b03d73c6bdce69b1664b04225586b362b537e8cad39c431a3  OpenManager-v3.6.21-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
       "package": "com.y.om",
       "repository": "uamo11/OpenManager",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v3.6.20",
-      "version": "3.6.20",
-      "versionName": "3.6.20",
-      "publishedAt": "2026-12-22T20:08:03Z",
-      "versionCode": "239",
+      "releaseTag": "v3.6.21",
+      "version": "3.6.21",
+      "versionName": "3.6.21",
+      "publishedAt": "2026-12-23T00:30:27Z",
+      "versionCode": "240",
       "icon": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.6.20",
+      "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.6.21",
       "embeddedIcon": "data:image/webp;base64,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",
       "screenshots": [
-        "https://raw.githubusercontent.com/uamo11/OpenManager/5604b53e41871c6465089c6672c6bc5dfe5a7055/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/uamo11/OpenManager/5604b53e41871c6465089c6672c6bc5dfe5a7055/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/uamo11/OpenManager/5604b53e41871c6465089c6672c6bc5dfe5a7055/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/uamo11/OpenManager/5604b53e41871c6465089c6672c6bc5dfe5a7055/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-        "https://raw.githubusercontent.com/uamo11/OpenManager/5604b53e41871c6465089c6672c6bc5dfe5a7055/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-        "https://raw.githubusercontent.com/uamo11/OpenManager/5604b53e41871c6465089c6672c6bc5dfe5a7055/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-        "https://raw.githubusercontent.com/uamo11/OpenManager/5604b53e41871c6465089c6672c6bc5dfe5a7055/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-        "https://raw.githubusercontent.com/uamo11/OpenManager/5604b53e41871c6465089c6672c6bc5dfe5a7055/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+        "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+        "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+        "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+        "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+        "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
       ],
       "githubStars": 137,
       "apk": {
-        "name": "OpenManager-v3.6.20-release.apk",
-        "size": 29976300,
-        "download": "https://github.com/uamo11/OpenManager/releases/download/v3.6.20/OpenManager-v3.6.20-release.apk",
+        "name": "OpenManager-v3.6.21-release.apk",
+        "size": 30009075,
+        "download": "https://github.com/uamo11/OpenManager/releases/download/v3.6.21/OpenManager-v3.6.21-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -44177,7 +44177,7 @@
         ],
         "minSdkVersion": 23,
         "targetSdkVersion": 36,
-        "downloadCount": 0,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "31db402d37caaf085204e622271068c9a46471b9973270bba4605a259be6c428"
@@ -82254,24 +82254,24 @@
       "name": "NextTools",
       "shortDescription": "Privacidad 100 % local, visor PDF, claves, escáner QR y diagnóstico Android.",
       "longDescription": "NextTools es una caja de herramientas todo en uno para Android pensada para cuidar tu privacidad, diagnosticar tu teléfono y resolver tareas diarias sin anuncios, sin cuentas y funcionando 100 % sin Internet por defecto.\n\n¿Qué incluye NextTools?\n\n• Mi Equipo y Salud: estado real de batería, temperatura, memoria, procesador, pruebas rápidas de pantalla/audio/táctil y ficha completa de hardware (pantalla, cámaras, códecs, GPU y almacenamiento).\n• Escudo de Privacidad APK: revisa qué permisos y rastreadores tienen tus aplicaciones instaladas sin subir archivos a ningún servidor.\n• Limpieza y Modo Juegos: calcula el espacio y caché real por aplicación, detecta archivos duplicados en carpetas que tú elijas y reduce distracciones mientras juegas.\n• Claves y Mensajes Privados: crea contraseñas seguras, frases fáciles o PIN con auto-borrado del portapapeles en 45 segundos, y protege o abre mensajes con doble candado y segunda llave opcional.\n• Privacidad de Fotos (EXIF) y Caja PDF Local: elimina ubicación GPS, modelo de cámara, fecha y metadatos ocultos antes de compartir tus fotos o documentos PDF, con visor integrado sin publicidad.\n• Escáner y Generador QR/Barras: lectura rápida sin conexión con alertas ante enlaces sospechosos y generación de códigos QR nítidos en tu teléfono.\n• Sensores y GPS: brújula, nivel de burbuja, sonómetro en RAM (sin grabar voz), detector de metales, luxómetro, barómetro y linterna LED con modo SOS.\n• Internet y Cortafuegos Local: revisa canales Wi-Fi saturados, calidad de señal móvil, dispositivos cercanos en tu red local / Bluetooth BLE y bloquea Internet por aplicación mediante VPN 100 % local (sin servidores externos).\n\nPrivacidad por diseño:\n- Sin anuncios, sin analíticas y sin cuentas obligatorias.\n- Tu historial se guarda únicamente en tu dispositivo.\n- Al exportar o compartir reportes se ocultan por defecto GPS, Wi-Fi, IP y MAC.\n- Opcionalmente soporta Shizuku (Nivel 2) para acciones avanzadas sin Root y edición Power Root (Nivel 3) compilada aparte.\n\nSoftware libre bajo licencia GNU GPL v3.0.",
-      "changelog": "## NextTools v3.1.3 (Compilación 43 · Edición Completa con Root Opcional por Defecto)\n\n### Novedades y mejoras principales\n- **Edición completa con soporte Root opcional habilitado por defecto (\u001bnablePowerRoot):**\n  - El APK oficial de GitHub ya incluye el motor Root opcional (RootPowerBackend + PowerRootGuard), manteniendo la edición Estándar aislada para Play Store / F-Droid (-PplayStoreStrict=true o -PenablePowerRoot=false).\n- **Claridad de interfaz y privilegios:**\n  - Mejoras de redacción en PrivilegeStatusIndicator, HardwarePrivilegeCards, HardwareRootControlCard, WhatsNewChangelogCatalog y WhatsNewHistoricalEntries.\n  - Nueva guía de usuario: [docs/GUIA_HERRAMIENTAS_PERMISOS_Y_ROOT.md](https://github.com/sthanfv/NextTools/blob/main/docs/GUIA_HERRAMIENTAS_PERMISOS_Y_ROOT.md).\n- **Validación en PC:** \u000berifyQuickLocal (",
+      "changelog": "## NextTools v3.1.4 (Compilación 44 · Pruebas Reales Android + Correcciones de Estabilidad)\n\n### Novedades y correcciones reales\n- **Respaldo automático en decodificación de imágenes (QrImageDecodeSupport):** si ImageDecoder falla en API 28+ con alguna foto o proveedor OEM, cambia automáticamente a BitmapFactory con submuestreo seguro.\n- **Blindaje ante errores nativos de PDF (PdfPageViewerSession):** captura Throwable al abrir PdfRenderer devolviendo un diagnóstico claro sin cerrar la aplicación.\n- **Estandarización real de pruebas Android (Robolectric + Compose UI Test + Coroutines Test):**\n  - RealDatabaseAndPrefsIntegrationTest: SQLite WAL real, paginación, redacción CSV/JSON, AlertPreferencesRepository y BatteryHistoryRepository.\n  - RealSafAndStorageChaosTest: proveedor SAF simulado con falsos éxitos OEM (STILL_PRESENT), permisos revocados y rollback de",
       "package": "com.nexttools.app",
       "repository": "sthanfv/NextTools",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v3.1.3",
-      "version": "3.1.3",
-      "versionName": "3.1.3",
-      "publishedAt": "2026-12-22T17:00:25Z",
-      "versionCode": "43",
-      "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v3.1.3",
+      "releaseTag": "v3.1.4",
+      "version": "3.1.4",
+      "versionName": "3.1.4",
+      "publishedAt": "2026-12-23T00:34:34Z",
+      "versionCode": "44",
+      "releaseUrl": "https://github.com/sthanfv/NextTools/releases/tag/v3.1.4",
       "embeddedIcon": "data:image/webp;base64,UklGRjAEAABXRUJQVlA4ICQEAACwFgCdASqAAIAAPj0cikOiIaEWTMwcIAPEsYN8cwPwIeTzPqPw5eh/I3qiT0+AB7Pf8/u6twxvTnoAdMF+0GCAewjfJ/Gax1IJPpiZysqLrq/sAJDq2g23LHWILItfQ55oPcRTKjD14pdCkjvTnygVmqsvnOzavStG8kdyIQkX5G6uoVI4apV1cmLYjzs2qwEMrtYCyDhSAx+KNEco2JtpcOE6mJeKqbBERFbjgfpRPK0O8x5MaL9eYLbhh8MwAP76XchBT522jNnY/5SrfTfsDi25AKHKqW9WA9cV4hmWIQm1zqWfACziRdLziczd8UuB6tNIgud2L5U0taaM6oScUWPZUmbd8XJnECjptDCL8TCQOxoC6b4caGJGD1aC5OWIuCmniix7V/h8MT/bxn4NXfeBhrxh5j/8Rn+FPaofUlc+EaDe22BlSaWVUOtZL9pHJf/v+paJYsLOs0uRPv6sZA0zraxyuOJUxRsWukaqaaqIfGtoGWw2Gt3SWJ1Z16aEV/hOysDt0K79xtWk8uvi7BvcjR+WLq8KXdev/2CfDKb//yNG/f/5r2/+f/+2Ex7AVcZbKiaiP0bcGp7JA86tCodDz3AJvnHDe8tMp9m5s0cbS6ZrK3wtsA9Ny9tD4N091XAQHTbCf5GM9Pv/8yg/u5v+YAR//Xv0dfS5fPpNDs37m78xn/ByZ/AFZ1VM9bO1nrMcwU6a9P24TNZYw9G0T5mcvL96sd8ncQGohvlNbFviD2sM8+o+/u16yxws9N1fiTyXXkwlOMGesVpLI77Ftmr7ph+Gb2s/75Mvpc3Lh/yr/6HJimd6n+/nt/+3/P/S6vxzvsjnOCdOnuNqyd3O5Xr+m3+8icvf/jEY4e7XynP7R/uPN2hmsQTJC360H2G3K/slr7wF6eD4JG3lJDdzP474Px0LUcazV/z7qMmGFYnKnkAYt4Bl71n96AICJB9Kj96Jvtd72YHUbawzssY8in4rnJzMuOs0no8wMl/sHo0kEaNxBAaYK1W1x2az6mG72bWOwEiwQelD0tTelZK8VrFzs86CPizf0abPThxarMusVz/WGvo9lks6oveV1RytWX4O3AcVU/ZxX31G9yz8tJNE8f14VkJAxwAhU8Kz0RQCLlF7Y51kh6kJQfR+WFQ6kYiBioUDDypioTc3g4dDid9SJfvTyXONaiiExediTXWayrBpbpBabaw2e4oTBeOf3XEf+D5oWf9zkeC1+owRJZ+0q4lgSuF5aCdemmtoaiuZeHKbL/jrGUDFF+v67bD7DbKkB+l0Jf4BaLdZzhlUc0y81P6ieZnC7SDTr+hOsT6oqxk1RZc1SWz/JJrQT0woQk+2Htlm/3ItM8JhOO8bpuUF69lqQB4lqA1HeltqV0LFtoC4IzXlHcCfu1EqR75+OAAA",
       "githubStars": 0,
       "apk": {
         "name": "NextTools-R8-instalable.apk",
-        "size": 3137251,
-        "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.3/NextTools-R8-instalable.apk",
+        "size": 3137247,
+        "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.4/NextTools-R8-instalable.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -82353,7 +82353,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 1,
+        "downloadCount": 0,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "b5bac7d7b77286369eb4c7132bbb233f214269f1a9e9a2e6d6b85e7e9d9dbb55"
@@ -82361,11 +82361,11 @@
       },
       "variants": [
         {
-          "name": "NextTools-v3.1.3-R8-instalable.apk",
-          "size": 3137251,
-          "versionCode": "43",
-          "versionName": "3.1.3",
-          "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.3/NextTools-v3.1.3-R8-instalable.apk",
+          "name": "NextTools-v3.1.4-R8-instalable.apk",
+          "size": 3137247,
+          "versionCode": "44",
+          "versionName": "3.1.4",
+          "download": "https://github.com/sthanfv/NextTools/releases/download/v3.1.4/NextTools-v3.1.4-R8-instalable.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -82455,14 +82455,14 @@
         }
       ],
       "screenshots": [
-        "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/1.jpg",
-        "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/2.jpg",
-        "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/3.jpg",
-        "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/4.jpg",
-        "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/5.jpg",
-        "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/6.jpg",
-        "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/7.jpg",
-        "https://raw.githubusercontent.com/sthanfv/NextTools/583cd4c3808ec1d5f0d1f2e3c2a10fac8cc7ec41/fastlane/metadata/android/es-ES/images/phoneScreenshots/8.jpg"
+        "https://raw.githubusercontent.com/sthanfv/NextTools/95b7ade70efaa7520b6c52e3d63b9fb91fdd12e6/fastlane/metadata/android/es-ES/images/phoneScreenshots/1.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/95b7ade70efaa7520b6c52e3d63b9fb91fdd12e6/fastlane/metadata/android/es-ES/images/phoneScreenshots/2.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/95b7ade70efaa7520b6c52e3d63b9fb91fdd12e6/fastlane/metadata/android/es-ES/images/phoneScreenshots/3.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/95b7ade70efaa7520b6c52e3d63b9fb91fdd12e6/fastlane/metadata/android/es-ES/images/phoneScreenshots/4.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/95b7ade70efaa7520b6c52e3d63b9fb91fdd12e6/fastlane/metadata/android/es-ES/images/phoneScreenshots/5.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/95b7ade70efaa7520b6c52e3d63b9fb91fdd12e6/fastlane/metadata/android/es-ES/images/phoneScreenshots/6.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/95b7ade70efaa7520b6c52e3d63b9fb91fdd12e6/fastlane/metadata/android/es-ES/images/phoneScreenshots/7.jpg",
+        "https://raw.githubusercontent.com/sthanfv/NextTools/95b7ade70efaa7520b6c52e3d63b9fb91fdd12e6/fastlane/metadata/android/es-ES/images/phoneScreenshots/8.jpg"
       ]
     },
     {
