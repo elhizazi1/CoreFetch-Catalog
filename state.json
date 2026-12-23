@@ -493122,7 +493122,7 @@
           "name": "pocket-bolts",
           "shortDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.",
           "longDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.\n\nPocket Bolts sets up RetroArch and the standalone emulators on AYANEO and Konkr Android handhelds,\n\nand you drive the whole thing with the built-in controller. It installs the emulators from their\n\nofficial sources, creates the folders, picks a core for every system, tunes the settings for your\n\nchip, maps your controller once for every system and signs you in to RetroAchievements. It never\n\nincludes games, BIOS files or any copyrighted material.\n\nFree homebrew games in RetroArch on a Pocket S, with the filters Pocket Bolts sets for it.\n\nThe screenshots of CC BY-SA games are shared under CC BY-SA 4.0. Pocket Bolts does not include or\n\nRecognized models get picks made for each. Any other Android handheld works too: Pocket Bolts picks by\n\nthe chip's power. Treat untested devices as unverified and please tell us how it goes\n\n([Report a problem](#report-a-problem)).\n\nroot (AYANEO's built-in helper, Magisk or KernelSU), AYANEO's own system service, or",
-          "changelog": "**New systems (DOS and ScummVM), two optional emulators (Joey64 for Nintendo 64, Azahar RF for Nintendo 3DS) and an easier D-pad focus.**\n\n### New\n- **DOS and ScummVM**: two new systems that play with the controller or a mouse. DOSBox Pure is set to take both. Each system's page says how its games must look: a .zip (or .dosz) per DOS game, a folder with a .scummvm file per ScummVM game; the Organizer moves them into `ROMs/dos` and `ROMs/scummvm`. If you set up before, **Apply new picks** on Setup adds DOS.\n- **ScummVM starts off**: with its engine data it is about a 120 MB download. Turn it on in Systems and cores and the setup installs its core and that data.\n- **Joey64** (optional, Nintendo 64): install it from its GitHub releases beside RetroArch, which stays the Nintendo 64 pick. **Set it up for me** picks its folders, and Pocket Bolts hides its touch controls and its new-controller question without root. ES-DE gets a \"Joey64 (Standalone)\" choice.\n- **Azahar RF** (optional, Nintendo 3DS, Adreno GPUs only): a faster Azahar build, installed beside official Azahar, which stays the 3DS pick. It gets its own `AzaharRF` folder, so it never shares settings or saves with Azahar. Vulkan on every power level. ES-DE gets an \"Azahar RF (Standalone)\" choice.\n- **Checked downloads**: emulators from GitHub are checked against the SHA-256 their release publishes.\n\n### Fixed\n- **D-pad focus**: the glow no longer runs into the next button or chip, a focused chip no longer looks selected, and moving to a card's buttons keeps its title on screen.\n- **Turned-off systems** in Systems and cores keep a full focus glow, and the Set up switch stays on screen when you turn one off.\n- **Small screens**: the D-pad reaches the steps and the recommended settings under an emulator's buttons.\n- **Cores for systems you turned off** are no longer installed when ES-DE was set to open them.\n- **GitHub busy**: when GitHub's limit for your network is used up, installs and update checks say until when, instead of \"That didn't work.\"\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Known issues\n- Joey64 and Azahar RF are young projects that publish often; Pocket Bolts installs their latest stable build.\n- Azahar RF is not offered on Mali GPUs (its builds target Adreno).\n\n### Install\n- From 0.9.0 to 0.9.4: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.5.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `cf184e76064bf7f9e2145b4006224becf76b3609f02124216c3ab3d1072f67b8`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
+          "changelog": "**Your hotkeys work in PPSSPP and Azahar too, reporting a problem is one press away, and Controls and Organize ROMs got fixes.**\n\n### New\n- **Same hotkeys in PPSSPP and Azahar** (Azahar RF too): quit, save state and load state use the buttons you chose in Controls. Press Apply on the emulator's recommended settings to get them.\n- **Report on GitHub**: opens an issue with your model, the app version and the device report already filled in. Issues are public; the report never holds your sign-in, and your file and folder names are hidden. It is in About, and on the first start on a device Pocket Bolts does not know.\n- **AYANEO Pocket Micro** (the original) is recognized and gets its own picks. Not tested on a unit yet: reports are welcome.\n- **Pocket Hardware**: Pocket Bolts is part of a family of free and open-source apps with Pocket Nuts and Pocket Hinge. About links to both.\n\n### Fixed\n- **Controls** shows the hotkey button and the confirm button you saved. It used to show Select and bottom confirms, and mapping the pad again and saving put those back over your choice.\n- **Organize ROMs** keeps the result on screen after a move, copy or undo. If files fail, it warns and names up to three of them.\n- **Guided setups** no longer risk turning off another app's accessibility service, such as the one behind the AYANEO button.\n- **Restore my config** works when RetroArch's config file was deleted.\n- **Questions before a delete or a restore** show their whole text.\n- **Updating from inside the app**: with system access, one press installs the update and Pocket Bolts opens again by itself. Without it, the screen says to open it again.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Known issues\n- Updating from 0.9.5 or older on Android 11 with system access: the first press of Update may close Pocket Bolts without installing. Open it and press Update again. Fixed from this version on.\n- Updating from 0.9.5 or older may not reopen the app by itself: that part is new in this version.\n- Dolphin for Android has no hotkeys for save, load and quit, so it keeps its own menu.\n\n### Install\n- From 0.9.0 to 0.9.5: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.6.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `e750a36d593c8fc4e192ddbd3ba92c054c789c11e22ca7fb031d9112c2546f3e`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-bolts/3ca4e2511c82175dbd3669173844e68a46609d07/docs/icon-512.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -493154,18 +493154,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRqYEAABXRUJQVlA4IJoEAADwHgCdASqAAIAAPj0ai0MiIaEYuv08IAPEsQBo2mso899/IfiVe4HTJ01+QPyA9gDpAP0g/t38A3gH6AejN+gHuA9AD/Mf3TrSfRP8tf2Q/uA9kD///v/sNnjL+xdovMCsHfGHhP11fyA4JnG+53xAaSmdK/qP1x86H0H7AX60+iT7APQlTt9ThJnMmt+cHs/Qg9VHHGSRpdvZ5+hlaI01fSzoMNUWteV7q6dbgwil5LU+hBjT1tTh3eVjUiN+OLobSSGHl/IZMbNqLo8xS2fy01GM7tQGU1HXJwBoStoO6Cyu+uhtJfQnfTQrPkc3e//hj/gVGYet/urDU/h+XSIAAP7+P0UCtnCPuKNJUkTVNZ2zmIUwZe5HtCfVo1QFXWrVtbLa3WaQP/aIAry/ta70ljZCBGyvdnqb8m+JJUXRvXhsvRaGcMUXcsdFOS62Y9HFdBBHm4TDcNduKBrJ9vmf9o17cOMcVebKkm/32WQwGbs9jTCoZBZdftWmKmKV2S9ROySJh+hO/5VqqXSz0legLbxic3BoZaA4mF5nW89wZWOIveYQNq2ZXdiGSsDmx6HHAx+w2Oe3+uzmqvslYfFkeWdGHFiM14OC3xP7J1f9wrjxHNPXBJY7zY6LP97QQXJGYpbevO1a2DOwCg2yIzsOiofxs7hXM9TJEd2XJjlZ55aSRxDWzN4kLTXU0uBvSAd7IopYo/ihTr5zpkdf/eyGAarsJG1UTd9xbA2tLQ+gDi+Mcfd9qGmC8j/tdU32LqEpcunz4SUhrlmUNPGzPY10BvrJMeZ/Tf/jvX/m3coexkZG5XDIzgdY2uafQr6gYdBf/1Id/6XTr/NBghBdBbcdQEMu5vdQVaejCUHAXOAocNclN8UVIQwYAIxgJYwWF6+APRi2ZM9Phaf/+r08dLdgCYvjE0VJquKquTfXtqDv1BKSAzhX7jovHKnYg06712lZwHgyeejyuumqvuhK5X+YGvVC0NuPcHoeLH3piUCn//1TPYq1RnjquKkyYTipMmA4pUeOU5sLL6faB2j4rmQGVRCJO44GDWeg9dsM8TKJ2fHSwsTAG7n3lH8Ni6QmoCnWT4AveKQKnO0dKu2kap06UvFkJATpUbYSD2VrF6NXOMDYAIhApSSpC3Sql+WcqDqCXQlkMyLZGTV+l1hJkU91t9iFT30QWPAkCpCj8ar5C/8b8AZKVaqYNtsMawWbmOr8nNVMrQPW0o9L5G37CcJxKOIVXLJOweVLspKhd6Vui2aHRscZ0lRF8J43Lhq3vt9/KKd5XmGf6Lrbv/RqKiuDZXpoWkSbwT86arp/g6Pd80RCCbmzwzyIzjzgqycaaHu634f0Lc45N7x/je2KpPBwh5TVXA56Jl8v2KR2j71FDC9j5Vd0bYt1rAmEcV0xLEEp1dWERjH8PJYt3gFqPVpZe3mNWAdAE5eLAAD/MUKaV9lLmKaHP7kp8yLErnakMvAN9KMAMQTah35NZdw1xPQAaWUcqGZXONSTi8tzR9uTim4V+Z9DxkAlHR5j/4I0vC4bf+LE6Hn4XEMAHfFfANfnO563onwdcAAAAA==",
-          "releaseTag": "v0.9.5",
-          "version": "0.9.5",
-          "versionName": "0.9.5",
-          "versionCode": "6",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.5",
-          "publishedAt": "2026-12-20T15:27:07Z",
+          "releaseTag": "v0.9.6",
+          "version": "0.9.6",
+          "versionName": "0.9.6",
+          "versionCode": "7",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.6",
+          "publishedAt": "2026-12-23T01:57:05Z",
           "apk": {
-            "name": "PocketBolts-0.9.5.apk",
-            "id": 911270809,
-            "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.5/PocketBolts-0.9.5.apk",
-            "size": 5780222,
-            "sha256": "cf184e76064bf7f9e2145b4006224becf76b3609f02124216c3ab3d1072f67b8",
+            "name": "PocketBolts-0.9.6.apk",
+            "id": 925140228,
+            "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.6/PocketBolts-0.9.6.apk",
+            "size": 5803686,
+            "sha256": "e750a36d593c8fc4e192ddbd3ba92c054c789c11e22ca7fb031d9112c2546f3e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd"
@@ -493195,7 +493195,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 0
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -587374,6 +587374,95 @@
       "results": {
         "updated": 2,
         "unchanged": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2486,
+      "totalApps": 875,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 494,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 708,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 839,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 642,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T02:31:33.291504+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
