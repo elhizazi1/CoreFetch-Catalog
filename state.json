@@ -308340,7 +308340,7 @@
           "name": "CallCtrl",
           "shortDescription": "CallCtrl is a full phone app: a keypad with contact search, your call history, your contacts with a number, and the call screen for incoming and ongoing calls. Calls themselves sti",
           "longDescription": "CallCtrl is a full phone app: a keypad with contact search, your call history, your contacts with a number, and the call screen for incoming and ongoing calls. Calls themselves still go through your phone's own telephony, so your SIM, carrier features and emergency calls work exactly as before. It never goes online.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [latest release](https://github.com/VoidedKN0X/CallCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `CallCtrl-v0.1.1.apk`). The \"Source code\" zip and tar.gz files are not the app; you don't need them.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/CallCtrl` in Obtainium by hand.\n\nSettings and About are behind your profile picture at the top right of every tab. Call screening is in **Settings > Phone app > Call screening**, call recording in **Settings > Phone app > Call recording**.\n\nAndroid doesn't let normal apps record calls. CallCtrl records them through [Shizuku](https://shizuku.rikka.app/), a free, open-source app that lets apps use system features without root. Without Shizuku, CallCtrl doesn't record at all: it explains how to start Shizuku, and never falls back to the microphone.\n\n1. Install Shizuku and start it (with **Wireless debugging** on the phone itself, or with adb from a computer). Start it again after each restart of the phone. With recording set to start on its own (every call, numbers not in your contacts, or the contacts you picked), CallCtrl reminds you with a notification after a restart or an update when Shizuku isn't running, instead of only when a call should already be recording.\n\n2. In CallCtrl, open **Settings > Phone app > Call recording**. The Shizuku card shows what's missing; tap **Allow** and confirm in Shizuku's dialog.\n\n3. Choose **Record calls**: Off (the default), Ask each call, Always, Only numbers not in your contacts, or Only selected contacts. The first time, CallCtrl shows a short note about the law.\n\nHow it works: while a call is recorded (or about to be), Shizuku starts a small part of CallCtrl in its own process with the rights of Android's debugging shell, which may capture call audio. That part can only capture call audio and hand it to CallCtrl through a pipe: it has no other commands, never records the microphone, and ends when the recording does. CallCtrl encodes and saves the file itself.",
-          "changelog": "## What's new\n\nChecked before this release was published: on a Samsung Galaxy S9 without a screen lock, with a made-up recording: both questions, Cancel, the largest text, erasing everything and starting again. The link with a phone's screen lock only has automatic tests; it was not tried on a phone. Erasing during a call was not tried either.\n\n### Fixed\n- **\"Forgot PIN?\" can no longer be passed with a screen lock somebody else just set.** Whoever held a phone without a screen lock could set one and then use it to turn the app lock off, with your call recordings and notes still there. The app lock is now linked to the screen lock the phone has while you enter the app PIN. Removing that screen lock breaks the link; changing it doesn't.\n- **Without such a link, the app lock can only go together with everything it protects.** CallCtrl first says exactly what is erased and what stays, asks twice, and then lets Android clear its storage, so nothing can stay behind halfway. Nothing is ever erased by itself.\n\nAlready using the app lock? The link is made the next time you unlock with your PIN. Resetting asks for the phone's PIN, pattern or password; a fingerprint isn't enough.\n\n**Full diff:** https://github.com/VoidedKN0X/CallCtrl/compare/v0.15.0...v0.15.1\n\nSHA-256: `8b2a4c0bcaca5eb3aabc6d0a212c6c153ed154a5b9a36762d2e9c8770e0af3ea`  CallCtrl-v0.15.1.apk",
+          "changelog": "## What's new\n\nChecked before this release was published, with test builds on a Samsung Galaxy S9: updating from 0.15.1 with the app lock on works, and the button was looked at in French and German at the largest text size, before and after. No calls were made.\n\n### Fixed\n- **Large text: long button texts are no longer cut off.** At the largest text size the French \"Définir comme appli Téléphone\" lost its end; buttons now use a second line when they need one.\n\n**Full diff:** https://github.com/VoidedKN0X/CallCtrl/compare/v0.15.1...v0.15.2\n\nSHA-256: `136f738714aadc0d586b11289143aa6c04c7868bbd6a7ba9e313fe0875d0a561`  CallCtrl-v0.15.2.apk",
           "icon": "https://raw.githubusercontent.com/VoidedKN0X/CallCtrl/7b8cf7352078062d3170f4810ac3fc1b7d9d09c1/app/src/main/res/mipmap-hdpi/ic_launcher_object.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -308373,18 +308373,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjwDAABXRUJQVlA4IDADAAAQFgCdASqAAIAAPj0cjkUiIaERCgSIIAPEsrdv8gEcA5v+iFgBqzfcfkz6GvbPvNhzH5n7Zu014kf+H6gHmA/V7qU+gB/XP5z1jHoAfsr6XXsm/ud6OMLVmgQgHKT5tn2kRBlLPzmYdCT9yu/ktdwPkqANj+LmcoPhFMPoC8UiDAfmhVbutPrd2auKJgjPjGklNP42wkn0GwCI9OM4wZnoKznqhMzJnK52rA+bzualq8N3jn+En9wY6AD+8BHYHCP9DOsDJ/+8+flz8uajqOGSSVlkrLJ1NkRlagAz/l4XaCZdpvBRTmRXIBKJVFBMhagxrua6yJyZCZEbeoB07bo5zrJAQJiqIQkWVun/5/lRa+Tcf0a/Mgs1ykIjouy5Rf80t/9wmy1wFP74bXciAAlXB1khsI1opnGBB3GHt+fEDm5VwQ7TPuoSczmxJ+AVWgSredDT8lxjXMctDdEXGec4sIaMLfyukhq0rXmm8iN7Pv21ZLOL6Yq41o492JXVFTjS6gIZSF5mdNMHgCsHnaDYatwRelFuoLFC+8+X3Mz8ca2ljyeHRt+086LjsO0HFCGygeYHNDwTMcUfeD6r3trGV4Ab6yeMFNWh9xiyKaWP/5R3CP+DYvI7HItpp0/PwUKuyvQ7R8A1lf4ET8qMZAnNA/03mHk1dbfy1IHvWHsvNQh6mNzAAdUpAY4LOeh2MBcA5QFWNP9jNu8JiWd0+X0/IpJ7D3IpJ3PRoztH0lv+oQgyQtej5lif+g2od7B0KBfvyQ5p361ke1eCyf8aF6rnz6nANLDJXMGf2O7OrdAoFFBOPDDx5P592SStKeN7Rfh04D8mUbnH7MkN47StiZv/0Nj+i2WrsPXbbe7wptaS86e+HPYLO/U3pGtTjip4cyPu0aXI0r4LlNuPxCovj9zIaHa0ORBtdfuANaOWUJ8MhGTDzA01f4XXeBticEe1/ZsRUcE1Bm87Zw1m+iFDY+2SwG8sJHaJTq7/4s5mOcmsir85lfDhL2UObDd0x6bbT0mGnxrUEczAsZ1u4MuDn9lngNZHvX61zsjMASIFRW52cyMvuyAjbS+NmbmzKv0AAAA=",
-          "releaseTag": "v0.15.1",
-          "version": "0.15.1",
-          "versionName": "0.15.1",
-          "versionCode": "29",
-          "releaseUrl": "https://github.com/VoidedKN0X/CallCtrl/releases/tag/v0.15.1",
-          "publishedAt": "2026-12-23T02:42:29Z",
+          "releaseTag": "v0.15.2",
+          "version": "0.15.2",
+          "versionName": "0.15.2",
+          "versionCode": "30",
+          "releaseUrl": "https://github.com/VoidedKN0X/CallCtrl/releases/tag/v0.15.2",
+          "publishedAt": "2026-12-23T17:45:35Z",
           "apk": {
-            "name": "CallCtrl-v0.15.1.apk",
-            "id": 925323758,
-            "download": "https://github.com/VoidedKN0X/CallCtrl/releases/download/v0.15.1/CallCtrl-v0.15.1.apk",
+            "name": "CallCtrl-v0.15.2.apk",
+            "id": 929504065,
+            "download": "https://github.com/VoidedKN0X/CallCtrl/releases/download/v0.15.2/CallCtrl-v0.15.2.apk",
             "size": 3630673,
-            "sha256": "8b2a4c0bcaca5eb3aabc6d0a212c6c153ed154a5b9a36762d2e9c8770e0af3ea",
+            "sha256": "136f738714aadc0d586b11289143aa6c04c7868bbd6a7ba9e313fe0875d0a561",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "8098044555fd7f3811bb9de739acac33778d22b2dab3c35d9d5e8cb968c51c13"
@@ -593768,6 +593768,95 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2492,
+      "totalApps": 881,
+      "sourceTypes": {
+        "open_source": 338,
+        "source_available": 499,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 711,
+        "optional": 166,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 844,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 648,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T18:46:30.210898+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
