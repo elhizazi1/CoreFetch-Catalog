@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T21:16:28.654748+00:00",
+  "generatedAt": "2026-12-23T21:46:32.293358+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -84905,25 +84905,25 @@
     {
       "name": "Glaciar",
       "shortDescription": "Limpiador y optimizador para Android pensado para el **Xiaomi 17 Ultra** (HyperOS, Android 17). Sin anuncios, sin",
-      "longDescription": "Limpiador y optimizador para Android pensado para el **Xiaomi 17 Ultra** (HyperOS, Android 17). Sin anuncios, sin\n\ncuentas, sin telemetría y sin cifras inventadas: cada número que enseña lo ha medido antes y después.\n\nEl fondo es hielo líquido y su color sigue la temperatura real de la batería: azul si está fresco, turquesa si es\n\nnormal y resplandor alpino si se calienta.\n\n1. Descarga la APK de la [última versión](https://github.com/Julenn06/Glaciar/releases/latest) e instálala.\n\n2. Instala e inicia [Shizuku](https://shizuku.rikka.app/), que presta permisos de ADB sin root.\n\n3. Abre Glaciar y sigue las tarjetas de permisos.\n\nRequiere Android 13 o posterior. Las funciones propias de HyperOS solo aparecen si el móvil las tiene.\n\n./gradlew :core:domain:test :app:lintDebug :app:assembleDebug\n\nHace falta JDK 21 y el SDK de Android 37. Más detalles en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) y\n\nGoogle Sans Flex (SIL OFL 1.1, texto en `licencias/`), Shizuku API (MIT), Backdrop y Shapes de Kyant, OkHttp,\n\nAndroidX y Kotlin (Apache 2.0).",
-      "changelog": "- Prueba de esfuerzo: pone el procesador al máximo 3 minutos y mide cuánto rendimiento conserva al calentarse. Para sola si la batería llega a 45 °C.\n- Juegos: baja la resolución y limita los fotogramas de cada juego para que caliente menos. Se puede volver a como venía de fábrica.\n- DNS: si un cambio se queda a medias, Glaciar avisa. Si mientras tanto lo arreglas a mano, respeta lo que hayas puesto.\n- Compatibilidad: comprueba también si tu móvil admite perfiles por juego.\n\n**Probado en** un emulador con Android 17. La prueba de esfuerzo no se ha hecho aún con calor real: las paradas de seguridad se han comprobado simulándolo.\n\nHuella SHA-256 del certificado de firma: `83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773`",
+      "longDescription": "Limpiador y optimizador para Android pensado para el **Xiaomi 17 Ultra** (HyperOS, Android 17). Sin anuncios, sin\n\ncuentas, sin telemetría y sin cifras inventadas: cada número que enseña lo ha medido antes y después.\n\nEl fondo es hielo líquido y su color sigue la temperatura real de la batería: azul si está fresco, turquesa si es\n\nnormal y resplandor alpino si se calienta.\n\nverse, y se reactivan cuando quieras.\n\n1. Descarga la APK de la [última versión](https://github.com/Julenn06/Glaciar/releases/latest) e instálala.\n\n2. Instala e inicia [Shizuku](https://shizuku.rikka.app/), que presta permisos de ADB sin root.\n\n3. Abre Glaciar y sigue las tarjetas de permisos.\n\nRequiere Android 13 o posterior. Las funciones propias de HyperOS solo aparecen si el móvil las tiene.\n\n./gradlew :core:domain:test :app:lintDebug :app:assembleDebug\n\nHace falta JDK 21 y el SDK de Android 37. Más detalles en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) y\n\nGoogle Sans Flex (SIL OFL 1.1, texto en `licencias/`), Shizuku API (MIT), Backdrop y Shapes de Kyant, OkHttp,",
+      "changelog": "- **Arreglo importante en el modo frío:** si Shizuku se cerraba con el modo frío puesto, la pantalla podía quedarse a 60 Hz. Ahora Glaciar devuelve los valores originales pase lo que pase con la app o con Shizuku.\n- **Arreglo en Fotos repetidas:** si borrabas por tu cuenta la foto que se iba a conservar, las demás del grupo seguían marcadas y podían ir todas a la papelera. Ahora se desmarcan y te avisa.\n- **Apps, rehecha:** todas tus apps con buscador y orden por tamaño, uso, caché, fecha o nombre. Marca varias para desinstalarlas, archivarlas o desactivarlas a la vez.\n- **Archivar apps:** libera el espacio de una app sin perder sus datos y recupérala cuando quieras desde Quitadas. Solo si la tienda que la instaló lo permite.\n- **Ficha de cada app:** versión, fechas y quién la instaló. Puedes guardar su APK en Descargas y compilarla para que abra antes.\n- **Apps de fábrica:** la lista incluye ahora las de Google que no necesita el sistema. Android 17 ya no deja quitarlas sin root, así que Glaciar las desactiva y las reactiva.\n- **Mapa de archivos:** buscador de archivos en todo el móvil.\n- **Limpieza:** mantén pulsado un archivo para abrirlo antes de borrarlo, y confirma viendo los nombres y tamaños.\n- **Herramientas** agrupadas por tema en Inicio, con transiciones nuevas y barra de selección siempre a mano.\n- **Resultados más honestos:** si algo no se puede leer, no se borra o no se compila, lo dice en vez de enseñar un cero o darlo por hecho.\n- **Accesibilidad:** la letra muy grande ya no parte palabras y TalkBack nombra cada casilla.\n\n**Probado en** un emulador con Android 17.\n\nHuella SHA-256 del certificado de firma: `83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773`",
       "package": "com.julen.glaciar",
       "repository": "Julenn06/Glaciar",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.5.0",
-      "version": "0.5.0",
-      "versionName": "0.5.0",
-      "publishedAt": "2026-12-23T18:32:36Z",
-      "versionCode": "6",
-      "releaseUrl": "https://github.com/Julenn06/Glaciar/releases/tag/v0.5.0",
+      "releaseTag": "v0.6.0",
+      "version": "0.6.0",
+      "versionName": "0.6.0",
+      "publishedAt": "2026-12-23T20:56:34Z",
+      "versionCode": "7",
+      "releaseUrl": "https://github.com/Julenn06/Glaciar/releases/tag/v0.6.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
-        "name": "Glaciar-0.5.0.apk",
-        "size": 4382270,
-        "download": "https://github.com/Julenn06/Glaciar/releases/download/v0.5.0/Glaciar-0.5.0.apk",
+        "name": "Glaciar-0.6.0.apk",
+        "size": 4820252,
+        "download": "https://github.com/Julenn06/Glaciar/releases/download/v0.6.0/Glaciar-0.6.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -84970,7 +84970,7 @@
         ],
         "minSdkVersion": 33,
         "targetSdkVersion": 37,
-        "downloadCount": 3,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773"
