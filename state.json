@@ -161013,7 +161013,7 @@
           "name": "OpenManager",
           "shortDescription": "Dual-panel file manager with APK, DEX/Smali, hex and archive tools",
           "longDescription": "<b>OpenManager</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.\n\n<b>Files</b>\n• Two panels side by side: copy, move and compare between them\n• Archives: browse, extract and create ZIP, 7z, RAR, TAR and more; edit inside a ZIP or APK like a folder (cut, copy, paste, delete, rename, create)\n• FTP, SFTP, SMB and WebDAV, bookmarks, recycle bin, search, checksums\n• Encrypted vault (.om4) for private files\n• Icon packs (Classic, 3D, Paper, Material, Duotone and more) and Material You themes\n\n<b>APK and reverse engineering</b>\n• APK info, install, extract, sign (v1–v3) and AntiSplit (APKS/XAPK/APKM to APK)\n• DEX/Smali editor, Java decompiler (JADX), Apktool round trip\n• ARSC and AXML editors, hex editor with data inspector, ELF viewer, SQLite browser\n\n<b>Tools</b>\n• Code editor with syntax highlighting for dozens of languages\n• Terminal with root or Shizuku, and a script auditor that warns before a script touches the system\n• App manager and debloater, running processes, RAM and CPU monitor\n• Image, video (including AV1), audio and PDF viewers\n\n<b>Privacy</b>\nNo ads, no trackers, no Google services. The app only goes online for the servers you add.\n\nSource code (GPL-3.0): https://github.com/uamo11/OpenManager",
-          "changelog": "# OpenManager v3.6.21: Tienda de plugins renovada (iconos, categorías, ajustes y vista de detalle), Python Runner v1.1.0 y pulido de `.omtheme`\n\n### 🛍️ Tienda de plugins y temas renovada\n- **Cuadrado de icono** (`52–54 dp`) en cada tarjeta de **Tienda** e **Instalados** (icono local o remoto con caché acotada `OmMediaCache` por HTTPS con protección SSRF).\n- **Chips de categoría** en la Tienda (`Todos`, `Plugins`, `Themes` y categorías dinámicas como `Scripting`, `Editor`).\n- **Botón de ajustes (⚙)** junto a Instalar/Reinstalar/Interruptor para plugins que declaren `settings` (`string`, `bool`, `select`, `int`), guardados en `index.json` y sustituidos de forma segura con comillas POSIX `{setting.<clave>}`.\n- **Vista de detalle al tocar el nombre o icono:** metadatos, permisos, SHA-256 y galería de **capturas de pantalla** con vista a pantalla completa.\n\n### 🐍 Fix de Python Runner (`v1.1.0`)\n- Diagnóstico claro cuando `python3` no está en el shell del sistema Android (con soporte para ruta personalizada `python_bin`, salida sin buffer `unbuffered`, ejecución opcional con root para Termux `use_root`, y detección automática de `python3`, `python`, `$PREFIX/bin/python3` y `/data/data/com.termux/files/usr/bin/python3` ajustando `LD_LIBRARY_PATH`).\n- Tanto el toque normal como el menú de pulsación larga (`MtFileMenuHelper`) respetan los ajustes guardados del plugin.\n\n### 🎨 Temas `.omtheme` completos y restauración limpia\n- Los **17 iconos** personalizables se aplican ahora también a los botones `toolbar_menu` y `toolbar_more` del explorador.\n- Al cambiar o desactivar un tema, tanto el explorador como la terminal restauran los iconos y tintes vectoriales originales según el estilo de iconos activo (corregido también que abrir una sesión de terminal pisara los iconos de detener y auditar).\n- Actualización en vivo en el explorador aunque dos temas compartan colores y solo cambien sus iconos.\n\n### 🧩 Plugins `.omplugin` en pulsación larga y traductor mejorado\n- El menú de pulsación larga (`MtFileMenuHelper`) muestra las acciones de terminal de los plugins activos (p. ej. **Run Python · Python Runner** sobre `.py`).\n- El diálogo de traducción por plugin en el editor de texto se abre al instante con selector de **11 idiomas** (`OmTranslateLanguages`), recuerda el último elegido y reutiliza en memoria los idiomas ya traducidos sin repetir llamadas de red.\n- Nuevas pruebas unitarias para el esquema real `registry.json` v1, cambios de tema, tamaño de iconos y selección de idioma.\n---\n### SHA-256\n```\nc0bbb27cccd537065890aa52ed0ae989c9d254d3359227602e0605953188b994  OpenManager-v3.6.21-release.apk\nd0db20efcd17b13b03d73c6bdce69b1664b04225586b362b537e8cad39c431a3  OpenManager-v3.6.21-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
+          "changelog": "# OpenManager v3.6.22: Motor nativo Python 3 integrado (`om-py` / PocketPy v2.2.1, ~470 KB, sin root ni Termux)\n\n### 🐍 Python 3 nativo ultrarrápido sin instalar nada externo\n- Integrado **`libom_py.so`** (`PocketPy v2.2.1`, C11 puro, licencia MIT, **~472 KB** por arquitectura sin dependencias externas, alineado a **16 KB** para Android 15+ y compatible con **W^X / SELinux** en Android 10–16).\n- Enlazado automáticamente como `om-py`, `python3` y `python` al final del `PATH` de la terminal:\n  - Si tienes un `python3` real (sistema o Termux), **siempre tiene prioridad**.\n  - En cualquier Android sin Termux ni root, ejecutar un `.py` desde el plugin **Python Runner (`v1.2.0`)** o desde la terminal (`python3 hello.py`, `om-py -c \"...\"`, REPL interactivo) funciona al instante (**~10–15 ms** de arranque).\n- Incluye `sys` (con `sys.argv[0]` compatible con CPython), `os`, `math`, `json`, `time`, `random`, `collections`, `functools`, `io`, `base64`, `datetime`, clases, *f-strings* y *list comprehensions*.\n- El plugin **`Python Runner v1.2.0`** añade selector de motor (`auto` / `embedded` / `system`) y el nuevo icono oficial sin fondo (y **`Text Translator v1.2.0`** su nuevo icono limpio `A/文` sin fondo).\n---\n### SHA-256\n```\n9781381640bcfd4c84f99be973f9fad17bfaf5815209b6adb04f38f3e52d17b7  OpenManager-v3.6.22-release.apk\nfab865bb79b87057b2da092888085d1bc4ab6548ebec7a147c1ffd3fe5c44f05  OpenManager-v3.6.22-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
           "icon": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -161041,14 +161041,14 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/cafaea9eeb4e807ef4e3576fad91aa41c5eb4dda/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+            "https://raw.githubusercontent.com/uamo11/OpenManager/e5c7815e237309545a97b654e742abdc3e8b7f06/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/e5c7815e237309545a97b654e742abdc3e8b7f06/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/e5c7815e237309545a97b654e742abdc3e8b7f06/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/e5c7815e237309545a97b654e742abdc3e8b7f06/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/e5c7815e237309545a97b654e742abdc3e8b7f06/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/e5c7815e237309545a97b654e742abdc3e8b7f06/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/e5c7815e237309545a97b654e742abdc3e8b7f06/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/e5c7815e237309545a97b654e742abdc3e8b7f06/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
           ],
           "package": "com.y.om",
           "repository": "uamo11/OpenManager",
@@ -161081,18 +161081,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.6.21",
-          "version": "3.6.21",
-          "versionName": "3.6.21",
-          "versionCode": "240",
-          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.6.21",
-          "publishedAt": "2026-12-23T00:30:27Z",
+          "releaseTag": "v3.6.22",
+          "version": "3.6.22",
+          "versionName": "3.6.22",
+          "versionCode": "241",
+          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.6.22",
+          "publishedAt": "2026-12-23T01:34:55Z",
           "apk": {
-            "name": "OpenManager-v3.6.21-release.apk",
-            "id": 924788202,
-            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.6.21/OpenManager-v3.6.21-release.apk",
-            "size": 30009075,
-            "sha256": "c0bbb27cccd537065890aa52ed0ae989c9d254d3359227602e0605953188b994",
+            "name": "OpenManager-v3.6.22-release.apk",
+            "id": 925049407,
+            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.6.22/OpenManager-v3.6.22-release.apk",
+            "size": 30447589,
+            "sha256": "9781381640bcfd4c84f99be973f9fad17bfaf5815209b6adb04f38f3e52d17b7",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "31db402d37caaf085204e622271068c9a46471b9973270bba4605a259be6c428"
@@ -161168,7 +161168,7 @@
             ],
             "minSdkVersion": 23,
             "targetSdkVersion": 36,
-            "downloadCount": 2
+            "downloadCount": 18
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -567348,9 +567348,9 @@
       "apps": [
         {
           "name": "⬇ Unduh APK rilis terbaru",
-          "shortDescription": "Opt Mobileku mengatur preset performa, bloatware, Doze, dan skala animasi",
-          "longDescription": "Opt Mobileku mengatur preset performa, bloatware, Doze, dan skala animasi\n\nlewat [Shizuku](https://shizuku.rikka.app/), hal-hal yang biasanya butuh\n\nroot, di sini tanpa root dan tanpa iklan. Setiap perubahan dicatat nilai\n\nasalnya lebih dulu, jadi **Pulihkan Semua** mengembalikan pengaturan yang\n\ntercatat ke nilai asalnya; profil aplikasi, cache yang sudah dipangkas,\n\ndan aplikasi tercopot dipulihkan lewat jalurnya masing-masing.\n\nAplikasinya tidak punya izin internet sama sekali, dan antarmukanya\n\nBahasa Indonesia/English mengikuti bahasa sistem atau pilihanmu di\n\nPratinjau tema Kuning Dirapikan (mockup), bukan screenshot aplikasi.\n\n1. Unduh APK dari [rilis terbaru](https://github.com/qioceky/optmobileku/releases/latest) dan pasang (Android 8.0 ke atas).\n\n2. Pasang Shizuku resmi, aktifkan lewat debugging nirkabel (Android 11+) atau ADB dari PC.\n\n3. Buka Opt Mobileku, setujui permintaan izin Shizuku.",
-          "changelog": "## Bahasa Indonesia\n\nPerbaikan crash Terminal saat melompat ke output terakhir.\n\n- Animasi gulir Terminal kini berjalan di scope komposisi yang membawa frame clock, sesuai kebutuhan Compose.\n- Pemeriksaan CI baru menolak pola animasi yang diluncurkan dari scope tanpa frame clock agar crash yang sama tidak terulang.\n- Riwayat versi dan pengumuman versi diperbarui.\n\nPasang menimpa versi sebelumnya tanpa menghapus aplikasi. Data, snapshot, dan izin Shizuku tetap.\n\n## English\n\nFixes a Terminal crash when jumping to the latest output.\n\n- Terminal scroll animation now runs in the composition scope that carries the frame clock Compose requires.\n- A new CI check rejects animation launched from a scope without a frame clock so the same crash cannot return.\n- Version history and the what's-new note are updated.\n\nInstall over the previous version without uninstalling. Data, snapshots, and the Shizuku permission are kept.",
+          "shortDescription": "tanpa root.** Preset performa, bloatware, Doze, dan animasi diatur dari",
+          "longDescription": "tanpa root.** Preset performa, bloatware, Doze, dan animasi diatur dari\n\nsatu aplikasi. Setiap perubahan mencatat nilai asalnya dulu, jadi selalu\n\nMockup antarmuka saat ini, bukan screenshot aplikasi.\n\nAntarmuka Bahasa Indonesia/English, mengikuti bahasa sistem atau\n\ndan setiap penulisan dibaca balik agar kegagalan tidak diklaim berhasil.\n\nnilai asal; profil aplikasi, cache terpangkas, dan aplikasi tercopot\n\ndipulihkan lewat jalurnya masing-masing. Jurnal urungkan menutup sisanya.\n\ndan semua aksi hanya menyasar profil utama.\n\nRinciannya di [panduan](docs/panduan.md#pengaman-snapshot--pulihkan-semua),\n\nbatas jujurnya di [FAQ](docs/faq.md).\n\nSyarat: Android 8.0 ke atas dan aplikasi Shizuku resmi. Debugging\n\nnirkabel butuh Android 11+; di bawah itu Shizuku diaktifkan lewat ADB.",
+          "changelog": "## Bahasa Indonesia\n\nLima fitur baru:\n\n- **Sesi sementara auto-pulih** — jalankan preset Hemat, Seimbang, atau Performa selama 30/60/120 menit dengan hitung mundur dan notifikasi status; pengaturan pra-sesi dipulihkan otomatis saat waktu habis, atau akhiri manual kapan saja. Bila Shizuku mati atau HP restart melewati batas waktu, sesi berstatus menunggu dipulihkan dan selesai otomatis sesudah Shizuku jalan lagi — tidak pernah diklaim pulih sebelum terverifikasi.\n- **Rekomendasi jarang dipakai** — daftar kandidat dari standby bucket Android (rare/restricted/never) lengkap dengan alasan bucket dan ukuran; aksi Tidur, bekukan, pangkas cache, atau copot aplikasi sistem tetap lewat konfirmasi dan pagar keamanan yang sama. Tidak ada aksi otomatis.\n- **Audit izin khusus** — lihat aplikasi pemegang overlay, alarm persis, pasang aplikasi, layar-penuh, dan clipboard; cabut dan izinkan kembali dengan mode asal tercatat persis, ikut Pulihkan Semua dan cadangan. Pendengar notifikasi dan aksesibilitas aktif ditampilkan baca-saja.\n- **Pangkas cache terpilih** — daftar cache terbesar, multi-pilih dengan total terpilih, konfirmasi sifat tidak bisa dipulihkan, dan laporan ruang yang benar-benar kembali hasil ukur ulang.\n- **Kemampuan HP ini** — matriks kompatibilitas perangkat dari probe baca-saja (didukung / tidak didukung / tidak diketahui) dengan ekspor laporan teredaksi untuk laporan bug.\n\nSemua fitur tetap tanpa root, tanpa iklan, dan tanpa izin internet. Pasang menimpa versi sebelumnya tanpa uninstall.\n\nSHA-256 APK: `8171ad2c8338331117d612665d34aec9c2914b04277d208278bcd0d6a0e3df41`\n\n## English\n\nFive new features:\n\n- **Temporary auto-restore sessions** — run the Saver, Balanced, or Performance preset for 30/60/120 minutes with a countdown and status notification; pre-session settings restore automatically at the deadline, or end it manually anytime. If Shizuku is off or the phone restarts past the deadline, the session waits and completes once Shizuku runs again — never claimed restored before verification.\n- **Rarely-used recommendations** — candidates from Android standby buckets (rare/restricted/never) with bucket and size reasons; Sleep profile, freeze, cache trim, or system-app uninstall still go through the same confirmations and safety guards. Nothing runs automatically.\n- **Special-access audit** — see which apps hold overlay, exact alarms, installs, full-screen, and clipboard access; revoke and re-allow with the exact original mode recorded, covered by Restore All and backups. Active notification listeners and accessibility services are shown read-only.\n- **Selected cache trim** — largest caches first, multi-select with a running total, an irreversibility confirmation, and a report of space actually reclaimed, measured after trimming.\n- **This phone's capabilities** — a device compatibility matrix from read-only probes (supported / unsupported / unknown) with a redacted report export for bug reports.\n\nStill no root, no ads, and no internet permission. Install over the previous version without uninstalling.",
           "icon": null,
           "banner": "https://raw.githubusercontent.com/qioceky/optmobileku/3994ee9820d9bf97358a4f549f66215884f496b8/docs/assets/banner-dark.png",
           "declaredRequiresShizuku": null,
@@ -567386,18 +567386,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.3.3",
-          "version": "1.3.3",
-          "versionName": "1.3.3",
-          "versionCode": "26",
-          "releaseUrl": "https://github.com/qioceky/optmobileku/releases/tag/v1.3.3",
-          "publishedAt": "2026-12-22T10:29:41Z",
+          "releaseTag": "v1.4.0",
+          "version": "1.4.0",
+          "versionName": "1.4.0",
+          "versionCode": "27",
+          "releaseUrl": "https://github.com/qioceky/optmobileku/releases/tag/v1.4.0",
+          "publishedAt": "2026-12-23T01:34:07Z",
           "apk": {
-            "name": "optmobileku-v1.3.3.apk",
-            "id": 920982624,
-            "download": "https://github.com/qioceky/optmobileku/releases/download/v1.3.3/optmobileku-v1.3.3.apk",
-            "size": 8165349,
-            "sha256": "4bb88a70605400d590ea09ce251823005e303dc3b3e5ad1c4cb7e7f9f5e8d69f",
+            "name": "optmobileku-v1.4.0.apk",
+            "id": 925046119,
+            "download": "https://github.com/qioceky/optmobileku/releases/download/v1.4.0/optmobileku-v1.4.0.apk",
+            "size": 8416785,
+            "sha256": "8171ad2c8338331117d612665d34aec9c2914b04277d208278bcd0d6a0e3df41",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a34a3196f98848af36a5ec8a217e5e69189fade495a21084c21aaea84267764d"
@@ -567424,7 +567424,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 1
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -587186,6 +587186,96 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2486,
+      "totalApps": 875,
+      "sourceTypes": {
+        "open_source": 337,
+        "source_available": 494,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 708,
+        "optional": 163,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 839,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 642,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T02:01:32.357648+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_incomplete_scan": 1,
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
