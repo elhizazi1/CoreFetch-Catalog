@@ -571191,7 +571191,7 @@
           "name": "Glaciar",
           "shortDescription": "Limpiador y optimizador para Android pensado para el **Xiaomi 17 Ultra** (HyperOS, Android 17). Sin anuncios, sin",
           "longDescription": "Limpiador y optimizador para Android pensado para el **Xiaomi 17 Ultra** (HyperOS, Android 17). Sin anuncios, sin\n\ncuentas, sin telemetría y sin cifras inventadas: cada número que enseña lo ha medido antes y después.\n\nEl fondo es hielo líquido y su color sigue la temperatura real de la batería: azul si está fresco, turquesa si es\n\nnormal y resplandor alpino si se calienta.\n\nverse, y se reactivan cuando quieras.\n\n1. Descarga la APK de la [última versión](https://github.com/Julenn06/Glaciar/releases/latest) e instálala.\n\n2. Instala e inicia [Shizuku](https://shizuku.rikka.app/), que presta permisos de ADB sin root.\n\n3. Abre Glaciar y sigue las tarjetas de permisos.\n\nRequiere Android 13 o posterior. Las funciones propias de HyperOS solo aparecen si el móvil las tiene.\n\n./gradlew :core:domain:test :app:lintDebug :app:assembleDebug\n\nHace falta JDK 21 y el SDK de Android 37. Más detalles en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) y\n\nGoogle Sans Flex (SIL OFL 1.1, texto en `licencias/`), Shizuku API (MIT), Backdrop y Shapes de Kyant, OkHttp,",
-          "changelog": "- **Arreglo importante en el modo frío:** si Shizuku se cerraba con el modo frío puesto, la pantalla podía quedarse a 60 Hz. Ahora Glaciar devuelve los valores originales pase lo que pase con la app o con Shizuku.\n- **Arreglo en Fotos repetidas:** si borrabas por tu cuenta la foto que se iba a conservar, las demás del grupo seguían marcadas y podían ir todas a la papelera. Ahora se desmarcan y te avisa.\n- **Apps, rehecha:** todas tus apps con buscador y orden por tamaño, uso, caché, fecha o nombre. Marca varias para desinstalarlas, archivarlas o desactivarlas a la vez.\n- **Archivar apps:** libera el espacio de una app sin perder sus datos y recupérala cuando quieras desde Quitadas. Solo si la tienda que la instaló lo permite.\n- **Ficha de cada app:** versión, fechas y quién la instaló. Puedes guardar su APK en Descargas y compilarla para que abra antes.\n- **Apps de fábrica:** la lista incluye ahora las de Google que no necesita el sistema. Android 17 ya no deja quitarlas sin root, así que Glaciar las desactiva y las reactiva.\n- **Mapa de archivos:** buscador de archivos en todo el móvil.\n- **Limpieza:** mantén pulsado un archivo para abrirlo antes de borrarlo, y confirma viendo los nombres y tamaños.\n- **Herramientas** agrupadas por tema en Inicio, con transiciones nuevas y barra de selección siempre a mano.\n- **Resultados más honestos:** si algo no se puede leer, no se borra o no se compila, lo dice en vez de enseñar un cero o darlo por hecho.\n- **Accesibilidad:** la letra muy grande ya no parte palabras y TalkBack nombra cada casilla.\n\n**Probado en** un emulador con Android 17.\n\nHuella SHA-256 del certificado de firma: `83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773`",
+          "changelog": "- **Comprimir vídeos (nuevo):** el mismo vídeo ocupando mucho menos, en formato HEVC y conservando fecha, lugar y sonido. Puedes dejar la resolución igual o bajarla a Full HD o HD.\n- **Tus originales están a salvo:** Glaciar compara cada copia con su original y la descarta si algo no cuadra. Quitar los originales lo decides tú después de verlas, y van a la papelera.\n- Funciona con la pantalla apagada y se detiene solo si el móvil se calienta, queda poca batería o falta espacio.\n- **Repaso de fotos (nuevo):** elige un mes y desliza: a la derecha se queda, a la izquierda sobra. Puedes deshacer, dejarlo a medias y seguir otro día. Nada va a la papelera hasta que lo confirmes.\n- **Descargas antiguas:** Limpiar → Archivos enseña lo que lleva más de 6 meses suelto en Descargas, sin marcar nada por ti.\n- **Papelera más clara:** los archivos aparecen con su nombre de verdad y el día en que Android los borrará.\n\n**Probado en** un emulador con Android 17.\n\nHuella SHA-256 del certificado de firma: `83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -571223,28 +571223,34 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.6.0",
-          "version": "0.6.0",
-          "versionName": "0.6.0",
-          "versionCode": "7",
-          "releaseUrl": "https://github.com/Julenn06/Glaciar/releases/tag/v0.6.0",
-          "publishedAt": "2026-12-23T20:56:34Z",
+          "releaseTag": "v0.7.0",
+          "version": "0.7.0",
+          "versionName": "0.7.0",
+          "versionCode": "8",
+          "releaseUrl": "https://github.com/Julenn06/Glaciar/releases/tag/v0.7.0",
+          "publishedAt": "2026-12-23T21:50:26Z",
           "apk": {
-            "name": "Glaciar-0.6.0.apk",
-            "id": 930413699,
-            "download": "https://github.com/Julenn06/Glaciar/releases/download/v0.6.0/Glaciar-0.6.0.apk",
-            "size": 4820252,
-            "sha256": "980c687de3715924a7e659d5b191ced44d37ea153a09764dd903e4fbe4b676e3",
+            "name": "Glaciar-0.7.0.apk",
+            "id": 930654661,
+            "download": "https://github.com/Julenn06/Glaciar/releases/download/v0.7.0/Glaciar-0.7.0.apk",
+            "size": 5932494,
+            "sha256": "9b9e7c2e0a74ea4a8836d02f8bd1504d517201b50337856e61b9cedab9c710f3",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773"
             ],
             "manifestPermissions": [
               {
+                "name": "android.permission.ACCESS_MEDIA_LOCATION"
+              },
+              {
                 "name": "android.permission.ACCESS_NETWORK_STATE"
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING"
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
@@ -594920,6 +594926,95 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2492,
+      "totalApps": 881,
+      "sourceTypes": {
+        "open_source": 338,
+        "source_available": 499,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 711,
+        "optional": 166,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 844,
+      "pendingArtworkTracked": 202,
+      "pendingArtworkAvailable": 177,
+      "publisherClassified": 1,
+      "reviewEntries": 541,
+      "verifiedGitHubAPKs": 648,
+      "pendingVerifiedDownloads": 201,
+      "betaVerifiedBuilds": 123,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-22",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 335,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-23T22:46:30.093560+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 2,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
