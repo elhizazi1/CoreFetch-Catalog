@@ -244155,9 +244155,9 @@
       "apps": [
         {
           "name": "Android Mods Manager",
-          "shortDescription": "Android Mods Toolsのアプリをひとつの画面で探し、インストール・更新できるAndroidアプリです。Android 15以降に対応します。rootやVectorは不要です。",
-          "longDescription": "Android Mods Toolsのアプリをひとつの画面で探し、インストール・更新できるAndroidアプリです。Android 15以降に対応します。rootやVectorは不要です。\n\nOneUI Mods Managerと同じコードベースを使用しています。MIT License。",
-          "changelog": "機能・見た目を変更せず、R8 Full Mode 最適化・リソース縮小・不要ロケール/ABI 除外・メタデータ整理によりリリース APK サイズを軽量化しました（`1769.9 KB` / `versionCode=14`）。\n- 既存の継続署名証明書（SHA-256: `10f2f92725dbf2c4c4ae87f6149b6e3ac605c4278abae6128dff92b6a24359a6`）で署名・16 KiB アライメント検証済み。",
+          "shortDescription": "Android Mods Tools のアプリをひとつの画面で検索・インストール・更新できる Android 向け管理アプリです。",
+          "longDescription": "Android Mods Tools のアプリをひとつの画面で検索・インストール・更新できる Android 向け管理アプリです。\n\nアプリの起動中に[公開カタログ](catalog/apps.json)を更新できます。ビルド時に同じファイルから生成したカタログを APK に同梱しているため、オフラインでもアプリ一覧を閲覧できます。\n\n「設定 → インストーラー」で、Android 標準のインストーラー（デフォルト）、Shizuku、root、Sui、サードパーティ製の APK インストーラーを選べます。サードパーティ製の場合は、特定のアプリを指定するか、毎回選択できます。\n\nR8 でコードを最適化し（`minifyEnabled`）、未使用のリソースを削除します（`shrinkResources`）。さらに、対象 ABI を `arm64-v8a`、言語リソースを日本語と英語に限定し、不要なビルド情報やライブラリのメタデータを除外して APK のサイズを抑えています。",
+          "changelog": "## 日本語\n\n### 変更内容\n- **アプリ削除権限の追加**: アンインストール操作に必要な `REQUEST_DELETE_PACKAGES` 権限をマニフェストに追加しました。\n- **バックグラウンドダウンロードの安定性向上**: ダウンロードサービスの起動・重複実行・終了処理をメインスレッドへ集約し、サービス終了時や連続操作時にもフォアグラウンドサービス契約を満たすよう修正しました。\n- **連続インストールの安定性向上**: 遅延インストール処理を一元化し、画面終了中やキュー状態の変化時にクラッシュしないよう安全チェックを強化しました。\n- **GitHub トークン設定ダイアログの安全性向上**: トークン保存完了時に画面やダイアログがすでに閉じている場合の不具合を防止しました。\n- **バージョン比較の堅牢化**: バージョン文字列が未設定（`null`）の場合にも安全に比較できるようガードを追加しました。\n- **公開カタログ更新**: 同梱カタログに「App Isolation Tools」を追加しました。\n\n### 対応環境・更新方法\n- **対応 OS / ABI**: Android 15（API 35）以降 / ARM64（`arm64-v8a`）専用\n- **更新方法**: 既存の署名証明書で署名済みのため、旧バージョンからの上書きインストールで更新できます。\n\n---\n\n## English\n\n### Changes\n- **Uninstall permission**: Declared `REQUEST_DELETE_PACKAGES` in the manifest for app uninstall flows.\n- **Download stability**: Consolidated background download service lifecycle handling onto the main thread so repeated starts and teardown consistently satisfy Android's foreground service contract.\n- **Installer queue stability**: Unified deferred install scheduling with null-safety, activity-lifecycle, and queue-head guards to prevent crashes when closing the installer screen.\n- **GitHub token dialog safety**: Added lifecycle and dialog-visibility guards before updating UI after saving a token.\n- **Version comparison robustness**: Added null-input guards to version comparison logic.\n- **Catalog update**: Added App Isolation Tools to the bundled app catalog.\n\n### Compatibility & Update\n- **Requirements**: Android 15 (API 35) or later, ARM64 (`arm64-v8a`) only.\n- **Upgrade**: Signed with the same release certificate; install directly over an existing installation.\n\n---\n\n### APK Info\n- **File**: `AndroidModsManager-0.1.14-release.apk`\n- **Version**: `0.1.14` (`versionCode` `15`)\n- **Size**: `1,812,409` bytes (`1.73 MiB`)\n- **SHA-256**: `4128d0d79021d47ed07ecaf63a7aeaba285863bd69b51f24cb0e396163b1986f`\n- **Signing Certificate SHA-256**: `10f2f92725dbf2c4c4ae87f6149b6e3ac605c4278abae6128dff92b6a24359a6` (APK Signature Scheme v3, 16 KiB aligned)",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -244193,18 +244193,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRt4BAABXRUJQVlA4INIBAACwEACdASqAAIAAPj0ci0OiIaEYOfQAIAPEsoBrEhG1k6C/noH0v/QdSK2WMGlnxwmZmSbS/YJnlXdMqC85t27KkEhbZwmlulRxt9rhFb2W1OrM/KoC0HVvxigIqsO7Vay32x9ruHNUXVGhpFjbrknYlHEbXn5yidrMTg9/s+fejbFimp9jM2cxOFDPLuOAAP77nvf/ztwo4UOQAeqZcpRwRP6H3hg4nFm57Efu1VRjyKrqfycCfBEMDxGoleR+JbzndVJLdpZsha0YKb1bKStU+VZ18Gc91iayA6H5nbaTgbBwTAOjuNhiIFh4LwANaFO0LklLU4rucSoUQFjeJf8R9O17hUfWpxTC4UcfHWXxOTvTlTQhq0DqXjSXq06kA76ePhKUlUssMRRIkxsNTdlG2asp9mWN+h+na+iO6qULRsP06NAocE8Pj3C5viGZWWcZ38iWFHcX7zuHiSphuNQYofZ2nVAxjE2WG/nhNfaO36pc4XnKhgwfkgesP10D4WasBbYf6eev8AOFxbiMQxHLtvW7cQZM50Pe8O0ORsn+9CAd5khlBPyF+H8XkuOOKAAk/gm+hEUbuG9YZX5GMvvT6jXuyG2WX/rKP2v0rFagAAAA",
-          "releaseTag": "v0.1.13",
-          "version": "0.1.13",
-          "versionName": "0.1.13",
-          "versionCode": "14",
-          "releaseUrl": "https://github.com/Android-Mods-Tools/AndroidModsManager/releases/tag/v0.1.13",
-          "publishedAt": "2026-12-10T09:58:15Z",
+          "releaseTag": "v0.1.14",
+          "version": "0.1.14",
+          "versionName": "0.1.14",
+          "versionCode": "15",
+          "releaseUrl": "https://github.com/Android-Mods-Tools/AndroidModsManager/releases/tag/v0.1.14",
+          "publishedAt": "2026-12-24T13:42:32Z",
           "apk": {
-            "name": "AndroidModsManager-0.1.13-release.apk",
-            "id": 859729075,
-            "download": "https://github.com/Android-Mods-Tools/AndroidModsManager/releases/download/v0.1.13/AndroidModsManager-0.1.13-release.apk",
+            "name": "AndroidModsManager-0.1.14-release.apk",
+            "id": 934746970,
+            "download": "https://github.com/Android-Mods-Tools/AndroidModsManager/releases/download/v0.1.14/AndroidModsManager-0.1.14-release.apk",
             "size": 1812409,
-            "sha256": "597475c53997dc8068c2c974c08f5c07e35c4725da14eb27fbb9bf07aaeec4b1",
+            "sha256": "4128d0d79021d47ed07ecaf63a7aeaba285863bd69b51f24cb0e396163b1986f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "10f2f92725dbf2c4c4ae87f6149b6e3ac605c4278abae6128dff92b6a24359a6"
@@ -244223,6 +244223,9 @@
                 "name": "android.permission.POST_NOTIFICATIONS"
               },
               {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
                 "name": "android.permission.REQUEST_INSTALL_PACKAGES"
               },
               {
@@ -244234,7 +244237,7 @@
             ],
             "minSdkVersion": 35,
             "targetSdkVersion": 37,
-            "downloadCount": 24
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -515435,9 +515438,9 @@
       "apps": [
         {
           "name": "Galaxy Shutter Mute Manager",
-          "shortDescription": "ManagerのインストールにはAndroid 8以降が必要です。本体のシャッター音設定が利用できるかどうかは端末・カメラのバージョンにも依存します。従来の確認範囲はAndroid 16 / One UI 8.5までで、Android 17の動作確認をこの更新で追加したものではありません。",
-          "longDescription": "ManagerのインストールにはAndroid 8以降が必要です。本体のシャッター音設定が利用できるかどうかは端末・カメラのバージョンにも依存します。従来の確認範囲はAndroid 16 / One UI 8.5までで、Android 17の動作確認をこの更新で追加したものではありません。\n\n1. [Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases)からManagerのrelease APKをインストールします。\n\n2. Shizukuを起動してManagerの認証を許可します。\n\n3. Managerを開き、「インストール」または「アップデート」を押します。\n\n4. 導入後にGalaxy Shutter Muteを開きます。本体1.2以降では、そこで本体のShizukuアクセスを許可してください。\n\n安定版とプレリリースのうち、APKのある最新公開版を表示します。設定画面から配布先を変更することもできます。標準の配布先はOneUI Modsです。APKのファイル指定も利用でき、配布署名を確認してからインストールします。\n\nManager自身がカメラのシャッター音を切り替えるわけではありません。本体のインストールと権限設定を支援します。Shizukuが停止している場合は、起動し直してから操作してください。\n\nビルド、内部構造、検証方法は[開発者向けガイド](docs/development.md)に分けています。不具合報告は[Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/issues)へ、端末・OS・対象アプリの版と再現手順を添えてください。\n\n本体のライセンスは[LICENSE](LICENSE)、依存ライブラリの表記はアプリ内または同梱の第三者ライセンスを参照してください。Samsungの公式アプリではありません。",
-          "changelog": "## 主な変更点 (v1.2.15)\n- オープンソースライセンス画面を全アプリ共通のモダンな Material 3 UI へ刷新しました（セクション別のグループカード一覧、ライセンス種別バッジ、4 件以上の検索バー、詳細リーダーカード、全文コピー＆コピー完了通知に対応）。\n- テーマ設定の表記を **Material You** に統一し、オン／オフ切替スイッチを追加・改善しました（既定オン、オフ時および非対応端末では統一された One UI Blue テーマへ即時切替）。",
+          "shortDescription": "Galaxy Shutter Mute Manager は、Shizuku を使って [Galaxy Shutter Mute](https://github.com/OneUI-Mods/galaxy-shutter-mute) 本体の導入・更新・権限付与を支援します。",
+          "longDescription": "Galaxy Shutter Mute Manager は、Shizuku を使って [Galaxy Shutter Mute](https://github.com/OneUI-Mods/galaxy-shutter-mute) 本体の導入・更新・権限付与を支援します。\n\n最新版は **v1.2.16** です。[OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) からインストール・更新できます。[GitHub Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases) から APK をダウンロードしてインストール・更新することもできます。\n\n1. Shizuku を起動し、Galaxy Shutter Mute Manager を開いて、Manager に Shizuku へのアクセスを許可します。\n\n2. **Galaxy Shutter Mute をインストール** または **アップデート** をタップします。端末に保存した APK を使う場合は、**APK ファイルからインストール** をタップしてファイルを選びます。\n\n3. 導入後に **Galaxy Shutter Mute を開く** をタップします。**本体が 1.2 以降の場合は、本体側でも Shizuku へのアクセスを許可してください。**\n\n不具合は [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/issues) に、端末名、OS・Manager・Galaxy Shutter Mute 本体のバージョン、再現手順を添えて報告してください。\n\nリリース APK は、R8 によるコード縮小とリソース縮小に加え、対応 ABI を `arm64-v8a`、言語リソースを英語・日本語に限定して軽量化しています。",
+          "changelog": "## 主な変更点 (v1.2.16)\n- メイン画面の最新バージョン判定を、簡易ドット分割ロジックから **SemVer 2.0.0 準拠のバージョン比較実装**（`VersionComparator`）へ刷新しました。\n- 大文字 `V` / 小文字 `v` プレフィックスおよび前後空白の正規化、ビルドメタデータ（`+...`）の無視、任意桁のコア数値比較（`BigInteger`）、プレリリース識別子（型・数値・個数）の優先順位比較に対応しました。\n- 解釈できないタグやバージョン文字列を受けた場合は安全側に倒して更新ボタンを誤って無効化しないよう改善し、9 件のユニットテストを追加しました。\n\n## What's Changed (v1.2.16)\n- Replaced the simple dot-splitting version check on the main screen with a **SemVer 2.0.0-compliant comparator** (`VersionComparator`).\n- Added support for stripping `v`/`V` prefixes and surrounding whitespace, ignoring build metadata (`+...`), arbitrary-precision numeric core comparison (`BigInteger`), and proper pre-release precedence ordering by identifier type, numeric value, and length.\n- Handled malformed version strings safely (never falsely disabling the update button) and added 9 unit tests.\n\n## APK 情報 / APK Information\n- **File:** `GalaxyShutterMuteManager-1.2.16-release.apk`\n- **Version:** `1.2.16` (`versionCode: 19`)\n- **Size:** `1,570,710 bytes` (`1.50 MiB`)\n- **SHA-256:** `9e3934de13117a46696c9327ddd5e53b7fcb7030df1c4ecfafc5dc0fa3e40128`",
           "icon": "https://raw.githubusercontent.com/OneUI-Mods/galaxy-shutter-mute-manager/08fe917dc6b82c8adbc59dee2536cd1d6231e09d/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -515472,18 +515475,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.2.15",
-          "version": "1.2.15",
-          "versionName": "1.2.15",
-          "versionCode": "18",
-          "releaseUrl": "https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases/tag/v1.2.15",
-          "publishedAt": "2026-12-13T09:37:46Z",
+          "releaseTag": "v1.2.16",
+          "version": "1.2.16",
+          "versionName": "1.2.16",
+          "versionCode": "19",
+          "releaseUrl": "https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases/tag/v1.2.16",
+          "publishedAt": "2026-12-24T13:44:40Z",
           "apk": {
-            "name": "GalaxyShutterMuteManager-1.2.15-release.apk",
-            "id": 873956183,
-            "download": "https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases/download/v1.2.15/GalaxyShutterMuteManager-1.2.15-release.apk",
+            "name": "GalaxyShutterMuteManager-1.2.16-release.apk",
+            "id": 934755996,
+            "download": "https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases/download/v1.2.16/GalaxyShutterMuteManager-1.2.16-release.apk",
             "size": 1570710,
-            "sha256": "71d5de08ec155e84dac5e5a4ac9f95febac896a2d870adc20e5b3b40e2305ff2",
+            "sha256": "9e3934de13117a46696c9327ddd5e53b7fcb7030df1c4ecfafc5dc0fa3e40128",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5fcf43c524c48708405bd61f78300a91a4e10ca0ceebfe130c650c7d679f2da5"
@@ -515505,7 +515508,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 12
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -515719,9 +515722,9 @@
       "apps": [
         {
           "name": "Galaxy Shutter Mute",
-          "shortDescription": "Galaxyのカメラのシャッター音設定を切り替えるアプリです。",
-          "longDescription": "Galaxyのカメラのシャッター音設定を切り替えるアプリです。\n\n1.2以降はAndroid 7以降とShizuku 13以降が必要です。対象設定の利用可否は端末、地域、カメラの版により異なります。Android 5・6では引き続き1.1.3を利用できます。\n\n1. Releasesから署名済みAPKを通常の手順でインストールします。\n\n2. Shizukuを起動し、Galaxy Shutter Muteの画面でアクセスを許可します。\n\n本体の配布物は[Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute/releases)にあります。設定を戻す場合はスイッチをONにしてください。設定が反映されない場合は、対応するカメラアプリを開き直して確認します。\n\nビルド、内部構造、検証方法は[開発者向けガイド](docs/development.md)に分けています。不具合報告は[Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute/issues)へ、端末・OS・対象アプリの版と再現手順を添えてください。\n\n本体のライセンスは[LICENSE](LICENSE)、依存ライブラリの表記はアプリ内または同梱の第三者ライセンスを参照してください。Samsungの公式アプリではありません。",
-          "changelog": "## 主な変更点 (v1.2.10)\n- オープンソースライセンス画面を全アプリ共通のモダンな Material 3 UI へ刷新しました（セクション別のグループカード一覧、ライセンス種別バッジ、4 件以上の検索バー、詳細リーダーカード、全文コピー＆コピー完了通知に対応）。\n- テーマ設定の表記を **Material You** に統一し、オン／オフ切替スイッチを追加・改善しました（既定オン、オフ時および非対応端末では統一された One UI Blue テーマへ即時切替）。",
+          "shortDescription": "Samsung Galaxy のカメラのシャッター音をオン・オフできる [OneUI Mods](https://github.com/OneUI-Mods) のアプリです。Samsung の公式アプリではありません。",
+          "longDescription": "Samsung Galaxy のカメラのシャッター音をオン・オフできる [OneUI Mods](https://github.com/OneUI-Mods) のアプリです。Samsung の公式アプリではありません。\n\nAndroid 5・6 では引き続き **v1.1.3** を利用できます。シャッター音の設定を変更できるかどうかは、端末・地域・カメラアプリのバージョンによって異なります。\n\nv1.2 以降は通常の Android インストーラで導入します。Shizuku でアプリのアクセスを許可すると、Shizuku 経由で設定を変更できます。\n\n1. [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager)、[Galaxy Shutter Mute Manager](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager)、[Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute/releases) のいずれかから署名済みのリリース APK を入手し、インストールします。\n\n3. Galaxy Shutter Mute を開き、**「アクセスを許可」** をタップして Shizuku の確認画面で許可します。\n\n4. **「シャッター音」** スイッチを **OFF** にすると消音できます。音を戻すには **ON** にします。\n\n不具合は [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute/issues) にご報告ください。端末名、Android・Galaxy Shutter Mute・カメラアプリの各バージョン、再現手順を添えてください。",
+          "changelog": "## 主な変更点 (v1.2.11)\n- **Android 15+ Edge-to-Edge レイアウト修正**: 権限案内画面（`PermissionScreen`）のルートコンテナに `safeDrawingPadding()` を適用し、ステータスバー・カメラパンチホール・ナビゲーションバーとタイトルやライセンスボタンが重ならないよう改善しました。\n\n## What's Changed (v1.2.11)\n- **Android 15+ Edge-to-Edge layout fix**: Applied `safeDrawingPadding()` to the root container of `PermissionScreen` so the title and license button no longer overlap with the status bar, display cutout, or navigation bar.\n\n## APK 情報 / APK Information\n- **File**: `GalaxyShutterMute-1.2.11-release.apk`\n- **Version**: `1.2.11` (`versionCode: 17`)\n- **Size**: `1,300,095 bytes` (`1.24 MiB`)\n- **SHA-256**: `16f7182392d9ff98b37f71d40243433d0bb35a2ce2e82e023dc604857b00be31`",
           "icon": "https://raw.githubusercontent.com/OneUI-Mods/galaxy-shutter-mute/cd642954a234e065457be6b18730928650e7ff12/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -515758,18 +515761,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.2.10",
-          "version": "1.2.10",
-          "versionName": "1.2.10",
-          "versionCode": "16",
-          "releaseUrl": "https://github.com/OneUI-Mods/galaxy-shutter-mute/releases/tag/v1.2.10",
-          "publishedAt": "2026-12-13T09:37:44Z",
+          "releaseTag": "v1.2.11",
+          "version": "1.2.11",
+          "versionName": "1.2.11",
+          "versionCode": "17",
+          "releaseUrl": "https://github.com/OneUI-Mods/galaxy-shutter-mute/releases/tag/v1.2.11",
+          "publishedAt": "2026-12-24T13:44:31Z",
           "apk": {
-            "name": "GalaxyShutterMute-1.2.10-release.apk",
-            "id": 873956097,
-            "download": "https://github.com/OneUI-Mods/galaxy-shutter-mute/releases/download/v1.2.10/GalaxyShutterMute-1.2.10-release.apk",
+            "name": "GalaxyShutterMute-1.2.11-release.apk",
+            "id": 934755394,
+            "download": "https://github.com/OneUI-Mods/galaxy-shutter-mute/releases/download/v1.2.11/GalaxyShutterMute-1.2.11-release.apk",
             "size": 1300095,
-            "sha256": "a862d35629036bfdb7a09d56ede33d261650364805daee07958fd6e715af146b",
+            "sha256": "16f7182392d9ff98b37f71d40243433d0bb35a2ce2e82e023dc604857b00be31",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5fcf43c524c48708405bd61f78300a91a4e10ca0ceebfe130c650c7d679f2da5"
@@ -515787,7 +515790,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 35,
-            "downloadCount": 16
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -606730,6 +606733,96 @@
       "results": {
         "updated": 3,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2532,
+      "totalApps": 898,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 509,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 727,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 669,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T14:46:41.291506+00:00",
+      "checked": 4,
+      "apiRequests": 7,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
