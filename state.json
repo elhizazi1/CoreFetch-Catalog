@@ -512740,8 +512740,8 @@
         {
           "name": "PixelShade",
           "shortDescription": "A Pixel / Android 17 style notification shade for Samsung phones running One UI. It replaces Samsung's panel without root, using an accessibility service, with optional Shizuku sup",
-          "longDescription": "A Pixel / Android 17 style notification shade for Samsung phones running One UI. It replaces Samsung's panel without root, using an accessibility service, with optional Shizuku support for system toggles. The design follows Material Design 3 (Material You), with colors taken from your system theme.\n\nBuilt and tested on a Galaxy S23 Ultra (One UI 8, Android 16). Other Samsung phones may work but haven't been tried.\n\nSamsung's panel has tiles I never use, like SmartThings, and no version of One UI before 8.5 lets you remove them. But upgrading bumps the phone's bootloader version (the \"bit\") to 9/A, which blocks downgrading and disables bootloader unlocking for good. I didn't want to give that up just to clean up a panel, so I built my own instead.\n\nI'm not an Android developer. This app was built with [Claude](https://claude.com/claude-code): Claude wrote the code while I described what I wanted and tested every change on my phone. Expect rough edges, and feel free to open an issue.\n\n1. Download the latest APK from the [Releases](https://github.com/dennisjsk/pixel-shade/releases) page, or build it yourself (see [Building](#building)).\n\n2. Open the APK on your phone and install it. Android will ask you to allow installs from your browser or file manager.\n\n3. Allow restricted settings. Android blocks accessibility services for apps installed from outside an app store. Try turning on PixelShade's accessibility service once, then go to **Settings → Apps → PixelShade → ⋮ → Allow restricted settings**. The option only appears after that first attempt.\n\nOpen PixelShade and grant each permission in the list:\n\n1. **Accessibility service:** catches the swipe down and draws the panel.\n\n2. **Modify system settings:** needed for brightness and auto-rotate.\n\n3. **Do Not Disturb access:** needed for the DND and sound tiles.\n\n4. **Notification access:** needed for notifications and media controls.",
-          "changelog": "**The app ID has changed** from `dev.pixelshade` to `io.github.dennisjsk.pixelshade`, so this version can't update 0.1.x. Android sees it as a new app.\r\n\r\nIf you have 0.1 or 0.1.1 installed:\r\n\r\n1. Open PixelShade and use **Back up settings**.\r\n2. Uninstall the old PixelShade.\r\n3. Install this APK and grant the permissions again (allow restricted settings for the accessibility service; see the [README](https://github.com/dennisjsk/pixel-shade#installation)).\r\n4. Use **Restore settings** to bring back your tiles and settings.\r\n\r\nFuture versions will update normally.\r\n\r\nSHA-256: `b8e6da439c338d9b6478c8e6b62984988864befb99604573e6793609c294f30d`",
+          "longDescription": "A Pixel / Android 17 style notification shade for Samsung phones running One UI. It replaces Samsung's panel without root, using an accessibility service, with optional Shizuku support for system toggles. The design follows Material Design 3 (Material You), with colours taken from your system theme, or your own accent colour.\n\nBuilt and tested on a Galaxy S23 Ultra (One UI 8, Android 16). Other Samsung phones may work but haven't been tried.\n\nSamsung's panel has tiles I never use, like SmartThings, and no version of One UI before 8.5 lets you remove them. But upgrading bumps the phone's bootloader version (the \"bit\") to 9/A, which blocks downgrading and disables bootloader unlocking for good. I didn't want to give that up just to clean up a panel, so I built my own instead.\n\nI'm not an Android developer. This app was built with [Claude](https://claude.com/claude-code): Claude wrote the code while I described what I wanted and tested every change on my phone. Expect rough edges, and feel free to open an issue.\n\n1. Download the latest APK from the [Releases](https://github.com/dennisjsk/pixel-shade/releases) page, or build it yourself (see [Building](#building)).\n\n2. Open the APK on your phone and install it. Android will ask you to allow installs from your browser or file manager.\n\n3. Allow restricted settings. Android blocks accessibility services for apps installed from outside an app store. Try turning on PixelShade's accessibility service once, then go to **Settings → Apps → PixelShade → ⋮ → Allow restricted settings**. The option only appears after that first attempt.\n\nOpen PixelShade and grant each permission in the list:\n\n1. **Accessibility service:** catches the swipe down and draws the panel.\n\n2. **Modify system settings:** needed for brightness and auto-rotate.\n\n3. **Do Not Disturb access:** needed for the DND and sound tiles.\n\n4. **Notification access:** needed for notifications and media controls.",
+          "changelog": "## What's new\r\n- **Accent colour:** keep Material You, or pick your own colour, with a style (Tonal, Vibrant, Expressive, Fidelity) and contrast choice\r\n- **Material 3 Expressive:** updated theme and settings controls\r\n- **Page indicator** now follows your finger when swiping between tile pages\r\n- **About page** with version info, a link to check for updates, source code and license\r\n\r\n## Fixes\r\n- The brightness slider now reaches the lowest brightness\r\n- The background blur now covers the whole screen instead of a magnified corner\r\n\r\n## Install\r\nDownload `PixelShade-v0.3.0.apk` below. If you have v0.2.0, install over it; your settings are kept.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -512773,18 +512773,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRu4EAABXRUJQVlA4IOIEAADwHQCdASqAAIAAPj0ci0OiIaEWCq0AIAPEoA1MWnfwH43eAprDvX5DdAfzz4M5Vk83Wp+0+6P4EetDzAOdj5iP2u9Zn+wfsd7uf9V6gH9j6iv0APLR9mnyQLwT/CY9Tq7cqgBDQ/+x5lfpHgM/sB7DX6qkN+e94DDPHAMYbPJ9YsHYo1jQnwKjbhWxNVaT8ekAprpD7U3p4cZQrLhnzDGRnlz6GcKE632SWusKcMvNRWiHhGqdoG/21LPSVXLmPLt+fN5tFt1P5zWOP5Prd3/NuS1PncP5PkYA3VqbBZhxq9kLJ2BLw9UZ7MW71NOaPdkGuvjbJ2s1AAD+9muMfKJjOdKK/ptPptNIR/vAf+mmH/hpuNPw01zOTs/DxhRPPnYZo0gAeJ/9onf/w0EIiUT3Zrk6fgGxZvpuoM9B1/9FpOtLR2ef6I8r/4PPZ/Bf6ctBCl8vPKwMOkZL4YdhGjMkcddi6dsO0q1aSFDDzFo4VtDAOs3bajQeGB2ZJI5xIqJnN0jpBqXzy/Xi7KX599sqVWtVRyEyMB/JACnBOQ4U9FJ2Klh2anG4pDv+3PXyXe9quXBESnEht2IanWC1AJBj+91EGXbf9ORcTslMKW1SUIvm1KhSHcMcrLpexnKUwd8X1Br9o0BvMxO2Rt4TnGdlbnqSm5ou4vi7YnFjIIzD6GPIIn9ZQAGEL1PACwvIRjanYpoCriTuWLVp4dn2mdW/jbvwPKhbPn4BWpJnmtnKu+IzZORAqs8IkkSBTzM3pvcfMGZ/6H/llJO4qYkHVSOzcE6bHNlJ/jrxcIvnGqy9r8bNeZ4DbZBgpme5eswNvoSd/5U2v+jUChZa/J7YHGBWPrxAt3TkJEI4i3rtK1DB0KyjKLd7TuIB6KI8l/ojlp9EuIjMOC8kq/ErBbarh4AAS/tL4ZhLoP/gC5VpFCRt2t7++9x2ny//30F8Ium9HtT1t1sC/oQhJp0Ah8g8vwbHYp3szoJjT9BVst5koV1au131AmyLJwPrN+PfQSFWliN4Q1uHF44e3Cz68vJu4D+/UKDA8UHx9er4H/wqyDR8HNpIgFdhtO7/Zt3DCqTj2DyH3Q1gEGabG689gyPrTunJheEKMa45RNJEHO6QjoaQ4yNqrt3T+15aBB9adP2aiLhwVa/mgTE8+9tWnkuLNbJq1j2yubB4L/W3U+i7+VFgoVziE6UtZaB5d6p55/7//SRjf+Z/fO9XctTf/t944llTtu/fVp6ta/hIJudNIm1RdzuPVmJgbzXvN77SJ2cbsxwHLIfwopCBCNuHS/1z3whL7VX1ABDOuM1KJiyHOYhJEmm1kn4rigqR6iStV/uqt89szF+AzlLZqfHHCnyE5CbS/1s3sKWOYHKraHMDK0jl+jD/iVAfdvHQKXxiSz3Q0Ls8VbTyIMeriEm6R0gyBy/Z//6pnihX4rfGmOpH6zGgt36ol8a5sI4hx9qbbGkwllWORycvA1wl1D7v5UxjSOkI24W/5CBUkEz7JZxQ8vC38EP567eubAnT+YDH//V+ZtaywLkc2Fx3/gwAXapTZC2F7+aKL6BdQkSAhERLm0rudytfS4qOV3ru9pthAs32x9eqOL3XDrz1DdFJid4eGcGYkBy4Gzg7aDv8sKYvnvYVmOQUw1s7v07bhyEtugAAAAAAAA==",
-          "releaseTag": "v0.2.0",
-          "version": "0.2.0",
-          "versionName": "0.2.0",
-          "versionCode": "3",
-          "releaseUrl": "https://github.com/dennisjsk/pixel-shade/releases/tag/v0.2.0",
-          "publishedAt": "2026-12-13T08:17:26Z",
+          "releaseTag": "v0.3.0",
+          "version": "0.3.0",
+          "versionName": "0.3.0",
+          "versionCode": "4",
+          "releaseUrl": "https://github.com/dennisjsk/pixel-shade/releases/tag/v0.3.0",
+          "publishedAt": "2026-12-24T21:37:57Z",
           "apk": {
-            "name": "PixelShade-0.2.0.apk",
-            "id": 873706501,
-            "download": "https://github.com/dennisjsk/pixel-shade/releases/download/v0.2.0/PixelShade-0.2.0.apk",
-            "size": 2516252,
-            "sha256": "b8e6da439c338d9b6478c8e6b62984988864befb99604573e6793609c294f30d",
+            "name": "PixelShade-v0.3.0.apk",
+            "id": 936887735,
+            "download": "https://github.com/dennisjsk/pixel-shade/releases/download/v0.3.0/PixelShade-v0.3.0.apk",
+            "size": 2664370,
+            "sha256": "46a92f1ef5a1b22e3d5ce618c9b4e8e88dccc35e3e1a76a183ecaa2f9b1dd87e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "734f48213f0ecdba06012306f732d3c161111aa55d4f9272c2a1a4ca05f36f66"
@@ -512814,7 +512814,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 36,
-            "downloadCount": 17
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -547652,7 +547652,7 @@
           "name": "EdgeSwitch",
           "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
           "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-          "changelog": "Expanded swipe-up action catalog to 30 choices: native media transport and volume, dialer, alarms, flashlight, Android system actions and settings. Existing choices and gestures preserved. Some features need optional permissions and compatible hardware. Android 16 emulator tests passed; physical phone hardware not tested.",
+          "changelog": "Optional built-in authorized ADB/root engine. Settings: Built-in privileged engine. Wireless pairing and per-app authorization; optional Shizuku compatibility companion for existing third-party Shizuku clients, install from engine settings after manually removing any conflicting external Shizuku installation if you choose to switch. Existing external Shizuku supported. Android 16 emulator regressions, signed upgrade, pairing and compatibility verified; physical devices remain untested.",
           "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -547698,23 +547698,26 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
-          "releaseTag": "v1.0.69",
-          "version": "1.0.69",
-          "versionName": "1.0.69",
-          "versionCode": "183",
-          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.69",
-          "publishedAt": "2026-12-24T14:45:02Z",
+          "releaseTag": "v1.0.70",
+          "version": "1.0.70",
+          "versionName": "1.0.70",
+          "versionCode": "184",
+          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.70",
+          "publishedAt": "2026-12-24T21:41:34Z",
           "apk": {
-            "name": "EdgeSwitch-1.0.69.apk",
-            "id": 935047779,
-            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.69/EdgeSwitch-1.0.69.apk",
-            "size": 2287762,
-            "sha256": "9dbbbcd06eb170f825533de6b8ef4798121ae54ec60eda6ef807668eb36858b3",
+            "name": "EdgeSwitch-1.0.70.apk",
+            "id": 936902230,
+            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.70/EdgeSwitch-1.0.70.apk",
+            "size": 59954027,
+            "sha256": "5ea5d79d4f642aa9045bd54f7e73655f828ca5d661bb27edcec01c8b7b85a1b1",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
             ],
             "manifestPermissions": [
+              {
+                "name": "android.permission.ACCESS_LOCAL_NETWORK"
+              },
               {
                 "name": "android.permission.ACCESS_NETWORK_STATE"
               },
@@ -547730,6 +547733,9 @@
               },
               {
                 "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
               },
               {
                 "name": "android.permission.DEVICE_POWER"
@@ -547753,6 +547759,9 @@
                 "name": "android.permission.MODIFY_AUDIO_SETTINGS"
               },
               {
+                "name": "android.permission.NEARBY_WIFI_DEVICES"
+              },
+              {
                 "name": "android.permission.PACKAGE_USAGE_STATS"
               },
               {
@@ -547771,19 +547780,34 @@
                 "name": "android.permission.REQUEST_DELETE_PACKAGES"
               },
               {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
                 "name": "android.permission.SYSTEM_ALERT_WINDOW"
               },
               {
                 "name": "android.permission.USE_BIOMETRIC"
               },
               {
+                "name": "android.permission.USE_LOOPBACK_INTERFACE"
+              },
+              {
                 "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.WRITE_SECURE_SETTINGS"
               },
               {
                 "name": "com.rosan.dhizuku.permission.API"
               },
               {
                 "name": "moe.shizuku.manager.permission.API_V23"
+              },
+              {
+                "name": "za.co.edgeswitch.sidebar.engine.permission.MANAGER"
               },
               {
                 "name": "za.co.edgeswitch.sidebar.permission.APP_SHORTCUT_MENU"
@@ -547794,7 +547818,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 5
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -609690,6 +609714,95 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T22:31:33.060555+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
