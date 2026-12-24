@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T15:31:29.050633+00:00",
+  "generatedAt": "2026-12-24T15:46:30.011798+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -70140,26 +70140,32 @@
       "name": "pocket-bolts",
       "shortDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.",
       "longDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.\n\nPocket Bolts sets up RetroArch and the standalone emulators on AYANEO and Konkr Android handhelds,\n\nand you drive the whole thing with the built-in controller. It installs the emulators from their\n\nofficial sources, creates the folders, picks a core for every system, tunes the settings for your\n\nchip, maps your controller once for every system and signs you in to RetroAchievements. It never\n\nincludes games, BIOS files or any copyrighted material.\n\nFree homebrew games in RetroArch on a Pocket S, with the filters Pocket Bolts sets for it.\n\nThe screenshots of CC BY-SA games are shared under CC BY-SA 4.0. Pocket Bolts does not include or\n\nRecognized models get picks made for each. Any other Android handheld works too: Pocket Bolts picks by\n\nthe chip's power. Treat untested devices as unverified and please tell us how it goes\n\n([Report a problem](#report-a-problem)).\n\nroot (AYANEO's built-in helper, Magisk or KernelSU), AYANEO's own system service, or",
-      "changelog": "**Easier to use with the controller, and Fit sizes the picture the way each core really draws it.**\n\n### Changed\n- **Controller navigation.** After a tap, the first D-pad or A press lands on the page's first control. After scrolling by touch, the D-pad always finds a control again; on Setup it could stop responding. The reason under a disabled button and Setup's Done steps can now be reached too.\n- **Looks, Fit.** Whole pixels are now worked out on the shape and height each core really draws, for NES, Mega Drive, Master System, Game Gear, PC Engine and 32X. On some screens the picture gets larger: on the Pocket DMG, Master System in Genesis Plus GX now draws at 4x.\n- **Emulators.** A standalone installed from its card no longer says \"you already had it\". The card shows its version.\n\n### Fixed\n- **Start** no longer presses the selected control.\n- **Filters** follow the new power's picks when you change the power in Systems. Filters you picked yourself stay.\n- **Report on GitHub** names a recognized device as About does.\n- The temporary copy of an app update that Shizuku installs is removed after the update.\n\n### If you already use Fit\nOpen **Looks** and press **Use these looks** once to get the new sizes. Until then RetroArch keeps the ones it has. No games or saves are affected.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Install\n- From 0.9.0 to 0.9.7: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.8.apk` below (Android 11 or newer).\n\n### Verify\n- APK SHA-256: `deeec90d4b6a759d5b41f8aee3ba802e184e8867e13a9e5620c08c1a949c1886`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
+      "changelog": "**In earlier versions, a game could open with an older save, and a backup import could replace saves you had played since. This version fixes both, and adds Move my library. If you are updating, the first fix needs one choice from you, below.**\n\n### Already set up? Do this once\n**Updating alone does not turn automatic resume off.** It stays on, and an older save can still come back, until you open Pocket Bolts and choose **Turn it off** on Setup's card **An old save can come back**. **Keep it on** leaves RetroArch as it is. If you used Pocket Bolts' settings before and see no card, give system access in Setup's first step so it can read RetroArch's settings; if there is still no card, the resume is already off or you chose to keep it.\n\n- With it off, games open at the title screen with your latest save, and closing a game no longer saves where you stopped. To keep a point, use a normal save state.\n- The last automatic state of each game stays on the device. If it was your only progress in a game, load it in Quick Menu › Save States with **State Slot** set to **Auto**. Don't do this in a game that has a newer save: it can replace that save within seconds.\n\n### Fixed\n- **Older saves coming back.** Bolts turned on RetroArch's automatic resume. If RetroArch was closed by force after you saved in a game, by Bolts applying a setting or by Android, the next start could load an older point. The newer save could then be replaced, with some cores even if you didn't save again. New setups leave it off.\n- **Loading a full backup twice.** On the same device, the second time replaced the saves and states there without keeping a copy. Now every file Bolts replaces is kept beside the new one, as `.before-pocketbolts`, then `-2`, `-3` and so on. Undoing an import also keeps what you played since.\n- **Core settings you saved in RetroArch.** Bolts kept a copy of yours only the first time it wrote its own. Now each one is kept. Lines you type yourself into a file that starts with `# Made by Pocket Bolts` are still lost the next time you apply settings: keep a copy of that file first.\n- **Controller profiles you saved in RetroArch.** Set up everything and importing a backup deleted them. Now they stay, and one for the same controller as Bolts' is kept as a copy.\n- **Saves that seemed gone after setting up.** Bolts could make RetroArch look for saves in another subfolder. New setups now leave that alone where you already have saves. If it happened to you, see below.\n- **Empty backup files.** If Bolts restarted while you were choosing where to save, the file stayed empty and nothing said so. Now it is written, or you see the error.\n- **Buttons missing on small screens.** On the Pocket MICRO 2 and the Pocket DMG, the button that saves a backup could disappear once you chose **Full backup**.\n- **Double press of A.** Opening a section with two quick presses of A also pressed the new page's first button. In **Folders** that made RetroArch use other folders for games, BIOS, saves and states. Now the second press does nothing.\n- **PPSSPP without root.** A memory stick folder two or more levels down, such as `Saves/PPSSPP`, is now found.\n- **Freeze at start.** With the SD card busy, Bolts could freeze for up to a minute when it opened.\n- **Update checks.** A check that got no answer no longer counts as done for an hour.\n\n### New\n- **Move my library** (in Folders) copies your games, BIOS, saves and states to another SD card or folder, checks the copy, and points RetroArch at it. The old copy stays until you delete it, and until then you can go back. Bolts lists the apps you need to set up again. A games folder of your own that you kept with **Keep these** is not included.\n- **Bolts asks before it closes RetroArch.** If RetroArch is open when you change something, you can cancel, save and close your game first. Without system access Bolts can't see this, so close your game yourself.\n- **Folders asks first.** When RetroArch already uses folders you chose, or keeps saves in its own folder or beside your games, you choose between **Keep these** and **Use the new folders**. Set up everything asks too.\n- **Free space** is checked before every download.\n- **Set it up for me** says that it turns on Bolts' accessibility service and turns it off at the end. The service also goes off if the setup is interrupted.\n\n### Emulators\n- **ARMSX2 3.0.5, ARMSX3 1.9.9, Joey64 0.2.18.1 and PPSSPP 2.0.2** are the versions tested with this release.\n- **ARMSX2** may now ask about copying your data to the new folder during **Set it up for me**. Bolts steps aside, you choose, and it finishes the setup.\n- **Joey64** starts with its reports on. **Set it up for me** turns them off and tells you if it can't.\n- **ParaLLEl N64**, a RetroArch core you can choose by hand for N64, showed a black picture and closed RetroArch on the Pocket MICRO 2 with its build of December 24. Pocket Bolts never picks it; Mupen64Plus-Next, its pick, plays fine.\n\nController navigation has many small fixes too: see the changelog.\n\n### If a game shows an older save\nWhether your newer save is still there depends on the core. In our tests, Snes9x (SNES) wrote the older save over the newer one by itself, about 10 seconds after the game opened. mGBA and Genesis Plus GX left the newer save in its file.\n1. Don't save in the game, and don't open other games yet.\n2. Close it from RetroArch's menu (Quick Menu › Close Content).\n3. In Pocket Bolts, choose **Turn it off** on Setup. This protects your other games too.\n4. Open the game again. Don't load the **Auto** slot: it brings the older save back.\n\nIf the older save still shows, the newer one was replaced, and the update can't bring it back. Only a copy you made, such as a full backup, can.\n\n### If your games and saves disappeared after opening Folders\n**Your files are still where they were.** RetroArch is only looking in other folders.\n- **You had not changed RetroArch's folders since you first used Bolts:** press **Restore my confi",
       "package": "com.brumeh.pocketbolts",
       "repository": "BruhMeh/pocket-bolts",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.9.8",
-      "version": "0.9.8",
-      "versionName": "0.9.8",
-      "publishedAt": "2026-12-23T12:13:36Z",
-      "versionCode": "9",
+      "releaseTag": "v0.9.9",
+      "version": "0.9.9",
+      "versionName": "0.9.9",
+      "publishedAt": "2026-12-24T14:44:30Z",
+      "versionCode": "10",
       "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-bolts/3ca4e2511c82175dbd3669173844e68a46609d07/docs/icon-512.png",
-      "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.8",
+      "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.9",
       "embeddedIcon": "data:image/webp;base64,UklGRqYEAABXRUJQVlA4IJoEAADwHgCdASqAAIAAPj0ai0MiIaEYuv08IAPEsQBo2mso899/IfiVe4HTJ01+QPyA9gDpAP0g/t38A3gH6AejN+gHuA9AD/Mf3TrSfRP8tf2Q/uA9kD///v/sNnjL+xdovMCsHfGHhP11fyA4JnG+53xAaSmdK/qP1x86H0H7AX60+iT7APQlTt9ThJnMmt+cHs/Qg9VHHGSRpdvZ5+hlaI01fSzoMNUWteV7q6dbgwil5LU+hBjT1tTh3eVjUiN+OLobSSGHl/IZMbNqLo8xS2fy01GM7tQGU1HXJwBoStoO6Cyu+uhtJfQnfTQrPkc3e//hj/gVGYet/urDU/h+XSIAAP7+P0UCtnCPuKNJUkTVNZ2zmIUwZe5HtCfVo1QFXWrVtbLa3WaQP/aIAry/ta70ljZCBGyvdnqb8m+JJUXRvXhsvRaGcMUXcsdFOS62Y9HFdBBHm4TDcNduKBrJ9vmf9o17cOMcVebKkm/32WQwGbs9jTCoZBZdftWmKmKV2S9ROySJh+hO/5VqqXSz0legLbxic3BoZaA4mF5nW89wZWOIveYQNq2ZXdiGSsDmx6HHAx+w2Oe3+uzmqvslYfFkeWdGHFiM14OC3xP7J1f9wrjxHNPXBJY7zY6LP97QQXJGYpbevO1a2DOwCg2yIzsOiofxs7hXM9TJEd2XJjlZ55aSRxDWzN4kLTXU0uBvSAd7IopYo/ihTr5zpkdf/eyGAarsJG1UTd9xbA2tLQ+gDi+Mcfd9qGmC8j/tdU32LqEpcunz4SUhrlmUNPGzPY10BvrJMeZ/Tf/jvX/m3coexkZG5XDIzgdY2uafQr6gYdBf/1Id/6XTr/NBghBdBbcdQEMu5vdQVaejCUHAXOAocNclN8UVIQwYAIxgJYwWF6+APRi2ZM9Phaf/+r08dLdgCYvjE0VJquKquTfXtqDv1BKSAzhX7jovHKnYg06712lZwHgyeejyuumqvuhK5X+YGvVC0NuPcHoeLH3piUCn//1TPYq1RnjquKkyYTipMmA4pUeOU5sLL6faB2j4rmQGVRCJO44GDWeg9dsM8TKJ2fHSwsTAG7n3lH8Ni6QmoCnWT4AveKQKnO0dKu2kap06UvFkJATpUbYSD2VrF6NXOMDYAIhApSSpC3Sql+WcqDqCXQlkMyLZGTV+l1hJkU91t9iFT30QWPAkCpCj8ar5C/8b8AZKVaqYNtsMawWbmOr8nNVMrQPW0o9L5G37CcJxKOIVXLJOweVLspKhd6Vui2aHRscZ0lRF8J43Lhq3vt9/KKd5XmGf6Lrbv/RqKiuDZXpoWkSbwT86arp/g6Pd80RCCbmzwzyIzjzgqycaaHu634f0Lc45N7x/je2KpPBwh5TVXA56Jl8v2KR2j71FDC9j5Vd0bYt1rAmEcV0xLEEp1dWERjH8PJYt3gFqPVpZe3mNWAdAE5eLAAD/MUKaV9lLmKaHP7kp8yLErnakMvAN9KMAMQTah35NZdw1xPQAaWUcqGZXONSTi8tzR9uTim4V+Z9DxkAlHR5j/4I0vC4bf+LE6Hn4XEMAHfFfANfnO563onwdcAAAAA==",
       "githubStars": 12,
       "apk": {
-        "name": "PocketBolts-0.9.8.apk",
-        "size": 5803158,
-        "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.8/PocketBolts-0.9.8.apk",
+        "name": "PocketBolts-0.9.9.apk",
+        "size": 6130430,
+        "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.9/PocketBolts-0.9.9.apk",
         "manifestPermissions": [
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+          },
           {
             "name": "android.permission.INTERNET"
           },
@@ -70168,6 +70174,9 @@
           },
           {
             "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
           },
           {
             "name": "android.permission.REQUEST_INSTALL_PACKAGES"
@@ -70184,7 +70193,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 35,
-        "downloadCount": 3,
+        "downloadCount": 7,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd"
