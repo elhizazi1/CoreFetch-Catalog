@@ -169893,8 +169893,8 @@
         {
           "name": "MicMask",
           "shortDescription": "MicMask 在手机本地把你的声音实时转换成另一个音色，并直接送进 QQ、微信、游戏等应用的麦克风。对方听到的，就是变声后的声音。",
-          "longDescription": "MicMask 在手机本地把你的声音实时转换成另一个音色，并直接送进 QQ、微信、游戏等应用的麦克风。对方听到的，就是变声后的声音。\n\n宣传图由 [NimoteShot](https://github.com/mobiledevloperlab/nimoteshot) 基于实机截图（`docs/screenshots/01–06.png`）生成。\n\n前往 [GitHub Releases](https://github.com/Taocrypt/MicMask/releases/latest) 下载 `MicMask--android-arm64-v8a.apk`。已安装的用户可以在 App 内「设置 → 其他 → 关于 MicMask → 检查更新」直接升级。\n\n1. **安装 MicMask**，首次打开阅读并同意使用说明，允许麦克风权限。\n\n2. **安装并启动 Shizuku**（Android 11+ 可用无线调试启动，无需电脑和 Root），在 MicMask「设置 → 运行模式」选择「Shizuku 模式」并授权。\n\n3. **获取音色**：在「设置 → 模型仓库」添加你信任的仓库后下载音色，或在「变声 → AI 变声」点「导入模型」导入 `.pth` + `.index`。\n\n4. **开始变声**：选中音色，调整音高偏移（男声→女声 +12），点「开始」。\n\n5. **打开 QQ / 微信 / 游戏** 正常语音即可。戴耳机并打开「实时耳返」可以听到自己的变声效果。\n\n详细步骤、参数说明和排错见 **[使用手册](docs/manual.md)**。\n\n更多问题见手册的 [常见问题与排查](docs/manual.md#常见问题与排查)。\n\nMicMask **不附带任何音色模型**。在「设置 → 模型仓库」填写仓库地址（models.json 链接、GitHub 或 CNB 仓库），或在 AI 变声页导入本地模型。请只使用你本人的声音或已获得授权的模型。\n\n2.1 测试版起，AI 实时变声可以把部分推理交给骁龙 NPU（QNN HTP）：",
-          "changelog": "2.1.2 之后的正式版，包含 2.1.3-alpha.1 的全部改动（逐条说明见下方测试版小节）及以下新增。\n\n**2.1.2 以来的要点**\n\n- AI 变声状态行新增「延迟太高？」自检：检测芯片、温度、电量/省电、内存、档位与实时率、蓝牙，以及在 MicMask 内和切到其他应用后的延迟对比，给出去重建议，部分可一键处理；也可改为只显示「流畅 / 偏慢」\n- 下载模型、音色持续很慢或中断时，弹一次网络说明和三种办法（换备用仓库、换网络、去腾讯频道手动下载）\n- 导出日志新增「问题类型」，选了之后文件名前加「【类型】」（如「【延迟高】标题.zip」），收到日志时一眼能分类\n- 「这台手机不能用 Shizuku 注入」弹窗新增「下载模块」，打开官网模块下载页\n- 模型仓库：可分享 / 复制，「添加仓库」自动识别剪贴板；添加官方仓库时说明音色由社区维护、仅供试用，添加非官方仓库前需确认风险；获取完成醒目提示去 AI 变声页查看，并拦截反复刷新\n\n**本次新增（2.1.3-alpha.1 之后）**\n\n- 添加官方模型仓库（地址含 Taocrypt/MicMask）时弹一次说明：音色由社区维护、仅供试用、不保证效果；本项目不提供额外音色（尤其是未授权或有版权的模型），有授权音色可到仓库 PR 投稿或自建仓库；MicMask 开源免费，免责声明见仓库 README\n- 设置 → 模型仓库：获取成功后醒目提示拿到几个音色，可一键去 AI 变声页查看；获取中不重复刷新，刚刷新完 10 秒内再点只提示\n- 模型仓库可分享 / 复制给别人；「添加仓库」自动识别剪贴板里的分享文字或仓库链接并填好（已添加过的只提示）\n- 添加或改成非官方仓库前弹风险确认，确认后才保存",
+          "longDescription": "MicMask 在手机本地把你的声音实时转换成另一个音色，并直接送进 QQ、微信、游戏等应用的麦克风。对方听到的，就是变声后的声音。\n\n宣传图由 [NimoteShot](https://github.com/mobiledevloperlab/nimoteshot) 基于实机截图（`docs/screenshots/01–06.png`）生成。\n\n前往 [GitHub Releases](https://github.com/Taocrypt/MicMask/releases/latest) 下载 `MicMask--android-arm64-v8a.apk`。已安装的用户可以在 App 内「设置 → 其他 → 关于 MicMask → 检查更新」直接升级。\n\n1. **安装 MicMask**，首次打开阅读并同意使用说明，允许麦克风权限。\n\n2. **安装并启动 Shizuku**（Android 11+ 可用无线调试启动，无需电脑和 Root），在 MicMask「设置 → 运行模式」选择「Shizuku 模式」并授权。\n\n3. **获取音色**：在「设置 → 模型仓库」添加你信任的仓库后下载音色，或在「变声 → AI 变声」点「导入模型」导入 `.pth` + `.index`。\n\n4. **开始变声**：选中音色，调整音高偏移（男声→女声 +12），点「开始」。\n\n5. **打开 QQ / 微信 / 游戏** 正常语音即可。戴耳机并打开「实时耳返」可以听到自己的变声效果。\n\n详细步骤、参数说明和排错见 **[使用手册](docs/manual.md)**。\n\n更多问题见手册的 [常见问题与排查](docs/manual.md#常见问题与排查)。\n\nMicMask **不附带任何音色模型**。在「设置 → 模型仓库」填写仓库地址（models.json 链接、GitHub 或 CNB 仓库），或在 AI 变声页导入本地模型。请只使用你本人的声音或已获得授权的模型。\n\n2.1 测试版起，AI 实时变声可以把部分推理交给骁龙 NPU（QNN HTP）；2.1.4-alpha.7 起天玑也可以用 NPU（见本节末）：",
+          "changelog": "2.1.3 之后的正式版，包含 2.1.4-alpha.1 到 alpha.17 的全部改动（逐条说明见下方测试版小节）及以下新增。\n\n**2.1.3 以来的要点**\n\n- 新增 MeanVC2「声纹音色」：录 5–10 秒或选一段音频提取声纹，零样本实时变声；可选「高频补全」（LavaSR / NovaSR）\n- 天玑 NPU：声码器、HuBERT、音高（RMVPE）可上 NPU；骁龙 NPU：HuBERT、音高可上 NPU。NPU 偶发卡顿时本次自动改用 CPU\n- 实时变声更稳：断流后更快回落、改参数不再偶发卡死、目标开麦约 2 秒才有声音的情况改善、QQ 连发语音不再提示「音频被禁止」、蓝牙耳机下抖音录像能变声\n- 输入降噪更连贯，不再把持续说话、唱歌慢慢当噪声压掉；实时耳返新增「耳返音量」\n- 输入通道选蓝牙耳机时可开「按需占用」，只在目标应用录音时占用通话链路\n- 音色独立配置（每个音色记住音高、音量、共振峰等）；共振峰新增算法可选；导入 Applio 训练的 .pth 修复\n- 「指定 App」支持应用分身，超过 16 个目标也正常\n- 悬浮窗：静音开关；放本地音频时显示可拖动的进度条\n- 系统权限模块：防卡开机自救、开机诊断、可在 Magisk / KernelSU / APatch 里一键更新；进程内供音兼容抖音等字节系应用\n- 传音：收发编码分离、立体声发送、多台同时接收、已配对电脑可远程切换音色、「传音时不熄屏」\n- 界面：模糊顶栏、柔光 / 液态玻璃底栏、宽屏侧栏、连续曲率圆角、展开动画、快捷设置磁贴；Android 12+ 启动页图标动画\n- 反馈问题与导出日志：描述规则统一、截图本地压缩、提交失败引导到腾讯频道；导出日志带系统音频状态\n- 感谢 @zugsj666（PR #5、#18、#20、#24–#27、#29、#31–#35）与 @mnrval（PR #28）的贡献\n\n**本次新增（2.1.4-alpha.17 之后）**\n\n- 语音页音效包、本地音频两页的「送麦时外放」改为同一个开关，在哪页改两页都跟着变（「送麦时循环」本来就是同一个）；升级前任一页开着就算开。\n- 修复停止变声后音效 / 本地音频还在播放（「送音时同时外放」的那一份没停；下次开始变声也会接着上次的位置放）。变声中拖动音效音量立即生效，不用重播。\n- 悬浮窗放本地音频时，「停止音效」右边显示进度条和时间，可以拖动跳转；只在播放本地音频时出现。播放结束改为按实际播放位置判断，拖动后也不会提前或延后结束。\n- 悬浮窗：模式按钮不再每秒跟着性能信息整行重建，只在状态变化时更新；控制窗没手动调过高度时，内容超过屏幕约 78% 就封顶、在窗内滚动，不再伸出屏幕外（感谢 @mnrval，#28）。\n- 启动页：Android 12 及以上冷启动时，图标改为约 1 秒的绘制动画（底板浮现，白色描线勾出面具和话筒，自下而上填色，面具睁眼，两侧声波向外扫出）；App 先加载好会提前收尾，系统关闭动画时直接显示图标。Android 11 及以下不变。\n- 导出日志：有 Shizuku 或 ROOT 时多带一份系统音频状态和录屏相关的系统日志；变声时其他应用（如手机自带录屏）开始或结束录音也会记进日志，方便排查「录屏结束后卡住、视频没保存」这类问题。\n- 部分小米 / 红米手机（HyperOS，Android 15）用 Shizuku 时，一开始变声就报「SecurityException: Given calling package android does not match caller's uid 2000」、变声启动失败：开始录音被拒时改用另一种方式读系统设置并自动重试一次，其他机型不受影响。",
           "icon": "https://raw.githubusercontent.com/Taocrypt/MicMask/792ede0f1ca1097a76dc6c8b36677c32d4254402/app/src/main/res/drawable-nodpi/float_logo.png",
           "banner": "https://raw.githubusercontent.com/Taocrypt/MicMask/792ede0f1ca1097a76dc6c8b36677c32d4254402/docs/screenshots/banner.png",
           "declaredRequiresShizuku": null,
@@ -169931,26 +169931,28 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.1.3",
-          "version": "2.1.3",
-          "versionName": "2.1.3",
-          "versionCode": "192",
-          "releaseUrl": "https://github.com/Taocrypt/MicMask/releases/tag/v2.1.3",
-          "publishedAt": "2026-12-05T07:55:33Z",
+          "releaseTag": "v2.1.4",
+          "version": "2.1.4",
+          "versionName": "2.1.4",
+          "versionCode": "210",
+          "releaseUrl": "https://github.com/Taocrypt/MicMask/releases/tag/v2.1.4",
+          "publishedAt": "2026-12-24T19:06:34Z",
           "apk": {
-            "name": "MicMask-2.1.3-android-arm64-v8a.apk",
-            "id": 835787294,
-            "download": "https://github.com/Taocrypt/MicMask/releases/download/v2.1.3/MicMask-2.1.3-android-arm64-v8a.apk",
-            "size": 33319845,
-            "sha256": "4fdfa4e2f8d149314a2e354a3c7b65b5f8ab5ee619b4ce1c1cf46665d7282dd0",
+            "name": "MicMask-2.1.4-android-arm64-v8a.apk",
+            "id": 936269780,
+            "download": "https://github.com/Taocrypt/MicMask/releases/download/v2.1.4/MicMask-2.1.4-android-arm64-v8a.apk",
+            "size": 38652502,
+            "sha256": "d03b6d871a6eb678e205f5fd212b83e701499673376845d047716093cbb455da",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a4c0eec5b98a245332b5bcfe48f1b3b925e3dac87dbffd9b8f4286918b143ca4"
             ],
-            "downloadCount": 178755,
             "manifestPermissions": [
               {
                 "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
               },
               {
                 "name": "android.permission.BLUETOOTH",
@@ -169981,6 +169983,9 @@
                 "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING"
               },
               {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
                 "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
               },
               {
@@ -170004,6 +170009,9 @@
               },
               {
                 "name": "android.permission.READ_MEDIA_AUDIO"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
               },
               {
                 "name": "android.permission.RECORD_AUDIO"
@@ -170031,7 +170039,8 @@
               }
             ],
             "minSdkVersion": 26,
-            "targetSdkVersion": 34
+            "targetSdkVersion": 34,
+            "downloadCount": 477
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -246758,7 +246767,7 @@
           "name": "kiosk-satellite",
           "shortDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.",
           "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
-          "changelog": "## What's new in Kiosk Satellite 2026.12.34\n\nThis update adds support for the Echo 2nd gen (radar) Kiosk Satellite Edition image, animated weather scenes on the Clock and weather card, smooth transitions for lights and selects on the Light card. Plugin screensavers can now handle every touch and step their slides. Playing music with Sendspin uses less CPU, most of all on 32-bit kiosks such as the Echo Show 5. It also fixes answers cut off on a speaker with a slow text-to-speech engine and Quick Controls with a TV remote.\n\n### New Feature: Echo (2nd gen) (radar) image\n\nThe Kiosk Satellite Edition of LineageOS 18.1 (Android 11) now supports the 2nd generation Echo (radar, model XC56PY). It turns the Echo into a voice satellite, intercom and speaker for Home Assistant. The Echo has no screen, so Kiosk Satellite runs headless on it as on the Echo Dots. The image will be released shortly after this version. See the [Echo (2nd gen) guide](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/echo-2nd-gen.md).\n\n- **Its own image.** The Echo Dot (2nd gen) image starts on an Echo, but it leaves the tweeter silent and sounds muffled. The Echo's image plays both the woofer and the tweeter and corrects the sound of the speaker.\n- **System updates, the buttons and the light ring.** New releases of the image show up in the remote admin and as the **Firmware** entity in Home Assistant, where you can install them. The buttons and the light ring work as on the Echo Dot (2nd gen).\n\n### New Feature: Animated weather scenes (#2124)\n\nThe sky behind the time on the Clock and weather card was a still picture. With **Weather scene** on it now moves.\n\n- **Motion for each condition.** Clouds drift, rain, snow and hail fall, stars twinkle and lightning strikes now and then. Each weather condition has its own motion at dawn, by day, at dusk and at night in every skin.\n- **Light on the kiosk.** The scene is only drawn as often as its motion needs, 10 to 20 times a second. It stops while the card is off screen, under a screensaver that covers the dashboard or when Android's animations are off.\n- **Animate scene.** Turn it off in the card's settings to keep the sky still. See [Cards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#cards) for details.\n\n### New Feature: Transitions for lights on Native Dashboards (#2123)\n\nA light changed from a native dashboard jumped to its new brightness or color.\n\n- **Lights fade over 2 seconds.** This applies to on and off, brightness, color and color temperature, from any card and from more info. A light that cannot fade changes at once, as before.\n- **Transition.** Set how many seconds the change takes under **Controls** on a Light card or under **Actions** on a Tile or Button card with a light. Set it to **Off** to send none.\n- **In code.** The key is `transition` and any card takes it. An action that calls a light with its own `transition` keeps it. See [Cards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#cards) for details.\n\n### New Feature: More control for plugin screensavers (#2128)\n\n- **Slide buttons.** **Screensaver next slide** and **Screensaver previous slide** in Home Assistant now also step a plugin's screensaver when the plugin supports it. See [Step slides](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/screensavers.md#step-slides) for details.\n- **Every touch.** A plugin screensaver that takes taps always closed on a double tap, so two fast taps to skip photos closed it. A plugin can now turn the double tap off and close the screensaver itself. Motion, a face, the wake word and the back button still close it. See [Close it yourself](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/screensavers.md#close-it-yourself) for details.\n- **Existing plugin screensavers work as before.**\n\n### Improvements\n\n- **Selects on the Light card (#2122).** **Scenes** in the card's settings now also takes selects and input selects, such as the presets of a WLED light. Each one is a chip beside the scene chips that shows the option picked. A tap opens the list of the others.\n- **Lower CPU use while playing music with Sendspin.** The audio for echo cancellation is now processed in native code. The floating player, scrolling titles and synced lyrics are redrawn less often. On quad-core 32-bit kiosks such as the Echo Show 5, the 200K echo cancellation model no longer keeps a core busy while it waits for audio.\n- **Clearer colors in the dark theme of the Linen skin.** The page, cards and text had a brown tint and are now close to a neutral gray. The colors of icons, graphs and dials are a little stronger. The light theme is the same.\n- **Scene chips in the colors of the skin.** The icon of a scene chip on a Light card had the same color in every skin. It now has the skin's own color of that name, as the icon of a Tile card does.\n- **Lightning behind the clouds.** The bolts in the weather scene of the Clock and weather card were drawn over the clouds. They now come out from behind them and are a little longer.\n- **Restoring the microphone on Fire tablets in the docs (#2127).** The Fire tablet guide now has a Home Assistant automation that grants the microphone permission again through Shizuku after Fire OS revokes it. See [Grant It Again from Home Assistant](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/fire.md#grant-it-again-from-home-assistant) for details.\n\n### Fixes\n\n- **Answers cut off on a speaker with a slow text-to-speech engine (#2126).** With **Play sounds on** set to a media player, an engine that takes long to make the audio had its answers cut off by the done chime or not heard at all. The answer now plays to its end before the done chime or the follow-up. Announcements had the same problem and have the same fix.\n- **Quick Controls with a TV remote (#2041).** Back on a remote opened Quick Controls, but the arrows did nothing there. The arrows now move through",
+          "changelog": "## What's new in Kiosk Satellite 2026.12.35\r\n\r\nThis update fixes a bug introduced in 2026.12.34 that could stop echo cancellation from working after a spoken answer or an announcement. It also makes the wake word easier to trigger while music plays and adds presets to the extra button of the Light card.\r\n\r\n> [!IMPORTANT]\r\n> **If you installed 2026.12.34, please update to this version.** The bug affects kiosks that use Kiosk Satellite's echo cancellation. After an answer or an announcement, the kiosk could stop removing its own sound from the microphone, so the wake word was harder to trigger over music.\r\n\r\n### Improvements\r\n\r\n- **Wake words over music.** vsWakeWord now needs less confidence while the kiosk plays audio, so you can say the wake word over loud music at a normal volume. Your sensitivity setting stays the same.\r\n- **Less distortion with microphone gain.** Loud or close speech could clip when **Microphone gain** boosted the microphone. The peaks are now softened instead.\r\n- **New microphone levels on Echo devices.** The base gain is 8 dB lower on every Echo running a Kiosk Satellite Edition image, which leaves room for loud speech over music. It is now 16 dB on both Echo Show 8 generations, 12 dB on both Echo Show 5 generations, 19 dB on the Echo Dot (3rd gen), 2 dB on the Echo (2nd gen) and -3 dB on the Echo Dot (2nd gen). The **Microphone gain** slider's 0 dB is still the right level for each device.\r\n- **Presets on the extra button of the Light card (#2136).** **Extra button** in the card's settings now also takes a select or an input select, such as the presets of a WLED light. The button opens the list of options and the option picked shows under the light's name. The card keeps its height, while a select among the scene chips makes it taller. See [Cards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#cards) for details.\r\n- **Echo (2nd gen) guide.** The new guide covers the Kiosk Satellite Edition image for the 2017 Echo (`radar`, model XC56PY): setup, the wake word engines, the microphone gain, the equalizer, the buttons, the light ring and system updates. See the [Echo (2nd gen) guide](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/echo-2nd-gen.md).\r\n\r\n### Fixes\r\n\r\n- **Echo cancellation lost after a spoken answer or announcement.** Since 2026.12.34, the audio of spoken answers and announcements did not reach the echo canceller. The canceller could then settle on the wrong delay and leave the music that played afterward in the microphone. It now gets that audio again.\r\n- **Percentage on two lines on a narrow Light card.** On a Light card half a section wide on a small screen, the % sign could wrap under the number on the slider. The percentage now stays on one line and moves onto the filled part when there is no room beside it. A slider too narrow for the number shows none.\r\n\r\n### Thank you for your support\r\n\r\nPlease consider supporting my work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea). I test everything on real hardware, which means buying devices to reproduce issues and check changes across different manufacturers and Android flavors. Your contributions help cover those purchases and make that testing possible.",
           "icon": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/remote-ui/static/ks_banner_dark.svg",
           "declaredRequiresShizuku": null,
@@ -246795,18 +246804,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "2026.12.34",
-          "version": "2026.12.34",
-          "versionName": "2026.12.34",
-          "versionCode": "415",
-          "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.34",
-          "publishedAt": "2026-12-24T15:38:41Z",
+          "releaseTag": "2026.12.35",
+          "version": "2026.12.35",
+          "versionName": "2026.12.35",
+          "versionCode": "416",
+          "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.35",
+          "publishedAt": "2026-12-24T18:40:34Z",
           "apk": {
-            "name": "kiosk-satellite-2026.12.34.apk",
-            "id": 935411352,
-            "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.34/kiosk-satellite-2026.12.34.apk",
-            "size": 276083750,
-            "sha256": "527f0816e1ecc8f7c0ba463d73964ba0bf53293e4f6ef6071fe2a3bdfd65d7b5",
+            "name": "kiosk-satellite-2026.12.35.apk",
+            "id": 936230044,
+            "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.35/kiosk-satellite-2026.12.35.apk",
+            "size": 276100134,
+            "sha256": "40998fe4f0bb2e91bb78d795ba7fffecd58410d657954a17b9bc42d2e53d4f52",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -246941,17 +246950,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 20
+            "downloadCount": 27
           },
           "variants": [
             {
-              "name": "kiosk-satellite-2026.12.34.arm64-v8a.apk",
-              "id": 935414228,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.34/kiosk-satellite-2026.12.34.arm64-v8a.apk",
+              "name": "kiosk-satellite-2026.12.35.arm64-v8a.apk",
+              "id": 936232899,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.35/kiosk-satellite-2026.12.35.arm64-v8a.apk",
               "size": 119832025,
-              "sha256": "a0418fb04545fab190dd335af5fe285cdd4621858acdd6225eec9d8b2ddec8d2",
-              "versionCode": "415",
-              "versionName": "2026.12.34",
+              "sha256": "809e2f8807ea572b67270b60ee83fe39b955ddf578d14109184909336fc65ccb",
+              "versionCode": "416",
+              "versionName": "2026.12.35",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -247086,16 +247095,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 290
+              "downloadCount": 262
             },
             {
-              "name": "kiosk-satellite-2026.12.34.armeabi-v7a.apk",
-              "id": 935413721,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.34/kiosk-satellite-2026.12.34.armeabi-v7a.apk",
-              "size": 101352413,
-              "sha256": "401246afcb47369408163e9e12a9e37a6a9e056b4c6304026f7840fcc2c4ea22",
-              "versionCode": "415",
-              "versionName": "2026.12.34",
+              "name": "kiosk-satellite-2026.12.35.armeabi-v7a.apk",
+              "id": 936231849,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.35/kiosk-satellite-2026.12.35.armeabi-v7a.apk",
+              "size": 101368797,
+              "sha256": "a7b108f35a85a65f3c842760e79aa468751820b12a3dd4db329a856b24cc583a",
+              "versionCode": "416",
+              "versionName": "2026.12.35",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -247230,16 +247239,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 247
+              "downloadCount": 187
             },
             {
-              "name": "kiosk-satellite-2026.12.34.x86_64.apk",
-              "id": 935415601,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.34/kiosk-satellite-2026.12.34.x86_64.apk",
-              "size": 110387584,
-              "sha256": "d8744f75aabbd1a21342f60bd3ddeca376133f56ceadcf2d549a71f333514642",
-              "versionCode": "415",
-              "versionName": "2026.12.34",
+              "name": "kiosk-satellite-2026.12.35.x86_64.apk",
+              "id": 936233296,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.35/kiosk-satellite-2026.12.35.x86_64.apk",
+              "size": 110403968,
+              "sha256": "f203de328b67b319266c5c2d046bdcd159e65005f29b07fa1d2c1ab2698ea823",
+              "versionCode": "416",
+              "versionName": "2026.12.35",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -247374,7 +247383,7 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 15
+              "downloadCount": 9
             }
           ],
           "publisherMetadataMatched": false
@@ -464548,7 +464557,7 @@
           "name": "Bellatrix",
           "shortDescription": "Bellatrix turns an Android device into a coherent desktop workspace: floating windows, a real",
           "longDescription": "Bellatrix turns an Android device into a coherent desktop workspace: floating windows, a real\n\ntaskbar, a start menu, an action center, and a full suite of built-in utilities. One runtime drives\n\nthe whole shell. Guest apps, terminals, files, and coding agents all open inside Bellatrix windows\n\nusing Bellatrix UI — there is no second home screen or parallel desktop to switch to.\n\nBellatrix home is hard-coded to one page. Widgets and faces are ordinary tiles on that native home;\n\nan owl file's `page:` is ignored, and tiles may overlap. Long-press empty home to create a widget file\n\nor to edit the two declarative surface files: `~/.config/bellatrix/widgets/home.owl` and\n\n`~/.config/bellatrix/widgets/taskbar.owl`. `home.owl` draws over the real desktop area; `taskbar.owl`\n\nrestyles the real native taskbar views themselves — there is no second taskbar. They start transparent,\n\nso the shipped Bellatrix look stays; set an opaque `background`, `radius`, `border`/`borderColor`,\n\n`padding`, a visible `Flex`/`Row`/`Column` `gap`, or a visible `Text` color in `taskbar.owl` to change\n\nthe native bar. Lay modules out with `Flex`, `Box`, `Anchor` and the `anchor` property (owl 24),",
-          "changelog": "# Bellatrix v3.4.28\n\n## What's New / Changelog\n\n\n### Added\n- The app's whole data directory is now visible inside the guest at its real path `/data/data/com.bellatrixos`, bound in `Proot` next to the existing per-directory binds, so agents and scripts can browse and clean everything under it (the rootfs, launcher data, fonts, caches, legacy leftovers) instead of only the individually bound folders.\n\n## Install\n\n- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29).\n- Download `Bellatrix-3.4.28-2402c5f.apk` from this release and open it to install.\n- Or open this release in Chrome and tap the APK asset.\n- **PC Update → Check for updates** inside the launcher also reads this release.\n- If replacing a build with a different signing certificate, uninstall it first.\n\n## Verification\n\n- SHA-256: `fccb4fa0f330d81a8acfcfb9334eb0a7d3f7d9f95952355f9fc5815693a435df`\n- Version code: 128\n- Signed and assembled by GitHub Actions only, from commit `2402c5f94a142171558cf8310f6a730720d06399`.\n\n## Full Changelog\n\nhttps://github.com/Zaineedyou/Bellatrix/compare/v3.4.27...v3.4.28",
+          "changelog": "# Bellatrix v3.4.29\n\n## What's New / Changelog\n\n\n### Fixed\n- App drawer search matched letters anywhere in an app's name, so typing \"c\" listed apps with a \"c\" in the middle: `rank()`/`strongMatch()` now only match from the start of the name, a word or its initials (substring and out-of-order matches are gone).\n- The app drawer didn't list apps alphabetically in every section: `android.drawer` now hands them over sorted by name, so each kind's section reads A-Z whatever order its source lists in.\n- Android apps could vanish from the drawer and stay gone until the next package change: a failed `LauncherApps` listing (a transient binder error) emptied that profile's apps and pinned shortcuts; both now keep what they showed until a listing succeeds.\n- The drawer's \"open in window\" action on Android apps and shortcuts launched a system freeform window; the entry is gone for them now — `window` is only offered for owl and Linux apps, which open in Bellatrix's own window layer.\n\n## Install\n\n- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29).\n- Download `Bellatrix-3.4.29-e405d2d.apk` from this release and open it to install.\n- Or open this release in Chrome and tap the APK asset.\n- **PC Update → Check for updates** inside the launcher also reads this release.\n- If replacing a build with a different signing certificate, uninstall it first.\n\n## Verification\n\n- SHA-256: `76ab7daa07c5f53266bbaf96422980bccfcbce9c8934cb666ff82c120b896bfd`\n- Version code: 129\n- Signed and assembled by GitHub Actions only, from commit `e405d2d92c0088041784259ddd3fe3d544806358`.\n\n## Full Changelog\n\nhttps://github.com/Zaineedyou/Bellatrix/compare/v3.4.28...v3.4.29",
           "icon": "https://raw.githubusercontent.com/Zaineedyou/Bellatrix/8627e36ed4d0c625c28223a1299b904873cfe46f/app/src/main/res/drawable-hdpi/notification_oversize_large_icon_bg.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -464584,18 +464593,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRvQCAABXRUJQVlA4IOgCAABQGACdASqwALAAPj0ejkSiIaGRfFyMIAPEtLdxoA5Bltdk8/inVm5LZIB9lfvFdD4d9bNcqZen9q+6f2U/QH/S/v3wBfyf+x9Uf9nvYl/VUWE3Fwz4GcXDPgZxcM5v2RBSWgXDOWobhwD5cngofBRSswvW08HR7SKqUff28P63PR6dAs4si7auUspnpCjI6jr03hXjPbDDUySqBkj8WcSemh2YgyIFgZoSL6vTnwnkFu5j3hXjPgX5rqgRcBBf+1m2opVMbailUxtmQAD+/3FW87HtcAAA6xN3/sp+7e6alb8rV6NL+rfLOzdfDBfY3lP0TQwUVX3/809evy2lDFf7MFYcn2q1ybf18YTXu6BRajt88RF1N32XWP2gP/DfGysq4A9DICw+3qhoSLu5Bjtbd02UBcQyRMx03AF1WL3r7TQ8/utC8MmMZLYwGYbMM/Pdru5LWezHO0ziXJW5Qbz7x/jFvXcSZPMVsxkdR1CDCex6Nuybt7PkrrFlyPH1QGoo72kerH1DypX5iRfYsrYYMGaWVmamkEMcShp6d9AtUkTL26zGlXGcoyj8u9RYU4nptZO3uSctTbvEuGLUN/QTCtqt6bmzcD0ONpdXzMzCFYlq7mHwaVO64n7Mjk8nkCNeXtouB3fCQ6IZ17lXIsY1RrIfCVDmjX0/WCr1CMerDAx394wT+We3Rn4RHKI4uakjdDI2VQoKU5niO0VeGsWUO/8P6i1/+wyY7yx/MZ8b9QcxY06UfnqFZ3tFVX8880cCL7lMZE21mzNNePvl1RsQoWcQ7y9Ui/xR44fqirMDh/M/TrNaBzcAJbWv/ejLaAOeWLl+eN6Mant/51V9qOSupQlr/hP/a+/Kk8q1Yrc5zSzPJCraI+Vq1QJTDAcmWaVAvCl/pbxiZ09QoX71SWA1Yi5lcMf+Jetaub4qPx7fk/6146KTwY7LsOKfK60t9L5iSNs4TKSobgJQHsunl3e7nu897EAAAAA=",
-          "releaseTag": "v3.4.28",
-          "version": "3.4.28",
-          "versionName": "3.4.28",
-          "versionCode": "128",
-          "releaseUrl": "https://github.com/Zaineedyou/Bellatrix/releases/tag/v3.4.28",
-          "publishedAt": "2026-12-24T14:57:43Z",
+          "releaseTag": "v3.4.29",
+          "version": "3.4.29",
+          "versionName": "3.4.29",
+          "versionCode": "129",
+          "releaseUrl": "https://github.com/Zaineedyou/Bellatrix/releases/tag/v3.4.29",
+          "publishedAt": "2026-12-24T19:09:51Z",
           "apk": {
-            "name": "Bellatrix-3.4.28-2402c5f.apk",
-            "id": 935105959,
-            "download": "https://github.com/Zaineedyou/Bellatrix/releases/download/v3.4.28/Bellatrix-3.4.28-2402c5f.apk",
-            "size": 114330297,
-            "sha256": "fccb4fa0f330d81a8acfcfb9334eb0a7d3f7d9f95952355f9fc5815693a435df",
+            "name": "Bellatrix-3.4.29-e405d2d.apk",
+            "id": 936283477,
+            "download": "https://github.com/Zaineedyou/Bellatrix/releases/download/v3.4.29/Bellatrix-3.4.29-e405d2d.apk",
+            "size": 114330873,
+            "sha256": "76ab7daa07c5f53266bbaf96422980bccfcbce9c8934cb666ff82c120b896bfd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9cc3ba01c15dda28628d079403132adcd8565f0a6608458801792b7122dc16bc"
@@ -464711,7 +464720,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 3
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -609143,6 +609152,95 @@
         "deferred_update_guard": 2,
         "updated": 1,
         "unchanged": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T20:01:31.737382+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
