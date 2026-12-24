@@ -172705,7 +172705,7 @@
           "name": "Spectra",
           "shortDescription": "Spectra — Every shade of control.",
           "longDescription": "Spectra — Every shade of control.\n\nDesign SystemMaterial 3 Expressive\n\nMin / Target SDKAndroid 12 (31) / 17 (37)\n\nSpectra is an Android tweak and utility app built with Jetpack Compose in **Material 3 Expressive**. Many features use Shizuku or root for system-level control.\n\nWhen you install Spectra you may see a warning saying the app is **blocked by Google Play Protect**, with no option to continue.\n\nThis is an Android restriction on apps installed outside the Play Store that can use sensitive permissions such as **Accessibility** or **Notification Listener**. Spectra uses both for some features. The APK is not harmful. You can read and build the source yourself.\n\n1. On the blocked screen, tap **More details**, then **Install anyway** (if the option shows up).\n\n2. If it does not, open the **Play Store**, tap your profile picture, then **Play Protect**, then the **settings** icon, and turn off **Scan apps with Play Protect** for the install. Turn it back on afterwards.\n\n3. If the Play Protect toggle is greyed out, **Advanced Protection** (Pixel and some other phones) is blocking sideloading. Turn it off in **Settings > Security**, then try again.\n\nOnly download Spectra from the [official GitHub Releases](https://github.com/shreyagarwal72/Spectra/releases).\n\nSpectra includes **50+ tools**. Availability depends on your device, Android version and the access you grant.\n\nApp[\"Spectra\"] --> Theme[\"Material 3 Expressive theme\"]",
-          "changelog": "### Spectra v3.0 (300) - Smooth Spectrum\n\n<img src=\"https://raw.githubusercontent.com/shreyagarwal72/Spectra/main/docs/releases/banner-v3.0.png\" alt=\"Spectra v3.0 Smooth Spectrum\" width=\"100%\">\n\nSmoother back gestures, much smarter Flows and a festive new look.\n\n#### ✨ Back Gesture & Motion\n- Page changes and the back gesture are rebuilt to feel smooth and consistent.\n- One consistent animation for opening and closing pages, and for going back when Bento Home is off.\n- The page shrinks as you swipe back and slides away when you let go, while the page underneath stays blurred and dimmed.\n- The bottom bar now follows your finger.\n- Home keeps your filter, and your list and header stay where you left them.\n- Fixed see-through or overlapping screens, full-size headers during the swipe, and the outgoing page turning blurry.\n\n#### ❄️ Winter Spectrum\n- New **Holiday theme** setting: Automatic (20 December to 2 January), On or Off.\n- A star on the welcome prism, snowflakes in headers and a star burst at launch.\n- Home says Happy holidays. Your colors stay the same.\n\n#### 👋 Welcome Screen\n- New opening with a prism animation.\n- Pick your home layout, theme and wallpaper colors during setup.\n- Set up permissions from the last page.\n- \"What's new\" can switch on Bento Home.\n\n#### 🔲 Grid Home & Search\n- New grid and list button on Home (moved out of Settings).\n- New **Bento Colors** setting: theme colors or soft colors.\n- New tile shapes, with favorites shown above the grid.\n- Fixed cut-off and scrolling tile text, and tiles spinning all the time.\n- Fixed the app shrinking with a black border during search, and the search hint wrapping.\n\n#### ⚡ Flows: Automation\n- If / Else-if / Else, ForEach, Repeat, While, Try/Catch, Wait Until, and running other flows with parameters.\n- AND / OR / NOT conditions, expressions, and local, global and persistent variables.\n- Normal, test and dry run modes, a kill switch, loop guards and timeouts.\n- HTTP/MQTT request builders for Home Assistant, MQTT, ntfy, Telegram, Discord, Slack and Tasker.\n- Flows can use Back Tap, Flip to DND, Motion Alert, Intruder Selfie, SOS, Notification Hub, Freezer, Temp Permissions and Charge Limit.\n\n#### 🔗 Flows: Triggers & Tools\n- `spectra://flow/run` links, token-protected `RUN_FLOW` requests and an opt-in local webhook (off by default, token required).\n- NFC tag support with six starter templates (disabled by default). Web links are rejected.\n- One event router that registers only what enabled flows need, with per-rule cooldowns.\n- Editor groundwork: undo, search and move, and validation of imported or AI-drafted flows.\n\n#### 🛡️ Flows: Safety & Reliability\n- Dangerous actions need per-flow approval, and imported or AI-drafted flows arrive disabled.\n- Every step reports done, skipped or failed, with a reason.\n- Per-step failure setting: carry on (default), stop, or retry with a growing pause.\n- Run history survives restarts. Notification text, web responses and other apps' content are never logged.\n- A copy of your flows is kept before a save that would change their format.\n- `{{name}}` works alongside `%NAME`, and `%APP` no longer breaks `%APP_NAME`.\n- Fixed global variable updates not reaching later steps in the same run.\n- Existing flows from older versions still load.\n\n#### 🧹 Debloater Rebuild\n- Rebuilt on Canta's package engine, with removals re-checked and failures reported.\n- Updated system apps can be reset to factory version first.\n- More reliable UAD list updates with a mirror fallback.\n- Dependency warnings, a stop button and protected core apps.\n- The last 20 batches can be undone. Old backups and Canta presets can be imported.\n- New screen with icons, tier badges, app details and multi-select.\n\n#### ⚠️ Upgrading from a 3.0.x beta\n- Back up your settings, uninstall the beta, then install v3.0. Android blocks a direct update because beta version codes are higher.\n\n#### ✨ New Features\n- **site**: tour gallery, progress bar and scroll hint\n- **site**: redesign the home page\n- **site**: new header, features and ratings pages; fix sticky header and hidden buttons\n- **site**: redesign download page and add Orion Store, Obtainium and release links\n- **site**: new 46s promo video on the tour\n- **site**: M3E tour look across the site, connected tour and first-visit flow\n- **i18n**: translate headers, feature rows and main Settings titles to Hindi and Hinglish. Not yet compiled.\n- **i18n**: Hindi and Hinglish setup, language picker, translated Welcome screen. Not yet compiled.\n- Winter Spectrum snow effects and expressive font choices\n- import scale-back.patch\n- import winter-spectrum.patch\n- new M3 Expressive welcome with prism opening and setup pages\n- import spectra-motion-update.patch\n- import spectra-smooth-motion.patch\n- import spectra-combined-files.zip\n- **site**: import upgraded spectra-site with /tour page\n- import spectra-all-latest.patch\n- import shizuku-first.patch\n- import time-machine.patch\n- **ui**: container transform, collapsing header, depth recede, press haptic, stagger\n- **ui**: depth parallax transitions, tab swipe, single-line marquee header\n- **flows**: add Home Assistant, MQTT, ntfy, Telegram, Discord, Slack builders (Phase 9)\n- **flows**: add undo/redo, search, reorder, and AI draft validator (Phase 8)\n- **flows**: add deep-link parser, token auth, QS pool, webhook config (Phase 7)\n- **flows**: add NFC tag library, MIME validator, and 6 starter templates (Phase 6)\n- **flows**: add FlowActionApproval guard and import sanitization (Phase 5)\n- **flows**: add unified FlowEventBus with active-source filtering (Phase 4)\n- **flows**: add capability registry and Spectra feature registry (Phase 3)\n- **flows**: Engine v3 block AST, condition tree, variables, expressions, guards, schema 3\n- **flows**: variable tokenizer, per-step results and error modes, persistent run history, schema wrapper\n- **adb**: import spectra-brightness-and-adb.patch ADB/privilege improvements\n\n#### 🐛 Bug Fixes\n- **site**: close gap between head",
+          "changelog": "### Spectra v3.1 (310)\n\n#### ✨ New Features\n- **flagship**: show detected OEM by default with Other OEMs toggle\n- **flagship**: add One UI hidden controls from galaxy-goat (GPL-3.0)\n- **flagship**: add Nothing OS support and update NOTICE with all OEM licenses\n- **flagship**: add OriginOS / FuntouchOS support from originos-toolkit\n- **flagship**: rebuild OPlus (TrueColorOS) and HyperOS (hyperosunfcker) for v3.1\n- **glass**: optional glass containment cards and fix CustomSoundsScreen M3E guardrails\n- **sounds**: add EventSounds packs (aurora, glass, retro) and custom sound UI\n- **glass**: port GlassSplitButton, GlassButtonGroup, GlassIconButton, and PressSpring from MaterialGlass\n- **glass**: propagate LocalGlassScope and wire Petal buttons, toolbar, and chips to real AGSL glass\n- **glass**: show Spectra Glass toggle on Android 14+ release builds\n- **glass**: phase 6 quality policy, power-saver/a11y centralization\n- **glass**: phase 5 custom layouts and preset strips (Volume, EQ, Control Center)\n- **glass**: phase 4 in-window overlays, tile menu, and undo pill\n- **glass**: phase 3 shell (GlassShell, PrismDock wiring, passive root status)\n- Spectra Glass phase 1 fixes and phase 2 style toggle\n- Spectra Glass phase 1 spike (engine, Prism Dock, radial menu in a debug screen)\n\n#### 🐛 Bug Fixes\n- **studio**: handle ORIGINOS and NOTHING in OsTweaks OemCategory when\n\n#### ♻️ Refactors\n- **flagship**: split FlagshipUnlocksScreen into modular per-OEM sections\n\n#### 🔧 Chores\n- **changelog**: auto-update changelog for v3.1 [skip ci]\n\n#### 🗒 Other\n- site: round the corners of the tour hero phone\n- site: tour page with real screen recordings and light/dark support\n- site: redesign the All pages menu sheet\n- site: restyle remaining pages and connect them with sub-navigation\n\n### Included Beta Changes\n\n#### v3.0.1 - Smooth Motion & Bug Fixes Update\nPage changes and the back gesture are rebuilt to feel smooth and consistent.\n- Fixed two screens showing through each other during the back gesture.\n- The bottom bar now follows your finger when you swipe back.\n- Home keeps your selected filter, and your list and header stay where you left them.\n- One consistent animation for opening and closing pages.\n\n#### v3.0.2 - Polish & Bug Fixes Update\nFixes for the back swipe.\n- Fixed the page you swipe away turning blurry and shrinking.\n\n#### v3.0.3 - Polish & Bug Fixes Update\nFixes for search.\n- Fixed the app shrinking and showing a black border while searching.\n- Fixed the search hint wrapping onto two lines.\n\n#### v3.0.4 - Polish & Bug Fixes Update\nA cleaner grid home.\n- New grid and list button on Home (the switch has moved out of Settings).\n- New Bento Colors setting: theme colors or soft colors.\n- New tile shapes, and favorites shown above the grid.\n- Fixed cut-off and scrolling text on tiles.\n- Tiles no longer spin all the time.\n\n#### v3.0.5 - Polish & Bug Fixes Update\nA new welcome screen.\n- New opening with a prism animation.\n- Pick your home layout, theme and wallpaper colors during setup.\n- Set up permissions from the last page.\n- \"What's new\" can switch on Bento Home.",
           "icon": "https://raw.githubusercontent.com/shreyagarwal72/Spectra/374af378ac3bbe02204139b8451ffff3def5731e/docs/readme/dark/icon-bot.svg",
           "banner": "https://raw.githubusercontent.com/shreyagarwal72/Spectra/374af378ac3bbe02204139b8451ffff3def5731e/docs/readme/banner.png",
           "declaredRequiresShizuku": null,
@@ -172748,18 +172748,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v3.0",
-          "version": "3.0",
-          "versionName": "3.0",
-          "versionCode": "300",
-          "releaseUrl": "https://github.com/shreyagarwal72/Spectra/releases/tag/v3.0",
-          "publishedAt": "2026-12-24T07:37:54Z",
+          "releaseTag": "v3.1",
+          "version": "3.1",
+          "versionName": "3.1",
+          "versionCode": "310",
+          "releaseUrl": "https://github.com/shreyagarwal72/Spectra/releases/tag/v3.1",
+          "publishedAt": "2026-12-24T19:12:58Z",
           "apk": {
-            "name": "Spectra-v3.0-release.apk",
-            "id": 933140819,
-            "download": "https://github.com/shreyagarwal72/Spectra/releases/download/v3.0/Spectra-v3.0-release.apk",
-            "size": 16248466,
-            "sha256": "d7c3081d329868dcd53d296dde34974205f07348ff33b3a3f1b1fb7f2ec64ae6",
+            "name": "Spectra-v3.1-release.apk",
+            "id": 936448824,
+            "download": "https://github.com/shreyagarwal72/Spectra/releases/download/v3.1/Spectra-v3.1-release.apk",
+            "size": 16579414,
+            "sha256": "55bc2ce429177429220a702d410473a3937254ffafd03737bc1b6a8fd4dbc1cb",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f24a9d4b56e52846d37a9af74805d14e500bbac59afdbfef12083406fd049850"
@@ -172920,7 +172920,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 37,
-            "downloadCount": 0
+            "downloadCount": 17
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -609241,6 +609241,96 @@
       "newApps": 0,
       "results": {
         "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T20:16:26.676469+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 3,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
