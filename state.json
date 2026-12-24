@@ -246758,7 +246758,7 @@
           "name": "kiosk-satellite",
           "shortDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.",
           "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
-          "changelog": "## What's new in Kiosk Satellite 2026.12.33\r\n\r\nThis update adds more ways to customize the cards on Native Dashboards, with new time and date formats for the Digital clock card, a choice of state for lights and more compact Mini graph, Light and Swipe cards. The remote API can now tell which photos are on screen. It also fixes lost dashboard edits in a fleet, screenshots on Android 7 and the connection to Ground Control after a Home Assistant outage.\r\n\r\n### New Feature: Time and date formats for the Digital clock card (#2116)\r\n\r\nThe date was always written in full, such as Wednesday, December 23, so it was often cut off on a narrow card.\r\n\r\n- **Date format.** Pick a short date such as Wed, Dec 23 or a numeric one with or without the year. The order follows the kiosk's language and region.\r\n- **Time format.** It replaces the **24-hour clock** switch and can leave out AM/PM.\r\n- **Custom formats.** Pick **Custom** in either one to type your own format, such as `EEE d MMM` or `H:mm`.\r\n- **Existing cards look the same.** See [Cards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#cards) for details.\r\n\r\n### New Feature: Photos on screen in the remote API (#2113)\r\n\r\nThe new `getScreensaverPhotos` command returns a list of the photos that a slideshow screensaver has on screen.\r\n\r\n- **Details of each photo.** It includes the ID, such as the Immich asset ID, the album, person or tag it came from, file name, date, camera, location and description.\r\n- **Immich pairs.** Two photos shown side by side are listed as two entries.\r\n- **Where it works.** Immich Media, Home Assistant Media, Local Media, Photo Gallery and Image URL. See [Photos on screen](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/remote-api.md#photos-on-screen) for details.\r\n\r\n### Improvements\r\n\r\n- **On/Off or color temperature as the state of a light (#2118).** Tile and Button cards always showed the brightness of a light that is on. **Light state** under **Appearance** now has **Brightness**, **On/Off** and **Color temperature**. Existing cards keep showing the brightness, except for a Tile card pasted from Home Assistant with `state_content: state`, which now shows On as it does there.\r\n- **Name and value on one line in a Mini graph card (#2117).** Turn on **Value beside name** under **Graph** to put the value at the right of the name. The card is one row shorter, or its graph is taller if the card has a set height. The option shows when the card has a single value. See [Mini graphs](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#mini-graphs) for details.\r\n- **Hide the slider of a Light card (#2115).** Turn off **Slider** under **Controls** to make the card more compact. The color temperature and color buttons are hidden with the slider because they change what it sets.\r\n- **Page dots of a Swipe card in the heading (#2110).** **Page dots** is now a list with **Below the cards**, **In the heading** and **Off**. **In the heading** puts the dots at the right end of the Heading card above it, so the section doesn't need an extra row. With more than 8 pages the heading shows a number such as 3 / 12.\r\n- **Turn screen off after goes up to 120 minutes.** The limit was 60 minutes. The new one applies to the setting on the **Screensaver** page, to each time under **Scheduled screensavers** and to the **Screensaver screen off after** entity in Home Assistant.\r\n- **One card color in the Linen skin.** All cards and the navigation bar now have the same color, beige by day and charcoal in the dark theme. Buttons, dropdowns and sliders are softer. The volume and the track's progress on the Mini media player card are easier to see by day.\r\n- **Text shown once with the Text input feature (#2097).** A Tile card with **Text input** showed the text under the name and again in the field. It now shows only in the field.\r\n- **Slovenian wording refinements.** 11 Slovenian messages were refined. Thanks to vednolacni!\r\n- **Missing voice scripts in the docs.** The guides for managing the calendar, alarms, intercom, music and to-do lists by voice now have a **Troubleshooting** entry. It says what to check when the agent has no tool for a request.\r\n- **New voice control demo in the README.** It shows a full voice turn with the Aurora skin on a native dashboard.\r\n\r\n### Fixes\r\n\r\n- **Quick dashboard edits lost.** In a fleet that shares native dashboards, two edits made within a few seconds on a kiosk that follows the leader could undo each other. The settings panel of the remote admin's dashboard editor could also lose a change made before the last one was saved. Every change is now saved, and one that cannot be saved goes back to the saved value. Update the leader too to get the full fix.\r\n- **Voice Match and Vision Match off after a Home Assistant outage ([Ground Control #49](https://github.com/jxlarrea/kiosk-satellite-ground-control/issues/49)).** If Ground Control restarted while Home Assistant was down, kiosks showed **Sign-in refused** and didn't connect again until they were restarted. They now show **Waiting for Home Assistant** and keep trying. This needs Ground Control 2026.12.17 or newer. With an older one, the kiosk checks its token with Home Assistant after 5 minutes and connects again if the token is good.\r\n- **Screenshots of native dashboards on Android 7 (#2120).** The **Screenshot** camera and the remote admin preview failed on a kiosk with a native start dashboard, or showed the web page behind the dashboard. They now show the native dashboard, the screensaver, Settings and other full-screen views. Web content inside those views is left out of the picture.\r\n- **Plugin voice skins on companion screens (#2112).** A plugin voice skin on a companion screen was not told when the other kiosk was listening, thinking or speaking. `voice.state` and `getVoiceState` now follow the turn the companion screen shows. A new `companion` field tells a plugin that it runs on one. See [Compan",
+          "changelog": "## What's new in Kiosk Satellite 2026.12.34\n\nThis update adds support for the Echo 2nd gen (radar) Kiosk Satellite Edition image, animated weather scenes on the Clock and weather card, smooth transitions for lights and selects on the Light card. Plugin screensavers can now handle every touch and step their slides. Playing music with Sendspin uses less CPU, most of all on 32-bit kiosks such as the Echo Show 5. It also fixes answers cut off on a speaker with a slow text-to-speech engine and Quick Controls with a TV remote.\n\n### New Feature: Echo (2nd gen) (radar) image\n\nThe Kiosk Satellite Edition of LineageOS 18.1 (Android 11) now supports the 2nd generation Echo (radar, model XC56PY). It turns the Echo into a voice satellite, intercom and speaker for Home Assistant. The Echo has no screen, so Kiosk Satellite runs headless on it as on the Echo Dots. The image will be released shortly after this version. See the [Echo (2nd gen) guide](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/echo-2nd-gen.md).\n\n- **Its own image.** The Echo Dot (2nd gen) image starts on an Echo, but it leaves the tweeter silent and sounds muffled. The Echo's image plays both the woofer and the tweeter and corrects the sound of the speaker.\n- **System updates, the buttons and the light ring.** New releases of the image show up in the remote admin and as the **Firmware** entity in Home Assistant, where you can install them. The buttons and the light ring work as on the Echo Dot (2nd gen).\n\n### New Feature: Animated weather scenes (#2124)\n\nThe sky behind the time on the Clock and weather card was a still picture. With **Weather scene** on it now moves.\n\n- **Motion for each condition.** Clouds drift, rain, snow and hail fall, stars twinkle and lightning strikes now and then. Each weather condition has its own motion at dawn, by day, at dusk and at night in every skin.\n- **Light on the kiosk.** The scene is only drawn as often as its motion needs, 10 to 20 times a second. It stops while the card is off screen, under a screensaver that covers the dashboard or when Android's animations are off.\n- **Animate scene.** Turn it off in the card's settings to keep the sky still. See [Cards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#cards) for details.\n\n### New Feature: Transitions for lights on Native Dashboards (#2123)\n\nA light changed from a native dashboard jumped to its new brightness or color.\n\n- **Lights fade over 2 seconds.** This applies to on and off, brightness, color and color temperature, from any card and from more info. A light that cannot fade changes at once, as before.\n- **Transition.** Set how many seconds the change takes under **Controls** on a Light card or under **Actions** on a Tile or Button card with a light. Set it to **Off** to send none.\n- **In code.** The key is `transition` and any card takes it. An action that calls a light with its own `transition` keeps it. See [Cards](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#cards) for details.\n\n### New Feature: More control for plugin screensavers (#2128)\n\n- **Slide buttons.** **Screensaver next slide** and **Screensaver previous slide** in Home Assistant now also step a plugin's screensaver when the plugin supports it. See [Step slides](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/screensavers.md#step-slides) for details.\n- **Every touch.** A plugin screensaver that takes taps always closed on a double tap, so two fast taps to skip photos closed it. A plugin can now turn the double tap off and close the screensaver itself. Motion, a face, the wake word and the back button still close it. See [Close it yourself](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/screensavers.md#close-it-yourself) for details.\n- **Existing plugin screensavers work as before.**\n\n### Improvements\n\n- **Selects on the Light card (#2122).** **Scenes** in the card's settings now also takes selects and input selects, such as the presets of a WLED light. Each one is a chip beside the scene chips that shows the option picked. A tap opens the list of the others.\n- **Lower CPU use while playing music with Sendspin.** The audio for echo cancellation is now processed in native code. The floating player, scrolling titles and synced lyrics are redrawn less often. On quad-core 32-bit kiosks such as the Echo Show 5, the 200K echo cancellation model no longer keeps a core busy while it waits for audio.\n- **Clearer colors in the dark theme of the Linen skin.** The page, cards and text had a brown tint and are now close to a neutral gray. The colors of icons, graphs and dials are a little stronger. The light theme is the same.\n- **Scene chips in the colors of the skin.** The icon of a scene chip on a Light card had the same color in every skin. It now has the skin's own color of that name, as the icon of a Tile card does.\n- **Lightning behind the clouds.** The bolts in the weather scene of the Clock and weather card were drawn over the clouds. They now come out from behind them and are a little longer.\n- **Restoring the microphone on Fire tablets in the docs (#2127).** The Fire tablet guide now has a Home Assistant automation that grants the microphone permission again through Shizuku after Fire OS revokes it. See [Grant It Again from Home Assistant](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/fire.md#grant-it-again-from-home-assistant) for details.\n\n### Fixes\n\n- **Answers cut off on a speaker with a slow text-to-speech engine (#2126).** With **Play sounds on** set to a media player, an engine that takes long to make the audio had its answers cut off by the done chime or not heard at all. The answer now plays to its end before the done chime or the follow-up. Announcements had the same problem and have the same fix.\n- **Quick Controls with a TV remote (#2041).** Back on a remote opened Quick Controls, but the arrows did nothing there. The arrows now move through",
           "icon": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/remote-ui/static/ks_banner_dark.svg",
           "declaredRequiresShizuku": null,
@@ -246795,18 +246795,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "2026.12.33",
-          "version": "2026.12.33",
-          "versionName": "2026.12.33",
-          "versionCode": "414",
-          "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.33",
-          "publishedAt": "2026-12-23T22:27:30Z",
+          "releaseTag": "2026.12.34",
+          "version": "2026.12.34",
+          "versionName": "2026.12.34",
+          "versionCode": "415",
+          "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.34",
+          "publishedAt": "2026-12-24T15:38:41Z",
           "apk": {
-            "name": "kiosk-satellite-2026.12.33.apk",
-            "id": 930909286,
-            "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.33/kiosk-satellite-2026.12.33.apk",
-            "size": 274936410,
-            "sha256": "2ce5d739a7187a74b76469e7b5fa1a9835ac8b52272e0da4671b5225c7f568f8",
+            "name": "kiosk-satellite-2026.12.34.apk",
+            "id": 935411352,
+            "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.34/kiosk-satellite-2026.12.34.apk",
+            "size": 276083750,
+            "sha256": "527f0816e1ecc8f7c0ba463d73964ba0bf53293e4f6ef6071fe2a3bdfd65d7b5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -246941,17 +246941,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 26
+            "downloadCount": 20
           },
           "variants": [
             {
-              "name": "kiosk-satellite-2026.12.33.arm64-v8a.apk",
-              "id": 930910392,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.33/kiosk-satellite-2026.12.33.arm64-v8a.apk",
-              "size": 119667725,
-              "sha256": "f786fd123e38903c21ac752e68a91272676bf292853ea09e5a1409df402fbf03",
-              "versionCode": "414",
-              "versionName": "2026.12.33",
+              "name": "kiosk-satellite-2026.12.34.arm64-v8a.apk",
+              "id": 935414228,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.34/kiosk-satellite-2026.12.34.arm64-v8a.apk",
+              "size": 119832025,
+              "sha256": "a0418fb04545fab190dd335af5fe285cdd4621858acdd6225eec9d8b2ddec8d2",
+              "versionCode": "415",
+              "versionName": "2026.12.34",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -247086,16 +247086,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 364
+              "downloadCount": 290
             },
             {
-              "name": "kiosk-satellite-2026.12.33.armeabi-v7a.apk",
-              "id": 930910023,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.33/kiosk-satellite-2026.12.33.armeabi-v7a.apk",
-              "size": 97919499,
-              "sha256": "09fbaa8f75c31508c56062ba772901443778c4d1900ab6cb5fff85d421e7904c",
-              "versionCode": "414",
-              "versionName": "2026.12.33",
+              "name": "kiosk-satellite-2026.12.34.armeabi-v7a.apk",
+              "id": 935413721,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.34/kiosk-satellite-2026.12.34.armeabi-v7a.apk",
+              "size": 101352413,
+              "sha256": "401246afcb47369408163e9e12a9e37a6a9e056b4c6304026f7840fcc2c4ea22",
+              "versionCode": "415",
+              "versionName": "2026.12.34",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -247230,16 +247230,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 302
+              "downloadCount": 247
             },
             {
-              "name": "kiosk-satellite-2026.12.33.x86_64.apk",
-              "id": 930910736,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.33/kiosk-satellite-2026.12.33.x86_64.apk",
-              "size": 110305664,
-              "sha256": "b3c267f7f09801a9e312a40043941cdf6db4418e0f658fe2459c72e51eced30c",
-              "versionCode": "414",
-              "versionName": "2026.12.33",
+              "name": "kiosk-satellite-2026.12.34.x86_64.apk",
+              "id": 935415601,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.34/kiosk-satellite-2026.12.34.x86_64.apk",
+              "size": 110387584,
+              "sha256": "d8744f75aabbd1a21342f60bd3ddeca376133f56ceadcf2d549a71f333514642",
+              "versionCode": "415",
+              "versionName": "2026.12.34",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -607469,6 +607469,95 @@
       "results": {
         "updated": 2,
         "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2532,
+      "totalApps": 898,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 509,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 727,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 669,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T17:16:24.613178+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
