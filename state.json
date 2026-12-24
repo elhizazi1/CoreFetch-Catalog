@@ -128501,7 +128501,7 @@
           "name": "pocket-nuts",
           "shortDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.",
           "longDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.\n\nPocket Nuts debloats and tunes AYANEO and Konkr Android handhelds. It recognizes your model, loads\n\na debloat preset made for it, applies system optimizations for gaming and emulation, sets CPU and\n\nGPU limits per game with an optional AutoTDP, and ships fixes for specific models. Every change can\n\nthe ones with side effects are their own list, each saying what stops working; plus search and\n\nper-app restore. Packages are removed with `pm uninstall --user 0` and can be restored at any\n\ntime. Packages the system needs are protected.\n\nPlus, in Tweaks: **Warm tone** (Android's Night Light where it has one, or Pocket Nuts' own tint\n\nwith a Quick Settings tile on the Pocket DMG and Pocket S), and color saturation, black level and\n\ncontrast sliders (root) for IPS screens.\n\nItems that Android resets on reboot are re-applied: after the device is unlocked with xsu or\n\nroot, or the first time you open the app after starting Shizuku.",
-          "changelog": "**Pocket Nuts 0.9.13**: fixes the AYANEO/Konkr button and leftover CPU limits on the Pocket Air Mini and the Konkr Pocket Advance, and the FPS reading on every model.\n\n### Pocket Air Mini and Konkr Pocket Advance\n- **AYANEO/Konkr button**: changing CPU limits in Pocket Nuts could make Android turn off AYANEO's accessibility service. The button then no longer opened the side panel outside AYANEO's launcher. Pocket Nuts now keeps the service on through each change.\n- **One automatic repair**: if the service is off when this version first runs, usually right after the update, Pocket Nuts turns it on once. It can't tell whether an earlier version or you turned it off. If you want it off, turn it off again in Android's Settings › Accessibility and Pocket Nuts leaves it alone.\n- **CPU limits left in your AYANEO mode**: if Pocket Nuts was closed or crashed while it changed the limits, its values could stay in your own AYANEO mode. They now go back right away, or the next time the app starts.\n- After Pocket Nuts was stopped or crashed with a limit on, the next start did not set it again. Now it does.\n\n**Does the device feel slower than before, even with Clock control off?** An earlier version may have left its limits in your mode, and this update can't know your old values. Check the CPU limits of your mode in AYANEO's settings and set them back.\n\n**Does the button still not work after updating?** Check that AYANEO's service is on in Settings › Accessibility. On the Konkr Pocket Advance, pressing the button once in AYANEO's launcher also turns it on.\n\n### FPS\n- The overlay, recordings and Pocket Hinge now count the frames over the measured time. A game held at 60 reads 60, not 62 or 63.\n\n### Updates in the app\n- Pocket Nuts now opens again after an update through root or Shizuku, when one of them is running. Without them, and without \"Display over other apps\", it shows a notification to tap.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-nuts/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-nuts/blob/main/docs/GUIDE.md).\n\n### Known issues\n- Spanish is not checked yet on the smallest screens (Pocket Micro Classic, Pocket Vert).\n- Connectivity engine with root: tested on a Pocket S only, and the time to a first GPS position is not measured.\n- Konkr Pocket FIT and FIT Elite: the charge limit and the button option are not confirmed on a unit yet. If one fails or is missing, please send a report (Home › Help).\n- Keep the controller on in short sleeps: in a few sleeps the controller can still drop for about half a second.\n- Pocket Micro: the equalizer fix is not tested on a unit yet.\n- The overlay panel is slightly see-through on Android 12 and newer: Android only lets taps pass through a window that is not fully opaque.\n- Pocket MICRO 2: without Shizuku running, FPS, session recording and full device reports still do not work.\n- Pocket AIR: CPU limits and AutoTDP are untested, there is no GPU limit (Mali) and fan control is unknown there.\n- Konkr Pocket Advance: if Pocket Nuts is force-stopped, Android turns off its volume steps while Tweaks still shows them on. Choose the number of steps again to turn them back on.\n- Konkr Pocket Block: the charge limit is not available yet.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on the Home screen installs it in place. Otherwise download `PocketNuts-0.9.13-release.apk` below: it updates earlier versions in place. Requires Android 11 or newer.\n\n### Verify\n- APK SHA-256: `af1ee5a221897f0944dafce58f92403753071b5c47bcabdcc638985e6fbd3eb9`\n- Signing certificate SHA-256: `f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110` (same as before)",
+          "changelog": "**Pocket Nuts 0.9.14**: the whole app is easier to use with the controller, a game no longer runs on another app's profile, and Pocket Nuts offers to reboot when a change needs it.\n\n### Controller\n- **A quick second A no longer presses something you haven't seen yet.** Right after a section, a confirmation or a choice opened, it could turn on Limit charging, run Apply all or share the device report.\n- **An open confirmation keeps the focus** until you choose or press B. Before, Right from Cancel could land on the Clock control switch.\n- **Start** no longer presses the focused button.\n- **B** from a section opened on Home returns to the tile that opened it.\n- After a touch, the first D-pad, A or Start press only shows where the focus is.\n- The info button of each optimization can now be reached with Right.\n- Focus starts in the right place in more screens, and Home opens at its top.\n\n### Profiles\n- **A game without a profile now runs on Default.** On the Pocket DS it could take the profile of AYANEO Home, a launcher or Pocket Hinge on the other screen, so a style or fan you changed had no effect and the FPS could be missing.\n- A game in picture-in-picture keeps its profile while a launcher is in front.\n- On the Pocket DS, a Windows game keeps its own profile while the other screen has focus.\n\n### More\n- **Reboot button**: after you change an optimization that needs a reboot, the page says so and offers one. It asks first.\n- **AutoTDP and FPS** no longer stop when the screen's refresh rate changes during a game.\n- **Pocket DS**: the overlay starts at the bottom right of the top screen, so it no longer covers page titles. If you moved it, it stays where you put it.\n- **Konkr Pocket Advance**: the wheel's small volume steps are no longer mixed with the whole steps of AYANEO's own service. A click moves one or two small steps. AYANEO's volume bar still shows next to ours.\n- **Konkr Pocket Advance**: volume steps come back when you open Pocket Nuts after a force-stop, unless you turned the service off yourself.\n- Moving the overlay from the quick panel shows the level the game uses, not always Compact.\n- The device report says which Pocket Nuts made it, how long the device has been on, and whether AYANEO's side panel button has what it needs.\n- Texts that were cut, wrong or missing in Portuguese and Spanish are fixed.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-nuts/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-nuts/blob/main/docs/GUIDE.md).\n\n### Known issues\n- Spanish is not checked yet on the smallest screens (Pocket Micro Classic, Pocket Vert).\n- Connectivity engine with root: tested on a Pocket S only, and the time to a first GPS position is not measured.\n- Konkr Pocket FIT and FIT Elite: the charge limit and the button option are not confirmed on a unit yet. If one fails or is missing, please send a report (Home › Help).\n- Keep the controller on in short sleeps: in a few sleeps the controller can still drop for about half a second.\n- Pocket Micro: the equalizer fix is not tested on a unit yet.\n- The overlay panel is slightly see-through on Android 12 and newer: Android only lets taps pass through a window that is not fully opaque.\n- Pocket MICRO 2: without Shizuku running, FPS, session recording and full device reports still do not work.\n- Pocket AIR: CPU limits and AutoTDP are untested, there is no GPU limit (Mali) and fan control is unknown there.\n- Konkr Pocket Advance: if you turn the volume steps service off in Android's settings, Tweaks still shows the number of steps as chosen. Choose it again to turn the service back on.\n- Konkr Pocket Block: the charge limit is not available yet.\n- From the side menu, Right can land on another item than the one you left.\n- Pocket DMG: in Debloat's app list, an app with side effects cannot be removed: the question's buttons do not fit on the screen. B or the back gesture closes it. With the search open, Restore and Remove do not fit either; close it with B.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on the Home screen installs it in place. Otherwise download `PocketNuts-0.9.14-release.apk` below: it updates earlier versions in place. Requires Android 11 or newer.\n\n### Verify\n- APK SHA-256: `eb6594cb03d97d785c96dc8fc9745f5e2cbe54516e45b6eaa346a63ca2838cba`\n- Signing certificate SHA-256: `f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110` (same as before)",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-nuts/c8523e65f93968710636f67aebe2b48daff534cf/docs/icon-512.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -128533,18 +128533,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.9.13",
-          "version": "0.9.13",
-          "versionName": "0.9.13",
-          "versionCode": "26",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-nuts/releases/tag/v0.9.13",
-          "publishedAt": "2026-12-23T08:21:10Z",
+          "releaseTag": "v0.9.14",
+          "version": "0.9.14",
+          "versionName": "0.9.14",
+          "versionCode": "27",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-nuts/releases/tag/v0.9.14",
+          "publishedAt": "2026-12-24T14:28:15Z",
           "apk": {
-            "name": "PocketNuts-0.9.13-release.apk",
-            "id": 926732810,
-            "download": "https://github.com/BruhMeh/pocket-nuts/releases/download/v0.9.13/PocketNuts-0.9.13-release.apk",
-            "size": 3990726,
-            "sha256": "af1ee5a221897f0944dafce58f92403753071b5c47bcabdcc638985e6fbd3eb9",
+            "name": "PocketNuts-0.9.14-release.apk",
+            "id": 934967584,
+            "download": "https://github.com/BruhMeh/pocket-nuts/releases/download/v0.9.14/PocketNuts-0.9.14-release.apk",
+            "size": 4048130,
+            "sha256": "eb6594cb03d97d785c96dc8fc9745f5e2cbe54516e45b6eaa346a63ca2838cba",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110"
@@ -128589,7 +128589,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 8
+            "downloadCount": 7
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -391980,7 +391980,7 @@
           "name": "AIDE",
           "shortDescription": "在 Android 上从克隆仓库一路做到签名安装。在 iPhone 上编辑本机文件，或连接自己的开发主机运行项目。",
           "longDescription": "在 Android 上从克隆仓库一路做到签名安装。在 iPhone 上编辑本机文件，或连接自己的开发主机运行项目。\n\n下载 64 秒演示视频 · MP4 · 1080p · 20.6 MiB · 部分画面来自早期版本\n\n使用 Android SDK Build Tools 中的 `apksigner` 查看证书。\n\napksigner verify --print-certs AIDE-v2.3.5-release.apk\n\n发布证书 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。这个值用于比对签名身份。校验 APK 文件本身时，请对照发布页里的 `SHA256SUMS.txt`。\n\n点顶栏中央的项目名打开项目列表。可以切换最近项目、新建项目、克隆 Git 仓库，或从 APK 开始分析。\n\n1. 选择「新建项目 → 网页」，在「工作区」打开 `index.html`，修改标题并保存。\n\n2. 在「工作区操作 → 分屏预览」查看效果。拖动分隔条调整比例，继续编辑时预览会在停顿后刷新。\n\n3. 进入「产出 → 构建」，选择轻量打包，点「构建 APK」。也可启用 `Preview.java` 原生入口。轻量打包仅适用于这两类入口。\n\n1. 在「设置 → 开发环境 → Termux」配置外部 Termux、JDK 和 Android SDK，按提示授予命令与存储权限。首次构建需要下载 Gradle 和项目依赖。\n\n2. 选择「新建项目 → Kotlin」。在「产出 → 构建」选择 Android 工具链，检查包名、版本和构建配置，运行 Debug 或 Release 构建。\n\n3. 在产物列表核对应用 ID 和签名状态，按需安装或导出。使用标准安装时，最后一步由系统安装器确认。",
-          "changelog": "## AIDE 2.3.5 · 跨应用操作、分级授权与构建校验\n\n### Android\n\n- **直接描述手机任务**　在「设置 → phone-use」配置访问权限后，可在对话中直接说出目标。支持流式规划、分步执行、跨应用继续任务和结果回读。新增中文搜索、长列表查找、日期时间选择、下拉菜单与表单草稿核验。\n- **按需使用画面**　默认读取前台控件。Android 14 及以上可单独开启窗口视觉兜底。动态界面会复查点击位置，目标附近发生变化时取消这次点击。手机操作仍为实验功能，结果受应用界面、设备授权和模型能力影响。\n- **减少重复确认**　提供限制访问、自动审批和完全访问。自动审批时可按工具及文件授权，也可单独允许当前对话内重复轻量构建。安装、Gradle 和终端操作独立审查。可在「工具安全审查」撤销已授予的范围。\n- **核验生成结果**　原生助手支持创建 DOCX、XLSX、PDF，处理图片与视频片段。工具请求在执行前检查格式，修改源码时可使用唯一原文定位。轻量打包会检查 APK 签名、资源对齐、DEX 和工程资源，在「构建 → 签名与分发 → 构建校验」可复制 SHA-256。\n- **对话与工作区**　发送后收起键盘，底栏滑动回位。改善切页时的玻璃背景和聊天滚动，悬浮窗接续当前对话。\n\n> 开启手机操作后，界面文字及获授权的画面可能发送给模型服务。请避开密码、支付及私密内容。长按浮标或点击通知中的「停止」可结束操作。\n\n### iPhone 开发预览\n\n共享编辑器改进了替换位置失效时的提示。若原文在同行只有一处匹配，会提示对应列号并保留原文。phone-use 和本机 Android 构建为 Android 专属功能。\n\n### 下载与升级\n\n- **Android 10 及以上**　下载 `AIDE-v2.3.5-release.apk`，构建号 12。已在 Android 17 隔离模拟器上验证从 2.3.0 覆盖升级、保留项目、继续编辑和重新打包。\n- **iOS 16 及以上**　下载 `AIDE-v2.3.5-ios-arm64-resign.ipa`，构建号 4。**此包仅带完整性签名，安装前须使用自己的 Apple 开发签名和匹配的描述文件重签。** 不能直接通过浏览器安装。\n- 使用 `SHA256SUMS.txt` 核对 APK、重签前的 IPA 和 Termux Bash 5.3.20 源码包。Android 签名证书 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。\n\n> [!WARNING]\n> 若旧版证书为 `8e9f6a17…cbc36abd`，无法直接覆盖安装。卸载前请备份项目、配置及对话，设备密钥库中的密钥可能无法恢复。\n\n[Android 变更](https://github.com/ALKYH/AIDE/compare/v2.3.0...v2.3.5) · [手机操作说明](https://github.com/ALKYH/AIDE/blob/v2.3.5/docs/skydive-device.md) · [助手验收记录](https://github.com/ALKYH/AIDE/blob/v2.3.5/docs/android-agent-acceptance.md) · [iOS 安装说明](https://github.com/ALKYH/AIDE/blob/ios-v2.3.5/iosApp/README.md) · [IPA 构建](https://github.com/ALKYH/AIDE/actions/runs/51264407232) · [iOS 测试](https://github.com/ALKYH/AIDE/actions/runs/51264409317)",
+          "changelog": "## AIDE 2.3.6 · 行内编辑、推理强度与交互式工具链\n\n### Android\n\n- **在编辑器里改代码**　选中一段代码，直接让助手解释、修改或重构。在原文件中查看红绿差异，逐段接受或拒绝。打开编辑器的「⋯ → 行内补全」可选单行或多行，右滑采纳，左滑忽略，也可逐行接受。\n- **控制推理强度**　点对话输入框中的模型图标选择强度，按服务和模型分别保存。默认跟随服务。模型返回的摘要和中间进度会在三行视窗里滚动，结束后自动收起，点按可展开。\n- **回看长对话**　沿右边缘拖动定位用户发言，向左拉开查看 Token 用量分布和上下文窗口。对话支持通过「＋」选择附件。同类工具卡片会堆叠，折叠时保留最新一条。自动跟随回复时也有动态模糊。\n- **自定义对话外观**　可预览和调节背景像素大小、流速及透明度。流量动画使用估算值，不能用于核对模型费用。\n- **用对话设计工具链**　在「产出 → 构建 → 工具链 → AI 生成方案」描述命令、产物和面板布局。按提示补充需求后，助手可将方案发布到当前项目。发布只会保存并选用方案，点运行按钮才会执行。[工具链指南](https://github.com/ALKYH/AIDE/blob/main/docs/toolchain-scheme.md) · [Go 示例](https://github.com/ALKYH/AIDE/blob/v2.3.6/docs/go-mobile.aide-toolchain.json)\n\n> 行内补全默认关闭。开启后，文件名和光标附近的代码会发送给所选在线模型，可能产生费用。推理强度和摘要显示取决于模型服务支持情况。\n\n### iPhone 开发预览\n\n共享编辑器改进了多行选区缩进和焦点切换时的选区保留。上面列出的 AI 及对话功能为 Android 端更新。\n\n### 下载与验证\n\n- **Android 10 及以上**　安装 `AIDE-v2.3.6-release.apk`，构建号 13。已在 Android 17 隔离模拟器上从正式版 2.3.5 覆盖升级，核对项目源码，修改网页后轻量打包、导出并通过 ADB 安装，启动后显示了新内容。\n- **iOS 16 及以上**　下载 `AIDE-v2.3.6-ios-arm64-resign.ipa`，构建号 5。**安装前须使用自己的 Apple 开发签名和匹配的描述文件重签**。包内仅有完整性签名，无法直接通过浏览器安装。\n- 使用 `SHA256SUMS.txt` 校验 APK、重签前的 IPA 和 Termux Bash 5.3.20 对应源码。Android 签名证书 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。\n\n> [!WARNING]\n> 旧版若使用 `8e9f6a17…cbc36abd` 证书，无法直接覆盖安装。卸载前请备份项目、配置和对话，设备密钥库中的密钥可能无法恢复。\n\n[Android 变更](https://github.com/ALKYH/AIDE/compare/v2.3.5...v2.3.6) · [iOS 源码](https://github.com/ALKYH/AIDE/tree/ios-v2.3.6) · [iOS 安装指南](https://github.com/ALKYH/AIDE/blob/port/ios-kmp/iosApp/README.md) · [IPA 构建](https://github.com/ALKYH/AIDE/actions/runs/51600100282) · [iOS 测试](https://github.com/ALKYH/AIDE/actions/runs/51600100167)",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -392018,18 +392018,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRmYRAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSJsEAAABoKRtkyK5+SOyqtqMYuYDMB/AbIu1ZfWstcLRyuyWGcXMzHQIM4pZ/TwzkmGgKiMWI1VV93SH2Y6ICcDfloldEIZRVKi5URSGgWOqLRyEEaPGcxQGXBuInQOAcNiEycXG0gerNu7YV0N3bFz1QamxOHnCsBAAXMDU2YgAYNSc0vHPz15tatEa3dJ09eznx0tzRgEAU+cCnpj66bflFr23eJ/ENTTxXvTeLeUfts7thc5LAIKnDt1u047eexERrckiIt577RjfOTOjAICqjwD0W3JJO4qI1kUR0Y6XlvQngKrMAX0WlbVu/7qiL8DVRIxHi5dVpF6J18vFLmCqGgKG71RJtI4nokdHA1QlDCy4qm2idV3a9GYD4KrCofC6aqx1P1F98wG4KnDovk6TRA3oE902AEHFmHrs00TUhBLroR7MFWJ6YKPGokaUdt38MHFFCHhDYlEzSqwrGVQJxkLxooaURBaCK+Aw8rp6NaXXW2PgciM8ul9jNWas+x4B5cYNGqs5Y22gvIj6nE/EHpKc60OUD7BYEzVorEuRd/+yV4uKv9WfclqqYhIVXYJ8w4uiRvWXojwIz6lhnwVlYxw2jBwGZyJ0bTaM3u4CysKY1W6Z9lngLA7r1bTr4DKF36vYRfSHKAtjZNk2t0aC0znMbbFNyxy4dAFWippWSgjSRTihYhnRE4hSEd//uXrLeP3ifqY0jKFnrXN2CDiNw6RrKpYRvToJLk2AKU3WaZqMIE2IhlbrtBYRpluh1tHGdBFKat4SonQfqNhG9P0sq9TbxuuqdAVstM9GFNLt1MQ2ie7Isldj28S6L8u+//33v//+99+fAXvNtVMT2yS6I8tG9bbxujFdhFX2WYUo3QcqthF9P0tJzVtKF6JRVSwjqo0I0xVbrdO6MF2AyU3WaXoJQRqHSVetc3UCXBrGkLPqLeP1p8HgNMT3f26dz+9nSoMIx1UsI3oMEVIHKImaVt5CkM5hTouKXURbZsOlY4ws2+bWCHA6uOh72/wQOWTBejXtOmRizGq3TPsscBZC12bL3O4CygLGYcPIYTAyE54zjD4LygaEF8Uq/lKEfJeq2ER0CXLuX/YmEX+rP+WExZpYJNalyJmoz/lE7CHJuT5E+YC4QWN7xNpAhLzwyD6NrRHr3keQGxxGXldvC6+3xsAhf8YC8WIJ8bIQjAoS8LLEYgeJ5XWAKgHmwmqNxQoS6/oHiFFZ5i67NREbSKz7ezCj0g7d12mSWMAnurk3HCrvUHhdNa5/ieqbD8ChGhlYcFXbpL5Jm95sABjVScDwnSpJPUtEj44GCNVKjEeLl1WkXonXy8UuYEIVO6DPorLW7V9X9AUY1U0A+i25dBcRqQ8icpdLS/oTQKh6AhA8tae5TTt670VEapOIiPdeO8Z3zswoACB03iemfvptuUXvLd4ncQ1NvBe9d0v5h61ze6GTEwHAqDml45+fvdrUojW6penq2c+Pl+aMAgCmzgUQOwcA4bAJk4uNpQ9Wbdyxr4bu2Ljqg1JjcfKEYSEAuIAJNZGDMGLUeI7CgFFTiV0QhlFUqLlRFIaBY8LflgEAVlA4IKQMAACwOACdASqwALAAPj0ci0QiIaETWU2AIAPEocAA6cjn/pu5e9r3j8m+kg6Xk88VefTzJ/s/y7/0fwh/wH5AfJvzAP1H6UfmA/ZH1o/8P/gPYZ/m/UA/p//Q6xT0AP079Nf/u+5x/a/9/6ZGqheQ+xL/C/k/2F/qz2b5TzMLPh2D8AL8a/mv+l/KPgTAAfnn9Y4hvEA4BugB+gPP9/7v81/lfRf+Z/4T/1f6v4Cv5n/WvS09en7U///3K/2Z//5e33ztAG7Gdo5geDtn0qhbeFScUqOaZOgqebBZPRK+FTZl9GbytTUkyZ4ESDGjchZwRueJ/+4UE51DOthkZ8pKuX2jmVaQLkrJA+e7lvv5Xegzml/c04T1p2W2sT2u2N6y1JXcE3Kc8J77N3OVVPoTRLTPzxdomwV/qrrWbk3yLtCJ+JbGrVRol9RjxH44L2pLaO3eGGK8dkLJmTWFdxVWR/da3smHjfg4uw09T2uQm/rqB9gdNp2vLLhAuDV7h+EwP7vbfWLyK5Om/+Njhd/RuG6zyNWSkx5LXP6uTUCrxxkJqpF7OQAtWI9s2esY2TOgXwdXcLjKfGd5uzJcznX++KNQNl7Vm+VNne9auf366sAA/v6lPDeeR32/Cp/z0fOiEW8DVYlxbV5rzSl6x1E7HqHSoQzyRWp3Gojis9PbX8vNGC9RseYJqPJl/Tlfq2s96+DvwcIZBZOgBpSHPH1tAIKkGnbHfPjtLHpp01VIo5ribNmTV4xsyFcTHkFuLInAwBqMYBB4l5q5tSWglWruYWSkW1aL04cAD4bvDo/Mh4rP8R1/m901SS7lTL4FyUgjj+rpseCxqLs3w9oxzTb9wZLo/u8qkebdIeTv5Qc4HFSSKORBUndQvIKZnJwfLFpZEkAGeeXlwKVNHstCxNdxfmn1jjQiFCAcG3wUKkvVfDMD+Oe1Xp1THqn1JIjhzO+8H99xDBnMFKeC43MHnnlXpYbK4BKIDId9rNv/DrlERN5NRyYwvopTiP8nQahhMA041ntZ3yYclMfjvP+Msf5rpsQiO1WdIAAAAdVMngJoZnjqxxcWTUQj/drtnEvfWr3m/WcBr+Ybu++uFDJepTCAkeXdJyy51ERJOh5l/d+5tXYl31BiA9Z+vynjemL44HCVXOkZLjfCrXhOXAR6uNmRP/gw4YmpzP4+ELcTGQUTauYdvXh3Fx8lFk80YLYUhacnG7nKJHLFJdDo/3PtVBkBiKQX0w8cA6QSkN+MYV0zTsP4F+AtUU2eh37tm4LkeFDcW9SbQgSqCAQWxGiZXQOL+1RWe+1scjj+zVKCH0HaqMZ+3iw/6CUGU/+hpIEDip3f8Rrv6ApC4ds2jdHLlGHCznO21XGfbhK3IIllTFw5eRFBwSelgi4/XErQz4o9gWBKX+dnmvuuyLh9V0vrmeGlS3Fif/f3H+XZbQC05+CgMShrF9Vxywg8n8oLTtnYJjsRAe+PvNfYUFYgFET6dFgE4mgclUDYxfd/HAAAtNNv47GBW3X+mOzFP+t3+o/Jgv+rw0/zkLB49cdsJjEOp8rqKIuqT63mq5Ylw54ONsaUznyylwt09cEx1Vwf1HrzBsg4IHsxW8rxX5H/73yInViDbPQvwyv9+XBN4hNiUSXzTsi7gX16H3RN9Kov/MtgrTwR83otBTH7CeypeXBnllKkrVyNhiD/bPexRadx13ksSP4AADRMNf7W2utMlr3lTE5q0t9n6snr8vCTORzKUJ81J5bH9P5IPhrqQwp/xCkUlL8+R/ipMwmffvUtjYFqHDtyjrwCyfb+oOkAjab6LJF+OvK1cPXWopuv6f2/0jZa7/9evJBWULStHltIUBnzYSl9512deDz7/hNidzYbB78faFXRZI4H5zeYDlziTXVmPdFI8aArU+JEml6RsaD9AMGZ69hdUjc6VhGnQfPjGByIjY1ERIMcaU3dqP1uOnxrokyc86zqQqfaYvb8SQLVcG71mMLibCiWtqHYYrLX4M8m+useQULVQ1popHTRYfgIrHRPGSH922OAJDGLrrZGnqij6UnbnTG+/wM9rHDLYI8C+K4PhM/31JGowN7wH/bRrvxIG5Bt0qu6OPwzAGM5wmFSDxyHsM1X67RKz2jMrafwrUy4jNWD9CAsn+XYMDkH2PmZ2BkMt1GuKqB904KMNNyG/878t1Sg+/L0BEmiS7S/xv++b/6c9rXngrn5M5AGmGrrXZFzie62qcJR7L0PZzqQ/yGP+7KyDQ6c0XmwM1yY5AaCliGb9Izl0h2VhoOJ4WpXJQa9ShquNmzZuqUvU9g0NVKQmVp5RCeIvD8rV0fJUukNjp0nZn76pZegDGG4Ju8y1Drs7TWU8nVIvf4n8Le4G1RXAnvC9BfgRwl93LmpWwvlqMDuWZ4C7w9gSEtDdsJRGrHOqjofuMpAZ5bdzH+kHls5phaTricqPJQRIxqQuAeVU2hO9j53TlfGHlGuYgIqaewT7ol0zkZ6Iv+NWGbOfD3bNTL19Goby6/7KJ+IBu0GO0Ahys97izNWPdlpO0C/uqaOAXhvuHAmBiGbKZXq6oq5pVjbBw3GqcoUJ8bXG1gDbR1Gktmc9lygQb/9denD7ctNP1mZliFgyOb+cdSuXndNWFrbEtNXTmgnv5ytiVg1X5RBgEwCAV5c08lLA8TcD69bUmlvB4jpVNPs7fuoLNO46mZFc951otV3CveDWRkdmabwYuHxkA0HtgHcz9iI9YY+FuWBJ75XogBPTWHsdr/L2r1T/FzX2gLN6wb2u2S1FHPjZw7GOqECUCEptSEeUTuyjrACgADz5Y9EM16/b4opZb1dYZYJKXTC55nZdpycjyDCiTqVs7zzlpHV18QrML2I3VTUl5jsxJ3J4kA0r/iln98RlFLaxvxMIgnwx9gTVyMBf0emA5jmvARbGAGaFTxIcfnKiIXfAa+6dBSC+Z9URZvJ8ox5Sd9UliSC3S2iYkoDj1+WXiZANCY/MJGgsYhS/ZC5ljd5RhkQGMamlMqi8/MBk3Q68mmH5nEJLy4V2z7Zi6BTE4/HSwwRS8jth88TWjsxTpxVTAGYnjZFqQjijw1oKMePkoNXXjyscygNzmKeegBtoNAoPvJFzrIp9ZN+WDteOgs6Bykt51sM2G15ampGoKElSSu3dEAs1OGtq3GjnNPreFbIE2+vtIl8oH5efiNr8ID59fBpq7ugO5jhkf5fr8/bAwgJOU2R84i64+r5Glii4s2cD2RviP7lVMiP9m3vLQ55khVqtf6juXJ+1A+1CPFAdaOZMgUuA5YS8FH4ZgX0GS0TB+zPeyf91FIagTqccfgFO2uKiqCvjjPzifDyCiPd78gt3iA09fFbSLV5QiXKszziWcL/LCrPfnzDkFXS3FkaSn0hXjO6TJahmfvMs08fUhbafx6OZak46Whk+tzIgg/TX43tCrdtPo4M73b349X771g4D4ujy4d1v8N4epX2UYqmq9b1tb1uwm7Abb+aCWwnzhblifH61Bw5OHExFO+gZLWVvasbVCHZv+S4nO2Gwl1Fk/Of8jPEjDLmunCs3hPYcgCWiw5vGGwIYF1Sp9NmyiRPO4CxYV4DyvNtXo199y5OqlbdVBCkQWrLMkLnf/QbJF9zlqV88+5lMDPXpTG+ej72/BCebcxAGl2Qv/UoFODSDQW3/L4kDyRXI+fvgqdvKzjEil9/swhcMvP88tkoMBsmGD2QIstmJFHJdQHn2UA+EzD+jJbVjXjNWc0T3BmwFAIjA5MP/w2AT0RgCc/oKRXV4/0m+kdOmilLCEWxzGS8wAhFuFCOlujJQlW/MagQ8IwQoMSYOtgGiRofPrEfX9XJJo3zNmC81SDGP1VLxtXTd0cJMwsFowBWtyuQzm5zuBYhTZYWl0RdcgAARq3F4LuZaWJfktqroWSIUi4HR8khDH5oE452v5yxK3QFE0WCTl+QEfQfBcVOSWHg4PvnukFef1o+ffKVQ//aULsdFLvOOvDLnT5FKYmEBvGsrF7OJxKrwxKViGlYbsAumOnkUOVaildhJ7z6ebjiaEpT5VcNgpLoKRJenWVeHiIOkZ/T2AdsPNbWl3u473Utb+xndsxR3KxWbj0amxNZgQj9KYwQ2+nn6Vs/4xsymuG3fbc47FMfBXa9oisqUvZ3vOyrHoMUUjogUOOHLN6cVpBdtpiniC9GHeWDSyh8OnCSyUiBaqCyAp3P7yAl36V5ZuObdI4gd9NMzbs7WE99Dykufhg3zbF/t+VL8c3Iu8ZhCCa2aRIibM2PaMbdwU/ommFIWP9C6HH1cGbUevunY2T7a4Ml052Zf8B7/gAAAA==",
-          "releaseTag": "v2.3.5",
-          "version": "2.3.5",
-          "versionName": "2.3.5",
-          "versionCode": "12",
-          "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v2.3.5",
-          "publishedAt": "2026-12-23T06:37:36Z",
+          "releaseTag": "v2.3.6",
+          "version": "2.3.6",
+          "versionName": "2.3.6",
+          "versionCode": "13",
+          "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v2.3.6",
+          "publishedAt": "2026-12-24T14:16:15Z",
           "apk": {
-            "name": "AIDE-v2.3.5-release.apk",
-            "id": 926204774,
-            "download": "https://github.com/ALKYH/AIDE/releases/download/v2.3.5/AIDE-v2.3.5-release.apk",
-            "size": 59828324,
-            "sha256": "46e7609195a707e315a92e0fb9f47bb9122f3216a9fd8ca51a40dff8d805e5c8",
+            "name": "AIDE-v2.3.6-release.apk",
+            "id": 934856292,
+            "download": "https://github.com/ALKYH/AIDE/releases/download/v2.3.6/AIDE-v2.3.6-release.apk",
+            "size": 60778596,
+            "sha256": "3cf925c093625a7695bff5963aaf168772e2e4dd9f3134c9048f5bcdd8ccb5bd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f"
@@ -392093,7 +392093,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 37,
-            "downloadCount": 5
+            "downloadCount": 3
           },
           "variants": []
         }
@@ -411236,7 +411236,7 @@
           "name": "MCleaner",
           "shortDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэ",
           "longDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэш, не трогая навигацию, музыку и системные приложения машины.\n\nВ интернет приложение ходит только за обновлениями: к GitHub (`api.github.com`, `github.com`). Аналитики и рекламы нет.\n\nВ полном режиме у раздела «Диагностика» пять вкладок:\n\nИз каждой вкладки можно открыть отчёт приложения или остановить его. У системных приложений, приложений машины и GMC кнопки «Остановить» нет; для приложений из белого списка MCleaner сначала спросит.\n\n«Очистка» → «Чистить мусор автоматически» — раз в день, 3 дня, неделю или месяц (по умолчанию выключено). Удаляются только логи, временные файлы, миниатюры и пустые папки старше суток; APK, корзины, рекламные папки, остатки приложений, белый список и приложения машины остаются. Галочка «И старые логи системы» добавляет старые журналы прошивки в `/data/log` и отчёты о сбоях (последние сутки остаются). Очистка начинается не раньше чем через 10 минут после включения магнитолы, нужен полный режим. Итог — в строке «Последняя автоочистка» и в «Журнале».\n\nРаздел «Место» показывает, что занимает внутреннюю память. «Приложения» — список по размеру; у выбранного приложения — программа, данные и кэш отдельно. «Папки» — папки памяти по размеру с переходом внутрь, плюс крупнейшие файлы. Без полного режима часть папок может быть посчитана не полностью — MCleaner так и пишет. Удалять здесь нельзя: кэш и мусор чистятся в «Очистке», приложения удаляются в «Приложениях».\n\nВ карточке приложения («Приложения» → нажать на приложение):\n\nВ «Приложениях» три вкладки: «Список» (открывается первой), «Сохранённые APK» и «Иконки лаунчера». На вкладке «Сохранённые APK» сохранённые файлы можно установить снова (нужен полный режим), удалить по одному или все.\n\n«Приложения» → «Иконки лаунчера». Работает только через root.\n\nФайл иконки называется по названию приложения в тот момент, когда иконка появилась. У приложений прошивки это английское название: «Телефон» лежит в файле Phone. Поэтому MCleaner находит файлы по их содержимому и меняет место только в тех, что уже есть. Новых файлов он не создаёт.\n\nMCleaner ведёт журнал своей работы: что сделал и с каким результатом. Хранится до 8 МБ в закрытой папке приложения, старое удаляется. Чтобы разобрать проблему: «Журнал» → «На телефон по QR» (телефон в той же Wi-Fi-сети или магнитола подключена к точке доступа телефона), «Сохранить в файл…» или «В папку MCleaner». Получится zip с журналом, сводкой об устройстве и настройках, кэшем и данными каждого приложения, а в полном режиме — ещё системный журнал, память, накопитель, папки с логами магнитолы, список запущенных, история процессора, статистика трафика, содержимое папок приложений (`app-files.txt`) и признаки root (`root.txt`, без вызова `su`). Паролей в журнале нет, но в системном журнале и последних строках журнала прошивки (`data-log-tail.txt`) могут быть названия приложений, устройств Bluetooth, сетей Wi-Fi и другие сообщения системы — учитывайте это, пересылая выгрузку.\n\nНовые версии ставятся из самого приложения. При запуске MCleaner сам проверяет [релизы на GitHub](https://github.com/harms-danil/MonjaroCleaner/releases). Если интернета нет, делает до 5 попыток с паузой 15 секунд и молча продолжает работу. Если вышла новая версия, появится окно со списком изменений и кнопкой «Скачать и установить». Проверить вручную: «О программе» → «Проверить обновления».",
-          "changelog": "MCleaner 1.17.1 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Добавлено\n- «Приложения» → «Иконки лаунчера»: порядок иконок в окне всех приложений («4 квадратика»). Работает через root. Сетка 6 × 2 по страницам, как в лаунчере. Иконку можно перетащить или нажать на неё и потом на новое место; соседние сдвигаются на одну, при необходимости на следующую страницу.\n- «Частые первыми» расставляет иконки по частоте запуска за 30 дней. После этого порядок можно поправить вручную.\n- «Применить» сохраняет раскладку и закрывает только окно приложений, а не лаунчер. Затем записывает новые места иконок и убирает из базы лаунчера накопившиеся копии раскладки и файлы удалённых приложений. Окно читает новый порядок, когда его открывают. Если оно покажет другой порядок или упадёт, MCleaner сам вернёт прежнюю раскладку. Пока окно не открыто, есть кнопка «Вернуть как было».\n- «Сохранить раскладку» и «Вернуть раскладку» — своя копия раскладки на всякий случай.\n\n### Изменено\n- В «Приложениях» три вкладки: «Список» (открывается первой), «Сохранённые APK» (раньше это было окно по кнопке «APK») и «Иконки лаунчера».\n\n### Проверено\n- На Monjaro: «Применить» переставил 42 иконки, окно приложений показало новый порядок. База лаунчера уменьшилась с 10 МБ до 53 КБ: в ней было 34 333 старые копии раскладки, и окно из-за этого открывалось 11–21 с.\n\n**Установка:** обновление приходит в самом MCleaner. Вручную: скачайте `MCleaner-1.17.1.apk` и установите через `adb install -r MCleaner-1.17.1.apk` или с флешки.\nПолный режим работает через root магнитолы (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `b335a2fee4833c51699056bdc12ebd3f78d61d6bb9ce4650557f9ca1b3784830`",
+          "changelog": "MCleaner 1.17.2 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Изменено\n- «Обзор» больше не спрашивает температуру через root каждую секунду, если у магнитолы нет датчиков. На Monjaro их нет совсем: только 24 декабря таких пустых запросов было 867. Теперь MCleaner проверяет датчики один раз за запуск, и строки температуры просто нет.\n- Из скачанных обновлений хранятся 2 последние версии (установленная и предыдущая, для отката) вместо 5. Это освобождает около 18 МБ, старые версии есть на GitHub.\n- Состояние накопителя («Обслуживание») MCleaner спрашивает один раз за запуск, если накопитель не сообщает износ. Раньше пустой запрос повторялся при каждом обновлении экрана.\n- «Без фона»: о приложениях, которые нельзя ограничить (защищённые или удалённые), MCleaner пишет в журнал одной строкой и только когда их список меняется. Про удалённые он больше не спрашивает систему.\n\n**Установка:** скачайте `MCleaner-1.17.2.apk` и установите через `adb install -r MCleaner-1.17.2.apk` или с флешки.\nПолный режим работает через root магнитолы или [Shizuku](https://github.com/RikkaApps/Shizuku/releases); быстрая настройка — `scripts/setup-monjaro.sh` (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `3d89ea1e9dcdb0d0d44270084f08516585fa9fe29c475ad984cdfd703f98d61c`\n\nНа реальной магнитоле ещё не проверено — чек-лист в README.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -411272,18 +411272,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.17.1",
-          "version": "1.17.1",
-          "versionName": "1.17.1",
-          "versionCode": "47",
-          "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.17.1",
-          "publishedAt": "2026-12-24T13:30:32Z",
+          "releaseTag": "v1.17.2",
+          "version": "1.17.2",
+          "versionName": "1.17.2",
+          "versionCode": "48",
+          "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.17.2",
+          "publishedAt": "2026-12-24T14:38:45Z",
           "apk": {
-            "name": "MCleaner-1.17.1.apk",
-            "id": 934691288,
-            "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.17.1/MCleaner-1.17.1.apk",
+            "name": "MCleaner-1.17.2.apk",
+            "id": 935019603,
+            "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.17.2/MCleaner-1.17.2.apk",
             "size": 5970766,
-            "sha256": "b335a2fee4833c51699056bdc12ebd3f78d61d6bb9ce4650557f9ca1b3784830",
+            "sha256": "3d89ea1e9dcdb0d0d44270084f08516585fa9fe29c475ad984cdfd703f98d61c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7f894f56fff5d39f3dc3fb24710ae9768dbf33867088dcc10825f21548040144"
@@ -411351,7 +411351,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 35,
-            "downloadCount": 11
+            "downloadCount": 7
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -498941,8 +498941,8 @@
         {
           "name": "headlink",
           "shortDescription": "English · [Español](README.es.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md)",
-          "longDescription": "English · [Español](README.es.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md)\n\nMany Chinese cars ship head units that only speak **CarbitLink / EasyConn**, a closed projection protocol, instead of\n\nAndroid Auto or CarPlay. Headlink is an open-source Android app that speaks that protocol from the phone side, so the\n\nhead unit shows **a dashboard built for the car and the real apps on your phone**: Google Maps, Waze, YouTube,\n\nSpotify, anything you have installed. It works over **USB or Wi‑Fi**, while your phone's screen stays off.\n\ntouch, pinch-to-zoom and an on-screen keyboard.\n\n(Spotify and the official YouTube Music don't; those open as native apps).\n\nHeadapps as widgets. Press and hold to move, resize, add or remove them. Themes included.\n\nwant it, or use a floating bubble instead.\n\nmessages read aloud with voice reply.\n\nwith the phone's so the car's call screen doesn't cover Headlink.\n\nwide or portrait, with an adjustable interface size on the phone.",
-          "changelog": "Headlink 0.6.0 is the biggest update so far: **our own Radio, TV and Music for the car**, a **home screen you arrange\nwith widgets**, **one bar** for everything and **no video while you drive**.\n\n## New\n\n### Headapps\n\nOur own apps, made for the car screen. Use them full screen or next to Maps; turn them on or off on the phone, under\n*Headapps*.\n\n- **Radio**: live stations by country, tested every day, with favorites and genres.\n- **TV**: free channels by country. Only streams that the channel itself publishes, tested every day.\n- **Music**: covers, playlists, queue, voice search and visualizations for the music app you choose. It works with apps\n  that share their library; Spotify and the official YouTube Music don't, and open as before.\n\nRadio and TV use your mobile data.\n\n### Home screen with widgets\n\n- Music, voice, notifications, shortcuts, **next event**, **favorite contacts** and **Headapps**. Press and hold to move,\n  resize, add or remove them. Every screen shape has its own default layout, **portrait included**.\n- Next event reads your phone's calendar and favorite contacts your starred contacts, only if you allow it.\n\n### One bar\n\n- The same bar on the home screen and with your apps, on the left, on the right or at the bottom. Drag it where you want.\n- The app next to the bar is the main one: a second app splits the screen, and tapping the other one swaps them.\n- It replaces the previous dock and side bar, and the *Split* button. The floating bubble is still there: *App menu in\n  the car*.\n\n### Safe driving\n\n- While the car is moving, YouTube, other video apps and the phone mirror don't open, and TV is audio only. It is **on by\n  default**; you can turn it off on the phone. It uses the speed from the phone's GPS, only while the car is connected,\n  and doesn't save where you are.\n\n### Also new\n\n- **New version notice** on the phone, at most once a day. You can turn it off under *Updates*.\n- **Hands-free in the car** (experimental, needs Shizuku): turn it off to take calls with the phone's microphone and\n  speaker, so the car's call screen doesn't cover Headlink.\n\n## Fixes\n\n- With the bubble, apps that hide floating windows (such as Settings) no longer freeze the car's picture.\n- Apps no longer stay black after turning the phone's screen off with the power button or a double tap.\n\n## Updating\n\nInstall it over your current version; your settings stay. Versions up to 0.5.0 don't announce updates, so this one has\nto be downloaded by hand.\n\n## Known issues\n\n- With **Hands-free in the car** off, the other person is heard on the phone's speaker, not on the\n  car's.\n- Some stations or channels that only work in their own country may be missing or not play.\n- On portrait screens, two apps are side by side and narrow.\n- Without GPS (in a garage), Safe driving goes by vibration and may keep video closed with the engine running.\n- On phones that don't allow Headlink to keep them awake, the car's picture may stop updating while the phone sleeps.\n- The *head unit creates the network* mode is still experimental, and needs Android 10 or later.\n- Wi‑Fi: some head units only look for known networks right after booting. Open Headlink **before** starting the car.\n- On some Samsung phones, **Auto Blocker** stops Shizuku; turn it off if native apps stop opening.\n- Voice commands are Spanish only.\n\n## Checksums\n\n```\nheadlink-0.6.0.apk  SHA-256 3bb76af67bb961150308fe75903ee489efbf7db90abf35aa0bb45701066fe202\nsigning certificate  SHA-256 aa89d9106fcfc189f75bfe1d8341864dc8b961be5651600f3c4198a1d651ca2b\n```\n\nHow to verify: [SECURITY.md](https://github.com/headlink-app/headlink/blob/main/SECURITY.md#verifying-a-release-apk).",
+          "longDescription": "English · [Español](README.es.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md)\n\nMany Chinese cars ship head units that only speak **CarbitLink / EasyConn**, a closed projection protocol, instead of\n\nAndroid Auto or CarPlay. Headlink is an open-source Android app that speaks that protocol from the phone side, so the\n\nhead unit shows **a dashboard built for the car and the real apps on your phone**: Google Maps, Waze, YouTube,\n\nSpotify, anything you have installed. It works over **USB or Wi‑Fi**, while your phone's screen stays off.\n\ntouch, pinch-to-zoom and an on-screen keyboard.\n\n(Spotify and the official YouTube Music don't; those open as native apps).\n\nthe map has them, one-way arrows, gas stations and parking. Maps or Waze still give the route.\n\nHeadapps as widgets. Press and hold to move, resize, add or remove them. Themes included.\n\nwant it, or use a floating bubble instead.\n\nmessages read aloud with voice reply.\n\nwith the phone's so the car's call screen doesn't cover Headlink.",
+          "changelog": "Headlink 0.7.0 adds **our own map**, made for the car screen, as a Headapp and as a home screen widget. It works **without\nShizuku**.\n\n## New\n\n### Map\n\n- It follows the car in the **colors of your theme**, full screen, next to another app, or as a **3D widget** on the home screen\n  (press and hold, then *Add*).\n- **The street you are on, in large type**, with your speed.\n- **Approximate street number**, such as *5410 › ≈ 5400 › 5390*: the one behind, where you are and the one ahead. Only where the map\n  has enough house numbers.\n- **One-way arrows** on the streets; the ones you can take from where you are light up.\n- The next turn from Maps or Waze, and one-tap Home, Work, next event, gas stations and parking.\n\nMaps or Waze still calculate the route. Turn the Map on or off on the phone, under *Headapps*, and allow location there.\n\n### Mobile data used\n\n- The phone shows how much mobile data Radio, TV and Map have downloaded since a date, and you can reset it. Wi‑Fi isn't counted.\n\n## Privacy\n\nWhile the Map is on the car's screen, it downloads the area around you from [OpenFreeMap](https://openfreemap.org), which sees your\nIP address and that area. Your exact position doesn't leave the phone. See the\n[privacy policy](https://headlink-app.dev/privacy.html#map).\n\n## Updating\n\nFrom 0.6.0, the phone tells you about this version. Install it over the current one; your settings stay.\n\n## Known issues\n\n- The Map is new: it has been tested with simulated routes on a test head unit, but **not yet while driving in a car**.\n- Map data comes from OpenStreetMap and can be wrong or incomplete: street signs always win. A street without arrows may be two-way or\n  simply unknown.\n- Many streets don't have enough house numbers, and then no number is shown.\n- One-way arrows are hidden when the map is zoomed out, which also happens above about 70 km/h.\n- With **Hands-free in the car** off, the other person is heard on the phone's speaker, not on the car's.\n- On some Samsung phones, **Auto Blocker** stops Shizuku; turn it off if native apps stop opening.\n- Voice commands are Spanish only.\n\n## Checksums\n\n```\nheadlink-0.7.0.apk  SHA-256 b4e12f52149a82a21283673459e1689c25c9678a2820921cc4bdad20e165747f\nsigning certificate  SHA-256 aa89d9106fcfc189f75bfe1d8341864dc8b961be5651600f3c4198a1d651ca2b\n```\n\nHow to verify: [SECURITY.md](https://github.com/headlink-app/headlink/blob/main/SECURITY.md#verifying-a-release-apk).",
           "icon": "https://raw.githubusercontent.com/headlink-app/headlink/38d299e950cf89870169672085c39930517e69b2/app/app/src/main/res/drawable-nodpi/logo_headlink.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -498977,18 +498977,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.6.0",
-          "version": "0.6.0",
-          "versionName": "0.6.0",
-          "versionCode": "10",
-          "releaseUrl": "https://github.com/headlink-app/headlink/releases/tag/v0.6.0",
-          "publishedAt": "2026-12-23T04:29:44Z",
+          "releaseTag": "v0.7.0",
+          "version": "0.7.0",
+          "versionName": "0.7.0",
+          "versionCode": "11",
+          "releaseUrl": "https://github.com/headlink-app/headlink/releases/tag/v0.7.0",
+          "publishedAt": "2026-12-24T14:35:29Z",
           "apk": {
-            "name": "headlink-0.6.0.apk",
-            "id": 925757321,
-            "download": "https://github.com/headlink-app/headlink/releases/download/v0.6.0/headlink-0.6.0.apk",
-            "size": 5002698,
-            "sha256": "3bb76af67bb961150308fe75903ee489efbf7db90abf35aa0bb45701066fe202",
+            "name": "headlink-0.7.0.apk",
+            "id": 935004189,
+            "download": "https://github.com/headlink-app/headlink/releases/download/v0.7.0/headlink-0.7.0.apk",
+            "size": 13997210,
+            "sha256": "b4e12f52149a82a21283673459e1689c25c9678a2820921cc4bdad20e165747f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "aa89d9106fcfc189f75bfe1d8341864dc8b961be5651600f3c4198a1d651ca2b"
@@ -606916,6 +606916,96 @@
         "deferred_incomplete_scan": 1,
         "unchanged": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2532,
+      "totalApps": 898,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 509,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 727,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 669,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T15:31:29.050633+00:00",
+      "checked": 5,
+      "apiRequests": 10,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 4,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
