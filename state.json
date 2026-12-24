@@ -88425,7 +88425,7 @@
           "name": "⚡ FlowPilot",
           "shortDescription": "Automate your device with event-driven triggers, privileged system actions via Shizuku, and a fluid Material 3 interface. No telemetry or cloud accounts, with battery-efficient dem",
           "longDescription": "Automate your device with event-driven triggers, privileged system actions via Shizuku, and a fluid Material 3 interface. No telemetry or cloud accounts, with battery-efficient demand-driven listeners.\n\nMost Android automation tools force you to choose between steep complexity, heavy battery drain, or intrusive cloud logins. **FlowPilot was built to fix this.**\n\n🔋 Battery-First &amp; Event-Driven\n\nThe running engine periodically processes events. Hardware sensors and relevant broadcast receivers register only when enabled rules need them and unregister when no longer needed.\n\nNo analytics, telemetry, or remote accounts. Release builds check GitHub for updates by default; this can be disabled in Settings. Webhook and SMS actions send the data you configure.\n\nHarness the power of Shizuku to toggle Mobile Data, Airplane Mode, GPS, Dark Mode, and Force Stop apps using elevated ADB permissions—without rooting or voiding warranties.\n\n🎨 Modern Material 3 &amp; Compose\n\nCrafted completely in native Jetpack Compose. Experience fluid 60/120 FPS transitions, dynamic Material You theming, haptic feedback, and glanceable Home Screen widgets.\n\nLet your phone speak notification text, SMS codes, caller names, battery levels, and other trigger data with on-device TTS. Messages synthesize on demand and are cached offline—zero internet required.\n\n🔐 JSON Export &amp; Encrypted Backups\n\nBasic (plain JSON) exports leave out phone numbers, SMS sender filters, webhook details, JSON command source, and calendar accounts; SMS text, Wi-Fi names, and locations stay in the file, so review before sharing. Protect full backups with AES-256-GCM password encryption (PBKDF2 with 600,000 iterations, 8+ character password).\n\nFlowPilot follows a clear, intuitive 3-step mental model:",
-          "changelog": "FlowPilot 2.6.0 adds one-tap Quick Settings tiles for your own rules, wait and if/else flow options, and a set of import, screenshot and Shizuku fixes.\n\n---\n\n## ✨ Highlights\n\n- **Rule tiles:** Add up to 10 automations as their own Quick Settings tiles, each with an icon. One tap runs the rule; a locked device asks to unlock first. Home screen shortcuts still ask for confirmation.\n- **Editor polish:** Reorder actions from a drag handle.\n\n## 🔀 Flow Options\n\n- Wait before continuing, run `if`/`else` actions on a condition, require a hotspot or flashlight state to last, and cancel pending flows from history.\n\n## 🛡️ Fixes & Security\n\n- The screenshot action no longer fails with \"command not allowed\". Thanks to **@DurchEins** (PR #117).\n- Imported or stored device-state rules with out-of-range targets no longer crash the app. Thanks to **@DurchEins** (PR #118).\n- Well-formed JSON that is not a `CREATE_RULE` command is no longer reported as a syntax error.\n- Shizuku background-optimisation commands were silently rejected; they are now allowed for FlowPilot's own package.\n- Screenshots taken by a rule run from a shortcut no longer include the progress dialog.\n\n## 🧪 Verification\n\n- The release workflow requires successful main-branch CI for `bba9b58b1567b09e64b935281a027607880d6b56`, runs JVM unit tests and lint, and verifies the signed APK's package, version, signing certificate, and checksum before publication.\n- Rule tiles (locked and unlocked), wait + if/else branches and JSON import messages were tried on a Xiaomi 15T Pro with a debug build. Background-optimisation commands, pending waits across a reboot and hotspot/flashlight hold durations were not verified on a device. **The signed release APK is not tested on a device by this workflow.**\n\n## 📥 Installation\n\n1. Download **`FlowPilot-v2.6.0.apk`** and its accompanying checksum from the release assets.\n2. Compare the APK's SHA-256 with the published checksum before installing. See [supply-chain verification](https://github.com/emi-ran/flowpilot/blob/v2.6.0/docs/security/supply-chain.md).\n3. Install on Android 8.0+ (API 26). Updates an existing release install in place.\n\n### SHA-256 Checksum\n\n```text\nSHA256 (FlowPilot-v2.6.0.apk) = 6ff8d09186d3d5b9661dff34157570f6d6004ac0bca57bfba7d4d637258658c5\n```\n\n## 📱 Compatibility\n\nAndroid behavior varies by device, OS version, permissions, installed apps, and OEM background restrictions. Primary physical testing is on Xiaomi HyperOS (Xiaomi 15T Pro).\n\n---\n\n## 🇹🇷 Türkçe Özet\n\n- **Kural kutucukları:** En fazla 10 otomasyon kendi ikonuyla hızlı ayar kutucuğu olur. Tek dokunuş kuralı çalıştırır; kilitli cihazda önce kilit açılır. Ana ekran kısayolu onay istemeye devam eder.\n- **Akış seçenekleri:** Bekleme, eğer/değilse koşulu, hotspot ve fener için süre şartı, bekleyen akışı geçmişten iptal etme.\n- **Düzeltmeler:** Ekran görüntüsü eylemi artık çalışıyor; hatalı cihaz durumu kuralları uygulamayı çökertmiyor (katkıları için **@DurchEins**'e teşekkürler); JSON hata mesajı ve Shizuku pil komutları düzeltildi; eylemler tutamaçtan sürüklenerek sıralanıyor.\n- Kurulumdan önce `FlowPilot-v2.6.0.apk` dosyasının SHA-256 değerini `6ff8d09186d3d5b9661dff34157570f6d6004ac0bca57bfba7d4d637258658c5` ile karşılaştırın.",
+          "changelog": "FlowPilot 2.7.0 makes rules easier to build, adds double tap on back, photo and toggle actions, and uses less CPU in the background.\n\n---\n\n## ✨ Highlights\n\n- **Simpler rule editor:** Create and Edit now read top to bottom as When, Only if, Do. Related options share one row (Wi-Fi on, off and toggle, for example), everything optional sits under **Advanced**, and leaving with unsaved changes asks first.\n- **Double tap on back:** Tap the back of the phone twice while the screen is on to run a rule. Set the strength and try it with **Test**. Needs an accelerometer and a gyroscope.\n- **Take photo:** Use the back or front camera, through the phone's camera app (Shizuku) or FlowPilot's own visible camera screen, with an optional mirror for the front camera. The Camera permission is requested only for this action.\n- **Toggle actions:** One action switches Wi-Fi, Bluetooth, NFC, mobile data, airplane mode, hotspot, location, dark theme, auto-rotate, auto-brightness, battery saver or Do Not Disturb to the opposite state.\n- **Either direction:** Pick \"Either\" to run a rule on both sides of an event, such as plugged in and unplugged.\n- **Mobile network type trigger (Android 12+):** React when the connection moves between 2G, 3G, LTE and 5G. Thanks to **@narauone** (PR #122).\n- **16 everyday presets:** Reworked and renamed after what they do; five of them also undo what they turn on. Presets that need your own Wi-Fi, app or device ask for it first. Saved rules do not change.\n- **Shake strength test:** Shake the phone to see the live strength before saving. The range now goes up to 60 m/s², limited to what the sensor can measure.\n\n## 🔀 Flow Options\n\n- If / Then / Otherwise now lives inside **Do**, and Otherwise accepts every action.\n- Waits can be set in minutes and seconds, and cooldown accepts any value from 1 minute to 24 hours.\n- Conditions join with a tappable **and** / **or**; a group reads as one sentence.\n\n## 🛡️ Fixes & Security\n\n- Lower idle CPU use: stored rules are decrypted only when they change, and with the screen off the engine waits for events when no rule needs the clock or polling.\n- Shizuku helper processes now exit when released. Ones left by older versions stay until the phone or Shizuku restarts.\n- The **Device flipped face up** trigger also fires when the phone rested tilted.\n- App triggers and conditions no longer treat switching screens inside one app as closing it, and know that no app is in front while the screen is off.\n- **Import JSON** also accepts a rule copied from the editor. It arrives turned off, and a copy with `[REDACTED]` values is refused.\n- Rule cards look dimmed while the engine is paused.\n\n## 🧪 Verification\n\n- The release workflow requires successful main-branch CI for `4a5dd4393d08db28f2e365a5e1651f7dcb65874d`, runs JVM unit tests and lint, and verifies the signed APK's package, version, signing certificate, and checksum before publication.\n- Tried on a Xiaomi 15T Pro with debug builds: double tap on back was tuned from recordings made on that phone. Take photo results, mirroring, waits in seconds, Otherwise branches, toggle actions, most presets and battery use with the screen off were not verified on a device. **The signed release APK is not tested on a device by this workflow.**\n\n## 📥 Installation\n\n1. Download **`FlowPilot-v2.7.0.apk`** and its accompanying checksum from the release assets.\n2. Compare the APK's SHA-256 with the published checksum before installing. See [supply-chain verification](https://github.com/emi-ran/flowpilot/blob/v2.7.0/docs/security/supply-chain.md).\n3. Install on Android 8.0+ (API 26). Updates an existing release install in place.\n\n### SHA-256 Checksum\n\n```text\nSHA256 (FlowPilot-v2.7.0.apk) = 6d9a95bcecda638ba63f23910fc7c8e2a17c685e22c2451947e7348da65b5d89\n```\n\n## 📱 Compatibility\n\nAndroid behavior varies by device, OS version, permissions, installed apps, and OEM background restrictions. Primary physical testing is on Xiaomi HyperOS (Xiaomi 15T Pro).\n\n---\n\n## 🇹🇷 Türkçe Özet\n\n- **Sade kural ekranı:** Kural yukarıdan aşağı okunuyor, benzer seçenekler tek satırda, isteğe bağlı ayarlar **Gelişmiş** bölümünde toplandı. Kaydetmeden çıkarken uygulama soruyor.\n- **Yeni tetikleyiciler:** Telefonun arkasına çift dokunma ve mobil ağ türü değişimi (Android 12+, **@narauone**'a teşekkürler, PR #122). \"İkisinde de\" seçeneğiyle takma ve çıkarma gibi iki yön tek kuralda.\n- **Yeni eylemler:** Ön veya arka kamerayla fotoğraf çekme; Wi-Fi, Bluetooth, konum, karanlık tema ve benzerlerini tek eylemle tersine çevirme.\n- **16 hazır kural:** Günlük işlere göre yenilendi; beşi açtığını kendisi geri alır. Kayıtlı kuralların değişmez.\n- **Akış seçenekleri:** Eğer/değilse artık eylemlerin içinde, adımlar arası bekleme saniyeyle ayarlanabilir, kuralın yeniden çalışma aralığı 24 saate kadar seçilebilir.\n- **Daha az işlemci kullanımı:** Ekran kapalıyken motor, saat veya sürekli kontrol gerektiren kural yoksa boşuna çalışmaz. Shizuku yardımcı işlemleri artık birikmez.\n- **Sallama testi:** Sallama gücünü kaydetmeden önce canlı görebilirsin.\n- Kurulumdan önce `FlowPilot-v2.7.0.apk` dosyasının SHA-256 değerini `6d9a95bcecda638ba63f23910fc7c8e2a17c685e22c2451947e7348da65b5d89` ile karşılaştırın.",
           "icon": "https://raw.githubusercontent.com/emi-ran/flowpilot/a98ce2317d71cd8afd01a01b8d2e69585a7359a8/docs/assets/favicon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -88461,18 +88461,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRgYEAABXRUJQVlA4IPoDAAAwGQCdASqwALAAPj0ejkSiIaGSDEQoIAPEs7dwuv342Mv+O4/7pHwjxQ1Vf7L+kdQDxOvMA9UvmA6CXoAdIR6DXlueyB9wFkifRuUNPR/vtcDLA0omODzrP9Ty9fUm+2EYGmbmkiXulC4tOQ0vcEB3DXvdKFqwDDQRTFedfWGLXcAT4Duz4EP9pSWnIZ/wPdNuZqm88Ym50105Ro/RIQ6S90s89iZGpm/YuRc+kWrGbhluulzlxeCX/aKjNwy9U3Y0DNc6wQ0zc0kS90oXFpyGegAA/v/ZJoA4b7gtCHQ1S99rYnmX9VsfpJa/FGbxlIrdX9IDR8f4IcPexRr6FWOKz2fhT6arT9FvERmS0NJGhAEppug0LvGmH7qdVM2MjVr9cW0/c4CCrbJ3ZVGehgrkzt1bSQVB6cluAvsG5OEzosoZAk14CDYdbHc8EepHThOjw8kKG90MN1+8ud1Ln3v92ehjzBz3YkMuuAeqZ6do0/WusJo9fEw/nreAqmuCK8J/ZCuOlsOnjHMx1D4HBAoAhpl0xZCKw0qDqcurb7xMM+zxT3IW9dP7QDwVY+/3dtJo6m0c+gaEVZi35zp56Y2AoFicuikrvRop/BN2P9SyXrEZ9CZn7IgXLU7t+GzqYfF1sItQ8C6jRCybwoQ+XP2SEfmvH/nHPJQI6u/fVx/AG/BKwl4TLC8zEO89rf1TOrVm9eopqtzrkM8M5N/pE4MfVb//0Ov2LR2BLL/tVxzu2MWqk/ellEEghI1oJriU4skVxywwXS48SalmSNk2p5qPNCMXDfJM3R0xY0w3RiY8m5eawcCtvCkmvdo/1X2vgmC7u0Jn4glTovYk+4AlIwuJ3Mzl9i8261gH8J2ozCOsR6DM32UdlD9+Lm0xD15XMPM/wz3fpqc6cfXLY+xmRSiAxl2bk8K9WHhBNu4h5/9kV9IVBxSljxapOjbugR62LFXP0Io5VbeFLhH/mKkmWnS31pICXKBn2tvN49cFOduQpMVdC+TolUV+/GcnnljukJG46H8CiMuq6XoK1rj/EuS4OTwveRHWBPysqUoEVlmrHiDTHy1F0nkh1+9xWNKIgwT8aqtct3vu/XFJr/NoZwcOx3G9UR78SY7vIJwq70KwuWqefQd22b2PebVYAT7Nh++sGieBjk5HPcg65RkCl4LSpPWNbtNjh/sdilnN1glhTmh0Z37NU2CP5J4/xmbdogNPRgFyVp8PZqUYYCFm1We4TXXsrt1h8HVoNnO3aOSlSRCJOPMHvpjbkTSFyftW9kHA+PFbNTu6bVo/WbcGMYnTfnHRzg2ESW2avmf+JMW9SJ7z86YexLGzoZFMUNBAZ9k/R2C9m0AAAAAA",
-          "releaseTag": "v2.6.0",
-          "version": "2.6.0",
-          "versionName": "2.6.0",
-          "versionCode": "12",
-          "releaseUrl": "https://github.com/emi-ran/flowpilot/releases/tag/v2.6.0",
-          "publishedAt": "2026-12-22T13:11:45Z",
+          "releaseTag": "v2.7.0",
+          "version": "2.7.0",
+          "versionName": "2.7.0",
+          "versionCode": "13",
+          "releaseUrl": "https://github.com/emi-ran/flowpilot/releases/tag/v2.7.0",
+          "publishedAt": "2026-12-24T11:03:41Z",
           "apk": {
-            "name": "FlowPilot-v2.6.0.apk",
-            "id": 921705978,
-            "download": "https://github.com/emi-ran/flowpilot/releases/download/v2.6.0/FlowPilot-v2.6.0.apk",
-            "size": 3379296,
-            "sha256": "6ff8d09186d3d5b9661dff34157570f6d6004ac0bca57bfba7d4d637258658c5",
+            "name": "FlowPilot-v2.7.0.apk",
+            "id": 934004900,
+            "download": "https://github.com/emi-ran/flowpilot/releases/download/v2.7.0/FlowPilot-v2.7.0.apk",
+            "size": 3515200,
+            "sha256": "6d9a95bcecda638ba63f23910fc7c8e2a17c685e22c2451947e7348da65b5d89",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f1e45d3a669954ddfb858d5d3a964a2fa7ba3d00bcb0e65b5ced1ca6d5a79f2b"
@@ -88509,6 +88509,9 @@
               },
               {
                 "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.CAMERA"
               },
               {
                 "name": "android.permission.CHANGE_WIFI_STATE"
@@ -88571,6 +88574,10 @@
                 "name": "android.permission.WRITE_CALENDAR"
               },
               {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdk": 28
+              },
+              {
                 "name": "android.permission.WRITE_SECURE_SETTINGS"
               },
               {
@@ -88588,7 +88595,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 0
+            "downloadCount": 12
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -605835,6 +605842,96 @@
         "unchanged": 1,
         "updated": 2,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2532,
+      "totalApps": 898,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 509,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 727,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 669,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T12:01:36.775296+00:00",
+      "checked": 2,
+      "apiRequests": 3,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
