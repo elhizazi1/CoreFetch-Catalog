@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T14:01:27.448610+00:00",
+  "generatedAt": "2026-12-24T14:31:23.599187+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -2401,25 +2401,25 @@
     {
       "name": "MCleaner",
       "shortDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэ",
-      "longDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэш, не трогая навигацию, музыку и системные приложения машины.\n\nВ интернет приложение ходит только за обновлениями: к GitHub (`api.github.com`, `github.com`). Аналитики и рекламы нет.\n\nВ полном режиме у раздела «Диагностика» пять вкладок:\n\nИз каждой вкладки можно открыть отчёт приложения или остановить его. У системных приложений, приложений машины и GMC кнопки «Остановить» нет; для приложений из белого списка MCleaner сначала спросит.\n\n«Очистка» → «Чистить мусор автоматически» — раз в день, 3 дня, неделю или месяц (по умолчанию выключено). Удаляются только логи, временные файлы, миниатюры и пустые папки старше суток; APK, корзины, рекламные папки, остатки приложений, белый список и приложения машины остаются. Галочка «И старые логи системы» добавляет старые журналы прошивки в `/data/log` и отчёты о сбоях (последние сутки остаются). Очистка начинается не раньше чем через 10 минут после включения магнитолы, нужен полный режим. Итог — в строке «Последняя автоочистка» и в «Журнале».\n\nРаздел «Место» показывает, что занимает внутреннюю память. «Приложения» — список по размеру; у выбранного приложения — программа, данные и кэш отдельно. «Папки» — папки памяти по размеру с переходом внутрь, плюс крупнейшие файлы. Без полного режима часть папок может быть посчитана не полностью — MCleaner так и пишет. Удалять здесь нельзя: кэш и мусор чистятся в «Очистке», приложения удаляются в «Приложениях».\n\nВ карточке приложения («Приложения» → нажать на приложение):\n\nКнопка «APK» над списком открывает сохранённые файлы: установить снова (нужен полный режим), удалить один файл или все.\n\nMCleaner ведёт журнал своей работы: что сделал и с каким результатом. Хранится до 8 МБ в закрытой папке приложения, старое удаляется. Чтобы разобрать проблему: «Журнал» → «На телефон по QR» (телефон в той же Wi-Fi-сети или магнитола подключена к точке доступа телефона), «Сохранить в файл…» или «В папку MCleaner». Получится zip с журналом, сводкой об устройстве и настройках, кэшем и данными каждого приложения, а в полном режиме — ещё системный журнал, память, накопитель, папки с логами магнитолы, список запущенных, история процессора, статистика трафика, содержимое папок приложений (`app-files.txt`) и признаки root (`root.txt`, без вызова `su`). Паролей в журнале нет, но в системном журнале и последних строках журнала прошивки (`data-log-tail.txt`) могут быть названия приложений, устройств Bluetooth, сетей Wi-Fi и другие сообщения системы — учитывайте это, пересылая выгрузку.\n\nНовые версии ставятся из самого приложения. При запуске MCleaner сам проверяет [релизы на GitHub](https://github.com/harms-danil/MonjaroCleaner/releases). Если интернета нет, делает до 5 попыток с паузой 15 секунд и молча продолжает работу. Если вышла новая версия, появится окно со списком изменений и кнопкой «Скачать и установить». Проверить вручную: «О программе» → «Проверить обновления».\n\nБелый список, замороженные приложения, автоускорение и остановка Google-сервисов сохраняются в `/sdcard/MCleaner/settings.json` после каждого изменения. Если MCleaner удалить и поставить заново, настройки вернутся из этого файла (версии 1.2.0 и новее). Для записи нужен доступ ко всем файлам: в полном режиме MCleaner выдаёт его себе сам.\n\nФайл `MCleaner-.apk` — на странице [релизов](https://github.com/harms-danil/MonjaroCleaner/releases/latest). Ставится один раз, дальше приложение обновляется само.",
-      "changelog": "MCleaner 1.16.3 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Исправлено\n- Порядок иконок в окне всех приложений («4 квадратика») всё равно сбрасывался. На машине выяснилось, что лаунчер читает его не из `shortCut*`, а из маленьких файлов `cacheUtils/cdu_pa_*` в своём внутреннем кэше: по файлу на иконку, в нём страница, столбец и строка. Версия 1.16.2 через root очищала этот кэш целиком. Теперь «Очистить кэш» у лаунчера оставляет файлы `cdu_*` вместе с `shortCut*`, а «Очистить внутренний у всех» сохраняет их до очистки с владельцем и правами и возвращает после.\n- Без root «Очистить внутренний у всех» больше не запускается, если стоит лаунчер магнитолы. Без root его внутренний кэш не сохранить, а системная очистка стёрла бы порядок иконок. MCleaner пишет, что кэш не очищен.\n\n**Установка:** скачайте `MCleaner-1.16.3.apk` и установите через `adb install -r MCleaner-1.16.3.apk` или с флешки.\nПолный режим работает через root магнитолы или [Shizuku](https://github.com/RikkaApps/Shizuku/releases); быстрая настройка — `scripts/setup-monjaro.sh` (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `70f22c42cb3d395d6cda2682fe644c20451b530be4fdfd820ba0429d938c31fe`\n\nНа реальной магнитоле ещё не проверено — чек-лист в README.",
+      "longDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэш, не трогая навигацию, музыку и системные приложения машины.\n\nВ интернет приложение ходит только за обновлениями: к GitHub (`api.github.com`, `github.com`). Аналитики и рекламы нет.\n\nВ полном режиме у раздела «Диагностика» пять вкладок:\n\nИз каждой вкладки можно открыть отчёт приложения или остановить его. У системных приложений, приложений машины и GMC кнопки «Остановить» нет; для приложений из белого списка MCleaner сначала спросит.\n\n«Очистка» → «Чистить мусор автоматически» — раз в день, 3 дня, неделю или месяц (по умолчанию выключено). Удаляются только логи, временные файлы, миниатюры и пустые папки старше суток; APK, корзины, рекламные папки, остатки приложений, белый список и приложения машины остаются. Галочка «И старые логи системы» добавляет старые журналы прошивки в `/data/log` и отчёты о сбоях (последние сутки остаются). Очистка начинается не раньше чем через 10 минут после включения магнитолы, нужен полный режим. Итог — в строке «Последняя автоочистка» и в «Журнале».\n\nРаздел «Место» показывает, что занимает внутреннюю память. «Приложения» — список по размеру; у выбранного приложения — программа, данные и кэш отдельно. «Папки» — папки памяти по размеру с переходом внутрь, плюс крупнейшие файлы. Без полного режима часть папок может быть посчитана не полностью — MCleaner так и пишет. Удалять здесь нельзя: кэш и мусор чистятся в «Очистке», приложения удаляются в «Приложениях».\n\nВ карточке приложения («Приложения» → нажать на приложение):\n\nВ «Приложениях» три вкладки: «Список» (открывается первой), «Сохранённые APK» и «Иконки лаунчера». На вкладке «Сохранённые APK» сохранённые файлы можно установить снова (нужен полный режим), удалить по одному или все.\n\n«Приложения» → «Иконки лаунчера». Работает только через root.\n\nФайл иконки называется по названию приложения в тот момент, когда иконка появилась. У приложений прошивки это английское название: «Телефон» лежит в файле Phone. Поэтому MCleaner находит файлы по их содержимому и меняет место только в тех, что уже есть. Новых файлов он не создаёт.\n\nMCleaner ведёт журнал своей работы: что сделал и с каким результатом. Хранится до 8 МБ в закрытой папке приложения, старое удаляется. Чтобы разобрать проблему: «Журнал» → «На телефон по QR» (телефон в той же Wi-Fi-сети или магнитола подключена к точке доступа телефона), «Сохранить в файл…» или «В папку MCleaner». Получится zip с журналом, сводкой об устройстве и настройках, кэшем и данными каждого приложения, а в полном режиме — ещё системный журнал, память, накопитель, папки с логами магнитолы, список запущенных, история процессора, статистика трафика, содержимое папок приложений (`app-files.txt`) и признаки root (`root.txt`, без вызова `su`). Паролей в журнале нет, но в системном журнале и последних строках журнала прошивки (`data-log-tail.txt`) могут быть названия приложений, устройств Bluetooth, сетей Wi-Fi и другие сообщения системы — учитывайте это, пересылая выгрузку.\n\nНовые версии ставятся из самого приложения. При запуске MCleaner сам проверяет [релизы на GitHub](https://github.com/harms-danil/MonjaroCleaner/releases). Если интернета нет, делает до 5 попыток с паузой 15 секунд и молча продолжает работу. Если вышла новая версия, появится окно со списком изменений и кнопкой «Скачать и установить». Проверить вручную: «О программе» → «Проверить обновления».",
+      "changelog": "MCleaner 1.17.1 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Добавлено\n- «Приложения» → «Иконки лаунчера»: порядок иконок в окне всех приложений («4 квадратика»). Работает через root. Сетка 6 × 2 по страницам, как в лаунчере. Иконку можно перетащить или нажать на неё и потом на новое место; соседние сдвигаются на одну, при необходимости на следующую страницу.\n- «Частые первыми» расставляет иконки по частоте запуска за 30 дней. После этого порядок можно поправить вручную.\n- «Применить» сохраняет раскладку и закрывает только окно приложений, а не лаунчер. Затем записывает новые места иконок и убирает из базы лаунчера накопившиеся копии раскладки и файлы удалённых приложений. Окно читает новый порядок, когда его открывают. Если оно покажет другой порядок или упадёт, MCleaner сам вернёт прежнюю раскладку. Пока окно не открыто, есть кнопка «Вернуть как было».\n- «Сохранить раскладку» и «Вернуть раскладку» — своя копия раскладки на всякий случай.\n\n### Изменено\n- В «Приложениях» три вкладки: «Список» (открывается первой), «Сохранённые APK» (раньше это было окно по кнопке «APK») и «Иконки лаунчера».\n\n### Проверено\n- На Monjaro: «Применить» переставил 42 иконки, окно приложений показало новый порядок. База лаунчера уменьшилась с 10 МБ до 53 КБ: в ней было 34 333 старые копии раскладки, и окно из-за этого открывалось 11–21 с.\n\n**Установка:** обновление приходит в самом MCleaner. Вручную: скачайте `MCleaner-1.17.1.apk` и установите через `adb install -r MCleaner-1.17.1.apk` или с флешки.\nПолный режим работает через root магнитолы (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `b335a2fee4833c51699056bdc12ebd3f78d61d6bb9ce4650557f9ca1b3784830`",
       "package": "app.mcleaner",
       "repository": "harms-danil/MonjaroCleaner",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.16.3",
-      "version": "1.16.3",
-      "versionName": "1.16.3",
-      "publishedAt": "2026-12-24T11:47:56Z",
-      "versionCode": "45",
-      "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.16.3",
+      "releaseTag": "v1.17.1",
+      "version": "1.17.1",
+      "versionName": "1.17.1",
+      "publishedAt": "2026-12-24T13:30:32Z",
+      "versionCode": "47",
+      "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.17.1",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
-        "name": "MCleaner-1.16.3.apk",
-        "size": 5872466,
-        "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.16.3/MCleaner-1.16.3.apk",
+        "name": "MCleaner-1.17.1.apk",
+        "size": 5970766,
+        "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.17.1/MCleaner-1.17.1.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -2483,7 +2483,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 35,
-        "downloadCount": 3,
+        "downloadCount": 11,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "7f894f56fff5d39f3dc3fb24710ae9768dbf33867088dcc10825f21548040144"
@@ -49462,26 +49462,26 @@
     },
     {
       "name": "OneUI Mods Manager",
-      "shortDescription": "OneUI-Modsのアプリを一覧で確認し、GitHub Releaseから更新できるAndroidアプリです。",
-      "longDescription": "OneUI-Modsのアプリを一覧で確認し、GitHub Releaseから更新できるAndroidアプリです。\n\nパッケージ名が変更された旧版モジュールを導入している場合は、一覧に「新版へ移行」や「旧版が残っています」と表示します。インストール前にVectorで旧モジュールを無効にし、新版を導入・確認してから詳細画面のボタンで旧版をアンインストールしてください。\n\nManagerはAndroid 15以降で使えます。root・Vectorは不要です。個別アプリの対応OSと導入条件は各READMEを確認してください。ダウンロードしたAPKが端末より新しいAndroidを必要とする場合は、OS非対応と表示します。\n\n「アプリ」で対象を選び、変更内容を確認してダウンロードします。「更新」では更新のあるアプリをまとめて準備できます。インストール方法は「設定 → インストーラー」からデフォルトのAndroidインストーラー、Shizuku、root、Sui、その他のサードパーティ製インストーラー（特定アプリの指定または毎回選択）を切り替えられます。未検出のShizuku／Suiは選択肢に表示せず、root・Shizuku・Suiを選んだときはその場で権限を確認してから設定を保存します。モジュールの更新後に必要な再読み込みは、対象アプリの案内に従ってください。管理アプリが自動で端末を再起動することはありません。\n\nGalaxy Shutter Muteをインストールするときは、確認画面でroot・Shizuku・Suiのいずれかを選びます。インストールが成功すると、同じプロファイルで必要なシステム設定の変更権限が自動で付与されます。導入済みで権限だけが不足している場合は、Galaxy Shutter Muteの詳細画面から付与できます。\n\n初期設定は実験版を含みます。設定のスイッチをOFFにすると安定版だけが候補になります。実験版を導入済みの場合も、古い安定版へ自動で戻すことはありません。\n\nアプリ名・パッケージ名・リポジトリ・公開証明書だけを一覧に登録します。リリースの版・説明・公開日・実験版かどうか・APKは、それぞれのリポジトリのGitHub Releaseから取得するため、新しいリリースのたびに一覧を編集する必要はありません。\n\n一覧はこのリポジトリの[`catalog/apps.json`](catalog/apps.json)を取得します。公開カタログへアプリが追加された場合やパッケージ名が変わった場合も、管理アプリを入れ直す必要はありません。「更新を確認」を押すと、最新の一覧と各アプリのGitHub Releaseを確認します。起動時の自動確認でも取得します。\n\n通信できない場合は前回取得した一覧を使い、初回の通信前は同梱の一覧を表示します。カタログの登録方法は[開発者向けドキュメント](docs/development.md#カタログ)にまとめています。\n\nGitHubの公開カタログ・リリース情報・APKだけを取得します。GitHubログインは不要です。任意の個人アクセストークン（公開リポジトリの読み取り権限のみ）を「設定 → GitHubトークン」に設定すると、GitHub APIの回数上限を増やし、並列確認数を引き上げられます。インストール済みアプリの判定は端末内で行い、一覧や設定を送信しません。利用状況の解析・広告はありません。\n\n起動時の自動確認は前回の完了から6時間以上空いたときに行います。設定でOFFにできます。定期的にバックグラウンドで巡回する機能ではありません。通信できないときは前回の情報を表示し、GitHubの回数制限に達したときは再試行可能な時刻を表示します。\n\n利用方法はこのREADME、実装と検証方法は[開発者向けドキュメント](docs/development.md)、配布手順は[リリース手順](docs/releasing.md)に分けています。",
-      "changelog": "## 主な変更点 (v0.2.25)\n- オープンソースライセンス画面を全アプリ共通のモダンな Material 3 UI へ刷新しました（セクション別のグループカード一覧、ライセンス種別バッジ、4 件以上の検索バー、詳細リーダーカード、全文コピー＆コピー完了通知に対応）。\n- テーマ設定の表記を **Material You** に統一し、オン／オフ切替スイッチを追加・改善しました（既定オン、オフ時および非対応端末では統一された One UI Blue テーマへ即時切替）。",
+      "shortDescription": "OneUI-Modsのアプリを一覧で確認し、各アプリのGitHub Releasesからインストール・更新できるAndroidアプリです。",
+      "longDescription": "OneUI-Modsのアプリを一覧で確認し、各アプリのGitHub Releasesからインストール・更新できるAndroidアプリです。\n\nManagerはAndroid 15以降で使えます。root・Vectorは不要です。各アプリの対応OSと導入条件は、それぞれのREADMEを確認してください。ダウンロードしたAPKが端末より新しいAndroidを必要とする場合は、OS非対応と表示します。\n\nモジュールの更新後に必要な再読み込みは、対象アプリの案内に従ってください。Managerが端末を自動で再起動することはありません。\n\n公開カタログ[`catalog/apps.json`](catalog/apps.json)には、アプリ名、パッケージ名、リポジトリ、署名証明書のSHA-256などを登録しています。アプリの追加やパッケージ名の変更は、Managerを更新せずに反映されます。\n\n「更新を確認」を押すと、カタログを更新し、各アプリのGitHub Releasesとインストール済みのバージョンを比較します。バージョン、変更内容、公開日、実験版の区分、APKは各リリースから取得します。ETagを使った確認で変更がない場合（HTTP 304）は、保存済みのリリース情報を再利用します。\n\n起動時の自動確認は、前回の確認が正常に完了してから6時間以上経過したときに行います。「設定 → 起動時に更新を確認」でオフにできます。バックグラウンドでの定期確認は行いません。オフライン時は前回取得した情報を使い、初回の取得前は同梱のカタログを表示します。\n\nGitHubから公開カタログ・リリース情報・APKを取得します。GitHubへのログインは不要です。APIの利用上限を引き上げたい場合は、「設定 → GitHubトークン」に個人アクセストークン（公開リポジトリの読み取り権限のみ）を設定できます。上限に達した場合は再試行できる時刻を表示します。\n\nインストール済みアプリの判定は端末内で行い、アプリ一覧や設定は送信しません。利用状況の解析・広告はありません。\n\nリリースビルドでは、R8でコードとリソースを縮小し、不要なメタデータを除外して配布APKを軽量化しています。\n\n本体は[MIT License](LICENSE)で公開しています。",
+      "changelog": "## 主な変更点 (v0.2.26)\n- **ダウンロード処理の安定化**: バックグラウンドダウンロード実行中に再度ダウンロード要求が発生した場合でもフォアグラウンド通知と実行状態が一貫して維持されるようにし、終了・中断時の状態不整合や異常終了を防ぎました。\n- **パッケージ移行検知の補完**: パッケージ名が変更された旧版モジュール（Gallery OneDrive 連携・Package Installer 互換モジュール）を Android 15 以降の端末でも確実に検出できるよう、参照対象パッケージ宣言を補完しました。\n- **まとめ更新・連続インストールの安定化**: 複数アプリを順にインストールする際の遅延スケジュール管理を統一し、画面終了や途中キャンセル後に意図しないインストールが起動する不具合を修正しました。\n- **GitHub トークン設定ダイアログの安全性向上**: トークン保存完了時に画面やダイアログがすでに閉じている場合の不整合を防ぎました。\n- **バージョン比較の堅牢化**: バージョン文字列が欠損している場合でも安全に比較判定を継続できるよう改善しました。\n\n## What's Changed (v0.2.26)\n- **More reliable background downloads**: Ensured foreground notification and download state remain consistent when new download requests arrive while a download is already running, preventing state mismatches and lifecycle crashes on completion or teardown.\n- **Complete legacy package detection**: Added the missing legacy package visibility entries so OneUI Mods Manager reliably detects older packages awaiting migration on Android 15+.\n- **Safer queued batch installs**: Unified delayed install scheduling during sequential updates and ensured pending tasks are cancelled cleanly when the screen closes or a new install starts.\n- **Safer GitHub token dialog handling**: Guarded token-save completion callbacks when the host screen or dialog is already finishing or dismissed.\n- **More resilient version comparison**: Handled missing version strings safely during update checks.\n\n## APK 情報 / APK Info\n- **File**: `OneUIModsManager-0.2.26-release.apk`\n- **Version**: `0.2.26` (`versionCode` `30`)\n- **Size**: `1,866,441` bytes (`1.78 MiB`)\n- **SHA-256**: `16a18e4959324dc2d266b092f36a9f782d7abc281ca125d2e79185535b037ccc`\n- **Signing Certificate SHA-256**: `f37313a1ddbe006257653b4772e9a2f43f0ddd5c0bcbf6dfe0f71c2fbd9aad73`",
       "package": "dev.ryuya.oneuimods",
       "repository": "OneUI-Mods/OneUIModsManager",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.2.25",
-      "version": "0.2.25",
-      "versionName": "0.2.25",
-      "publishedAt": "2026-12-13T09:37:36Z",
-      "versionCode": "29",
-      "releaseUrl": "https://github.com/OneUI-Mods/OneUIModsManager/releases/tag/v0.2.25",
+      "releaseTag": "v0.2.26",
+      "version": "0.2.26",
+      "versionName": "0.2.26",
+      "publishedAt": "2026-12-24T13:39:17Z",
+      "versionCode": "30",
+      "releaseUrl": "https://github.com/OneUI-Mods/OneUIModsManager/releases/tag/v0.2.26",
       "embeddedIcon": "data:image/webp;base64,UklGRt4BAABXRUJQVlA4INIBAACwEACdASqAAIAAPj0ci0OiIaEYOfQAIAPEsoBrEhG1k6C/noH0v/QdSK2WMGlnxwmZmSbS/YJnlXdMqC85t27KkEhbZwmlulRxt9rhFb2W1OrM/KoC0HVvxigIqsO7Vay32x9ruHNUXVGhpFjbrknYlHEbXn5yidrMTg9/s+fejbFimp9jM2cxOFDPLuOAAP77nvf/ztwo4UOQAeqZcpRwRP6H3hg4nFm57Efu1VRjyKrqfycCfBEMDxGoleR+JbzndVJLdpZsha0YKb1bKStU+VZ18Gc91iayA6H5nbaTgbBwTAOjuNhiIFh4LwANaFO0LklLU4rucSoUQFjeJf8R9O17hUfWpxTC4UcfHWXxOTvTlTQhq0DqXjSXq06kA76ePhKUlUssMRRIkxsNTdlG2asp9mWN+h+na+iO6qULRsP06NAocE8Pj3C5viGZWWcZ38iWFHcX7zuHiSphuNQYofZ2nVAxjE2WG/nhNfaO36pc4XnKhgwfkgesP10D4WasBbYf6eev8AOFxbiMQxHLtvW7cQZM50Pe8O0ORsn+9CAd5khlBPyF+H8XkuOOKAAk/gm+hEUbuG9YZX5GMvvT6jXuyG2WX/rKP2v0rFagAAAA",
       "githubStars": 3,
       "apk": {
-        "name": "OneUIModsManager-0.2.25-release.apk",
+        "name": "OneUIModsManager-0.2.26-release.apk",
         "size": 1866441,
-        "download": "https://github.com/OneUI-Mods/OneUIModsManager/releases/download/v0.2.25/OneUIModsManager-0.2.25-release.apk",
+        "download": "https://github.com/OneUI-Mods/OneUIModsManager/releases/download/v0.2.26/OneUIModsManager-0.2.26-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -49510,7 +49510,7 @@
         ],
         "minSdkVersion": 35,
         "targetSdkVersion": 37,
-        "downloadCount": 91,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f37313a1ddbe006257653b4772e9a2f43f0ddd5c0bcbf6dfe0f71c2fbd9aad73"
@@ -68831,21 +68831,21 @@
       "name": "SIM Pilot",
       "shortDescription": "デュアルSIM端末で、データ・通話・メッセージの既定SIMを別々に管理するアプリです。電波と通信品質を比較してデータSIMを自動切り替えできます。",
       "shizukuRole": "mandatory",
-      "longDescription": "デュアルSIM端末で、データ・通話・メッセージの既定SIMを別々に管理するアプリです。電波と通信品質を比較してデータSIMを自動切り替えできます。\n\n端末起動時の自動起動を設定画面からON／OFFにできます。設定していない場合の初期値をONにし、保存済みのOFFは維持します。自動起動は既に選択した機能だけを復帰し、機能の全体スイッチや権限、ロック中の制限を変更しません。「設定」に追加しました。OFFでもアプリを開くと、選択済みの監視やWi-Fi復帰を再開できます。\n\nAndroid 12以降の対応するDSDV端末とShizuku / Shizuku Plusが必要です。端末の切り替え方法を検出できた機能だけを有効にします。\n\n1. [Releases](https://github.com/OneUI-Mods/sim-pilot/releases)から配布APKをインストールします。\n\n2. Shizukuを起動してSIM Pilotへのアクセスを許可します。\n\n3. 電話・位置情報の権限を許可し、必要に応じてバッテリー最適化の対象外にします。\n\n4. 「設定」で品質判定とWi-Fi接続時の動作、データプランを確認します。\n\n品質の測定には通信を使用します。Wi-Fi接続中は自動フェイルオーバーを止め、消灯中は監視・通信測定を停止します。切り替えや比較で通信が一時途切れる場合があります。通話中の切り替えは抑制しますが、すべての通信アプリの継続を保証する機能ではありません。\n\n残容量の集計にはOS側の遅延があります。請求や正確な残容量は通信事業者の案内を確認し、必要なら手動残量を使ってください。自動復帰がONでも、Shizukuが起動するまでは切り替えを待ちます。\n\n診断ログは端末内へ保存します。電話番号・ICCID・IMEIは記録しません。回線名、電波値、セル識別情報、通信量、切り替え履歴を含むため、ログを共有する前に内容を確認してください。疎通確認にはAndroidの接続確認先、速度測定にはCloudflare Speed Testを使用します。\n\n自動切り替えを止める場合はスイッチをOFFにします。必要ならデータ・通話・メッセージの既定SIMを手動で戻します。\n\nビルド、内部構造、検証方法は[開発者向けガイド](docs/development.md)に分けています。不具合報告は[Issues](https://github.com/OneUI-Mods/sim-pilot/issues)へ、端末・OS・対象アプリの版と再現手順を添えてください。",
+      "longDescription": "デュアルSIM端末で、データ・通話・メッセージの既定SIMを別々に管理するアプリです。電波と通信品質を比較してデータSIMを自動切り替えできます。\n\n「設定」の「端末起動時に自動起動」は初期設定でONです。すでにOFFにしている場合はその設定を維持します。端末起動後は有効にした監視・Wi-Fi復帰だけを再開し、各機能のスイッチや権限、ロック中の制限は変更しません。自動起動がOFFでも、アプリを開くとこれらの機能を再開できます。\n\nAndroid 12（API 31）以降を搭載した `arm64-v8a` 対応のDSDV端末と、ShizukuまたはShizuku Plusが必要です。端末で切り替え方法を検出できた機能だけを有効にします。\n\n安定版 v1.11.4 のターゲットSDKはAPI 37です。リリースAPKでは、R8でコードを圧縮し、未使用のリソースを削除して、収録ロケールを英語と日本語に絞ることで容量を抑えています。\n\n1. [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) または [GitHub Releases](https://github.com/OneUI-Mods/sim-pilot/releases/latest) から配布APKをインストールします。\n\n2. Shizukuを起動してSIM Pilotへのアクセスを許可します。\n\n3. 電話・位置情報の権限を許可し、必要に応じてバッテリー最適化の対象外にします。\n\n4. 「設定」で品質判定とWi-Fi接続時の動作、データプランを確認します。\n\n品質の測定には通信を使用します。Wi-Fi接続中は自動フェイルオーバーを止め、消灯中は監視・通信測定を停止します。切り替えや比較で通信が一時途切れる場合があります。通話中の切り替えは抑制しますが、すべての通信アプリの継続を保証する機能ではありません。\n\n残容量の集計にはOS側の遅延があります。請求や正確な残容量は通信事業者の案内を確認し、必要なら手動残量を使ってください。自動復帰がONでも、Shizukuが起動するまでは切り替えを待ちます。\n\n診断ログは端末内へ保存します。電話番号・ICCID・IMEIは記録しません。回線名、電波値、セル識別情報、通信量、切り替え履歴を含むため、ログを共有する前に内容を確認してください。疎通確認にはAndroidの接続確認先、速度測定にはCloudflare Speed Testを使用します。\n\n自動切り替えを止める場合はスイッチをOFFにします。必要ならデータ・通話・メッセージの既定SIMを手動で戻します。",
       "package": "dev.simpilot",
       "repository": "OneUI-Mods/sim-pilot",
-      "releaseTag": "v1.11.3",
-      "versionName": "1.11.3",
-      "version": "1.11.3",
-      "publishedAt": "2026-12-13T09:37:54Z",
+      "releaseTag": "v1.11.4",
+      "versionName": "1.11.4",
+      "version": "1.11.4",
+      "publishedAt": "2026-12-24T13:39:40Z",
       "sourceType": "source_available",
-      "versionCode": "33",
-      "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.3",
+      "versionCode": "34",
+      "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.4",
       "githubStars": 6,
       "apk": {
-        "name": "SIM-Pilot-1.11.3-release.apk",
+        "name": "SIM-Pilot-1.11.4-release.apk",
         "size": 2590026,
-        "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.3/SIM-Pilot-1.11.3-release.apk",
+        "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.4/SIM-Pilot-1.11.4-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -68886,14 +68886,14 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 37,
-        "downloadCount": 71,
+        "downloadCount": 4,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "18014a67e709e973c8723ec4a6cd5ed079cb1fd29436f2c0fbd657f46e3c010b"
         ]
       },
       "variants": [],
-      "changelog": "## 主な変更点 (v1.11.3)\n- オープンソースライセンス画面を全アプリ共通のモダンな Material 3 UI へ刷新しました（セクション別のグループカード一覧、ライセンス種別バッジ、4 件以上の検索バー、詳細リーダーカード、全文コピー＆コピー完了通知に対応）。\n- テーマ設定の表記を **Material You** に統一し、オン／オフ切替スイッチを追加・改善しました（既定オン、オフ時および非対応端末では統一された One UI Blue テーマへ即時切替）。",
+      "changelog": "## 主な変更点 (v1.11.4)\n\n- **Shizuku UserService 再バインド不能（永久ロック）の解消**: `ShellUserServiceManager` に単一ロック＋世代管理コネクタを導入し、バインド失敗・12 秒タイムアウト・Binder 死亡・切断・`onNullBinding`・スレッド割り込み・キャッシュ済み Binder 死亡のいずれでも状態を安全にリセットして再バインドできるよう修正しました（IPC 呼び出しはロック外で実行し、旧世代の遅延コールバックによる現行接続破壊も防止）。`MonitorService` 側の `OnBinderDeadListener` からもリセットを連動させています。\n- **Shizuku Plus 向けの `<queries>` 宣言を追加**: `AndroidManifest.xml` に `af.shizuku.plus.api` および `moe.shizuku.privileged.api` の `<queries>` ブロックを追加し、Android 11 以降のパッケージ可視性制約下でも Shizuku / Shizuku Plus を安定して検出できるよう改善しました。\n\n## Changes (v1.11.4)\n\n- **Fixed permanent Shizuku UserService lockup on bind failure, timeout, or Binder death**: Introduced a single-lock, generation-tracked connector in `ShellUserServiceManager` that executes bind/unbind IPC outside the lock and cleanly resets state for rebinding on bind exceptions, 12-second timeouts, Binder death, disconnects, `onNullBinding`, thread interruption, or dead cached Binders, while ignoring stale-generation callbacks. Wired `ShellUserServiceManager.reset()` into both its own and `MonitorService`'s `Shizuku.OnBinderDeadListener`.\n- **Added `<queries>` declarations for Shizuku Plus**: Declared `af.shizuku.plus.api` and `moe.shizuku.privileged.api` in `AndroidManifest.xml` so Shizuku and Shizuku Plus remain reliably discoverable under Android 11+ package visibility rules.\n\n## APK 情報 / APK Info\n\n- **File**: `SIM-Pilot-1.11.4-release.apk`\n- **Version**: `v1.11.4` (`versionCode` 34)\n- **Size**: `2,590,026` bytes (`2.47 MiB`)\n- **SHA-256**: `1d1229304ec42ad19d470e3691b775f15e2850345948aadba59cf486fb7bb158`",
       "license": "NOASSERTION",
       "embeddedIcon": "data:image/webp;base64,UklGRrIEAABXRUJQVlA4IKYEAACwHwCdASqwALAAPj0ejUQiIaGSTS0AIAPEsrdwtoh8gJ/je8/zRdv5FE3PWd+q6UXmAfpl06PMB+znq59IB/fP931uPoQeWf7In7iekhqtnjb+72i+b0GCHgOS2xF/meNTuF8hUz5PsxDzhjRSL9p6QbV5opAssOnGRsSo6VX94gJs65fdHNJ3UiJhHTfmIDUUhjbI2SZwuxvcF8bgrG6M9TS5Ih98/Ya5Qh7I2hNWNOrwUgDQZzx8NQ3f/dkrfgngEiWXR2uMpBjrt4wTCTIHO9gBpRqFKvvmDKMeQzPhTsGD7VeVvttSyI/wIHCoZT9TguXk7pKxEUYCxN0HTpeaKRftPR+AAP7/DKH/8bal5sJP/0h4GZoAAHmyv2xyhj/JqVA5e4XEJEuoOU+VqGALRnjRridjVbNInTao/7lQ9qTztqe1RbQUPnlQvxALNCKIfW58pKfGQc/QpvxUGsKEsOiei3TmXvjCZCvwBCKzv/P14m/HJqTBo/5HcYeAS5oQGGotHNAekJc7SFQEWQqAhyUF/zEcAEM4ilQRN6J6iohfqPydCEV4P8GV403Pu6FdqRnbZdVRUPx/vUv8wveJzE+tZ6M6YLwvfF5Xbcof36VHED6lzaoGqii6eq8WDT7dPoP/5nfb1F/RXtLf9nq8UefnIOjK/SYGTRCH+E1c6qYb5GPWqkrTh+7kzs40JHQAfshCpeTGtDliSIO6eTHvzZp+mhLFDYJ+NzTl2cJ9LXRwZhwSEF+Jns+iHz+W5H0jTshV2geG4+r2v8NylWmv+j3tEBZfuHru0/u1yh/48LxbyTsWnIstBcYy6pGM3qlyT0ooU49H4TdrZBtaZLuGfuFugX5u6a9yZ4CzVoOXGgUvsYnhDTpYljfeCaBhrCvGbvWTEaBmuVdWnCr59FiZ8idv26em+3tdqVa+lzyDlAr1ZcCYtca6OXJXdfm0Hka9wJpVF2PuDxsQJgMA9nWymq1LI9WyCnjajtW1r8Q+HYKLUgV58v/MxH79Narih6e7fR/kRprRr8HNvtZb7xQ4jWvCdNDAUz7YsJRHKVroMOcyBzqsiwOzshuiAiFC6FD6krx2zvxp+pkUpCB2E6QZ0Y/NmXWmlQDuyZfOL5fx+WCrOmlvlFsdr3l30wwIMh2TN1NpZB4mABHmS/08gv3/aA4YI0h/kM+ZZyq7Ot0yhn/k1//X4t17vrxsU4+0jIVg3kdmPcEuurt5v8aVY9sMQ5caL8EXwpnchX3Au56bZ6e/WPBRMe6IBoQXXMttXIcsIwVTYrzHcVTqwdwhLE+ivElkl63ql+Xq/wgBj/GB3oAHodDVv6rvlzFEPPGMMd07R+DCzFyRmBd26aaZsg+UU7sy2hRGt4phkE0JT9VSpp5hUYGwrwzx+Yiy1riUZ5DGN7RNbfcDmys6cmZxuJLuMVcE/WLY3e/SIBj7cBcFNqW56BZz3f8c7YvL/B/Kf2fgr7Gx6ucTg5g9NYrM4OrQv7yn9SKDhzvteXY08N7/YF344hfvfP/tE91bjbl8NW3wP6+L1Au1Xm/+u96IbOd6Zv0KZ55LgQKvVry6yQB4aAAAAAAAAA=="
     },
