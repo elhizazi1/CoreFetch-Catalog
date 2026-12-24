@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:31:26.082131+00:00",
+  "generatedAt": "2026-12-24T12:46:25.284712+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -2402,24 +2402,24 @@
       "name": "MCleaner",
       "shortDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэ",
       "longDescription": "Приложение для магнитолы Geely Monjaro (ECARX, Android 9). Показывает, сколько занято оперативной памяти, накопителя и процессора и кто это занимает. Освобождает память и чистит кэш, не трогая навигацию, музыку и системные приложения машины.\n\nВ интернет приложение ходит только за обновлениями: к GitHub (`api.github.com`, `github.com`). Аналитики и рекламы нет.\n\nВ полном режиме у раздела «Диагностика» пять вкладок:\n\nИз каждой вкладки можно открыть отчёт приложения или остановить его. У системных приложений, приложений машины и GMC кнопки «Остановить» нет; для приложений из белого списка MCleaner сначала спросит.\n\n«Очистка» → «Чистить мусор автоматически» — раз в день, 3 дня, неделю или месяц (по умолчанию выключено). Удаляются только логи, временные файлы, миниатюры и пустые папки старше суток; APK, корзины, рекламные папки, остатки приложений, белый список и приложения машины остаются. Галочка «И старые логи системы» добавляет старые журналы прошивки в `/data/log` и отчёты о сбоях (последние сутки остаются). Очистка начинается не раньше чем через 10 минут после включения магнитолы, нужен полный режим. Итог — в строке «Последняя автоочистка» и в «Журнале».\n\nРаздел «Место» показывает, что занимает внутреннюю память. «Приложения» — список по размеру; у выбранного приложения — программа, данные и кэш отдельно. «Папки» — папки памяти по размеру с переходом внутрь, плюс крупнейшие файлы. Без полного режима часть папок может быть посчитана не полностью — MCleaner так и пишет. Удалять здесь нельзя: кэш и мусор чистятся в «Очистке», приложения удаляются в «Приложениях».\n\nВ карточке приложения («Приложения» → нажать на приложение):\n\nКнопка «APK» над списком открывает сохранённые файлы: установить снова (нужен полный режим), удалить один файл или все.\n\nMCleaner ведёт журнал своей работы: что сделал и с каким результатом. Хранится до 8 МБ в закрытой папке приложения, старое удаляется. Чтобы разобрать проблему: «Журнал» → «На телефон по QR» (телефон в той же Wi-Fi-сети или магнитола подключена к точке доступа телефона), «Сохранить в файл…» или «В папку MCleaner». Получится zip с журналом, сводкой об устройстве и настройках, кэшем и данными каждого приложения, а в полном режиме — ещё системный журнал, память, накопитель, папки с логами магнитолы, список запущенных, история процессора, статистика трафика, содержимое папок приложений (`app-files.txt`) и признаки root (`root.txt`, без вызова `su`). Паролей в журнале нет, но в системном журнале и последних строках журнала прошивки (`data-log-tail.txt`) могут быть названия приложений, устройств Bluetooth, сетей Wi-Fi и другие сообщения системы — учитывайте это, пересылая выгрузку.\n\nНовые версии ставятся из самого приложения. При запуске MCleaner сам проверяет [релизы на GitHub](https://github.com/harms-danil/MonjaroCleaner/releases). Если интернета нет, делает до 5 попыток с паузой 15 секунд и молча продолжает работу. Если вышла новая версия, появится окно со списком изменений и кнопкой «Скачать и установить». Проверить вручную: «О программе» → «Проверить обновления».\n\nБелый список, замороженные приложения, автоускорение и остановка Google-сервисов сохраняются в `/sdcard/MCleaner/settings.json` после каждого изменения. Если MCleaner удалить и поставить заново, настройки вернутся из этого файла (версии 1.2.0 и новее). Для записи нужен доступ ко всем файлам: в полном режиме MCleaner выдаёт его себе сам.\n\nФайл `MCleaner-.apk` — на странице [релизов](https://github.com/harms-danil/MonjaroCleaner/releases/latest). Ставится один раз, дальше приложение обновляется само.",
-      "changelog": "MCleaner 1.16.2 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Исправлено\n- Очистка кэша больше не сбрасывает расположение иконок в окне всех приложений («4 квадратика»). Лаунчер магнитолы (`ecarx.launcher3`) хранит его в своей папке кэша, в файлах `shortCut*`. «Приложения» → «Очистить кэш» у лаунчера теперь не вызывает системную очистку, а удаляет файлы по одному через root и оставляет `shortCut*`: чистятся внутренний кэш, `code_cache` и внешний кэш. Если root пропал, MCleaner очищает только внешний кэш и пишет, что внутренний без root не очистить. В системную карточку приложения он не отправляет: системная кнопка «Очистить кэш» сбросила бы иконки.\n- «Найти мусор» и автоочистка не удаляют файлы приложений прошивки, даже если они попали в список (так 6 декабря пропала папка кэша лаунчера).\n- «Очистить внутренний у всех» (системная очистка кэша всех приложений сразу; с root диалог не появляется, потому что кэш чистится по одному приложению) удаляет и внешний кэш. Поэтому MCleaner перед ней копирует файлы `shortCut*` лаунчера в `/data/local/tmp/mcleaner-keep` и сверяет копию, а после очистки возвращает их на место. Если копию сделать не удалось, кэш не чистится, и MCleaner об этом пишет. Если вернуть не удалось, копия остаётся в той же папке. Лаунчер MCleaner не останавливает: до перезапуска лаунчер показывает иконки из памяти, а после перезапуска читает возвращённую базу.\n\n**Установка:** скачайте `MCleaner-1.16.2.apk` и установите через `adb install -r MCleaner-1.16.2.apk` или с флешки.\nПолный режим работает через root магнитолы или [Shizuku](https://github.com/RikkaApps/Shizuku/releases); быстрая настройка — `scripts/setup-monjaro.sh` (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `64d0622f09d23ba64b118262d7b26a5a1962337f00daf24273a01a896d398da5`\n\nНа реальной магнитоле ещё не проверено — чек-лист в README.",
+      "changelog": "MCleaner 1.16.3 — очистка памяти и кэша для магнитолы Geely Monjaro (ECARX, Android 9).\n\n### Исправлено\n- Порядок иконок в окне всех приложений («4 квадратика») всё равно сбрасывался. На машине выяснилось, что лаунчер читает его не из `shortCut*`, а из маленьких файлов `cacheUtils/cdu_pa_*` в своём внутреннем кэше: по файлу на иконку, в нём страница, столбец и строка. Версия 1.16.2 через root очищала этот кэш целиком. Теперь «Очистить кэш» у лаунчера оставляет файлы `cdu_*` вместе с `shortCut*`, а «Очистить внутренний у всех» сохраняет их до очистки с владельцем и правами и возвращает после.\n- Без root «Очистить внутренний у всех» больше не запускается, если стоит лаунчер магнитолы. Без root его внутренний кэш не сохранить, а системная очистка стёрла бы порядок иконок. MCleaner пишет, что кэш не очищен.\n\n**Установка:** скачайте `MCleaner-1.16.3.apk` и установите через `adb install -r MCleaner-1.16.3.apk` или с флешки.\nПолный режим работает через root магнитолы или [Shizuku](https://github.com/RikkaApps/Shizuku/releases); быстрая настройка — `scripts/setup-monjaro.sh` (см. README).\n\n- Минимальная версия Android: 9 (API 28)\n- В интернет ходит только за обновлениями (GitHub)\n- SHA-256: `70f22c42cb3d395d6cda2682fe644c20451b530be4fdfd820ba0429d938c31fe`\n\nНа реальной магнитоле ещё не проверено — чек-лист в README.",
       "package": "app.mcleaner",
       "repository": "harms-danil/MonjaroCleaner",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.16.2",
-      "version": "1.16.2",
-      "versionName": "1.16.2",
-      "publishedAt": "2026-12-23T20:28:10Z",
-      "versionCode": "44",
-      "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.16.2",
+      "releaseTag": "v1.16.3",
+      "version": "1.16.3",
+      "versionName": "1.16.3",
+      "publishedAt": "2026-12-24T11:47:56Z",
+      "versionCode": "45",
+      "releaseUrl": "https://github.com/harms-danil/MonjaroCleaner/releases/tag/v1.16.3",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
-        "name": "MCleaner-1.16.2.apk",
+        "name": "MCleaner-1.16.3.apk",
         "size": 5872466,
-        "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.16.2/MCleaner-1.16.2.apk",
+        "download": "https://github.com/harms-danil/MonjaroCleaner/releases/download/v1.16.3/MCleaner-1.16.3.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -2483,7 +2483,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 35,
-        "downloadCount": 1,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "7f894f56fff5d39f3dc3fb24710ae9768dbf33867088dcc10825f21548040144"
@@ -84538,26 +84538,32 @@
     },
     {
       "name": "G9 Sleep · G9 手柄助手",
-      "shortDescription": "给 **联想拯救者 G9 2026（Lenovo Legion G9 Controller）** 用的非官方安卓工具。可以调灯光、握把震动、摇杆、扳机和背键，按游戏保存多套配置。在 Y700 五代上，还能让 Home 灯随平板熄屏关闭，亮屏时恢复。",
-      "longDescription": "给 **联想拯救者 G9 2026（Lenovo Legion G9 Controller）** 用的非官方安卓工具。可以调灯光、握把震动、摇杆、扳机和背键，按游戏保存多套配置。在 Y700 五代上，还能让 Home 灯随平板熄屏关闭，亮屏时恢复。\n\n1. 接好手柄，打开「设备概览」，确认显示「安卓模式」。同时长按视图键和菜单键约 2 秒可切换模式。\n\n2. 退出其他工具的手柄配置页。点「读取」并允许 USB 访问。首次成功读取会保留 Home 灯原值。\n\n3. 想彻底关灯就点「熄灯」或把亮度调到 0%。需要查看切换模式时的灯光提示，可点「＋」调回微光。手动调灯后可以退出应用。\n\n打开「震动与配置」，点 **左侧测试、右侧测试、双侧测试**，每次约 1 秒。也可以按住 LT 测左握把、RT 测右握把，两边一起按就一起震，松开即停。连续测试最长 15 秒。\n\n想给不同游戏保留不同手感，可以先点「保存为新配置」，把当前设置存为「日常」。再调整左右震动、摇杆或背键，**先应用设置，再另存**为「赛车」。下次点配置名，核对差异后确认切换。配置保存在本机，需要手动切换。[查看详细步骤和备份区别](docs/PROFILES.md)\n\n进入设置页后先预览，点「应用设置」并确认才会写入当前项。要同时备份震动，请用「保存为新配置」。右上角「备份」沿用旧版 12 项，不含震动。**概览页的亮度滑杆松手即写入**。下图来自 1.8.1 进阶版实机，两版共用这些设置和测试页。\n\n在进阶版点「本机启动」，按[配对步骤](docs/GUIDE.md#进阶版的自动休眠)操作。运行后可以关闭无线调试，不用一直连接电脑。重启后若没有运行，重新打开无线调试并点「已配对，直接启动」。\n\n原创代码采用 [MIT 许可证](LICENSE)。感谢 [G9 Control Center 的协议文档](https://github.com/JRobertoMA/g9-control-center/tree/main/docs) 和 [Shizuku API](https://github.com/RikkaApps/Shizuku-API)。第三方项目保留各自许可，详见[来源与授权](NOTICE.md)。",
-      "changelog": "## 下载 1.8.1\n\n适用于联想拯救者 G9 2026，需 Android 13 及以上和 USB Host。**两个安装包选一个就够了。**\n\n| 安装包 | 功能 |\n| --- | --- |\n| [基础版 · G9 灯光助手](https://github.com/Ronnie508147/g9-sleep/releases/download/v1.8.1/G9-basic-1.8.1.apk) | 灯光、摇杆、扳机、背键、握把震动、手柄测试和多套配置。无网络权限 |\n| [进阶版 · G9 手柄助手](https://github.com/Ronnie508147/g9-sleep/releases/download/v1.8.1/G9-advanced-1.8.1.apk) | 全部基础功能，另有静默连接和 Y700 五代的自动休眠、待机自动关灯 |\n\n[图文使用说明](https://github.com/Ronnie508147/g9-sleep/blob/v1.8.1/docs/GUIDE.md) · [震动与配置教程](https://github.com/Ronnie508147/g9-sleep/blob/v1.8.1/docs/PROFILES.md) · [SHA-256 校验值](https://github.com/Ronnie508147/g9-sleep/releases/download/v1.8.1/SHA256SUMS.txt)\n\n## 两版都新增了什么\n\n- **左右握把独立调节**。可以关闭震动，或选 25%、50%、75%、100%。开启左右同步后，选一次就能设置两侧。\n- **点按和扳机测试**。在「震动与配置」点左侧、右侧或双侧测试，每次约 1 秒。按住 LT 或 RT 持续测试，松开即停，单次最长 15 秒。测试不会保存预览值。游戏内震动取决于游戏和手柄模式。\n- **手动切换多套配置**。先保存一套「日常」，调整并应用后另存为「赛车」。每套包含 13 项，切换前可核对差异。旧版的 12 项备份仍独立保留。\n\n![1.8.1 进阶版的震动与配置页](https://raw.githubusercontent.com/Ronnie508147/g9-sleep/v1.8.1/docs/profiles.png)\n\n## 升级提示\n\n下载同一版本类型的 APK 覆盖安装，保留本地数据。进阶版先亮屏，确认手柄恢复后点「结束服务」，升级后按需重新启动。两版的本地配置不互通，卸载会清除数据。\n\n配置和震动测试请使用安卓模式。进阶版暂停 USB 数据会影响两个接口，接外设或传文件时请暂停休眠。自动关灯为可选实验功能，反复写入的寿命影响未知。\n\n进阶版在 Y700 五代 TB323FU、联想原系统 Android 16 和 G9 2026 上实测。基础版完成构建和自动化检查，未单独实机安装。[实测记录](https://github.com/Ronnie508147/g9-sleep/blob/v1.8.1/docs/TESTING.md) · [源码构建](https://github.com/Ronnie508147/g9-sleep/blob/v1.8.1/docs/BUILD.md) · [第三方许可](https://github.com/Ronnie508147/g9-sleep/blob/v1.8.1/NOTICE.md)",
+      "shortDescription": "这是为 **联想拯救者 G9 2026（Lenovo Legion G9 Controller）** 开发的非官方 Android 工具。两版都免费，无需 Root。需要 Android 13 及以上和 USB Host 支持。",
+      "longDescription": "这是为 **联想拯救者 G9 2026（Lenovo Legion G9 Controller）** 开发的非官方 Android 工具。两版都免费，无需 Root。需要 Android 13 及以上和 USB Host 支持。\n\n在「返回与桌面」启用「G9 手柄助手 · 返回与桌面」无障碍服务，再到「手柄鼠标」点「开启鼠标」。这两项功能都可以单独使用，无需启动休眠服务。\n\n进游戏前请关闭鼠标。游戏要用到 R3、L3 或所选组合键时，也请关闭对应快捷键。想减少一键清理对返回功能的影响，可开启「后台保护」并在最近任务中给助手加锁。[查看授权、按键冲突与故障排查](docs/NAVIGATION.md)\n\n进阶版自动关灯前会记住这次的颜色和亮度。休眠服务重启后也能根据记录尝试恢复，期间手动调灯则以新设置为准。只想关灯、保留手柄连接，可在 Y700 五代开启「仅关灯，保持 USB 连接」。[查看休眠设置和写入风险](#让手柄随屏幕休眠)\n\n两版都新增了「支持作者」入口，点击打开[作者的 B 站主页](https://space.bilibili.com/185577546)。充电完全自愿，所有功能免费。\n\n1. 接好手柄，打开「设备概览」，确认显示「安卓模式」。同时长按视图键和菜单键约 2 秒可切换模式。\n\n2. 退出其他工具的手柄配置页。点「读取」并允许 USB 访问。首次成功读取会保留 Home 灯原值。\n\n3. 想彻底关灯就点「熄灯」或把亮度调到 0%。需要查看切换模式时的灯光提示，可点「＋」调回微光。手动调灯后可以退出应用。\n\n打开「震动与配置」，点 **左侧测试、右侧测试、双侧测试**，每次约 1 秒。也可以按住 LT 测左握把、RT 测右握把，两边一起按就一起震，松开即停。连续测试最长 15 秒。\n\n想给不同游戏保留不同手感，可以先点「保存为新配置」，把当前设置存为「日常」。再调整左右震动、摇杆或背键，**先应用设置，再另存**为「赛车」。下次点配置名，核对差异后确认切换。配置保存在本机，需要手动切换。[查看详细步骤和备份区别](docs/PROFILES.md)\n\n进入设置页后先预览，点「应用设置」并确认才会写入当前项。要同时备份震动，请用「保存为新配置」。右上角「备份」沿用旧版 12 项，不含震动。**概览页的亮度滑杆松手即写入**。下图来自 1.8.1 进阶版实机，两版共用这些设置和测试页。\n\n在进阶版点「本机启动」，按[配对步骤](docs/GUIDE.md#进阶版的自动休眠)操作。运行后可以关闭无线调试，不用一直连接电脑。重启后若没有运行，重新打开无线调试并点「已配对，直接启动」。",
+      "changelog": "**[下载进阶版 APK](https://github.com/Ronnie508147/g9-sleep/releases/download/v1.9.0/G9-advanced-1.9.0.apk)**　·　**[下载基础版 APK](https://github.com/Ronnie508147/g9-sleep/releases/download/v1.9.0/G9-basic-1.9.0.apk)**　·　[SHA-256 校验值](https://github.com/Ronnie508147/g9-sleep/releases/download/v1.9.0/SHA256SUMS.txt)\n\n适用于联想拯救者 G9 2026，需 Android 13 及以上和 USB Host。两版均为 1.9.0 正式版（版本码 23），免费，无需 Root。只调灯光、震动、摇杆、扳机和背键，选基础版。想用下面的鼠标、返回和休眠功能，选进阶版。\n\n## 从 1.8.1 升级后能做什么\n\n- **用手柄浏览应用。** 右摇杆移动指针，左摇杆上下滚动，A 点击，B 返回。两根摇杆可互换。指向「移动速度」按 A，左摇杆或十字键左右微调，每次 1%，A 保存、B 取消。\n- **随时切换鼠标。** 在「组合键开关」选 LB + RB，按住 LB，每点按一次 RB 切换一次。指针静止 3 秒会隐藏，轻推摇杆即可显示。熄屏会退出鼠标，亮屏后需重新开启。\n- **单按背键返回。** 在「返回与桌面」选择 R3 或 L3，映射到同一按键的背键也能返回。可开启「后台保护」并在最近任务中给助手加锁，减少一键清理的影响。\n- **恢复关灯前的颜色和亮度。** Y700 五代进阶版在自动关闭 Home 灯前保存当前设置。休眠服务重启后会尝试恢复，手动调灯优先。\n- 两版均新增「支持作者」，可打开[作者的 B 站主页](https://space.bilibili.com/185577546)自愿充电，所有功能继续免费。\n\n## 安装与使用\n\n1. 只需安装一个版本。升级请选原来使用的版本，直接覆盖安装，保留本地配置和备份。进阶版请先亮屏确认手柄恢复，再点「结束服务」。升级后按需重新启动休眠服务和后台保护。\n2. 鼠标需 Android 14 及以上。鼠标和单按返回都要启用「G9 手柄助手 · 返回与桌面」无障碍服务，用于处理手柄输入和模拟触摸。无需启动休眠服务。使用过独立版「G9返回助手」请先关闭旧服务。\n3. 滚动适合应用内列表。桌面和 Dock 上可能触发系统手势或打开应用。长按和拖动请用触屏。连续切换时提示可能延后或省略。进入游戏前请关闭鼠标和可能冲突的快捷键。\n\n## 适配和验证\n\n- 进阶版在 Y700 五代 TB323FU（联想原系统 Android 16）和 G9 2026 安卓模式上完成覆盖升级，实测熄屏后再亮屏正常。基础版未单独上机。两版共 120 项单元测试通过。\n- 休眠服务仅适配 Y700 五代。暂停 USB 时两个接口会同时暂停数据，使用其他外设前请先暂停休眠。只想关灯时可选「仅关灯，保持 USB 连接」。\n- 自动关灯是可选实验功能，只控制 Home 灯，每轮最多写入两次，固件写入寿命未知。熄屏时接入充电器、关灯期间覆盖升级及长待机重连仍待实机验证。\n\n[图文指南](https://github.com/Ronnie508147/g9-sleep/blob/v1.9.0/docs/GUIDE.md) · [鼠标与返回](https://github.com/Ronnie508147/g9-sleep/blob/v1.9.0/docs/NAVIGATION.md) · [实测记录](https://github.com/Ronnie508147/g9-sleep/blob/v1.9.0/docs/TESTING.md) · [源码与许可](https://github.com/Ronnie508147/g9-sleep/blob/v1.9.0/NOTICE.md) · [上一正式版 1.8.1](https://github.com/Ronnie508147/g9-sleep/releases/tag/v1.8.1)\n\n附件包含两版 APK、校验文件、项目源码和 spake2-java 对应源码。普通安装只需下载所选版本的 APK。",
       "package": "app.local.g9sleep",
       "repository": "Ronnie508147/g9-sleep",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "optional",
-      "releaseTag": "v1.8.1",
-      "version": "1.8.1",
-      "versionName": "1.8.1",
-      "publishedAt": "2026-12-23T17:01:31Z",
-      "versionCode": "15",
-      "releaseUrl": "https://github.com/Ronnie508147/g9-sleep/releases/tag/v1.8.1",
+      "releaseTag": "v1.9.0",
+      "version": "1.9.0",
+      "versionName": "1.9.0",
+      "publishedAt": "2026-12-24T11:44:43Z",
+      "versionCode": "23",
+      "releaseUrl": "https://github.com/Ronnie508147/g9-sleep/releases/tag/v1.9.0",
       "githubStars": 1,
       "apk": {
-        "name": "G9-advanced-1.8.1.apk",
-        "size": 19365741,
-        "download": "https://github.com/Ronnie508147/g9-sleep/releases/download/v1.8.1/G9-advanced-1.8.1.apk",
+        "name": "G9-advanced-1.9.0.apk",
+        "size": 19419269,
+        "download": "https://github.com/Ronnie508147/g9-sleep/releases/download/v1.9.0/G9-advanced-1.9.0.apk",
         "manifestPermissions": [
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
           {
             "name": "android.permission.INTERNET"
           },
