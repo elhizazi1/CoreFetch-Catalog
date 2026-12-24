@@ -132,3 +132,17 @@ class AssetDownloadTests(unittest.TestCase):
         apk = P._apk('o/r', 'v1', asset, {}, {'v1/app.apk': 7, 'v1/other.apk': 9})
         self.assertEqual(apk['downloadCount'], 7)
         self.assertNotIn('downloadCount', P._apk('o/r', 'v1', asset, {}, {'v2/app.apk': 3}))
+
+
+class IdentityHintTests(unittest.TestCase):
+    def test_related_and_unrelated_packages(self):
+        self.assertTrue(P.identity_matches('com.troikoss.pensum', 'troikoss/Pensum'))
+        self.assertTrue(P.identity_matches('com.rosan.installer.x.revived', 'wxxsfxyzm/InstallerX-Revived'))
+        self.assertTrue(P.identity_matches('in.hridayan.ashell', 'DP-Hridayan/aShellYou'))
+        self.assertFalse(P.identity_matches('bin.mt.plus', 'uzvarUA/shaders'))
+
+    def test_apk_carries_a_valid_sha256_only(self):
+        sha = 'a' * 64
+        apk = P._apk('o/r', 'v1', (1, 'app.apk', 1000, 'x'), {'sha256': sha})
+        self.assertEqual(apk['sha256'], sha)
+        self.assertNotIn('sha256', P._apk('o/r', 'v1', (1, 'app.apk', 1000, 'x'), {'sha256': 'zz'}))

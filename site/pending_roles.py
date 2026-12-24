@@ -161,6 +161,7 @@ def pending_payload(review,published):
         apk=raw.get('apk')
         if isinstance(apk,dict):
             app['apk']={k:apk[k] for k in ('name','size') if type(apk.get(k)) in (int,str)}
+            if isinstance(apk.get('sha256'),str) and re.fullmatch('[0-9a-f]{64}',apk['sha256']):app['apk']['sha256']=apk['sha256']
         if entry.get('publisherMetadataMatched') is True:
             app['publisherMetadataMatched']=True
         if verified:=signed_release_asset(repo,tag,entry.get('verifiedApk')):

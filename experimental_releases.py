@@ -64,6 +64,7 @@ def signed_release_asset(repo,tag,apk,beta=False):
     out={'name':name,'size':size,'download':apk['download'],
          'signatureStatus':'verified','signerSha256Set':list(certs)}
     copy_count(out,'downloadCount',apk.get('downloadCount'))
+    if isinstance(apk.get('sha256'),str) and re.fullmatch('[0-9a-f]{64}',apk['sha256']):out['sha256']=apk['sha256']
     copy_manifest_fields(out,apk)
     return out
 
@@ -71,7 +72,7 @@ def signed_release_asset(repo,tag,apk,beta=False):
 def stable_review_file(repo,tag,a,b):
     if not verified_signers(b):return {}
     out=signed_release_asset(repo,tag,{'name':a['name'],'download':a['browser_download_url'],
-           'size':a['size'],'signatureStatus':b.get('signatureStatus'),'signerSha256Set':b.get('signerSha256Set')})
+           'size':a['size'],'sha256':b.get('sha256'),'signatureStatus':b.get('signatureStatus'),'signerSha256Set':b.get('signerSha256Set')})
     if out:
         copy_count(out,'downloadCount',a.get('download_count'))
         copy_manifest_fields(out,b)
@@ -102,7 +103,7 @@ def inspect_beta(api,repo,r,a,inspect,role,proven_usage,stable_rows,previous):
     if any(c and c!=found for v in related if (c:=verified_signers(v.get('apk')))):
         return 'signer_changed',None
     apk=signed_release_asset(repo['name'],r['tag_name'],{'name':a['name'],'download':a['browser_download_url'],
-                            'size':a['size'],**signing_fields(sig)},beta=True)
+                            'size':a['size'],'sha256':h,**signing_fields(sig)},beta=True)
     copy_manifest_fields(apk,b)
     return 'verified',{'name':next((v['name'] for v in stable_rows if v.get('package')==package and v.get('name')),repo['name'].split('/')[-1]),
         'package':package,'repository':repo['name'],'sourceType':'source_unverified',

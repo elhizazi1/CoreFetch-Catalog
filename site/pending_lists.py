@@ -60,6 +60,8 @@ def _apk(repo, tag, asset, binary, counts=None):
     apk = {'name': name, 'size': size, 'download': url}
     if isinstance(counts, dict) and type(counts.get(f'{tag}/{name}')) is int and counts[f'{tag}/{name}'] >= 0:
         apk['downloadCount'] = counts[f'{tag}/{name}']
+    if isinstance(binary.get('sha256'), str) and re.fullmatch('[0-9a-f]{64}', binary['sha256']):
+        apk['sha256'] = binary['sha256']
     certs = verified_signers(binary)
     if certs:
         apk.update(signatureStatus='verified', signerSha256Set=list(certs))
@@ -154,12 +156,23 @@ def unconfirmed(repos, published_packages, published_repos):
                 item['publishedAt'] = c['asset'][3][:40]
             if apk := _apk(name, tag, c['asset'], binary, row.get('assetDownloads')):
                 item['apk'] = apk
+            if not identity_matches(package, name):
+                item['identityMismatch'] = True
             if icons.get(package):
                 item['embeddedIcon'] = icons[package]
             item.update(_display(row, package, tag))
             out[package] = item
             break
     return sorted(out.values(), key=lambda r: (-r['githubStars'], r['repository'].casefold()))
+
+
+def identity_matches(package, repository):
+    """False when the APK's package shares no word with the repository name (a hint, e.g. a repo that hosts another app)."""
+    repo = re.sub(r'[^a-z0-9]', '', repository.split('/')[-1].casefold())
+    whole = re.sub(r'[^a-z0-9]', '', package.casefold())
+    if len(repo) < 3 or repo in whole:
+        return True
+    return any(len(seg) >= 4 and seg in repo for seg in re.split(r'[^a-z0-9]+', package.casefold()))
 
 
 def _text(value, limit):
