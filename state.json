@@ -191579,7 +191579,7 @@
           "name": "Restoid - Backup Tool",
           "shortDescription": "All-in-one encrypted, deduplicated Android data backup powered by [`restic`](https://github.com/restic/restic/).",
           "longDescription": "All-in-one encrypted, deduplicated Android data backup powered by [`restic`](https://github.com/restic/restic/).\n\nRestoid is a free, open-source backup app for Android built on restic. Backups are encrypted, deduplicated, and stored in a standard restic repository that you can open on any computer with the `restic` CLI.\n\nOfficial F-Droid updates may be delayed. For instant updates directly from CI, add the custom repository\n\nIf you find a bug, have a feature request, or want to help clean up the code, please:\n\n1.  **Open an issue** to discuss the change.\n\n2.  Fork the repository and submit a pull request.\n\nTranslations are managed on [Crowdin](https://crowdin.com/project/restoid) and synced to this repository automatically.\n\nRestoid is free and open-source with no ads or tracking. If you find it useful and want to support its development, you can donate via:\n\nThis project is licensed under the **GNU General Public License v3.0**. See the `LICENSE` file for details.",
-          "changelog": "## Highlights\n\n* Fixed snapshots being forgotten automatically when \"Forget Snapshots\" is turned off\n* Prevented scheduled backups from starting while another operation is already running\n* Distinct beta app icon and minor UI polish\n\n\n## Full Changelog\n\n### Bug Fixes\n\n- **Fixed unexpected snapshot deletion** – Snapshots are no longer automatically forgotten after backups when **Forget Snapshots** is turned off.\n- **Prevented overlapping scheduled backups** – Scheduled tasks can no longer start while another operation is already running or stopping, disabled schedules are reliably skipped, and scheduled runs always use the selected preset.\n\n### Improvements\n\n- **Beta icon & UI polish** – Beta builds now have a distinct app icon and label on the home screen, and the What's New sheet has been cleaned up by removing its redundant dismiss button.\n\n\n<details>\n<summary>What's Changed</summary>\n\n* feat(branding): distinguish beta icon and sync home screen app name by @hddq in https://github.com/hddq/restoid/pull/560\n* refactor(ui): remove dismiss-only changelog action by @hddq in https://github.com/hddq/restoid/pull/561\n* fix(schedules): block runs during active operations by @hddq in https://github.com/hddq/restoid/pull/562\n* fix(restic): match both restoid and metadata tags when forgetting metadata snapshots by @hddq in https://github.com/hddq/restoid/pull/564\n* chore(release): prepare v1.4.1 by @hddq in https://github.com/hddq/restoid/pull/565\n\n\n**Full Changelog**: https://github.com/hddq/restoid/compare/v1.4.0...v1.4.1\n\n</details>\n\n---\n\n### Which APK should I download?\n\n- **`standalone` (`app-standalone-*.apk`)**: Includes a built-in in-app updater. Recommended if you install APKs directly from GitHub.\n- **`standard` (`app-standard-*.apk`)**: No built-in updater. Recommended for **F-Droid** and **Obtainium** users (Obtainium APK filter regex: `app-standard-.*\\.apk`).\n- **Architecture**: Choose `arm64-v8a` for most modern phones, `x86_64` for emulators/x86 devices, or `universal` if unsure.",
+          "changelog": "## Highlights\n\n* Discard incomplete snapshots and skip Forget Snapshots when a backup fails\n* Fixed errors when restoring large custom directories with many files\n* Faster custom directory restores by overwriting regular files in place\n* Fixed bottom sheet sizing, scrolling, and extra bottom padding\n\n\n## Full Changelog\n\n### Bug Fixes\n\n- **Protected snapshots on backup failure** – Failed or cancelled backups now discard incomplete snapshots and skip running **Forget Snapshots**, preventing existing good snapshots from being pruned when a backup fails.\n- **Fixed large custom directory restores** – Batched file cleanup and SELinux relabeling during custom directory restores to avoid argument-list-too-long (`E2BIG`) errors on directories with many files.\n- **Fixed bottom sheet layout and scrolling** – Modal bottom sheets now size to their content smoothly without mid-fling top-inset jumps and no longer add doubled bottom padding.\n\n### Improvements\n\n- **Faster custom directory restores** – Regular files are now overwritten in place during custom directory restores instead of being deleted and recreated.\n\n\n<details>\n<summary>What's Changed</summary>\n\n* feat(scripts): add XDA BBCode changelog generator by @hddq in https://github.com/hddq/restoid/pull/567\n* fix(ui): use adaptive wrap-content bottom sheets without mid-fling top inset resize by @hddq in https://github.com/hddq/restoid/pull/566\n* fix(restore): batch custom directory cleanup and relabeling to avoid E2BIG by @hddq in https://github.com/hddq/restoid/pull/570\n* perf(restore): overwrite regular files in place during custom directory restore by @hddq in https://github.com/hddq/restoid/pull/571\n* fix(ui): avoid doubled bottom padding in modal bottom sheets by @hddq in https://github.com/hddq/restoid/pull/574\n* fix(backup): discard incomplete snapshots and skip forget on backup failure by @hddq in https://github.com/hddq/restoid/pull/572\n* chore(release): prepare version 1.4.2 by @hddq in https://github.com/hddq/restoid/pull/575\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/576\n\n\n**Full Changelog**: https://github.com/hddq/restoid/compare/v1.4.1...v1.4.2\n\n</details>\n\n---\n\n### Which APK should I download?\n\n- **`standalone` (`app-standalone-*.apk`)**: Includes a built-in in-app updater. Recommended if you install APKs directly from GitHub.\n- **`standard` (`app-standard-*.apk`)**: No built-in updater. Recommended for **F-Droid** and **Obtainium** users (Obtainium APK filter regex: `app-standard-.*\\.apk`).\n- **Architecture**: Choose `arm64-v8a` for most modern phones, `x86_64` for emulators/x86 devices, or `universal` if unsure.",
           "icon": "https://raw.githubusercontent.com/hddq/restoid/b0aff280f954747c4bc8352a036a01c6d9b6755c/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -191625,18 +191625,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnwJAABXRUJQVlA4IHAJAABQKwCdASqAAIAAPj0ci0OiIaETjJXAIAPEtQBqgNO/APyM8ECAnTfxz/Yz/XfLvUn6D95f3R/yGYQ+HflX+X+4P3c+pPzAP4H/J/9z/ZP8d+wHcA8wH6yfrJ2Cf1m/6H90/wHyAf0n+5f+PsBv239gD9pvSv/cH4Mf2j/cn4Fv5p/lv/xrJPlLsK/uX2hdKfJqMJ/W79Rwg7Xe6dgA+q/+v4yPqj5XPGYUAPzJ/pPZb/mf/V/nfOb9Ifsh8Bv60/9Xr5fud7Iv6vG2BnuDZQ1gW8Olnpib02gFcAnsCb/2v9kdDa9q6b6ZGje2y1pd2qk7hs78brt0BFRYkHt+6MsaS0yqRaL+isUmSjDj+vHHCGx6/WHdZmfmbJi34Bq6erGNANrmCUxAdweHAeX7MuHxMm+HFuuABVWRh8fnDF2e7ZI5bSzT+alANoHUg35AIm/earJsV3c/YzDu0p9gi9m+LnhwAP7wbKnbc6Iyh+TU3/xFviA4QmqPld93UeeAumwLl7A0z8FECnMm4BpxwWG645fWWTVavH4orDTidYzsXOlsv8OJMmU46J9EW2p8Oq9DsY56EK+DpnRwfdgpd3gpipq5wCniJ5dHq22pW/mAtf+igAgWgF+3jTb3ePjgFXZAyQz601IoRpr0YNBWfOWA1LZqJUpwQiZtrvEZW/72gb8JFpqIpOus5O+8hDyR7lCIJ8Fg2e801vEp75fVNjnC1Ag7UkB5R43FQdnL/KfC7AJlWLM8Wb3DSE54/olNQsaP/sX0sZq/r436Ns0pHjAwNSqwUYcNpd9SSOaki6s16wIJNZu2riGRSBRMufsmODQonaCD+ZMk4Nfif9LnGY9k2XChkaku3no/8yZaDnJaurF9ShA5fAm2SRBD56eYi89z3EYKUCLYHwIObyw1npbCpZvhsJk/zP3RqOw+v/4pGb93rw3mMxeClLLF2E6hV5Q+VG/N4/n3gxK8BhXX/rR0co7sT7m7y3lQB+1V6M/wS51UYiee7N6cmZmLvR6fhSpyCa34ZCqDlP0nHeTDv/HL2mjhDvAEYYXDtmdpxs4pGCupGYq4AeLQf4k/8T/OVz/178p7iUAecnxtKzw59tmeM7iSZjuTns6pL1GqrIeYkDTd3XCvhHYFX5TK1BjpVkVPdZ3sFXC8JXmTspR4mniApFXUR41ExdwurNy9rGiBiyh1Xj10T/8ZTuufVeqph51esTvul0+YbTLi5/nsyjmExtDPpASwEwWU8Y2dt1+2V6OAum0T8NQmHShsVEFAXwtIfH4idS81aH//jFITdUXFhHKOKnf89Sk8DVI+d/wX1+hxoKS4E5LndoUqfY8QdP+Z00HeA3ZjkwDhr1A0Med+y1tw5yY+z4cHNoJ21kZ3qDUJiHt3jxYOYOVj7lEXrGsF0P9fump2jp5JmTZd7sa7TFB5nMI+fKm8Hhzjj8gvZ/a3ulc1PGEzhYeo7cSZ3dVuePbGU0tq/JZFtWRK1uQedKsUSQ48m1zx3c9RWHsa+yGyfGxaf/zNOiPqwe7K+eR4mjJDnKtYSSKH/ZV7KuT+UxMNjoOZKLPdL9lv+Ra+BKL/4t2WfG89oQbPSkGKYjr/788d00y1cqrQUzPywO+Sm/LXiPrQ1wQQeY34SSnYi+fZky/+aM2duoFByUSrPMZRVNs8P54YjQNpzGci+zbiunvZlRMsY1dzN/S0Hhia8YreNnl9w9/cG9uVgy7RzDTAVHPzhed9U7jUtyXLJ/t3p4t20fmGAW/NH9Qo9KMHkMdffx5iZWLa6PNEZaYNFSEev0kv7SC4XYSeQ+vyeBz3koSnrXqfYiF/+x3Ds/9NRyaMclDVG3JPLJTgCbieqZTHVZCZ4UrT+x+EhUvFeKTYzhOmbGuWBsFGMCxYY8OYJQt3cSMp6flbr2Mv3gYEFFfnK7/HKEU/eFLkNPHrT1lqNAWlwIr3P1A3hoq+0GaJDKvEExSr6LebBNLxggdJcMh6MVNiyGLT83mZ3OHdgcc1X5fnhMeP95RuftFrtQ+EasfwyQfQMmID/jqFr/8dunvhNfTIjhc4l6CV1qPw4EYJwpOAg6gP8KjNPE+laEHOLGLZwPD+4VvxlHaPhB8P8WzfMZn+Flar34lVxSmQiVb+BHpPJ3MukQ9cqoXncsEEXQYpbyFtSaWmZRVJFQhBZ/wzd7NzGZdqA01qaZSGvaYZzmWdhgX9GU3D2Z1HLxojJPt4ca7DFZzgde691iG5pE3myPwLxhN+DVjZWu/wizKOjwLh/nxh/Fug/+Pcgf9Mv2AH3lP4sj8lFYBmeDc8Cb7/5tTLtBCphUmpYUh8NgnPausmbEgcMidWABVPExbEfUfAqeeU+IAqAvd1QWO5HZhyilH+CVi6vavM83/dHjfkvZYScXPuFK2SYaFmJYfVEOalUeCKkKWVvUbZvFLLHBQp7Oqq4gjMjyS6zBsEcIi6cGKrLlb3LJAAQBsJF1mUWI3BpKonQeFWsdIaM7XAacO2gA//eHH1cGE4weoQdvKGrHL0vbKJoUma30rGFVtq8GKe330gfAUBX06w5l8kgyP5IP6tn7WJaQ8/9jfl1qiJINKpSPkxhBtZN87HUOntqDi8rZoqZE98qQSxBwhwv8clU+j4t6Uer8X4i0jPyWFMlrAPr3Bxi2chX1McA1592e5jS08X6tsUc56gMHqw6xqCcFoEJFCeWl9od8//ZiAN8bnzBgDH2hDTC9DYIBW7dJWLPe4f4b3dv1EeCuePnTv4lO91ED9rlvVZNTSraX2727wxQKpwo6Dxr3Y6zrwE5iR3b+z9xrBT8uqMeSA4Gz9Nt0QOULSc1e8In0dLBqH0i28zwQN0ANxD/3f9P/r3CCf133PC293Hr2Y43D5dIlgWjdXMOkKym7/LDlNIZcuER+9p0bb50cQha+eg4l7AVPSoE8ew/g1DwQB8w/hWpJlZWIRURzTbwHzjUbgwfB/6Jam4BO3eeKS6IFkN/F68ZCGFcky9bcsJMvni4ckNOQdaqjhoQZ+8UVzN/c897FYyOKoPHoQRUYnsgCHwIAdv4JibHYPvS4F1ezMj3Iri3hvI3wguHJKvR8VkDU2J1HJeGR1L2UoR1bOOr4MneWf3jdkzOlsgy/7L1buUx8MRhqQhEswXkzynTf/8SYKp4KQVnzeXdEfbzJsEAz3vqe0ffrOR5ejXO4B8kpcY+jWdm/9sZp6c5Rls/5AAAAAAAAAA",
-          "releaseTag": "v1.4.1",
-          "version": "1.4.1",
-          "versionName": "1.4.1",
-          "versionCode": "491",
-          "releaseUrl": "https://github.com/hddq/restoid/releases/tag/v1.4.1",
-          "publishedAt": "2026-12-23T08:13:15Z",
+          "releaseTag": "v1.4.2",
+          "version": "1.4.2",
+          "versionName": "1.4.2",
+          "versionCode": "501",
+          "releaseUrl": "https://github.com/hddq/restoid/releases/tag/v1.4.2",
+          "publishedAt": "2026-12-24T19:17:17Z",
           "apk": {
             "name": "app-standalone-arm64-v8a-release.apk",
-            "id": 926696264,
-            "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standalone-arm64-v8a-release.apk",
-            "size": 50816127,
-            "sha256": "3c28837d42cdac05683de52ba1474ba7fdc68c10062ec453048e0afe0555216f",
+            "id": 936315925,
+            "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standalone-arm64-v8a-release.apk",
+            "size": 50827139,
+            "sha256": "cfe36c664dae8c0b06a60dd93f3aecd00f10c118d42f0cc2e807738a198c84b2",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -191734,445 +191734,17 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 37,
-            "downloadCount": 4
+            "downloadCount": 8
           },
           "variants": [
             {
               "name": "app-standalone-universal-release.apk",
-              "id": 926696271,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standalone-universal-release.apk",
-              "size": 105591720,
-              "sha256": "573461e5c4fa8fe34eba958e4f79d1195b223acbc3afacf315da8db2274e7b9f",
-              "versionCode": "490",
-              "versionName": "1.4.1",
-              "signatureStatus": "verified",
-              "signerSha256Set": [
-                "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-              ],
-              "manifestPermissions": [
-                {
-                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
-                },
-                {
-                  "name": "android.permission.ACCESS_NETWORK_STATE"
-                },
-                {
-                  "name": "android.permission.ACCESS_WIFI_STATE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-                },
-                {
-                  "name": "android.permission.INTERNET"
-                },
-                {
-                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-                },
-                {
-                  "name": "android.permission.POST_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.QUERY_ALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.READ_CALENDAR"
-                },
-                {
-                  "name": "android.permission.READ_CALL_LOG"
-                },
-                {
-                  "name": "android.permission.READ_CONTACTS"
-                },
-                {
-                  "name": "android.permission.READ_EXTERNAL_STORAGE",
-                  "maxSdk": 29
-                },
-                {
-                  "name": "android.permission.READ_SMS"
-                },
-                {
-                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-                },
-                {
-                  "name": "android.permission.RECEIVE_SMS"
-                },
-                {
-                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-                },
-                {
-                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.SET_WALLPAPER"
-                },
-                {
-                  "name": "android.permission.USE_BIOMETRIC"
-                },
-                {
-                  "name": "android.permission.USE_FINGERPRINT"
-                },
-                {
-                  "name": "android.permission.WAKE_LOCK"
-                },
-                {
-                  "name": "android.permission.WRITE_CALENDAR"
-                },
-                {
-                  "name": "android.permission.WRITE_CALL_LOG"
-                },
-                {
-                  "name": "android.permission.WRITE_CONTACTS"
-                },
-                {
-                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-                  "maxSdk": 29
-                },
-                {
-                  "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-                },
-                {
-                  "name": "moe.shizuku.manager.permission.API_V23"
-                }
-              ],
-              "minSdkVersion": 29,
-              "targetSdkVersion": 37,
-              "downloadCount": 2
-            },
-            {
-              "name": "app-standalone-x86_64-release.apk",
-              "id": 926696269,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standalone-x86_64-release.apk",
-              "size": 63176807,
-              "sha256": "4016a73f54af68783b13bb247f47cefac57c6676daf77e5c1eea0d286d3b6838",
-              "versionCode": "492",
-              "versionName": "1.4.1",
-              "signatureStatus": "verified",
-              "signerSha256Set": [
-                "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-              ],
-              "manifestPermissions": [
-                {
-                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
-                },
-                {
-                  "name": "android.permission.ACCESS_NETWORK_STATE"
-                },
-                {
-                  "name": "android.permission.ACCESS_WIFI_STATE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-                },
-                {
-                  "name": "android.permission.INTERNET"
-                },
-                {
-                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-                },
-                {
-                  "name": "android.permission.POST_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.QUERY_ALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.READ_CALENDAR"
-                },
-                {
-                  "name": "android.permission.READ_CALL_LOG"
-                },
-                {
-                  "name": "android.permission.READ_CONTACTS"
-                },
-                {
-                  "name": "android.permission.READ_EXTERNAL_STORAGE",
-                  "maxSdk": 29
-                },
-                {
-                  "name": "android.permission.READ_SMS"
-                },
-                {
-                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-                },
-                {
-                  "name": "android.permission.RECEIVE_SMS"
-                },
-                {
-                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-                },
-                {
-                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.SET_WALLPAPER"
-                },
-                {
-                  "name": "android.permission.USE_BIOMETRIC"
-                },
-                {
-                  "name": "android.permission.USE_FINGERPRINT"
-                },
-                {
-                  "name": "android.permission.WAKE_LOCK"
-                },
-                {
-                  "name": "android.permission.WRITE_CALENDAR"
-                },
-                {
-                  "name": "android.permission.WRITE_CALL_LOG"
-                },
-                {
-                  "name": "android.permission.WRITE_CONTACTS"
-                },
-                {
-                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-                  "maxSdk": 29
-                },
-                {
-                  "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-                },
-                {
-                  "name": "moe.shizuku.manager.permission.API_V23"
-                }
-              ],
-              "minSdkVersion": 29,
-              "targetSdkVersion": 37,
-              "downloadCount": 2
-            },
-            {
-              "name": "app-standard-arm64-v8a-release.apk",
-              "id": 926696265,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standard-arm64-v8a-release.apk",
-              "size": 50774091,
-              "sha256": "8e2d0ffff0d0c47df7095d1044de72d0cf9d04f0c4f0ab2c1c6f3fa4f6384d6c",
-              "versionCode": "491",
-              "versionName": "1.4.1",
-              "signatureStatus": "verified",
-              "signerSha256Set": [
-                "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-              ],
-              "manifestPermissions": [
-                {
-                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
-                },
-                {
-                  "name": "android.permission.ACCESS_NETWORK_STATE"
-                },
-                {
-                  "name": "android.permission.ACCESS_WIFI_STATE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-                },
-                {
-                  "name": "android.permission.INTERNET"
-                },
-                {
-                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-                },
-                {
-                  "name": "android.permission.POST_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.QUERY_ALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.READ_CALENDAR"
-                },
-                {
-                  "name": "android.permission.READ_CALL_LOG"
-                },
-                {
-                  "name": "android.permission.READ_CONTACTS"
-                },
-                {
-                  "name": "android.permission.READ_EXTERNAL_STORAGE",
-                  "maxSdk": 29
-                },
-                {
-                  "name": "android.permission.READ_SMS"
-                },
-                {
-                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-                },
-                {
-                  "name": "android.permission.RECEIVE_SMS"
-                },
-                {
-                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-                },
-                {
-                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.SET_WALLPAPER"
-                },
-                {
-                  "name": "android.permission.USE_BIOMETRIC"
-                },
-                {
-                  "name": "android.permission.USE_FINGERPRINT"
-                },
-                {
-                  "name": "android.permission.WAKE_LOCK"
-                },
-                {
-                  "name": "android.permission.WRITE_CALENDAR"
-                },
-                {
-                  "name": "android.permission.WRITE_CALL_LOG"
-                },
-                {
-                  "name": "android.permission.WRITE_CONTACTS"
-                },
-                {
-                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-                  "maxSdk": 29
-                },
-                {
-                  "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-                },
-                {
-                  "name": "moe.shizuku.manager.permission.API_V23"
-                }
-              ],
-              "minSdkVersion": 29,
-              "targetSdkVersion": 37,
-              "downloadCount": 11
-            },
-            {
-              "name": "app-standard-universal-release.apk",
-              "id": 926696274,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standard-universal-release.apk",
-              "size": 105549684,
-              "sha256": "aaaae5c7073cf92530135524dec2d0acccae8f2438a195426162cf3648bae14a",
-              "versionCode": "490",
-              "versionName": "1.4.1",
-              "signatureStatus": "verified",
-              "signerSha256Set": [
-                "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-              ],
-              "manifestPermissions": [
-                {
-                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
-                },
-                {
-                  "name": "android.permission.ACCESS_NETWORK_STATE"
-                },
-                {
-                  "name": "android.permission.ACCESS_WIFI_STATE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-                },
-                {
-                  "name": "android.permission.INTERNET"
-                },
-                {
-                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-                },
-                {
-                  "name": "android.permission.POST_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.QUERY_ALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.READ_CALENDAR"
-                },
-                {
-                  "name": "android.permission.READ_CALL_LOG"
-                },
-                {
-                  "name": "android.permission.READ_CONTACTS"
-                },
-                {
-                  "name": "android.permission.READ_EXTERNAL_STORAGE",
-                  "maxSdk": 29
-                },
-                {
-                  "name": "android.permission.READ_SMS"
-                },
-                {
-                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-                },
-                {
-                  "name": "android.permission.RECEIVE_SMS"
-                },
-                {
-                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-                },
-                {
-                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.SET_WALLPAPER"
-                },
-                {
-                  "name": "android.permission.USE_BIOMETRIC"
-                },
-                {
-                  "name": "android.permission.USE_FINGERPRINT"
-                },
-                {
-                  "name": "android.permission.WAKE_LOCK"
-                },
-                {
-                  "name": "android.permission.WRITE_CALENDAR"
-                },
-                {
-                  "name": "android.permission.WRITE_CALL_LOG"
-                },
-                {
-                  "name": "android.permission.WRITE_CONTACTS"
-                },
-                {
-                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-                  "maxSdk": 29
-                },
-                {
-                  "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-                },
-                {
-                  "name": "moe.shizuku.manager.permission.API_V23"
-                }
-              ],
-              "minSdkVersion": 29,
-              "targetSdkVersion": 37,
-              "downloadCount": 2
-            },
-            {
-              "name": "app-standard-x86_64-release.apk",
-              "id": 926696272,
-              "download": "https://github.com/hddq/restoid/releases/download/v1.4.1/app-standard-x86_64-release.apk",
-              "size": 63134775,
-              "sha256": "8badda55fbb122fe2d366929d0f59c579e2d7929bab2c0ad79545348b1ea0258",
-              "versionCode": "492",
-              "versionName": "1.4.1",
+              "id": 936315926,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standalone-universal-release.apk",
+              "size": 105602736,
+              "sha256": "25d768e0534f914f8b335d7b956fa586e3fb7c80e54f9064fb03d38d0d759ea5",
+              "versionCode": "500",
+              "versionName": "1.4.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -192271,6 +191843,434 @@
               "minSdkVersion": 29,
               "targetSdkVersion": 37,
               "downloadCount": 3
+            },
+            {
+              "name": "app-standalone-x86_64-release.apk",
+              "id": 936315930,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standalone-x86_64-release.apk",
+              "size": 63187827,
+              "sha256": "6ff13480e6b87e6adb8d0ee0614978396f809dec2c6f189c014c7e39d3d468c8",
+              "versionCode": "502",
+              "versionName": "1.4.2",
+              "signatureStatus": "verified",
+              "signerSha256Set": [
+                "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+              ],
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
+                },
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.ACCESS_WIFI_STATE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.QUERY_ALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.READ_CALENDAR"
+                },
+                {
+                  "name": "android.permission.READ_CALL_LOG"
+                },
+                {
+                  "name": "android.permission.READ_CONTACTS"
+                },
+                {
+                  "name": "android.permission.READ_EXTERNAL_STORAGE",
+                  "maxSdk": 29
+                },
+                {
+                  "name": "android.permission.READ_SMS"
+                },
+                {
+                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+                },
+                {
+                  "name": "android.permission.RECEIVE_SMS"
+                },
+                {
+                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+                },
+                {
+                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.SET_WALLPAPER"
+                },
+                {
+                  "name": "android.permission.USE_BIOMETRIC"
+                },
+                {
+                  "name": "android.permission.USE_FINGERPRINT"
+                },
+                {
+                  "name": "android.permission.WAKE_LOCK"
+                },
+                {
+                  "name": "android.permission.WRITE_CALENDAR"
+                },
+                {
+                  "name": "android.permission.WRITE_CALL_LOG"
+                },
+                {
+                  "name": "android.permission.WRITE_CONTACTS"
+                },
+                {
+                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                  "maxSdk": 29
+                },
+                {
+                  "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 29,
+              "targetSdkVersion": 37,
+              "downloadCount": 3
+            },
+            {
+              "name": "app-standard-arm64-v8a-release.apk",
+              "id": 936315924,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standard-arm64-v8a-release.apk",
+              "size": 50785499,
+              "sha256": "0ffb28d34e797fd2c4161d404d0c2855feb3dd58642785d31413be7aabedd992",
+              "versionCode": "501",
+              "versionName": "1.4.2",
+              "signatureStatus": "verified",
+              "signerSha256Set": [
+                "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+              ],
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
+                },
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.ACCESS_WIFI_STATE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.QUERY_ALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.READ_CALENDAR"
+                },
+                {
+                  "name": "android.permission.READ_CALL_LOG"
+                },
+                {
+                  "name": "android.permission.READ_CONTACTS"
+                },
+                {
+                  "name": "android.permission.READ_EXTERNAL_STORAGE",
+                  "maxSdk": 29
+                },
+                {
+                  "name": "android.permission.READ_SMS"
+                },
+                {
+                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+                },
+                {
+                  "name": "android.permission.RECEIVE_SMS"
+                },
+                {
+                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+                },
+                {
+                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.SET_WALLPAPER"
+                },
+                {
+                  "name": "android.permission.USE_BIOMETRIC"
+                },
+                {
+                  "name": "android.permission.USE_FINGERPRINT"
+                },
+                {
+                  "name": "android.permission.WAKE_LOCK"
+                },
+                {
+                  "name": "android.permission.WRITE_CALENDAR"
+                },
+                {
+                  "name": "android.permission.WRITE_CALL_LOG"
+                },
+                {
+                  "name": "android.permission.WRITE_CONTACTS"
+                },
+                {
+                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                  "maxSdk": 29
+                },
+                {
+                  "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 29,
+              "targetSdkVersion": 37,
+              "downloadCount": 9
+            },
+            {
+              "name": "app-standard-universal-release.apk",
+              "id": 936315922,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standard-universal-release.apk",
+              "size": 105561092,
+              "sha256": "57b9f9647d9ee4cf5b63c10a708abf531a72620d18708783d6539de5e9d421ad",
+              "versionCode": "500",
+              "versionName": "1.4.2",
+              "signatureStatus": "verified",
+              "signerSha256Set": [
+                "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+              ],
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
+                },
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.ACCESS_WIFI_STATE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.QUERY_ALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.READ_CALENDAR"
+                },
+                {
+                  "name": "android.permission.READ_CALL_LOG"
+                },
+                {
+                  "name": "android.permission.READ_CONTACTS"
+                },
+                {
+                  "name": "android.permission.READ_EXTERNAL_STORAGE",
+                  "maxSdk": 29
+                },
+                {
+                  "name": "android.permission.READ_SMS"
+                },
+                {
+                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+                },
+                {
+                  "name": "android.permission.RECEIVE_SMS"
+                },
+                {
+                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+                },
+                {
+                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.SET_WALLPAPER"
+                },
+                {
+                  "name": "android.permission.USE_BIOMETRIC"
+                },
+                {
+                  "name": "android.permission.USE_FINGERPRINT"
+                },
+                {
+                  "name": "android.permission.WAKE_LOCK"
+                },
+                {
+                  "name": "android.permission.WRITE_CALENDAR"
+                },
+                {
+                  "name": "android.permission.WRITE_CALL_LOG"
+                },
+                {
+                  "name": "android.permission.WRITE_CONTACTS"
+                },
+                {
+                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                  "maxSdk": 29
+                },
+                {
+                  "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 29,
+              "targetSdkVersion": 37,
+              "downloadCount": 3
+            },
+            {
+              "name": "app-standard-x86_64-release.apk",
+              "id": 936315929,
+              "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standard-x86_64-release.apk",
+              "size": 63146183,
+              "sha256": "d9b4f2ff5fb35f9963245a2eb2da263bd169bb9ed6a6b790b58e0e2f373c56e7",
+              "versionCode": "502",
+              "versionName": "1.4.2",
+              "signatureStatus": "verified",
+              "signerSha256Set": [
+                "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+              ],
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
+                },
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.ACCESS_WIFI_STATE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.QUERY_ALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.READ_CALENDAR"
+                },
+                {
+                  "name": "android.permission.READ_CALL_LOG"
+                },
+                {
+                  "name": "android.permission.READ_CONTACTS"
+                },
+                {
+                  "name": "android.permission.READ_EXTERNAL_STORAGE",
+                  "maxSdk": 29
+                },
+                {
+                  "name": "android.permission.READ_SMS"
+                },
+                {
+                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+                },
+                {
+                  "name": "android.permission.RECEIVE_SMS"
+                },
+                {
+                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+                },
+                {
+                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+                },
+                {
+                  "name": "android.permission.SET_WALLPAPER"
+                },
+                {
+                  "name": "android.permission.USE_BIOMETRIC"
+                },
+                {
+                  "name": "android.permission.USE_FINGERPRINT"
+                },
+                {
+                  "name": "android.permission.WAKE_LOCK"
+                },
+                {
+                  "name": "android.permission.WRITE_CALENDAR"
+                },
+                {
+                  "name": "android.permission.WRITE_CALL_LOG"
+                },
+                {
+                  "name": "android.permission.WRITE_CONTACTS"
+                },
+                {
+                  "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                  "maxSdk": 29
+                },
+                {
+                  "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 29,
+              "targetSdkVersion": 37,
+              "downloadCount": 4
             }
           ],
           "publisherMetadataMatched": false
@@ -388662,8 +388662,8 @@
         {
           "name": "xdesx",
           "shortDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen",
-          "longDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen.\n\n1. Install the APK. Pair via wireless debugging or use Shizuku to let xdesx send input to other apps. Reactivate after restarting the phone.\n\n2. Connect a monitor or tap **More → Use desktop on phone**.\n\n3. For Linux apps, install Ubuntu under **Settings → Ubuntu / Linux**.\n\nA[\"Android apps\"] -->|Virtual displays| X[\"xdesx desktop · X11 / xdesx-wm / xdesx-panel\"]\n\nU[\"Ubuntu apps · Burrow\"] -->|X11| X\n\nM[\"Mac on LAN\"] -->|Screen Sharing| X\n\nHow to choose Turnip for a single program\n\nAfter passing the render test under \"Settings → Ubuntu / Linux\", you can switch to the Qualcomm vendor driver. Save your work first, then restart Ubuntu.\n\nIn a vendor-driver session, fully quit Firefox, then run the following command in the desktop terminal to launch it with Turnip alone. Other programs continue to use the vendor driver.\n\nxdesx shares its origins with [XDesk](https://github.com/n2ray/xdesk) and is released independently. The xdesx team develops Burrow, integrates desktop windows and displays, and maintains the panel plugins and graphics, media and input bridges.\n\nWe thank the developers and maintainers of these projects.",
-          "changelog": "## 简体中文\n\n**升级前请先保存工作。** 在手机上用 `xdesx.apk` 覆盖安装，当前桌面会话将结束，应用数据和 Ubuntu 环境会保留。请勿先卸载。升级后如桌面未自动恢复，请从手机主屏幕重新打开 xdesx 启动桌面，无需重装 Ubuntu。使用 Android 接收端时，也请在接收设备上更新 `xdesx-receiver.apk`，以同步滚动设置。\n\n**Android 17 及以上的本地网络权限**　首次使用无线显示、Mac 屏幕共享、局域网发现或向局域网开放 Ubuntu SSH 时，xdesx 会按需请求「本地网络」权限。拒绝后仍可使用不依赖局域网的功能。\n\n### 桌面与手机\n\n- **启动菜单与设置**　重新设计顶栏、启动菜单、控制中心、通知和全局设置，并更新车机、网页和接收端图标。点击顶栏中带数字的应用图标可切换同一应用的多个窗口。图标下的短横线标记当前应用。「自然滚动」和「记住窗口布局」在窄窗口里也使用滑动开关。\n- **小组件与背景**　右键桌面空白处，按应用浏览或搜索 Android 原生小组件。可直接在桌面移动、调整大小或移除，放置时吸附网格并避开其他组件。手机横屏、竖屏和各外屏分别保存布局。背景可选内置明暗壁纸、自选图片或纯色。共享屏幕前请检查小组件里的私人信息。\n- **直接触屏**　手机、车机、触控外屏和获准控制的浏览器、Android 接收端共用桌面触控逻辑。接收端需更新两端并在手机「无线显示」中允许本次触控。手指按下时以小圆点提示落点，抬手后圆点消失，移动触摸板或鼠标即可恢复箭头。更容易拖动窗口边角和点中桌面小按钮，关闭按钮保留原来的点击范围。顶栏和启动菜单不再弹出重复的文字提示。\n- **手机工具条**　按钮避开摄像头开孔，浅色和深色模式下都更容易辨认激活状态。竖屏功能键条位于触摸板上方，横屏时可拖动左侧抓手移动。横滑可查看更多按键。\n- **全屏与网页控制**　应用全屏时移除了顶部下拉菜单。点手机工具条的「退出全屏」，或在连接手机的实体键盘上按 Super + F11 返回窗口。使用浏览器无线显示时，点击页面顶部中央的箭头展开工具条，鼠标经过时保持收起。\n\n### 显示、输入与连接\n\n- **键盘输入**　点击 Android 应用的输入框后，如果软键盘没有自动弹出，可点手机工具条的「键盘」按钮手动打开，再点一次收起。改善了切换窗口时的输入焦点交接。蓝牙或 USB 键盘断开后，xdesx 会清理旧窗口关联，避免重连后按键仍发往已关闭的窗口。\n- **无线激活**　找不到无线调试连接端口时会保留配对，可更换 Wi-Fi 后重试。若 Shizuku 已运行，可直接使用已有授权或点「改用 Shizuku」授权。\n- **滚动方向**　在「全局设置 → 输入与触摸板」中关闭「自然滚动」，双指下滑可查看下方内容。开启后内容跟手移动。该偏好同步到 Android 接收端，也适用于 Mac 共享窗口。鼠标滚轮和电脑已处理的滚动沿用原方向。触摸板统一使用优化后的加速曲线，鼠标和触摸板速度仍可分别调整。\n- **显示**　调整 Android 应用窗口大小、最小化或关闭窗口时，及时释放不再使用的画面资源。改善部分有线外屏的上下黑边、手机竖屏低分辨率下的明暗闪烁和放大桌面后返回时的顶栏布局。统一网页端电脑鼠标与手机触摸板的光标大小。\n- **Android Auto**　打开或返回桌面时会请求全屏。若车机保留系统导航栏，桌面和触控区域会按系统提供的边距避让。仅在安全停车时使用。\n- **Ubuntu 与音频**　Ubuntu 设置按系统管理、文件与存储、图形驱动、语言与时区、SSH 分组。改进外屏插拔后的音频输出选择和电池优化提示。Mac 高性能屏幕共享改进了启动和暂停恢复时的音画同步。网络长时间停顿时仍可能短暂断音。\n- **诊断**　帧时钟日志中回调和节拍的间隔单位已从误标的微秒（`us`）更正为纳秒（`ns`）。采样数值和渲染节奏不变。\n\n[使用手册](https://github.com/n2ray/xdesx/blob/v1.2.0/MANUAL.zh-CN.md) · [完整改动](https://github.com/n2ray/xdesx/compare/v1.1.2...v1.2.0)\n\n## English\n\n**Save your work before upgrading.** Install `xdesx.apk` over the existing phone app. The desktop session will end. Your app data and Ubuntu environment will be kept. Do not uninstall first. If you use an Android receiver, update `xdesx-receiver.apk` on that device too so it can sync your scrolling preference.\n\n**Local network permission on Android 17 and later** — xdesx requests access when you first use wireless display, Mac screen sharing, local device discovery or Ubuntu SSH over the LAN. If you decline, features that do not need local network access remain available.\n\n### Desktop and phone\n\n- **Launcher and settings** — The top panel, launcher, Control Center, notifications and settings have a new layout. The car, web and receiver icons have been updated. Select a numbered app icon to switch between its windows. A short line marks the active app. Natural scrolling and Remember window layout now use switches even in narrow windows.\n- **Widgets and backgrounds** — Right-click the desktop to browse Android widgets by app or search for one. Move, resize or remove widgets on the desktop. They snap to a grid and avoid overlaps. Portrait, landscape and each external display keep separate layouts. Choose the built-in light or dark wallpaper, your own image or a solid color. Check widgets for private information before sharing your screen.\n- **Direct touch** — The same desktop gestures work on the phone, Android Auto, external touchscreens and authorized browsers and Android receivers. For receiver touch, update both apps and allow touch in Wireless display for this connection. A dot marks your fingertip while you touch the desktop. The pointer stays hidden until you move the mouse or use the touchpad. Window edges, corners and small desktop buttons are easier to hit. The close button keeps its original target size. The top panel and launcher no longer show redundant tooltips.\n- **Phone toolbar** — Controls fit around the camera cutout. Active icons are easier to see in both light and dark modes. The function key strip sits above the touchpad in portrait. In landscape, drag its left handle to move it. Swipe horizontally for more keys.\n- **Full-screen apps and browser controls** — The pull-down menu in full-screen apps has been removed. Tap **Exit Fullscreen** on the phone toolbar or press Super + F11 on a physical keyboard connected to the phone to return to a window. On the wireless display page, click the top-center arrow to open the toolbar. Hovering leaves it closed.\n\n### Display, input and connections\n\n- **Keyboard input** — If the on-screen keyboard doesn’t appear when you tap a text field in an Android app, tap **Keyboard** on the phone toolbar to open it. Tap again to hide it. This release improves input focus when switching windows. When a Bluetooth or USB keyboard disconnects, xdesx clears stale window associations so keystrokes won’t go to a closed window on reconnection.\n- **Wireless activation** — If the wireless debugging connection port is unavailable, xdesx keeps your pairing. Retry on another Wi-Fi network or authorize a running Shizuku instance. Existing Shizuku access works automatically.\n- **Scrolling** — In Settings → Mouse & Trackpad, turn Natural scrolling off to swipe down with two fingers and see content farther down the page. Turn it on to move content with your fingers. This preference syncs to the Android receiver and applies to Mac sharing windows. Mouse wheels and scroll events already processed by the computer keep their direction. The touchpad uses one tuned acceleration curve. Mouse and trackpad speeds remain independent.\n- **Displays** — Resizing, minimizing or closing an Android app window now releases unused graphics resources promptly. Reduced black bars on affected wired monitors and flicker in portrait at reduced resolution. Fixed panel layout when returning to a zoomed desktop. The browser pointer stays the same size when switching between a computer mouse and the phone touchpad.\n- **Android Auto** — xdesx requests full screen when opening or returning to the desktop. If the car keeps its navigation bar visible, the desktop and touch coordinates follow the insets reported ",
+          "longDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen.\n\n1. Install **xdesx.apk** on your phone. Pair via wireless debugging or authorize a running Shizuku instance. After a reboot, check **More → Connection & Permissions** if input stops working.\n\n2. Connect a monitor or tap **More → Use desktop on phone**.\n\n3. For Linux apps, open **X** at the top left of the desktop. Click the gear at the bottom of the menu, then **Ubuntu / Linux → Install Ubuntu**.\n\nA[\"Android apps\"] -->|Virtual displays| X[\"xdesx desktop · X11 / xdesx-wm / xdesx-panel\"]\n\nU[\"Ubuntu apps · Burrow\"] -->|X11| X\n\nM[\"Mac on LAN\"] -->|Screen Sharing| X\n\nHow to choose Turnip for a single program\n\nAfter passing the render test under **Settings → Ubuntu / Linux → Graphics**, you can switch to the Qualcomm vendor driver. Save your work first, then restart Ubuntu.\n\nIn a vendor-driver session, fully quit Firefox, then run the following command in the desktop terminal to launch it with Turnip alone. Other programs continue to use the vendor driver.\n\nxdesx shares its origins with [XDesk](https://github.com/n2ray/xdesk) and is released independently. The xdesx team develops Burrow, integrates desktop windows and displays, and maintains the panel plugins and graphics, media and input bridges.\n\nWe thank the developers and maintainers of these projects.",
+          "changelog": "## 简体中文\n\n**竖屏下的战网启动器**　修复了战网窗口比桌面宽时，右侧内容被裁掉、拖动也看不到的问题。现在按住 **Alt** 在窗口内向左拖动，就能看到右侧的按钮。\n\n升级前请先保存工作。在手机上用 `xdesx.apk` 覆盖安装，无需卸载或重装 Ubuntu。此次修复在手机端，使用 1.2.0 的 Android 接收端无需为此更新。\n\n## English\n\n**Battle.net in portrait mode** — Fixed an issue that cut off the right side of the launcher when it was wider than the desktop. Hold **Alt** and drag left inside the window to bring the buttons on the right into view.\n\nSave your work before installing `xdesx.apk` over the existing app on your phone. You can keep your Ubuntu installation. This fix is on the phone side, so Android receivers running 1.2.0 can stay on that version.",
           "icon": "https://raw.githubusercontent.com/n2ray/xdesx/3b84c4acb4d449f2c4d1890e65c25d5650b24a47/docs/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -388706,18 +388706,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.2.0",
-          "version": "1.2.0",
-          "versionName": "1.2.0",
-          "versionCode": "11200999",
-          "releaseUrl": "https://github.com/n2ray/xdesx/releases/tag/v1.2.0",
-          "publishedAt": "2026-12-23T21:04:01Z",
+          "releaseTag": "v1.2.1",
+          "version": "1.2.1",
+          "versionName": "1.2.1",
+          "versionCode": "11201999",
+          "releaseUrl": "https://github.com/n2ray/xdesx/releases/tag/v1.2.1",
+          "publishedAt": "2026-12-24T19:18:05Z",
           "apk": {
             "name": "xdesx.apk",
-            "id": 930446327,
-            "download": "https://github.com/n2ray/xdesx/releases/download/v1.2.0/xdesx.apk",
-            "size": 27422316,
-            "sha256": "2950fb246b2b494c1188eec9832f5a971ecd760af45cef26f9500305d5200cb0",
+            "id": 936320244,
+            "download": "https://github.com/n2ray/xdesx/releases/download/v1.2.1/xdesx.apk",
+            "size": 27423420,
+            "sha256": "115bf0027b6c23b36f5ff1f64c85a166ab9353665a1f6ef1cf12006bb81217ec",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "889f083c828739d982442bed6fed02d69f7a381830709827dc919fa891b606d9"
@@ -609331,6 +609331,96 @@
       "results": {
         "deferred_update_guard": 3,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T20:31:37.839903+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
