@@ -195185,7 +195185,7 @@
           "name": "Nexio 课程表",
           "shortDescription": "周视图与时间轴随课表切换，外观可逐项调到像素级；数据只存在本机的一个 SQLite 库里，备份走你自己选的本地目录或 WebDAV。",
           "longDescription": "周视图与时间轴随课表切换，外观可逐项调到像素级；数据只存在本机的一个 SQLite 库里，备份走你自己选的本地目录或 WebDAV。\n\n外观页是一个独立的开洞页面：主课表缩进屏幕中央的洞里，改完即时预览，点「应用」才落盘。\n\n卡片与洞共用同一套连续曲率圆角（Squircle）轮廓，玻璃部分的模糊、折射与边缘高光由独立库 [SoftGlass](https://github.com/HaoZai000/SoftGlass) 实现。\n\n导入前可选择「增量添加」或「覆盖导入」，并预览「当前课表 N 门 + 新增 M 门 → 共 X 门」。\n\n设置页内置「添加到桌面」引导：长按桌面空白处 → 小部件 → 找到「Nexio课程表」并添加。\n\n开启应用偏好里的「莫奈取色」后，小部件的容器、卡片与文字配色跟随系统壁纸变化（Android 12+）。\n\n平板端为双栏布局，左栏直接列出「学期与周次 / 文件口令导入 / AI 文本导入 / 教务系统导入 / 本地备份 / WebDAV 云同步 / 捐赠支持 / 问题反馈」等目的地。\n\n到 [Releases](https://github.com/HaoZai000/NexioSchedule/releases/latest) 下载最新 APK 安装即可，无需 Google 服务。\n\n./gradlew :androidApp:assembleDebug\n\n./gradlew :androidApp:minifyReleaseWithR8\n\n构建需要 JDK 25、Android SDK 37，以及 **Rust + cargo-ndk + Android NDK**（原生算子 `libnexio_native.so` 负责柔光玻璃的模糊金字塔、壁纸模糊与原始像素缓存、图片明暗采样，是运行时必需项，缺工具链会直接构建失败）。iOS 与鸿蒙的构建方式见 [AGENT.md](AGENT.md)。\n\nKotlin Multiplatform + Compose Multiplatform，四个 Gradle 模块：`androidApp` / `ui-shared` / `core` / `desktopApp`。",
-          "changelog": "新增「校园生活」页，从今日与课程表页面顶部下拉即可进入，提供学校登录、考试安排、成绩查询、课表更新与学分查询\r\n新增考试安排，在今日与课程表展示\r\n新增 CalDAV 日历导入与定时同步\r\n全新材质，全新全局融球动效上线\r\n全新连贯动画支持连续打断，并行动画\r\n今日页格言卡升级为今日简报卡，结合农历、节气、假期与当天安排生成简报\r\n新增加号卡片拖拽增加课程，更便捷\r\n周视图课程卡片支持午休、晚休与越界\r\n课程卡时间徽标按可容纳空间自动显隐，文字排版更稳定\r\n优化课程详情浮层动画流畅度\r\n优化材质档位按设备能力分档降级\r\n优化 Lottie 动画帧率，更流畅\r\n重写 Baseline Profile，动画进度改为绘制期惰性读取，邻页分批挂载，切页更流畅\r\n主页面横移不再整屏重录玻璃采样，展开浮层共享模糊改半分辨率\r\n备份导出精简冗余字段，并兼容旧格式恢复\r\n统一各页面空态样式，重绘考试、成绩、课表更新与学分图标\r\n统一分割线样式，修正部分文案\r\n修复从设置搜索结果进入子页后预测性返回丢失\r\n修复未打开 App 时小组件停留在旧上课状态\r\n修复低版本安卓课程卡显示异常\r\n修复回到前台后不重跑每日更新检查\r\n修复拖拽调课后落点可能算到错误周次\r\n修复 WebVPN 截断 gzip 响应\r\n修复手环课表分片超限写入失败\r\n修复课程管理课程被折叠无法编辑\r\n修复 iOS 设置页搜索失效",
+          "changelog": "优化校园失败Toast提示\r\n修复课程颜色分配异常问题\r\n优化 CalDAV 日历导入\r\n优化全局连贯动画与展开浮层动效\r\n修复 iOS 灵动岛课程提醒稳定性\r\n修复底部弹窗导致应用崩溃",
           "icon": "https://raw.githubusercontent.com/HaoZai000/NexioSchedule/10ac804d041e2d3308977eb3f7374f4481395d3e/docs/picture/app-icon.jpg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -195222,18 +195222,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.0.2-1122",
-          "version": "2.0.2-1122",
-          "versionName": "2.0.5-1222",
-          "versionCode": "205",
-          "releaseUrl": "https://github.com/HaoZai000/NexioSchedule/releases/tag/v2.0.2-1122",
-          "publishedAt": "2026-12-22T09:23:59Z",
+          "releaseTag": "v2.0.6-1224",
+          "version": "2.0.6-1224",
+          "versionName": "2.0.6-1224",
+          "versionCode": "206",
+          "releaseUrl": "https://github.com/HaoZai000/NexioSchedule/releases/tag/v2.0.6-1224",
+          "publishedAt": "2026-12-24T05:42:24Z",
           "apk": {
             "name": "androidApp-release.apk",
-            "id": 920697687,
-            "download": "https://github.com/HaoZai000/NexioSchedule/releases/download/v2.0.2-1122/androidApp-release.apk",
-            "size": 6352195,
-            "sha256": "a146fd86f1ab91766b1b7e595c26ef0014cbf40d62ab87c047c147c808b73752",
+            "id": 932601898,
+            "download": "https://github.com/HaoZai000/NexioSchedule/releases/download/v2.0.6-1224/androidApp-release.apk",
+            "size": 6373017,
+            "sha256": "9181b9b272618a079501957ce8aafc68b6c7adeacf0b01de32ecd297b24b9f54",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "97c76321365a3cd16ebb49ee7f547a34ee6858056c0fbdc24e417248a51cf881"
@@ -516844,7 +516844,7 @@
           "name": "convbased-app",
           "shortDescription": "The app streams microphone audio to [Convbased](https://weights.chat/) over WebRTC for conversion. **All apps using a supported recording source receive the converted audio.** Cell",
           "longDescription": "The app streams microphone audio to [Convbased](https://weights.chat/) over WebRTC for conversion. **All apps using a supported recording source receive the converted audio.** Cellular calls and Bluetooth microphones are unsupported.\n\nThe app starts in Chinese. Tap **EN** in the upper right of the sign-in page to switch to English. The **Me** tab has the same switch.\n\n1. Sign in to Convbased with an email code, your password or WeChat. To create an account, tap **Sign up**.\n\n2. Start [Shizuku](https://shizuku.rikka.app/download/) and authorize Convbased App, or grant the app root access.\n\n3. On the **Models** tab, tap a voice to see its hourly rate and play the sample if it has one. Tap **Use this voice** to select it and return to the **Voice** tab.\n\n4. Tap **Start** in the tab bar. Wait for **Converting** in the app or notification before you start or resume recording. If the network drops, the app reconnects automatically.\n\n5. Tap **Stop** in the tab bar or notification to restore the normal microphone.\n\nPitch, formant and autotune changes apply live. Switching voices reconnects the stream. The app saves your voice and the parameters for each voice on your phone.\n\nEach voice has an hourly rate in credits. The **Me** tab shows your credits, orders and usage records. Tap **Recharge** to buy credits with WeChat Pay, or **Check in** once a day to earn some.\n\nThe notification shows the connection status, the voice and its rate, the apps using the microphone and your settings. While the app is in the background, a second notification reminds you every hour that conversion is still on. The app also alerts you if conversion stops on its own.\n\nTurn on **Denoise** to reduce background noise. RNNoise processes your mic audio before the app streams it. This adds 20 ms of latency.\n\nTurn on **Monitor** to hear the same converted voice other apps receive. Your phone plays it at media volume. Wear headphones so the mic doesn't pick up the voice from the speaker.",
-          "changelog": "- Version 0.3.0 replaces the API key with a Convbased account. Sign in with an email code, your password or WeChat, or create an account in the app.\r\n- Browse voices on the **Models** tab, play samples and see each voice's hourly rate. The app saves the parameters for each voice on your phone.\r\n- The **Me** tab shows your credits, orders, usage records, notifications and profile. Buy credits with WeChat Pay, or check in once a day to earn some.\r\n- The **Voice** button in the tab bar becomes **Start** when you open that tab. During conversion, **Stop** stays at the end of the bar on every tab.\r\n- The notification shows the voice, its rate, the apps using the microphone and your settings. While the app is in the background, it reminds you every hour that conversion is still on and alerts you if conversion stops on its own.\r\n\r\nInstall **Convbased-App-arm64.apk** on Android 10 or later. If you use 0.2, install it over your current version, then sign in and choose your voice again. [Setup guide](https://github.com/Convbased/convbased-app/blob/v0.3.0/README.md#try-a-voice)",
+          "changelog": "- The **Models** tab shows voice covers in a grid. Each row fits three voices on phones and more on wider screens. The name and hourly rate appear below each cover.\r\n- The search field shares a row with the **Public**, **Owned** and **Shared** filters. While the keyboard is open, the filters disappear and the search field fills the row.\r\n- The balance card on the **Me** tab shows reserved credits next to your balance during conversion. The card stays the same height.\r\n\r\nInstall **Convbased-App-arm64.apk** on Android 10 or later. If you use an earlier version, install 0.3.1 over it. After an update from 0.2, sign in and choose your voice again. [Setup guide](https://github.com/Convbased/convbased-app/blob/v0.3.1/README.md#try-a-voice)",
           "icon": "https://raw.githubusercontent.com/Convbased/convbased-app/dcdda549b458d2abd11199d0de43820f70f4ebf6/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -516878,18 +516878,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.3.0",
-          "version": "0.3.0",
-          "versionName": "0.3.0",
-          "versionCode": "3000",
-          "releaseUrl": "https://github.com/convbased/convbased-app/releases/tag/v0.3.0",
-          "publishedAt": "2026-12-24T03:29:58Z",
+          "releaseTag": "v0.3.1",
+          "version": "0.3.1",
+          "versionName": "0.3.1",
+          "versionCode": "3001",
+          "releaseUrl": "https://github.com/convbased/convbased-app/releases/tag/v0.3.1",
+          "publishedAt": "2026-12-24T05:38:10Z",
           "apk": {
             "name": "Convbased-App-arm64.apk",
-            "id": 932104247,
-            "download": "https://github.com/convbased/convbased-app/releases/download/v0.3.0/Convbased-App-arm64.apk",
-            "size": 21431877,
-            "sha256": "54803cdb5982a1dc83fabac4d60743ace01f6d04f8d930b1b27dffe747b37887",
+            "id": 932597556,
+            "download": "https://github.com/convbased/convbased-app/releases/download/v0.3.1/Convbased-App-arm64.apk",
+            "size": 21448261,
+            "sha256": "be926fc9fe480ee5122e1a7a40c7ff63d251ad4d92ca0dee0587940cdbbd98ae",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "23ecc84d9d597a95137cba737ea4e45b4e81e5d702c3db54911f027b7a2e3bf5"
@@ -603431,6 +603431,96 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2530,
+      "totalApps": 896,
+      "sourceTypes": {
+        "open_source": 344,
+        "source_available": 508,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 725,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 858,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 667,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T06:16:29.733986+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_incomplete_scan": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
