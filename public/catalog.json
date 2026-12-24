@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T11:01:29.376866+00:00",
+  "generatedAt": "2026-12-24T11:16:40.763054+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -34074,39 +34074,39 @@
       "name": "XGesture",
       "shortDescription": "Powerful edge gestures, floating buttons, and navigation tools for Android.",
       "longDescription": "XGesture is a universal system-level gesture and single-handed productivity suite designed for Android devices.\n\nKey Features:\n- Customizable edge triggers (multi-angle swipes, long swipes, double taps)\n- Floating ball, ring launcher, and corner wheel quick menus\n- Quick tools, notification timeline, and widget panels\n- Reachability floating pointer for easy one-handed large-screen operation\n- 50+ system actions: brightness, volume, flashlight, lock screen, screenshot, OCR\n- Accessibility & Shizuku integration for advanced gestures\n- Privacy-friendly: 100% open-source with no ads or proprietary tracking SDKs",
-      "changelog": "## [1.99.0] - 2026-12-20\n\n### Added\n- Added the \"Circle to Search\" action, Quick Settings tile and settings page: trigger Google Circle to Search through a MiCTS-compatible LSPosed pipeline, with configurable trigger delay, trigger service, vibration, long-press on the navigation bar or Home key, and device spoofing\n- Added the \"Select to Speak\" action to show or hide the system Select to Speak control panel\n- Added the \"System QR scanner\" and \"Quick Share\" actions\n- Added the \"Text editing\" action group and a floating editing toolbar that does not steal focus, with cursor movement, word or paragraph navigation, select-before/after-cursor, clear, delete, undo and redo; the toolbar can be dragged, collapsed and switch to the floating clipboard\n- Added the \"Photo collage\" component and \"Pin collage\" action with horizontal, vertical, multi-column and long-image layouts, adjustable gap, corner radius, background, alignment and scale, plus pin, edit and save-to-gallery support\n- Added the Toast history page, reachable from the notification filter box menu, to review recent standard text toasts and clear them; records and cleared state survive restarts\n- Added the rule dispatch \"Long-press text trigger\": long-press any text to match rules and show floating capsules, with a configurable long-press duration; floating capsules now match whole plain-text and mixed-text rules\n- Rules can enable \"Write to clipboard on long-press trigger\" to write matched content from a template and pass the written content to Shell actions as an environment variable\n- Added the \"Actions & components\" section to the search panel, searching built-in actions, composite actions, gesture macros and widget components with aliases, full pinyin, initials and common synonyms (thanks @4Cwanzi)\n- Added the \"Actions & components\" settings page to set aliases, hide entries and choose whether to open configuration, filter entries by state, and show results as a list or icons (thanks @4Cwanzi)\n- The search panel now has independent switches for the \"Actions & components\" and \"Search engines\" sections, plus a \"Show the editing capsule on select-all\" switch (thanks @4Cwanzi)\n- Screen drawing can now restyle and resize a selected shape or text, including colour, stroke width, fill colour and size, with delete, rotate, copy and stretch corner handles, rotation in both orientations, tap-to-deselect and per-tool colour memory (thanks @cszcszv163)\n- Pin text boxes and image-text frames gain a free resize handle at the bottom-right corner (thanks @looper-w)\n- Clipboard multi-line cards gain galleries, image/text ordering, expand and collapse for long content and multiple images, and image-targeted preview positioning (thanks @looper-w)\n- The drag flow bar gains settings for transition zone, transition duration, engine entrance animation, dynamic tracking, handle length and offset, grid rows and columns, default expansion, ring capacities and built-in action icon tint (thanks @cszcszv163)\n- Added the \"Shadow display\" switch to turn floating window shadows on or off globally (thanks @4Cwanzi)\n- Added \"Fog\" and \"Haze\" icon plate styles and an icon fill scale that applies only to circular icons (default 110%) (thanks @4Cwanzi)\n- The ring launcher's handwriting search button is now positioned by horizontal and vertical percentages (thanks @4Cwanzi)\n- Added a handwriting model download entry below the ring launcher's handwriting search\n- The Inject text panel now follows the system light/dark theme or a custom tint, with adjustable panel height, top offset and group row count (thanks @cszcszv163)\n- The quick launcher now has a merge zone and transitions while dragging icons\n- The Dock can now be hidden per app, and a Dock vibration switch has been added\n- Added the LSPosed SMS interception switch: verification codes can be extracted independently from SMS, with notification capture retained and cross-channel de-duplication (thanks @susan8991)\n- Text icons in the quick wheel now use the shared layout: up to 4 characters, with 3–4 characters split into two centred lines (thanks @cszcszv163)\n- Improved the corner wheel's slide-out, layered relay and exit animations\n\n### Changed\n- Renamed \"Side panel\" to \"Sidebar\"\n- Merged clipboard settings into \"Sidebar · Clipboard\" with \"Monitoring & preview / Paste to input field / Clipboard history\" sections; removed the master floating-clipboard switch and enabled it by default, with automatic migration for old settings\n- Unified action and launcher icons: Open link, the composite action library, quick launcher, honeycomb launcher, ring launcher, widget components, widget panel and the Dock minimize button now use new icons\n- Reorganized action categories: QR scan and payment code belong to \"Screenshots & recognition\" (placed last), clipboard word picking to recognition, paste to input, and Quick Share to navigation & system; added the \"Scan & payment code\" group\n- The blue dot on built-in actions now means \"has configurable options\", and second-level configuration entries now cover the quick launcher, ring, honeycomb, widget panel and floating extension panel\n- App search now uses the same subsequence scoring as \"Actions & components\", supports full pinyin and initials with contiguous matches preferred, and no longer matches package names (thanks @4Cwanzi)\n- Moved the Toast history entry to the notification filter box menu and removed the old entry from the extensions hub\n- The clipboard \"Paste\" action now reuses the existing clipboard paste action and remains compatible with old bindings\n- The search panel now reapplies the input field behaviour (Clear / Select all / Keep) every time it opens\n- The screen control panel now supports dark theme with updated icons and fades out on close; copy preview and screen-draw pop-ups now use native blur transitions\n- The drag flow bar now slides in and out when expanding or collapsing, and its built-in icons and tint follow the new style (thanks @cszcszv163)\n\n### Fixed\n",
+      "changelog": "## [1.99.5] - 2026-12-24\n\n### Added\n- Added the \"Carrier usage\" widget for China Unicom, China Telecom and China Mobile accounts, showing balance, data and voice usage, with multiple saved accounts, refresh and a hide-phone-number option\n- Added the \"Brightness & volume\" widget with brightness and volume sliders, auto-brightness and ringer mode switching, and horizontal or vertical layouts\n- Added a Layout adjust mode to the widget panel for columns, total rows, visible rows, cell width, and top and left margins, with syncing of position and size or grid rows and columns to other panels\n- Widget panel settings now include landscape options, with separate visible row count, cell width, and top and left margins for portrait and landscape\n- Added widget stacking: drag a widget onto the center of another to stack it, swipe left or right in browse mode to switch, with loop cycling, drag reordering, add, eject, edit, delete and dissolve\n- Added a widget cell configuration page to set separate tap and long-press actions and window modes, with sync and swap options\n- Added multi-instance \"Custom components\": custom name, grid size, app label visibility and card background; add apps, actions, shortcuts and system widgets; supports floating preview, editing and deletion\n- Added seamless circular paging to the widget panel and constrained dragging and layout adjustment to the configured total row count\n- Added the \"Interface theme\" settings page with M2 accent colors, CMF, Material 3 (2026) and custom color schemes, light/dark previews, wallpaper color extraction and UI scaling\n- App index customization can rename apps, change index icons, and add custom entries that run any action\n- Added an action link generator to the External invocation help page: enter an action type and optional payload to generate and copy an `xgesture://` action link\n- Opening a link now restores a frozen or suspended target app before launch so it can open normally\n- Inject text now supports tag hierarchies and group and tag visibility management, selectable injection methods and priorities, plus fallback and timeout settings (thanks @cszcszv163)\n- Added a regex trigger-word quick input floating window to Inject text with dragging, resizing and entry-height settings (thanks @cszcszv163)\n- Search panel fixed items now support actions and shortcuts, with long-press small-window launch for shortcuts; the Fixed items picker can add actions and shortcuts and reorder them by dragging\n- Added a default-on \"Circular paging\" switch to the quick launcher, wrapping seamlessly from the first page to the last and back (thanks @fokgaho)\n- Added system toggle status feedback: a swipe-dismissable toast at the bottom after a toggle action and optional on/off dots on supported toggle icons, each with its own switch\n- Added a shortcut badge visibility switch for the lightning badge across launchers, pickers and quick wheels\n- Added drag handles to the region long-screenshot selection to adjust the horizontal or vertical capture area by dragging an edge\n- Added Markdown sharing for rich notes: plain-text notes become Markdown files, and notes with images or audio are packaged as a ZIP with relative attachment references\n- Link capsules now support \"Multiple text matches\" for regex rules, generating one candidate per match that can be run from \"More\"; rule names support action variable expansion\n- Added a text source preference for text picking (Auto, Accessibility first, OCR first) and a minimal style for the Text/Screenshot tabs\n- Added center positioning and a bottom margin setting for the extension panel\n- Added a reverse swipe direction and a vertical card style to the app carousel\n- Added the \"Dock master switch\" action and a default open tab setting for the sidebar\n- Search history entries can now be deleted individually\n- Aggregated image search engines now support custom icons\n\n### Changed\n- Aligned the Quick Share and Circle to Search action icon stroke weights, and switched Circle to Search to the same monochrome icon used by MiCTS\n- Refined empty-slot visuals and toolbar vector icons in ring launcher edit mode\n- Aligned widget panel dot-grid edges, icon font sizes and built-in card padding\n- Local shortcut images are saved as private app copies and included in backup, with Quick Launcher references updated on save; orientation options now use a dropdown and image URL entry uses a form dialog\n- Dock menus now support sliding to another icon without lifting and settle correctly on release\n- The shortcut badge setting is now a positive show switch, related toggle feedback settings share clearer names, and the toggle status toast delay is shortened to 250 ms\n- Long-pressing the search panel input without a selection now also shows Paste and Select all\n\n### Fixed\n- Fixed Circle to Search not triggering on Android 17 or China HyperOS due to hook compatibility issues (thanks @susan8991)\n- Fixed Dock position, toolbar and popup layouts under Arabic RTL\n- Fixed language restoration, OCR and target-language matching for Arabic screen translation\n- Fixed the Dock and its popup menus still showing the old language after changing the in-app language\n- Fixed the first combined search in the search panel clearing image search mode\n- Fixed floating-pointer real-time scrolling stopping after the first movement\n- Fixed a lost tap on the first edge release in floating-ball joystick hold mode\n- Fixed the missing title top bar on a single-panel quick launcher and automatic removal of a newly created empty panel\n- Fixed edge-flush message cards exposing the next line or clipping text at the bottom (thanks @4Cwanzi)\n- Fixed Quick Wheel secondary-level editing where the blank/deletion controls covered the secondary container, and the full-circle secondary level not mirroring the primary side (thanks @looper-w)\n- Fixed the selection toolbar remaining hidden after long-press text selection when \"Show editing capsule on select-all\" is off\n- Fixed \"Simulate k",
       "package": "com.slideindex.app",
       "repository": "qpst4/XGesture",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.99.0",
-      "version": "1.99.0",
-      "versionName": "1.99.0",
-      "publishedAt": "2026-12-20T12:02:00Z",
-      "versionCode": "99",
+      "releaseTag": "v1.99.5",
+      "version": "1.99.5",
+      "versionName": "1.99.5",
+      "publishedAt": "2026-12-24T10:09:19Z",
+      "versionCode": "100",
       "icon": "https://raw.githubusercontent.com/qpst4/XGesture/031cf8a2027bd37dff57bfafdfd4219be84ad455/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/qpst4/XGesture/031cf8a2027bd37dff57bfafdfd4219be84ad455/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/qpst4/XGesture/releases/tag/v1.99.0",
+      "releaseUrl": "https://github.com/qpst4/XGesture/releases/tag/v1.99.5",
       "embeddedIcon": "data:image/webp;base64,UklGRuIEAABXRUJQVlA4INYEAABQIACdASqAAIAAPj0ci0MiIiEWy4zcIAPEsaI8KABr+fcbY/o3agFLzN3GPhb1Z/o1/AM5u8T/zzmAPcA/Rv9Iv49vgPPQ9AG8V7xd5IHX/75n2b/4Dkto67p9ZD/jvZv2G/g2WDwI/w+dXvBjoP7p43/mv/b/274Av1P6xHoC/pD//ytQNS7HeZf8iw5UFBNAkYtYNcvYs9aaKFcQ/5rv7r4aRQNOsc7L2QVUqMkIKjZUoIgYoT9krBVv5vDOgROaLg+CpAi7Itm009Nz6V/dBJYxuko1obxlrELh1vBWXHfYbemRKXwI168a5oqEzkuognd1XOAONeDa99b+3xM/UwlaKqn8ogamDfAA/s/t/Ngfx795de+WafmAAAXeKwNueeaX29IMZypIvo2v/oE1D4RH/f0kB03REDYlEg0D8bv3JDMPzCvytAhkWF1jd0QvQ6fUAGVfUz9RHYLDfX27b4jXUttkbbcV6wbCbFJ2Y9IAQkaYK9ID5a8C/9B7OBf+DgGaHA6NVr9bcyF528n+gqrISfrK+VSjHPhX+P00BX3BbKp2OmC08Yo80m7jYhB0+ZXegkUtjCJkwbkZ0jUbv+Y37ygmviTr4rXdNkutmh0ZipdOAajFk9aI2tjp2yp+Qe/IvZDFhyloNeMXfmv9hJVH890Zv9s1VQc26flC8BcHOIymq7pCaJ9a5Chy6VuaxcLAtwIU0SkQNi0kDj5SjkTYGAjPcbTzPy659QcnUui3bWxhSq3EEeigjordGqroIkWVmcwEB/1jqLseoVN95k88aMI/IWEyDar3uqcJNi6VEVtTLJ/CG6Cbh4NLNvfXesPAWUiYlskOO/EhNulQR9+pbAHfql6lr7GSVbhkZnsSuk6hw5v8TTdueTnwNpTkenb2RGcFkGbNp6VGb4n1NfIAXabjYT6mt9M4MKZg9I4Wi1gn95/4QUcolYF4OsGFtn8bWzFj88KZxUagtq3BQSQPsovwAv6CfGmcYdXGFFPCIKb1/xB/0uhFL/nCBthlNVUMQO7+7axhgLvYqU4e8/larHwaGrQbKSAYudf1MWhyNjPaGYOuGboJmGbSg3ndn4BqlPErmZ38RwJQRxgj7o/BgflA6AMRRGT5B04JqhnWMAfRZCHmVX/x5QCd3vtt5q8vjYufVVEhvlu0BCqe5AuICEfzYUIMCm9MxV0sfQdN8i47kNmsMdrBzrPLY73DvO8UgSlHZS0aqF9w/03bYksyKsTpsESo6gg+3JwNuDT7Y+JCyTDKgPPWRyR8S8PtOX+DSEmrYaJDhFgLxEpS8/kFDhLujZxn5Rwx5VYocE6jCQFBVjM5q+t/sDaTkbCWbzDPsaIka053K/Vx0t9EIFMW0d/CAFAIS1598BsbiBPfyOtL/FGSYoVGefWEnc5pXEyf6fQMp37rmvvd5RGdCfbcgRiAF/sEi7ZysrkeVQf5L+SHEuZ4MEm4Wj/qrIUerf1p6cHiWhgRxUrStbcThY3stuesUNqpigWdnfRIvqZ9p+IzQlUWMuHovnORlGW3XKTepITv2qGtkKTlqEfz8hYCpBYptzFutXPBJKzL5Q/DvXRVuSzUDgzuN3hV8t2MLRlxDfijXAR/UltegFvs22mti3TlZrH92R9gC1IFS4AAAAAAAA==",
       "screenshots": [
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/04.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/05.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/06.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/07.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/08.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/09.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/10.png",
-        "https://raw.githubusercontent.com/qpst4/XGesture/36ef84f9ec5a4e0a7f75fb8795ce6b2976b31995/fastlane/metadata/android/en-US/images/phoneScreenshots/11.png"
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/04.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/05.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/06.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/07.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/08.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/09.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/10.png",
+        "https://raw.githubusercontent.com/qpst4/XGesture/cbbd4aceae600e80738702da5ead6eea06ca5c18/fastlane/metadata/android/en-US/images/phoneScreenshots/11.png"
       ],
       "githubStars": 467,
       "apk": {
-        "name": "xgesture-1.99.0-full.apk",
-        "size": 61557371,
-        "download": "https://github.com/qpst4/XGesture/releases/download/v1.99.0/xgesture-1.99.0-full.apk",
+        "name": "xgesture-1.99.5-full.apk",
+        "size": 62083282,
+        "download": "https://github.com/qpst4/XGesture/releases/download/v1.99.5/xgesture-1.99.5-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -34232,7 +34232,7 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 37,
-        "downloadCount": 5,
+        "downloadCount": 34,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "a93b5cdc8f20ce79b21775f6a07c5d57be2c1027b21dceb4bd8a2276b8aed70b"
@@ -34240,11 +34240,11 @@
       },
       "variants": [
         {
-          "name": "xgesture-1.99.0-lite.apk",
-          "size": 25451407,
-          "versionCode": "99",
-          "versionName": "1.99.0",
-          "download": "https://github.com/qpst4/XGesture/releases/download/v1.99.0/xgesture-1.99.0-lite.apk",
+          "name": "xgesture-1.99.5-lite.apk",
+          "size": 25977318,
+          "versionCode": "100",
+          "versionName": "1.99.5",
+          "download": "https://github.com/qpst4/XGesture/releases/download/v1.99.5/xgesture-1.99.5-lite.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -34370,7 +34370,7 @@
           ],
           "minSdkVersion": 31,
           "targetSdkVersion": 37,
-          "downloadCount": 6,
+          "downloadCount": 33,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "a93b5cdc8f20ce79b21775f6a07c5d57be2c1027b21dceb4bd8a2276b8aed70b"
@@ -68274,20 +68274,20 @@
       "name": "AppOpsNext",
       "package": "dev.izumi.appopsnext",
       "repository": "1zumiii/AppOpsNext",
-      "releaseTag": "v1.8.0",
-      "versionName": "1.8.0",
-      "publishedAt": "2026-12-21T13:22:01Z",
+      "releaseTag": "v1.8.1",
+      "versionName": "1.8.1",
+      "publishedAt": "2026-12-24T10:08:06Z",
       "shortDescription": "AppOpsNext helps protect your privacy with finer control over app permissions,",
       "shizukuRole": "optional",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "longDescription": "AppOpsNext helps protect your privacy with finer control over app permissions,\n\naccess history, and live monitoring. It runs through\n\nOfficial APKs are published **ONLY** on GitHub Releases. No guarantee is made for APKs from any third-party source.\n\nper app, then read back each change to verify it. On MIUI and HyperOS, manage\n\nthe private operations of the system.\n\nWhen something else changes one of them, find it in the in-app notifications\n\nright after they are installed. Restore the earlier settings of an app when it\n\nindividual records on the device beyond Android's seven-day retention period.\n\nof allowed and denied accesses, and review them in a log.\n\nregistered to watch for permission-setting changes.\n\npolicy, or another app changes a guarded setting, and optionally restore it,\n\nat once, after a delay, or after you leave the app.",
       "sourceType": "source_available",
-      "versionCode": "55",
-      "releaseUrl": "https://github.com/1zumiii/AppOpsNext/releases/tag/v1.8.0",
+      "versionCode": "56",
+      "releaseUrl": "https://github.com/1zumiii/AppOpsNext/releases/tag/v1.8.1",
       "apk": {
-        "name": "AppOpsNext-v1.8.0.apk",
-        "size": 29211553,
-        "download": "https://github.com/1zumiii/AppOpsNext/releases/download/v1.8.0/AppOpsNext-v1.8.0.apk",
+        "name": "AppOpsNext-v1.8.1.apk",
+        "size": 29228669,
+        "download": "https://github.com/1zumiii/AppOpsNext/releases/download/v1.8.1/AppOpsNext-v1.8.1.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -68325,14 +68325,14 @@
         ],
         "minSdkVersion": 33,
         "targetSdkVersion": 35,
-        "downloadCount": 1,
+        "downloadCount": 58,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "7816703c5a94356af9124d96e581db4d9e2c007bffd5e5fe259f27e16757a178"
         ]
       },
       "variants": [],
-      "changelog": "## 简体中文\r\n\r\nAppOpsNext 1.8.0 新增应用内更新与繁体中文支持。\r\n\r\n自本版本起，AppOpsNext 正式进入稳定维护阶段，后续更新将以问题修复和稳定性改进为主。欢迎通过 Issue 反馈问题与建议。\r\n\r\n### 新增与改进\r\n\r\n- **应用内更新**：可通过应用内更新通知或 “关于” 页面查看更新内容、下载并安装新版本。安装前自动校验 APK 的 SHA-256 和签名证书，确保文件完整且签名与已安装版本一致。\r\n- **繁体中文支持**：语言设置中的 “中文” 更名为 “简体中文”，并新增 “繁體中文” 选项。\r\n- 新增 `REQUEST_INSTALL_PACKAGES` 权限，仅用于调用系统安装程序安装新版本，安装仍需用户确认。\r\n\r\n### 修复\r\n\r\n- 修复所有后台服务均无法启动时，错误提示中的诊断报告路径不正确的问题。\r\n\r\n### 升级提示\r\n\r\n应用内更新自 1.8.0 起可用。从旧版本升级至 1.8.0 仍需手动下载安装包。\r\n\r\n---\r\n\r\n## English\r\n\r\nAppOpsNext 1.8.0 introduces in-app updates and Traditional Chinese language support.\r\n\r\nStarting with this release, AppOpsNext enters its stable maintenance phase. Future updates will focus primarily on bug fixes and stability improvements. Bug reports and suggestions are welcome via GitHub Issues.\r\n\r\n### New Features and Improvements\r\n\r\n- **In-app updates**: View release notes, download and install new versions directly from update notifications or the About page. Before installation, AppOpsNext verifies the APK's SHA-256 checksum and ensures its signing certificate matches that of the installed version.\r\n- **Traditional Chinese support**: The existing \"中文\" language option has been renamed to \"简体中文\", with \"繁體中文\" now available as a separate option.\r\n- Added the `REQUEST_INSTALL_PACKAGES` permission, used exclusively to launch the system installer for app updates. Installation still requires user confirmation.\r\n\r\n### Fixes\r\n\r\n- Fixed an incorrect diagnostic report path in the error message displayed when none of the background services could be started.\r\n\r\n### Upgrade Notes\r\n\r\nIn-app updates are available starting with version 1.8.0. Users upgrading from an earlier version must download and install the APK manually.\r\n\r\n---\r\n\r\n**SHA-256 (AppOpsNext-v1.8.0.apk):**\r\n\r\n`bdf0bca35c372d1a699157683282c8ec58530db6784eac6aeebed19855fa146e`",
+      "changelog": "## 简体中文\r\n\r\nAppOpsNext 1.8.1 旨在应对 Google 计划于 2027 年起在全球推行的应用安装限制。**建议所有用户尽早更新至此版本。**\r\n\r\nGoogle 将要求 Android 开发者完成身份验证。限制生效后，未经验证的开发者所提供的应用将无法通过常规方式安装或更新，AppOpsNext 也在此列。目前，Google 尚未公布全球推行的具体日期。\r\n\r\n### 改进\r\n\r\n- 应用内更新优先使用 Shizuku 或 Root 安装。此方式等同于 ADB 安装，目前不受上述限制。安装过程无需在系统安装程序中确认，更新完成后将自动重新打开应用。\r\n- 当 Shizuku 和 Root 均不可用，或安装失败时，自动改用系统安装程序。\r\n\r\n### 升级提示\r\n\r\n从旧版本升级至 1.8.1 仍需使用系统安装程序，建议在限制生效前完成更新。\r\n\r\n限制生效后，仍可通过 ADB 安装应用，也可在系统设置中允许安装未经验证的开发者所提供的应用。启用该设置需要等待 24 小时。\r\n\r\n---\r\n\r\n## English\r\n\r\nAppOpsNext 1.8.1 prepares for the app installation restrictions Google plans to roll out globally starting in 2027. **All users are encouraged to update as soon as possible.**\r\n\r\nGoogle will require Android developers to verify their identity. Once the restrictions take effect, apps from unverified developers, including AppOpsNext, will no longer be installable or updatable through conventional methods. Google has yet to announce a specific date for the global rollout.\r\n\r\n### Improvements\r\n\r\n- In-app updates now prioritize installation through Shizuku or root access. This method is equivalent to installation via ADB and is currently exempt from the restrictions. No confirmation through the system installer is required, and the app automatically reopens once the update is complete.\r\n- If neither Shizuku nor root access is available, or if installation fails, the app automatically falls back to the system installer.\r\n\r\n### Upgrade Notes\r\n\r\nUpgrading from an earlier version to 1.8.1 still requires the system installer. Updating before the restrictions take effect is therefore recommended.\r\n\r\nOnce the restrictions are in effect, apps can still be installed via ADB or by enabling installation from unverified developers in system settings. Enabling this option requires a 24-hour waiting period.\r\n\r\n---\r\n\r\n**SHA-256 (AppOpsNext-v1.8.1.apk):**\r\n\r\n`42c88fc9f833e5e3fbe1ee3732c8467c95d84dfc5dfcfcda9cc48e62022d216e`",
       "license": "GPL-3.0",
       "embeddedIcon": "data:image/webp;base64,UklGRoAFAABXRUJQVlA4IHQFAADQIACdASqAAIAAPj0ejEOiIaGTjAVwIAPEsYBrNPevzz8/Ycgx13FoRr8gHqAe6j8gehv/jN0B+wH7M+9J0gH6idbz6AHlw+xx+5Po8arn4Y/hvaJ/gP5fzCB8T9p/Jv8ducHad/ye9AXP8anbF/jpzA0bP9a9k/+Z/4f+F84P5d/kf+F7hf6sf8/1mfWh+03sW/teY+QILh/pQ/01ZA+3+T1+UgwAqkEad7jJbzMvaX74NF/uAcxaN1cDx+iDghjQuiHgx6qa7BatOPI/YpUh+LVU4D3eAdbGb/3EmIWcHhFPBJ7Mj/lGSVboSzryR4vHy8Jr/OctvvQ3CUfrlOPP7p71wLCKIJVISn41mhsAAP79KNL9XRDBXG32XSn5F7gAEogWNvehpt8jBvdhZad3Fm51bdlrWtxdBy7Fy83yZSH/8pFk5vRQvNW5GjfaUuM/rtAVlK4Jsr2B8UU+1vb7eTFTdj72440LcV/7/pi8bEsJV8mXH7472WX/3BljhuPN+qZziUE8YktkQWgSCVmTEKM37JluTwYE/+tL5I0cueRv7ucrot4W9U/4lI8+/VDOLvXej96vUDHa9sqm7fQCF5iS2NOcmSvm1mIcUJ/twQCLZM6TRTlpECs/1Ktrrs0Do2LbttNvgrSkO64Lv5pecpYWs0CC3VvP3/+MZP6oVqBstOuwElCKf/54g4xozveYIhLyUJLH0Eo4MXRKgzzcVD8bNcDPCdpa+G2cGSCu8BNEkKio9PBgM/FvQkfTxg2F2/bPFcaS8HBuzJiJ/2UhUC4lGnILC/qX1XVF84W8P6uRUCz5jdx6pzVp0X06Xkyj7QvjgDza80ukaPJ8dw8SpaCPc671TnBCsAjEVpL0EV9ckVe7t/F6Q9Kw/lf/PEHGNGd7zBEJeSkZBqMlGqZfq/tUsrkbyjpk6rIp0Cady3oVRpvSI4z5ijoOybOcW7ukrM+m7vDRnWl7z8nw6jJcH7K86qkiJQkQRUPs1gDKDWjucUvsGIO+lTGMfw1x8iIRL95FT75lIhlOabXcfMzB9GtV8m5+6L4wyivbvqd7TSvHXiKJftmzKgUjD/f1ilQc98PqGEvtT+LrrverIfI4f5znnh/25j9J7JG5xvl+F5gTt+gFCbJtFVvrKMijL0ZW51TkxY5KvUim68tAtOCuQAZ5B7j9r3K5/ue+dxbmhrIDgP9x+z6xAQhNKAj93pix/qj/uqfhSxZ4sIziqtOiDGtgV9ujzqy/ysrJuoLU/APpRHOYR/n7U/2V0aTcE7WqaZ1y+ZKgmicjXmnhUy2fveGGUxqc/paIBAD3v/Tp6pGJIecsmXrdIju7a9FynZX+KDxm4iwg8XwgXYj4aNpURPpIErQGKD9FMW5UShRW07hzfU1g8KWg41mNnvM2piLQ8Z33sxTlpzzH2fqflN8oZSSdAfyEl769qoNu+o7guVoQ0Eck87qqFiI+gLa1tqg0QwnK5gxHS+xf4jxJQKDg45SgMUffllehVOicsiLu9G8zxX06DgaPzo1EZFTCA9ZG+9T+sQX0e9Sbk1mRn6cAwvEk+5rQdBthZD5vaTX6/Ht5xzsvIV2jwLQKlijG5B6Kfw/a9zr66Ct+L1ZjvJRd/LY9c7xgiojb/ifvKAjGsCc2SVqb6PRTHOd+Jft9bPkxnzPx3F869pmMH3H6VfIFtpAWAtqSbfz6h86+rgNl9CKGxK31YWvk98Gu/GfTQE/gJB8dffvqr3Tza+jW8W9p5w0LfUlmZNjmHj811Hy6n4A6llTJiQ1GrB2WsaDtQY0yHT6k3/XbU6Uf/xao5YEVh1DEQhrL0/gcDrB1OqiFFeCEDtXfh5tiR0u9AFObhQAAAAAA",
       "githubStars": 233,
