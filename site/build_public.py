@@ -138,6 +138,13 @@ def build(source, dest):
                 if localized:app['publisherDetails']=localized
         if row.get("detectedPrice") in ("free","iap","paid"):
             app["detectedPrice"]=row["detectedPrice"]
+        if isinstance(row.get("topics"),list):
+            tags=[]
+            for item in row["topics"][:12]:
+                if isinstance(item,str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,49}",item) and item not in tags:
+                    tags.append(item)
+            if tags:
+                app["topics"]=tags
         if row.get("roleSource") in ("publisher","release_docs") or (external and row.get("roleSource")==distribution+"_docs"):
             app["roleSource"]=row["roleSource"]
         scope=row.get("shizukuUsageScope")
