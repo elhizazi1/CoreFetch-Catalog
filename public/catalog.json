@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T10:16:24.023627+00:00",
+  "generatedAt": "2026-12-24T10:46:45.180216+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -85001,25 +85001,25 @@
       "name": "NetMode",
       "shortDescription": "NetMode is a single Android APK that changes a phone's *allowed network types* between",
       "longDescription": "NetMode is a single Android APK that changes a phone's *allowed network types* between\n\nNo root, no PC, no custom ROM. It works on Samsung's own One UI build and adapts at runtime to other\n\nAndroid 12+ devices. Verified on a **Samsung Galaxy A53 5G** (One UI 8, Android 16); the OnePlus 13 is\n\nthe first external target and remains *unverified* until its owner runs the acceptance test.\n\nand reports back only after a read-only **readback** proves the phone accepted the new value.\n\n(*Mode allowed*) are shown separately and never conflated. If 5G is allowed but the phone is\n\nregistered on 4G, the app says so.\n\nown original-preference baseline, bound to the SIM identity.\n\ndevice every time the shade opens.\n\nneeded?\" and a reconnect flow after a restart.\n\nShizuku authorization, forget the pairing, and a copyable diagnostics report.\n\n`TelephonyManager.setAllowedNetworkTypesForReason(ALLOWED_NETWORK_TYPES_REASON_USER, …)` requires",
-      "changelog": "NetMode 0.4.1 — fixes pairing on a fresh install.\n\nAfter uninstalling the app, Android resets the notification permission to denied. NetMode never asked for it at runtime, so the pairing code prompt was silently dropped and \"Pair this phone\" appeared to do nothing.\n\n- The app now asks for notification permission on launch and again when \"Pair this phone\" is tapped, then continues the pairing automatically once granted.\n- If notifications are blocked it says so and points to Settings → Apps → NetMode → Notifications.\n\nVerified on the A53: fresh install → allow notifications → Set up → Pair this phone → notification → Enter code → Paired → Connect → Connected.\n\n- Version: 0.4.1 (versionCode 8)\n- SHA-256: `4f45140ce44a6b6c206c2c08e477c2243a78acf8bdb6e06b1f0e6f5a125124b6`\n- Signed with the permanent NetMode key (`CN=NetMode, O=Hossam, C=EG`)",
+      "changelog": "NetMode 0.4.3 — wording fixes.\n\n- Home card: \"Reconnect needed\" (was \"Wireless debugging is off\"), explaining the real causes: a restart, Developer options switched off, or the helper stopped. Turning Wireless debugging off on its own does not drop a helper that is already running.\n- On launch the home screen now shows \"Checking…\" while the first probe runs, instead of briefly showing \"Setup needed\" before flipping to Connected.\n- Setup screen and manual port entry from 0.4.2 are unchanged.\n\n- Version: 0.4.3 (versionCode 10)\n- SHA-256: `a604b2f5dd96117cdce262316d867141f081d2801005d9568dcfe9392b53d721`",
       "package": "com.hossam.netmode",
       "repository": "Devhoss/netmode",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.4.1",
-      "version": "0.4.1",
-      "versionName": "0.4.1",
-      "publishedAt": "2026-12-23T23:23:23Z",
-      "versionCode": "8",
+      "releaseTag": "v0.4.3",
+      "version": "0.4.3",
+      "versionName": "0.4.3",
+      "publishedAt": "2026-12-24T09:44:13Z",
+      "versionCode": "10",
       "icon": "https://raw.githubusercontent.com/Devhoss/netmode/fd4e60366609482981a519c8580e97bb50561652/docs/screenshots/icon.png",
-      "releaseUrl": "https://github.com/Devhoss/netmode/releases/tag/v0.4.1",
+      "releaseUrl": "https://github.com/Devhoss/netmode/releases/tag/v0.4.3",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
-        "name": "NetMode-0.4.1.apk",
+        "name": "NetMode-0.4.3.apk",
         "size": 4313746,
-        "download": "https://github.com/Devhoss/netmode/releases/download/v0.4.1/NetMode-0.4.1.apk",
+        "download": "https://github.com/Devhoss/netmode/releases/download/v0.4.3/NetMode-0.4.3.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.INTERNET"
@@ -85036,7 +85036,7 @@
         ],
         "minSdkVersion": 33,
         "targetSdkVersion": 36,
-        "downloadCount": 0,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "5ff14a0b8995e0873e211d74859b192496f17daa86a5ce9bf21a38b112fc74c5"
