@@ -143,6 +143,7 @@ function adapt(x){
   const o={pk,n,role,source,fd,iz,gl,play,playOnly,beta:a.betaRelease===true,statusOnly:a.statusOnly===true,queued:a.queued===true,noApk:a.noApk===true,unconfirmed:a.unconfirmed===true,awaitingStable:a.awaitingStable===true,publisherMetadataDeclared:a.publisherMetadataDeclared===true,providerKind:['official','fork'].includes(a.providerKind)?a.providerKind:'',providerNote:clean(a.providerNote).slice(0,300),providerPublisher:str(a.providerPublisher),providerChannel:a.providerChannel==='rc'?t('releaseCandidate'):'',providerReleaseSize:bytes(a.providerReleaseSize),pendingReview:a.pendingReview===true,usageNotes:rec(a.usageNotes),otherReviewReleases:Array.isArray(a.otherReviewReleases)?a.otherReviewReleases.slice(0,20).map(rec):[],roleSource:['publisher','release_docs'].includes(a.roleSource)?a.roleSource:'',usageScope:rec(a.shizukuUsageScope),publisherMetadataMatched:a.publisherMetadataMatched===true,hue:hue(pk),get short(){return short??=shortOf(a,()=>o.long);},get long(){return long??=clean(a.longDescription);},get log(){return log??=clean(a.changelog);},repo:str(a.repository),
     version:str(a.versionName)||str(a.version)||str(a.releaseTag),tag:str(a.releaseTag),license:str(a.license),code:['string','number'].includes(typeof a.versionCode)?String(a.versionCode):'',
     downloadReview:a.downloadReview===true,certificate:signerSet(apt),otherDistributions:!playOnly&&Array.isArray(a.otherDistributions)?a.otherDistributions.slice(0,2).map(v=>distributionOption(v,pk)).filter(Boolean):[],
+    topics:Array.isArray(a.topics)?[...new Set(a.topics.filter(v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,49}$/.test(v)))].slice(0,12):[],
     stars:catalogCount(a.githubStars??a.stargazers_count),
     downloads:!fd&&!iz&&!gl&&!playOnly?catalogCount(apt.downloadCount??apt.download_count):null,
     apkName:str(apt.name),category:str(a.category),price:priceOf(a),time:Date.parse(str(a.publishedAt)),apk:playOnly?'':iz?izLink(apt.download,pk,true):fd?fdLink(apt.download,pk,true):gl?glLink(apt.download,true):ghRelease(apt.download),release:playOnly?'':iz?izLink(a.releaseUrl,pk,false):fd?fdLink(a.releaseUrl,pk,false):gl?glLink(a.releaseUrl,false):ghRelease(a.releaseUrl),size:bytes(apt.size),
@@ -252,6 +253,59 @@ function badges(a){const w=el('div','badges');w.append(a.providerKind?el('span',
 const pb=publisherBadge(a);if(pb)w.append(pb);if(a.category)w.append(el('span','badge',a.category));if(a.price==='iap'||a.price==='paid')w.append(el('span','badge price-'+a.price,t(a.price==='iap'?'priceIap':'pricePaid')));return w;}
 function button(text,cb,cls='btn'){const b=el('button',cls,text);b.type='button';b.addEventListener('click',cb);return b;}
 function link(text,url,cls='btn',download=false){const a=el('a',cls);a.href=url;a.rel='noopener noreferrer';a.target='_blank';if(download)a.append(glyph('arrow'));a.append(document.createTextNode(text));return a;}
+
+const SCAN_URL='https://elhizazi1.github.io/CoreFetch-Scanner/results.json',vtLevels=new Set(['clean','low','medium','high']);
+let scanResults=new Map();
+function parseScan(raw){
+  const out=new Map();if(!raw||raw.schemaVersion!==1||!Array.isArray(raw.apps))return out;
+  for(const e of raw.apps.slice(0,20000)){
+    const x=rec(e),en=rec(x.engines),url=str(x.apkUrl),report=str(x.vtUrl);
+    if(x.status!=='scanned'||!vtLevels.has(x.level)||!url||!report.startsWith('https://www.virustotal.com/gui/file/'))continue;
+    const n=v=>Number.isFinite(v)&&v>0?Math.floor(v):0;
+    out.set(url,{level:x.level,flagged:n(en.malicious)+n(en.suspicious),total:n(en.total),at:Date.parse(str(x.scannedAt)),url:report,
+      detections:(Array.isArray(x.detections)?x.detections:[]).slice(0,200).map(d=>({engine:str(rec(d).engine),name:str(rec(d).result)||str(rec(d).category)})).filter(d=>d.engine)});
+  }
+  return out;
+}
+function vtOf(a){return a&&a.apk?scanResults.get(a.apk)||null:null;}
+function vtShield(r){
+  const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
+  s.setAttribute('class','vt-shield');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
+  p.setAttribute('d',r.level==='clean'?'M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z':'M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z');
+  p.setAttribute('fill','currentColor');s.append(p);return s;
+}
+function vtBadge(a){
+  const r=vtOf(a);if(!r)return null;
+  const b=el('bdi','badge badge-capsule vt-badge vt-'+r.level);b.append(vtShield(r));
+  if(r.level!=='clean')b.append(document.createTextNode(String(r.flagged)));
+  const label=r.level==='clean'?t('vtBadgeClean'):t('vtBadgeLabel',{flagged:r.flagged,total:r.total});
+  b.title=label;b.setAttribute('aria-label',label);return b;
+}
+function vtSection(box,a){
+  const r=vtOf(a);
+  if(!r){if(a.apk&&!a.fd&&!a.iz&&!a.gl&&!a.playOnly)return;box.append(el('h3','',t('vtTitle')),el('p','mt',t('vtNotScanned')));return;}
+  const card=el('section','vt-card vt-'+r.level),head=el('div','vt-head');
+  head.append(vtShield(r),el('strong','',t({clean:'vtClean',low:'vtLow',medium:'vtMedium',high:'vtHigh'}[r.level])));
+  card.append(el('h3','',t('vtTitle')),head);
+  if(r.total)card.append(el('p','',t('vtEngines',{flagged:r.flagged,total:r.total})));
+  if(Number.isFinite(r.at))card.append(el('p','vt-date',t('vtScannedOn',{date:time(r.at)})));
+  if(r.detections.length){
+    const d=el('details','vt-list'),list=el('ul','');d.append(el('summary','',t('vtShowDetails')+' ('+r.detections.length+')'));
+    for(const x of r.detections){const li=el('li','');li.append(el('bdi','',x.engine),el('span','',x.name));list.append(li);}
+    d.append(list);card.append(d);
+  }
+  card.append(link(t('vtOpenReport'),r.url,'btn subtle'),el('p','vt-note',t('vtDisclaimer')));
+  box.append(card);
+}
+function purchaseSection(box,a){
+  if(a.price!=='paid'&&a.price!=='iap')return;
+  const card=el('section','purchase-card'),p=a.play||null;
+  card.append(el('h3','',t('purchaseTitle')),el('p','',t(a.price==='paid'?'purchasePaid':'purchaseIap')));
+  const acts=el('div','actions');
+  if(p&&p.url)acts.append(link(t('openPlay'),p.url,'btn'));
+  if(acts.childElementCount)card.append(acts);
+  card.append(el('p','vt-note',t('purchaseNote')));box.append(card);
+}
 function makeCard(a,builds){const article=el('article','card'),body=el('div','card-body'),foot=el('div','card-bottom'),line=el('p','desc',a.short||a.long||t('noDescription'));
   line.dir='auto';const v=[a.version,size(a.size)].filter(Boolean).join(' · ');const ver=el('span','version',v||'—');ver.title=v;
   const b=el('a','btn',builds.length>1?t('editionsAndDetails'):t('details'));b.href=detailAddress(a);b.setAttribute('aria-label',(builds.length>1?t('editionsDetailsPrefix'):t('detailsPrefix'))+a.n);foot.append(ver,b);
@@ -347,11 +401,14 @@ function setNativeLink(app){
   hint.hidden=new URLSearchParams(location.search).get('open')!=='unavailable';
   bar.hidden=false;
 }
+let shownDetail=null;
 function openDetail(a,builds=[a],fromPicker=false){
+  shownDetail=[a,builds];
   if(!detailPage){location.assign(detailAddress(a));return;}
   const box=by('detailBody'),labels=badges(a);
   if(cardPlatforms(a).includes('github'))labels.prepend(el('span','badge detail-github','GitHub'));
   labels.classList.add('detail-badges');
+  {const vb=vtBadge(a);if(vb)labels.append(vb);}
   box.replaceChildren(identity(a,true),labels);
   if(a.unconfirmed&&!a.statusOnly){box.append(el('p','pending-notice',t('unconfirmedNote')));if(!a.certificate)box.append(el('p','mt',t('unconfirmedUnsigned')));}
   if(a.awaitingStable)box.append(el('p','pending-notice',a.unconfirmed?t('unconfirmedNote'):a.queued?t('queueNote'):a.noApk?t('noApkNote'):a.statusOnly?t('onlyExperimentalUnverified'):t('noStablePublished')));
@@ -424,7 +481,10 @@ function openDetail(a,builds=[a],fromPicker=false){
     if(v){const f=el('div','fact');f.append(el('small','',k),el('bdi','',v));facts.append(f);}
   }
   for(const [k,v] of [[t('minSdk'),a.minSdk],[t('targetSdk'),a.targetSdk]])if(v){const f=el('div','fact');f.append(el('small','',k),el('bdi','','API '+v));facts.append(f);}
+  purchaseSection(box,a);
+  if(a.topics.length){const tg=el('div','tags');for(const v of a.topics)tg.append(el('bdi','tag-chip',v));box.append(el('h3','',t('tagsTitle')),tg);}
   if(facts.childElementCount)box.append(el('h3','',t('detailTechnical')),facts);
+  vtSection(box,a);
   if(a.perms.length){
     const d=el('details','sec'),list=el('div','perm-list');d.append(el('summary','',t('permissions')+' ('+a.perms.length+')'),el('p','',t('permissionsNote')));
     for(const n of a.perms){const sys=n.startsWith('android.permission.');const c=el('bdi','perm'+(sys?'':' perm-custom'),sys?n.slice(19):n);c.title=n;c.dir='ltr';list.append(c);}
@@ -609,6 +669,7 @@ function summaryBadges(a,builds=[a],{grid=true,shortPending=false}={}){
     pill.title=roleText(a);pill.setAttribute('aria-label',pill.title);state.append(pill);
   }else put(roleText(a),a.role);
   const pb=publisherBadge(a);if(pb){pb.classList.add('badge-capsule','badge-trust');state.append(pb);}
+  {const vb=vtBadge(a);if(vb)state.append(vb);}
   if(a.price==='iap'||a.price==='paid')put(t(a.price==='iap'?'priceIap':'pricePaid'),'price-'+a.price);
   if(builds.length>1)put(tn('editionCount',builds.length),'edition-count');
   const available=new Set(builds.flatMap(cardPlatforms));
@@ -984,5 +1045,14 @@ async function loadMarket(startup=fetchMarketCatalog().then(data=>({data}),()=>n
   }finally{finishMarketLoading();}
 }
 loadMarket(marketStartup);
+fetch(SCAN_URL,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
+  .then(r=>r.ok?r.json():Promise.reject(new Error('scan')))
+  .then(raw=>{
+    scanResults=parseScan(raw);
+    if(!scanResults.size)return;
+    const detailOpen=detailPage&&shownDetail&&!detailRoot.hidden;
+    if(catalog&&!detailPage)render();
+    if(detailOpen){const y=window.scrollY;openDetail(shownDetail[0],shownDetail[1]);window.scrollTo(0,y);}
+  }).catch(()=>{});
 
 })();

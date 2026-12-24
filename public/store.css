@@ -811,3 +811,24 @@ html[data-market-loading] :is(.top,.details-top,#heroStatic,.foot,#detail,#openN
 .perm-custom{opacity:.8;border-style:dashed}
 .lrw{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.lrw .lr{flex:1;min-width:0;border-bottom:0}
 .open-app{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:999px;background:var(--brand);color:#04201c;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+
+/* VirusTotal badge, scan card, purchase card, tags */
+.badge.vt-badge{display:inline-flex;align-items:center;gap:3px}
+.vt-shield{width:14px;height:14px;flex:none}
+.badge.vt-clean{color:#0b7a3b;border-color:#8fd3ac;background:#e6f6ec}
+.badge.vt-low{color:#8a5a00;border-color:#f0cf7a;background:#fff4d2}
+.badge.vt-medium{color:#a14700;border-color:#f2b27a;background:#ffe9d6}
+.badge.vt-high{color:#a4161a;border-color:#f0a0a2;background:#fde6e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .badge.vt-clean{color:#7ee2a5;border-color:#2c6b47;background:#12301f}:root:not([data-theme=light]) .badge.vt-low{color:#f5d77a;border-color:#6b5517;background:#33290c}:root:not([data-theme=light]) .badge.vt-medium{color:#ffb77a;border-color:#7a4317;background:#38200c}:root:not([data-theme=light]) .badge.vt-high{color:#ff9a9c;border-color:#7a2022;background:#3a1213}}
+:root[data-theme=dark] .badge.vt-clean{color:#7ee2a5;border-color:#2c6b47;background:#12301f}:root[data-theme=dark] .badge.vt-low{color:#f5d77a;border-color:#6b5517;background:#33290c}:root[data-theme=dark] .badge.vt-medium{color:#ffb77a;border-color:#7a4317;background:#38200c}:root[data-theme=dark] .badge.vt-high{color:#ff9a9c;border-color:#7a2022;background:#3a1213}
+.vt-card,.purchase-card{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface,transparent)}
+.vt-card h3,.purchase-card h3{margin:0 0 8px}
+.vt-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.vt-head .vt-shield{width:22px;height:22px}
+.vt-clean .vt-head{color:#0b7a3b}.vt-low .vt-head{color:#8a5a00}.vt-medium .vt-head{color:#a14700}.vt-high .vt-head{color:#a4161a}
+.vt-date,.vt-note{font-size:12px;color:var(--muted)}
+.vt-list ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.vt-list li{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-bottom:1px solid var(--line);padding:4px 0}
+.vt-list li span{color:var(--muted);overflow-wrap:anywhere;text-align:end}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.tag-chip{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
