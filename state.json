@@ -259530,7 +259530,7 @@
           "name": "Sketchware-DayGreen",
           "shortDescription": "A modified version of Sketchware Pro for Android",
           "longDescription": "A modified version of Sketchware Pro for Android\n\nBased on and always including updates from [Sketchware Pro](https://github.com/Sketchware-Pro/Sketchware-Pro). Please backup all your projects if using this version. We will not be responsible if any unexpected problems occur.\n\nWelcome to Sketchware Pro! Here you'll find the source code of many classes in Sketchware Pro and, most importantly, the place to contribute to Sketchware Pro.\n\nTo build the app, you must use Gradle. It's highly recommended to use Android Studio for the best experience.\n\nIf you'd like to contribute to Sketchware Pro, follow these steps:\n\n2. Make changes in your forked repository.\n\n4. Create a pull request in this repository.\n\n5. Your pull request will be reviewed by the repository members and merged if accepted.\n\nWe welcome contributions of any size, whether they are major features or bug fixes, but please note that all contributions will be thoroughly reviewed.\n\nWhen you make changes to one or more files, you need to commit those changes with a commit message. Here are some guidelines:\n\nThank you for contributing to Sketchware Pro! Your contributions help keep Sketchware Pro alive. Each accepted contribution will be noted down in the \"About Team\" activity. We'll use your GitHub name and profile picture initially, but they can be changed, of course.\n\nThis mod was not created for any harmful purposes, such as harming Sketchware; quite the opposite, actually. It was made to keep Sketchware alive by the community for the community. Please use it at your own discretion.",
-          "changelog": "- Fix Bugs And Crashes\n- 1: fix back button in logic\n- 2: fix restore dialog appears when create new project\n- 3: fix aapt2 process when shrinking resource crash on android 14",
+          "changelog": "- Major Compose UI Migration, Redesign & Improvements\n- 1: Convert main Get Started screen to Jetpack Compose (org.sketchware.daygreen.main) with app icon, subtitle, ABI info, and Restore project picker (.swb)\n- 2: Replace Open Project, Project Options, Create Project, Choose Template, Git Clone, and Icon Creator dialogs with Compose bottom sheets with nav bar scrim\n- 3: Add Choose Template bottom sheet (No AndroidX, Basic, Empty, Bottom Navigation, Navigation Drawer, Native C++) synced with project creation settings\n- 4: Upgrade Icon Creator with Solid/Linear/Radial gradients, adjustable gradient angle/stops, text/glyph/image support, corner radius, rotation, and adaptive icon option\n- 5: Replace skydoves color picker library with custom Compose ColorPickerSheet featuring segmented tabs, checkerboard opacity bar, Hex copy/save, square presets, Colors (colors.xml), and Material 3 Themes tabs\n- 6: Make ColorPickerSheet full-width 2-column and ViewProperty/zoom bar compact in landscape orientation\n- 7: Convert Manifest Manager to Compose with LargeTopAppBar, Settings2027 theme, and proper nav bar padding\n- 8: Convert Local Library Manager and Dependency Downloader dialog to Compose with modern update badges/buttons, network check, progress list, Settings2027 theme, and edge-to-edge scrolling\n- 9: Lock LibraryDownloaderDialog against dragging, back press, and accidental dismissal while downloading/dexing\n- 10: Convert Code Shrinking Manager (ProGuard/R8) to Compose with minimal strokes, high-contrast master switch card, Settings2027 theme, and edge-to-edge scrolling\n- 11: Restyle Agent chat XML UI to match Antigravity mobile style and add photo/file attachment previews inside user chat bubbles\n- 12: Sync ViewEditor preview canvas orientation with activity settings and add quick Portrait/Landscape toggle plus collapsible DesignActivity bottom bar\n- 13: Move Appearance theme picker to Compose bottom sheet (renamed to Theme) and default first 5 design tabs excluding Agent\n- 14: Add GitHub Contributors card sorted by commit count with Owner tag in About screen\n- 15: Update listimport package to org.sketchware.daygreen.listimport with dynamic local library JAR import scanning\n- 16: Remove internal Sketchware Firebase (Crashlytics, Analytics, Messaging) dependencies and unused Google Sign-In drawable mappings to reduce APK size\n- 17: Fix Run split-button arrow icon visibility in light mode, DRFeatureManager.isAllowR8 property access, Gson TypeToken imports, and ColorPickerDialog Kotlin compatibility",
           "icon": "https://raw.githubusercontent.com/fora2323/Sketchware-DayGreen/4648bdc0381cdd2bf0af325218d1cb2e8e4e475a/app/src/main/assets/lottie/icons8-edit.png",
           "banner": "https://raw.githubusercontent.com/fora2323/Sketchware-DayGreen/4648bdc0381cdd2bf0af325218d1cb2e8e4e475a/app/src/main/res/drawable-xhdpi/admob_banner.png",
           "declaredRequiresShizuku": null,
@@ -259573,29 +259573,23 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v8.0.13-daygreen-release",
-          "version": "8.0.13-daygreen-release",
-          "versionName": "v8.0.13-daygreen-release-android26",
-          "versionCode": "214",
-          "releaseUrl": "https://github.com/fora2323/Sketchware-DayGreen/releases/tag/v8.0.13-daygreen-release",
-          "publishedAt": "2026-12-07T12:30:43Z",
+          "releaseTag": "v8.0.14-daygreen-release",
+          "version": "8.0.14-daygreen-release",
+          "versionName": "v8.0.14-daygreen-release-android26",
+          "versionCode": "215",
+          "releaseUrl": "https://github.com/fora2323/Sketchware-DayGreen/releases/tag/v8.0.14-daygreen-release",
+          "publishedAt": "2026-12-24T08:16:38Z",
           "apk": {
             "name": "app-release-android26.apk",
-            "id": 845473174,
-            "download": "https://github.com/fora2323/Sketchware-DayGreen/releases/download/v8.0.13-daygreen-release/app-release-android26.apk",
-            "size": 133045575,
-            "sha256": "be895752e9f371c0a2ea0e12b498665a5ee2530f139720b3e089e0bcf35104be",
+            "id": 933237905,
+            "download": "https://github.com/fora2323/Sketchware-DayGreen/releases/download/v8.0.14-daygreen-release/app-release-android26.apk",
+            "size": 131964459,
+            "sha256": "d1883da4ecb10f71f5c77bc2c65155ffdad5176948fa772287eadcaccee87d44",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc"
             ],
             "manifestPermissions": [
-              {
-                "name": "android.permission.ACCESS_ADSERVICES_AD_ID"
-              },
-              {
-                "name": "android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
-              },
               {
                 "name": "android.permission.ACCESS_NETWORK_STATE"
               },
@@ -259627,15 +259621,6 @@
                 "name": "android.permission.WRITE_EXTERNAL_STORAGE"
               },
               {
-                "name": "com.google.android.c2dm.permission.RECEIVE"
-              },
-              {
-                "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
-              },
-              {
-                "name": "com.google.android.gms.permission.AD_ID"
-              },
-              {
                 "name": "moe.shizuku.manager.permission.API_V23"
               },
               {
@@ -259644,28 +259629,22 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 28,
-            "downloadCount": 32
+            "downloadCount": 1
           },
           "variants": [
             {
               "name": "app-release-android33.apk",
-              "id": 845473175,
-              "download": "https://github.com/fora2323/Sketchware-DayGreen/releases/download/v8.0.13-daygreen-release/app-release-android33.apk",
-              "size": 134479278,
-              "sha256": "02a8b66c9b8e443d9ceacc13d8abf19533360a3aa909c32c0fc5fb724bbeff81",
-              "versionCode": "214",
-              "versionName": "v8.0.13-daygreen-release-android33",
+              "id": 933237906,
+              "download": "https://github.com/fora2323/Sketchware-DayGreen/releases/download/v8.0.14-daygreen-release/app-release-android33.apk",
+              "size": 133185166,
+              "sha256": "6b121ecfd6c7e4d67a6038dd125e3d60854dd37e7bb87b813537dbf7c4b8366d",
+              "versionCode": "215",
+              "versionName": "v8.0.14-daygreen-release-android33",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc"
               ],
               "manifestPermissions": [
-                {
-                  "name": "android.permission.ACCESS_ADSERVICES_AD_ID"
-                },
-                {
-                  "name": "android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
-                },
                 {
                   "name": "android.permission.ACCESS_NETWORK_STATE"
                 },
@@ -259697,15 +259676,6 @@
                   "name": "android.permission.WRITE_EXTERNAL_STORAGE"
                 },
                 {
-                  "name": "com.google.android.c2dm.permission.RECEIVE"
-                },
-                {
-                  "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
-                },
-                {
-                  "name": "com.google.android.gms.permission.AD_ID"
-                },
-                {
                   "name": "moe.shizuku.manager.permission.API_V23"
                 },
                 {
@@ -259714,7 +259684,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 28,
-              "downloadCount": 30
+              "downloadCount": 1
             }
           ],
           "publisherMetadataMatched": false
@@ -603965,6 +603935,96 @@
       "results": {
         "updated": 2,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2530,
+      "totalApps": 896,
+      "sourceTypes": {
+        "open_source": 344,
+        "source_available": 508,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 725,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 858,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 667,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T09:01:24.754310+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_budget": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
