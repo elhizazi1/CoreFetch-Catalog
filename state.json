@@ -408963,7 +408963,7 @@
           "name": "留白",
           "shortDescription": "横屏看 4:3 视频时，把屏幕左右两侧的黑边盖成白色；也可在竖屏播放 16:9 视频时，把屏幕上下的黑边盖成白色（悬浮窗遮罩，不修改视频本身）。",
           "longDescription": "横屏看 4:3 视频时，把屏幕左右两侧的黑边盖成白色；也可在竖屏播放 16:9 视频时，把屏幕上下的黑边盖成白色（悬浮窗遮罩，不修改视频本身）。\n\n1. 打开 App，打开右上角的总开关，按提示授予“显示在其他应用上层”权限。\n\n2. 回到视频 App 横屏播放；遮罩宽度 = (屏幕宽 − 屏幕高×比例) / 2。\n\n3. 不贴合时用“宽度微调”：滑条、加减按钮，或点中间的大数字直接输入。\n\n4. 底部大按钮切换横屏 / 竖屏：开启竖屏遮罩后，竖屏播放时盖住视频上方和下方（视频按 16:9、撑满屏幕宽度），“视频位置”可选“16:9 居中”、“视频靠上”（直播间那种视频在上、聊天在下的布局）或“状态栏下”（B 站、抖音那种视频顶边紧贴状态栏下沿的布局，按手机的状态栏高度换算）。竖屏时没有滑条，直接在演示小屏上上下滑动就能移动视频，点上半部分上移 1dp、点下半部分下移 1dp（按住连续调；被点的那一半会高亮）。竖屏的微调是“移动视频位置”：在所选预设的基础上，往上滑视频就往上移（最多到贴顶，往下最多到贴底，整个屏幕高度都能到），不会改变遮罩的总厚度；换预设时微调回到 0。横屏的微调仍是调遮罩宽度。横屏、竖屏的微调分开保存；关闭则竖屏不盖，横屏仍盖左右两侧。右上角是总开关。“显示时机”默认是“仅播放时”，和“遮盖强度”、“软件更新”一起收在“更多设置”二级菜单里。\n\n5. “生效范围”选“白名单”时，只在你勾选的视频软件里自动显示，需要开启无障碍（点提示条会直接跳到留白的无障碍页）；选“全局”则开启后到处显示。\n\n6. “显示时机”选“仅播放时”：白名单软件里只在它真的在播放时显示，一暂停就立刻收起。识别方式按可用程度自动选最准的一种：",
-          "changelog": "界面精修：全部改用系统真阴影，符号改画图标，去掉演示屏模糊竖纹\n\n- 勾选圈、开关圆钮改用系统真阴影（滑块已在上一个提交改好）\n- −、+、↺、＋ 不再用字体符号，改为自绘图标\n- 演示屏白边与视频之间改为一根淡细线，不再用渐变阴影条\n- 演示屏与微调行间距加到 10dp，竖屏手机高度同步，横竖屏卡片仍等高\n- 提示三角带圆角\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_016hzinFSjJmwArnK3AYncS9",
+          "changelog": "小窗恢复全屏后遮罩不显示：按窗口是否占满屏幕判断\n\n- Shizuku 就绪时读 dumpsys activity activities，取栈顶 Activity 所在任务的窗口模式\n- 无障碍新增窗口列表（active 窗口的包名与是否占满屏幕）作为兜底\n- 前台软件在小窗 / 分屏（未占满屏幕）时不显示遮罩，恢复全屏时重新判断\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_016hzinFSjJmwArnK3AYncS9",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -409001,18 +409001,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRhoEAABXRUJQVlA4IA4EAADwGgCdASqAAIAAPj0ciUOiIYwEolAQAeJYgaExS2lJ+u65P138XPyO5D7vr0TqFuwrHv6nfEp/QDrJ+Yj9oOpF6AH+56gr+n+oB5cHstftp+4HtAWB4gB9lYgVpGCA5LvN89EewJ+s/VL9C/9ckRnNltjkY+mCUZHCUtKlosNJoqLRrSo3LrOmEEfmCZ46Yvsv8W+oXSqxZ+RW399osRircfSYmEct6A8wdOmtT9zSFTPAQcSb5RFiVC/e+vGc4QIahbvT6jzBoP9c34anXbMx9DnTEL5XGGjJaLQO2yyzwAD+3MB1+TAfJgPkwHkwH6YiP7Y5Awmfrtzjfbsys5f7EbZ0//jRENsYcSxdkPdsnMzrhIiHq0urvvTO6i0IGLuYWAPSCqyD4//pcD/3z8iMvTS3bmzGtYYx1Kv1QUKZ/p4GddzS8iJhTs2k0CoPrW5H6/je6NtN/0YzRg4oN3DWbYRwPW+CLWgPR1+0LH93uf09+Ll779J655hJCQDVrnTqBm5jVn/oyhqHkbVFrHp8xDEE+O0YXQ0WCFSBm4vr1I34irVfmLMIpqy6KVrmXhN4QanqTM1TupmPRGtBewq7nibrv11vwffaDfV/fBNli0ZB2clcHym16Dg8K73Vdg3DaTOURJwr8D+UCIFfwNoeeSE7wK9+jEA/gMA3Gwq6EW9sOPVJcIf8R9FBSoWgHrGbWjyxj4DgYLoLk8+RRwbssnxx+E8ySgYRfls2VrWsKmJ0o8m1EtbTxdUjkAQpmNmXpRuTp5P5+lgodtstl6y5otrUxIHQZ8gaN203+jmft3veRU7qv5cqQDJzcDZkwDHSbUHDb/JyYk9/BhImhLHbcnKThKEgdDE4w0JaTIEqDXBCZumPDmgLo06dHZWd/OFitm2OTn/xDApjzjK+pR+rdHRHHeSJCBjhRXgvNbYIaWhKXEPb1n7HsXH7fRZMBHXDZJAf0aBGv7Ag+6dRFUqm5zcwEq5z1cStoaswRw9FlXAsNhiEHlAPJ/oXtxDqIH1sDHVcI3ow5hUAEVk7NJPekd7aK0S77Peq4VMon9Qpg8F+XsUHIFbWQyKlOEagSqvcRR8/wB/iyDaG3GK0FWQ8ZO2Bg8t6s022co4Sd1xa9jBV0OYKY7WQNgaRVWQV4X+7UG+S73tcMT+hoBvwTJAVFEuJEGKz8fewoRWZzmIq7R1LiE+Tkifn9z4hoqGbAtmuyN6xjpindLgC5prf/k7TW+Mh/HMLF5yIHnmb/2gpt8T3mbyXWPXVmvVpHNkew+qDBaocKPJDkVcypvpOuRnGFucyIz+PEq/WlG4PxY+F1yeqZ9XJ5vY5+6C+kbNVbEF9n3eXJ4RxILXIDAw4sghW2Z96Rvge6PlnwIAAAAA=",
-          "releaseTag": "v1.0.118",
-          "version": "1.0.118",
-          "versionName": "1.0.118",
-          "versionCode": "118",
-          "releaseUrl": "https://github.com/nlhaiuy/Liubai/releases/tag/v1.0.118",
-          "publishedAt": "2026-12-02T23:48:09Z",
+          "releaseTag": "v1.0.121",
+          "version": "1.0.121",
+          "versionName": "1.0.121",
+          "versionCode": "121",
+          "releaseUrl": "https://github.com/nlhaiuy/Liubai/releases/tag/v1.0.121",
+          "publishedAt": "2026-12-24T12:56:21Z",
           "apk": {
             "name": "Liubai.apk",
-            "id": 824645391,
-            "download": "https://github.com/nlhaiuy/Liubai/releases/download/v1.0.118/Liubai.apk",
-            "size": 1151212,
-            "sha256": "e06f3c076385540472d8ff1e98ecb32046ddb462f13019c6170d8d420809676b",
+            "id": 934525338,
+            "download": "https://github.com/nlhaiuy/Liubai/releases/download/v1.0.121/Liubai.apk",
+            "size": 1151272,
+            "sha256": "f20d871445a340759cdd21c2f973ab047a2d5d7173fbf33f029aed45254d3770",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ac05647406aedb315f7ce425d3bd64c7e1a1da61a8e397d5d869b450b0b45e83"
@@ -409057,7 +409057,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 6
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -547625,7 +547625,7 @@
           "name": "EdgeSwitch",
           "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
           "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-          "changelog": "Optional root Google app cache maintenance after Auto Freeze. Off by default; guards live Play Store/Wallet/Play Services and configured exceptions; only uses a verified cache-only command. No integrity modifications or background polling. Android 16 emulator and disposable fixture tests passed; physical rooted phones not tested.",
+          "changelog": "Simple mode now brings running green-dot apps to the top on a count tap, restores normal order on a second tap, supports real dragging of every side and corner, saves its own geometry, and adapts shortcuts between stacked and spaced two-column layouts. Shared scroll stability fixes prevent mid-fling card refreshes in all three modes. Android 16 emulator tests passed; physical phones not tested.",
           "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -547671,18 +547671,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
-          "releaseTag": "v1.0.67",
-          "version": "1.0.67",
-          "versionName": "1.0.67",
-          "versionCode": "181",
-          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.67",
-          "publishedAt": "2026-12-24T10:15:49Z",
+          "releaseTag": "v1.0.68",
+          "version": "1.0.68",
+          "versionName": "1.0.68",
+          "versionCode": "182",
+          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.68",
+          "publishedAt": "2026-12-24T12:52:40Z",
           "apk": {
-            "name": "EdgeSwitch-1.0.67.apk",
-            "id": 933785252,
-            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.67/EdgeSwitch-1.0.67.apk",
-            "size": 2271378,
-            "sha256": "01125c58c46df69cfe761945d9d68c87cb0a92f7d81a0cdb28e9ddcc62a931de",
+            "name": "EdgeSwitch-1.0.68.apk",
+            "id": 934507124,
+            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.68/EdgeSwitch-1.0.68.apk",
+            "size": 2279570,
+            "sha256": "41b5a86aedcdc32a5c6f87bec44f7b9183acbd8f0b9295ff98c4287278b20727",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
@@ -547764,7 +547764,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 3
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -575428,8 +575428,8 @@
         {
           "name": "ShizukuBridge",
           "shortDescription": "Minecraft Java 版（含 PojavLauncher / FCL 等移动端启动器）运行在独立的 JVM 中，无法直接访问 Android 系统能力。现在由 **`ShizukuBridgeLib`** 在 Minecraft 进程中启动本地 HTTPS 服务（默认 `127.0.0.1:47110`），**`ShizukuBridge`** 则作",
-          "longDescription": "Minecraft Java 版（含 PojavLauncher / FCL 等移动端启动器）运行在独立的 JVM 中，无法直接访问 Android 系统能力。现在由 **`ShizukuBridgeLib`** 在 Minecraft 进程中启动本地 HTTPS 服务（默认 `127.0.0.1:47110`），**`ShizukuBridge`** 则作为 Android 侧 HTTPS 客户端连接该服务并携带共享 Token 进行鉴权。\n\nShizukuBridge Android 应用（HTTPS 客户端，不监听端口）\n\n│  POST https://127.0.0.1:47110/api/...\n\n│  TLS + 固定证书校验（assets/shizukubridge_cert.der）\n\nShizukuBridgeLib（Minecraft 进程内本地 HTTPS 服务端）\n\n│  先读取请求体 → Token 鉴权 → 路由 → 统一 JSON 响应\n\n├──▶ /api/hello           服务与平台状态\n\n├──▶ /api/playSystemSound 系统提示音\n\n└──▶ /api/shutdown        停止本地 HTTPS 服务\n\n1. 安装并打开 **ShizukuBridge**，应用自动生成/迁移 Token 并加密保存，同时自动启动客户端前台服务；应用界面「复制 Token」。\n\n2. 将 Token 配置到 Minecraft 实例的 `ShizukuBridgeLib` 配置中并启动游戏，由 `ShizukuBridgeLib` 在 `127.0.0.1:47110` 启动 HTTPS 服务。\n\n3. 打开 ShizukuBridge 后客户端服务自动进入前台并立即调用 `/api/hello`，之后每 10 秒检查一次连接状态；开机和应用更新后也会自动启动。",
-          "changelog": "添加应用类应用介绍",
+          "longDescription": "Minecraft Java 版（含 PojavLauncher / FCL 等移动端启动器）运行在独立的 JVM 中，无法直接访问 Android 系统能力。现在由 **`ShizukuBridgeLib`** 在 Minecraft 进程中启动本地 HTTPS 服务（默认 `127.0.0.1:47110`），**`ShizukuBridge`** 则作为 Android 侧 HTTPS 客户端连接该服务并携带共享 Token 进行鉴权。\n\nShizukuBridge Android 应用（HTTPS 客户端，不监听端口）\n\n│  POST https://127.0.0.1:47110/api/...\n\n│  TLS + 固定证书校验（assets/shizukubridge_cert.der）\n\nShizukuBridgeLib（Minecraft 进程内本地 HTTPS 服务端）\n\n│  先读取请求体 → Token 鉴权 → 路由 → 统一 JSON 响应\n\n├──▶ /api/hello           服务与平台状态（含命令队列数量）\n\n├──▶ /api/playSystemSound 提示音命令入队（由 Android 客户端执行）\n\n├──▶ /api/vibrate         震动命令入队（由 Android 客户端执行）\n\n├──▶ /api/commands/poll   拉取服务端下发的设备命令\n\n├──▶ /api/commands/result 回传设备命令执行结果\n\n└──▶ /api/shutdown        停止本地 HTTPS 服务",
+          "changelog": "修复了一些已知问题:ShizukuBridgeLib测试指令震动音效没效果，建议使用ShizukuBridgeLib版本1.2.1",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -575467,18 +575467,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRhgEAABXRUJQVlA4IAwEAACQHQCdASqwALAAPj0ejkSiIaGUOoQMIAPEsbdwufh6iv/vH45bNH1z8R/yK5CPtbzyZ1+lb8H0mPMA/Rj/LdSLzAecB/AP1V7AD+gf6rrAPQA/gH+A9Kr9qPgm/cn9gPZE6gCYv0S/TB+M3OrKYuAfw21BTJv1p8034/vbRbOzRPLtlmieXbLNE8uzVL/mTVkW9e1I0VXo+iPeahw5J4phPaV5iNLmzoPlrHUydOPqyj7htwEb7DWe/i7YrrQIDeIQcgiK2j8ydB8y0NY9Mzd9XRHTjoDsZ8wK0VTXxH26ZozgLTDdgG2r6XbLNE8u2WaJ5dsSAAD+/nxK2sxnOZ1Tch+FoCUUAAABSHJcKTn37Px+QgANcHIN1+U+jnM0ozRtgDgTkSYyfWmYWvpTuOzuic96IAC6m+L81kiyFTjb8DMii6IlH3QGgB6ncYuezvasQr5GkFM493bl3b000u3sLoR83JQDpMApAeN5RytwHNRQhm6GhtDI+DCguDBf/hTJZ/gKGG1PbwrRJ6vknjg2HcmifCTcAPfQJ/Y4QBz3VDsyvKv16BbWcLcEKbIH7TnvQj4Oks2LenTVUPeOIJXbO5cDPVDUxfVv290u+mqEkzXJzAjff/hN0V71KLK/WBE3q/avby2yeKvX/6+74V5/FAgwOVaG1jygmKIzXbJ92lO2+90Ox/ufgWZLqy3+tyiu4+enctOBNjzG60ra4DjhSCSjsNEuOwquQUEMbpHhp0vfoIlgL4zaUwaYnm4kTup0iCKEAi4KjsCZr2vZm+kr1TbgKyGGnuD9UhSx5cKg+e7Wf/Q//BVlpO7rk+PTqP9z/9oz/GnKTsi7folQy8m5+coTLfYFuGIV5FdL7qctG7T4ZSvhn4790SUhjoODC8zp118AQXzH5bx+/ElA/mUKUgqdVrPkF7ykjSSSXEISBignqw9r3sK6qhx7Jn2J76IvoiZvfrMJncxvoFcoUQaiwsmFD7X1f1FNcUNWUXh7DS7KQVFu5wxeMg4W9gdL0kMii7cpF6ND0Yq/Mco/0LJjtZa+dkciWhsNjac6Zi5AJ9Ax5lIGsY/PpZPqcATdr7FEcE4wh9vTMn79dZCtoVrk8rgNmaLJA2ggFf0pmHSSd+8dJ7uuVgl2vcAOp0chZub9RFEprb97QFFaI2m/n93VrTk+Lm/7xkjZVt1+JtiNj07/CKfsJsQOWn1lVepJNk2uMw34WolfMdsX+rZfRbMkXFv/LD4UkwLr3coHdwp1YVSIq9NFwL3Rvn0egdOxQEeyPm+zsWJPw82rVClxeIB+HuAsgvhfPd65y60jCDvspFh/y/wQZT+X3NV75BJ/nWUeC3Evvj9vfjcNzL3jPvKy+MXbhHff4AAAAAAA",
-          "releaseTag": "V1.2.1",
-          "version": "1.2.1",
-          "versionName": "1.2.1",
-          "versionCode": "5",
-          "releaseUrl": "https://github.com/redz-hong/ShizukuBridge/releases/tag/V1.2.1",
-          "publishedAt": "2026-12-23T15:20:42Z",
+          "releaseTag": "V1.2.2",
+          "version": "1.2.2",
+          "versionName": "1.2.2",
+          "versionCode": "6",
+          "releaseUrl": "https://github.com/redz-hong/ShizukuBridge/releases/tag/V1.2.2",
+          "publishedAt": "2026-12-24T12:50:38Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 928768295,
-            "download": "https://github.com/redz-hong/ShizukuBridge/releases/download/V1.2.1/app-release.apk",
-            "size": 76604,
-            "sha256": "1f2c15659bcae17896088be611debca285a0ef6c1e2df9d45b4c9205d3b13528",
+            "id": 934495980,
+            "download": "https://github.com/redz-hong/ShizukuBridge/releases/download/V1.2.2/app-release.apk",
+            "size": 84220,
+            "sha256": "2abde328161884561773aaab3e88cdea8929d21832234cbefb8bb1ae980df358",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "69bd0c18bc200000cba8aac3c50e0a339cf1259393f2219dbd5bf58a5ca2f67e"
@@ -575511,7 +575511,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 1
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -606454,6 +606454,95 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2532,
+      "totalApps": 898,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 509,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 727,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 669,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T13:46:32.392664+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
