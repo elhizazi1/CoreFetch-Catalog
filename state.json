@@ -419199,7 +419199,7 @@
           "name": "PJM",
           "shortDescription": "PJM 是一个 Android 本地文件资源柜应用。它把图片、视频、音频、压缩包等文件收进应用的私有目录统一管理，支持分类浏览、批量操作、内容去重，并能以自定义的 `.pjm` 容器格式打包文件用于对外分享。",
           "longDescription": "PJM 是一个 Android 本地文件资源柜应用。它把图片、视频、音频、压缩包等文件收进应用的私有目录统一管理，支持分类浏览、批量操作、内容去重，并能以自定义的 `.pjm` 容器格式打包文件用于对外分享。\n\n`.pjm` 的字节变换采用**固定密钥的异或（XOR）**，密钥硬编码在应用源码里。它的设计目标是：\n\n读端**同时兼容全部历史版本**（按容器自带的版本字节/魔数自动判别），历史容器不会失效。\n\nOffice 类文档按「只取文字、不复制版式」处理——手机窄屏上的分栏与页面尺寸只会又挤又乱。\n\n1. **指明 SDK 位置**。在项目根目录建一个 `local.properties`（已被 `.gitignore` 排除，不会误提交）：\n\n或者设环境变量 `ANDROID_HOME`。两者都没有时的报错是 `SDK location not found`。\n\n2. **手动装 NDK 与 CMake**（AGP 不会自动下载，缺了会在配置阶段失败）：\n\nsdkmanager \"platforms;android-37.1\" \"build-tools;36.1.0\" \"ndk;28.2.13676358\" \"cmake;3.22.1\"\n\n注意平台包名带次版本号，且**必须装 37.1 而不是 37.0**：Compose 1.13.x 的 AAR 元数据写着\n\n`minCompileSdk=37` + `minCompileMinorSdk=1`，装 37.0 会在 `checkDebugAarMetadata` 阶段失败\n\n（报错形如 *requires ... version 37.1 or later*），而不是编译时报错。这与\n\n`app/build.gradle.kts` 里的 `compileSdk = 37` + `compileSdkMinor = 1` 是同一件事的两种写法",
-          "changelog": "## PJM 2.2.14\n\n全方位优化版本：压缩包导入更快更稳，扫描与 AI 链路同步提速。\n\n### 导入与压缩包\n- 去掉逐文件 fsync；批量导入的警告日志改为后台批量落盘\n- 第三方分享的压缩包先复制到私有目录再解压，避免 provider 死亡连带杀进程\n- 记住的密码探针只读开头少量数据，不再为每个错误密码完整解第一个文件\n- 分卷拼接失败如实报错，不再按普通文件入库假装成功\n- 进程被杀后短时间内重新分享同一文件，不再被 PENDING 账本静默跳过\n\n### 维护与 AI\n- 重建索引/清理重复/补指纹等重活在导入期间让位，不再抢 IO\n- AI 流式回答读超时放宽到 10 分钟，超长推理不再被掐断\n- 中断回答时的附件查询改批量，消除 N+1\n\n### 校验\n- APK SHA-256: 978B509FB961AFAAEEFBF9ACFCE853ED57EB55CB6BB8AE5418E2BA7E9D27572A\n- 正式签名，ABI: arm64-v8a / armeabi-v7a\n- gate4 全绿（11 项 marker 全 0），模拟器 release 包冒烟通过\n\n附件：PJM 安卓端 APK + 电脑端工具 PJM-Link.zip",
+          "changelog": "## PJM 2.3.0\n\n本版汇总自 2.2.14 以来的全部改动：全量加密备份与恢复、原生插件独立进程隔离、联网搜索多服务商与自定义接口、应用内语言切换、10 段均衡器重做、AI 提示缓存优化与上下文预算，以及导入、压缩包和数据安全的集中修复。\n\n### 数据备份与恢复\n- 新增设置页「全量数据备份与恢复」：聊天记录、文件索引、记忆（热记忆与冷库）、会话摘要、人格、模型服务配置、知识库正文与应用设置打包导出；API Key 与密钥库凭据默认不导出（可选勾选导出加密后的 API Key）\n- 备份包支持 AES-256-GCM 口令加密（口令至少 6 位）；恢复前先解密并完整校验（路径穿越白名单、逐条 SHA-256、数据库完整性与 schema 升级检查），确认后才替换现有数据，中途出错自动回滚，成功后自动重启加载\n\n### 原生插件与安全\n- 原生 DEX 插件隔离到独立的 `:plugin` 进程运行，插件死循环、崩溃或内存暴涨不再拖垮主界面；超时熔断时终止插件进程，并在下次调用自动重连新进程\n- 插件单次调用有超时上限（查询 45 秒、对话 180 秒）与连续超时熔断，取消对话尽力中断插件调用\n- 原生插件支持积分余额查询与展示；兼容旧键名读取凭据避免升级后丢失登录态；同名升级包立即生效\n- 分享菜单新增「导出带密码加密包」，把选中的文件打成标准 AES-256 加密 ZIP，口令至少 6 位、不保存\n\n### 联网搜索与语言\n- 联网搜索新增 Tavily、Brave Search、博查 AI 搜索、Firecrawl、Exa、Serper、SearXNG，并支持自定义 JSON 搜索接口（GET/POST 模板与字段路径配置）\n- 切换搜索服务商自动清空原 Key 与地址，避免串 Key\n- 支持应用内切换语言（跟随系统 / 简体中文 / English），AI、插件、审批、均衡器等提示同步按当前语言解析\n\n### AI 对话与性能\n- 动态提示块移到本轮提问末尾，system 与已有历史保持字节级稳定，提升服务商缓存命中率、降低多轮成本\n- 新增「上下文预算」三档（省流 16K / 标准 32K / 跟随模型窗口）与缓存命中率展示\n- 随包 Baseline Profile 改为实测生成（1.8 万余条热点），文件库与聊天列表减少无关项重画\n- 记忆冷库改为刷盘后原子替换，断电或异常退出不丢旧冷库\n\n### 声音与均衡器\n- 重做为 10 段自研音效链（31 Hz–16 kHz、±12 dB），带实时频响曲线、自定义预设与 A/B 旁路\n- 新增低音调谐、限幅器、声道平衡等高级音效，独立于均衡开关生效；可选仅 PJM 内或所有应用生效\n- 支持音效设置包导入导出，也可在聊天里让 AI 帮忙调音\n\n### 导入、压缩包与数据安全\n- 压缩包解压、浏览、密码探针与分卷统一按文件头魔数优先识别格式；修复分享 7z/RAR 临时文件名无扩展名导致「显示成功却零入库」\n- 导入有失败条目时如实显示失败汇总；B 站合并视频不再连带误删同目录未勾选视频\n- 缩略图生成顺带派生图片感知指纹，图片查重不再反复解码大图\n- AI 历史回喂不再混入 `<think>` 思考草稿；特权文件通道统一真实路径复检\n\n### 校验\n- APK SHA-256: 036AF93F0330BEF1F74D3BCEA76084556177886322C3DBAE05B52D145FCAD28D\n- 正式签名（v2），ABI: arm64-v8a / armeabi-v7a\n- 完整门禁 gate4 12 项 marker 全 0：Debug/Release 各 286 套件 1819 条单测 0 失败，覆盖率棘轮全过\n- 设备门禁 gate-device 通过（82 项设备测试，1 项按设计跳过），模拟器从 2.2.14 保留数据覆盖升级并冷启动冒烟通过\n\n附件：PJM 安卓端 APK + 电脑端工具 PJM-Link.zip",
           "icon": "https://raw.githubusercontent.com/dhhxfggg2023/PJM/177197feefa93490f5dd7a7c0715280988fd22c8/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -419233,18 +419233,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.2.14",
-          "version": "2.2.14",
-          "versionName": "2.2.14",
-          "versionCode": "75",
-          "releaseUrl": "https://github.com/dhhxfggg2023/PJM/releases/tag/v2.2.14",
-          "publishedAt": "2026-12-19T14:07:08Z",
+          "releaseTag": "v2.3.0",
+          "version": "2.3.0",
+          "versionName": "2.3.0",
+          "versionCode": "76",
+          "releaseUrl": "https://github.com/dhhxfggg2023/PJM/releases/tag/v2.3.0",
+          "publishedAt": "2026-12-24T02:00:04Z",
           "apk": {
-            "name": "PJM-2.2.14.apk",
-            "id": 906229611,
-            "download": "https://github.com/dhhxfggg2023/PJM/releases/download/v2.2.14/PJM-2.2.14.apk",
-            "size": 7619475,
-            "sha256": "978b509fb961afaaeefbf9acfce853ed57eb55cb6bb8ae5418e2ba7e9d27572a",
+            "name": "PJM-2.3.0.apk",
+            "id": 931724181,
+            "download": "https://github.com/dhhxfggg2023/PJM/releases/download/v2.3.0/PJM-2.3.0.apk",
+            "size": 8148641,
+            "sha256": "036af93f0330bef1f74d3bcea76084556177886322c3dbae05b52d145fcad28d",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f1e9ce5d429ba20404b165d8cc68bbe965c693548fea4e6a9ed0a81f6291c3cf"
@@ -419315,7 +419315,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 35,
-            "downloadCount": 8
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -580975,7 +580975,7 @@
           "name": "Glaciar",
           "shortDescription": "Limpiador y optimizador para Android pensado para el **Xiaomi 17 Ultra** (HyperOS, Android 17). Sin anuncios, sin",
           "longDescription": "Limpiador y optimizador para Android pensado para el **Xiaomi 17 Ultra** (HyperOS, Android 17). Sin anuncios, sin\n\ncuentas, sin telemetría y sin cifras inventadas: cada número que enseña lo ha medido antes y después.\n\nEl fondo es hielo líquido y su color sigue la temperatura real de la batería: azul si está fresco, turquesa si es\n\nnormal y resplandor alpino si se calienta.\n\nverse, y se reactivan cuando quieras.\n\n1. Descarga la APK de la [última versión](https://github.com/Julenn06/Glaciar/releases/latest) e instálala.\n\n2. Instala e inicia [Shizuku](https://shizuku.rikka.app/), que presta permisos de ADB sin root.\n\n3. Abre Glaciar y sigue las tarjetas de permisos.\n\nRequiere Android 13 o posterior. Las funciones propias de HyperOS solo aparecen si el móvil las tiene.\n\n./gradlew :core:domain:test :app:lintDebug :app:assembleDebug\n\nHace falta JDK 21 y el SDK de Android 37. Más detalles en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) y\n\nGoogle Sans Flex (SIL OFL 1.1, texto en `licencias/`), Shizuku API (MIT), Backdrop y Shapes de Kyant, OkHttp,",
-          "changelog": "- **Comprimir vídeos (nuevo):** el mismo vídeo ocupando mucho menos, en formato HEVC y conservando fecha, lugar y sonido. Puedes dejar la resolución igual o bajarla a Full HD o HD.\n- **Tus originales están a salvo:** Glaciar compara cada copia con su original y la descarta si algo no cuadra. Quitar los originales lo decides tú después de verlas, y van a la papelera.\n- Funciona con la pantalla apagada y se detiene solo si el móvil se calienta, queda poca batería o falta espacio.\n- **Repaso de fotos (nuevo):** elige un mes y desliza: a la derecha se queda, a la izquierda sobra. Puedes deshacer, dejarlo a medias y seguir otro día. Nada va a la papelera hasta que lo confirmes.\n- **Descargas antiguas:** Limpiar → Archivos enseña lo que lleva más de 6 meses suelto en Descargas, sin marcar nada por ti.\n- **Papelera más clara:** los archivos aparecen con su nombre de verdad y el día en que Android los borrará.\n\n**Probado en** un emulador con Android 17.\n\nHuella SHA-256 del certificado de firma: `83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773`",
+          "changelog": "- **Cortar internet (nuevo):** deja sin wifi ni datos a las apps que elijas, sin VPN. Android lo olvida al reiniciar: Glaciar te avisa y lo repone cuando Shizuku vuelve a estar en marcha.\n- **Notificaciones (nuevo):** cuántas te manda cada app y cuáles silenciar, de una en una o varias a la vez.\n- **Cargadores (nuevo):** mide durante un minuto los vatios que entran de verdad en la batería y compara tus cargadores y cables.\n- **Velocidad de apertura (nuevo):** mide lo que tarda en abrirse una app, la optimiza y te dice si ha servido de algo.\n- **Ficha de cada app:** dos interruptores más, Internet y Notificaciones.\n- **Historial:** anota también cuando devuelves internet o avisos. Borrarlo conserva tus medidas de cargadores.\n- **Compatibilidad:** el informe comprueba también el cortafuegos y el registro de notificaciones.\n\n**Probado en** un emulador con Android 17; falta probarlo en el Xiaomi 17 Ultra.\n\nHuella SHA-256 del certificado de firma: `83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -581007,18 +581007,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.7.0",
-          "version": "0.7.0",
-          "versionName": "0.7.0",
-          "versionCode": "8",
-          "releaseUrl": "https://github.com/Julenn06/Glaciar/releases/tag/v0.7.0",
-          "publishedAt": "2026-12-23T21:50:26Z",
+          "releaseTag": "v0.8.0",
+          "version": "0.8.0",
+          "versionName": "0.8.0",
+          "versionCode": "9",
+          "releaseUrl": "https://github.com/Julenn06/Glaciar/releases/tag/v0.8.0",
+          "publishedAt": "2026-12-24T02:01:26Z",
           "apk": {
-            "name": "Glaciar-0.7.0.apk",
-            "id": 930654661,
-            "download": "https://github.com/Julenn06/Glaciar/releases/download/v0.7.0/Glaciar-0.7.0.apk",
-            "size": 5932494,
-            "sha256": "9b9e7c2e0a74ea4a8836d02f8bd1504d517201b50337856e61b9cedab9c710f3",
+            "name": "Glaciar-0.8.0.apk",
+            "id": 931729456,
+            "download": "https://github.com/Julenn06/Glaciar/releases/download/v0.8.0/Glaciar-0.8.0.apk",
+            "size": 6062134,
+            "sha256": "375f3203de07a8a718caa5558923f1a9a3d0b68cf0a0d160c5413820ac90f6a0",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "83668f394d4e6ef54cffdcfcbf47eeefafc361f2fd0a953f4ccf3bd1cf199773"
@@ -602802,6 +602802,95 @@
         "deferred_incomplete_scan": 1,
         "deferred_update_guard": 2,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2530,
+      "totalApps": 896,
+      "sourceTypes": {
+        "open_source": 344,
+        "source_available": 508,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 725,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 858,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 667,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T02:31:27.208084+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
