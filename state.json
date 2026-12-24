@@ -438105,7 +438105,7 @@
           "name": "EdgeGesture",
           "shortDescription": "Detects double taps on the back of the device with the accelerometer, using a heuristic signal-processing algorithm.",
           "longDescription": "Detects double taps on the back of the device with the accelerometer, using a heuristic signal-processing algorithm.\n\nBuilt on the accessibility service, optionally assisted by **Shizuku**.\n\nPermission cards live on the main page and show their grant state; the whole group collapses once everything is granted. Tapping a card opens the system page and starts a 500 ms poll that refreshes state and brings the app back to the foreground as soon as the permission is granted. Required by feature:\n\nAn update check runs when the app returns to the foreground (at most once per day); in the single-column layout the version number can also be tapped to check on demand. The GitHub Releases API is queried over OkHttp; the APK is fetched with `DownloadManager` into the app-private directory and installed through `FileProvider` — only after its SHA-256 matches the digest published by GitHub, otherwise the file is discarded.\n\nUncaught exceptions and handled exceptions are written to daily log files under the app-specific external directory, keeping the most recent 3 days.\n\n│   │   ├── aidl/com/edgegesture/evilgodxu/service/   # ICommandService (Shizuku UserService)\n\n│   │   ├── kotlin/com/edgegesture/evilgodxu/\n\n│   │   │   ├── App.kt / AppContainer.kt      # Application + manual DI container\n\n│   │   │   ├── AppUiState.kt / MainViewModel.kt\n\n│   │   │   │   ├── app/             # AppRepository (app list + icon cache)\n\n│   │   │   │   ├── config/          # GestureConfigTransfer (import / export)\n\n│   │   │   │   ├── gesture/         # Gesture / expand-panel settings, stats repository",
-          "changelog": "分段真正贯通到了视觉层：触发反馈与小白条都按段工作。\n\n### 新增\n\n- **分段反馈逐段配色**：启用分段后，第 1/2/3 段各有独立的反馈颜色，按住哪一段就点亮哪一段，段与段之间由椭圆渐变自然断开。\n- **分段间距可调**：新增「分段间距」（0–12dp），同时作用于触发区、反馈带与小白条，三层始终对齐。\n\n### 改进\n\n- **小白条按真实分段排布**：底边分段时，小白条不再按固定宽度等分，而是直接采用底边触发段的起点与宽度，段间缝隙与触发区一致；分段下「宽度」设置不再显示，避免留下无效项。\n- **逐段跟手**：沿底边滑动时只有被按下的那一段跟随位移，其余分段保持原位，松手只回弹该段。\n- **不再被裁切**：分段容器铺满带余量的悬浮窗，位移同时按屏幕余量收敛，拖到屏幕边缘会自然停住，不会再被窗口或屏幕边界切掉一段。\n- **单段行为不变**：未启用分段时，小白条仍按宽度设置居中显示，整体跟手与回弹保持原样。\n\n### 安装\n\n- 仅提供 `arm64-v8a`，适用于 Android 14 及以上。\n- 与旧版本签名一致，可直接覆盖安装，手势与拦截配置会保留。\n\n完整变更：[5.4.0...5.5.0](https://github.com/Evilgodxu/EdgeGesture/compare/5.4.0...5.5.0)",
+          "changelog": "触发反馈与小白条收进独立页面，新增基于 Shizuku 的「结束应用」动作，全套弹窗与自动更新体验一并升级。\n\n### 新增\n\n- **「结束应用」手势动作**：可绑定到边缘手势或背面双击，触发时通过 Shizuku 结束当前前台应用（与系统最近任务滑掉等效），自动避开桌面与本应用；未授权 Shizuku 时会提示并发起授权，失败给出明确反馈。\n- **反馈与小白条独立二级页**：手势首页「高级手势」下新增「触发反馈与小白条」入口，原来占据首页的两大块外观设置集中收纳到子页面中，首页更清爽。\n\n### 改进\n\n- **全套对话框统一视觉**：主题、语言、动作选择、统计周期、取色、配置导入导出、拦截规则与更新提示等弹窗统一采用 12dp 圆角卡片、居中紧凑标题与底部实心按钮，选中项与按钮层级一致。\n- **更新弹窗重排**：标题与版本号分离，新增版本胶囊标签；下载进度改为整宽线性进度条；更新日志自动清洗 Markdown 标题井号与列表符号后放在独立区块展示；下载失败保留一键跳浏览器下载。\n- **自动更新更可靠**：发现但未处理的新版本会持久化保存，冷启动自动恢复提示，不会因为「当天已检查」而漏掉；点「稍后」后当天不再反复弹窗，次日仍正常检查。下载前清理残留的下载任务与旧更新包，改用独立临时文件下载并在 SHA-256 校验通过后替换正式包，杜绝多任务并发写坏安装包；重复点击、网络或安装异常都会落入可重试状态而非卡死或崩溃。\n- **控件与布局细节统一**：采用圆角方形滑块开关、细轨道方形滑块、12dp 卡片圆角和融入页面背景的顶栏，权限成功色统一令牌；整体保留原来的 Indigo / GitHub 深浅色配色。\n- **入口图标语义修正**：「触发反馈与小白条」入口图标由调色板换为「底部横条 + 上方柔光」的语义图标。\n\n### 修复\n\n- **触发反馈与小白条滑块卡死与手感不一致**：滑块统一复用手势配置同款组件，并修复回调捕获旧状态实例导致落库后无法拖动的问题；共享滑杆同步修复回调过期隐患。\n- **Shizuku 命令失败被误判为成功**：UserService 返回错误文本时现在会正确判为失败，避免结束应用未生效却无提示。\n\n### 安装\n\n- 仅提供 `arm64-v8a`，适用于 Android 14 及以上。\n- 与旧版本签名一致，可直接覆盖安装，手势与拦截配置会保留。\n\n完整变更：[5.5.0...5.6.0](https://github.com/Evilgodxu/EdgeGesture/compare/5.5.0...5.6.0)",
           "icon": "https://raw.githubusercontent.com/Evilgodxu/EdgeGesture/31879c74302f576d7391100e43722d25622b9d8b/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -438138,18 +438138,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "5.5.0",
-          "version": "5.5.0",
-          "versionName": "5.5.0",
-          "versionCode": "29",
-          "releaseUrl": "https://github.com/Evilgodxu/EdgeGesture/releases/tag/5.5.0",
-          "publishedAt": "2026-12-11T07:14:53Z",
+          "releaseTag": "5.6.0",
+          "version": "5.6.0",
+          "versionName": "5.6.0",
+          "versionCode": "30",
+          "releaseUrl": "https://github.com/Evilgodxu/EdgeGesture/releases/tag/5.6.0",
+          "publishedAt": "2026-12-24T08:11:03Z",
           "apk": {
-            "name": "EdgeGesture-5.5.0-arm64.apk",
-            "id": 864202620,
-            "download": "https://github.com/Evilgodxu/EdgeGesture/releases/download/5.5.0/EdgeGesture-5.5.0-arm64.apk",
-            "size": 1784522,
-            "sha256": "f0daf59526531c04f544b63bd0b04b5459376c49a3e80b12421154f5f4bd8815",
+            "name": "EdgeGesture-5.6.0-arm64.apk",
+            "id": 933214449,
+            "download": "https://github.com/Evilgodxu/EdgeGesture/releases/download/5.6.0/EdgeGesture-5.6.0-arm64.apk",
+            "size": 1769002,
+            "sha256": "d9d91359400afa0b940561dc56bff5564dcac97f4da6d1f98f82f963857d3eba",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "2658e2e03bd3790edfa0746b297982f15a8a77a19d265b91da30a9d8b0a00c89"
@@ -438218,7 +438218,7 @@
             ],
             "minSdkVersion": 34,
             "targetSdkVersion": 37,
-            "downloadCount": 208
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -603785,6 +603785,96 @@
       "newApps": 0,
       "results": {
         "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2530,
+      "totalApps": 896,
+      "sourceTypes": {
+        "open_source": 344,
+        "source_available": 508,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 725,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 858,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 667,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T08:31:27.403974+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
