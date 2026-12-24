@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T16:01:33.582913+00:00",
+  "generatedAt": "2026-12-24T16:16:23.579351+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -10582,25 +10582,25 @@
       "name": "Bellatrix",
       "shortDescription": "Bellatrix turns an Android device into a coherent desktop workspace: floating windows, a real",
       "longDescription": "Bellatrix turns an Android device into a coherent desktop workspace: floating windows, a real\n\ntaskbar, a start menu, an action center, and a full suite of built-in utilities. One runtime drives\n\nthe whole shell. Guest apps, terminals, files, and coding agents all open inside Bellatrix windows\n\nusing Bellatrix UI — there is no second home screen or parallel desktop to switch to.\n\nBellatrix home is hard-coded to one page. Widgets and faces are ordinary tiles on that native home;\n\nan owl file's `page:` is ignored, and tiles may overlap. Long-press empty home to create a widget file\n\nor to edit the two declarative surface files: `~/.config/bellatrix/widgets/home.owl` and\n\n`~/.config/bellatrix/widgets/taskbar.owl`. `home.owl` draws over the real desktop area; `taskbar.owl`\n\nrestyles the real native taskbar views themselves — there is no second taskbar. They start transparent,\n\nso the shipped Bellatrix look stays; set an opaque `background`, `radius`, `border`/`borderColor`,\n\n`padding`, a visible `Flex`/`Row`/`Column` `gap`, or a visible `Text` color in `taskbar.owl` to change\n\nthe native bar. Lay modules out with `Flex`, `Box`, `Anchor` and the `anchor` property (owl 24),",
-      "changelog": "# Bellatrix v3.4.27\n\n## What's New / Changelog\n\n\n### Added\n- Deep DevCheck-level Android hardware and telemetry collector (`DeviceInfo.kt`) reading SoC model/architecture/cluster topology/per-policy `cpufreq` and `time_in_state`, EGL/GLES/Vulkan/Adreno GPU stats, memory and ZRAM, storage volumes and `StorageStatsManager`, full battery power/current/voltage/watts/charge/design-capacity/cycle/Doze telemetry, `PowerManager` thermal status/headroom and host thermal zones, `TrafficStats`/Wi-Fi/cellular/interface network details, display modes/HDR/DPI, OS/SELinux/Treble/Widevine DRM, sensors, cameras, audio devices, and media codecs.\n- `bellatrix sysinfo [section]` CLI command returning structured JSON for `all`, `system`, `cpu`, `gpu`, `memory`, `storage`, `battery`, `thermal`, `network`, `display`, `sensors`, `cameras`, `audio`, and `codecs`.\n- Enriched `bellatrix battery` output with live `current`, `currentAvg`, `watts`, `chargeCounter`, `energyCounter`, `designCapacity`, `chargeTime`, `maxCurrent`, `maxVoltage`, `scale`, `present`, `doze`, and `interactive` while preserving all existing fields.\n- Live guest `/sys/class/{power_supply,thermal,hwmon,net,kgsl}` trees and `/run/user/0/bellatrix/{sysinfo.json,net_dev}` snapshots maintained by `ProcShim` while active.\n\n### Improved\n- `ProcShim` now drives `/proc/stat` monotonically from real per-policy `cpufreq/stats/time_in_state` deltas (with `ownCpuTicks()` fallback), computes real 1m/5m/15m EWMA `/proc/loadavg` and task counts, reflects deep sleep in `/proc/uptime`, populates `/proc/vmstat` from live `/proc/meminfo`, and binds a `TrafficStats`-backed `/proc/net/dev` when SELinux hides the host file.\n\n## Install\n\n- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29).\n- Download `Bellatrix-3.4.27-831d763.apk` from this release and open it to install.\n- Or open this release in Chrome and tap the APK asset.\n- **PC Update → Check for updates** inside the launcher also reads this release.\n- If replacing a build with a different signing certificate, uninstall it first.\n\n## Verification\n\n- SHA-256: `f3e6acc1a84430fba919163c870abed3545fe0815ef21c57b80e0fd854d3c3e9`\n- Version code: 127\n- Signed and assembled by GitHub Actions only, from commit `831d763fb4c71f0300075f3ef8d8c34a7d2a6a5b`.\n\n## Full Changelog\n\nhttps://github.com/Zaineedyou/Bellatrix/compare/v3.4.26...v3.4.27",
+      "changelog": "# Bellatrix v3.4.28\n\n## What's New / Changelog\n\n\n### Added\n- The app's whole data directory is now visible inside the guest at its real path `/data/data/com.bellatrixos`, bound in `Proot` next to the existing per-directory binds, so agents and scripts can browse and clean everything under it (the rootfs, launcher data, fonts, caches, legacy leftovers) instead of only the individually bound folders.\n\n## Install\n\n- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29).\n- Download `Bellatrix-3.4.28-2402c5f.apk` from this release and open it to install.\n- Or open this release in Chrome and tap the APK asset.\n- **PC Update → Check for updates** inside the launcher also reads this release.\n- If replacing a build with a different signing certificate, uninstall it first.\n\n## Verification\n\n- SHA-256: `fccb4fa0f330d81a8acfcfb9334eb0a7d3f7d9f95952355f9fc5815693a435df`\n- Version code: 128\n- Signed and assembled by GitHub Actions only, from commit `2402c5f94a142171558cf8310f6a730720d06399`.\n\n## Full Changelog\n\nhttps://github.com/Zaineedyou/Bellatrix/compare/v3.4.27...v3.4.28",
       "package": "com.bellatrixos",
       "repository": "Zaineedyou/Bellatrix",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v3.4.27",
-      "version": "3.4.27",
-      "versionName": "3.4.27",
-      "publishedAt": "2026-12-19T09:56:01Z",
-      "versionCode": "127",
+      "releaseTag": "v3.4.28",
+      "version": "3.4.28",
+      "versionName": "3.4.28",
+      "publishedAt": "2026-12-24T14:57:43Z",
+      "versionCode": "128",
       "icon": "https://raw.githubusercontent.com/Zaineedyou/Bellatrix/8627e36ed4d0c625c28223a1299b904873cfe46f/app/src/main/res/drawable-hdpi/notification_oversize_large_icon_bg.png",
-      "releaseUrl": "https://github.com/Zaineedyou/Bellatrix/releases/tag/v3.4.27",
+      "releaseUrl": "https://github.com/Zaineedyou/Bellatrix/releases/tag/v3.4.28",
       "embeddedIcon": "data:image/webp;base64,UklGRvQCAABXRUJQVlA4IOgCAABQGACdASqwALAAPj0ejkSiIaGRfFyMIAPEtLdxoA5Bltdk8/inVm5LZIB9lfvFdD4d9bNcqZen9q+6f2U/QH/S/v3wBfyf+x9Uf9nvYl/VUWE3Fwz4GcXDPgZxcM5v2RBSWgXDOWobhwD5cngofBRSswvW08HR7SKqUff28P63PR6dAs4si7auUspnpCjI6jr03hXjPbDDUySqBkj8WcSemh2YgyIFgZoSL6vTnwnkFu5j3hXjPgX5rqgRcBBf+1m2opVMbailUxtmQAD+/3FW87HtcAAA6xN3/sp+7e6alb8rV6NL+rfLOzdfDBfY3lP0TQwUVX3/809evy2lDFf7MFYcn2q1ybf18YTXu6BRajt88RF1N32XWP2gP/DfGysq4A9DICw+3qhoSLu5Bjtbd02UBcQyRMx03AF1WL3r7TQ8/utC8MmMZLYwGYbMM/Pdru5LWezHO0ziXJW5Qbz7x/jFvXcSZPMVsxkdR1CDCex6Nuybt7PkrrFlyPH1QGoo72kerH1DypX5iRfYsrYYMGaWVmamkEMcShp6d9AtUkTL26zGlXGcoyj8u9RYU4nptZO3uSctTbvEuGLUN/QTCtqt6bmzcD0ONpdXzMzCFYlq7mHwaVO64n7Mjk8nkCNeXtouB3fCQ6IZ17lXIsY1RrIfCVDmjX0/WCr1CMerDAx394wT+We3Rn4RHKI4uakjdDI2VQoKU5niO0VeGsWUO/8P6i1/+wyY7yx/MZ8b9QcxY06UfnqFZ3tFVX8880cCL7lMZE21mzNNePvl1RsQoWcQ7y9Ui/xR44fqirMDh/M/TrNaBzcAJbWv/ejLaAOeWLl+eN6Mant/51V9qOSupQlr/hP/a+/Kk8q1Yrc5zSzPJCraI+Vq1QJTDAcmWaVAvCl/pbxiZ09QoX71SWA1Yi5lcMf+Jetaub4qPx7fk/6146KTwY7LsOKfK60t9L5iSNs4TKSobgJQHsunl3e7nu897EAAAAA=",
       "githubStars": 6,
       "apk": {
-        "name": "Bellatrix-3.4.27-831d763.apk",
-        "size": 114330357,
-        "download": "https://github.com/Zaineedyou/Bellatrix/releases/download/v3.4.27/Bellatrix-3.4.27-831d763.apk",
+        "name": "Bellatrix-3.4.28-2402c5f.apk",
+        "size": 114330297,
+        "download": "https://github.com/Zaineedyou/Bellatrix/releases/download/v3.4.28/Bellatrix-3.4.28-2402c5f.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -10712,7 +10712,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 13,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "9cc3ba01c15dda28628d079403132adcd8565f0a6608458801792b7122dc16bc"
@@ -28386,25 +28386,25 @@
     {
       "name": "What is Zafiro?",
       "shortDescription": "Zafiro is an intelligent [BYOK](https://www.ibm.com/think/topics/byok) Agent with elegant UI design, running on Android.",
-      "longDescription": "Zafiro is an intelligent [BYOK](https://www.ibm.com/think/topics/byok) Agent with elegant UI design, running on Android.\n\nZafiro is more than just a chatbot—it can perform tasks across apps through Phone-Use, with full support for Skills, MCP, and memory. It can also run Shell and Python 3 natively and wrap tools on its own to perform tasks such as web search and file downloads, or connect to a remote dev machine via SSH. It can even write Xposed code for your apps and have it take effect immediately.\n\nhttps://github.com/user-attachments/assets/84caf72d-9ed0-424f-a9a2-564c3bc02746\n\nThrough the [LSPosed](https://github.com/lsposed/lsposed) framework, Zafiro can take over your system voice assistant — wake Breeno or XiaoAi, and Zafiro answers the questions.\n\nFlexible settings let you decide when to invoke Zafiro and when to fall back to your default assistant.\n\nWhen reporting an issue, please include as much detail as possible: phone model and Android version, system voice assistant and its version, Zafiro version, steps to reproduce, and screenshots or screen recordings.\n\nWe welcome sponsorships through the following channels:\n\n1. Clone this repo: `git clone https://github.com/niki914/zafiro.git`\n\n2. Enter the project directory: `cd zafiro`\n\n3. Build the debug APK: `./gradlew assembleDebug` (or install to device: `./gradlew installDebug`)\n\nTo build a Release version yourself, use your own signing key:\n\nkeytool -genkeypair -v -keystore my-release.jks \\",
-      "changelog": "1. Dynamic Hooks: have the agent write Xposed plugins for your apps — compiled and effective instantly, right on device\n2. CodeMode: progressive tool discovery and chained tool calls, with leaner context consumption\n3. Assistant messages now render LaTeX math\n4. Refined Breeno takeover, now supporting up to 13.5.2\n5. Virtual Display now runs on Sui, with landscape mode for a better browser experience\n6. Fixed several issues and improved overall interaction experience\n\nIf you like Zafiro, a Star is the best support — issues and PRs are welcome too\n\n---\n\n1. 动态 Hook：让 Agent 为你的 App 编写 Xposed 插件，设备上即时编译、即时生效\n2. CodeMode：工具渐进式发现、链式调用，上下文消耗更低\n3. 助手消息支持 LaTeX 公式渲染\n4. 优化小布助手接管体验，现已支持至 13.5.2\n5. 虚拟屏支持 Sui 运行，并新增横屏模式，带来更好的浏览器体验\n6. 修复了一些问题，优化整体交互体验\n\n如果喜欢 Zafiro，点个 Star 就是最好的支持——也欢迎提 Issue、PR",
+      "longDescription": "Zafiro is an intelligent [BYOK](https://www.ibm.com/think/topics/byok) Agent with elegant UI design, running on Android.\n\nZafiro is more than just a chatbot—it can perform tasks across apps through Phone-Use, with full support for Skills, MCP, and memory. It can also run Shell and Python 3 natively and wrap tools on its own to perform tasks such as web search and file downloads, or connect to a remote dev machine via SSH. It can even write Xposed code for your apps and have it take effect immediately.\n\nhttps://github.com/user-attachments/assets/4e8ca8cd-87db-4c41-9804-42c254d71ea7\n\nThrough the [LSPosed](https://github.com/lsposed/lsposed) framework, Zafiro can take over your system voice assistant — wake Breeno or XiaoAi, and Zafiro answers the questions.\n\nFlexible settings let you decide when to invoke Zafiro and when to fall back to your default assistant.\n\nWhen reporting an issue, please include as much detail as possible: phone model and Android version, system voice assistant and its version, Zafiro version, steps to reproduce, and screenshots or screen recordings.\n\nWe welcome sponsorships through the following channels:\n\n1. Clone this repo: `git clone https://github.com/niki914/zafiro.git`\n\n2. Enter the project directory: `cd zafiro`\n\n3. Build the debug APK: `./gradlew assembleDebug` (or install to device: `./gradlew installDebug`)\n\nTo build a Release version yourself, use your own signing key:\n\nkeytool -genkeypair -v -keystore my-release.jks \\",
+      "changelog": "1. In-loop steering: you can now send messages while a task is still running\n2. Fixed several issues and improved overall interaction experience\n\n---\n\n1. 支持生成中插话，任务执行期间也可以发消息了\n2. 修复了一些问题，优化整体交互体验",
       "package": "com.niki914.zafiro",
       "repository": "niki914/zafiro",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "optional",
-      "releaseTag": "v22-2.2.0",
-      "version": "22-2.2.0",
-      "versionName": "2.2.0",
-      "publishedAt": "2026-12-13T09:46:07Z",
-      "versionCode": "22",
+      "releaseTag": "v23-2.2.1",
+      "version": "23-2.2.1",
+      "versionName": "2.2.1",
+      "publishedAt": "2026-12-24T15:25:00Z",
+      "versionCode": "23",
       "icon": "https://raw.githubusercontent.com/niki914/zafiro/257f8ea007d823e973324d4b36b19f46d840aced/res/brand/icon.svg",
-      "releaseUrl": "https://github.com/niki914/zafiro/releases/tag/v22-2.2.0",
+      "releaseUrl": "https://github.com/niki914/zafiro/releases/tag/v23-2.2.1",
       "githubStars": 441,
       "apk": {
         "name": "zafiro-release.apk",
-        "size": 29292368,
-        "download": "https://github.com/niki914/zafiro/releases/download/v22-2.2.0/zafiro-release.apk",
+        "size": 29318396,
+        "download": "https://github.com/niki914/zafiro/releases/download/v23-2.2.1/zafiro-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -28457,7 +28457,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 535,
+        "downloadCount": 11,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "c7abb74951ff33d599a8522380e66ddd2d2add93c5b41a7053f710b7710eeaeb"
