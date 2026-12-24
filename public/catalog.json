@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T02:31:27.208084+00:00",
+  "generatedAt": "2026-12-24T04:01:31.443128+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -72467,26 +72467,26 @@
     {
       "name": "convbased-app",
       "shortDescription": "The app streams microphone audio to [Convbased](https://weights.chat/) over WebRTC for conversion. **All apps using a supported recording source receive the converted audio.** Cell",
-      "longDescription": "The app streams microphone audio to [Convbased](https://weights.chat/) over WebRTC for conversion. **All apps using a supported recording source receive the converted audio.** Cellular calls and Bluetooth microphones are unsupported.\n\nThe app opens in Chinese. Tap **EN** in the upper right for English or **中** for Chinese. The app remembers your choice.\n\n1. Start [Shizuku](https://shizuku.rikka.app/download/) and authorize Convbased App, or grant the app root access.\n\n2. Create an [API key](https://weights.chat/app/open-center) with the `realtime` scope. Paste it into the app and tap **Choose** (选择) to pick a voice.\n\n3. Tap **Start converting** (开始变声). The notification shows the same connection status as the app. If the network drops, the app reconnects automatically. Wait for **Converting** (变声中) in the app or notification before you start or resume recording.\n\n4. Tap **Stop** (停止) in the app or notification to restore the normal microphone.\n\nPitch, formant and autotune changes apply live. Switching voices reconnects the stream. During conversion, the app checks the [web console](https://weights.chat/app/open-center) every 20 seconds for changes to the same key. If streaming is disabled, turn on **Realtime service** (实时服务) in the console.\n\nTurn on **Denoise** (降噪) to reduce background noise. RNNoise processes your mic audio before the app streams it. This adds 20 ms of latency.\n\nTurn on **Monitor** (监听) to hear the same converted voice other apps receive. Your phone plays it at media volume. Wear headphones so the mic doesn't pick up the voice from the speaker.\n\nStart the virtual microphone with adb\n\nWithout Shizuku or root, open the app and run this command on a connected computer. Repeat it after the app process exits.\n\nadb shell 'pkg=chat.weights.mic",
-      "changelog": "- Tap **EN** or **中** in the upper right to switch between English and Chinese. The app starts in Chinese and remembers your choice.\n- The microphone notification now shows the same status as the app in your selected language. Wait for **Converting** (变声中) before you start or resume recording.\n\nInstall **Convbased-App-arm64.apk** on Android 10 or later. [Setup guide](https://github.com/convbased/convbased-app/blob/v0.2.2/README.md#try-a-voice)",
+      "longDescription": "The app streams microphone audio to [Convbased](https://weights.chat/) over WebRTC for conversion. **All apps using a supported recording source receive the converted audio.** Cellular calls and Bluetooth microphones are unsupported.\n\nThe app starts in Chinese. Tap **EN** in the upper right of the sign-in page to switch to English. The **Me** tab has the same switch.\n\n1. Sign in to Convbased with an email code, your password or WeChat. To create an account, tap **Sign up**.\n\n2. Start [Shizuku](https://shizuku.rikka.app/download/) and authorize Convbased App, or grant the app root access.\n\n3. On the **Models** tab, tap a voice to see its hourly rate and play the sample if it has one. Tap **Use this voice** to select it and return to the **Voice** tab.\n\n4. Tap **Start** in the tab bar. Wait for **Converting** in the app or notification before you start or resume recording. If the network drops, the app reconnects automatically.\n\n5. Tap **Stop** in the tab bar or notification to restore the normal microphone.\n\nPitch, formant and autotune changes apply live. Switching voices reconnects the stream. The app saves your voice and the parameters for each voice on your phone.\n\nEach voice has an hourly rate in credits. The **Me** tab shows your credits, orders and usage records. Tap **Recharge** to buy credits with WeChat Pay, or **Check in** once a day to earn some.\n\nThe notification shows the connection status, the voice and its rate, the apps using the microphone and your settings. While the app is in the background, a second notification reminds you every hour that conversion is still on. The app also alerts you if conversion stops on its own.\n\nTurn on **Denoise** to reduce background noise. RNNoise processes your mic audio before the app streams it. This adds 20 ms of latency.\n\nTurn on **Monitor** to hear the same converted voice other apps receive. Your phone plays it at media volume. Wear headphones so the mic doesn't pick up the voice from the speaker.",
+      "changelog": "- Version 0.3.0 replaces the API key with a Convbased account. Sign in with an email code, your password or WeChat, or create an account in the app.\r\n- Browse voices on the **Models** tab, play samples and see each voice's hourly rate. The app saves the parameters for each voice on your phone.\r\n- The **Me** tab shows your credits, orders, usage records, notifications and profile. Buy credits with WeChat Pay, or check in once a day to earn some.\r\n- The **Voice** button in the tab bar becomes **Start** when you open that tab. During conversion, **Stop** stays at the end of the bar on every tab.\r\n- The notification shows the voice, its rate, the apps using the microphone and your settings. While the app is in the background, it reminds you every hour that conversion is still on and alerts you if conversion stops on its own.\r\n\r\nInstall **Convbased-App-arm64.apk** on Android 10 or later. If you use 0.2, install it over your current version, then sign in and choose your voice again. [Setup guide](https://github.com/Convbased/convbased-app/blob/v0.3.0/README.md#try-a-voice)",
       "package": "chat.weights.mic",
       "repository": "Convbased/convbased-app",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.2.2",
-      "version": "0.2.2",
-      "versionName": "0.2.2",
-      "publishedAt": "2026-12-21T07:29:57Z",
-      "versionCode": "2002",
+      "releaseTag": "v0.3.0",
+      "version": "0.3.0",
+      "versionName": "0.3.0",
+      "publishedAt": "2026-12-24T03:29:58Z",
+      "versionCode": "3000",
       "icon": "https://raw.githubusercontent.com/Convbased/convbased-app/dcdda549b458d2abd11199d0de43820f70f4ebf6/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png",
-      "releaseUrl": "https://github.com/convbased/convbased-app/releases/tag/v0.2.2",
+      "releaseUrl": "https://github.com/convbased/convbased-app/releases/tag/v0.3.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 8,
       "apk": {
         "name": "Convbased-App-arm64.apk",
-        "size": 20414331,
-        "download": "https://github.com/convbased/convbased-app/releases/download/v0.2.2/Convbased-App-arm64.apk",
+        "size": 21431877,
+        "download": "https://github.com/convbased/convbased-app/releases/download/v0.3.0/Convbased-App-arm64.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -72512,7 +72512,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 34,
-        "downloadCount": 3,
+        "downloadCount": 5,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "23ecc84d9d597a95137cba737ea4e45b4e81e5d702c3db54911f027b7a2e3bf5"
