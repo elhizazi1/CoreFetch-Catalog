@@ -303464,7 +303464,7 @@
           "name": "NJUScheduleX Android",
           "shortDescription": "基于 Miuix 的南京大学课表与校园自动化应用。课表可离线查看，支持教务导入、学习管理和按课表执行的自动化。",
           "longDescription": "基于 Miuix 的南京大学课表与校园自动化应用。课表可离线查看，支持教务导入、学习管理和按课表执行的自动化。\n\n发布后，从仓库右侧的 **Releases** 下载 arm64-v8a 签名 APK。使用相同签名的后续 APK 可以覆盖安装。\n\nAndroid 13 及以上。小米超级岛需要兼容的 HyperOS 版本及系统授权。高级设置中的 Root 入口限小米、Redmi 和 POCO，Shizuku / Sui 是另一种可选权限来源。后台自动化配置一次后可在手机重启并首次解锁时恢复，提交系统闹钟还取决于时钟应用和所选权限来源。\n\n从主导航顶栏的头像进入校园账号页，可以查看登录状态并设置本机显示名和头像。账号密码与滑块在校方页面输入，首选来源的课表会话会在本机加密保存用于同步。备份不包含会话。会话到期后需重新登录。学校服务可能需要校园网或校方 VPN。\n\n需要 JDK 25、Android SDK Platform 37.2，以及仓库中的 Gradle Wrapper。用 Android Studio 生成 `local.properties`，或设置 `ANDROID_HOME`。\n\n./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug\n\nnode --test app/src/test/js/school-extract.test.cjs\n\nWindows 上使用 `gradlew.bat`。调试 APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。\n\n项目采用 [Apache-2.0](LICENSE)。界面与工作流参考 MiuixGuiTemplate，第三方依赖和参考项目见[第三方许可与致谢](app/src/main/assets/licenses/NOTICES.txt)。应用的「设置 → 关于」可离线查看相关许可。",
-          "changelog": "> 发布于 2026-12-20\n\n### 新增\n\n- **大模型**：接口支持服务商预设、获取模型列表及 Anthropic 兼容格式。\n- **DeepSeek**：支持设置思考模式和强度。\n\n### 优化\n\n- **设置**：「启动页」移至通用设置，「导入课表」紧跟「切换课表」，假期与调休归入日历分组。\n\n### 修复\n\n- **超级岛提示行**：实时通知将状态标签、地点标签与地点值合并为同一整宽文本行，自定义地点标签照常编辑和显示，长地点可占满整行宽度后再省略，不再被右侧栏截断。\n- **超级岛圆点**：展开态右上角的课程主题色圆点略微移向右上角，与卡片边缘留白更协调。\n- **应用图标**：底色改用南大紫标准色（RGB 106, 0, 95），替换原先的近似紫色。",
+          "changelog": "> 发布于 2026-12-24\n\n### 优化\n\n- **依赖**：Miuix 升级至 0.9.5-rc06，同步更新 Compose BOM、AndroidX 与 CommonMark。\n- **页面转场**：进入二级页面或返回时，底栏跟随首页一起移动。\n- **Root 操作**：后台命令限制输出长度并并发读取输出，超时后及时终止，避免长时间阻塞。\n\n### 修复\n\n- **超级岛提示行**：地点标签和地点值恢复在展开态底部提示行分列显示，不再与状态标签合并；自定义地点标签照常编辑和显示。\n- **备份导入**：解析前检查文件大小与 JSON 嵌套深度，避免异常备份导致解析溢出。",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -303497,18 +303497,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjgFAABXRUJQVlA4ICwFAACwIQCdASqAAIAAPj0cjEMiIaGYC4QgIAPEsQBpkQs/a9Tg6T+Qv5AdU1vH3d4x8+vVD5O9Rn+A9jXmAfph/of6N1lvMB+s37Ve9t/ivUj6Bn9p/sfWKegB/APPd/XL4Uv3F/bXMXvDX9k7N/8ZXQ/5D5ZtQv/g8lE9gNGg48OK3/eem/nNecv+1/fvgM/kX9p/5XXe9DD9nTGqnrYtad3mrBbpvrqa1ikFQeVLRj9s0pmf9uk6Zj9inK5AYosby4sigcuV/SSDb/DWkyHtQWiJAIg0Q6FayyyJ9hT4t62gkv+D/zdkRTembz5PoIYMPlQ6U7Xtt3sLWilmo2AGlRJNxACd6EczY7YqiAgUddmZgsz+b5DrQAD++8Er918U8U8Y+P4eUzdA6AABcj98OuSV5M7fvgMSlj8GBoxOtsoukEZr3XJMTISuA8ubT/7ToCPjYJptwxZgJYQbHZNL/1v2v/aFVFvHEOXK8Q2kBr3L5GbF6km4xFp9/dU4AqgWXP2tDR1kpQ43H0PBQG1dGe4BjMf5iqj0y3RIY7HCRtR44vOC4LL4ju3tnRiLTI+ZkPfZCeDT4md4MffobfCu3Xz/Yk8hGNq5G2OPeIxIlZmT4mKI00QplBljBUwOq+zhdr/v0unWsHy7W+fRTyznPy6n+Yef5YZ8ZH8eqP20bxXhYoDJX396uU3pmeUgM3anxHn3LKoqGZuXMNlbjas7CDWvHwlMNylqFsCBtaFDPqk2kV+D2PYPotS+sVjjVQLLqXzpLxy1qKUWdUv0JEnz6uAcrRVGb777T4P5UB58HR0TUbGZoHFJqhap9lHB4FHSptdrfbzyzfG4lzKVeua1jdtv3worC08YryVHPnO5QzjpEym/BnQfn3tyPj7D/2e6ZiJLqGkz9f2uZ9I6Jg1kpYcuQTmbd8rHMM1vmZnLrFefv1c8cjVHmEF8Y8YZxlaYBSXnPCGxc1ofoX2F6Qzl5SA9dsoM0ptlewNgTfxz1gBnEduaWoP38IAfjySwmgJQVbBZKq9jy5GN53bqeMNLgdbVfLwtfxM1ria40RR74I9F/2/LzcJIT/TsRpKXSuteGwrKzAOPPtYhkxXESDUh0qRnRSS0uAvPKlMOCS5c3V/U6yhQle96sBLqg6eSl1QdNyk1o3pjr6W6umtJQ2+fyMiWlwIj4/r6sVEKPumtoVvYb0pEN4nPiaUKCfIT9v/yAm8egJ2JFnVXlWf/RRh3iWl7z0dezSRjioZOCYNibPkfBcBr2gKWMxVOgAqaFT+upQLI1Bchwdla1NbLxZDJlXfgf5T8WUWgdT4kp1rUJRdI1olEHX9lTkqSH6GMZjR7+4dvMS/lmojNhKBqXsGtZuRZNH+Q+3Bny6Je1kELO7oAqYuZPr4WqRnqg8gNE/+OwO3Yr39UVAIm/O0h7ngM2bxbszBn7GxngiinhgT3c0N7IJ0100RmO93BGQWnRy4l6JHM+jgCbtTGs85GPZg7Ua6InxJmnL+i432ErQ5r1WiD/j07562H4yUJfFj1ueV+KRY3UgnU5YghJXdVJIPONF6Yw3/U+NdLNiZEkq2+JBy3KNUTJr14OcnZiRO0d4JZfDPc8nPHhRRJ7D1cUgruM/PKblJFs8LqG+38+Dnkck6v5uACBMahKjG4O0Yz4QUHg1b/a7ricUKDfTlnQWU14Qq8sxnFbSFjbAIVodYRFv3JW6vE8ObeleDcdpi6/apwLKXOcvvZGqiIFNNbmHtKbI8h+pxwlRTvlEAAAAAA",
-          "releaseTag": "0.7.0",
-          "version": "0.7.0",
-          "versionName": "0.7.0",
-          "versionCode": "12",
-          "releaseUrl": "https://github.com/Ianzb/NJUScheduleX_Android/releases/tag/0.7.0",
-          "publishedAt": "2026-12-20T08:06:38Z",
+          "releaseTag": "0.7.1",
+          "version": "0.7.1",
+          "versionName": "0.7.1",
+          "versionCode": "13",
+          "releaseUrl": "https://github.com/Ianzb/NJUScheduleX_Android/releases/tag/0.7.1",
+          "publishedAt": "2026-12-24T09:08:51Z",
           "apk": {
-            "name": "NJUScheduleX_0.7.0.apk",
-            "id": 909654408,
-            "download": "https://github.com/Ianzb/NJUScheduleX_Android/releases/download/0.7.0/NJUScheduleX_0.7.0.apk",
-            "size": 2881435,
-            "sha256": "fa185a86730c9052c6686b2947e4d942abafa1aaf4537201bbc72d58affb919d",
+            "name": "NJUScheduleX_0.7.1.apk",
+            "id": 933474335,
+            "download": "https://github.com/Ianzb/NJUScheduleX_Android/releases/download/0.7.1/NJUScheduleX_0.7.1.apk",
+            "size": 2865367,
+            "sha256": "9ee9c6ef8b7e742d9d31b7b571a1cbe5829486d156a666e1f6c16a3b1da1d5cf",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5cad48af3274af7ac3209556f9b58e5dd07d30745bbf5a1d13e2050f0a4c3f11"
@@ -303562,7 +303562,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 37,
-            "downloadCount": 0
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -604203,6 +604203,95 @@
       "newApps": 0,
       "results": {
         "deferred_update_guard": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2530,
+      "totalApps": 896,
+      "sourceTypes": {
+        "open_source": 344,
+        "source_available": 508,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 725,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 858,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 667,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T09:46:28.707773+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
         "updated": 1
       },
       "status": "Targeted releases verified",
