@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T05:01:33.106208+00:00",
+  "generatedAt": "2026-12-24T05:16:30.170156+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -22629,27 +22629,27 @@
     },
     {
       "name": "Agent-VScreen",
-      "shortDescription": "Agent-VScreen opens and drives other apps on an invisible virtual display so your main screen stays untouched. A small floating window shows what the AI is doing and lets you take",
-      "longDescription": "Agent-VScreen opens and drives other apps on an invisible virtual display so your main screen stays untouched. A small floating window shows what the AI is doing and lets you take over or stop it at any moment. Model-agnostic and works over the `vscreen` CLI, MCP, or plain HTTP.\n\nYou keep reading in Chrome while the agent opens Clock on the background screen and starts a 10-minute timer (waits sped up 6x).\n\nMore demos, multi-agent screenshot, and 2-minute getting-started video\n\n2-minute getting-started video (English UI and voiceover): Download MP4\n\nTake over any time: long-press the floating window to drive the background screen yourself, then hand it back. Download MP4\n\nOne install command: four different Android agents (Minis, Eta, RikkaHub, Muse) all connect and drive the background screen.\n\nApp tour (Download MP4 · Background demo MP4 · 34s combined cut). Music: \"Wallpaper\" by Kevin MacLeod (incompetech.com), CC BY 4.0.\n\n1. Download and install the APK, then open Agent-VScreen.\n\n2. In **Setup**, choose one permission source:\n\n3. Tap **Turn it on** to grant overlay, notifications, read-only accessibility, and battery exemption; on OEM ROMs (Honor, Huawei, Xiaomi, OPPO, vivo), also allow auto-start and background activity.\n\nVerify a downloaded APK signature\n\nBefore installing, verify with [`apksigner`](https://developer.android.com/tools/apksigner) from Android SDK Build Tools and match the official release certificate (`CN=Agent-VScreen`) SHA-256 digest:",
-      "changelog": "2.0.5 修复版，基于 2.0.4，签名不变，可直接覆盖安装。\n\n### 修复\n- **「系统已冻结后台运行」不再误报**：按需启动时服务休眠期间被系统冻结，不再算作后台设置的问题；只有服务以前台服务运行、亮屏时被冻结才提醒。首页卡片的「修复」把各项豁免设好后卡片当即消失（改在后台执行，不再卡住界面；设不全时打开系统的后台管理页），30 分钟内没有新的冻结也会自己消失。这类提醒不影响 agent 使用副屏，首页顶部不再说「agent 当前无法使用副屏」。\n\n### 下载\n- `agent-vscreen-2.0.5.apk`：Android 11+，arm64，需要 Shizuku / 兼容分支或 Root。\n- `agent-vscreen-2.0.5.toolpkg`：Operit 工具包，需要 Operit 1.10 及以上。",
+      "shortDescription": "Need another language? [Open an issue](https://github.com/kilolonion/agent-vscreen/issues/new?title=Translation%20request%3A%20) and we can add it in a future release.",
+      "longDescription": "Need another language? [Open an issue](https://github.com/kilolonion/agent-vscreen/issues/new?title=Translation%20request%3A%20) and we can add it in a future release.\n\nAgent-VScreen opens and drives other apps on an invisible virtual display so your main screen stays untouched. A small floating window shows what the AI is doing and lets you take over or stop it at any moment. Model-agnostic and works over the `vscreen` CLI, MCP, or plain HTTP.\n\nYou keep reading in Chrome while the agent opens Clock on the background screen and starts a 10-minute timer (waits sped up 6x).\n\nMore demos, multi-agent screenshot, and 2-minute getting-started video\n\n2-minute getting-started video (English UI and voiceover): Download MP4\n\nTake over any time: long-press the floating window to drive the background screen yourself, then hand it back. Download MP4\n\nOne install command: four different Android agents (Minis, Eta, RikkaHub, Muse) all connect and drive the background screen.\n\nApp tour (Download MP4 · Background demo MP4 · 34s combined cut). Music: \"Wallpaper\" by Kevin MacLeod (incompetech.com), CC BY 4.0.\n\n1. Download and install the APK, then open Agent-VScreen.\n\n2. In **Setup**, choose one permission source:\n\n3. Tap **Turn it on** to grant overlay, notifications, read-only accessibility, and battery exemption; on OEM ROMs (Honor, Huawei, Xiaomi, OPPO, vivo), also allow auto-start and background activity.\n\nVerify a downloaded APK signature",
+      "changelog": "Agent-VScreen 2.1.0 正式版，汇总 2.1.0-beta1 至 beta4 并完成真机定版验收与打磨。签名不变，可从 `2.0.x` 或 `2.1.0-beta*` 直接覆盖安装（升级后 `versionCode` 由 113 升至 114，Shizuku 会自动重绑新版特权 `Gate` 进程）。\n\n## 主要更新\n\n### 视觉与交互统一\n- **原生白紫 Miuix 全应用统一**：首页、接入、公网、设置、全屏副屏、示教保存、提问、强确认与悬浮窗采用同一套设计语言；「记录 › 示教」改版为按应用二级页与底部抽屉；帮助页改版为快捷入口 + 分类抽屉。\n- **全站图标与排版对齐**：全部 18 处单选行统一为固定缩进、带选中高亮与平滑过渡的 `SelectRow`；配置页统一补齐淡紫 `SettingsIconBadge` 图标徽章，声音与应用规则页接入真实应用图标；修复公网检查行拥挤、双重边距与长域名换行间距，清理全应用冗余副标题与文字墙。\n\n### 生命周期、按需远程唤醒与稳定性\n- **按需模式支持内置 Tailscale 与公网 MCP 唤醒（#145）**：在「设置 › 通用 › 运行与关闭行为」提供独立开关；同时支持「从最近任务中隐藏」与各入口关闭行为自定义；系统 Tailscale 按需唤醒与同 IP VPN 自动重绑已合入（感谢 @issoso，PR #144）。\n- **手动结束占用与交接隔离**：支持在首页与 Agent 详情页直接结束上一个 Agent 占用；基于 `Turn` 对象引用与 `Control.epoch` 隔离迟到的旧任务回调，解决长等待期间结束占用后另一会话仍报 `BUSY` 的问题；修复关闭服务切回常驻后的「agent 待机」残留与胶囊文字对齐。\n- **客户端断线取消**：特权 `Gate` 现完整转发客户端断线 EOF 到内部 API（保留 `request_id` 3s 重连宽限与幂等重放），避免无端继续执行尾点。\n- **特权绑定与诊断加固（#146 / #149）**：重构 `VScreenRemoteDisplay` 绑定生命周期（合并并发绑定、子线程 `PING`、显式重连跳过冷却），收敛 Gate `op 7 -> 6 -> 0` 回退与异步清理残留冻结；`fix` 执行真实 `PING` 校验，区分任务列表不可读与 `NO_APP`；完善 `McpDiag` 线缆诊断、公网 OAuth PKCE 延迟建档、`CrashStore` 崩溃落盘与引导式反馈自动初诊。\n\n### Agent 契约、渐进式披露与示教\n- **英文单一真源与精细渐进式披露**：Agent 提示词、命令表、结果码、盯守状态与事件统一为英文单一真源（App 界面保持中/英/日/西四语）；支持 `help <cmd> --opt` 与 `help codes <CODE>`；上线行为触发式轻提示（`field`、`popup`、`segment`、`hold`、`bare`，且 `before` 失败时提示不再被通用回忆抑制）；三端 `guide` 说明图片交付方式（本地路径 / MCP `type: \"image\"` / HTTP URL）。\n- **安全隔离与感知修正**：短差分回复与区域 `zoom` 统一包裹 `<screen-data>`；`AMBIGUOUS` 候选补齐 `(x,y)` 坐标；熄屏且 `input=blocked` 无节点时优先返回 `INPUT_BLOCKED_SCREEN_OFF`；重启/拉起页面时清除旧运动遮罩，修复数字 OCR 被误遮蔽的问题；修复结束盯守状态 `seen: seen:` 重复前缀。\n- **视觉图标库、示教拼图与非阻断起点提示**：支持裁剪保存无字按钮模板（`icon:<名称>`）与跨 `done`/`release` 保留示教拼图；空白起点检测改为基于数字键布局与实时 OCR（兼容本地化按键），并在起点不同或残留输入时改为**非阻断 `NOT_AT_START` 提醒 + 附原尺寸示教拼图**（`ImagePolicy` 不再丢弃或压缩 `vscreen_lesson_*.jpg`），照常执行动作以便相似页面复用流程。\n\n## 安装包\n\n- `agent-vscreen-2.1.0.apk`：Android 11+，arm64，需要 Shizuku / 兼容分支或 Root。\n- `agent-vscreen-2.1.0.toolpkg`：Operit 插件（可选）。\n- `SHA256SUMS.txt`：安装前可对照 README 验证签名证书 SHA-256。\n\n## 已知说明\n\n- 本次特权绑定超时修复（#146 / #149）已在健康态与单元测试覆盖，欢迎 Xiaomi / HyperOS 机型反馈实测结果。",
       "package": "com.kilon.agentvscreen",
       "repository": "kilolonion/agent-vscreen",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.0.5",
-      "version": "2.0.5",
-      "versionName": "2.0.5",
-      "publishedAt": "2026-12-16T08:55:16Z",
-      "versionCode": "99",
+      "releaseTag": "v2.1.0",
+      "version": "2.1.0",
+      "versionName": "2.1.0",
+      "publishedAt": "2026-12-24T04:56:21Z",
+      "versionCode": "114",
       "icon": "https://raw.githubusercontent.com/kilolonion/agent-vscreen/45bfbe71529a73ba06dceba738d1e74110919b45/docs/logo.svg",
-      "releaseUrl": "https://github.com/kilolonion/agent-vscreen/releases/tag/v2.0.5",
+      "releaseUrl": "https://github.com/kilolonion/agent-vscreen/releases/tag/v2.1.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 312,
       "apk": {
-        "name": "agent-vscreen-2.0.5.apk",
-        "size": 57701765,
-        "download": "https://github.com/kilolonion/agent-vscreen/releases/download/v2.0.5/agent-vscreen-2.0.5.apk",
+        "name": "agent-vscreen-2.1.0.apk",
+        "size": 58115461,
+        "download": "https://github.com/kilolonion/agent-vscreen/releases/download/v2.1.0/agent-vscreen-2.1.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -22659,6 +22659,9 @@
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.HIDE_OVERLAY_WINDOWS"
           },
           {
             "name": "android.permission.INTERNET"
@@ -22703,7 +22706,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 35,
-        "downloadCount": 131,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "56b14824549e698017eba907cbc3347ee3a4ba30907efbd6068ea51ff4495756"
