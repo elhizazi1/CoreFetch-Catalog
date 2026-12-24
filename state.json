@@ -163380,7 +163380,7 @@
           "name": "OpenManager",
           "shortDescription": "Dual-panel file manager with APK, DEX/Smali, hex and archive tools",
           "longDescription": "<b>OpenManager</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.\n\n<b>Files</b>\n• Two panels side by side: copy, move and compare between them\n• Archives: browse, extract and create ZIP, 7z, RAR, TAR and more; edit inside a ZIP or APK like a folder (cut, copy, paste, delete, rename, create)\n• FTP, SFTP, SMB and WebDAV, bookmarks, recycle bin, search, checksums\n• Encrypted vault (.om4) for private files\n• Icon packs (Classic, 3D, Paper, Material, Duotone and more) and Material You themes\n\n<b>APK and reverse engineering</b>\n• APK info, install, extract, sign (v1–v3) and AntiSplit (APKS/XAPK/APKM to APK)\n• DEX/Smali editor, Java decompiler (JADX), Apktool round trip\n• ARSC and AXML editors, hex editor with data inspector, ELF viewer, SQLite browser\n\n<b>Tools</b>\n• Code editor with syntax highlighting for dozens of languages\n• Terminal with root or Shizuku, and a script auditor that warns before a script touches the system\n• App manager and debloater, running processes, RAM and CPU monitor\n• Image, video (including AV1), audio and PDF viewers\n\n<b>Privacy</b>\nNo ads, no trackers, no Google services. The app only goes online for the servers you add.\n\nSource code (GPL-3.0): https://github.com/uamo11/OpenManager",
-          "changelog": "# OpenManager v3.6.23: API propia en el plugin traductor, aviso para actualizar plugins, iconos corregidos y capturas reales\n\n### 🌐 Tu propia API en el plugin traductor\n- En **Plugins y Temas → ⚙ del traductor** se puede elegir el servicio: **DeepL** (gratis o Pro, se detecta por la clave), **Google Cloud Translation**, **Microsoft Translator**, **LibreTranslate** o cualquier API **compatible con OpenAI** (OpenAI, Groq, OpenRouter, Ollama…). El predeterminado sigue siendo gratis y sin clave.\n- Botón **Probar** para comprobar la clave antes de guardar; si el servicio falla, se muestra su mensaje.\n- La clave se guarda **cifrada con Android Keystore** y solo se envía al servicio elegido: ningún plugin puede leerla. `http://` solo se admite dentro de tu red local (por ejemplo, un LibreTranslate u Ollama en tu PC).\n- **Corregido:** una selección de más de 4000 caracteres se traducía cortada, y con **Reemplazar** se perdía el resto. Ahora se traduce entera por partes, hasta 20 000 caracteres.\n\n### ⬆️ Actualizar plugins y temas\n- Cuando hay una versión nueva aparece **Actualizar a vX** en **Instalados** y en la ficha, y la pestaña indica cuántas hay. Los ajustes del plugin se conservan.\n- La tienda consulta los repos al abrirse (como mucho cada 30 minutos); antes solo lo hacía al pulsar Actualizar.\n- Actualizar un tema que no está en uso ya no lo activa.\n\n### 🖼️ Iconos y capturas\n- Los iconos de la tienda se guardaban para siempre y seguían saliendo los antiguos. Ahora se renuevan, y los logos sin fondo reciben un cuadro que contrasta con el tema.\n- La vista previa muestra las capturas enteras, también las verticales.\n---\n### SHA-256\n```\n8ae206b639ba6ba6c43b63a62f1c3b57b1aa8d3d19260a37f7f46ca1355250f7  OpenManager-v3.6.23-release.apk\n4a0182c3b450385c85f06705a4fe66b6f9068ac79ffc09cece35e589cfa905bc  OpenManager-v3.6.23-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
+          "changelog": "# OpenManager v3.7.0: IAs en la terminal (OpenCode, Antigravity y Claude Code) y Python de verdad con Pip (uv), sin root ni Termux\n\n### 🤖 IAs como plugins\n- En **Plugins y Temas → Tienda** hay tres agentes de programación nuevos: **OpenCode** (modelos gratis, DeepSeek entre ellos, sin cuenta ni clave), **Antigravity** de Google y **Claude Code** de Anthropic. Se descargan de su web oficial, con progreso, y se abren en la terminal de OpenManager.\n- **Mantén pulsada una carpeta → Abrir en…** para trabajar en ella, o ábrelos desde el menú lateral, debajo de Terminal.\n- En **⚙** se elige la carpeta, el modelo (con la lista del propio programa), continuar la última sesión, no preguntar antes de cada acción y opciones extra. Ahí también se ve la versión y el espacio que ocupan, y se actualizan.\n- También son comandos normales de la terminal: `opencode`, `agy`, `claude`.\n\n### 🐍 Pip (uv): Python completo con sus paquetes\n- El plugin **Pip (uv)** instala Python 3.14, 3.13 o 3.12 y **uv**, el gestor de paquetes en Rust. Su botón **Paquetes** instala y quita `numpy`, `requests` y demás sin escribir comandos.\n- **Python Runner lo usa solo** en cuanto está instalado. En la terminal funcionan `python3`, `pip`, `uv` y `uvx`, y los scripts que declaran sus dependencias (PEP 723) se ejecutan con ellas.\n\n### ⚙️ Cómo funciona\n- OpenCode, Claude Code y uv corren en un **Alpine Linux** de 4 MB que se descarga la primera vez, a través de `proot` (~350 KB en el APK). Antigravity es el programa oficial para Android y lo ejecuta directamente el teléfono.\n- Necesitan un teléfono de 64 bits (arm64) con Android 7 o posterior. No funcionan en sesiones root ni bajo la supervisión de Dead Man o DFRoot: lo indican con un mensaje.\n- `om-linux` abre ese Alpine, y `apk add` instala más programas. Tus archivos están en `/sdcard`.\n\n### 🖥️ Terminal\n- **Mensajes nuevos y animados:** conectar y reconectar por SSH o Telnet es ahora una sola línea que se mueve y acaba en `✔` o `✘`, con el número de intento, en vez de una lista de textos fijos. Los túneles, los avisos y el final de cada sesión usan el mismo estilo, y el final ya sale en tu idioma. Animaciones de [CLI kit](https://github.com/benjilx/cli-kit) (MIT).\n- **Tocar una dirección web** ofrece abrirla o copiarla, también si ocupa varias líneas.\n- **Corregido:** el `tar` integrado daba error con los archivos que empiezan por `./`, y volver a abrir un comando ya terminado no lo iniciaba de nuevo.\n---\n### SHA-256\n```\n08a660aebe43c89951fdbc186d0cc5cfa37b79d6a09aeaeb12c9ff0ecae199d2  OpenManager-v3.7.0-release.apk\nc93e964437c32fbbd49ee96dbf75fda7583787177984f67f8162fb32b7037ba2  OpenManager-v3.7.0-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
           "icon": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -163408,14 +163408,14 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/uamo11/OpenManager/dbf8b641fb9fe8f1a23639df95856a5ebc26cb71/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/dbf8b641fb9fe8f1a23639df95856a5ebc26cb71/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/dbf8b641fb9fe8f1a23639df95856a5ebc26cb71/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/dbf8b641fb9fe8f1a23639df95856a5ebc26cb71/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/dbf8b641fb9fe8f1a23639df95856a5ebc26cb71/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/dbf8b641fb9fe8f1a23639df95856a5ebc26cb71/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/dbf8b641fb9fe8f1a23639df95856a5ebc26cb71/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/dbf8b641fb9fe8f1a23639df95856a5ebc26cb71/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+            "https://raw.githubusercontent.com/uamo11/OpenManager/37466673299d9210cd58028fccf0bebd37ab9e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/37466673299d9210cd58028fccf0bebd37ab9e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/37466673299d9210cd58028fccf0bebd37ab9e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/37466673299d9210cd58028fccf0bebd37ab9e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/37466673299d9210cd58028fccf0bebd37ab9e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/37466673299d9210cd58028fccf0bebd37ab9e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/37466673299d9210cd58028fccf0bebd37ab9e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/37466673299d9210cd58028fccf0bebd37ab9e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
           ],
           "package": "com.y.om",
           "repository": "uamo11/OpenManager",
@@ -163448,18 +163448,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.6.23",
-          "version": "3.6.23",
-          "versionName": "3.6.23",
-          "versionCode": "242",
-          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.6.23",
-          "publishedAt": "2026-12-24T01:40:19Z",
+          "releaseTag": "v3.7.0",
+          "version": "3.7.0",
+          "versionName": "3.7.0",
+          "versionCode": "243",
+          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.7.0",
+          "publishedAt": "2026-12-24T08:35:39Z",
           "apk": {
-            "name": "OpenManager-v3.6.23-release.apk",
-            "id": 931643554,
-            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.6.23/OpenManager-v3.6.23-release.apk",
-            "size": 30468699,
-            "sha256": "8ae206b639ba6ba6c43b63a62f1c3b57b1aa8d3d19260a37f7f46ca1355250f7",
+            "name": "OpenManager-v3.7.0-release.apk",
+            "id": 933323808,
+            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.7.0/OpenManager-v3.7.0-release.apk",
+            "size": 30717414,
+            "sha256": "08a660aebe43c89951fdbc186d0cc5cfa37b79d6a09aeaeb12c9ff0ecae199d2",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "31db402d37caaf085204e622271068c9a46471b9973270bba4605a259be6c428"
@@ -163535,7 +163535,7 @@
             ],
             "minSdkVersion": 23,
             "targetSdkVersion": 36,
-            "downloadCount": 12
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -569020,8 +569020,8 @@
         {
           "name": "MuraByte-pixel",
           "shortDescription": "Profiles are matched automatically by exact kernel release (`uname -r`) and page size; dirty builds and Samsung profiles also check the device identity. The bundled 216 profiles co",
-          "longDescription": "Profiles are matched automatically by exact kernel release (`uname -r`) and page size; dirty builds and Samsung profiles also check the device identity. The bundled 216 profiles cover kernels for:\n\nExact per-build coverage is in `conf/`. A few kernels whose factory config cannot run the exploit (5.10/5.15 and one 6.18 build, including the vivo Y300 5G) are kept in `conf/unsupported/` and are not shipped in the APK. If your kernel is missing, you can import a matching profile in the app.\n\n1. Download the latest APK from [**GitHub Releases**](https://github.com/murordev/MuraByte/releases/latest) — direct link: [`MuraByte-v1.0.4.apk`](https://github.com/murordev/MuraByte/releases/download/v1.0.4/MuraByte-v1.0.4.apk). Binaries are distributed only through Releases and are not committed to the source tree.\n\n2. Install it on a supported Android device running Android 16 or newer (see [Supported devices](#supported-devices)).\n\n3. Open the app and tap **Root**:\n\n4. Wait for the wavy progress bar to finish and for the status to show **Jailbreak mode**. The button will turn into **Open KernelSU**.\n\nThe Pixel kernel profile `conf/6.1.162-android14-11-g9dd05ae3a1de-ab16261587.conf` matches every Pixel running this kernel (Pixel 6/6 Pro/6a/7/7 Pro/7a/8/8 Pro/9, etc. — see `conf/`). The Redmi A5 uses `conf/6.18.21-android17-5-gf8ee977e062b-ab16100350-4k.conf`.\n\nRequirements: JDK 17, Android SDK Platform 36, Build-Tools 36, Gradle 8.9+.\n\nexport JAVA_HOME=/path/to/jdk17\n\nexport ANDROID_HOME=/path/to/android-sdk\n\nzipalign -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk app-release-aligned.apk\n\napksigner sign --ks your.keystore --out MuraByte-v1.0.4.apk app-release-aligned.apk",
-          "changelog": "## MuraByte v1.0.4\n\nOne-tap temporary root for Google Pixel and other supported Android devices — a Material You app that bundles the **CVE-2026-98260** exploit, **Shizuku**, and **KernelSU**.\n\n### Highlights\n- Added a Samsung profile for the **Galaxy Tab A9+ 5G (`SM-X216B`)**, Android 16 / One UI 8.0, INS build `X216BXXUDEZH1`\n  - Kernel: `6.1.172-android14-11-32532371-abX216BXXUDEZH1`, 4K pages\n  - Derived from the factory `boot.img` and `vendor_boot.img`; passes F1/F6 checks\n  - Bundled as `conf/samsung/samsung-sm-x216b-6.1.172.conf` (Samsung mode, `device_model = \"SM-X216B\"`, `android_release = \"16\"`)\n- Bundled in the APK: `timer` exploit binary, 216 kernel profiles, Shizuku v13.6.0, and KernelSU Manager v3.3.2\n\n### Install\n1. Download `MuraByte-v1.0.4.apk` below and install it on a supported Android device running Android 16+.\n2. Open the app — the bundled exploit is installed automatically; tap **Root** and follow the prompts for Shizuku and KernelSU Manager.\n3. Start Shizuku (wireless debugging or ADB), grant access, confirm **Root** in the dialog, and wait for **Jailbreak mode**.\n\nVerify root: `adb shell su -c id` → `uid=0(root) ... context=u:r:ksu:s0`\n\n### Notes\n- The Galaxy Tab A9+ 5G profile is newly derived and has not yet been confirmed on physical hardware; please report the result.\n- Root is **temporary** and disappears after a reboot; no bootloader unlock or partition writes.\n- After success, do not kill the parked `timer fake` process — reboot to clean up.\n- The exploit can cause a kernel panic and reboot. Use only on devices you own.\n\n**Developer:** [@murordev](https://t.me/murordev) · **Telegram:** [t.me/murordev](https://t.me/murordev)",
+          "longDescription": "Profiles are matched automatically by exact kernel release (`uname -r`) and page size; dirty builds and Samsung profiles also check the device identity. The bundled 216 profiles cover kernels for:\n\nExact per-build coverage is in `conf/`. A few kernels whose factory config cannot run the exploit (5.10/5.15 and one 6.18 build, including the vivo Y300 5G) are kept in `conf/unsupported/` and are not shipped in the APK. If your kernel is missing, you can import a matching profile in the app.\n\n1. Download the latest APK from [**GitHub Releases**](https://github.com/murordev/MuraByte/releases/latest) — direct link: [`MuraByte-v1.0.5.apk`](https://github.com/murordev/MuraByte/releases/download/v1.0.5/MuraByte-v1.0.5.apk). Binaries are distributed only through Releases and are not committed to the source tree.\n\n2. Install it on a supported Android device running Android 16 or newer (see [Supported devices](#supported-devices)).\n\n3. Open the app and tap **Root**:\n\n4. Wait for the wavy progress bar to finish and for the status to show **Jailbreak mode**. The button will turn into **Open KernelSU**.\n\nThe Pixel kernel profile `conf/6.1.162-android14-11-g9dd05ae3a1de-ab16261587.conf` matches every Pixel running this kernel (Pixel 6/6 Pro/6a/7/7 Pro/7a/8/8 Pro/9, etc. — see `conf/`). The Redmi A5 uses `conf/6.18.21-android17-5-gf8ee977e062b-ab16100350-4k.conf`.\n\nRequirements: JDK 17, Android SDK Platform 36, Build-Tools 36, Gradle 8.9+.\n\nexport JAVA_HOME=/path/to/jdk17\n\nexport ANDROID_HOME=/path/to/android-sdk\n\nzipalign -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk app-release-aligned.apk\n\napksigner sign --ks your.keystore --out MuraByte-v1.0.5.apk app-release-aligned.apk",
+          "changelog": "## MuraByte v1.0.5\n\nOne-tap temporary root for Google Pixel and other supported Android devices — a Material You app that bundles the **CVE-2026-98260** exploit, **Shizuku**, and **KernelSU**.\n\n### Highlights\n- Live exploit output in the main **Log** tab while the Samsung chain is running\n  - `timer fake` stdout is now streamed through the shell service and polled into the Log tab every 350 ms\n  - Previously the Log stopped at `device probe written to /data/local/tmp/timer-debug.log` until the run finished (up to 5 minutes)\n  - The final status line is still shown once, without duplicating the streamed output\n- Bundled in the APK: `timer` exploit binary, 216 kernel profiles, Shizuku v13.6.0, and KernelSU Manager v3.3.2\n\n### Install\n1. Download `MuraByte-v1.0.5.apk` below and install it on a supported Android device running Android 16+.\n2. Open the app — the bundled exploit is installed automatically; tap **Root** and follow the prompts for Shizuku and KernelSU Manager.\n3. Start Shizuku (wireless debugging or ADB), grant access, confirm **Root** in the dialog, and watch the Log tab for live progress.\n\nVerify root: `adb shell su -c id` → `uid=0(root) ... context=u:r:ksu:s0`\n\n### Notes\n- The Galaxy Tab A9+ 5G (`SM-X216B`) profile is included and awaits hardware confirmation; the Log tab now shows where a run stops without needing `/data/local/tmp` access.\n- Root is **temporary** and disappears after a reboot; no bootloader unlock or partition writes.\n- After success, do not kill the parked `timer fake` process — reboot to clean up.\n- The exploit can cause a kernel panic and reboot. Use only on devices you own.\n\n**Developer:** [@murordev](https://t.me/murordev) · **Telegram:** [t.me/murordev](https://t.me/murordev)",
           "icon": "https://raw.githubusercontent.com/murordev/MuraByte/a5533dde74ef72fbe0082c535d4174d3bf38b748/app/src/main/res/drawable-nodpi/logo_murabyte.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -569060,18 +569060,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.0.4",
-          "version": "1.0.4",
-          "versionName": "1.0.4",
-          "versionCode": "5",
-          "releaseUrl": "https://github.com/murordev/MuraByte/releases/tag/v1.0.4",
-          "publishedAt": "2026-12-24T07:07:19Z",
+          "releaseTag": "v1.0.5",
+          "version": "1.0.5",
+          "versionName": "1.0.5",
+          "versionCode": "6",
+          "releaseUrl": "https://github.com/murordev/MuraByte/releases/tag/v1.0.5",
+          "publishedAt": "2026-12-24T08:38:41Z",
           "apk": {
-            "name": "MuraByte-v1.0.4.apk",
-            "id": 932945699,
-            "download": "https://github.com/murordev/MuraByte/releases/download/v1.0.4/MuraByte-v1.0.4.apk",
+            "name": "MuraByte-v1.0.5.apk",
+            "id": 933338980,
+            "download": "https://github.com/murordev/MuraByte/releases/download/v1.0.5/MuraByte-v1.0.5.apk",
             "size": 35872551,
-            "sha256": "ade6f7e10b3ed87688f6f1b723e563bd533ee8f2a809f2f8c535c45c3c2cea46",
+            "sha256": "fbc9be1e4a8ebd5c79c5acea5ad85ce0bd09028a945c9451c8e9f9dca8976969",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "82cce7deb0b1be0be4e9b48f5421dabdae86a361250c1741e2c7438cca34608b"
@@ -604025,6 +604025,95 @@
       "results": {
         "updated": 1,
         "deferred_budget": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2530,
+      "totalApps": 896,
+      "sourceTypes": {
+        "open_source": 344,
+        "source_available": 508,
+        "source_unverified": 35,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 725,
+        "optional": 167,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 858,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 667,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-24T09:16:31.479065+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
