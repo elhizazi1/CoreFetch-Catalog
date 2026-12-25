@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T06:31:18.375121+00:00",
+  "generatedAt": "2026-12-25T06:46:24.193060+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -68852,18 +68852,18 @@
       "longDescription": "デュアルSIM端末で、データ・通話・メッセージの既定SIMを別々に管理するアプリです。電波と通信品質を比較してデータSIMを自動切り替えできます。\n\n「設定」の「端末起動時に自動起動」は初期設定でONです。すでにOFFにしている場合はその設定を維持します。端末起動後は有効にした監視・Wi-Fi復帰だけを再開し、各機能のスイッチや権限、ロック中の制限は変更しません。自動起動がOFFでも、アプリを開くとこれらの機能を再開できます。\n\nAndroid 12（API 31）以降を搭載した `arm64-v8a` 対応のDSDV端末と、ShizukuまたはShizuku Plusが必要です。端末で切り替え方法を検出できた機能だけを有効にします。\n\n安定版 v1.11.4 のターゲットSDKはAPI 37です。リリースAPKでは、R8でコードを圧縮し、未使用のリソースを削除して、収録ロケールを英語と日本語に絞ることで容量を抑えています。\n\n1. [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) または [GitHub Releases](https://github.com/OneUI-Mods/sim-pilot/releases/latest) から配布APKをインストールします。\n\n2. Shizukuを起動してSIM Pilotへのアクセスを許可します。\n\n3. 電話・位置情報の権限を許可し、必要に応じてバッテリー最適化の対象外にします。\n\n4. 「設定」で品質判定とWi-Fi接続時の動作、データプランを確認します。\n\n品質の測定には通信を使用します。Wi-Fi接続中は自動フェイルオーバーを止め、消灯中は監視・通信測定を停止します。切り替えや比較で通信が一時途切れる場合があります。通話中の切り替えは抑制しますが、すべての通信アプリの継続を保証する機能ではありません。\n\n残容量の集計にはOS側の遅延があります。請求や正確な残容量は通信事業者の案内を確認し、必要なら手動残量を使ってください。自動復帰がONでも、Shizukuが起動するまでは切り替えを待ちます。\n\n診断ログは端末内へ保存します。電話番号・ICCID・IMEIは記録しません。回線名、電波値、セル識別情報、通信量、切り替え履歴を含むため、ログを共有する前に内容を確認してください。疎通確認にはAndroidの接続確認先、速度測定にはCloudflare Speed Testを使用します。\n\n自動切り替えを止める場合はスイッチをOFFにします。必要ならデータ・通話・メッセージの既定SIMを手動で戻します。",
       "package": "dev.simpilot",
       "repository": "OneUI-Mods/sim-pilot",
-      "releaseTag": "v1.11.6",
-      "versionName": "1.11.6",
-      "version": "1.11.6",
-      "publishedAt": "2026-12-25T03:49:57Z",
+      "releaseTag": "v1.11.7",
+      "versionName": "1.11.7",
+      "version": "1.11.7",
+      "publishedAt": "2026-12-25T05:41:42Z",
       "sourceType": "source_available",
-      "versionCode": "36",
-      "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.6",
+      "versionCode": "37",
+      "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.7",
       "githubStars": 6,
       "apk": {
-        "name": "SIM-Pilot-1.11.6-release.apk",
-        "size": 2599675,
-        "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.6/SIM-Pilot-1.11.6-release.apk",
+        "name": "SIM-Pilot-1.11.7-release.apk",
+        "size": 2925898,
+        "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.7/SIM-Pilot-1.11.7-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -68907,14 +68907,14 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 37,
-        "downloadCount": 4,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "18014a67e709e973c8723ec4a6cd5ed079cb1fd29436f2c0fbd657f46e3c010b"
         ]
       },
       "variants": [],
-      "changelog": "## 主な変更点 (v1.11.6)\n\nAndroid 16（API 36）実機検証および Galaxy S24 / S25 / S26 / Fold7 / Flip7 / A54 / A55（One UI 7・8.0・8.5・9.0）互換性監査に基づき、以下を強化しました。\n\n- **Android 16 `SignalStrength` ダミー LTE セルによる `5G NSA` 誤判定を防止**: 5G 接続時に全項目未取得（`UNAVAILABLE`）の LTE 要素が併存する環境（arrows M08 等）でも有効値を持つセルのみを選択し、`5G` / `5G NSA` 判定と RSRP/RSRQ/SINR 補完を正確化しました。\n- **`dumpsys netstats --full` 解析の厳密化 (`NetstatsDumpParser`)**: `subId=1` が `subId=10` 等に部分一致する誤合算バグと、`Dev stats` / `Xt stats` / `UID stats` のセクション混在による二重計上リスクを解消しました。\n- **`ISub$Stub` トランザクションコードの 2 段動的解決**: `SystemServiceHelper.getTransactionCode` に加え、`ISub$Stub.getDefaultTransactionName(int)` 走査フォールバックを追加し、Android 15〜17（One UI 7・8.0・8.5・9.0）および他社端末での切替互換性を強化しました。\n- **`POST_NOTIFICATIONS` 権限宣言と非ブロッキング要求**: Android 13〜17 でフォアグラウンドサービスの常駐通知・停止ボタンを表示できるよう対応しました（未許可でも監視自体は継続します）。\n- **Android 15/16/17（API 35+）標準 API・テーマ準拠**: `NetworkCapabilityEvents` の `subscriptionIds` 判定に `SDK_INT >= 35` を追加し、`values-v35/themes.xml` で非推奨システムバー色指定を除外しました。",
+      "changelog": "## 主な変更点 (v1.11.7)\n- Gradle を `9.9.4`、Android Gradle Plugin (AGP) を `9.5.3`、Kotlin を `2.5.0`、Spotless を `8.12.0` の最新安定版へ更新しました。\n- AndroidX / Jetpack Compose 依存ライブラリを最新安定版（`core-ktx 1.20.0`、`activity-compose 1.13.1`、`lifecycle-runtime-compose 2.11.1`、`compose-ui 1.13.1`、`material3 1.5.0`）へ更新しました。\n- `spotlessCheck`・ユニットテスト（`testDebugUnitTest`）・Release ビルド・16 KB ページアライメント・配布署名検証を通過済みです。\n\n## APK 情報\n- **File**: `SIM-Pilot-1.11.7-release.apk`\n- **Version**: `1.11.7` (`versionCode: 37`)\n- **Size**: `2,925,898` bytes\n- **SHA-256**: `6630004354b720b7cfee2276c0320469d54f0f5bbda1d6f68486dcdcaf980b89`",
       "license": "NOASSERTION",
       "embeddedIcon": "data:image/webp;base64,UklGRrIEAABXRUJQVlA4IKYEAACwHwCdASqwALAAPj0ejUQiIaGSTS0AIAPEsrdwtoh8gJ/je8/zRdv5FE3PWd+q6UXmAfpl06PMB+znq59IB/fP931uPoQeWf7In7iekhqtnjb+72i+b0GCHgOS2xF/meNTuF8hUz5PsxDzhjRSL9p6QbV5opAssOnGRsSo6VX94gJs65fdHNJ3UiJhHTfmIDUUhjbI2SZwuxvcF8bgrG6M9TS5Ih98/Ya5Qh7I2hNWNOrwUgDQZzx8NQ3f/dkrfgngEiWXR2uMpBjrt4wTCTIHO9gBpRqFKvvmDKMeQzPhTsGD7VeVvttSyI/wIHCoZT9TguXk7pKxEUYCxN0HTpeaKRftPR+AAP7/DKH/8bal5sJP/0h4GZoAAHmyv2xyhj/JqVA5e4XEJEuoOU+VqGALRnjRridjVbNInTao/7lQ9qTztqe1RbQUPnlQvxALNCKIfW58pKfGQc/QpvxUGsKEsOiei3TmXvjCZCvwBCKzv/P14m/HJqTBo/5HcYeAS5oQGGotHNAekJc7SFQEWQqAhyUF/zEcAEM4ilQRN6J6iohfqPydCEV4P8GV403Pu6FdqRnbZdVRUPx/vUv8wveJzE+tZ6M6YLwvfF5Xbcof36VHED6lzaoGqii6eq8WDT7dPoP/5nfb1F/RXtLf9nq8UefnIOjK/SYGTRCH+E1c6qYb5GPWqkrTh+7kzs40JHQAfshCpeTGtDliSIO6eTHvzZp+mhLFDYJ+NzTl2cJ9LXRwZhwSEF+Jns+iHz+W5H0jTshV2geG4+r2v8NylWmv+j3tEBZfuHru0/u1yh/48LxbyTsWnIstBcYy6pGM3qlyT0ooU49H4TdrZBtaZLuGfuFugX5u6a9yZ4CzVoOXGgUvsYnhDTpYljfeCaBhrCvGbvWTEaBmuVdWnCr59FiZ8idv26em+3tdqVa+lzyDlAr1ZcCYtca6OXJXdfm0Hka9wJpVF2PuDxsQJgMA9nWymq1LI9WyCnjajtW1r8Q+HYKLUgV58v/MxH79Narih6e7fR/kRprRr8HNvtZb7xQ4jWvCdNDAUz7YsJRHKVroMOcyBzqsiwOzshuiAiFC6FD6krx2zvxp+pkUpCB2E6QZ0Y/NmXWmlQDuyZfOL5fx+WCrOmlvlFsdr3l30wwIMh2TN1NpZB4mABHmS/08gv3/aA4YI0h/kM+ZZyq7Ot0yhn/k1//X4t17vrxsU4+0jIVg3kdmPcEuurt5v8aVY9sMQ5caL8EXwpnchX3Au56bZ6e/WPBRMe6IBoQXXMttXIcsIwVTYrzHcVTqwdwhLE+ivElkl63ql+Xq/wgBj/GB3oAHodDVv6rvlzFEPPGMMd07R+DCzFyRmBd26aaZsg+UU7sy2hRGt4phkE0JT9VSpp5hUYGwrwzx+Yiy1riUZ5DGN7RNbfcDmys6cmZxuJLuMVcE/WLY3e/SIBj7cBcFNqW56BZz3f8c7YvL/B/Kf2fgr7Gx6ucTg5g9NYrM4OrQv7yn9SKDhzvteXY08N7/YF344hfvfP/tE91bjbl8NW3wP6+L1Au1Xm/+u96IbOd6Zv0KZ55LgQKvVry6yQB4aAAAAAAAAA=="
     },
