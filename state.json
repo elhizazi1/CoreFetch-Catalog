@@ -464563,7 +464563,7 @@
           "name": "Bellatrix",
           "shortDescription": "Bellatrix turns an Android device into a coherent desktop workspace: floating windows, a real",
           "longDescription": "Bellatrix turns an Android device into a coherent desktop workspace: floating windows, a real\n\ntaskbar, a start menu, an action center, and a full suite of built-in utilities. One runtime drives\n\nthe whole shell. Guest apps, terminals, files, and coding agents all open inside Bellatrix windows\n\nusing Bellatrix UI — there is no second home screen or parallel desktop to switch to.\n\nBellatrix home is hard-coded to one page. Widgets and faces are ordinary tiles on that native home;\n\nan owl file's `page:` is ignored, and tiles may overlap. Long-press empty home to create a widget file\n\nor to edit the two declarative surface files: `~/.config/bellatrix/widgets/home.owl` and\n\n`~/.config/bellatrix/widgets/taskbar.owl`. `home.owl` draws over the real desktop area; `taskbar.owl`\n\nrestyles the real native taskbar views themselves — there is no second taskbar. They start transparent,\n\nso the shipped Bellatrix look stays; set an opaque `background`, `radius`, `border`/`borderColor`,\n\n`padding`, a visible `Flex`/`Row`/`Column` `gap`, or a visible `Text` color in `taskbar.owl` to change\n\nthe native bar. Lay modules out with `Flex`, `Box`, `Anchor` and the `anchor` property (owl 24),",
-          "changelog": "# Bellatrix v3.4.29\n\n## What's New / Changelog\n\n\n### Fixed\n- App drawer search matched letters anywhere in an app's name, so typing \"c\" listed apps with a \"c\" in the middle: `rank()`/`strongMatch()` now only match from the start of the name, a word or its initials (substring and out-of-order matches are gone).\n- The app drawer didn't list apps alphabetically in every section: `android.drawer` now hands them over sorted by name, so each kind's section reads A-Z whatever order its source lists in.\n- Android apps could vanish from the drawer and stay gone until the next package change: a failed `LauncherApps` listing (a transient binder error) emptied that profile's apps and pinned shortcuts; both now keep what they showed until a listing succeeds.\n- The drawer's \"open in window\" action on Android apps and shortcuts launched a system freeform window; the entry is gone for them now — `window` is only offered for owl and Linux apps, which open in Bellatrix's own window layer.\n\n## Install\n\n- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29).\n- Download `Bellatrix-3.4.29-e405d2d.apk` from this release and open it to install.\n- Or open this release in Chrome and tap the APK asset.\n- **PC Update → Check for updates** inside the launcher also reads this release.\n- If replacing a build with a different signing certificate, uninstall it first.\n\n## Verification\n\n- SHA-256: `76ab7daa07c5f53266bbaf96422980bccfcbce9c8934cb666ff82c120b896bfd`\n- Version code: 129\n- Signed and assembled by GitHub Actions only, from commit `e405d2d92c0088041784259ddd3fe3d544806358`.\n\n## Full Changelog\n\nhttps://github.com/Zaineedyou/Bellatrix/compare/v3.4.28...v3.4.29",
+          "changelog": "# Bellatrix v3.4.31\n\n## What's New / Changelog\n\n\n### Added\n- Free custom color picker in **Settings > Personalize > Colors** replacing the fixed 48-swatch grid: includes a rounded `#rrggbb` hex input with an **Apply** button, a 6-swatch recent/preset row with contrast-aware checkmark, a 2D Saturation/Value gradient square, and a rainbow Hue slider (`ColorPickerView.kt`, `CustomAccent.kt`).\n- Dragging the picker live-previews the full Color Theme (taskbar, app drawer, Settings window, sidebar, cards, and switch tracks) before committing on release, swatch tap, Apply, or keyboard Done.\n- Arbitrary custom hex colors are mapped to the nearest built-in `ThemeColor*` style for XML `?colorPrimary` resources, while `AccentTheme` and `CustomAccent.applySwitchTint` apply the exact chosen hex across themed surfaces and switch tracks.\n\n## Install\n\n- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29).\n- Download `Bellatrix-3.4.31-a638d7d.apk` from this release and open it to install.\n- Or open this release in Chrome and tap the APK asset.\n- **PC Update → Check for updates** inside the launcher also reads this release.\n- If replacing a build with a different signing certificate, uninstall it first.\n\n## Verification\n\n- SHA-256: `afe9a5c1da8989d1c8f1ce016fdd515f2ee9600f533b207a1612361580c5889c`\n- Version code: 131\n- Signed and assembled by GitHub Actions only, from commit `a638d7d7eb29cf92401ffac91e40b4365a8265f3`.\n\n## Full Changelog\n\nhttps://github.com/Zaineedyou/Bellatrix/compare/v3.4.30...v3.4.31",
           "icon": "https://raw.githubusercontent.com/Zaineedyou/Bellatrix/8627e36ed4d0c625c28223a1299b904873cfe46f/app/src/main/res/drawable-hdpi/notification_oversize_large_icon_bg.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -464599,18 +464599,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRvQCAABXRUJQVlA4IOgCAABQGACdASqwALAAPj0ejkSiIaGRfFyMIAPEtLdxoA5Bltdk8/inVm5LZIB9lfvFdD4d9bNcqZen9q+6f2U/QH/S/v3wBfyf+x9Uf9nvYl/VUWE3Fwz4GcXDPgZxcM5v2RBSWgXDOWobhwD5cngofBRSswvW08HR7SKqUff28P63PR6dAs4si7auUspnpCjI6jr03hXjPbDDUySqBkj8WcSemh2YgyIFgZoSL6vTnwnkFu5j3hXjPgX5rqgRcBBf+1m2opVMbailUxtmQAD+/3FW87HtcAAA6xN3/sp+7e6alb8rV6NL+rfLOzdfDBfY3lP0TQwUVX3/809evy2lDFf7MFYcn2q1ybf18YTXu6BRajt88RF1N32XWP2gP/DfGysq4A9DICw+3qhoSLu5Bjtbd02UBcQyRMx03AF1WL3r7TQ8/utC8MmMZLYwGYbMM/Pdru5LWezHO0ziXJW5Qbz7x/jFvXcSZPMVsxkdR1CDCex6Nuybt7PkrrFlyPH1QGoo72kerH1DypX5iRfYsrYYMGaWVmamkEMcShp6d9AtUkTL26zGlXGcoyj8u9RYU4nptZO3uSctTbvEuGLUN/QTCtqt6bmzcD0ONpdXzMzCFYlq7mHwaVO64n7Mjk8nkCNeXtouB3fCQ6IZ17lXIsY1RrIfCVDmjX0/WCr1CMerDAx394wT+We3Rn4RHKI4uakjdDI2VQoKU5niO0VeGsWUO/8P6i1/+wyY7yx/MZ8b9QcxY06UfnqFZ3tFVX8880cCL7lMZE21mzNNePvl1RsQoWcQ7y9Ui/xR44fqirMDh/M/TrNaBzcAJbWv/ejLaAOeWLl+eN6Mant/51V9qOSupQlr/hP/a+/Kk8q1Yrc5zSzPJCraI+Vq1QJTDAcmWaVAvCl/pbxiZ09QoX71SWA1Yi5lcMf+Jetaub4qPx7fk/6146KTwY7LsOKfK60t9L5iSNs4TKSobgJQHsunl3e7nu897EAAAAA=",
-          "releaseTag": "v3.4.29",
-          "version": "3.4.29",
-          "versionName": "3.4.29",
-          "versionCode": "129",
-          "releaseUrl": "https://github.com/Zaineedyou/Bellatrix/releases/tag/v3.4.29",
-          "publishedAt": "2026-12-24T19:09:51Z",
+          "releaseTag": "v3.4.31",
+          "version": "3.4.31",
+          "versionName": "3.4.31",
+          "versionCode": "131",
+          "releaseUrl": "https://github.com/Zaineedyou/Bellatrix/releases/tag/v3.4.31",
+          "publishedAt": "2026-12-25T02:48:06Z",
           "apk": {
-            "name": "Bellatrix-3.4.29-e405d2d.apk",
-            "id": 936283477,
-            "download": "https://github.com/Zaineedyou/Bellatrix/releases/download/v3.4.29/Bellatrix-3.4.29-e405d2d.apk",
-            "size": 114330873,
-            "sha256": "76ab7daa07c5f53266bbaf96422980bccfcbce9c8934cb666ff82c120b896bfd",
+            "name": "Bellatrix-3.4.31-a638d7d.apk",
+            "id": 938120604,
+            "download": "https://github.com/Zaineedyou/Bellatrix/releases/download/v3.4.31/Bellatrix-3.4.31-a638d7d.apk",
+            "size": 114349237,
+            "sha256": "afe9a5c1da8989d1c8f1ce016fdd515f2ee9600f533b207a1612361580c5889c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9cc3ba01c15dda28628d079403132adcd8565f0a6608458801792b7122dc16bc"
@@ -464726,7 +464726,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 2
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -490184,7 +490184,7 @@
           "name": "YANavGesture",
           "shortDescription": "Some phones (especially Xiaomi / HyperOS devices) disable full-screen swipe gestures as soon as you switch to a custom launcher like Nova, Niagara, or Lawnchair, forcing you back t",
           "longDescription": "Some phones (especially Xiaomi / HyperOS devices) disable full-screen swipe gestures as soon as you switch to a custom launcher like Nova, Niagara, or Lawnchair, forcing you back to three navigation buttons.\n\nSet up the **Left edge**, **Right edge**, and **Bottom edge** independently — or split the left and right edges into **Top half** and **Bottom half** for twice as many shortcuts:\n\n1. Download the latest `yanavgesture.apk` from **[Releases](https://github.com/sujansujan/YANavGesture/releases/latest)** and install it.\n\n2. On Android 13 or newer, Android blocks accessibility permissions for sideloaded apps until you allow them: go to **Settings → Apps → YANavGesture → ⋮ (top right) → Allow restricted settings**.\n\n3. Turn on **YANavGesture** in **Settings → Accessibility**, then open the app and follow the quick setup checklist.\n\n4. *(Optional)* To hide the system gesture bar or unlock dynamic app shortcuts, open **Gesture settings → ADB permissions (Shizuku)** inside the app.\n\nThis program is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.",
-          "changelog": "This update eliminates heavy behind-the-scenes work across gestures, app switching, banking-app pause, and settings screens — making the app feel snappier while using far less battery and memory.\n\n### What's Improved\n- **Instant app shortcuts:** Instead of re-scanning every app on your phone on every shortcut swipe or overlay reload, YANavGesture now reads shortcuts once in bulk, remembers them for 10 minutes, and automatically refreshes only the specific app that changes when you install or update apps.\n- **Snappier app switching & Recent apps strip:** Swiping to your previous app no longer re-reads up to 24 hours of app history or checks dozens of unused apps. It tracks recent apps incrementally, stops as soon as it finds what it needs, and caches app names and icons.\n- **Much lighter \"Bank Pause\" monitoring (100×+ less work over long sessions):** Checking whether you've left your banking app now runs quietly in the background and only looks at what changed in the last second instead of re-reading your entire session from the start every second.\n- **Smarter, quieter keyboard detection:** *Avoid keyboard* now ignores unrelated screen events, bundles rapid keyboard slide animations into a single check, and waits if your finger is mid-swipe.\n- **Settings & app pickers open immediately:** The App Picker, Favourite Apps, Bank Apps, and Swipe Action Picker now load only the apps currently visible on screen (instead of decoding every app icon on your phone up front), cutting startup lag and memory usage dramatically.\n- **Smoother 120 Hz gesture bubbles:** Reuses memory buffers and pre-measures action labels once instead of allocating temporary objects on every single animation frame, reducing micro-stutters while dragging from the edge.\n\n\n\n**Full Changelog**: https://github.com/sujansujan/YANavGesture/compare/v1.0.0...v1.1.0",
+          "changelog": "- **Fixed vertical drag jitter in \"Adjust on screen\":** Dragging a side touch strip up or down on your screen now follows your finger smoothly without bouncing or stuttering, and always uses your latest height and left/right settings.\n\n\n\n**Full Changelog**: https://github.com/sujansujan/YANavGesture/compare/v1.2.0...v1.2.1",
           "icon": "https://raw.githubusercontent.com/sujansujan/YANavGesture/2666562dcd7e8265012a47dfcf4fca8da5f8a96b/docs/branding/navgesture-logo.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -490214,18 +490214,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.1.0",
-          "version": "1.1.0",
-          "versionName": "1.1.0",
-          "versionCode": "15",
-          "releaseUrl": "https://github.com/sujansujan/YANavGesture/releases/tag/v1.1.0",
-          "publishedAt": "2026-12-22T03:51:09Z",
+          "releaseTag": "v1.2.1",
+          "version": "1.2.1",
+          "versionName": "1.2.1",
+          "versionCode": "17",
+          "releaseUrl": "https://github.com/sujansujan/YANavGesture/releases/tag/v1.2.1",
+          "publishedAt": "2026-12-25T02:54:32Z",
           "apk": {
             "name": "yanavgesture.apk",
-            "id": 919399181,
-            "download": "https://github.com/sujansujan/YANavGesture/releases/download/v1.1.0/yanavgesture.apk",
-            "size": 3727519,
-            "sha256": "64189e5008959116d99a5e652d43019e4bef4ce915a899b522c480df3f9ec4e9",
+            "id": 938146330,
+            "download": "https://github.com/sujansujan/YANavGesture/releases/download/v1.2.1/yanavgesture.apk",
+            "size": 3767124,
+            "sha256": "1161757d8ffd79ad2f638f9106375d7ebbaf4d96eaa31511a786c563b6fafe6b",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6afd8bb98599dd74c513c9f787a370ff118a39c9cf19fa19b1c164ba3bdb96d1"
@@ -611006,6 +611006,97 @@
       "results": {
         "updated": 2,
         "unchanged": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T03:46:25.746445+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
+        "updated": 2,
+        "deferred_source": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
