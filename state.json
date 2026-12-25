@@ -595954,8 +595954,8 @@
         {
           "name": "wystore",
           "shortDescription": "Wy Store — единый магазин приложений для Android с открытым исходным кодом (MIT). Он объединяет российские приложения из RuStore, популярные зарубежные приложения, недоступные в ро",
-          "longDescription": "Wy Store — единый магазин приложений для Android с открытым исходным кодом (MIT). Он объединяет российские приложения из RuStore, популярные зарубежные приложения, недоступные в российском регионе, через открытый индекс [Wy Store Library](https://github.com/wyrtensi/wystore-library), релизы с GitHub и репозитории F-Droid — без входа в аккаунт, без аналитики и без рекламы.\n\nИндекс [Wy Store Library](https://github.com/wyrtensi/wystore-library) хранится как статический JSON на GitHub: учётные данные вышестоящих сервисов в клиент не входят, вход в аккаунт Google пользователю не требуется.\n\nWy Store использует каталог и серверы RuStore, но разрабатывается независимо от его команды и не является официальным клиентом RuStore. Подробности — в [DISCLAIMER.md](DISCLAIMER.md).\n\nОтдельной сборки нет: тот же APK ставится на Android TV и Google TV с Android 9 и новее и\n\nпоявляется в лаунчере телевизора. Тип устройства определяется сам; если приставка определилась\n\nкак телефон, его можно выбрать вручную в **Настройки → Внешний вид → Тип устройства** (авто,\n\nрядом с названием Wy Store стоит метка «ТВ». Кнопка «Назад» ведёт наружу: из содержимого в меню,\n\nиз меню на Главную, с Главной — выход. После возврата фокус стоит на той карточке, которую\n\nна телевизоре нет, поэтому приложения, готовые к установке или обновлению, собраны в ряд вверху\n\nприложений, которые ждут загрузки или установки, на вкладке «Приложения».\n\nзначки, ряды карточек идут до краёв экрана, а названия на карточках занимают до трёх строк.\n\nтелефона, то и из всего RuStore, плюс GitHub, Wy Store Library и F-Droid.",
-          "changelog": "Крупное обновление Wy Store: новый дизайн Wy Hub с плавающей панелью навигации 4+1 и фоновым\nградиентом для светлой и тёмной темы, полная поддержка Shizuku / Shizuku Next / Sui и F-Droid,\nобновлённый интерфейс Android TV, переработанные главная, поиск, карточки, вкладка «Приложения» и\nмастер первой установки, а также серия важных исправлений очереди загрузок, уведомлений и\nсамообновления.\n\n### Добавлено\n\n- **Тихая установка через Shizuku, Shizuku Next и Sui.** Wy Store умеет устанавливать и обновлять\n  одиночные и split-APK без root-прав, с потоковой передачей в сессию `pm`, ожиданием холодного\n  старта binder в фоне (`awaitReady`), журналом сессий (`ShizukuInstallJournal`) для безопасного\n  восстановления после сбоев и самообновления, а также автоматическим откатом к системному\n  установщику при недоступности службы.\n- **Подтверждение при выборе Shizuku или Root.** При переключении на Shizuku или Root в настройках\n  телефона, настройках TV и мастере первой установки появляется предупреждающий диалог с честным\n  пояснением, что без дополнительной настройки работает только стандартный режим, а автообновление\n  в нём зависит от прошивки и Google Play Защиты.\n- **Источник F-Droid (`index-v2`).** Добавлена поддержка официального репозитория F-Droid,\n  подключаемого пресета IzzyOnDroid и пользовательских HTTPS-репозиториев с дисковым кэшем (TTL 6\n  часов, ETag / `Last-Modified`), подбором версий по ABI/SDK и проверкой SHA-256.\n- **Мастер первой установки (3 шага).** Помогает выбрать источники, способ установки с разрешениями\n  и безопасно принять приложения из RuStore на месте без удаления и потери данных (с подсказкой\n  удалить RuStore после переноса). При обновлении с прежних версий мастер пропускается\n  автоматически; его всегда можно запустить заново из настроек.\n- **Интерфейс Android TV уровня Wy Hub v0.7.** Добавлены атмосферный фоновый градиент, стеклянная\n  верхняя панель со счётчиком обновлений, рейтинги на карточках, фильтры источников и F-Droid в\n  поиске, живой прогресс загрузок и причины пауз, счётчик скачиваний под кнопкой, сворачиваемое\n  «Что нового» над скриншотами, сворачиваемая «Дополнительная информация» и динамические фильтры\n  установщиков во вкладке «Приложения».\n- **Расширенный каталог GitHub и быстрое добавление репозитория.** Подборка расширена до 96+\n  приложений с открытым кодом; кнопка `+` в поиске открывает диалог добавления репозитория,\n  принимающий как полную ссылку GitHub, так и короткую запись `owner/repo`.\n- **Обратная связь на `wystore.ru/feedback/`.** Добавлена анонимная веб-форма без входа в аккаунт\n  для отчётов об ошибках, предложений и запросов приложений из Google Play (достаточно указать\n  название, ссылка необязательна) с подхватом темы, акцента и языка из приложения и ссылкой на\n  Telegram-чат сообщества.\n- **Звук уведомлений об обновлениях.** Уведомления о найденных обновлениях по умолчанию приходят\n  без звука; включить звук можно отдельным переключателем в настройках уведомлений.\n\n### Изменено\n\n- **Навигация Wy Hub 4+1 и переименование вкладок.** Нижняя панель переработана в плавающую\n  стеклянную капсулу с отдельной кнопкой поиска и плавным индикатором; разделы переименованы в\n  «Главная», «Обновления» и «Приложения».\n- **Адаптивный фоновый градиент и карточки.** На фон добавлено мягкое свечение под цвет акцента\n  для светлой и тёмной темы, улучшена вёрстка иконок (включая адаптивные иконки без обрезки),\n  переходов, анимаций загрузок и нажатий, а также адаптация под компактные экраны.\n- **Единый поиск с фильтрами.** Выпадающие списки источника и категории объединены в одну строку;\n  карточки категорий на главной открывают поиск сразу по выбранной категории; лишние предупреждения\n  и метки из шапки убраны.\n- **Страница приложения.** Счётчик загрузок перенесён под кнопку установки, раздел «Что нового»\n  вынесен над скриншотами и свёрнут по умолчанию (дата релиза всегда видна), добавлена сворачиваемая\n  «Дополнительная информация» с именем пакета и отпечатком подписи SHA-256.\n- **Умная вкладка «Приложения».** Добавлено автоматическое определение установщиков на устройстве\n  (Wy Store, RuStore, Google Play, AppGallery, Galaxy Store, GetApps, F-Droid и другие),\n  компактные двухрядные фильтры по магазину, принятию и автообновлению и алфавитная сортировка\n  всех приложений с учётом локали (на телефоне и Android TV).\n- **Оценка подписи из каталога.** Несовпадение устаревшего отпечатка из метаданных источника больше\n  не блокирует установку и обновление: фактическая совместимость проверяется по реальным сертификатам\n  APK и установленного приложения (а для самообновления `app.wystore` строгая проверка подписи\n  остаётся обязательной во всех режимах).\n- **Расширена совместимость Wy Store Library.** Улучшены подбор сплитов под характеристики\n  устройства (`minSdk`/`maxSdk`, ABI с откатом 64/32-бит, плотность экрана, языки) и отображение\n  статусов совместимости.\n- **Сайт и документация.** Обновлены 8-слайдовый лендинг, все 9 README и набор из 62 необрезанных\n  скриншотов (без наложенных виртуальных часов, со всеми экранами телефона и обновлённого Android TV);\n  убран скачок текста при переходе к разделам «Приватность» и «Установка».\n\n### Исправлено\n\n- **Повторное скачивание обновлений и зависшие очереди.** Исправлены ситуации, когда кнопка\n  «Проверить обновления» заново перекачивала уже установленные или несовпадающие с каталогом версии,\n  а проверки и загрузки застревали в очереди (добавлены таймауты проверок, приоритет отмены\n  периодической задачи при ручной и освобождение осиротевших передач).\n- **Приоритет новых установок и остановка серии после отмены.** Скачивание и установка нового\n  приложения теперь всегда идут впереди фоновых обновлений; в ручном режиме первая отмена системного\n  окна установки останавливает остальную серию вместо бесконечного показа окон.\n- **Приоритет и восстановление самообновления через Shizuku.** Ручной запуск обновления Wy Store\n  получает приоритет даже при выключенной автоустановке обновлений, а сбой процесса на шаг",
+          "longDescription": "Wy Store — единый магазин приложений для Android с открытым исходным кодом (MIT). Он объединяет российские приложения из RuStore, популярные зарубежные приложения, недоступные в российском регионе, через открытый индекс [Wy Store Library](https://github.com/wyrtensi/wystore-library), релизы с GitHub и репозитории F-Droid — без входа в аккаунт, без аналитики и без рекламы.\n\nИндекс [Wy Store Library](https://github.com/wyrtensi/wystore-library) хранится как статический JSON на GitHub: учётные данные вышестоящих сервисов в клиент не входят, вход в аккаунт Google пользователю не требуется.\n\nWy Store использует каталог и серверы RuStore, но разрабатывается независимо от его команды и не является официальным клиентом RuStore. Подробности — в [DISCLAIMER.md](DISCLAIMER.md).\n\nОтдельной сборки нет: тот же APK ставится на Android TV и Google TV с Android 9 и новее и\n\nпоявляется в лаунчере телевизора. Тип устройства определяется сам; если приставка определилась\n\nкак телефон, его можно выбрать вручную в **Настройки → Внешний вид → Тип устройства** (авто,\n\nв шапке — чистый логотип-надпись `Wy Store` с меткой «ТВ» без дублирующей квадратной иконки.\n\nПри холодном старте фокус стабильно устанавливается на Главной, а навигация D-pad по вкладкам\n\nограничена их границами. Кнопка «Назад» ведёт наружу: из содержимого в меню, из меню на Главную,\n\nс Главной — выход. После возврата фокус стоит на той карточке, которую открывали. На вкладке\n\n«Приложения» доступна сортировка с пульта по названию или дате обновления.\n\nна телевизоре нет, поэтому приложения, готовые к установке или обновлению, собраны в ряд вверху",
+          "changelog": "Обновление про экономию трафика и удобство: дельта-обновления ZSTD для RuStore и Wy Store Library,\nновый мастер первой установки со стартовыми приложениями по категориям, единая студия масштаба,\nсортировка и компактные фильтры во вкладке «Приложения», надёжная фоновая проверка в рабочем\nпрофиле и Shelter, новый фирменный логотип Wy Store, доработанный интерфейс Android TV и серия\nисправлений для Android 9–12 и Android TV 11.\n\n### Добавлено\n\n- **Дельта-обновления ZSTD для RuStore.** Вместо полного APK Wy Store скачивает только разницу между\n  установленной и новой версией (протокол v5 с проверкой хешей нормализованного APK до и после\n  распаковки и сопоставлением сплитов по хешу), а при любой ошибке незаметно переходит на обычную\n  загрузку. Крупные обновления занимают в разы меньше трафика.\n- **Дельта-обновления для Wy Store Library.** Библиотека публикует статические ZSTD-патчи между\n  релизами, а приложение применяет их с проверкой SHA-256 и откатом на полный APK.\n- **Переключатель дельта-обновлений.** В «Настройки → Установка и обновления» дельта-загрузку можно\n  отключить, если она не нужна.\n- **Подсказки поиска и история версий RuStore.** Во время набора под строкой поиска появляются\n  подсказки RuStore, а в карточке «Что нового» можно раскрыть описания предыдущих версий.\n- **Пакетная проверка обновлений RuStore.** Установленные приложения проверяются одним запросом, а\n  пакеты, которых нет в RuStore, запоминаются на сутки и не опрашиваются повторно (ручная проверка\n  этот кэш обходит).\n- **Мастер первой установки из 4 шагов.** Новый шаг предлагает стартовые приложения по категориям\n  (маркетплейсы, продукты, банки и другие): в каждую категорию можно зайти и отметить нужное, а\n  выбранное видно под категорией. Остальные приложения и игры доступны в поиске и каталоге после\n  настройки.\n- **Студия масштаба и плотности.** В «Внешний вид и язык» собраны масштаб интерфейса, размер текста и\n  плотность с пресетами и живым предпросмотром.\n- **Сортировка во вкладке «Приложения».** Список можно упорядочить по названию или по дате последнего\n  обновления, в прямом и обратном порядке, чтобы сразу видеть, что обновилось последним. На Android\n  TV сортировка доступна с пульта.\n- **Страница поддержки проекта.** На сайте появилась страница `wystore.ru/donate/`, а в настройках —\n  ссылка на неё с учётом темы, акцента и языка приложения.\n- **Сезонное оформление.** Лёгкая гирлянда и новогодняя шапка на кнопке настроек с экономной\n  отрисовкой; отключается одним переключателем в «Внешний вид и язык».\n\n### Изменено\n\n- **Новый фирменный логотип.** Надпись Wy Store нарисована в стиле букв с иконки приложения и\n  используется в шапке приложения, на баннерах и на сайте.\n- **Компактные фильтры во вкладке «Приложения».** Сортировка, источник и статус собраны в три\n  выпадающих меню с кнопкой «Сбросить», а строка поиска подписана «Название приложения или пакета»\n  на всех языках.\n- **Шапка экранов.** Уменьшен отступ между надписью Wy Store и названием раздела.\n- **Интерфейс Android TV.** Экраны TV приведены к стилю телефонной версии с сохранением управления с\n  пульта; из шапки убран дублирующийся значок рядом с надписью Wy Store.\n- **Настройки и «О приложении».** Разделы упорядочены: центр разрешений остаётся в главном меню,\n  отчёт диагностики перенесён под обратную связь, а «О Wy Store» — в конец списка.\n- **Анимации и отклик.** Резкие вспышки нажатий и мигающие индикаторы заменены мягкой подсветкой\n  в форме элемента; при нажатии на значок приложения сразу показывается загрузка карточки.\n- **Карточки обновлений.** На узких экранах метки версии и источника больше не перемешиваются с\n  кнопками действий.\n\n### Исправлено\n\n- **Фоновая проверка обновлений в рабочем профиле и Shelter.** Раньше приложение в рабочем профиле\n  могло не проверять обновления, пока его не откроешь вручную. Теперь проверка перепланируется после\n  разблокировки и обновления приложения, пропущенные проверки догоняются, в центре разрешений есть\n  отдельная подсказка про батарею для рабочего профиля, а состояние проверок видно в диагностике.\n- **Холодный старт на Android TV.** Приложение больше не открывается сразу на настройках из-за\n  перехвата фокуса, а навигация пультом по верхней панели не уходит за её края.\n- **Установка через Shizuku и Root с дельта-патчами.** Исправлены сбои установки и проверки подписи\n  при применении патчей; на 32-битных устройствах словарь патча больше не занимает место в куче\n  Java, а подписи приложений из F-Droid при замене источника берутся на языке приложения.\n- **Совместимость с Android 9–12 и Android TV 11.** Исправлены нечитаемые значки навигационной\n  панели в тёмной теме на Android 9, лимиты памяти дельта-патчей на 32-битных и слабых устройствах,\n  статус уведомлений ниже Android 13, язык приложения после холодного старта, падения на прошивках\n  без системных экранов настроек и файлового выбора, ложное включение тихих обновлений ниже Android\n  12 и обрезанная метка «Готово к установке» на карточках TV.\n- **Плавность вкладки «Поиск».** Возврат на вкладку с уже введённым запросом больше не притормаживает\n  анимацию нижней панели.\n- **Надёжность источников.** Исправлены отмена загрузок и выбор подписи для F-Droid и IzzyOnDroid, а\n  также обработка сессий Shizuku.\n\n### Файлы релиза\n\nВ релизе два файла, `wystore-0.8.0.apk` и `wystore.apk`, — это **один и тот же APK**, собранный один\nраз и подписанный одной подписью. Можно выбрать любой: имя с версией удобно для хранения,\nа `wystore.apk` даёт постоянную ссылку на актуальную сборку.\n<!-- wystore-virustotal:start -->\n[![VirusTotal](https://img.shields.io/static/v1?label=VirusTotal&message=v0.8.0%3A+0%2F68&color=40835b&style=flat&logo=virustotal&logoColor=white&labelColor=202938)](https://www.virustotal.com/gui/file/aa885ff38da263365ac5de77e665be71e33c4b8fd0dc653cf988c37e7b8e15be)\n\nVirusTotal: 0 malicious, 0 suspicious / 68 completed engine results  \nAPK SHA-256: [aa885ff38da263365ac5de77e665be71e33c4b8fd0dc653cf988c37e7b8e15be](https://www.virustotal.com/gui",
           "icon": "https://raw.githubusercontent.com/wyrtensi/wystore/eccc1d145a9f3ae88c55be025e295a7b5c122948/deploy/telegram-feedback-bot/dist/icon.webp",
           "banner": "https://raw.githubusercontent.com/wyrtensi/wystore/eccc1d145a9f3ae88c55be025e295a7b5c122948/app/src/main/res/drawable-xhdpi/tv_banner.png",
           "declaredRequiresShizuku": null,
@@ -595990,18 +595990,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.7.0",
-          "version": "0.7.0",
-          "versionName": "0.7.0",
-          "versionCode": "53",
-          "releaseUrl": "https://github.com/wyrtensi/wystore/releases/tag/v0.7.0",
-          "publishedAt": "2026-12-24T05:16:46Z",
+          "releaseTag": "v0.8.0",
+          "version": "0.8.0",
+          "versionName": "0.8.0",
+          "versionCode": "54",
+          "releaseUrl": "https://github.com/wyrtensi/wystore/releases/tag/v0.8.0",
+          "publishedAt": "2026-12-25T12:22:02Z",
           "apk": {
-            "name": "wystore-0.7.0.apk",
-            "id": 932505804,
-            "download": "https://github.com/wyrtensi/wystore/releases/download/v0.7.0/wystore-0.7.0.apk",
-            "size": 36036545,
-            "sha256": "aafd331888675894d671378a2dd22b36b5e1e7ec67d8c0d1b358ecf8b2935114",
+            "name": "wystore-0.8.0.apk",
+            "id": 940483343,
+            "download": "https://github.com/wyrtensi/wystore/releases/download/v0.8.0/wystore-0.8.0.apk",
+            "size": 39546654,
+            "sha256": "aa885ff38da263365ac5de77e665be71e33c4b8fd0dc653cf988c37e7b8e15be",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "33dcb50061a08190f68bbee2d743be38ad4f7307d98dc18dd7e76719c815a258"
@@ -596058,17 +596058,17 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 45
+            "downloadCount": 17
           },
           "variants": [
             {
               "name": "wystore.apk",
-              "id": 932505808,
-              "download": "https://github.com/wyrtensi/wystore/releases/download/v0.7.0/wystore.apk",
-              "size": 36036545,
-              "sha256": "aafd331888675894d671378a2dd22b36b5e1e7ec67d8c0d1b358ecf8b2935114",
-              "versionCode": "53",
-              "versionName": "0.7.0",
+              "id": 940483340,
+              "download": "https://github.com/wyrtensi/wystore/releases/download/v0.8.0/wystore.apk",
+              "size": 39546654,
+              "sha256": "aa885ff38da263365ac5de77e665be71e33c4b8fd0dc653cf988c37e7b8e15be",
+              "versionCode": "54",
+              "versionName": "0.8.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "33dcb50061a08190f68bbee2d743be38ad4f7307d98dc18dd7e76719c815a258"
@@ -596125,7 +596125,7 @@
               ],
               "minSdkVersion": 28,
               "targetSdkVersion": 36,
-              "downloadCount": 4
+              "downloadCount": 5
             }
           ]
         }
@@ -618047,6 +618047,94 @@
       "results": {
         "deferred_incomplete_scan": 1,
         "unchanged": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2564,
+      "totalApps": 913,
+      "sourceTypes": {
+        "open_source": 349,
+        "source_available": 518,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 739,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 872,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 686,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T13:31:30.122958+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
         "updated": 1
       },
       "status": "Targeted releases verified",
