@@ -258772,7 +258772,7 @@
           "name": "Pocket XR",
           "shortDescription": "A spatial desktop for AR glasses, run from your Android phone.",
           "longDescription": "A spatial desktop for AR glasses, run from your Android phone.\n\nFree, open source, no ads, no accounts.\n\nor download the APK from GitHub Releases\n\n▶ Watch the full demo video (46 s)\n\nPocket XR turns a phone and a pair of AR glasses into a multi-window workspace. It started on XREAL glasses, and\n\nthanks to community testers it now runs on more XREAL models, on VITURE glasses and, experimentally, on RayNeo\n\nglasses. Your apps float around you as windows you can move, resize, curve and push back. Head tracking keeps them in\n\nplace as you look around, and the phone becomes a trackpad, a Spatial Mouse you point, or you use your hands. On the\n\nXREAL Aura's puck (Android XR) it opens your computers' screens as windows and runs PC VR.\n\nThis list only says what someone has actually seen working. Thanks to everyone who tested and posted.\n\nHand tracking reads a camera on the glasses. Where it has been seen working:\n\nstill uses it), so on that firmware hand tracking can't see your hands, and no setting from the phone turns it back",
-          "changelog": "## What's changed\n\n- **A keyboard button under each window.** The buttons under an app window now include a keyboard. Press it and the keyboard in your glasses opens under that window and types into it, even if it was open under another one. Press it again to put the keyboard away. It works whether or not the keyboard is turned on in the Control Center. Suggested by John Davis. Not tried on glasses yet.\n- **A smaller keyboard.** Drag its corner and it now goes down to half the smallest size it had before. Suggested by John Davis. Not tried on glasses yet.\n- **Send logs opens your email app again.** It now goes straight to your email app with the logs attached and Mike's address filled in. With more than one email app it asks which to use. Before, it could open the share sheet even with Gmail installed. The share sheet still opens on a phone with no email app. Found by Mike on a Galaxy Z Flip 7. Not tried on a phone yet.\n\n## Verification\n\n- Signed with the Pocket XR release key (SHA-256 `33:EA:D4:CD:FA:C9:57:16:96:AB:CB:2A:EA:44:65:89:1C:30:ED:1D:82:57:12:78:A4:A5:4B:87:0B:A2:93:AD`).\n- Samsung NPU check on the APK passed. 16 KB page alignment check on the Play bundle passed (18 libraries, 0 unaligned).\n- Unit tests passed: 2,987 core tests (3 skipped) and 252 app tests (5 skipped), 0 failures.\n- `pocketxr-1.9.1-360.apk` SHA-256: `c8de5c0f6b1e5cb3a16f57afba1b19d841ef76cf075dd2d553fcae0afa6e4747`",
+          "changelog": "## What's changed\n\n- **Pinch and hold for a right click on a PC screen.** Hold a pinch or a finger still on a PC screen for 0.8 seconds. A ring fills up and letting go right clicks. A quick tap still clicks and moving still drags. A real mouse works as before. A two finger tap on a PC screen in the Space right clicks too, where it used to click left. Made by Jinx-IV, who tried the pinch and hold on an XREAL Aura with a Windows PC. The two finger tap and the longer click it now sends have not been tried on glasses yet.\n- **Bluetooth controllers come back after they sleep, on the XREAL Aura's puck.** Some controllers connected again but did nothing until Bluetooth was turned off and on. The Pocket XR helper now does that for you when the controller goes to sleep, unless Bluetooth audio is playing or another controller is in use. Other Bluetooth devices on the puck drop for a moment when it does. Only on Android XR devices, never on phones. Made by Jinx-IV, who tried it on the puck. Our changes on top have not been tried on it yet.\n- **The helper is easier to set up on the XREAL Aura's puck.** The Pocket XR helper has a row on the home screen there. Settings opens beside Pocket XR and you type the pairing code straight into Pocket XR instead of into a notification. Once it is paired the helper starts by itself when Pocket XR opens. Suggested by Jinx-IV, who also made the row and the automatic start. Typing the code in Pocket XR has not been tried on the puck yet.\n- **Hand tracking should no longer close the app on Android 11.** Starting hand tracking there closed Pocket XR, because it asked the phone for its chip's name in a way Android 11 doesn't have. Reported by John Davis on a Galaxy S20 FE 5G. Not tried on a phone yet.\n- **PC screens and the phone screen window open only from Pocket XR.**\n\n## Verification\n\n- Signed with the Pocket XR release key (SHA-256 `33:EA:D4:CD:FA:C9:57:16:96:AB:CB:2A:EA:44:65:89:1C:30:ED:1D:82:57:12:78:A4:A5:4B:87:0B:A2:93:AD`).\n- Samsung NPU check on the APK passed. 16 KB page alignment check on the Play bundle passed (18 libraries, 0 unaligned).\n- Unit tests passed: 2,995 core tests (3 skipped) and 272 app tests (5 skipped), 0 failures.\n- `pocketxr-1.9.2-361.apk` SHA-256: `0c0b8f7da493efd2ecd9d7f3b33c808775ce7009e59012ed963ccb7cc496e3e7`",
           "icon": "https://raw.githubusercontent.com/pocket-xr/pocket-xr/114e223aba0b5e04d6ea3d5ada0b09325bea1679/docs/brand/pocket-xr-logo-1024.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -258808,18 +258808,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRpADAABXRUJQVlA4IIQDAABwFwCdASqAAIAAPj0ejUQiIaGUCQTAIAPEsYN8QoIapxf8BNeOqP6b6pv9l5kvSv8wHnB6bp6AHlr+zh+5HpR18d7P4BxkmMyf4bOpCHteP6n2CMxoC6+ix1EFfNpNLrKpR+Ss48cHEzrFMUktgVrSfbTY3oxQ/XVuUhQrKQToymSRuxXjdTabVbhAexA17uf5srNe2nCJwhSFRwjiLj73WDI/8XFYPrHQnNzADv+qdbDCugIoC/SsAxAUZPDldLBcUmgAAP79h71IPsF5L6+LUF5uibmVINCboqZof9pH3X+ykzaWy2UHFjbdl5LKRmP7tinQbk7NET4REwsXSHEPNlBx1vTs8OG7sByMNZoAaA98dksv9ZTaHp+9OUDjUUpwwn38Y8FPKzMaEc3q3kPPxlpmEsDGuXkfahiNhn0Ci0wWqUizdaMdefZViB6Qm3X9hJa7TXBTqhzffgLiqe5TCSyCtKG0oBqDrb48wUZDIRgSqQO8OPnpgjPhz6K9xjfeCFebzp6AFjmxjmwsBkMhx3xa7zQwS/YdkVL2uW9yEaGKawzNvARfPybfB66oe/MCFrFuV9absUeGKDEGKvZBPAgT9Rntn+3iv6L9c7l8S7rHgNxckNWS66alHkkQdsGzIf5omOkFPmETJbts+5qqBi/JwI6zk2hW2KPoTFbAEQIxaMph9JwmzjhCvO4lJeiKKwZ0z9wNJPHfAKm3wmdtlogmAjlAHh6C6U+kSWeDQP57k4zc4NkN+/2tIPQhAEypb9XSkr9uAe/PF4/SsBE8tARxxcJf1qN6aNuYL9vEu+u1pTFe4ARjzblPIpEtogLh7B3/IKbSiY3eik7EH2STUk9Jc0L2qbY+YjDwOfuseE35fQqfsNx64/7f85W6WSySuaKGvFfLirCjbgkim2eJ4gyc6YOD4t2S6aWxD2toPwY+P+fvEnF7ZuloP9rkpcYtI4hRsuGn7UbAyX04aVhpJegPcQxE2yRndZfi1eRuvvv8Wxpusmmx+lBJBOzI/Ju3a88tUZCKF2UtKz3IGyycveH/xxBnQ4MrfQifbLA9+Fw3rf4t3MiYZIzCbb5MzwIWPJRfDPza4eGK2Mvnjogu/iJElwD4j/AAFkAijxuTolDLt+PSQ+HVHEyvOuxdkpwM5rl6fYeDWMpAvDc7G5dLCpFIltc39aAGF/PARQrxNMgAAAA=",
-          "releaseTag": "v1.9.1",
-          "version": "1.9.1",
-          "versionName": "1.9.1",
-          "versionCode": "360",
-          "releaseUrl": "https://github.com/pocket-xr/pocket-xr/releases/tag/v1.9.1",
-          "publishedAt": "2026-12-25T15:27:08Z",
+          "releaseTag": "v1.9.2",
+          "version": "1.9.2",
+          "versionName": "1.9.2",
+          "versionCode": "361",
+          "releaseUrl": "https://github.com/pocket-xr/pocket-xr/releases/tag/v1.9.2",
+          "publishedAt": "2026-12-25T17:34:50Z",
           "apk": {
-            "name": "pocketxr-1.9.1-360.apk",
-            "id": 941307703,
-            "download": "https://github.com/pocket-xr/pocket-xr/releases/download/v1.9.1/pocketxr-1.9.1-360.apk",
-            "size": 131726625,
-            "sha256": "c8de5c0f6b1e5cb3a16f57afba1b19d841ef76cf075dd2d553fcae0afa6e4747",
+            "name": "pocketxr-1.9.2-361.apk",
+            "id": 941872465,
+            "download": "https://github.com/pocket-xr/pocket-xr/releases/download/v1.9.2/pocketxr-1.9.2-361.apk",
+            "size": 131837797,
+            "sha256": "0c0b8f7da493efd2ecd9d7f3b33c808775ce7009e59012ed963ccb7cc496e3e7",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "33ead4cdfac9571696abcb2aea4465891c30ed1d82571278a4a54b870ba293ad"
@@ -258909,7 +258909,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 36,
-            "downloadCount": 7
+            "downloadCount": 4
           },
           "variants": []
         }
@@ -619041,6 +619041,94 @@
     },
     {
       "at": "2026-12-25T18:31:41.977344+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2564,
+      "totalApps": 913,
+      "sourceTypes": {
+        "open_source": 349,
+        "source_available": 518,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 739,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 872,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 686,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T18:46:25.515490+00:00",
       "checked": 1,
       "apiRequests": 2,
       "newRepositories": 0,
