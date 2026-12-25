@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T17:46:25.582855+00:00",
+  "generatedAt": "2026-12-25T18:31:41.977344+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -42829,25 +42829,25 @@
       "name": "FilesCtrl",
       "shortDescription": "FilesCtrl is a high-contrast file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP",
       "longDescription": "FilesCtrl is a high-contrast file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP, FTP and WebDAV**. No root needed.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [Releases page](https://github.com/VoidedKN0X/FilesCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `FilesCtrl-v1.8.2.apk`). The \"Source code\" zip and tar.gz files are not the app.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings and login are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/FilesCtrl` in Obtainium by hand.\n\n28:D8:D6:5B:3C:D6:BE:DB:A3:EB:E7:F8:52:21:C8:CE:AB:9B:07:24:02:43:86:35:76:4D:54:CD:E9:EA:70:07\n\nAdvanced users can compare it with [AppVerifier](https://github.com/soupslurpr/AppVerifier).\n\nAndroid also lists a \"dynamic receiver\" permission (`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) that AndroidX adds to every app so only FilesCtrl itself can send it internal broadcasts; it gives the app no access to anything. FilesCtrl has no location, camera, microphone, contacts or phone permissions, and doesn't ask Android about your network or Wi-Fi.\n\nSee [Privacy](#privacy) for what FilesCtrl sends and to whom.\n\n1. Open the **Places** tab and tap **Add network**.\n\n2. Choose the type (NFS, SMB, SFTP, FTP or WebDAV) and enter your server's address and login.",
-      "changelog": "## What's new\n\nChecked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and a made-up WebDAV server that ended the connection right after an upload, without a crash: 1.21.9 then said \"Saving failed\" although the whole file had arrived. This version says that it isn't known and to look first, both when the file had arrived and when it hadn't; the text stayed in the editor, and a file being moved stayed on the phone. Also seen: updating from 1.21.9 with the app lock on, turning the lock off and on again, and \"Forgot PIN?\" to the end. **Only in automatic tests:** something other than the server answering, comparing with an older file of the same name, and a lock that can't be turned off because nothing can be saved. **Not tried:** a real server.\n\n### Fixed\n- When something other than the WebDAV server answers a change, FilesCtrl only says that nothing was changed when it has seen that. If it can't look, it says that it isn't known, and to look first.\n- When a WebDAV upload went out whole but the connection ended before the answer, FilesCtrl said that saving failed. It now says that it isn't known. A move keeps the original.\n- **An older file with the same name is no longer taken as proof that saving over it worked.** In such a case FilesCtrl compares what is on the server with what it sent.\n- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and FilesCtrl says so.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.9...v1.21.10\n\nSHA-256: `9dbd41f06cd22559582c723ddab93483cd5f6d919eadab08623c8a556b54aa7a`  FilesCtrl-v1.21.10.apk",
+      "changelog": "## What's new\n\nChecked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and a made-up WebDAV server, without a crash. A file was moved to that server, which ended the connection instead of confirming it. 1.21.10 deleted the file on the server again although it had arrived whole, and said to look first. This version left it there and said so. When only half of it had arrived, or nothing, it said that it isn't there whole and removed what there was. The original stayed on the phone each time, and a move that the server did confirm went as before. The whole message could be read in Transfers. Also seen: updating from 1.21.10 with the app lock on, turning the lock off and on again, and \"Forgot PIN?\" to the end. **Only in automatic tests:** a server that doesn't answer the second question either. **Not tried:** a real server, other kinds of servers than WebDAV, and a whole folder.\n\n### Fixed\n- **When a server doesn't confirm a copied or moved file, FilesCtrl looks what is there and says that.** A file that is there with its whole size is left there. Until now it was deleted again, while the message said to look first. What isn't there whole is removed, as before. When FilesCtrl can't look either, it deletes nothing. The original stays in every case.\n- Transfers shows the whole reason when something failed, not only its first two lines.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.10...v1.21.11\n\nSHA-256: `e2d32611cc48381c11d7c30cfffcf3f9bc04e410c3b2e1740ab6ed63d1e4b65c`  FilesCtrl-v1.21.11.apk",
       "package": "com.vknxworks.filesctrl",
       "repository": "VoidedKN0X/FilesCtrl",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.21.10",
-      "version": "1.21.10",
-      "versionName": "1.21.10",
-      "publishedAt": "2026-12-25T14:33:00Z",
-      "versionCode": "88",
+      "releaseTag": "v1.21.11",
+      "version": "1.21.11",
+      "versionName": "1.21.11",
+      "publishedAt": "2026-12-25T17:22:55Z",
+      "versionCode": "89",
       "icon": "https://raw.githubusercontent.com/VoidedKN0X/FilesCtrl/1c0aa9ee4b2ce16b40894c2bd9984b6554cf3799/app/src/main/res/mipmap-hdpi/ic_launcher_object.webp",
-      "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.10",
+      "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.11",
       "embeddedIcon": "data:image/webp;base64,UklGRnYDAABXRUJQVlA4IGoDAAAQGACdASqAAIAAPj0ejEQiIaEVSwwYIAPEsYFyrSpXsvubk3/Pxj5/pvsN8RP+7boDzmOeO61X0AP1J9Mv9mfhG/a/9iPaqKZr5WF14a3zvvurc8EiTzFZIZhLw3EIYMTE62+RPp3oiaSKlVIVdH3zRbt4Ik8Wth9jQUKeHiSHuUoay2Hld381x/ERQ/uk/11xT0MCTMEXaHnQB1oBnGHUmserbGd8dv50mofMJ5moVEJaeW/5hnhi2mdcpJoJ7CVB7J9WVrzmqdgA/v4vpOeLBAEoBlgMrXQTLNQ3AAYHYPUwUtC/JlOlqzvSoXDOBOd+GcYxV1/SMWNKrZTuN+Qw+vcReQu6WYzhv/zqj+GdWDGG//6lnLEpiP2B/RgX8N3dMb+DOf908rd//0y4pPTfr8ur90/VqDaObwmohkAsyhi3i5ymg1o/0w/HRj2VLLvBTruKLovZUJlwCL8RZ1n5OvMTj9oQzZsW1cn7sjvhFk3HFNH+YLL+kHWgDW7yr4k9K3M+WzYV2eiObBe2buFkwl1kQGhobK0ItDUnCs0gL//+VfpetZ0toFuP8a0tUrtSr6wg3MitUrMW5vP+NfVAjaz13AKzt9WIt8uWyGxFIIYL2GADBMUvarfIE2LO7eSHkwtxLZjMVY+kwOWM7TUeenz9rrKdnkPs4lky9X7MuGEapqN/CDr//XOKwTuKf9NIbHXvHuKb9Ryp0U0nYplxkcYCpq2XcQnlCsia3j0MhmXHGwYgkAZeaiw/TrTBDyPvrVtlIPHJCrdR8EUv73mGBZNfAfvrDwG+NsuuzLrQBOrg7ni7jwS/jtYwVxvoQ/iM7yQlnGGb65dMASFvHzROYeFqMpMfEVtsYmUbrW5I20iidl/jsPf3gMyuhKM0zKx0HEAH/xRhjRXA42yuqNLqOHz4PWmNVz2SZ+cFdGsE845xTFQ2NcT0D7SDnyUzfaY3MLG94Y7r6do1w+zHXTwf4UmBDQHeQJKDazz4unyCJUc6vtW1rIJ+FLOXdDVAINYboWVMKZnhI0rFx1qOHqPw1Uax4SJnG1VRoZC/dkaR1Kz6PaJ5H6C5Cv0Z2z3uroQYW8Z6CytUBMvB/ag132DMtj4FmCN7EnbVEkOwIk4XW+JAdW/pSf25wLnoSg0ZO3yGu7U3mVKU0AAA",
       "githubStars": 0,
       "apk": {
-        "name": "FilesCtrl-v1.21.10.apk",
-        "size": 14984105,
-        "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.10/FilesCtrl-v1.21.10.apk",
+        "name": "FilesCtrl-v1.21.11.apk",
+        "size": 14988201,
+        "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.11/FilesCtrl-v1.21.11.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -42888,7 +42888,7 @@
         ],
         "minSdkVersion": 35,
         "targetSdkVersion": 36,
-        "downloadCount": 3,
+        "downloadCount": 4,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "28d8d65b3cd6bedba3ebe7f85221c8ceab9b072402438635764d54cde9ea7007"
