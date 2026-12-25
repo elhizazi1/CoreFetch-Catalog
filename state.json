@@ -151536,7 +151536,7 @@
           "name": "Shizako",
           "shortDescription": "Borrow privileged Android APIs without root — Shizuku-API compatible",
           "longDescription": "Shizako is a system-privilege assistant for Android. Root, wireless debugging, or a computer over ADB starts its small Shizuku-compatible service. Separately, Device Owner (Dhizuku) mode lets apps built with the Dhizuku API borrow Device Owner privileges.\n\nNo root required for the most common setup: on Android 11 and above you can activate everything on the phone itself through Wireless debugging — the pairing code is typed right in a notification, so you never have to switch between apps. If you have a computer, a single adb command does the same job. On rooted devices you can also start it with one tap and auto-start on boot.\n\nKEY POINTS\n\n• No ads, no analytics, no tracking, no account. Nothing is uploaded; the permission list stays on your device.\n• Free software: Apache-2.0 (a fork of Shizuku by RikkaApps; see NOTICE for attribution).\n• Works with the official Shizuku-API ecosystem: apps written against dev.rikka.shizuku:api connect without any modification.\n• Every app must ask you for permission on first use, and you can revoke it at any time.\n• Dhizuku (Device Owner) mode is for Dhizuku-API apps only. Device Owner privileges survive reboots and work without root or keeping wireless debugging on, but this mode does not start the main Shizuku-compatible service.\n• Toolbox: module management, a shell console with macros, accessibility manager, app management, automation hooks for tools such as Tasker.\n\nTHREE WAYS TO START THE MAIN SERVICE\n\n1. Wireless debugging (Android 11+): no computer needed. Start pairing in the app, enable Wireless debugging in Developer options, tap “Pair device with pairing code”, then type the 6-digit code into the Shizako notification.\n2. Computer + ADB: enable USB debugging, connect the cable, copy the command shown in the app and run it once in a terminal.\n3. Root (Magisk / KernelSU / APatch): tap Start and grant superuser access; optionally enable start-on-boot.\nOPTIONAL: DHIZUKU DEVICE OWNER MODE\n\n4. This is not a way to start the main Shizuku-compatible service. It is a separate Device Owner mode for apps built with the Dhizuku API. Run the one-time command on a computer; Device Owner privileges persist across reboots.\n\nNOTE\n\nThe app declares only its own provider authority, `com.churan.shizako.shizuku`, and does not claim any official Shizuku identity. It can therefore be installed alongside the official Shizuku app. Each manager grants permissions independently, and whichever server is running provides privileged access.",
-          "changelog": "**这一版集中修复存储代理、XAPK 安装、应用列表查询与 Dhizuku 授权等安全边界，并兼容 Android 16 的启动方身份变化。**\n\n### 🔧 修复\n\n- 修复存储代理删除保护可被 `/sdcard`、`/storage/emulated/<用户>`、`/data/user/<用户>` 等规范化路径绕过的问题；受保护的用户存储根目录及 Android 数据、OBB、媒体容器无法再被删除或作为恢复目标覆盖。恢复失败时会保留原数据，不再先删旧目录导致数据丢失。\n- 修复 XAPK/OBB 安装时恶意 OBB 文件名可能注入 shell 命令的问题；不安全的 OBB 条目会被跳过，安装参数统一转义。\n- 修复未授权第三方应用可绕过授权直接枚举设备应用列表的问题；应用列表查询现仅允许管理器调用。\n- Dhizuku 授权弹窗现会核对系统记录的真实启动方 UID，并拒绝在锁屏未解锁状态下处理授权请求；Android 16 上对未共享启动方身份的旧版客户端保留仅弹窗确认的兼容路径，不再静默回传既有授权状态或自动放行。\n\n### 🧩 兼容性与稳定性\n\n- 旧版 Tasker/MacroDroid 广播现仅允许 adb shell 或 root 发送，普通第三方应用直接发送会被系统拒绝，需改由 root/shell 环境调用；`DOWNLOAD_UPDATE` 更新下载只接受 HTTPS 地址，F-Droid 版禁用该入口。\n\n### 🌍 English\n\n**This release tightens security boundaries for the storage proxy, XAPK installation, application-list queries, and Dhizuku authorization, and adapts to Android 16 identity-sharing changes.**\n\n- Fixed canonical-path bypasses in storage-proxy deletion protection: protected per-user storage roots and Android data/OBB/media containers can no longer be deleted or overwritten as restore targets, and failed restores preserve existing data instead of deleting it first.\n- Fixed a shell-command injection risk from malicious OBB filenames in XAPK archives; unsafe OBB entries are skipped and install arguments are consistently escaped.\n- `getApplications` now requires manager identity, so unauthorized third-party apps can no longer enumerate installed applications.\n- The Dhizuku permission dialog now verifies the real launching UID when available and refuses requests while the user is locked. On Android 16, legacy clients that do not share their identity get a confirmation dialog only—no silent grant status or auto-approval.\n- Legacy Tasker/MacroDroid broadcasts are now restricted to adb shell or root; ordinary third-party apps are rejected by the system. `DOWNLOAD_UPDATE` accepts HTTPS URLs only and is disabled in F-Droid builds.",
+          "changelog": "**这一版修复 Android 17 无线调试发现、首页激活状态与离线授权应用数显示，并完善本机 ADB 端口兜底。**\n\n### 修复\n\n- Android 17 设备上无线调试的 mDNS 发现失败或返回已失效端口时，Shizako 会继续通过本机监听端口完成启动，不再报“找不到可用 ADB 端口”。\n- 服务停止或设备重启后，首页仍会显示最近一次已授权应用数量（标注为“上次记录”），不再错误显示为 0；服务重新运行时会从服务读取真实数量并更新。\n\n### 其他用户可见变化\n\n- 首页“一站式激活”卡会按 Shizako 服务与 Dhizuku 的实际状态显示说明和操作；两者都已激活时显示“管理激活”，不再提示“开始激活”。\n\n### English\n\n**This release fixes Android 17 wireless-debugging discovery, home activation status, and offline authorized-app counts, and improves the local ADB port fallback.**\n\n- On Android 17, when mDNS discovery fails or returns a stale port, Shizako now falls back to verified local ADB ports to start the service instead of reporting that no usable ADB port was found.\n- When the service is stopped or the device reboots, the home screen keeps showing the last known number of authorized apps (marked “last known”) instead of 0, and refreshes from the service when it is running again.\n- The home Activation card now reflects the real Shizako service and Dhizuku states; when both are active it shows “Manage activation” rather than “Start activation”.\n\n### 相关 issue / Related issues\n\n- #32 — 服务未运行时显示已授权应用数量 / Show authorized-app count while the service is stopped\n- #34 — Android 17 无线调试端口发现失败 / Wireless debugging port discovery fails on Android 17\n- #35 — 首页激活卡状态与操作文案 / Home activation card status and action wording",
           "icon": "https://raw.githubusercontent.com/cr1437/Shizako/6020ef050e73a822560da56b6d3404d371d2a3d8/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/cr1437/Shizako/6020ef050e73a822560da56b6d3404d371d2a3d8/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -151560,9 +151560,9 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/cr1437/Shizako/ce8034c640dee829eeaf96e3a2c08b0a198d1077/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
-            "https://raw.githubusercontent.com/cr1437/Shizako/ce8034c640dee829eeaf96e3a2c08b0a198d1077/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
-            "https://raw.githubusercontent.com/cr1437/Shizako/ce8034c640dee829eeaf96e3a2c08b0a198d1077/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png"
+            "https://raw.githubusercontent.com/cr1437/Shizako/3f4a8f01a68b753a2a0ee46b9fae20e25b1bbbe9/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
+            "https://raw.githubusercontent.com/cr1437/Shizako/3f4a8f01a68b753a2a0ee46b9fae20e25b1bbbe9/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
+            "https://raw.githubusercontent.com/cr1437/Shizako/3f4a8f01a68b753a2a0ee46b9fae20e25b1bbbe9/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png"
           ],
           "package": "com.churan.shizako",
           "repository": "cr1437/Shizako",
@@ -151590,18 +151590,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "zako4.20",
-          "version": "zako4.20",
-          "versionName": "zako4.20",
-          "versionCode": "420",
-          "releaseUrl": "https://github.com/cr1437/Shizako/releases/tag/zako4.20",
-          "publishedAt": "2026-12-19T08:15:45Z",
+          "releaseTag": "zako4.21",
+          "version": "zako4.21",
+          "versionName": "zako4.21",
+          "versionCode": "421",
+          "releaseUrl": "https://github.com/cr1437/Shizako/releases/tag/zako4.21",
+          "publishedAt": "2026-12-25T15:58:53Z",
           "apk": {
-            "name": "shizako-zako4.20-release.apk",
-            "id": 905057386,
-            "download": "https://github.com/cr1437/Shizako/releases/download/zako4.20/shizako-zako4.20-release.apk",
-            "size": 7664117,
-            "sha256": "210d302587004c3cd43e9e327f9e49ec48ad98f6e96b45a9cc227007f317aced",
+            "name": "shizako-zako4.21-release.apk",
+            "id": 941454513,
+            "download": "https://github.com/cr1437/Shizako/releases/download/zako4.21/shizako-zako4.21-release.apk",
+            "size": 7677761,
+            "sha256": "f66ab74e2796aaf93979a5c5d560a2d9a4b1aeeabf6cc943f36fd052117509b5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "515baf0c727f2afbaba8a22379a05f8f2cc98682e5beb24fb166565acc9f9c8a"
@@ -151653,7 +151653,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 266
+            "downloadCount": 41
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -239681,7 +239681,7 @@
           "name": "凚（Jin）",
           "shortDescription": "冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。",
           "longDescription": "冻结 / 解冻本身不申请任何危险权限，全部通过 Root、Shizuku 或 Dhizuku 通道执行系统命令。\n\n环境：JDK 17、Android SDK（compileSdk 35）、Gradle 8.9。\n\nWindows 下用 `gradlew.bat`。工程根目录的 `gradle.properties` 已关闭 AGP 的非 ASCII 路径检查，可放在中文路径下。\n\n`app/build.gradle` 的 release 构建默认使用 `signingConfigs.debug`，方便直接出包自测。\n\nstoreFile file(System.getenv(\"JIN_KEYSTORE\") ?: \"release.jks\")\n\nstorePassword System.getenv(\"JIN_STORE_PASS\")\n\nkeyAlias System.getenv(\"JIN_KEY_ALIAS\")\n\nkeyPassword System.getenv(\"JIN_KEY_PASS\")\n\nrelease { signingConfig signingConfigs.release }\n\n`*.jks` / `keystore.properties` / `local.properties` 已在 `.gitignore` 中排除。\n\n│   ├── core/     # 权限通道、冻结/暂停/隐藏、备份、壁纸、拼音检索\n\n│   ├── lite/     # Shizuku UserService（在 shell 进程里代执行 pm）",
-          "changelog": "v2.10.76 ·更新日志\n新增：桌面小组件框;\n说明：可增加应用，可压解/解禁;\n说明：可在系统小部件进行添加;\n说明：特色功能-桌面小组件列表添加；",
+          "changelog": "v2.20.1-体验版\n前言1：这是2.30最终优化前的完整优化版本；\n前言2：2.20 是代码更干净、更稳更快；\n前言3：2.30 是代码结构真正分层，后续改动风险更低；\n优化：凚的全部代码重新一行行做规范整理；\n说明：减少重复逻辑，减少冗余，运行更稳定；\n优化：应用列表首屏和状态刷新，减少重复获取系统应用信息；\n优化：切换图标来源时后台清理图标缓存，减少主界面卡顿；\n优化：列表、设置页和统计图表绘制，减少临时对象分配；\n优化：后台计划轮询空闲时降低频率，减少耗电；\n修复：分身应用暂停状态识别错误，批量解冻分身更完整；\n修复：快捷方式启动分身应用时保留桌面图标设置失效；\n修复：Android 7～9 上拼音搜索首次触发兼容性异常；\n修复：首页首帧分身冻结状态可能误判；",
           "icon": "https://raw.githubusercontent.com/by32mu/JIN-Freeze/79d73bba2466ee1e5143ae5242ce8aabf3695a9a/app/src/main/res/drawable-nodpi/ic_sc_logo.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -239728,18 +239728,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.10.76",
-          "version": "2.10.76",
-          "versionName": "2.10.76-1",
-          "versionCode": "338",
-          "releaseUrl": "https://github.com/by32mu/JIN-Freeze/releases/tag/v2.10.76",
-          "publishedAt": "2026-12-24T15:33:24Z",
+          "releaseTag": "v2.20.1",
+          "version": "2.20.1",
+          "versionName": "2.20.1",
+          "versionCode": "400",
+          "releaseUrl": "https://github.com/by32mu/JIN-Freeze/releases/tag/v2.20.1",
+          "publishedAt": "2026-12-25T16:09:55Z",
           "apk": {
-            "name": "Jin-2.10.76.apk",
-            "id": 935282163,
-            "download": "https://github.com/by32mu/JIN-Freeze/releases/download/v2.10.76/Jin-2.10.76.apk",
-            "size": 2701049,
-            "sha256": "0d89205faa536ddac7106678a6e5b03ebf4ad509138804c7da01a84a461054af",
+            "name": "Jin-2.20.1-tiyanban.apk",
+            "id": 941497716,
+            "download": "https://github.com/by32mu/JIN-Freeze/releases/download/v2.20.1/Jin-2.20.1-tiyanban.apk",
+            "size": 2711428,
+            "sha256": "937d714887fbfa43d04c061e3013b14823aae3e2cbbd0e81002ec52c1fe1f406",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ad0839499d59090e1a4241ea48e320cbe047c145b5967d9ff0fa6a533a88f4cc"
@@ -239813,7 +239813,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 34,
-            "downloadCount": 9
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -618783,6 +618783,94 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2564,
+      "totalApps": 913,
+      "sourceTypes": {
+        "open_source": 349,
+        "source_available": 518,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 739,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 872,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 686,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T17:16:26.801557+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
