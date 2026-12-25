@@ -116509,7 +116509,7 @@
           "name": "Universal Installer",
           "shortDescription": "APK/XAPK installer with silent installs via Shizuku, Root or Dhizuku.",
           "longDescription": "Universal Installer is a modern Android package manager and Split APK Installer built to sideload split APKs, bundled archives with OBB data, and install silently with Material 3 UI.\n\nExpressive & Customizable\n- Fluid animations: Living dialogs with bouncy spring physics.\n- Theme: High-contrast Orange theme by default with dynamic color support.\n- Installer Profiles: Save and reuse install flags, spoofed installers, and target users.\n\nSupported Formats\n- APK, APK+, APKS, XAPK, and APKM split bundles.\n- Zip archives containing Android packages.\n\nInstall From Anywhere\n- Local file picker: Auto-scan storage, browse packages, or full filesystem browser.\n- Remote download: Paste a direct URL to download and install packages.\n- App integration: Open APKs from browsers, file managers, and messaging apps.\n\nPreview Before Installing\n- Inspect app name, icon, version, package ID, file size, target SDK, CPU architectures, permissions, and split/OBB details before installing.\n\nOBB Support\n- Automatic extraction and copying of bundled OBB files in XAPK/APKM.\n- Manual Attachment: Attach standalone .obb files via the preview sheet.\n- Background worker with persistent copy notifications.\n\nSilent Installs: Shizuku, Root & Dhizuku\n- Shizuku: Silent installs via wireless debugging without root.\n- Root: Silent installs with advanced flags on rooted devices.\n- Dhizuku: Device Owner installation without root or ADB.\n- Targeted User Installs: Install to Work profile, cloned spaces, or all users.\n- Custom installer spoofing and downgrade flags.\n\nApp Manager & Extractor\n- Detailed list with APK size, install date, and usage stats.\n- APK Backup: Extract and export installed apps to local storage.\n- Batch operations: Multi-select for batch uninstall.\n\nSync & Share (LAN File Server)\n- Built-in HTTP server: Share packages across local Wi-Fi.\n- Web Dashboard: Transfer APKs between PC and phone without cables.\n- PIN protection for local file transfer sessions.\n\nSecurity & Privacy\n- VirusTotal integration: Hash lookup and scan reports with your free API key.\n- Offline-first: No internet required for core operations.\n- 100% open source: No ads, no account requirement, and privacy respecting.\n\nDevice Utilities\n- Storage overview and comprehensive install history logs.\n- Multi-language support for 15+ languages.",
-          "changelog": "### 📱 Phone (App)\n- Adopted Material 3 Expressive controls, Warm Ivory light theme, and refreshed `ShortNavigationBar`\n- Added Play In-App Update support for the Play Store flavor\n- Added APK certificate detail tab, mode-specific advanced installer options, and install stall watchdog\n- Overhauled APK Inspector with deduplicated components and deep links to prevent crashes on large manifests\n- Added fallback AXML, bundle, and signing-block parsing for APKs targeting newer Android SDKs\n- Supported `.apk.1` \"Open with\" and `application/octet-stream` share intents, faster Recent APK preview, and automatic staged cache cleanup\n- Improved Backup extraction and listing via `MediaStore.Downloads` and SAF without requiring all-files access\n- Upgraded AppShield false-positive report uploads, MD5 lookup, SSE streaming, and Pro token sync\n- Remembered selected APK variant across releases, filtered self-update releases by form factor, fixed long version wrapping in the prepare dialog, and excluded deep-sleeping apps from the Disabled filter\n\n### 📺 Android TV\n- Upgraded AppShield scan details and false-positive report upload dialog with MD5 lookup support\n- Added fallback APK and bundle parsing for newer Android SDK packages\n- Remembered selected APK variant across releases and filtered self-update releases for TV builds\n- Updated light surface colors to Warm Ivory and polished transfer progress and dialogs\n\n### ⌚ Wear OS\n- Added fallback APK and bundle metadata and icon parsing for newer Android SDK packages via shared core\n- Improved AppShield HTTP scanning reliability and core stability",
+          "changelog": "### 📱 Phone (App)\n- Fixed `ForegroundServiceDidNotStopInTimeException` on Android 15+ by handling `onTimeout()`, adding a 30-minute safety limit, and stopping foreground services cleanly from the background\n- Fixed uncaught `IllegalStateException` crash when installing while the system package installer is frozen and no elevated backend (Shizuku/Root/Dhizuku) is active\n- Upgraded the Updates tab to match Material 3 Expressive UI (`ShortNavigationBar`, outlined unselected icons, instant theme hydration, and expressive pull-to-refresh/progress indicators)\n\n### ⌚ Wear OS\n- Fixed potential Android 15+ `dataSync` foreground service timeout crash in `WearReceiveService` by handling `onTimeout()` and adding a safety timeout",
           "icon": "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/2a799666f825cb8cd95add0b8a09ac348035b813/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/2a799666f825cb8cd95add0b8a09ac348035b813/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -116529,17 +116529,17 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/tvScreenshots/1_wireless_receive.png",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/tvScreenshots/2_local_apks.png",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/tvScreenshots/3_install_details.png",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/tvScreenshots/4_app_manager.png",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/51875d3e6caee6a2e3341061dcc8cf48682f9e7c/fastlane/metadata/android/en-US/images/tvScreenshots/5_settings.png"
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/1_wireless_receive.png",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/2_local_apks.png",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/3_install_details.png",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/4_app_manager.png",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/5_settings.png"
           ],
           "package": "app.pwhs.universalinstaller",
           "repository": "pass-with-high-score/universal-installer",
@@ -116577,18 +116577,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.3.0",
-          "version": "2.3.0",
-          "versionName": "2.3.0",
-          "versionCode": "58",
-          "releaseUrl": "https://github.com/pass-with-high-score/universal-installer/releases/tag/v2.3.0",
-          "publishedAt": "2026-12-24T11:42:16Z",
+          "releaseTag": "v2.3.1",
+          "version": "2.3.1",
+          "versionName": "2.3.1",
+          "versionCode": "59",
+          "releaseUrl": "https://github.com/pass-with-high-score/universal-installer/releases/tag/v2.3.1",
+          "publishedAt": "2026-12-25T06:21:52Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 934264195,
-            "download": "https://github.com/pass-with-high-score/universal-installer/releases/download/v2.3.0/app-release.apk",
-            "size": 9839240,
-            "sha256": "ccc0078a49043771c1bc8888ad7ce4fddce9cc82b9c18086efe4b908f8e44a44",
+            "id": 939010095,
+            "download": "https://github.com/pass-with-high-score/universal-installer/releases/download/v2.3.1/app-release.apk",
+            "size": 9822856,
+            "sha256": "cd9552d3b5dcf3d4cc8e75607bd248a3a8586f74878492d54fd1f0554225ec11",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "40e1d86c6228809e07857a62edcf72952fea664e715317920150b937ef75f5de"
@@ -116671,84 +116671,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 208
+            "downloadCount": 168
           },
           "variants": [
             {
-              "name": "tv-release.apk",
-              "id": 934264203,
-              "download": "https://github.com/pass-with-high-score/universal-installer/releases/download/v2.3.0/tv-release.apk",
-              "size": 4586067,
-              "sha256": "8b469e5a892f52f54573addbc4068097e5e4d5b97c19662f378f41667f256d27",
-              "versionCode": "2044",
-              "versionName": "2.3.0",
-              "signatureStatus": "verified",
-              "signerSha256Set": [
-                "40e1d86c6228809e07857a62edcf72952fea664e715317920150b937ef75f5de"
-              ],
-              "manifestPermissions": [
-                {
-                  "name": "android.permission.ACCESS_NETWORK_STATE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE"
-                },
-                {
-                  "name": "android.permission.INTERNET"
-                },
-                {
-                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-                },
-                {
-                  "name": "android.permission.POST_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.QUERY_ALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.READ_EXTERNAL_STORAGE",
-                  "maxSdk": 32
-                },
-                {
-                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-                },
-                {
-                  "name": "android.permission.REQUEST_DELETE_PACKAGES"
-                },
-                {
-                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.VIBRATE"
-                },
-                {
-                  "name": "android.permission.WAKE_LOCK"
-                },
-                {
-                  "name": "android.permission.WRITE_EXTERNAL_STORAGE"
-                },
-                {
-                  "name": "app.pwhs.universalinstaller.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-                },
-                {
-                  "name": "com.hamondev.shevery.permission.PRIVILEGED_API"
-                },
-                {
-                  "name": "moe.shizuku.manager.permission.API_V23"
-                }
-              ],
-              "minSdkVersion": 24,
-              "targetSdkVersion": 36,
-              "downloadCount": 13
-            },
-            {
               "name": "wearos-release.apk",
-              "id": 934264200,
-              "download": "https://github.com/pass-with-high-score/universal-installer/releases/download/v2.3.0/wearos-release.apk",
+              "id": 939010078,
+              "download": "https://github.com/pass-with-high-score/universal-installer/releases/download/v2.3.1/wearos-release.apk",
               "size": 6455654,
-              "sha256": "da07365f47d0d75828576790444106bf1b313b8e038eae2c257b16cb6202ecf6",
-              "versionCode": "1050",
-              "versionName": "2.3.0",
+              "sha256": "7fc8ad56debe600b30d718f80accd013bcd7a19a694c549953cad8a35fe774af",
+              "versionCode": "1051",
+              "versionName": "2.3.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "40e1d86c6228809e07857a62edcf72952fea664e715317920150b937ef75f5de"
@@ -116811,7 +116744,7 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 36,
-              "downloadCount": 13
+              "downloadCount": 12
             }
           ],
           "publisherMetadataMatched": false
@@ -313898,7 +313831,7 @@
           "name": "FilesCtrl",
           "shortDescription": "FilesCtrl is a high-contrast file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP",
           "longDescription": "FilesCtrl is a high-contrast file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP, FTP and WebDAV**. No root needed.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [Releases page](https://github.com/VoidedKN0X/FilesCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `FilesCtrl-v1.8.2.apk`). The \"Source code\" zip and tar.gz files are not the app.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings and login are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/FilesCtrl` in Obtainium by hand.\n\n28:D8:D6:5B:3C:D6:BE:DB:A3:EB:E7:F8:52:21:C8:CE:AB:9B:07:24:02:43:86:35:76:4D:54:CD:E9:EA:70:07\n\nAdvanced users can compare it with [AppVerifier](https://github.com/soupslurpr/AppVerifier).\n\nAndroid also lists a \"dynamic receiver\" permission (`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) that AndroidX adds to every app so only FilesCtrl itself can send it internal broadcasts; it gives the app no access to anything. FilesCtrl has no location, camera, microphone, contacts or phone permissions, and doesn't ask Android about your network or Wi-Fi.\n\nSee [Privacy](#privacy) for what FilesCtrl sends and to whom.\n\n1. Open the **Places** tab and tap **Add network**.\n\n2. Choose the type (NFS, SMB, SFTP, FTP or WebDAV) and enter your server's address and login.",
-          "changelog": "## What's new\n\nMoving files to a server could lose them when the connection broke halfway. FilesCtrl then deleted the original although the copy on the server was incomplete or even empty. If you moved files to a WebDAV server (Nextcloud, for example) with an earlier version, look whether they can be opened there; a file of 0 bytes is a sign of this fault.\n\nChecked before this release was published, on a Samsung Galaxy S9 with made-up files, a stand-in WebDAV server that breaks off or doesn't answer, and test builds shrunk like the released ones. Version 1.21.7 lost files this way: a move that broke halfway, of one file, in a folder and with \"Replace\", said \"Done\" with an empty file on the server and the original gone. Also seen on 1.21.7: \"Try again\" took another file of the same name and size for its own, \"Replace\" between two addresses of the same server deleted the file, and one of two files with the same name was written over. With 1.21.8, after updating with the app lock on, the originals stayed each time and \"Try again\" finished the move. Also tried: copying, moving, replacing, renaming, deleting a full folder and synchronizing both ways, with checksums compared; a lost answer to a move and to a delete; a save that broke off, from the text editor and from another app; and a vault on that server, with a whole and a cut-off file, with and without sizes from the server. Only tested on a computer: FTP connections that break, files into a vault, and read-only servers. SFTP, SMB and NFS were not tried with a broken connection, and no real server was used.\n\n### Fixed\n- **A move only deletes the original when the whole file has arrived.** FilesCtrl compares what it read, how big the original is and how big the copy is. This goes for every kind of server, and for this phone. When the size can't be read, or anything else is in doubt, the original stays and FilesCtrl says which files stayed and why. A folder goes only when everything in it was moved; what was added or changed during the move stays.\n- **An upload is no longer sent a second time on its own.** When the connection to a WebDAV server broke, the rest of the file, often nothing at all, was sent again and stored as the whole file. Other changes on the server, such as renaming, also go out once. When their answer is lost, FilesCtrl looks what is there before it goes on.\n- **\"Replace\" keeps the old file until the new one is complete.** It also notices when both folders are the same place, for example the same server saved twice: until now that deleted the file. Copying or moving a folder into itself that way is refused.\n- **\"Try again\" only skips what this job copied itself,** not another file that happens to have the same name and size.\n- **Two files with the same name from different folders** no longer replace each other; the second gets a number.\n- **A file opened from a server and changed in another app is not lost when sending it back fails.** Your version goes to Download on this phone, and a notification says so.\n- **The text editor says when a file on the server may be incomplete** after a failed save, in a window that stays until you close it. Your text stays open, so you can save again.\n- **\"Replace\" never throws away the last copy.** When the old file couldn't be deleted, the new one is only removed if the original is certainly still there; otherwise FilesCtrl keeps it and gives its name.\n- **A vault file that was cut off no longer looks like an empty file of 0 bytes.** FilesCtrl already refused to open or move it, but another app got an empty file. Now that app gets an error. The same goes for a vault on a server that gives no sizes; FilesCtrl itself opens those files as before.\n- **Synchronizing deletes last,** and only when everything before it was copied and checked.\n- An FTP download that ends early is an error, and so is a folder that couldn't be listed. NFS says when the connection was lost while writing.\n- Deleting a folder on a WebDAV server deletes what FilesCtrl listed, not what someone else added meanwhile.\n- **Renaming \"a.txt\" to \"A.txt\"** no longer writes over another \"A.txt\" in places where these are two files, such as other apps' folders through Shizuku. Your phone's shared storage doesn't tell them apart and wasn't affected.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.7...v1.21.8\n\nSHA-256: `c85dec3e2582ea7d72b79cb257b50fc7769d71c1c242b9085ac6850f17940dad`  FilesCtrl-v1.21.8.apk",
+          "changelog": "## What's new\n\nChecked on a test phone (Galaxy S9, Android 16) with made-up servers, bookmarks and vault passwords. 1.21.8 showed empty lists when their files were damaged, and saving a new server then wrote over them. After the update to 1.21.9 everything was still there. With one of the two copies damaged, everything stayed. With both damaged, FilesCtrl said so, saved nothing over them and refused a backup; once the files were readable again, everything was back. \"Start over\" with the settings and \"Start without them\" with the servers kept the damaged files. With both copies of the app lock damaged FilesCtrl stayed locked, and the same PIN opened it once they were readable. Not tried on the phone: a real network server, \"Forgot PIN?\", restoring a backup, and a full storage.\n\n### Fixed\n- **What can't be read is no longer taken for empty.** When the file with your saved servers, your bookmarks or your vault passwords was damaged, FilesCtrl showed an empty list, and the next change wrote over what was there. FilesCtrl now keeps a second copy of each, encrypted like the first, and uses it when the first is damaged. If both can't be read, it says so, writes nothing over them, and only starts without them when you choose to.\n- **A damaged lock file no longer turns the app lock off.** The lock stays on and your PIN is checked with the second copy. If that can't be read either, the lock page offers the reset with the phone's screen lock.\n- **A settings backup is complete or not made at all.** A backup with servers and bookmarks, made while these couldn't be read, contained empty lists without saying so. If you have such a file, make a new one. Restoring a file with a damaged list is refused now, and nothing is changed.\n- **Damaged settings no longer turn \"Hide in screenshots\" off without a word.** Your settings have a second copy too. If neither can be read, FilesCtrl says so, keeps everything hidden and doesn't save changes until you try again or start over.\n- The app lock stays off after you turned it off, also when an older lock is kept for passwords that only it opens and the list of locks is damaged.\n- When a vault password couldn't be saved, FilesCtrl says so.\n- A server you remove, and a vault password you have FilesCtrl forget, only count as gone when they are gone from the phone. When that fails, for example because the storage is full, FilesCtrl says so; until now they came back at the next start.\n- **A sign-in page is not an answer.** When something in between, such as the sign-in page of a proxy, answered a change on a WebDAV server, FilesCtrl took it as done. Now it looks whether it was.\n- When the connection to a server is lost, the message says so in plain words, and a file that had to stay is mentioned by name.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.8...v1.21.9\n\nSHA-256: `69e93ac3311244b718813232fe1a3011919cbe8abad0d22dafe3ef83fba1f497`  FilesCtrl-v1.21.9.apk",
           "icon": "https://raw.githubusercontent.com/VoidedKN0X/FilesCtrl/594a5734ae753e2c428afb6b38efdffa7b688465/app/src/main/res/mipmap-hdpi/ic_launcher_object.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -313935,18 +313868,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnYDAABXRUJQVlA4IGoDAAAQGACdASqAAIAAPj0ejEQiIaEVSwwYIAPEsYFyrSpXsvubk3/Pxj5/pvsN8RP+7boDzmOeO61X0AP1J9Mv9mfhG/a/9iPaqKZr5WF14a3zvvurc8EiTzFZIZhLw3EIYMTE62+RPp3oiaSKlVIVdH3zRbt4Ik8Wth9jQUKeHiSHuUoay2Hld381x/ERQ/uk/11xT0MCTMEXaHnQB1oBnGHUmserbGd8dv50mofMJ5moVEJaeW/5hnhi2mdcpJoJ7CVB7J9WVrzmqdgA/v4vpOeLBAEoBlgMrXQTLNQ3AAYHYPUwUtC/JlOlqzvSoXDOBOd+GcYxV1/SMWNKrZTuN+Qw+vcReQu6WYzhv/zqj+GdWDGG//6lnLEpiP2B/RgX8N3dMb+DOf908rd//0y4pPTfr8ur90/VqDaObwmohkAsyhi3i5ymg1o/0w/HRj2VLLvBTruKLovZUJlwCL8RZ1n5OvMTj9oQzZsW1cn7sjvhFk3HFNH+YLL+kHWgDW7yr4k9K3M+WzYV2eiObBe2buFkwl1kQGhobK0ItDUnCs0gL//+VfpetZ0toFuP8a0tUrtSr6wg3MitUrMW5vP+NfVAjaz13AKzt9WIt8uWyGxFIIYL2GADBMUvarfIE2LO7eSHkwtxLZjMVY+kwOWM7TUeenz9rrKdnkPs4lky9X7MuGEapqN/CDr//XOKwTuKf9NIbHXvHuKb9Ryp0U0nYplxkcYCpq2XcQnlCsia3j0MhmXHGwYgkAZeaiw/TrTBDyPvrVtlIPHJCrdR8EUv73mGBZNfAfvrDwG+NsuuzLrQBOrg7ni7jwS/jtYwVxvoQ/iM7yQlnGGb65dMASFvHzROYeFqMpMfEVtsYmUbrW5I20iidl/jsPf3gMyuhKM0zKx0HEAH/xRhjRXA42yuqNLqOHz4PWmNVz2SZ+cFdGsE845xTFQ2NcT0D7SDnyUzfaY3MLG94Y7r6do1w+zHXTwf4UmBDQHeQJKDazz4unyCJUc6vtW1rIJ+FLOXdDVAINYboWVMKZnhI0rFx1qOHqPw1Uax4SJnG1VRoZC/dkaR1Kz6PaJ5H6C5Cv0Z2z3uroQYW8Z6CytUBMvB/ag132DMtj4FmCN7EnbVEkOwIk4XW+JAdW/pSf25wLnoSg0ZO3yGu7U3mVKU0AAA",
-          "releaseTag": "v1.21.8",
-          "version": "1.21.8",
-          "versionName": "1.21.8",
-          "versionCode": "86",
-          "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.8",
-          "publishedAt": "2026-12-25T03:07:29Z",
+          "releaseTag": "v1.21.9",
+          "version": "1.21.9",
+          "versionName": "1.21.9",
+          "versionCode": "87",
+          "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.9",
+          "publishedAt": "2026-12-25T06:31:01Z",
           "apk": {
-            "name": "FilesCtrl-v1.21.8.apk",
-            "id": 938197111,
-            "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.8/FilesCtrl-v1.21.8.apk",
-            "size": 14943145,
-            "sha256": "c85dec3e2582ea7d72b79cb257b50fc7769d71c1c242b9085ac6850f17940dad",
+            "name": "FilesCtrl-v1.21.9.apk",
+            "id": 938981732,
+            "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.9/FilesCtrl-v1.21.9.apk",
+            "size": 14967721,
+            "sha256": "69e93ac3311244b718813232fe1a3011919cbe8abad0d22dafe3ef83fba1f497",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "28d8d65b3cd6bedba3ebe7f85221c8ceab9b072402438635764d54cde9ea7007"
@@ -313991,7 +313924,7 @@
             ],
             "minSdkVersion": 35,
             "targetSdkVersion": 36,
-            "downloadCount": 5
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -611819,6 +611752,97 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T07:46:25.949362+00:00",
+      "checked": 5,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 2,
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
