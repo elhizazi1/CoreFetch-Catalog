@@ -163387,7 +163387,7 @@
           "name": "OpenManager",
           "shortDescription": "Dual-panel file manager with APK, DEX/Smali, hex and archive tools",
           "longDescription": "<b>OpenManager</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.\n\n<b>Files</b>\n• Two panels side by side: copy, move and compare between them\n• Archives: browse, extract and create ZIP, 7z, RAR, TAR and more; edit inside a ZIP or APK like a folder (cut, copy, paste, delete, rename, create)\n• FTP, SFTP, SMB and WebDAV, bookmarks, recycle bin, search, checksums\n• Encrypted vault (.om4) for private files\n• Icon packs (Classic, 3D, Paper, Material, Duotone and more) and Material You themes\n\n<b>APK and reverse engineering</b>\n• APK info, install, extract, sign (v1–v3) and AntiSplit (APKS/XAPK/APKM to APK)\n• DEX/Smali editor, Java decompiler (JADX), Apktool round trip\n• ARSC and AXML editors, hex editor with data inspector, ELF viewer, SQLite browser\n\n<b>Tools</b>\n• Code editor with syntax highlighting for dozens of languages\n• Terminal with root or Shizuku, and a script auditor that warns before a script touches the system\n• App manager and debloater, running processes, RAM and CPU monitor\n• Image, video (including AV1), audio and PDF viewers\n\n<b>Privacy</b>\nNo ads, no trackers, no Google services. The app only goes online for the servers you add.\n\nSource code (GPL-3.0): https://github.com/uamo11/OpenManager",
-          "changelog": "# OpenManager v3.8.6: Edita los .class de un JAR y convierte entre JAR y DEX\n\n### ☕ Archivos .jar y .class\n- **Toca un `.class`**, suelto o dentro de un JAR, y elige **Ver Java** o **Editar bytecode**.\n- El bytecode se edita como texto y con colores. Al guardar se vuelve a montar la clase **y se guarda dentro del JAR**. Si algo está mal escrito, te dice qué y en qué línea.\n- El Java es solo para leer: para cambiar la clase se edita el bytecode. Si cambias los saltos de un método, también tienes que ajustar a mano sus líneas `.stack`, porque Java las comprueba.\n- Si el JAR estaba firmado, su firma deja de valer al cambiarlo: OpenManager la quita y te avisa.\n\n### 🔁 Jar2Dex y Dex2Jar\n- **Toca un `.jar`** para ver su contenido o convertirlo a DEX. Necesita Android 8 o posterior.\n- **Toca un `.dex`** y elige **Convertir a JAR**.\n- El resultado queda junto al original y no reemplaza ningún archivo. Si alguna parte no se pudo convertir, te dice cuántas.\n\n### 📖 Java de verdad\n- Descompilar un APK, un DEX o una clase da ahora **el código de los métodos**. Antes solo salía la estructura con las instrucciones por dentro.\n- Si una clase no se puede descompilar, su archivo lleva el Smali en su lugar. Exportar se puede cancelar.\n---\n### SHA-256\n```\n2058baaa6ba4975ebba503b62c88e8e63f1513b66248d68cb9bd80ce8805d49c  OpenManager-v3.8.6-release.apk\n2b48de92329bdadbeb72f1f697a91e91bc206934217f6cf28c6c0aa1ddfef0a4  OpenManager-v3.8.6-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
+          "changelog": "# OpenManager v3.8.7: Los colores del código, bien hechos\n\n### 🎨 Resaltado de sintaxis\n- **Un apóstrofo o una comilla suelta ya no estropea el resto del archivo**: textos de una página web, `#error don't…`, `1'000'000`, cadenas `R\"(…)\"` de C++, `'a` de Rust, `$#` y textos de varias líneas en Shell.\n- **Las funciones tienen su propio color**, y también se distinguen tipos, constantes, atributos y directivas que antes salían en blanco.\n- **HTML y PHP** muestran en color sus scripts, hojas de estilo y código PHP, cada uno con las reglas de su lenguaje. También el JSX de React.\n- El código dentro de un texto se ve como código: `\"Hola ${nombre}\"` en Kotlin, JavaScript, Python, Swift, C#, Ruby y PHP.\n- Markdown, YAML, TOML, archivos .ini, parches, CSV, Batch, ensamblador, LaTeX y Lisp tienen ahora reglas propias.\n- El analizador se ha rehecho por completo: colorea más y, en la mayoría de los archivos medidos, tarda menos que el anterior.\n\n### 🔤 Letra y colores\n- **Cabe más texto en cada línea**: la letra de fábrica pasa a ser Roboto, más estrecha. Si ya habías elegido otra, se mantiene. Para volver a la de antes: **Preferencias del editor > Tipo de letra > OpenManager Mono**.\n- En el **tema claro**, los textos entre comillas y los números ya se distinguen del resto del código.\n- **5 colores más para personalizar**: funciones, anotaciones, etiquetas y claves, atributos y operadores.\n---\n### SHA-256\n```\ncbcebcd6af1b0b13db416fd8217c6a20a13a840128ddcd86d07db026b93c4aaa  OpenManager-v3.8.7-release.apk\n31ef2fa846967eed9ba081e03fc564db81ada966bdf542cc67ca931c68e1386b  OpenManager-v3.8.7-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
           "icon": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -163415,14 +163415,14 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff0270be2a3f38c692d646c710d915da74449e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff0270be2a3f38c692d646c710d915da74449e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff0270be2a3f38c692d646c710d915da74449e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff0270be2a3f38c692d646c710d915da74449e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff0270be2a3f38c692d646c710d915da74449e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff0270be2a3f38c692d646c710d915da74449e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff0270be2a3f38c692d646c710d915da74449e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff0270be2a3f38c692d646c710d915da74449e6a/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+            "https://raw.githubusercontent.com/uamo11/OpenManager/fb377e4e13d7ddd8829119fa882bddbf204fb4fa/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/fb377e4e13d7ddd8829119fa882bddbf204fb4fa/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/fb377e4e13d7ddd8829119fa882bddbf204fb4fa/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/fb377e4e13d7ddd8829119fa882bddbf204fb4fa/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/fb377e4e13d7ddd8829119fa882bddbf204fb4fa/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/fb377e4e13d7ddd8829119fa882bddbf204fb4fa/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/fb377e4e13d7ddd8829119fa882bddbf204fb4fa/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/fb377e4e13d7ddd8829119fa882bddbf204fb4fa/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
           ],
           "package": "com.y.om",
           "repository": "uamo11/OpenManager",
@@ -163455,18 +163455,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.8.6",
-          "version": "3.8.6",
-          "versionName": "3.8.6",
-          "versionCode": "250",
-          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.8.6",
-          "publishedAt": "2026-12-25T01:18:43Z",
+          "releaseTag": "v3.8.7",
+          "version": "3.8.7",
+          "versionName": "3.8.7",
+          "versionCode": "251",
+          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.8.7",
+          "publishedAt": "2026-12-25T06:58:58Z",
           "apk": {
-            "name": "OpenManager-v3.8.6-release.apk",
-            "id": 937754643,
-            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.8.6/OpenManager-v3.8.6-release.apk",
-            "size": 33915807,
-            "sha256": "2058baaa6ba4975ebba503b62c88e8e63f1513b66248d68cb9bd80ce8805d49c",
+            "name": "OpenManager-v3.8.7-release.apk",
+            "id": 939101881,
+            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.8.7/OpenManager-v3.8.7-release.apk",
+            "size": 33854181,
+            "sha256": "cbcebcd6af1b0b13db416fd8217c6a20a13a840128ddcd86d07db026b93c4aaa",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "31db402d37caaf085204e622271068c9a46471b9973270bba4605a259be6c428"
@@ -163542,7 +163542,7 @@
             ],
             "minSdkVersion": 23,
             "targetSdkVersion": 36,
-            "downloadCount": 25
+            "downloadCount": 40
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -250758,7 +250758,7 @@
           "name": "深渊工具 · Abyss Tools",
           "shortDescription": "液态玻璃 M3 · 大内置化（只剩三个引擎级插件）· 隐私与管控四面板 · 组件银河四桌面组件 · 补丁热更新 · Android 15 / 16 适配",
           "longDescription": "液态玻璃 M3 · 大内置化（只剩三个引擎级插件）· 隐私与管控四面板 · 组件银河四桌面组件 · 补丁热更新 · Android 15 / 16 适配\n\n深渊工具是一个 **「主壳轻、能力重」** 的 Android 超级工具箱框架：把系统级的执行、伪装、隔离、审计能力做成**可断言、可回滚的真实功能页**，而不是一堆入口卡片。\n\n40 个工具 · 10 个分类（`ToolCatalog` 是导航页唯一数据底座）：\n\n┌────────────────────────────────────────────┐\n\n│  首启新手引导（v0.8.5 七步）                  │  免责声明 → 认识 Shizuku（变体） →\n\n│  完成前不进主界面                             │  启动授权 → 安装未知应用 → 可选权限 → 功能导览\n\n├────────────────────────────────────────────┤\n\n│  仪表盘 Dashboard                           │  状态总览 · 补丁更新卡（液态玻璃）\n\n│  ────────────────────────────────────────  │\n\n│  功能 Features（工具分类目录）                │  引擎级插件由「插件」独立 tab 承载\n\n│    ┌ 系统工具 / 终端与脚本 / 沙箱与多开       │\n\n│    ├ 伪装与隐私（四件套已内置） / 媒体 / 自动化│",
-          "changelog": "- docs(spec): 登记 N-NET-002 网络优化规格并同步目录、架构与地标\n- feat(feature:netaudit): 流量审计合并升级为网络优化三页签（N-NET-002）\n- feat(core:shell): 网络诊断命令面与策略写入动作工厂（N-NET-002）",
+          "changelog": "- fix(tools): 通道健康登记聚合腿诚实跳过并在门禁对账，DEGRADED 不再显示为步骤失败（N-UPD-006）\n- fix(update): 通道健康登记聚合腿诚实跳过并在门禁对账，DEGRADED 不再显示为步骤失败（N-UPD-006）\n- 本版随主干合并自动发布：变更要点由提交历史抽取（tools/gen_release_note.py）",
           "icon": "https://raw.githubusercontent.com/abyss-tool/Abyss-Tools/eaf0929787d2f08501d42669eecb2cc3ec1472a2/core/designsystem/src/main/res/drawable/ic_launcher_foreground.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -250797,18 +250797,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.12.138",
-          "version": "0.12.138",
-          "versionName": "0.12.138",
-          "versionCode": "307",
-          "releaseUrl": "https://github.com/abyss-tool/Abyss-Tools/releases/tag/v0.12.138",
-          "publishedAt": "2026-12-25T04:36:21Z",
+          "releaseTag": "v0.12.140",
+          "version": "0.12.140",
+          "versionName": "0.12.140",
+          "versionCode": "309",
+          "releaseUrl": "https://github.com/abyss-tool/Abyss-Tools/releases/tag/v0.12.140",
+          "publishedAt": "2026-12-25T06:55:03Z",
           "apk": {
-            "name": "abyss-tools-v0.12.138.apk",
-            "id": 938542354,
-            "download": "https://github.com/abyss-tool/Abyss-Tools/releases/download/v0.12.138/abyss-tools-v0.12.138.apk",
-            "size": 26102006,
-            "sha256": "f5147595084fc19d6c04a06919816d7011d8a3301dcf68ad436aa02e81ea45d5",
+            "name": "abyss-tools-v0.12.140.apk",
+            "id": 939086305,
+            "download": "https://github.com/abyss-tool/Abyss-Tools/releases/download/v0.12.140/abyss-tools-v0.12.140.apk",
+            "size": 26118390,
+            "sha256": "aa11fbb8ea8382fa44770949926945f086d2206729a0de6d76b3dcd2e37956df",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "760378214488d6207978ba1e37e6dc82abc2de72c9f6c67d9b4495158a99b769"
@@ -250872,7 +250872,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 28,
-            "downloadCount": 2
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -464496,7 +464496,7 @@
           "name": "Bellatrix",
           "shortDescription": "Bellatrix turns an Android device into a coherent desktop workspace: floating windows, a real",
           "longDescription": "Bellatrix turns an Android device into a coherent desktop workspace: floating windows, a real\n\ntaskbar, a start menu, an action center, and a full suite of built-in utilities. One runtime drives\n\nthe whole shell. Guest apps, terminals, files, and coding agents all open inside Bellatrix windows\n\nusing Bellatrix UI — there is no second home screen or parallel desktop to switch to.\n\nBellatrix home is hard-coded to one page. Widgets and faces are ordinary tiles on that native home;\n\nan owl file's `page:` is ignored, and tiles may overlap. Long-press empty home to create a widget file\n\nor to edit the two declarative surface files: `~/.config/bellatrix/widgets/home.owl` and\n\n`~/.config/bellatrix/widgets/taskbar.owl`. `home.owl` draws over the real desktop area; `taskbar.owl`\n\nrestyles the real native taskbar views themselves — there is no second taskbar. They start transparent,\n\nso the shipped Bellatrix look stays; set an opaque `background`, `radius`, `border`/`borderColor`,\n\n`padding`, a visible `Flex`/`Row`/`Column` `gap`, or a visible `Text` color in `taskbar.owl` to change\n\nthe native bar. Lay modules out with `Flex`, `Box`, `Anchor` and the `anchor` property (owl 24),",
-          "changelog": "# Bellatrix v3.4.31\n\n## What's New / Changelog\n\n\n### Added\n- Free custom color picker in **Settings > Personalize > Colors** replacing the fixed 48-swatch grid: includes a rounded `#rrggbb` hex input with an **Apply** button, a 6-swatch recent/preset row with contrast-aware checkmark, a 2D Saturation/Value gradient square, and a rainbow Hue slider (`ColorPickerView.kt`, `CustomAccent.kt`).\n- Dragging the picker live-previews the full Color Theme (taskbar, app drawer, Settings window, sidebar, cards, and switch tracks) before committing on release, swatch tap, Apply, or keyboard Done.\n- Arbitrary custom hex colors are mapped to the nearest built-in `ThemeColor*` style for XML `?colorPrimary` resources, while `AccentTheme` and `CustomAccent.applySwitchTint` apply the exact chosen hex across themed surfaces and switch tracks.\n\n## Install\n\n- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29).\n- Download `Bellatrix-3.4.31-a638d7d.apk` from this release and open it to install.\n- Or open this release in Chrome and tap the APK asset.\n- **PC Update → Check for updates** inside the launcher also reads this release.\n- If replacing a build with a different signing certificate, uninstall it first.\n\n## Verification\n\n- SHA-256: `afe9a5c1da8989d1c8f1ce016fdd515f2ee9600f533b207a1612361580c5889c`\n- Version code: 131\n- Signed and assembled by GitHub Actions only, from commit `a638d7d7eb29cf92401ffac91e40b4365a8265f3`.\n\n## Full Changelog\n\nhttps://github.com/Zaineedyou/Bellatrix/compare/v3.4.30...v3.4.31",
+          "changelog": "# Bellatrix v3.4.32\n\n## What's New / Changelog\n\n\n### Added\n- **Settings > Personalize > Colors** \"Choose your mode\" gains a **Custom** option (`ColorMode`): Light, Dark and System keep the fixed Bellatrix palette, while Custom paints surfaces with the picked accent color and derives light/dark from its luminance. A saved accent color migrates to Custom once.\n- New **Settings > About** page (`UIAboutProject`) listing in app navigation, with `strings_about` translations in every locale.\n\n## Install\n\n- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29).\n- Download `Bellatrix-3.4.32-6d56949.apk` from this release and open it to install.\n- Or open this release in Chrome and tap the APK asset.\n- **PC Update → Check for updates** inside the launcher also reads this release.\n- If replacing a build with a different signing certificate, uninstall it first.\n\n## Verification\n\n- SHA-256: `ad967ed16a4302eb09ba9f149cb6b2dc9f8f798842a40444852190ba416b1930`\n- Version code: 132\n- Signed and assembled by GitHub Actions only, from commit `6d569493cb6a7313b33c1c52f4aecbd9af1ce42d`.\n\n## Full Changelog\n\nhttps://github.com/Zaineedyou/Bellatrix/compare/v3.4.31...v3.4.32",
           "icon": "https://raw.githubusercontent.com/Zaineedyou/Bellatrix/8627e36ed4d0c625c28223a1299b904873cfe46f/app/src/main/res/drawable-hdpi/notification_oversize_large_icon_bg.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -464532,18 +464532,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRvQCAABXRUJQVlA4IOgCAABQGACdASqwALAAPj0ejkSiIaGRfFyMIAPEtLdxoA5Bltdk8/inVm5LZIB9lfvFdD4d9bNcqZen9q+6f2U/QH/S/v3wBfyf+x9Uf9nvYl/VUWE3Fwz4GcXDPgZxcM5v2RBSWgXDOWobhwD5cngofBRSswvW08HR7SKqUff28P63PR6dAs4si7auUspnpCjI6jr03hXjPbDDUySqBkj8WcSemh2YgyIFgZoSL6vTnwnkFu5j3hXjPgX5rqgRcBBf+1m2opVMbailUxtmQAD+/3FW87HtcAAA6xN3/sp+7e6alb8rV6NL+rfLOzdfDBfY3lP0TQwUVX3/809evy2lDFf7MFYcn2q1ybf18YTXu6BRajt88RF1N32XWP2gP/DfGysq4A9DICw+3qhoSLu5Bjtbd02UBcQyRMx03AF1WL3r7TQ8/utC8MmMZLYwGYbMM/Pdru5LWezHO0ziXJW5Qbz7x/jFvXcSZPMVsxkdR1CDCex6Nuybt7PkrrFlyPH1QGoo72kerH1DypX5iRfYsrYYMGaWVmamkEMcShp6d9AtUkTL26zGlXGcoyj8u9RYU4nptZO3uSctTbvEuGLUN/QTCtqt6bmzcD0ONpdXzMzCFYlq7mHwaVO64n7Mjk8nkCNeXtouB3fCQ6IZ17lXIsY1RrIfCVDmjX0/WCr1CMerDAx394wT+We3Rn4RHKI4uakjdDI2VQoKU5niO0VeGsWUO/8P6i1/+wyY7yx/MZ8b9QcxY06UfnqFZ3tFVX8880cCL7lMZE21mzNNePvl1RsQoWcQ7y9Ui/xR44fqirMDh/M/TrNaBzcAJbWv/ejLaAOeWLl+eN6Mant/51V9qOSupQlr/hP/a+/Kk8q1Yrc5zSzPJCraI+Vq1QJTDAcmWaVAvCl/pbxiZ09QoX71SWA1Yi5lcMf+Jetaub4qPx7fk/6146KTwY7LsOKfK60t9L5iSNs4TKSobgJQHsunl3e7nu897EAAAAA=",
-          "releaseTag": "v3.4.31",
-          "version": "3.4.31",
-          "versionName": "3.4.31",
-          "versionCode": "131",
-          "releaseUrl": "https://github.com/Zaineedyou/Bellatrix/releases/tag/v3.4.31",
-          "publishedAt": "2026-12-25T02:48:06Z",
+          "releaseTag": "v3.4.32",
+          "version": "3.4.32",
+          "versionName": "3.4.32",
+          "versionCode": "132",
+          "releaseUrl": "https://github.com/Zaineedyou/Bellatrix/releases/tag/v3.4.32",
+          "publishedAt": "2026-12-25T08:15:00Z",
           "apk": {
-            "name": "Bellatrix-3.4.31-a638d7d.apk",
-            "id": 938120604,
-            "download": "https://github.com/Zaineedyou/Bellatrix/releases/download/v3.4.31/Bellatrix-3.4.31-a638d7d.apk",
-            "size": 114349237,
-            "sha256": "afe9a5c1da8989d1c8f1ce016fdd515f2ee9600f533b207a1612361580c5889c",
+            "name": "Bellatrix-3.4.32-6d56949.apk",
+            "id": 939422645,
+            "download": "https://github.com/Zaineedyou/Bellatrix/releases/download/v3.4.32/Bellatrix-3.4.32-6d56949.apk",
+            "size": 114363593,
+            "sha256": "ad967ed16a4302eb09ba9f149cb6b2dc9f8f798842a40444852190ba416b1930",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9cc3ba01c15dda28628d079403132adcd8565f0a6608458801792b7122dc16bc"
@@ -464659,7 +464659,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 4
+            "downloadCount": 0
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -611843,6 +611843,96 @@
         "unchanged": 2,
         "updated": 2,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T08:16:30.586329+00:00",
+      "checked": 4,
+      "apiRequests": 7,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
