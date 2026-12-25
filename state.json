@@ -156968,7 +156968,7 @@
           "name": "AstralParty-XingShu-Android",
           "shortDescription": "Standalone Kotlin / Jetpack Compose Pure Launcher for Astral Party on Android",
           "longDescription": "Standalone Kotlin / Jetpack Compose Pure Launcher for Astral Party on Android\n\nMain Desktop &amp; Web Repository: AstralParty-XingShu &nbsp;|&nbsp; QQ Group: 1080908767 &nbsp;|&nbsp; Discord\n\n⚡ EdgeOne CDN Direct APK (v0.2.6) ·\n\npython tools/build_android_installer.py --help\n\nSee [ANDROID_PHONE_INSTALL.md](docs/guides/ANDROID_PHONE_INSTALL.md) for device setup and troubleshooting, and [LICENSE](LICENSE) for usage terms.",
-          "changelog": "# 星枢安卓启动器 v0.2.19 更新日志\n\n## 核心更新\n\n1. **网页工坊 `xingshu://` 协议深度联动**：\n   - 注册 `xingshu://mod/<slug>` 与 `xingshu://open` 系统深链协议，在手机浏览器星枢工坊详情页点击 **「用 星枢启动器 安装」** 可直接唤起星枢安卓启动器并精准定位打开对应模组详情弹窗（需玩家核对后手动确认安装，绝不静默写入）。\n2. **同步适配安卓核心 `1.0.0-android-preview8.88`（共 33 项官方模块）**：\n   - 新增独立官方模块 **「落点受击预警」**（`landing-threat-count`）：投骰寻路或遥控骰子预览落点时，直接在每个最终落点上显示有几只怪物能打到你，支持展开每只威胁怪物的距离与索敌依据。\n   - **「商店购牌追踪」**升级：新增幽魂暗巷糖果机己方在售卡牌透视与森秋幻境植物建筑商店可购卡池/建筑效果展示及队友购牌追踪。",
+          "changelog": "# 星枢安卓启动器 v0.3.0 正式版更新日志\n\n## 核心大版本更新\n\n### 1. 同步适配安卓运行时核心 `1.0.0-android-preview8.91`（共 33 项官方模块）\n- **对局内 HUD 全面重做**：\n  - **手牌整理**：手牌上方显示总张数与攻/守/效分类计数，支持分类筛选、同牌合并、按类型排列与书签/横条/浮标三套样式；\n  - **左侧玩家栏 & 角色头顶状态**：整合展示技能冷却、攻防、移速、血量、关键筹码与 Buff 图标；\n  - **怪物名牌重做**：怪物名上方展示像素头像、编号、主动技能冷却、预计击飞奖励与反击图标，4 项可独立开关；\n  - **落点受击预警规则对齐**：与新版怪物名牌统一推演规则（宝藏桶 0 格、狂躁红灵 3 格、不主动挑战怪不再误报）；\n  - **好友一键观战加固**：修复观战手牌同步链路，支持按房号查服，排除回放与断线重连误触，快捷条隐藏观战码防泄露；\n  - 同步补齐安卓端拆分 Alpha 纹理与空指针防崩溃护栏。\n- **「彩色动态名字」重磅升级**：\n  - 新增「动态流光」与「自定义炫彩」双模式，内置 55 种纯色、49 组渐变、6 种特效、11 档字号、3 种渐变方向、6 种花字与 `{字号:透明度}` 分段语法；\n  - 按账号 UID 独立保存本地显示名，采用星枢最新毛玻璃/原版双皮肤触控排版并在全界面零闪烁生效。\n\n### 2. 安卓启动器稳定性与体验修复\n- **严格校验 `.module` 开关标记**：扫描、计数与自动启用官方模块时校验 `xingshu-module-v1:<id>` 标准格式，自动识别并修复损坏标记。\n- **修复工坊「网页查看」跳转链接**：正确指向 `/xingshu-hub/mod/<slug>` 模组详情页。\n- **账号授权与设备登录双域名兼容**：同时兼容源站地址与官方域名 `astralparty-xingshu.lanxichaxu.cn`。\n- **同步 9 项官方模块离线说明与全部历史核心基线**：内嵌 `preview8.78` 至 `preview8.90` 全部历史版本哈希，旧版核心用户可直接平滑热更至 `preview8.91`。",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -157005,18 +157005,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.2.19",
-          "version": "0.2.19",
-          "versionName": "0.2.19",
-          "versionCode": "2026122201",
-          "releaseUrl": "https://github.com/Breezecaresses/AstralParty-XingShu-Android/releases/tag/v0.2.19",
-          "publishedAt": "2026-12-21T19:35:08Z",
+          "releaseTag": "v0.3.0",
+          "version": "0.3.0",
+          "versionName": "0.3.0",
+          "versionCode": "2026122502",
+          "releaseUrl": "https://github.com/Breezecaresses/AstralParty-XingShu-Android/releases/tag/v0.3.0",
+          "publishedAt": "2026-12-25T10:41:09Z",
           "apk": {
-            "name": "XingShu_Android_0.2.19.apk",
-            "id": 917541688,
-            "download": "https://github.com/Breezecaresses/AstralParty-XingShu-Android/releases/download/v0.2.19/XingShu_Android_0.2.19.apk",
+            "name": "XingShu_Android_0.3.0.apk",
+            "id": 940050519,
+            "download": "https://github.com/Breezecaresses/AstralParty-XingShu-Android/releases/download/v0.3.0/XingShu_Android_0.3.0.apk",
             "size": 16028261,
-            "sha256": "27d79e0f8a8c408fba14c2ad7fe530ad218791f876719d69c86d1eea64ac5359",
+            "sha256": "41272719ced5d8f4106417d0ce9ecfd6d052835a39e11a426ff1ca85e1ade8d4",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "8eff0ea3ea6153f8d3dfa3531b9c43e71e6f4b123ae32da27ec6383c84733c65"
@@ -157055,7 +157055,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 0
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -601388,7 +601388,7 @@
           "name": "mobile-agent",
           "shortDescription": "A pure on-device hybrid Android AI Agent (BYOK) that executes tasks through remote MCP tools first, and seamlessly falls back to cross-app GUI automation when interacting with clos",
           "longDescription": "A pure on-device hybrid Android AI Agent (BYOK) that executes tasks through remote MCP tools first, and seamlessly falls back to cross-app GUI automation when interacting with closed apps that expose no APIs.\n\nMost phone-automation agents either depend on a heavy PC/cloud relay server or blindly tap pixels for everything. **Mobile Agent** runs its entire ReAct orchestration loop directly inside an Android `ForegroundService` with zero mandatory backend:\n\nDownload the latest signed `mobile-agent-v*.apk` directly from [**GitHub Releases**](https://github.com/buguoshixc/mobile-agent/releases/latest) (SHA-256 checksums included in `SHA256SUMS.txt`) and install it on any **Android 11+** device.\n\n2. **Pick a Model Preset (`Models` Tab)**\n\nTap any built-in preset (**OpenAI**, **Gemini Native**, **Claude Native**, **OpenRouter**, **DeepSeek**, **SiliconFlow**, **Zhipu GLM / AutoGLM-Phone**, **Qwen-VL**, or **UI-TARS**), paste your API key, tap **Test Connection**, and save.\n\n3. **Connect Remote MCP Servers (`MCP` Tab, Optional)**\n\nAdd any Streamable HTTP or Legacy SSE MCP server, refresh discovered tools, and configure per-tool confirmation overrides (*Always Allow* / *Always Ask*).\n\n4. **Complete Permissions & Keep-Alive Check (`Automation` Tab)**\n\nEnable **Accessibility Service** (or bind **Shizuku**), grant **Notification** & **Overlay** permissions, whitelist battery optimization, and follow the built-in **OEM ROM Keep-Alive Guide** (HyperOS/MIUI, HarmonyOS/MagicOS, ColorOS, OriginOS, Flyme, One UI).\n\nTap the edge-docked **floating ball** from any app to type or hold-to-speak (or **long-press the ball** for instant voice capture), watch progress on the compact live status pill, approve/take over sensitive steps in place, and inspect full execution traces afterward.\n\nMobile Agent ships with one-tap configuration presets covering both general multimodal providers and GUI-grounding vision specialists:\n\nFor the full state machine and system architecture, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).",
-          "changelog": "**Full Changelog**: https://github.com/buguoshixc/mobile-agent/compare/v0.1.1...v0.2.0",
+          "changelog": "**Full Changelog**: https://github.com/buguoshixc/mobile-agent/compare/v0.2.0...v0.2.1",
           "icon": "https://raw.githubusercontent.com/buguoshixc/mobile-agent/c65a6f6bf422ebfb77ba8b201fb3039950d82fd2/docs/assets/logo.svg",
           "banner": "https://raw.githubusercontent.com/buguoshixc/mobile-agent/c65a6f6bf422ebfb77ba8b201fb3039950d82fd2/docs/assets/banner.svg",
           "declaredRequiresShizuku": null,
@@ -601424,18 +601424,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRj4FAABXRUJQVlA4IDIFAADwIACdASqAAIAAPj0cjEOiIaGXCpSsIAPEsQBq+MzwjxI+vfkJ+XfVaa0eAMoT5Vv0v3JfQD+gfzn2AfYB7gH6Z/rJ1gPMB/JP+N+0fvM/4D/AfwD3PegB+vv/07AD0AP4//wvTm9j79mf279q3VQvKX937HP8ZygJ8H+T8QO8HX43gjhn9S7pv+Ax2uOLzuM4H0T+vXwF/rh6JPrV/aT2bj28bJxTOMdjL9uLAJWKmTxP0E84bhjULCKdok5mlVgvcfA8HRso1Z+jUvwI5kJHA3pTXANLOELGwRld4/ra59XouZ/Z04qAuSUmMf+OsAAgZbT5SJEBU2KMTwl+dEGInEznKs8jpQ6YM9pmydDHIAD+9Ykf/ywL5YF8sC8sC//WGif+eu7AACRQeRehQbvgGX/TWHG7XPLb/oxz88928oziei0ZdAaDozZKgUeWH7gGS0G/ApGUUqa4+txCCgHEK5Q/FRXQyGleSZUGJkXcPtq+HYY+wwomgHU842rqnuYoL/Yf+H/wa7Ms3Qd8/l+O/6Ia6Ds+OK4d0ZX/XGRicFbKpdcBsQioaLcOuev+IYeSeoAUCDFk5ckyzEEilCBz3fQTU3x7KlgGA8smlMLVJPTjVkFkbCfAwn/ODa7Y7Bz/xAe5MQAgAn/XwQ/q8u+C6LrC8xjYM2L7/UJqjf9WvZmS1blGHP6ayjmvZ+ln1/vorOcJsraq373DS/OYMhTqRt3tlJ69cCOsLnqPzWcrM5W6aP9ZFDDuNQglrbf5FOvof6ItbFb0vDG2aBvGe+n//fGs/D9ALYbCWNedukm77+VO5al+Ym5kagP3toD8x/gfP8k3+r0PGJrfpyQEGt/Fvi1MJX0QXjQUq8/9lK233BvOVYLS86VB/PePxO3o2m02IZ/S2XItkljz4OZi4wAyXYEVY/Wwm9Dna0LkiSLSFCsig/NyfAoGyY5qISqpGY446DmUer7j6MRoKLUXzG1o5gPCsixaFA3KzdlzLHyvO6B6ii2maakyJdPiYv3xtUm/YZqsvnO9JkIve0tUdvuWQVewkuOigC2LW3w4UAjHc/jspCPcgkL707li3IGO6NciiJnZ3oOO2pOl3fHb1dUgRpHTwoWf4nwavdLulpgrTiLWYN9cxU/RrSMLA7S+JCwSm0sXJULQYPahkcqOMW5rV0/309TXBg20KpOhmzbkMQTPditNXn39aCuPZHcDrw3Y3istExThQH50dVNqqTG+faFcROoyGkBBF8YkL5kwjuRyQtd52DJQ+aCVqsXj31ZvWuOJrEZqgut75IU2Rm2toBbZeawzIrTT3+XEU3nn70G7ldgGId4jgoAACLH0ORbBU7+XfVrzxvLKaQgqYnaU3su2KoRVnlsXTRrVX6cMcs0yHCY9HG4j88QCshexXPDT1yxQ6o5qD0ucgWKbXDRIIQR1A3LZn67FWyWO/5MDGeMNn4hagFEYbOp7NG+E3IgEOntTlpLRtBTbs8oRWwDXExe0qIR/Q5sRLC5L/+nat07eYdrDZQh6pSb24Bgl4d+GN2jSfF81ow+sziZ/L8O/CzrlcDGwCLBK6pNTmviwehdr2HCn/04q91kYHfdge3AMEwyEd8MtU+Dek/1LDDpLec/eOf//ZbyagIavfQV+bzyFqAUk0tiFa/1zASK3mYaXuMkrBe3LmgsKRF/fQpctBpIKd2+3Cq7kOg/oTZgfLdNET96Wnj6/o1bjuyWQpBWbQa21ZrQVhO/VDIt8YBYHLrTJ08jCozaENZ899GAAAAAA",
-          "releaseTag": "v0.2.0",
-          "version": "0.2.0",
-          "versionName": "0.2.0",
-          "versionCode": "6",
-          "releaseUrl": "https://github.com/buguoshixc/mobile-agent/releases/tag/v0.2.0",
-          "publishedAt": "2026-12-25T09:06:59Z",
+          "releaseTag": "v0.2.1",
+          "version": "0.2.1",
+          "versionName": "0.2.1",
+          "versionCode": "7",
+          "releaseUrl": "https://github.com/buguoshixc/mobile-agent/releases/tag/v0.2.1",
+          "publishedAt": "2026-12-25T10:21:35Z",
           "apk": {
-            "name": "mobile-agent-v0.2.0.apk",
-            "id": 939642964,
-            "download": "https://github.com/buguoshixc/mobile-agent/releases/download/v0.2.0/mobile-agent-v0.2.0.apk",
-            "size": 8967008,
-            "sha256": "a6f02bb3c05beb405d637d384a2af73af838a450d7aee10b4ce16f41348b601c",
+            "name": "mobile-agent-v0.2.1.apk",
+            "id": 939965525,
+            "download": "https://github.com/buguoshixc/mobile-agent/releases/download/v0.2.1/mobile-agent-v0.2.1.apk",
+            "size": 8967004,
+            "sha256": "036990c2f927281f21e871eefe4614bac1fac95a813c72a7db20a07f61130e5e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "0637fc3dc2737463874a0fb4bc99ab39c5d6ca616977efb2b3caa82961e2ac83"
@@ -601477,7 +601477,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 3
+            "downloadCount": 2
           },
           "variants": []
         }
@@ -617599,6 +617599,95 @@
       "results": {
         "updated": 2,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2564,
+      "totalApps": 913,
+      "sourceTypes": {
+        "open_source": 349,
+        "source_available": 518,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 739,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 872,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 686,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T12:01:27.923566+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
