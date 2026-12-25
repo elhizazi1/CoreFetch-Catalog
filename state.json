@@ -117707,9 +117707,9 @@
       "apps": [
         {
           "name": "Universal Installer",
-          "shortDescription": "APK/XAPK installer with silent installs via Shizuku, Root or Dhizuku.",
-          "longDescription": "Universal Installer is a modern Android package manager and Split APK Installer built to sideload split APKs, bundled archives with OBB data, and install silently with Material 3 UI.\n\nExpressive & Customizable\n- Fluid animations: Living dialogs with bouncy spring physics.\n- Theme: High-contrast Orange theme by default with dynamic color support.\n- Installer Profiles: Save and reuse install flags, spoofed installers, and target users.\n\nSupported Formats\n- APK, APK+, APKS, XAPK, and APKM split bundles.\n- Zip archives containing Android packages.\n\nInstall From Anywhere\n- Local file picker: Auto-scan storage, browse packages, or full filesystem browser.\n- Remote download: Paste a direct URL to download and install packages.\n- App integration: Open APKs from browsers, file managers, and messaging apps.\n\nPreview Before Installing\n- Inspect app name, icon, version, package ID, file size, target SDK, CPU architectures, permissions, and split/OBB details before installing.\n\nOBB Support\n- Automatic extraction and copying of bundled OBB files in XAPK/APKM.\n- Manual Attachment: Attach standalone .obb files via the preview sheet.\n- Background worker with persistent copy notifications.\n\nSilent Installs: Shizuku, Root & Dhizuku\n- Shizuku: Silent installs via wireless debugging without root.\n- Root: Silent installs with advanced flags on rooted devices.\n- Dhizuku: Device Owner installation without root or ADB.\n- Targeted User Installs: Install to Work profile, cloned spaces, or all users.\n- Custom installer spoofing and downgrade flags.\n\nApp Manager & Extractor\n- Detailed list with APK size, install date, and usage stats.\n- APK Backup: Extract and export installed apps to local storage.\n- Batch operations: Multi-select for batch uninstall.\n\nSync & Share (LAN File Server)\n- Built-in HTTP server: Share packages across local Wi-Fi.\n- Web Dashboard: Transfer APKs between PC and phone without cables.\n- PIN protection for local file transfer sessions.\n\nSecurity & Privacy\n- VirusTotal integration: Hash lookup and scan reports with your free API key.\n- Offline-first: No internet required for core operations.\n- 100% open source: No ads, no account requirement, and privacy respecting.\n\nDevice Utilities\n- Storage overview and comprehensive install history logs.\n- Multi-language support for 15+ languages.",
-          "changelog": "### 📱 Phone (App)\n- Fixed `ForegroundServiceDidNotStopInTimeException` on Android 15+ by handling `onTimeout()`, adding a 30-minute safety limit, and stopping foreground services cleanly from the background\n- Fixed uncaught `IllegalStateException` crash when installing while the system package installer is frozen and no elevated backend (Shizuku/Root/Dhizuku) is active\n- Upgraded the Updates tab to match Material 3 Expressive UI (`ShortNavigationBar`, outlined unselected icons, instant theme hydration, and expressive pull-to-refresh/progress indicators)\n\n### ⌚ Wear OS\n- Fixed potential Android 15+ `dataSync` foreground service timeout crash in `WearReceiveService` by handling `onTimeout()` and adding a safety timeout",
+          "shortDescription": "Ad-free APK, XAPK & split APK installer, extractor & analyzer. OBB, Shizuku, TV",
+          "longDescription": "Universal Installer is the 100% ad-free APK installer, XAPK installer for games, split APK installer, APK analyzer, and APK extractor for Android. Sideload complex packages your default package installer cannot handle—large OBB games, multi-split bundles, or direct URL downloads—across Phone, Android TV, and Wear OS with zero ads!\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n🔥 WHAT'S NEW & KEY FEATURES\n━━━━━━━━━━━━━━━━━━━━━━━━\n\n🔍 Deep APK Analyzer, APK Inspector & Manifest Viewer\n• AndroidManifest.xml Viewer: Inspect, search, copy, and save decoded manifests from any package or installed app.\n• 16 KB Page Size Checker (Android 15+): Verify 64-bit native .so ELF alignment for modern Android 15 and Android 16 devices.\n• Security Flags & Exodus Trackers: Audit debuggable, cleartext HTTP, exported components, and hidden DEX trackers before installing.\n• Certificate & Tech Stack Details: View signing schemes (v1–v4), certificate expiry, SHA-256/MD5 fingerprints, framework stack, and DEX/native/resource size breakdown.\n\n📦 Complete Format Support & Reliable Sideloading\n• Standard Packages & Renamed Files: Install standard files, browser-renamed .apk.1 downloads, and octet-stream shares seamlessly.\n• Split Bundles (APKS, APKM, XAPK): Full compatibility with App Bundles, APKMirror bundles, manual split merging, and newer Android SDK fallback parsing.\n• Automatic Game OBB Installer: Extracts and moves OBB data directly to Android/obb without manual file copying.\n• ZIP & Archive Support: Auto-scan, verify, and sideload valid packages directly from archives.\n\n⚡ Advanced Install Modes & Power Options\n• System, Shizuku, Root & Dhizuku: Choose clean standard dialogs or 1-click silent background installation (also works with Porter's Shizuku bridge).\n• Mode-Specific Advanced Controls: Allow app downgrade, bypass low target SDK restrictions, grant all permissions, or set custom installer source (-i).\n• Stall Watchdog & Integrity Check: Automatic corrupted file pre-check and stall protection keep Android 15+ installs reliable.\n\n💾 APK Extractor, Backup & APK Manager\n• 1-Tap APK Backup and Restore: Extract and back up installed apps directly to Downloads via MediaStore/SAF—no All-Files Access required.\n• App Manager & App Debloater: Filter user/system apps, inspect app info, batch uninstall, export debloat lists, and submit eligible local backups to APKMirror with duplicate-check history.\n\n🚀 Fast Multi-Connection URL Downloader (Up to 8×)\n• Direct Package Downloader: Paste any package or XAPK link for dynamic multi-threaded downloads (1×/2×/4×/8×), parallel queues, and Pause/Resume.\n\n🛡️ AppShield 650 MB Security Scanner & Privacy First\n• VirusTotal & AppShield Integration: Fast MD5 & SHA-256 hash lookup plus deep bundle scanning up to 650 MB with 0–100 safety scores and transparent false-positive reporting.\n• 100% Ad-Free Material 3 Expressive UI: Zero banners, zero popups, Warm Ivory light theme.\n\n📡 Quick Drop, APK Share & Send APK to TV / Wear OS\n• Quick Drop & Wi-Fi LAN APK Share: Transfer packages wirelessly between Phone, Android TV, and Wear OS using a 6-digit PIN or local browser dashboard.\n• Built for Every Screen: Native Android TV D-pad UI, Wear OS smartwatch companion, and 1-tap Cloud Sync across devices.\n\nDownload Universal Installer today — your all-in-one, ad-free XAPK installer, APK analyzer, and package manager for Android!",
+          "changelog": "### 📱 Phone (App)\n- Improved insufficient-storage detection by recognizing Android `Failed to allocate ... allocatable` and `ENOSPC` errors and checking `StorageManager.getAllocatableBytes()` before installing on Android 8+\n- Fixed status tag chips (e.g., `Installed`) breaking mid-word onto two lines in the \"Packages on this device\" sheet",
           "icon": "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/2a799666f825cb8cd95add0b8a09ac348035b813/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/2a799666f825cb8cd95add0b8a09ac348035b813/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -117729,17 +117729,17 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/1_wireless_receive.png",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/2_local_apks.png",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/3_install_details.png",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/4_app_manager.png",
-            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/f1a150b6502271db118ab74d7b500fb124fcab84/fastlane/metadata/android/en-US/images/tvScreenshots/5_settings.png"
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/tvScreenshots/1_wireless_receive.png",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/tvScreenshots/2_local_apks.png",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/tvScreenshots/3_install_details.png",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/tvScreenshots/4_app_manager.png",
+            "https://raw.githubusercontent.com/pass-with-high-score/universal-installer/36181dcb3eefeea16730b42ac8ba03d22670d354/fastlane/metadata/android/en-US/images/tvScreenshots/5_settings.png"
           ],
           "package": "app.pwhs.universalinstaller",
           "repository": "pass-with-high-score/universal-installer",
@@ -117777,18 +117777,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsoMAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSHECAAANoLNtmyJZed+veuwo7u7uZJ66e+Sk7k7k9geIHDKNHDJ3IneidZ2u+l4cqrmqiDgbEROADWmmsVBy/RvYUFGFYkNFda2nRcEaFYkxAj22nbKwgIOP2nXHYaGWvvnijbfQS96dkNqDr1m9DMCKhDU7b7fX/L1vWUhdCWNcfhyg5Cg0OdryiAtefEAhdcMS7liDNpiFUkHytPUNC7fIvBvx8nWII5ScYIj9G8d3NZ3oLR58CuIQxW9ic/PLb/bH+SzZNWiHqMCm3eSyh8fm2cLyIesQUIUBR7Zv9mM282OXZXVAbXLA61QuCrsiVQLSYIevk3km88E28FAHdO4wNZONGgUQlUisSYv5KKEiCTqyh1QVlpCbqEwCygRCVWGO/5pUXVCEMolUTYBw5Kaw4v8V/6/4f8X/G+TNuhLS8uqKWOg3ygWbnN3OxCqQ4cfB2pSJifp224FQh+Y/cORUFohrXtttI1Qipz9fMy8iqxhXvWmHp1AFKbw3vdmcKQ+QLDxy5voUKiANFp7ZLERD9vG6Vz+7KLgVz3t4dJvtp3rILXhc88DG54e2AQsmxAGe/mbn+WDZIMXQu3OL8zaGXCoUaWzmnvp2j7btk7kE+bg/uP+7k/ff2MhCAZr6+Nkt9hmPBySyy6UY1r705EY7bLPlqExc/PnHbyf3PnA2NuyElDxpY7z89sRyLJOa4Sb7HqJJNBaIDsqVEFOzbtXSZMsy9TYaLU7H0CAQXaS7J8kTm8ZUJHpqPQQyGKkOCFBUguQSykwaicBAdFQOd5cEACyOAICkGdFh6Y9EqDiE+DsSnRbgkCCUmCBBdF4Q6lvV9f+EAFZQOCAyCgAAkDEAnQEqsACwAD49HotEIiGhEgol2CADxLEMOxKBEuMr2wvTt1n+wflF/ROMl7389yafq2/Gfzn8t/nJ/uf8V7JPMA/SP/VdR/+s/771C/x7/X/7T/Ae7p+AHuT9AD9d/Sq9i30AP5P/h///67/6+fB9+1f7P+0nmQHWq5ZpIx+DYu50+5iVco9v9N6oudx6s9gjpFejWy+OaRfD4GvNdaTlI3XgkPkV/9HBvg7zYZ1mzf/bj7SlYEDf4H8iYGJUZQZZDIb9+RgXCZLD5d47VfnmgfLZPadE52LnWKiXJt1vaswanNNDKKw92bkU2Jkbi0hKB5stn9qwr8WABORcJrkXoMCsW5+1fWPRJhEQJDE8+s+poB5lNVucqdnDLQDLBbEkaVXHJ8EOAMXkKqBNIOTZt7cEW0ico7S06HujoPVk4neal8c00AEmtub5XQKFBEWbmU6kY0dT6/xmZhRbkPqyBVEiNgGrNe5wFsssWH7CkR/U+gA8cMdKRyt+kQGv5T+2vXVqfmH99QH5mgF76KPVlYXAAP7/DWgn//DcAAAAAu//9u9how1l+GTpiB5L5zL/+MAJge97MBd59KTJtwv/9Wz6/4TeZNidNAHhyaHDwkaAXD51Xy4sJ/w1+Nz5nVj//yH1DpGIYFV5iZP8bfLwZTLPqaf/8dL7EYhvhlH5XygLeAmi7SVBbQ2380RR2R4U3yT8XbNsIn2Cr79awIQZh+tWL6T2wiWcE2tKpegEjjFQsaPVqSyDRi6f46su/d4OVDoCFGl30rb1E1X7i1J8U9IbIpXt+0maDwcCbyxc8No8QPseU65Z3ui8c5El29x8buI35jB9UGoOZluFN2Pjcnyv+35aSdcPWTvNH9pREPhpPDiOgEiJZFsQkt2Aa7mgbd7UkiMUyTMOiUDt82P0ZJTRC9aK7xxKPlAvBSMv7ji1GATzAR1AB42xWXIzs7376tfEyVSruU24Dbwg/BhQxh1PoRQMai417Wqnc/iIcl0qYF1lhCGZoVhfswZSHDON32TCmswItxhxaFn6Ame3gxtHfUCJRFQZ2K3s5QK/ndf5iZ5i7NZlN2u76/VdIKXzwd03I8gy6VexveJp1UDywD78VSf9qL5CEwL2050jn34s7HyuzXyvxZoYsahBLkcs77ULSM9PRdXpiBY9LGLWEoHArIdRzE4DnVgqQhs+bSkhF23X65QPsOjnTBlHh149eDj0e85vxf//+Yp8e05RUZSfBCAR5qLdDeTHB+gMxaUXGlzuIjAjea0//L45jwhQfQQKWkTtYF2/F6N52/bzAg+9JwPVeyBlKuKu1Wx00x2qWjB6n1Lg/EKZQodcUDuyxgySema31p96AKAEGr2VEQj1Edk2UPGtH1fzcUZA81ZiuMK8KOcZzqdGkpeFkWo057+j2atvvc7vAa3nuCEA6GA1kaY6JLaGy+6QUd5kJaGYPKJJojmFagvlGcyftgfeSHjPbimqqgBdPsiT7mZXOaPl1ogVxOF1SS82mG2E8r1FFHL3aFh6r8+iPgX8+mBr17ujYxz07lLwwPhkHDRNJrgRk69+S10v3dANzlyiSw+ua0XXBBRVqXjDHZNAw0lt71id1tOVf2of3v3AHpuhUmdy+HnL6c+53g4hnaTM0lTH1w/d8GiKR7wbrOf3bmlJ4h0ZCt/fbp+cF62k78cJ4FN/yMmKK+T2uM7A0TrH5qYGZdPioAji/1Xg1bI1OMIw0qyhRQq2QKTiUPmgzNgDS0IcCUNSrIEotvZxyo6HkPmllOgGBELwQsO2EBFZdCcxgmLbJcV/yC7eEUoBp1GgVm33JTKW7iC4E0Y2Sz7aEOPaTRxAgic2QBqvco7VtLHkbgX4KFlV/5DMd+hyK8F3SNs0t9TvyRhtqLd3+k1BE7H1gcUqek6h9Z03X/1sGwELX0c/w6WyTmDy481/PhIgn8buP/7AcDZOp0IK5hohQzXyxYt1nYdfCs5+oXXVZoKlPiPmepqEVbW2FiSFlOsLaHgYp/In6ah39EjCJLRkWihx4KIzNmIHBOOEw0nVDltkE7pduDHP3TZay/QUbLmUb3LbaEOIGxtKjBExc7Ee+C+CwXb1cusP1uzs8gYDoutDc6zBtOj+RWqWqRTU9J7JffFWLTpvxPpcmkrkfI5uz62z37Fgj4sjbf4b21A4ZmaarP6/5j8AT7ci0FFnrYK6/cmY653T1EJ/KO0EA3mit2BuBAPuLwGljTLtCRF42v0hc2Hhr3hXJC/l9HRpp0MlL9Y9ReuxA+UY3QID8y0KV1IC/lDRq7Y/lG7aIZrCnL+ej2tzYOLQrKLgpyPIkEJ6R89RYUrj3wtUOVouJ8QMpbx9sdJhIB46hr4R1vNbWPCtfIPvk8/YFmcwLnttZP2bAoZy03xBN41NNiLQ+dQdPXz3FCx8Oc+TKhy+fAM585XdXPvxOSjeahXx6L1s5c/VApSrIHY/Ff6dT5tMQPKcdGYPTmTA4CyV1FEHGMPqHTP2Bl2xl2Ou6FMFjeIwmcIlRs0tXFSWIxAI0poeUYQXewoc1vRBDY4aW8eMwwfiE4TtcuHPA8lbrFxZujlAMjMqrvWZgNET3gY2BxCp32LtOeyYF2aDEzVDBz0pouPv8VcSRc1CAeb/GDqFgcUVKkXoNilVqZmK5vx3h9kgzinsZImc6BIaZb2CX7+B2BDjefURbAMXwWyeuVG21/iWj66aEHu+3qasaBMNhBAv7OVY0h2l26R8ZxkCu1hZDpOJVUcRgqT3Ckv+iexzb/rcVWN8eRNtJCx30A8JPS9R24zORXsOY511OBli1LBM+G2gJb/lAKyHw20BLf8oAHz1mEsmSna48U1/AtQ72iFTuizro1peQ2yVwg7BqNw5cL7RaffYNI0TbYQH6ED/P4rtHhDLSXylehV4rWXp8YfDdjfLVJ7EKv6o2GXddbbYVC6qc+kkPcukCg7nShpLOTjekNiuEza1SDb63/PyW3AC4Cvzu0gzm1FWwYK2wvctqaOWV9hOjHTC6rct32tQUme5rcV7yoe6kWRgt7tiNJUOLMwll4hn1tGPmF1N33xbQaE/w9UJZacGNhWcspE8dnOP0f755Iam5p7pepqdwOJJJa1GrkvGnHxFt3twJJb4O3jHwqkcf3J13eltWSyahP43aDDDfVK+GSP+A8OZYCAyVVOfddtFmhYvyG34ogzU7EdYYtsw1eD4vKSM0oRtVe05NK4D/aKhdwv9SrG/EotXwifRaAtBf4B/r9rY1oOUS3n2VMhbvlGFqVqpTdOk7nqix3e+MduDjeR6vUwCL3IKNXj3oM7McPbrkUnMPigU0Vn6xSgaxByb41cN8AMnYXBCjvEqNbp7CA296ky3muoCTKNRKRw0ZTarhvmzLtl/EAjqpsQlWBEdpLbx6nR9IB6B3//gWy/TkrFt+VKdZCzXi18HXG+ijABMCwTywAPodrCYIUEXgbDLwiA0KFUQuAAAAAAA",
-          "releaseTag": "v2.3.1",
-          "version": "2.3.1",
-          "versionName": "2.3.1",
-          "versionCode": "59",
-          "releaseUrl": "https://github.com/pass-with-high-score/universal-installer/releases/tag/v2.3.1",
-          "publishedAt": "2026-12-25T06:21:52Z",
+          "releaseTag": "v2.3.2",
+          "version": "2.3.2",
+          "versionName": "2.3.2",
+          "versionCode": "60",
+          "releaseUrl": "https://github.com/pass-with-high-score/universal-installer/releases/tag/v2.3.2",
+          "publishedAt": "2026-12-25T13:56:52Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 939010095,
-            "download": "https://github.com/pass-with-high-score/universal-installer/releases/download/v2.3.1/app-release.apk",
+            "id": 940955980,
+            "download": "https://github.com/pass-with-high-score/universal-installer/releases/download/v2.3.2/app-release.apk",
             "size": 9822856,
-            "sha256": "cd9552d3b5dcf3d4cc8e75607bd248a3a8586f74878492d54fd1f0554225ec11",
+            "sha256": "2ccaa55ca651897593698b5ff60909f1b1cf6bab21c1180b5aab8a241e522e88",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "40e1d86c6228809e07857a62edcf72952fea664e715317920150b937ef75f5de"
@@ -117871,82 +117871,9 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 168
+            "downloadCount": 257
           },
-          "variants": [
-            {
-              "name": "wearos-release.apk",
-              "id": 939010078,
-              "download": "https://github.com/pass-with-high-score/universal-installer/releases/download/v2.3.1/wearos-release.apk",
-              "size": 6455654,
-              "sha256": "7fc8ad56debe600b30d718f80accd013bcd7a19a694c549953cad8a35fe774af",
-              "versionCode": "1051",
-              "versionName": "2.3.1",
-              "signatureStatus": "verified",
-              "signerSha256Set": [
-                "40e1d86c6228809e07857a62edcf72952fea664e715317920150b937ef75f5de"
-              ],
-              "manifestPermissions": [
-                {
-                  "name": "android.permission.ACCESS_ADSERVICES_AD_ID"
-                },
-                {
-                  "name": "android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
-                },
-                {
-                  "name": "android.permission.ACCESS_NETWORK_STATE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE"
-                },
-                {
-                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-                },
-                {
-                  "name": "android.permission.INTERNET"
-                },
-                {
-                  "name": "android.permission.POST_NOTIFICATIONS"
-                },
-                {
-                  "name": "android.permission.QUERY_ALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.READ_EXTERNAL_STORAGE"
-                },
-                {
-                  "name": "android.permission.REQUEST_DELETE_PACKAGES"
-                },
-                {
-                  "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-                },
-                {
-                  "name": "android.permission.VIBRATE"
-                },
-                {
-                  "name": "android.permission.WAKE_LOCK"
-                },
-                {
-                  "name": "android.permission.WRITE_EXTERNAL_STORAGE"
-                },
-                {
-                  "name": "app.pwhs.universalinstaller.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-                },
-                {
-                  "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
-                },
-                {
-                  "name": "com.google.android.gms.permission.AD_ID"
-                },
-                {
-                  "name": "moe.shizuku.manager.permission.API_V23"
-                }
-              ],
-              "minSdkVersion": 30,
-              "targetSdkVersion": 36,
-              "downloadCount": 12
-            }
-          ],
+          "variants": [],
           "publisherMetadataMatched": false
         }
       ],
@@ -553465,7 +553392,7 @@
           "name": "EdgeSwitch",
           "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
           "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-          "changelog": "Corrected installed/running service release identity to prevent false update failures. Faster verified freeze and defrost using the built-in engine connection; safer external helper identities; bounded Auto Freeze retry and provider protection. Optional built-in engine recovery setup enables the engine watchdog and start on boot, preserving wireless debugging when Android permits it. Idle sleep does not cut Wi-Fi when using the built-in shell engine. Manual Stop and permission controls remain effective. Android emulator test matrix, real paired recovery and signed upgrade passed; physical-device behavior remains to be tested.",
+          "changelog": "Removed the fixed 128-app Freezer and Auto Freeze selection cap. Unlimited eligible app selection, quick actions and all per-app decisions, with scalable manual operation budgets and resumable bounded screen-off passes that respect user cancellation and existing protection rules. Built-in Shizuku, external providers, and all other existing features are preserved. Verified with large installed-app test and Android 11–16 regression matrix.",
           "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -553511,18 +553438,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
-          "releaseTag": "v1.0.75",
-          "version": "1.0.75",
-          "versionName": "1.0.75",
-          "versionCode": "189",
-          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.75",
-          "publishedAt": "2026-12-25T11:51:47Z",
+          "releaseTag": "v1.0.76",
+          "version": "1.0.76",
+          "versionName": "1.0.76",
+          "versionCode": "190",
+          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.76",
+          "publishedAt": "2026-12-25T14:00:34Z",
           "apk": {
-            "name": "EdgeSwitch-1.0.75.apk",
-            "id": 940356255,
-            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.75/EdgeSwitch-1.0.75.apk",
-            "size": 88462989,
-            "sha256": "de37cff96e4e24980e1958308218a9586f734227244538bb35254a946422028c",
+            "name": "EdgeSwitch-1.0.76.apk",
+            "id": 940910630,
+            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.76/EdgeSwitch-1.0.76.apk",
+            "size": 88467085,
+            "sha256": "49e65dc965d6f44a1978fbb3a6809fdca26d83e7eb29c1c5a42b07d3f607de85",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
@@ -553631,7 +553558,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 6
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -586823,8 +586750,8 @@
         {
           "name": "filex",
           "shortDescription": "The first root file manager with Telegram cloud built in.",
-          "longDescription": "The first root file manager with Telegram cloud built in.\n\nfilex is a file manager for people who want their whole phone within reach. With root or Shizuku it opens every folder Android hides; without them it is still a fast, modern single- or dual-pane file manager.\n\nIt is the first root file manager with **Telegram cloud built in**: TeleDrive turns your own Telegram account into an unlimited private drive, with real folders, right next to your local files. No new account, no monthly plan.\n\nAround that core it brings the tools you would normally install separately: an encrypted vault, a cloud drive built on your own Telegram account, a document reader, PDF and media studios, a multi-connection downloader, LocalSend sharing, a storage cleaner and an app manager that can switch off the trackers inside your apps. Everything runs on your phone; nothing is uploaded anywhere unless you send it.\n\nBuilt with Kotlin, Jetpack Compose and Material 3 Expressive, with colours taken from your wallpaper.\n\nAndroid 8.0 or newer. Root or Shizuku are optional: they unlock restricted folders and advanced app controls.\n\nBuilt in GitHub Actions (`testDebugUnitTest assembleRelease`); the signed APK is attached to every [release](https://github.com/abdulw2840/filex/releases).\n\nfilex is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License v3.0** as published by the Free Software Foundation. Any modified version you distribute must also be released under GPL-3.0, with its full source code. See [LICENSE](LICENSE).",
-          "changelog": "**New**\n- Fuzzy search: finds files despite typos and skipped letters. Off by default; filex asks the first time you search.\n\n**Safer**\n- Errors that used to close filex now show a message\n- Extracts, downloads and LocalSend stop before your storage fills up\n- If the vault's file list gets damaged, your files are recovered from the encrypted data\n- Terminal ready for phones with 16 KB memory pages\n\n**Fixed**\n- Split archives with % in the name, or on phones set to Arabic, Persian or Bengali\n- Very long Chinese, Japanese or emoji file names now save\n\nInstall over your current version; your data and settings are kept.",
+          "longDescription": "The first root file manager with Telegram cloud built in.\n\nFuzzy search: finds any file, in every folder, even with typos.\n\nI made filex because I wanted a file manager that does the things I need, and skips the things I don't use, like the APK tools MT Manager comes with.\n\nI didn't want to install several apps for several tasks: installing APK, APKM and XAPK files, or turning a split APK into a single APK (which MT Manager keeps behind a paywall). I didn't want a separate library of apps for my everyday tasks either.\n\nfilex is something to have in place of MT Manager, which is closed source and uses Alibaba services. In a nutshell, it's made for me and for every other tech enthusiast who loves the Android community and open-source apps.\n\nfilex is a file manager for people who want their whole phone within reach. With root or Shizuku it opens every folder Android hides; without them it is still a fast, modern single- or dual-pane file manager.\n\nIt is the first root file manager with **Telegram cloud built in**: TeleDrive turns your own Telegram account into an unlimited private drive, with real folders, right next to your local files. No new account, no monthly plan.\n\nAround that core it brings the tools you would normally install separately: an encrypted vault, a cloud drive built on your own Telegram account, a document reader, PDF and media studios, a multi-connection downloader, LocalSend sharing, a storage cleaner and an app manager that can switch off the trackers inside your apps. Everything runs on your phone; nothing is uploaded anywhere unless you send it.\n\nBuilt with Kotlin, Jetpack Compose and Material 3 Expressive, with colours taken from your wallpaper.\n\nYour wallpaper behind your files\n\nDual pane, two folders side by side\n\nSide menu: storage, TeleDrive and every tool",
+          "changelog": "**New**\n- Opening animation: the folder opens and filex appears through it. Its own switch in Settings\n- Smooth motion everywhere: screens slide, folders glide, rows move into place. One switch turns it off\n- Pure black theme for AMOLED screens\n- PDF compress that keeps text selectable; only the pictures inside get smaller\n- Video: change speed, rotate or mirror, remove the sound\n\nInstall over your current version; your data and settings are kept.",
           "icon": "https://raw.githubusercontent.com/abdulw2840/filex/96605c878217e52754ca19153c06e62243f2291b/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": "https://raw.githubusercontent.com/abdulw2840/filex/96605c878217e52754ca19153c06e62243f2291b/docs/screenshots/github-banner.png",
           "declaredRequiresShizuku": null,
@@ -586865,18 +586792,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.1.206",
-          "version": "0.1.206",
-          "versionName": "0.1.206",
-          "versionCode": "206",
-          "releaseUrl": "https://github.com/abdulw2840/filex/releases/tag/v0.1.206",
-          "publishedAt": "2026-12-23T17:35:10Z",
+          "releaseTag": "v0.1.214",
+          "version": "0.1.214",
+          "versionName": "0.1.214",
+          "versionCode": "214",
+          "releaseUrl": "https://github.com/abdulw2840/filex/releases/tag/v0.1.214",
+          "publishedAt": "2026-12-25T14:08:23Z",
           "apk": {
-            "name": "filex-v0.1.206.apk",
-            "id": 929452032,
-            "download": "https://github.com/abdulw2840/filex/releases/download/v0.1.206/filex-v0.1.206.apk",
-            "size": 67755334,
-            "sha256": "e7b79ccd3c392e9621e66227a7914c3358a5e66e343931bee503bb5c052a58d4",
+            "name": "filex-v0.1.214.apk",
+            "id": 940947061,
+            "download": "https://github.com/abdulw2840/filex/releases/download/v0.1.214/filex-v0.1.214.apk",
+            "size": 67772078,
+            "sha256": "dff6db0866977833f04f35dc107fe40d5720e3b3f9394d7c20c0650dac3afd98",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "66c4e3f33e75fce14bb1ea9e2ae861570d8b67c6e7e0ff13877ce80523713b6c"
@@ -586953,7 +586880,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 13
+            "downloadCount": 2
           },
           "variants": []
         }
@@ -618405,6 +618332,94 @@
         "unchanged": 1,
         "updated": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2564,
+      "totalApps": 913,
+      "sourceTypes": {
+        "open_source": 349,
+        "source_available": 518,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 739,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 872,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 686,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T15:16:35.833355+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
