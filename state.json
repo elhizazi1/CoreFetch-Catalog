@@ -191194,7 +191194,7 @@
           "name": "FTS Files (FTS File Manager)",
           "shortDescription": "面向开发者的 **Windows 11 Fluent 2 风格 Android 平板优先文件资源管理器**。基于原生 **Kotlin + Jetpack Compose + Android NDK C++20** 从零构建，还原 Win11 24H2 文件资源管理器的多标签、双栏与键鼠/触控交互体验，内建普通存储、`Shizuku`（UID 2000）、`",
           "longDescription": "面向开发者的 **Windows 11 Fluent 2 风格 Android 平板优先文件资源管理器**。基于原生 **Kotlin + Jetpack Compose + Android NDK C++20** 从零构建，还原 Win11 24H2 文件资源管理器的多标签、双栏与键鼠/触控交互体验，内建普通存储、`Shizuku`（UID 2000）、`libsu 6.0.0 RootService`（`uid=0`）以及 **SMB2/3、SFTP (SSH)、FTP / FTPS** 统一虚拟文件系统后端。\n\n实测设备：Xiaomi Pad `24018RPACC`（Android 16 / API 36，`arm64-v8a`，3048×2032，120Hz，KernelSU）。\n\nadb -s '' shell am start -W -n io.github.eltancex.ftsfilemanager/.MainActivity\n\n本项目采用 **[Apache License 2.0](LICENSE)** 开源协议发布。详见仓库根目录下的 [LICENSE](LICENSE) 文件。",
-          "changelog": "## FTS Files v1.7.0\n\n面向开发者的 **Windows 11 Fluent 2 风格 Android 平板优先文件资源管理器** `v1.7.0`（`versionCode = 170`）正式发布！\n\n### 核心更新亮点\n\n- **触控模式连续多选优化与「全部取消」按钮**\n  - 列表/紧凑视图左侧复选框列热区与大图标网格复选框支持单指滑动连续选择（附 56dp 视口边缘二次曲线自动滚屏与零抖动快照区间算法），完全不干扰内容区 120Hz 原生滚动与长按拖放；\n  - 选中态底部平滑显现零跳动悬浮 Fluent 2 多选操作条（**全选 / 反选 / 范围连选 / 填充区间 / 全部取消**），命令栏 `···` 溢出菜单同步补齐「全部取消」(`Esc`)。\n- **文件与文件夹创建桌面快捷方式**\n  - 支持在右键菜单与命令栏溢出菜单为任意文件或文件夹固定 Android 系统桌面快捷方式；\n  - 支持自定义名称、Fluent 2 `192×192` 自适应分类图标（图片可选真实缩略图）及 HyperOS 权限引导，点击后冷/热启动深链直达目录或按默认打开规则直达文件；严守 Ordinary-First 安全边界，绝不向桌面泄露特权 URI。\n- **内置音频播放器 MIDI 格式支持与可选 NDK `TinySoundFont` `.sf2` 音色库**\n  - 原生支持 `.mid` / `.midi` / `.rmi` / `.smf` 跨后端播放（本地、Root/Shizuku 零拷贝 FD、SMB/SFTP/FTP 内存流），配备纯 Kotlin SMF/RMID Tempo Map 解析器展示格式/轨数/BPM/曲名；\n  - 默认采用零体积 Android 系统 Sonivox GM 128 乐器波表，同时通过 NDK C++20 集成 MIT 协议 `TinySoundFont`（`tsf.h` + `tml.h`），支持在设置页、播放器内或右键 `.sf2` 文件自由指定本地 SoundFont 音色库，获得高保真音质、无变调 `0.5x–2.5x` 倍速与播放中实时热切换。\n- **内置压缩包管理器原生多列窗格与 ZIP 原子增删 / 校验**\n  - 升级为一等公民标签页 / 双栏分屏视图，提供 Bandizip 风格 6 列可排序可调宽表格（**名称 + 精准文件图标/加密徽章、压缩后大小、原始大小、类型、修改日期、压缩率**）、底部统计栏、包内虚拟面包屑、加密内联解锁条、一键「双栏对照」与点击/双击包内文件跨后端即时预览；\n  - 非分卷 `.zip` 支持暂存校验后原子添加/删除（出错/取消零损原包；7Z / TAR.* / APK / 分卷为只读保护），全格式支持无落盘流式完整性校验。\n- **文件夹 ↔ 压缩包双向拖放与 Bandizip 风格「压缩文件选项」弹窗**\n  - 拖入已打开压缩包窗格、归档标签页及列表/网格内 `.zip` 文件行时，弹出 Bandizip 风格 **「压缩文件选项」** 弹窗（`打开压缩文件(O)` / `新建压缩文件(N)` / `添加文件到当前压缩文件(A)` + `使用密码` / `显示密码` / `重新输入密码` / `AES-256 & ZipCrypto`）；\n  - 压缩包行触控长按 / 键鼠左键拖拽及多选「拖出解压 (N)」支持直接拖放到文件夹窗格、子目录行、侧栏导航树、面包屑或标签页，自动剥离当前虚拟子目录前缀定向解压。\n\n### 实机验收基准（Xiaomi Pad, Android 16 / API 36, 3048×2032, 120Hz）\n\n- **自动化测试**：**188 / 188** JVM 单元测试通过 + **79 / 79** 真机仪器化全量回归通过（`172.67s`）\n- **质量红线**：生产 Kotlin (Debug/Release) & C++20 `-Wall -Wextra -Werror` **0 警告**；`lintDebug` & `lintVitalRelease` **0 错误**；全部 `.so` `LOAD` 段严格 **`0x4000` (16 KB)** 对齐\n- **R8 Release 性能**：`arm64-v8a` APK **`8.69 MB`**，冷启动中位数 **`220 ms`**（3 次 `256 / 220 / 214 ms`），Dalvik Heap `6.7 MiB` / Native Heap `29.7 MiB`，`logcat` **`0` 崩溃**\n\n### APK 选型与 SHA-256 校验\n\n- **`app-arm64-v8a-release.apk`** (`8.69 MB`) — 推荐绝大多数 Android 平板与手机安装\n- **`app-x86_64-release.apk`** (`8.69 MB`) — 适用于 x86_64 模拟器 / WSA / Chromebook\n- **`app-universal-release.apk`** (`9.78 MB`) — 通用多 ABI 合包\n\n```text\n85b16cacdc9309d329a486d58c1469e2d1ed7f60b011510f6b7305e7747eb3bf  app-arm64-v8a-release.apk\neefa8b552c76c25b7964e438c1f7a1e630fa95c9daf14b8cf6392bec762dcf2f  app-x86_64-release.apk\nc22b0f02f8b95ff4311732fdebe348a3cb5476af34a53b2163720eb34d4c700f  app-universal-release.apk\n```\n\n完整验收报告见 [docs/v1.7-release-acceptance.md](https://github.com/EltanceX/FTS-Files/blob/main/docs/v1.7-release-acceptance.md)。",
+          "changelog": "## FTS Files v1.8.0\n\n面向开发者的 **Windows 11 Fluent 2 风格 Android 平板优先文件资源管理器**（`versionCode = 180`）。\n\n### 核心新增与优化\n\n1. **内置字体查看器（含 WOFF/WOFF2 与右侧预览窗格联动）**\n   - 原生支持 `.ttf`、`.otf`、`.ttc`、`.otc`、`.woff`、`.woff2`（集成轻量 MIT `org.brotli:dec` 纯 Kotlin 实现 WOFF 1.0/2.0 转码与 OpenType `name`/`head`/`OS/2`/`maxp`/`post`/`cmap` 表解析）。\n   - 提供 Win11 阶梯瀑布流、自定义样张（含 `12–96sp` 字号滑块与预设模板）、真实字符集网格与字形放大卡、TTC/OTC 多子字体切换、浅/深色画布及同目录切字。\n   - 右侧「预览窗格」与「详细信息窗格」同步实时渲染字体样张。\n2. **内置视频播放器 `.ts` 深度优化与 Bilibili 风格快捷手势重构**\n   - 扩大 Media3 `TsExtractor` PCR 搜索窗口至 2 MiB，并结合纯 Kotlin `MpegTsProbe`（支持 188B TS / 192B M2TS、33-bit PCR 回绕与 PES PTS 回退）根治稀疏 PCR `.ts` 录播显示 `00:00` 与无法拖动的问题（同步覆盖视频播放器、仅播音频与详情栏元信息，并修复 `.ts` 与 TypeScript 扩展名识别冲突）。\n   - 底层迁移至 `TextureView` 并重构为 Bilibili 风格手势：长按 `≥320ms` 临时 `2.0x` 倍速、双指 `0.5x–4.0x` 任意比例锚点缩放与放大平移（附悬浮「还原 100%」按钮）、双击任意处播放/暂停、取消双击 `±10s` 改为原比例左右滑动精准调节进度条（含 24dp 边缘防误触）。\n3. **通用文件内容探针与全文件任意内置工具打开**\n   - 新增 8 KiB 跨后端魔数与文件结构探针 `FileContentInspector`。\n   - 「打开方式」对所有文件（包括无后缀与修改后缀的文件）平铺开放全部 9 个内置工具并按实际内容置顶推荐；打开时再按内容真实校验，不兼容时展示友好提示弹窗与一键切换推荐工具。\n4. **内置归档浏览器选中文件「复制」按钮与粘贴闭环**\n   - 归档窗格工具栏、顶部命令栏及 `Ctrl+C` 支持直接复制归档内选中的文件与文件夹。\n   - 支持粘贴定向解压至任意本地/特权/远程文件夹（自动剥离当前虚拟子目录前缀），或粘贴添加进其他可写 `.zip` 压缩包并热刷新。\n5. **顶部标签栏 Windows 风格拖拽排序与会话持久化**\n   - 自适应标签宽度（`124–220dp`），支持任意标签长按/指针横向拖拽调整顺序（55% 覆盖换位 + 10% 迟滞 + 边缘自动滚屏），并实时持久化至启动会话。\n\n---\n\n### 验证与构建摘要\n\n- **JVM 单元测试**：`211 / 211` 全部通过（0 警告），`:app:lintDebug` 与 `:app:lintVitalRelease` 零错误\n- **真机全量回归**（Xiaomi Pad `24018RPACC`，Android 16 / API 36）：83 项本机/特权/UI/字体/视频/归档用例全部通过\n- **16 KB ELF 页对齐**：所有 `.so`（`libfts_native_core.so`、`libandroidx.graphics.path.so`）严格 `0x4000` 对齐\n- **R8 Release 实机基准**：冷启动中位数 `268 ms`、Dalvik Heap `6.4 MiB` / Native Heap `29.3 MiB` / Total PSS `173.5 MiB`、`logcat` 零崩溃\n\n### 下载与校验（SHA-256）\n\n- **`app-arm64-v8a-release.apk`**（`8.99 MB`，主流 ARM64 手机与平板推荐）：`57aa65579bc875344ddf424348d6344fa916da6dcf8d5e867d66df062b32e5f2`\n- **`app-x86_64-release.apk`**（`8.98 MB`，x86_64 平板/模拟器）：`e457db3151c9a4ff20d81593fd80b5872699fa0ae7bf9644776fd67e7178fae9`\n- **`app-universal-release.apk`**（`10.08 MB`，全 ABI 通用包）：`93298a5592548e2be7a3bf74db732e9080fdc596366e26cb36c0c5232b00e329`\n- **`SHA256SUMS.txt`**：校验清单\n\n完整验收报告见 [`docs/v1.8-release-acceptance.md`](https://github.com/EltanceX/FTS-Files/blob/v1.8.0/docs/v1.8-release-acceptance.md)。",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -191229,18 +191229,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjAEAABXRUJQVlA4ICQEAAAQHACdASqAAIAAPj0ai0OiIaEYuLQkIAPEshfe5V7z28APCC6Txv8Sf3C/13I79y/mxx9P28vPlH+4fll/kPov+qv4gfIDzAP0P/p3UA8wH8H/qv+d/yHvZfoB7GPQA/XDrE/239gz9afSr/bf4T/2l/4H+q+Aj9Yv+hrOfif+0mB6ei9/p6FZa+RHQ9K2TLEHfgx6q5qEbNK+p20FkyOEEmgO1KR2TqbK1Ss32WKvgz3TFDwzzuUTa3cKZb0OyBrkWA2Nbo6Izzdq1JcAwlx1QQQq4Dqd/5BdzcFj50amUjQAxeEvpZFikAD+9PQ/NoOoExvox+8D1OUm/AWrqBXKR5/ulvC+WIpW39/4kP9BFpjl8b0NqJgZGWyxcJjGJQh4Cjl1sCNwDswD4Tuao+aVzJVEVcQeiah4iMvShPHMIoauZqueGtX/yJX5ErZLoGbV2kSmslktuxjOwu9QLTecMnJ0zO2UhiyFepTtQUbJ38HeSFkc/9p7/r7Tv4em64CjeWToxAnGudpj3v+DAhvBS+q60FiZD1M5Am2JwBHsvNUcG3eptbcw7JGRAW+UM9vq6MuNLBYn2IhG1A98pZQGZTiC5YTE8YST6x02nzH6nrBPy9eAZs14G0SeszVpzjGgc4xuThnWWzxeZjTeJnoXjKr93OYQu9IA1WzEonlC7sMav8XsIguzogU+FSqzts+4IKh1NxQlrm2BaVkKFXdd20kCBcDYppv7uvwxDS4AXpmnxJkV6Kww5CZ7IUa3JJFoDoMN8Khk2K/ZFvUzP/2HLGjHIv/yMaUaxeb8cbIpIIeiJI/kGY/TTJIWKS/nWjMM4ENQbmLeR+PcnHs0+evFvJIwRPa7C4mmuYyzY87Bzow3/91sP7/pysJb5n8DxwYT/hEQ72fA2G0BM7mptYf3e7GgjebMEGs6FN/LdAttNkwtk9PFMGZdkffS2++Yyawo6X4LrzBxyfjoyiygUjKAiQ8yg/aKBy04mTAOpmRGaXZ0e/VS46Ph35ffqezAyI3MqYnAz4uzp/ywKX66jINAjNTyYOm2Vrpmfvrkb4gjrQI+lpkOL/f7iVt44y6jTVpAPZPEYJlx5aKIRIEYt2pRviXv2OhN9z/0INrMnzS/SpXlpCjBlTlhBr4K/MaC9w0sx0bkyCOcYcCHboumz/A4DAyGYAi4y1pSeDV1tFwJJbtYR1yqtrFI9NyJQINtlO159JsTB+URTRuLrWUPphf1e/MHiOE/Wg98KGZ7Igk7M/j9qIbxyF8T/Gal/egbZy9wDMF0NSkkaKwQhd7AgB4BwgRTx2KiC2Z++iawX5LwhjTsDjyopYNc+GJC3vfOQNuxSHUtSbnofdEzrqJn95yBtthqfQCqrQba/evzld2vTkaLLvLVkJPNvU1MkYUvAAAAAAAA",
-          "releaseTag": "v1.7.0",
-          "version": "1.7.0",
-          "versionName": "1.7.0",
-          "versionCode": "170",
-          "releaseUrl": "https://github.com/EltanceX/FTS-Files/releases/tag/v1.7.0",
-          "publishedAt": "2026-12-21T03:13:52Z",
+          "releaseTag": "v1.8.0",
+          "version": "1.8.0",
+          "versionName": "1.8.0",
+          "versionCode": "180",
+          "releaseUrl": "https://github.com/EltanceX/FTS-Files/releases/tag/v1.8.0",
+          "publishedAt": "2026-12-25T09:37:09Z",
           "apk": {
             "name": "app-arm64-v8a-release.apk",
-            "id": 913752813,
-            "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.7.0/app-arm64-v8a-release.apk",
-            "size": 9115435,
-            "sha256": "85b16cacdc9309d329a486d58c1469e2d1ed7f60b011510f6b7305e7747eb3bf",
+            "id": 939775888,
+            "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.8.0/app-arm64-v8a-release.apk",
+            "size": 9426731,
+            "sha256": "57aa65579bc875344ddf424348d6344fa916da6dcf8d5e867d66df062b32e5f2",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "965b46a17dd3ee2f696a01cfed544fd794b3a5e2b77d307b77fad219c21042a4"
@@ -191287,17 +191287,17 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 36,
-            "downloadCount": 2
+            "downloadCount": 5
           },
           "variants": [
             {
               "name": "app-universal-release.apk",
-              "id": 913753411,
-              "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.7.0/app-universal-release.apk",
-              "size": 10256994,
-              "sha256": "c22b0f02f8b95ff4311732fdebe348a3cb5476af34a53b2163720eb34d4c700f",
-              "versionCode": "170",
-              "versionName": "1.7.0",
+              "id": 939779763,
+              "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.8.0/app-universal-release.apk",
+              "size": 10568290,
+              "sha256": "93298a5592548e2be7a3bf74db732e9080fdc596366e26cb36c0c5232b00e329",
+              "versionCode": "180",
+              "versionName": "1.8.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "965b46a17dd3ee2f696a01cfed544fd794b3a5e2b77d307b77fad219c21042a4"
@@ -191348,12 +191348,12 @@
             },
             {
               "name": "app-x86_64-release.apk",
-              "id": 913753071,
-              "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.7.0/app-x86_64-release.apk",
-              "size": 9109773,
-              "sha256": "eefa8b552c76c25b7964e438c1f7a1e630fa95c9daf14b8cf6392bec762dcf2f",
-              "versionCode": "170",
-              "versionName": "1.7.0",
+              "id": 939778892,
+              "download": "https://github.com/EltanceX/FTS-Files/releases/download/v1.8.0/app-x86_64-release.apk",
+              "size": 9421069,
+              "sha256": "e457db3151c9a4ff20d81593fd80b5872699fa0ae7bf9644776fd67e7178fae9",
+              "versionCode": "180",
+              "versionName": "1.8.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "965b46a17dd3ee2f696a01cfed544fd794b3a5e2b77d307b77fad219c21042a4"
@@ -306591,7 +306591,7 @@
           "name": "EYU文件管理器",
           "shortDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。",
           "longDescription": "一个开源、可扩展的 Android 文件管理器。提供双面板管理、多存储引擎切换、完整的压缩包处理、APK 工具链与媒体浏览，代码按功能拆分为多个文件，便于维护和二次开发。\n\nRelease 构建需要在 `app/build.gradle.kts` 或环境变量中配置签名信息，请勿将 keystore 提交到仓库。\n\n加密 7z 写入依赖内置 arm64 的 `7zz`（7-Zip 23.01），位于 `app/src/main/jniLibs/arm64-v8a/`。\n\n启动图标为青绿色文件夹 + 白色 EYU 镂空字，采用 Android 自适应图标（前景层 + 背景色 + mask），\n\n兼容新旧启动器。资源位于 `app/src/main/res/mipmap-*`，颜色定义于 `values/ic_launcher_colors.xml`。\n\n图标基于开源文件夹造型（Tabler Icons，MIT / Material Design Icons，Apache-2.0）用代码原创重绘，\n\n字体为 DejaVu Sans Bold；均可商用与再分发。详见 `app/src/main/LAUNCHER_ICON_LICENSE.txt`。\n\n├── MainActivity.kt / AppRoot.kt / MainScreen.kt   # 入口与全屏页面路由\n\n├── MainViewModel.kt + MainViewModel*.kt           # ViewModel 扩展文件（按功能拆分）\n\n├── FilePanel.kt / FilePanelRow.kt / FilePanelToolbar.kt / FileActionDock.kt\n\n├── DrawerContent.kt / DrawerContentGrouped.kt     # 抽屉入口 / 按类型分组折叠版\n\n├── LogViewerScreen.kt / LogViewerScreenFixed.kt   # 日志查看器 / 紧凑布局修复版",
-          "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.24 (UTC+8)\n- **内部版本**：2026.12.24.1733 (Code: 249)\n- **提交**：97ab13d3ebcf7bccbceb7315776f0bd55ee45231\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- feat: 应用内内存浮窗本体（可展开/折叠，独立采样）\n- fix: getMemoryStat(key) 用法修正\n- fix: 内存页 Slice 重名+参数混合编译错误\n- feat: 实时内存占用页面（PSS/RSS/饼图/2秒刷新/浮窗开关）\n- chore: 升 media3 1.11.2 + zstd-jni 1.6.0-3（重编 native so）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
+          "changelog": "## EYU文件管理器 自动构建版本\n\n- **构建时间**：2026.12.25 (UTC+8)\n- **内部版本**：2026.12.25.1737 (Code: 250)\n- **提交**：97ab13d3ebcf7bccbceb7315776f0bd55ee45231\n- **类型**：Release APK（R8 混淆 + 资源压缩，proguard 带 `-dontoptimize`）\n\n### 本次变更\n- feat: 应用内内存浮窗本体（可展开/折叠，独立采样）\n- fix: getMemoryStat(key) 用法修正\n- fix: 内存页 Slice 重名+参数混合编译错误\n- feat: 实时内存占用页面（PSS/RSS/饼图/2秒刷新/浮窗开关）\n- chore: 升 media3 1.11.2 + zstd-jni 1.6.0-3（重编 native so）\n\n### 安装说明\n1. 下载下方 APK 文件\n2. 允许「未知来源」安装\n3. 可直接覆盖安装旧版本\n\n### 校验\n文件旁边附带 `SHA256SUMS.txt`，可用 App 内的「批量校验哈希」核对完整性。",
           "icon": "https://raw.githubusercontent.com/y3881811-oss/ertyu/0e2d942f534795eed14778978b10479c8bceb50a/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -306624,18 +306624,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsIFAABXRUJQVlA4ILYFAABQIwCdASqwALAAPj0ejUSiIaERGQUgIAPEsbdwtuBzbw/s2xk91/Ir9gOr54xkL70+Ybyl/wPs5+enoj8wD9KP836R3qd8w38g/u/+n/xHu0/5T9jPdh6AH67daR6BX7Qemh+1/wl/tp+3ntAf+nNOe1z/OVz/+d4QdqXeAsf/5u2dzJ/Hd9H+jT1tBuzMzMzMzMzMzMzMxZi8WwY/6ztFa78e27tFJv2Y3KMmuJHVkIP3hlRm0GhwMhMFCuFmEoKmh53aIhWoVBFN+v6bFw2IoMdDz56/6Jws06l1MnCXY0JkpGnOvVSa7SelR4UsydpasTOjp8yXS0AyK+L12QlSTz+8mTNI8mWsFs0y+jRwo6Ojo6LbCd7u7u7u7u7u7u7u7cAA/vtO35mvjfSPp/4oksMRCf+JxAAACfmW1PeurbJBJ7w4PvMc2ghgWP/w3/VKRfGr0BK45fMgLvnf83bE/ysaBESECUc+f/g14oGI07x7zPxCdbyUamdafA9EicK2PWI2SjnL5Jl9dhB/8Gv9BDwI//DUin+O+X/ICYzZJlRWBDsRuoQ5ZIZsT0f8psf8+WZfdoL4bMPQHw0Tb1H4iobCA/+fB3J5lv3U0iEaKpXN3Rn7GfbKvgahDeF5TVwpfh5z1PSFmrv2++5rFzwuWD4c6HmIj4xUvyO8djYwjMGoTWeSR6PqzW/ptxwMWbfWJ6uktjgkC1FVyj5PEj4Df4/rAIkho1YN4h16oYD/Fh2GcXPr5HniPSKYlD9ZoS+RLKJl2FBcjX/bmXioZAYnxQpd9Aycp/vgHBSoTZRJjYly+yXazAmPNgw37MGl2M7r5OxSMXQcIYEiomU8tXCtJ/ixX+aHXVXoC5mR44yv/wHncHu3U/QrNiTkam+37Gd7hFHj+Heewr4DYmXDfJxcIc9bc6CrNO2EbqLJOJKOHPiCazKtWeJC/CYd6lelFSnHBwqlCuf4cTYPW0W0Tcz5a4/Aj/c+U/afOZOpo8F88/zXfoj1bUGu5d3UJv/vCpMk9rwXmXHMZZahKVFpTl5eVhJcjhnuWiKxnl8ADGYyQfTnkgpOqJUcmhatIxW0e1KC3uWdwr5jMODV68S8l9w4TNY2x7hZ/o55x/BphXcSbrKOiDr44x23VMBbY2VQOpfAo5V8Y01kQ9cv8lYV8ureb9vEnfMauJ/4tBO1wyOGRyf3f9rh6SpUhv1f1pzKrG27Ddm414AyTdjyue+3GAHvJKL67gFs18ytxYZVFmT0dc3/aBVD8wHgjczPacfQed6Umhx1UTuqNz6CbLI9eqNIf2gC5Y9Vn8fz9MugaO9bP+MOgN/ddaH70/pxDJnKZJeUZy0A5p3TUcT6bDybB8x/y4lWFQZoapT6skDbAuoEswI35ESGYEb8mmmo1U2OA/IWixURt/dDGkkB49/Yp8UtFe+gTW28pxUOMIwVhz/vwor4StuSdYX4fXuqbsVcfkddQmB7G5V36q/Z7XvdJOyH+RfSMX1rLOIWh6T+iFuXPPQL2QvYh341dU8Nc4SZsZQ8ked7b7ch8UFVrbnwiiTCTvPFjTw4A2l1NE07FIlmvyFs5TCyNuAWr0Q/maChpTWkw7kSOXpcstVwvd+pUS1n/sKgf6V6/hBfFDJFyhmhlo+tjVL4Xa+2rgZSk3vVmeusnMaZ2F01uCNytcKRVZFlt8gUDVyZpiifYzL2ZQOZgYsU+B8VvlwfXIub0FqF1RBGz9bK4Txsy7yOFqrT4MnuLVrGLwoeoCM+WhGRpFh9tXqDL8Vk8ME0BKM/6j5iIq6R92u1KKbcfsWWakEdk9f9EfjbdP5N661t5oNCM1GWDyBZkweI3fpQ8vamGwUjM0ahdpwIXMvNT6jpL+zEdDgtdD3599QeuLZ+KLJHp5ddysl+JgmFPa/yKilwHO5yRdLqh2LRqL1RYeCqMKPWIK/+2ZAAAAAA",
-          "releaseTag": "v2026.12.24-1733",
-          "version": "2026.12.24-1733",
-          "versionName": "2026.12.24.1733",
-          "versionCode": "249",
-          "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.24-1733",
-          "publishedAt": "2026-12-24T09:36:30Z",
+          "releaseTag": "v2026.12.25-1737",
+          "version": "2026.12.25-1737",
+          "versionName": "2026.12.25.1737",
+          "versionCode": "250",
+          "releaseUrl": "https://github.com/y3881811-oss/ertyu/releases/tag/v2026.12.25-1737",
+          "publishedAt": "2026-12-25T09:40:32Z",
           "apk": {
-            "name": "EYU-FileManager-v2026.12.24-1733.apk",
-            "id": 933600074,
-            "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.24-1733/EYU-FileManager-v2026.12.24-1733.apk",
+            "name": "EYU-FileManager-v2026.12.25-1737.apk",
+            "id": 939788480,
+            "download": "https://github.com/y3881811-oss/ertyu/releases/download/v2026.12.25-1737/EYU-FileManager-v2026.12.25-1737.apk",
             "size": 19945926,
-            "sha256": "91307c5e550de095ee733a6fee3631aa3ee69b0048c4a8b8961df9246f5865fe",
+            "sha256": "a06453eadb82ec6b448bbe2010e3c9c363d2cf32183de262d6229f5279d75b51",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7c0ed0ee997b779f669252f10b8d70f17ae289021c4d0322129fb4564a3ce7b3"
@@ -306709,7 +306709,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 28,
-            "downloadCount": 3
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -617245,6 +617245,94 @@
       "newApps": 0,
       "results": {
         "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2564,
+      "totalApps": 913,
+      "sourceTypes": {
+        "open_source": 349,
+        "source_available": 518,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 739,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 872,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 686,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T11:01:41.265356+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
