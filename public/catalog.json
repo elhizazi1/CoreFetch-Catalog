@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T15:16:35.833355+00:00",
+  "generatedAt": "2026-12-25T15:46:35.449657+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -21334,32 +21334,35 @@
       "name": "Appndroid Store",
       "shortDescription": "An open-source, iOS-inspired Android App Store built with Kotlin, Jetpack Compose, and real-time Liquid Glass GPU refraction. Features multi-mirror downloads, Shizuku/Root silent installs & auto-updates.",
       "longDescription": "",
-      "changelog": "## What's New in v2.2.0\n\n### Added\n1. Redesigned `Arcade`, `Games`, and `Today` tabs.\n2. Instant cache launch with silent background refresh.\n3. Faster `Today` cold start (first 3 cards load immediately).\n4. Staged background prefetching for other tabs (no videos).\n5. Deep Version Archive Engine (3–5 years from `APKPure` & `Uptodown`).\n6. Local version history for purchased paid apps.\n7. Quick web archive links (`APKMirror` & `APKPure`).\n8. Full 12-language localization.\n\n### Fixed\n1. Fixed Liquid Glass dimming when opening sheets.\n2. Fixed date sorting and filters in Version History.\n3. Fixed Arabic (`RTL`) text overlap in Version History.\n4. Fixed Update/Downgrade/Install status labels.\n5. Fixed slowdowns from blocked mirrors.\n6. Hid tablet top bar on full-screen `Today` stories.\n7. Fixed `Today` tablet videos to render full-bleed in HD.\n8. Fixed review card height jumping on scroll.\n9. Fixed `%1$s` appearing in Hide/Not-Interested snackbars.",
+      "changelog": "## What's New\n\n### Book-Style Foldable Support\n- **Automatic `Side` Navigation Bar:** Book-style foldables (`Pixel Fold`, `Galaxy Z Fold`, `OnePlus Open`, `Magic V`, `Mix Fold`, `X Fold`, `Find N`) automatically switch to the floating `Side` navigation bar on first detection while preserving any manual user choice — with strict hardware gating and zero false positives on regular tablets, phones, or clamshell Flip devices.\n- **Hinge-Aware Dual-Tab & Single-Tab Layouts:** Browse two store tabs side by side across the hinge in **Dual Tabs** mode (with active-pane indicator and independent in-pane overlays), or switch to **Single Tab** for an organized hinge-aware wide layout.\n- **Fold-Only Display Settings:** Configure **Inner Screen Layout** (`Dual Tabs` / `Single Tab`) under `Foldable Display` and **Dual-Tab App Opening** (`Same Half` / `Opposite Half` / `Full Screen`) inside `Advanced Settings`.\n\n### Floating `Side` Navigation Bar & Liquid Glass System\n- **Floating Vertical `Side` Bar:** Choose `Side` navigation bar mode with `Left` / `Right` edge placement, vertical height slider, and automatic vertical up/down tab-switch transitions.\n- **AGSL SDF Metaball Fusion:** Quick-action droplets (`Updates`, `GitHub`, `Installed`, `Account`), App Detail `Back` / `Share`, and the minimized floating Download Queue orb dock onto the `Side` rail with 2D elastic drag and real-time metaball fusion across `Liquid Glass`, `Frosted`, and `Solid` modes.\n- **7-Level Navigation Bar Thickness Slider:** Adjust bar thickness (`1`–`7`, default `4`) across `Bottom`, `Top`, and `Side` modes with concentric `4.dp` droplet margins and proportional icon/label scaling.\n- **Unified Glass Tuning & Specular Optics:** Redesigned physical iOS 26 `Edge highlight` and `Glass glow` across all navigation bars, added `Apply to All Glass Elements` master sync and per-section `Tuning & Effects` (gated by `Advanced Customization`) with on-demand inline previews, diagonal iOS 26 specular inner rim on app icons, unified `Ios26LiquidGlassAlert` modals (including First-Launch Permissions), and gradual scroll-driven progressive status bar blur.\n\n### Search, Archive/Regional Discovery & Editorial Upgrades\n- **Archive & Regional Search:** Search and install archived and regional apps/games alongside Google Play, F-Droid / IzzyOnDroid / custom FOSS repos, and tracked GitHub Releases.\n- **Redesigned Search Filter Bar & Anchored Liquid Glass Filters:** Upgraded Search source switching (`Relevant`, `All`, smart `F-Droid` / `IzzyOnDroid` / `FOSS`, `Archive`) into a sliding Liquid Glass segmented control, and added a native anchored Liquid Glass **Search Filters** popup (`Sources` in `All`, `Sort By`, `Type`, `Price` & `Max Price` slider, `On Sale`, `No IAP`, `No Ads`, `Min Rating`, `Min Downloads`, `Age Rating`, `Max Size` slider, `Install Status`, `Compatible Only`).\n- **App Availability Alerts:** Global Liquid Glass **\"Not Available Yet\"** sheet with one-tap background watchlist alerts and a dedicated **App Availability Alerts** management screen in Settings.\n- **`Apps` Video Editorial Cards & Refined Surfaces:** Upgraded `Apps` Hero & Event cards to full-bleed progressive-blur cards with auto-playing promo videos, added refined obsidian icon-tinted surfaces in `Games`, `Arcade`, and `Today` story detail, and added a toggleable **App Page Banners** setting.\n\n### Installers, Updates, Download ETA & Power-User Controls\n- **`Dhizuku (Silent)` Installer & Standard Installer Upgrades:** Added Device-Owner `Dhizuku (Silent)` single & split-APK installer with automatic failover (`Root -> Shizuku -> Dhizuku -> Standard`), plus Android 12+ silent standard updates, Android 14+ update ownership, and stale session cleanup.\n- **Skip This Update & Per-App Auto-Update Scope:** Added **Skip This Update** (skips only the currently advertised version until a newer release arrives) and **Per-App Auto-Update Selection** (`All Apps` vs `Selected Apps`) inside `Download Preferences`.\n- **Smooth Download Time Remaining (ETA):** Always-on ETA in system download notifications and optional in-app ETA next to the detail progress ring and inside the Download Queue popup.\n- **Customizable External Store Button & Power-User Settings:** Point the external store button to `Google Play`, `Aurora Store`, `APKPure`, `APKMirror`, `Uptodown`, `Aptoide`, or `APKCombo`; added **Merge Updates with Installed Apps**, **Move Installed Apps to Settings**, **Auto-Open Keyboard on Search Tab**, **GitHub Tracked Apps** sheet with real resolved app icons, and an in-app **Support Email Composer**.\n\n## Performance & Architecture\n\n- **R8 Release Optimization & Baseline Profile:** Enabled full R8 shrinking/optimization with a bundled `baseline-prof.txt` for faster AOT startup and sustained 120Hz fluidity.\n- **Zero-Freeze Cold Start:** Eliminated 4–5 second cold-start UI freezes via staged startup, deferred background tab prefetching, and off-main repository initialization.\n- **Faster Batched Feeds & Instant Account Switching:** Batched metadata resolution and two-pass shimmer loading across `Apps`, `Games`, and `Arcade`, with instant catalog refresh when switching Google Play accounts.\n- **Zero-Idle-GPU Glass Rendering:** Viewport-gated Settings previews, 0% idle GPU overhead on metaball shaders, and HWUI frame-spike reductions during scrolling.\n\n## What's Fixed\n\n- **32-bit Device Compatibility & Module Cleanup:** Fixed 32-bit ABI detection, Play device profile selection, and multi-ABI split/update filtering so 32-bit devices never receive `arm64`-only downloads or updates; removed leftover unused Xposed/LSPosed module artifacts (`assets/xposed_init`).\n- **App Detail Accuracy & Layout:** Enforced strict developer ownership in `More by <Developer>`, real per-app similar clusters in `You Might Also Like`, and authentic verified-only app metadata; fixed mixed-orientation screenshot shrinking, async Hero Banner scroll-jump, Tablet Hero Banner overlap, and scrolled sticky mini app icon centering",
       "package": "com.ios27.appstore",
       "repository": "IQ200Y/Appndroid-Store",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v2.2.0",
-      "version": "2.2.0",
-      "versionName": "2.2.0",
-      "publishedAt": "2026-12-14T16:06:21Z",
-      "versionCode": "219",
+      "releaseTag": "v3.0.0",
+      "version": "3.0.0",
+      "versionName": "3.0.0",
+      "publishedAt": "2026-12-25T14:29:44Z",
+      "versionCode": "300",
       "icon": "https://raw.githubusercontent.com/IQ200Y/Appndroid-Store/bdee4ceb2022de2b3190415bc83f353c91816553/app/src/main/res/drawable-nodpi/app_icon_adaptive_1.webp",
       "banner": "https://raw.githubusercontent.com/IQ200Y/Appndroid-Store/bdee4ceb2022de2b3190415bc83f353c91816553/docs/screenshots/banner.jpg",
-      "releaseUrl": "https://github.com/IQ200Y/Appndroid-Store/releases/tag/v2.2.0",
+      "releaseUrl": "https://github.com/IQ200Y/Appndroid-Store/releases/tag/v3.0.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 113,
       "apk": {
-        "name": "Appndroid-Store-v2.2.0.apk",
-        "size": 82866389,
-        "download": "https://github.com/IQ200Y/Appndroid-Store/releases/download/v2.2.0/Appndroid-Store-v2.2.0.apk",
+        "name": "Appndroid-Store-v3.0.0.apk",
+        "size": 100208673,
+        "download": "https://github.com/IQ200Y/Appndroid-Store/releases/download/v3.0.0/Appndroid-Store-v3.0.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
           },
           {
             "name": "android.permission.DELETE_PACKAGES"
+          },
+          {
+            "name": "android.permission.ENFORCE_UPDATE_OWNERSHIP"
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -21398,6 +21401,9 @@
             "name": "android.permission.REQUEST_INSTALL_PACKAGES"
           },
           {
+            "name": "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+          },
+          {
             "name": "android.permission.WAKE_LOCK"
           },
           {
@@ -21408,12 +21414,15 @@
             "name": "com.ios27.appstore.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
           },
           {
+            "name": "com.rosan.dhizuku.permission.API"
+          },
+          {
             "name": "moe.shizuku.manager.permission.API_V23"
           }
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 928,
+        "downloadCount": 45,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "c3a3795e04ad440932c4f2a5bfc7e1fe1f102567f8bc26bf122fc1c21cd9b705"
@@ -42820,25 +42829,25 @@
       "name": "FilesCtrl",
       "shortDescription": "FilesCtrl is a high-contrast file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP",
       "longDescription": "FilesCtrl is a high-contrast file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP, FTP and WebDAV**. No root needed.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [Releases page](https://github.com/VoidedKN0X/FilesCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `FilesCtrl-v1.8.2.apk`). The \"Source code\" zip and tar.gz files are not the app.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings and login are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/FilesCtrl` in Obtainium by hand.\n\n28:D8:D6:5B:3C:D6:BE:DB:A3:EB:E7:F8:52:21:C8:CE:AB:9B:07:24:02:43:86:35:76:4D:54:CD:E9:EA:70:07\n\nAdvanced users can compare it with [AppVerifier](https://github.com/soupslurpr/AppVerifier).\n\nAndroid also lists a \"dynamic receiver\" permission (`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) that AndroidX adds to every app so only FilesCtrl itself can send it internal broadcasts; it gives the app no access to anything. FilesCtrl has no location, camera, microphone, contacts or phone permissions, and doesn't ask Android about your network or Wi-Fi.\n\nSee [Privacy](#privacy) for what FilesCtrl sends and to whom.\n\n1. Open the **Places** tab and tap **Add network**.\n\n2. Choose the type (NFS, SMB, SFTP, FTP or WebDAV) and enter your server's address and login.",
-      "changelog": "## What's new\n\nChecked on a test phone (Galaxy S9, Android 16) with made-up servers, bookmarks and vault passwords. 1.21.8 showed empty lists when their files were damaged, and saving a new server then wrote over them. After the update to 1.21.9 everything was still there. With one of the two copies damaged, everything stayed. With both damaged, FilesCtrl said so, saved nothing over them and refused a backup; once the files were readable again, everything was back. \"Start over\" with the settings and \"Start without them\" with the servers kept the damaged files. With both copies of the app lock damaged FilesCtrl stayed locked, and the same PIN opened it once they were readable. Not tried on the phone: a real network server, \"Forgot PIN?\", restoring a backup, and a full storage.\n\n### Fixed\n- **What can't be read is no longer taken for empty.** When the file with your saved servers, your bookmarks or your vault passwords was damaged, FilesCtrl showed an empty list, and the next change wrote over what was there. FilesCtrl now keeps a second copy of each, encrypted like the first, and uses it when the first is damaged. If both can't be read, it says so, writes nothing over them, and only starts without them when you choose to.\n- **A damaged lock file no longer turns the app lock off.** The lock stays on and your PIN is checked with the second copy. If that can't be read either, the lock page offers the reset with the phone's screen lock.\n- **A settings backup is complete or not made at all.** A backup with servers and bookmarks, made while these couldn't be read, contained empty lists without saying so. If you have such a file, make a new one. Restoring a file with a damaged list is refused now, and nothing is changed.\n- **Damaged settings no longer turn \"Hide in screenshots\" off without a word.** Your settings have a second copy too. If neither can be read, FilesCtrl says so, keeps everything hidden and doesn't save changes until you try again or start over.\n- The app lock stays off after you turned it off, also when an older lock is kept for passwords that only it opens and the list of locks is damaged.\n- When a vault password couldn't be saved, FilesCtrl says so.\n- A server you remove, and a vault password you have FilesCtrl forget, only count as gone when they are gone from the phone. When that fails, for example because the storage is full, FilesCtrl says so; until now they came back at the next start.\n- **A sign-in page is not an answer.** When something in between, such as the sign-in page of a proxy, answered a change on a WebDAV server, FilesCtrl took it as done. Now it looks whether it was.\n- When the connection to a server is lost, the message says so in plain words, and a file that had to stay is mentioned by name.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.8...v1.21.9\n\nSHA-256: `69e93ac3311244b718813232fe1a3011919cbe8abad0d22dafe3ef83fba1f497`  FilesCtrl-v1.21.9.apk",
+      "changelog": "## What's new\n\nChecked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and a made-up WebDAV server that ended the connection right after an upload, without a crash: 1.21.9 then said \"Saving failed\" although the whole file had arrived. This version says that it isn't known and to look first, both when the file had arrived and when it hadn't; the text stayed in the editor, and a file being moved stayed on the phone. Also seen: updating from 1.21.9 with the app lock on, turning the lock off and on again, and \"Forgot PIN?\" to the end. **Only in automatic tests:** something other than the server answering, comparing with an older file of the same name, and a lock that can't be turned off because nothing can be saved. **Not tried:** a real server.\n\n### Fixed\n- When something other than the WebDAV server answers a change, FilesCtrl only says that nothing was changed when it has seen that. If it can't look, it says that it isn't known, and to look first.\n- When a WebDAV upload went out whole but the connection ended before the answer, FilesCtrl said that saving failed. It now says that it isn't known. A move keeps the original.\n- **An older file with the same name is no longer taken as proof that saving over it worked.** In such a case FilesCtrl compares what is on the server with what it sent.\n- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and FilesCtrl says so.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.9...v1.21.10\n\nSHA-256: `9dbd41f06cd22559582c723ddab93483cd5f6d919eadab08623c8a556b54aa7a`  FilesCtrl-v1.21.10.apk",
       "package": "com.vknxworks.filesctrl",
       "repository": "VoidedKN0X/FilesCtrl",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.21.9",
-      "version": "1.21.9",
-      "versionName": "1.21.9",
-      "publishedAt": "2026-12-25T06:31:01Z",
-      "versionCode": "87",
+      "releaseTag": "v1.21.10",
+      "version": "1.21.10",
+      "versionName": "1.21.10",
+      "publishedAt": "2026-12-25T14:33:00Z",
+      "versionCode": "88",
       "icon": "https://raw.githubusercontent.com/VoidedKN0X/FilesCtrl/1c0aa9ee4b2ce16b40894c2bd9984b6554cf3799/app/src/main/res/mipmap-hdpi/ic_launcher_object.webp",
-      "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.9",
+      "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.10",
       "embeddedIcon": "data:image/webp;base64,UklGRnYDAABXRUJQVlA4IGoDAAAQGACdASqAAIAAPj0ejEQiIaEVSwwYIAPEsYFyrSpXsvubk3/Pxj5/pvsN8RP+7boDzmOeO61X0AP1J9Mv9mfhG/a/9iPaqKZr5WF14a3zvvurc8EiTzFZIZhLw3EIYMTE62+RPp3oiaSKlVIVdH3zRbt4Ik8Wth9jQUKeHiSHuUoay2Hld381x/ERQ/uk/11xT0MCTMEXaHnQB1oBnGHUmserbGd8dv50mofMJ5moVEJaeW/5hnhi2mdcpJoJ7CVB7J9WVrzmqdgA/v4vpOeLBAEoBlgMrXQTLNQ3AAYHYPUwUtC/JlOlqzvSoXDOBOd+GcYxV1/SMWNKrZTuN+Qw+vcReQu6WYzhv/zqj+GdWDGG//6lnLEpiP2B/RgX8N3dMb+DOf908rd//0y4pPTfr8ur90/VqDaObwmohkAsyhi3i5ymg1o/0w/HRj2VLLvBTruKLovZUJlwCL8RZ1n5OvMTj9oQzZsW1cn7sjvhFk3HFNH+YLL+kHWgDW7yr4k9K3M+WzYV2eiObBe2buFkwl1kQGhobK0ItDUnCs0gL//+VfpetZ0toFuP8a0tUrtSr6wg3MitUrMW5vP+NfVAjaz13AKzt9WIt8uWyGxFIIYL2GADBMUvarfIE2LO7eSHkwtxLZjMVY+kwOWM7TUeenz9rrKdnkPs4lky9X7MuGEapqN/CDr//XOKwTuKf9NIbHXvHuKb9Ryp0U0nYplxkcYCpq2XcQnlCsia3j0MhmXHGwYgkAZeaiw/TrTBDyPvrVtlIPHJCrdR8EUv73mGBZNfAfvrDwG+NsuuzLrQBOrg7ni7jwS/jtYwVxvoQ/iM7yQlnGGb65dMASFvHzROYeFqMpMfEVtsYmUbrW5I20iidl/jsPf3gMyuhKM0zKx0HEAH/xRhjRXA42yuqNLqOHz4PWmNVz2SZ+cFdGsE845xTFQ2NcT0D7SDnyUzfaY3MLG94Y7r6do1w+zHXTwf4UmBDQHeQJKDazz4unyCJUc6vtW1rIJ+FLOXdDVAINYboWVMKZnhI0rFx1qOHqPw1Uax4SJnG1VRoZC/dkaR1Kz6PaJ5H6C5Cv0Z2z3uroQYW8Z6CytUBMvB/ag132DMtj4FmCN7EnbVEkOwIk4XW+JAdW/pSf25wLnoSg0ZO3yGu7U3mVKU0AAA",
       "githubStars": 0,
       "apk": {
-        "name": "FilesCtrl-v1.21.9.apk",
-        "size": 14967721,
-        "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.9/FilesCtrl-v1.21.9.apk",
+        "name": "FilesCtrl-v1.21.10.apk",
+        "size": 14984105,
+        "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.10/FilesCtrl-v1.21.10.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -42879,7 +42888,7 @@
         ],
         "minSdkVersion": 35,
         "targetSdkVersion": 36,
-        "downloadCount": 17,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "28d8d65b3cd6bedba3ebe7f85221c8ceab9b072402438635764d54cde9ea7007"
