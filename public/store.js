@@ -143,6 +143,7 @@ function adapt(x){
   const o={pk,n,role,source,fd,iz,gl,play,playOnly,beta:a.betaRelease===true,statusOnly:a.statusOnly===true,queued:a.queued===true,noApk:a.noApk===true,unconfirmed:a.unconfirmed===true,awaitingStable:a.awaitingStable===true,publisherMetadataDeclared:a.publisherMetadataDeclared===true,providerKind:['official','fork'].includes(a.providerKind)?a.providerKind:'',providerNote:clean(a.providerNote).slice(0,300),providerPublisher:str(a.providerPublisher),providerChannel:a.providerChannel==='rc'?t('releaseCandidate'):'',providerReleaseSize:bytes(a.providerReleaseSize),pendingReview:a.pendingReview===true,usageNotes:rec(a.usageNotes),otherReviewReleases:Array.isArray(a.otherReviewReleases)?a.otherReviewReleases.slice(0,20).map(rec):[],roleSource:['publisher','release_docs'].includes(a.roleSource)?a.roleSource:'',usageScope:rec(a.shizukuUsageScope),publisherMetadataMatched:a.publisherMetadataMatched===true,hue:hue(pk),get short(){return short??=shortOf(a,()=>o.long);},get long(){return long??=clean(a.longDescription);},get log(){return log??=clean(a.changelog);},repo:str(a.repository),
     version:str(a.versionName)||str(a.version)||str(a.releaseTag),tag:str(a.releaseTag),license:str(a.license),code:['string','number'].includes(typeof a.versionCode)?String(a.versionCode):'',
     downloadReview:a.downloadReview===true,certificate:signerSet(apt),otherDistributions:!playOnly&&Array.isArray(a.otherDistributions)?a.otherDistributions.slice(0,2).map(v=>distributionOption(v,pk)).filter(Boolean):[],
+    repro:(r=>r&&(r.status==='verified'||r.status==='declared')&&typeof r.source==='string'&&r.source.length>0&&r.source.length<=40?{status:r.status,source:r.source,url:typeof r.url==='string'&&/^https:\/\/\S{1,290}$/.test(r.url)?r.url:''}:null)(rec(a.reproducible)),
     topics:Array.isArray(a.topics)?[...new Set(a.topics.filter(v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,49}$/.test(v)))].slice(0,12):[],
     stars:catalogCount(a.githubStars??a.stargazers_count),
     downloads:!fd&&!iz&&!gl&&!playOnly?catalogCount(apt.downloadCount??apt.download_count):null,
@@ -277,7 +278,7 @@ function vtShield(r){
 function vtBadge(a){
   const r=vtOf(a);if(!r)return null;
   const b=el('bdi','badge badge-capsule vt-badge vt-'+r.level);b.append(vtShield(r));
-  if(r.level!=='clean')b.append(document.createTextNode(String(r.flagged)));
+  b.append(el('span','vt-word',t(r.level==='clean'?'vtWordClean':'vtWordAlert')));
   const label=r.level==='clean'?t('vtBadgeClean'):t('vtBadgeLabel',{flagged:r.flagged,total:r.total});
   b.title=label;b.setAttribute('aria-label',label);return b;
 }
@@ -296,6 +297,14 @@ function vtSection(box,a){
   }
   card.append(link(t('vtOpenReport'),r.url,'btn subtle'),el('p','vt-note',t('vtDisclaimer')));
   box.append(card);
+}
+function reproSection(box,a){
+  const r=a.repro;if(!r)return;
+  const card=el('section','vt-card vt-clean'),head=el('div','vt-head'),ok=r.status==='verified';
+  head.append(vtShield({level:'clean'}),el('strong','',ok?t('reproVerifiedBy',{source:r.source}):t('reproDeclared')));
+  card.append(el('h3','',t('reproTitle')),head,el('p','',t('reproExplain')));
+  if(r.url)card.append(link(t('reproOpenProof'),r.url,'btn subtle'));
+  card.append(el('p','vt-note',t(ok?'reproNoteVerified':'reproNoteDeclared')));box.append(card);
 }
 function purchaseSection(box,a){
   if(a.price!=='paid'&&a.price!=='iap')return;
@@ -485,6 +494,7 @@ function openDetail(a,builds=[a],fromPicker=false){
   if(a.topics.length){const tg=el('div','tags');for(const v of a.topics)tg.append(el('bdi','tag-chip',v));box.append(el('h3','',t('tagsTitle')),tg);}
   if(facts.childElementCount)box.append(el('h3','',t('detailTechnical')),facts);
   vtSection(box,a);
+  reproSection(box,a);
   if(a.perms.length){
     const d=el('details','sec'),list=el('div','perm-list');d.append(el('summary','',t('permissions')+' ('+a.perms.length+')'),el('p','',t('permissionsNote')));
     for(const n of a.perms){const sys=n.startsWith('android.permission.');const c=el('bdi','perm'+(sys?'':' perm-custom'),sys?n.slice(19):n);c.title=n;c.dir='ltr';list.append(c);}
