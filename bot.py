@@ -21,7 +21,7 @@ SIZE = 350*1024**2
 from artwork import web_art, embedded_icon, ARTWORK_REV
 import review_context as rc
 import catalog_metrics as cm
-from developer_metadata import developer_profile
+from developer_metadata import developer_profile, https_url
 from manifest_permissions import copy_manifest_fields, sdk_levels, sanitize as clean_permissions
 from experimental_releases import BETA as EXPERIMENTAL_TAG, stage_beta, beta_priority, stable_review_file
 from apk_signatures import verify_signers, verified_signers, signing_fields, signer_relation, keep_unchanged_binary, distribution_choices, without_unsafe_downloads, command as signer_command
@@ -291,6 +291,18 @@ def declared_price(value):
     return _PRICES.get(re.sub(r'\s+','_',value.strip().lower())) if isinstance(value,str) else None
 
 
+def declared_reproducible(value):
+    """What a developer states in shizu_store.json about reproducible builds: {'url': proof link or ''}, else None.
+    Accepts `true`, or an object with an https `url`. It is only ever shown as the developer's own statement."""
+    if value is True:
+        return {'url': ''}
+    if isinstance(value,dict) and value.get('declared',True) is True:
+        url=https_url(value.get('url'))
+        if url or value.get('url') in (None,''):
+            return {'url': url[:300] if len(url)<=300 else ''}
+    return None
+
+
 def publisher_details(entry, repo, ref):
     def fields(value):
         if not isinstance(value,dict): return {}
@@ -453,6 +465,8 @@ def metadata(api,repo,ref,pack,src):
         for fields,pin in candidates_for_field:
             for alias in names[k]:
                 add(k,fields.get(alias),'shizu_store.json',pin)
+    if (repro:=declared_reproducible(custom.get('reproducible'))) is not None:
+        out['reproducibleDeclared']=repro
     declared=custom.get('requires_shizuku')
     if isinstance(declared,bool):
         out['declaredRequiresShizuku']=declared
@@ -1145,6 +1159,10 @@ def refresh_cached_display(api,rows,max_apps=24):
                 app['publisherDetails']=docs['publisherDetails']
             else:
                 app.pop('publisherDetails',None)
+            if docs.get('reproducibleDeclared') is not None:
+                app['reproducibleDeclared']=docs['reproducibleDeclared']
+            else:
+                app.pop('reproducibleDeclared',None)
             if docs.get('developerProfile'):
                 app['developerProfile']=docs['developerProfile']
             else:

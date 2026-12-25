@@ -136,6 +136,9 @@ def build(source, dest):
                     if item.get('price') in ('free','iap','paid'):clean['price']=item['price']
                     if clean:localized[k]=clean
                 if localized:app['publisherDetails']=localized
+        if row.get("publisherMetadataMatched") is True and isinstance(row.get("reproducibleDeclared"),dict):
+            proof=secure_url(row["reproducibleDeclared"].get("url"))
+            app["reproducible"]={"status":"declared","source":"developer",**({"url":proof} if proof else {})}
         if row.get("detectedPrice") in ("free","iap","paid"):
             app["detectedPrice"]=row["detectedPrice"]
         if isinstance(row.get("topics"),list):

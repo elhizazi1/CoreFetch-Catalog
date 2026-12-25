@@ -57,3 +57,31 @@ class TestPublisherBadge(unittest.TestCase):
             self.assertIs(out[0]['publisherMetadataMatched'],True)
             self.assertNotIn('publisherMetadataMatched',out[1])
             self.assertNotIn('publisherMetadataMatched',out[2])
+
+
+class DeclaredReproducibleTests(unittest.TestCase):
+    def test_accepts_true_or_an_https_proof_only(self):
+        self.assertEqual(bot.declared_reproducible(True),{'url':''})
+        self.assertEqual(bot.declared_reproducible({'url':'https://example.org/proof'}),{'url':'https://example.org/proof'})
+        self.assertEqual(bot.declared_reproducible({'declared':True}),{'url':''})
+        for bad in (False,None,'yes',1,{'declared':False},{'url':'http://example.org'},{'url':'javascript:alert(1)'},{'url':'https://a b'}):
+            self.assertIsNone(bot.declared_reproducible(bad),bad)
+
+    def test_public_catalog_publishes_it_only_for_matched_publisher_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            data=root/'catalog.json'
+            declared={'url':'https://example.org/proof'}
+            rows=[{'package':'test.matched','publisherMetadataMatched':True,'reproducibleDeclared':declared},
+                  {'package':'test.unmatched','reproducibleDeclared':declared},
+                  {'package':'test.noproof','publisherMetadataMatched':True,'reproducibleDeclared':{'url':''}},
+                  {'package':'test.badurl','publisherMetadataMatched':True,'reproducibleDeclared':{'url':'http://x.org'}}]
+            data.write_text(json.dumps({'apps':rows}))
+            site=root/'site'
+            run=test_public.TestPublicSite().run_builder(data,site)
+            self.assertEqual(run.returncode,0,run.stderr)
+            out={a['package']:a for a in json.loads((site/'catalog.json').read_text())['apps']}
+            self.assertEqual(out['test.matched']['reproducible'],{'status':'declared','source':'developer','url':'https://example.org/proof'})
+            self.assertNotIn('reproducible',out['test.unmatched'])
+            self.assertEqual(out['test.noproof']['reproducible'],{'status':'declared','source':'developer'})
+            self.assertEqual(out['test.badurl']['reproducible'],{'status':'declared','source':'developer'})
