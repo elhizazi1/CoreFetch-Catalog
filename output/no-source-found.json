@@ -666,7 +666,7 @@
       ],
       "minSdkVersion": 28,
       "targetSdkVersion": 36,
-      "downloadCount": 22
+      "downloadCount": 30
     },
     "variants": [],
     "publisherMetadataMatched": false,
@@ -1064,7 +1064,7 @@
     "name": "涟漪（Ripple）",
     "shortDescription": "涟漪是一款支持 **Android 8.0+** 与 **iOS 16.0+（Screen Time API）** 的自控与防沉迷小工具：到点让手机安静下来，给刷不停的 App 定个每日时长；想放松规则或卸载，先等一会儿。无论自己戒短视频，还是家长给孩子管手机都能用。",
     "longDescription": "涟漪是一款支持 **Android 8.0+** 与 **iOS 16.0+（Screen Time API）** 的自控与防沉迷小工具：到点让手机安静下来，给刷不停的 App 定个每日时长；想放松规则或卸载，先等一会儿。无论自己戒短视频，还是家长给孩子管手机都能用。",
-    "changelog": "## What's New (Android v0.1.43)\n\n- Added automatic suggestions for daily limits and focus schedules on the Limits tab based on your past 7 days of usage. Suggestions are calculated locally on your phone and never loosen existing rules.\n- System Settings is now blocked during focus schedules, Complete Lock, daily limits, usage windows, and whole-phone rest breaks, while keeping temporary access when Ripple opens permission setup, Advanced Protection, or Accessibility recovery. You can also allow Settings or set a daily limit for it in the app list.\n- Improved floating window and overlay blocking: tall or wide single floating windows are no longer treated as split-screen, split-screen halves now get an overlay cover with audio pause, restricted apps' own overlay windows are covered, and windows are rechecked right after Accessibility reconnects.\n- Anti-Uninstall now blocks the Reset app preferences / Restore defaults confirmation dialog in Settings and permission management pages.\n- Fixed reason review so entries where you typed your own text without picking a preset option now appear in My Reasons and the Log tab.\n\nThis update is Android only. The iPhone app stays at v0.1.5.\n\n## Install and verify\n\n- File: `ripple-v0.1.43.apk` (12,306,549 bytes)\n- SHA-256: `07fc60d6a2c3ffa5f75a9b8d3362de55a130d2771a7f522e32475b1e76967797`\n- Check it with `shasum -a 256 ripple-v0.1.43.apk` before you install.\n- Auto-update with Obtainium: add `https://github.com/ripplefocus/ripplefocus.github.io`. Every release is signed with the same certificate, so updates install over the old version. Steps: https://ripplefocus.github.io/en/#obtainium\n- Ripple is not on Google Play because it needs an Accessibility Service and Device Administrator for uninstall protection.\n\n---\n\n## 更新内容（安卓 v0.1.43）\n\n- 「自律 APP」页新增按近 7 天使用习惯自动推荐每日限额与自律时段，在本机直接计算，不存文件不上传，且只收紧不放松现有规则。\n- 被限制期间以及整台手机休息时，直接拦截系统「设置」；保留涟漪自身发起的权限引导、高级保护和无障碍恢复跳转放行，也可以在应用选择列表里按需放行设置或单独设限额。\n- 加强小窗与悬浮窗防绕过：竖长或横长单小窗不再误判成分屏，分屏半窗也加遮罩并暂停音频，受限应用自绘的系统悬浮窗纳入遮罩拦截，无障碍重连后立刻补扫窗口。\n- 防卸载新增拦截设置与权限管理页里的「恢复默认设置 / 重置应用偏好设置」确认框。\n- 修复原因回看里只写文字、未选预设选项的记录在「我的原因」和「记录」页不显示的问题。\n\n这次只更新安卓，iPhone 版仍是 v0.1.5。\n\nSHA-256：`07fc60d6a2c3ffa5f75a9b8d3362de55a130d2771a7f522e32475b1e76967797`",
+    "changelog": "## What's New (Android v0.1.44)\n\n- Fixed today's usage for each app being reset to 0 minutes after the Ripple process was killed or restarted.\n- The Wait a while duration now adds 4 hours, 8 hours and 12 hours. The options are 15 minutes, 30 minutes, 1 hour, 2 hours, 4 hours, 8 hours and 12 hours.\n\nThis update is Android only. The iPhone app stays at v0.1.5.\n\n## Install and verify\n\n- File: `ripple-v0.1.44.apk` (12,306,473 bytes)\n- SHA-256: `8e1ff479653cf2e9bd9854452a0ff307b3ff6060b98a6709cbee2f1bdebac684`\n- Check it with `shasum -a 256 ripple-v0.1.44.apk` before you install.\n- Auto-update with Obtainium: add `https://github.com/ripplefocus/ripplefocus.github.io`. Every release is signed with the same certificate, so updates install over the old version. Steps: https://ripplefocus.github.io/en/#obtainium\n- Ripple is not on Google Play because it needs an Accessibility Service and Device Administrator for uninstall protection.\n\n---\n\n## 更新内容（安卓 v0.1.44）\n\n- 修复进程被杀或重启后，当天各 App 用时被清零、显示 0 分钟的问题。\n- 「等一会儿」的时长新增 4 小时、8 小时、12 小时三个选项，现在可选 15 分钟、30 分钟、1 小时、2 小时、4 小时、8 小时、12 小时。\n\n这次只更新安卓，iPhone 版仍是 v0.1.5。\n\nSHA-256：`8e1ff479653cf2e9bd9854452a0ff307b3ff6060b98a6709cbee2f1bdebac684`",
     "icon": "https://raw.githubusercontent.com/ripplefocus/ripplefocus.github.io/372c0d718a99c48ec706723e79a5b5250c382554/logo.png",
     "banner": null,
     "declaredRequiresShizuku": null,
@@ -1100,18 +1100,18 @@
       "roleBasis": "Other runtime engine detected; functional scope is inferred"
     },
     "embeddedIcon": "data:image/webp;base64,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",
-    "releaseTag": "v0.1.43",
-    "version": "0.1.43",
-    "versionName": "0.1.43",
-    "versionCode": "80",
-    "releaseUrl": "https://github.com/ripplefocus/ripplefocus.github.io/releases/tag/v0.1.43",
-    "publishedAt": "2026-12-20T15:32:24Z",
+    "releaseTag": "v0.1.44",
+    "version": "0.1.44",
+    "versionName": "0.1.44",
+    "versionCode": "81",
+    "releaseUrl": "https://github.com/ripplefocus/ripplefocus.github.io/releases/tag/v0.1.44",
+    "publishedAt": "2026-12-24T16:01:07Z",
     "apk": {
-      "name": "ripple-v0.1.43.apk",
-      "id": 911286893,
-      "download": "https://github.com/ripplefocus/ripplefocus.github.io/releases/download/v0.1.43/ripple-v0.1.43.apk",
-      "size": 12306549,
-      "sha256": "07fc60d6a2c3ffa5f75a9b8d3362de55a130d2771a7f522e32475b1e76967797",
+      "name": "ripple-v0.1.44.apk",
+      "id": 935369328,
+      "download": "https://github.com/ripplefocus/ripplefocus.github.io/releases/download/v0.1.44/ripple-v0.1.44.apk",
+      "size": 12306473,
+      "sha256": "8e1ff479653cf2e9bd9854452a0ff307b3ff6060b98a6709cbee2f1bdebac684",
       "signatureStatus": "verified",
       "signerSha256Set": [
         "cdd6dc8607ac787b0ba29cbce1f77a41d03e2519aa56659376d9070f241006a1"
@@ -1177,11 +1177,11 @@
       ],
       "minSdkVersion": 26,
       "targetSdkVersion": 35,
-      "downloadCount": 3
+      "downloadCount": 6
     },
     "variants": [],
     "publisherMetadataMatched": false,
-    "githubStars": 34,
+    "githubStars": 35,
     "topics": [
       "adhd",
       "android",
@@ -1434,7 +1434,7 @@
       "download": "https://github.com/elhizazi1/RawanIDE/releases/download/1.1.0/RawanIDE-release-signed.apk",
       "size": 7302741,
       "sha256": "192aa6a789698e6c46a73dccf6a7963db79c686ab8bc6130e6ed6b1222ccfe90",
-      "downloadCount": 231,
+      "downloadCount": 237,
       "manifestPermissions": [
         {
           "name": "android.permission.ACCESS_LOCAL_NETWORK"
