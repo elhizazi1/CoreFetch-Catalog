@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T11:31:28.413848+00:00",
+  "generatedAt": "2026-12-25T11:46:32.304443+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -70055,18 +70055,18 @@
       "longDescription": "デュアルSIM端末で、データ・通話・メッセージの既定SIMを別々に管理するアプリです。電波と通信品質を比較してデータSIMを自動切り替えできます。\n\n「設定」の「端末起動時に自動起動」は初期設定でONです。すでにOFFにしている場合はその設定を維持します。端末起動後は有効にした監視・Wi-Fi復帰だけを再開し、各機能のスイッチや権限、ロック中の制限は変更しません。自動起動がOFFでも、アプリを開くとこれらの機能を再開できます。\n\nAndroid 12（API 31）以降を搭載した `arm64-v8a` 対応のDSDV端末と、ShizukuまたはShizuku Plusが必要です。端末で切り替え方法を検出できた機能だけを有効にします。\n\n安定版 v1.11.4 のターゲットSDKはAPI 37です。リリースAPKでは、R8でコードを圧縮し、未使用のリソースを削除して、収録ロケールを英語と日本語に絞ることで容量を抑えています。\n\n1. [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) または [GitHub Releases](https://github.com/OneUI-Mods/sim-pilot/releases/latest) から配布APKをインストールします。\n\n2. Shizukuを起動してSIM Pilotへのアクセスを許可します。\n\n3. 電話・位置情報の権限を許可し、必要に応じてバッテリー最適化の対象外にします。\n\n4. 「設定」で品質判定とWi-Fi接続時の動作、データプランを確認します。\n\n品質の測定には通信を使用します。Wi-Fi接続中は自動フェイルオーバーを止め、消灯中は監視・通信測定を停止します。切り替えや比較で通信が一時途切れる場合があります。通話中の切り替えは抑制しますが、すべての通信アプリの継続を保証する機能ではありません。\n\n残容量の集計にはOS側の遅延があります。請求や正確な残容量は通信事業者の案内を確認し、必要なら手動残量を使ってください。自動復帰がONでも、Shizukuが起動するまでは切り替えを待ちます。\n\n診断ログは端末内へ保存します。電話番号・ICCID・IMEIは記録しません。回線名、電波値、セル識別情報、通信量、切り替え履歴を含むため、ログを共有する前に内容を確認してください。疎通確認にはAndroidの接続確認先、速度測定にはCloudflare Speed Testを使用します。\n\n自動切り替えを止める場合はスイッチをOFFにします。必要ならデータ・通話・メッセージの既定SIMを手動で戻します。",
       "package": "dev.simpilot",
       "repository": "OneUI-Mods/sim-pilot",
-      "releaseTag": "v1.11.7",
-      "versionName": "1.11.7",
-      "version": "1.11.7",
-      "publishedAt": "2026-12-25T05:41:42Z",
+      "releaseTag": "v1.11.8",
+      "versionName": "1.11.8",
+      "version": "1.11.8",
+      "publishedAt": "2026-12-25T10:01:58Z",
       "sourceType": "source_available",
-      "versionCode": "37",
-      "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.7",
+      "versionCode": "38",
+      "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.8",
       "githubStars": 7,
       "apk": {
-        "name": "SIM-Pilot-1.11.7-release.apk",
-        "size": 2925898,
-        "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.7/SIM-Pilot-1.11.7-release.apk",
+        "name": "SIM-Pilot-1.11.8-release.apk",
+        "size": 2451123,
+        "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.8/SIM-Pilot-1.11.8-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -70110,14 +70110,14 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 37,
-        "downloadCount": 3,
+        "downloadCount": 4,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "18014a67e709e973c8723ec4a6cd5ed079cb1fd29436f2c0fbd657f46e3c010b"
         ]
       },
       "variants": [],
-      "changelog": "## 主な変更点 (v1.11.7)\n- Gradle を `9.9.4`、Android Gradle Plugin (AGP) を `9.5.3`、Kotlin を `2.5.0`、Spotless を `8.12.0` の最新安定版へ更新しました。\n- AndroidX / Jetpack Compose 依存ライブラリを最新安定版（`core-ktx 1.20.0`、`activity-compose 1.13.1`、`lifecycle-runtime-compose 2.11.1`、`compose-ui 1.13.1`、`material3 1.5.0`）へ更新しました。\n- `spotlessCheck`・ユニットテスト（`testDebugUnitTest`）・Release ビルド・16 KB ページアライメント・配布署名検証を通過済みです。\n\n## APK 情報\n- **File**: `SIM-Pilot-1.11.7-release.apk`\n- **Version**: `1.11.7` (`versionCode: 37`)\n- **Size**: `2,925,898` bytes\n- **SHA-256**: `6630004354b720b7cfee2276c0320469d54f0f5bbda1d6f68486dcdcaf980b89`",
+      "changelog": "## 主な変更点 (v1.11.8 / versionCode 38)\n\n### 不具合修正・安定性・セキュリティ向上\n- 一時的なデータ SIM 切替をトランザクション永続化し、監視停止・中断時にも `try/finally` と次回起動リカバリで確実に元 SIM へ復帰するよう修正（外部手動変更は上書きしない）\n- 元 SIM 復帰コマンド失敗時に既定データ SIM の実確認と `REVERT_FAILED` 判定を導入\n- データ SIM 切替成功直後に時刻・監査記録を確定し、通話・SMS 追従切替の失敗で記録が欠落しないよう分離\n- 自動切替判定の 3 つのバグを修正：残容量優先切替（両 SIM GOOD 時）の発火条件分離、電波強度 (dBm) 低下のみで実測品質正常な通信の切替抑止、疎通測定失敗候補の採用禁止\n- 通話状態に `UNKNOWN` を導入して取得失敗時の誤切替を保留し、一時比較中の通話開始でも即中断・復帰するよう強化\n- Shizuku Binder 切断時の権限要求クラッシュ修正、診断ログ読み込みと 8 MiB ローテーション競合クラッシュ修正\n- 設定状態を SharedPreferences 連動 `StateFlow`＋差分適用に統一し、通知からの監視停止後に Activity の古い設定で意図せず再開される競合を修正\n- `AppState` を `MutableStateFlow<AppSnapshot>` へ移行し、並行更新時の状態通知逆転を解消\n- `TelephonyCallback` 登録失敗キャッシュ・`unregister()` 後再登録防止、Direct Boot ロック解除前の CE 移行回避、位置情報権限独立確認・帰属不明ネットワーク除外、`BootReceiver` / 保護ブロードキャスト受信器の不要な公開縮減\n- 通信量集計セクション不在時の 0L 誤判定修正、残量差 15 ポイント境界の丸め誤差修正、500 MB 整数ステップ管理、5G NSA LTE アンカーバンド接頭辞修正、`ui_manual` 手動切替の 5 分優先保持適用\n\n### ランタイム軽量化\n- 診断ログのファイル追記・修復・GZIP ローテーションを単一直列バックグラウンドワーカーへ全移設\n- 弱電波時の速度測定に独立最低間隔（30 秒）とキャッシュ（15 秒）を設定し、3 秒再確認を小容量遅延測定に限定\n- サービス 1 周期内のデータプラン JSON 反復パースを 1 回化、電波コールバック処理分離、判定ログ重複抑制キーの構造化\n- 無線画面の 5 秒ポーリングをフォアグラウンド限定化、スライダー保存を `onValueChangeFinished` へ集約、診断ログ画面の末尾逆順読み込み（160 件打ち切り）\n\n### APK・DEX 大幅軽量化\n- Material 3 `DatePicker` を Android 標準 `android.app.DatePickerDialog` へ置換し、ライセンス検索欄を標準 `EditText` ベースへ置換（UX を維持しつつ Compose 入力・日付基盤を大幅削減）\n- `material-icons-extended` を廃止し、使用 10 アイコンを VectorDrawable XML 化して `material-icons-core` へ移行\n- Shizuku パッケージ一括 R8 keep を最小境界へ縮小、未使用 `ui-tooling-preview` 依存削除\n- 配布再署名時に V1 署名を無効化（V2/V3 継続署名・16 KiB ページアライメント検証済み）",
       "license": "NOASSERTION",
       "embeddedIcon": "data:image/webp;base64,UklGRrIEAABXRUJQVlA4IKYEAACwHwCdASqwALAAPj0ejUQiIaGSTS0AIAPEsrdwtoh8gJ/je8/zRdv5FE3PWd+q6UXmAfpl06PMB+znq59IB/fP931uPoQeWf7In7iekhqtnjb+72i+b0GCHgOS2xF/meNTuF8hUz5PsxDzhjRSL9p6QbV5opAssOnGRsSo6VX94gJs65fdHNJ3UiJhHTfmIDUUhjbI2SZwuxvcF8bgrG6M9TS5Ih98/Ya5Qh7I2hNWNOrwUgDQZzx8NQ3f/dkrfgngEiWXR2uMpBjrt4wTCTIHO9gBpRqFKvvmDKMeQzPhTsGD7VeVvttSyI/wIHCoZT9TguXk7pKxEUYCxN0HTpeaKRftPR+AAP7/DKH/8bal5sJP/0h4GZoAAHmyv2xyhj/JqVA5e4XEJEuoOU+VqGALRnjRridjVbNInTao/7lQ9qTztqe1RbQUPnlQvxALNCKIfW58pKfGQc/QpvxUGsKEsOiei3TmXvjCZCvwBCKzv/P14m/HJqTBo/5HcYeAS5oQGGotHNAekJc7SFQEWQqAhyUF/zEcAEM4ilQRN6J6iohfqPydCEV4P8GV403Pu6FdqRnbZdVRUPx/vUv8wveJzE+tZ6M6YLwvfF5Xbcof36VHED6lzaoGqii6eq8WDT7dPoP/5nfb1F/RXtLf9nq8UefnIOjK/SYGTRCH+E1c6qYb5GPWqkrTh+7kzs40JHQAfshCpeTGtDliSIO6eTHvzZp+mhLFDYJ+NzTl2cJ9LXRwZhwSEF+Jns+iHz+W5H0jTshV2geG4+r2v8NylWmv+j3tEBZfuHru0/u1yh/48LxbyTsWnIstBcYy6pGM3qlyT0ooU49H4TdrZBtaZLuGfuFugX5u6a9yZ4CzVoOXGgUvsYnhDTpYljfeCaBhrCvGbvWTEaBmuVdWnCr59FiZ8idv26em+3tdqVa+lzyDlAr1ZcCYtca6OXJXdfm0Hka9wJpVF2PuDxsQJgMA9nWymq1LI9WyCnjajtW1r8Q+HYKLUgV58v/MxH79Narih6e7fR/kRprRr8HNvtZb7xQ4jWvCdNDAUz7YsJRHKVroMOcyBzqsiwOzshuiAiFC6FD6krx2zvxp+pkUpCB2E6QZ0Y/NmXWmlQDuyZfOL5fx+WCrOmlvlFsdr3l30wwIMh2TN1NpZB4mABHmS/08gv3/aA4YI0h/kM+ZZyq7Ot0yhn/k1//X4t17vrxsU4+0jIVg3kdmPcEuurt5v8aVY9sMQ5caL8EXwpnchX3Au56bZ6e/WPBRMe6IBoQXXMttXIcsIwVTYrzHcVTqwdwhLE+ivElkl63ql+Xq/wgBj/GB3oAHodDVv6rvlzFEPPGMMd07R+DCzFyRmBd26aaZsg+UU7sy2hRGt4phkE0JT9VSpp5hUYGwrwzx+Yiy1riUZ5DGN7RNbfcDmys6cmZxuJLuMVcE/WLY3e/SIBj7cBcFNqW56BZz3f8c7YvL/B/Kf2fgr7Gx6ucTg5g9NYrM4OrQv7yn9SKDhzvteXY08N7/YF344hfvfP/tE91bjbl8NW3wP6+L1Au1Xm/+u96IbOd6Zv0KZ55LgQKvVry6yQB4aAAAAAAAAA==",
       "topics": [
@@ -81619,25 +81619,25 @@
       "name": "EdgeSwitch",
       "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
       "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-      "changelog": "Optional offline semantic app description search with a quantized MiniLM model, persisted HNSW and exact vector search, asynchronous meaning matches and unchanged instant keyword search. Model/index setup is explicit; semantic search never changes app compatibility and releases its model session on idle. Android emulator test matrix and signed upgrade passed; physical-device speed and behavior remain to be tested.",
+      "changelog": "Independent optional offline semantic search for supported phone features/settings and saved tags, alongside existing app descriptions. Shared MiniLM model, Exact/HNSW/Auto; unused scopes load no indexes and Exact/small Auto skip the graph. Model session and loaded indexes release on idle or dismissal. Expanded searchable Help & tutorials. Android emulator test matrix and signed upgrade passed; physical-device speed and behavior remain to be tested.",
       "package": "za.co.edgeswitch.sidebar",
       "repository": "tbzmike/edgeswitch",
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.0.73",
-      "version": "1.0.73",
-      "versionName": "1.0.73",
-      "publishedAt": "2026-12-25T08:01:45Z",
-      "versionCode": "187",
+      "releaseTag": "v1.0.74",
+      "version": "1.0.74",
+      "versionName": "1.0.74",
+      "publishedAt": "2026-12-25T10:12:37Z",
+      "versionCode": "188",
       "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.73",
+      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.74",
       "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
       "githubStars": 0,
       "apk": {
-        "name": "EdgeSwitch-1.0.73.apk",
-        "size": 88430221,
-        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.73/EdgeSwitch-1.0.73.apk",
+        "name": "EdgeSwitch-1.0.74.apk",
+        "size": 88450701,
+        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.74/EdgeSwitch-1.0.74.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -81742,7 +81742,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 36,
-        "downloadCount": 4,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
