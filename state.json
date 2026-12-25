@@ -61137,9 +61137,9 @@
       "apps": [
         {
           "name": "ExtractKit",
-          "shortDescription": "Android 端内核提权研究与验证工具集：环境探测 → 选链 → 下发资产 → 漏洞提权到 uid=0 → 统一收尾（装载 + 注册管理器 + 还原 enforcing）。界面为原版 Kotlin Compose + glass 玻璃动效（9.731 已完整还原，含首次启动免责声明；`ui-rust` 仅保留 JNI 核心与实验场景代码，不参与生产界面绘制",
-          "longDescription": "Android 端内核提权研究与验证工具集：环境探测 → 选链 → 下发资产 → 漏洞提权到 uid=0 → 统一收尾（装载 + 注册管理器 + 还原 enforcing）。界面为原版 Kotlin Compose + glass 玻璃动效（9.731 已完整还原，含首次启动免责声明；`ui-rust` 仅保留 JNI 核心与实验场景代码，不参与生产界面绘制），包名 `com.extractkit.app`，minSdk 31 / targetSdk 35，arm64-v8a。\n\n成功判据（9.740）：本轮必须命中该链的 uid=0 + Permissive 窗口证据，并由唯一 `ek_finalize.sh` 输出唯一一行 `EK_FINALIZE=OK mode= mgr= enforce=1 registered=verified`。`/proc/modules` 里出现模块、载荷打印 `[+] ksu ready`、`ksud` 静默返回 rc=0 单独都不算注册成功。三步骤严格顺序执行：推所选链文件（同路径直接替换）→ 提权到 uid=0 且 SELinux Permissive → 唯一 `ek_finalize.sh` 按所选装载器注册管理器并回读 enforce=1。\n\n导入 `boot.img` 并完成标定后，标定页直接回答下面两类问题：\n\n选择写入 SharedPreferences `backend.loaderMode`，对 53361 / 99235 / 99491 / 143204 / 98260 五链生效。两种模式均只由 `ek_finalize.sh` 装载、注册、恢复 enforcing。\n\n标定页只读取镜像并计算参数，**不执行提权，不需要 root，也不会下发文件到设备**。运行链仍在主页点「开始提权」；标定只是提前知道这台内核哪几条链有可用参数。\n\n1. 点「导入 boot.img」，选择**与当前系统对应的 boot.img**（`boot.img` 或内核 raw Image，App 能识别的压缩容器会自动解开）。不要去选 OTA 整包 zip，也不要选 recovery/vendor_boot。文件选择器用系统文档界面，无需存储权限。\n\n2. 等待解析。解析日志框会显示内核 release、符号表、偏移和跳过原因，内容可上下滚动。解析失败时日志会写明原因（例如不是 boot/内核镜像、缺少 BTF、缺少 kallsyms）。\n\n3. 看「链路可用性」。未解析时五行都是「未标定」；解析后每行给出结论：行首 **● + 行内 `✓`** 表示该链有可用参数，**○** 表示该链缺输入或不适配，行尾就是具体原因。至少一条链为 ● 时，下方会汇总「✓ 本机有 N/5 条链拿到了可用参数」。\n\n98260 不再内置编译期地址表；随包 23 份 profile 是离线档，标定成功的新内核会保存到应用内部并可运行期下发。标定只是可用性结论，不代表每次运行都成功：漏洞窗口、SELinux enforcing、授权和所选装载器仍会影响实际提权。\n\n找包页把本机 `Build.MANUFACTURER` / `Build.MODEL` 与内核 `os.version` 对照随包内核索引，找到对应的荣耀官方 OTA 条目，再从官方 CDN 下载 boot 分区或整包。需要联网；不需要 root，也不需要先标定。\n\n1. 进「找包」，在「本机 · 设备与内核」核对机型与内核字符串（内核取自系统实际运行的 `os.version`，不需要手输）。\n\n2. 点「匹配全量包」。匹配后同一颗玻璃胶囊会展开成「匹配结果」卡，显示机型码（`-AN00`）、系统版本、`version_id`、patch/SP 号、包大小，以及 boot.img 会保存到 `Download/ExtractKit`。",
-          "changelog": "ExtractKit 9.741（versionCode 930，com.extractkit.app，minSdk 31 / targetSdk 35，arm64-v8a）\n\n标定页\n- 导入 boot 并完成标定后，五条链逐条显示统一的「√该链路可跑」或「×该链路不可跑」；详细失败原因仍写入解析日志。\n- 移除下方旧的「可提权 / 可以直接跑」结论。\n- 新增「是否内核强制签名」：从本次导入 boot 解析出的完整 kallsyms 全符号表查找精确符号 sig_enforce，存在显示「是」，不存在显示「否」，尚未解析显示「未标定」；不加 √ / ×，不用近似符号或旧 profile 推测。\n\n9.732–9.741 累计更新\n- 五条启用链各自完成 uid=0 + Permissive 窗口内的 sig_enforce 清零并回读，随后交唯一 ek_finalize.sh 选择装载器、注册管理器、恢复 enforcing；非 53361 链不再下发或调用 EK-53361。\n- 标定可从导入 boot 推导各链 profile：98260 运行期读取 17 项 profile；53361/99235 按本机完整符号表现场生成；缺符号的链单独拒绝。\n- 随包 31 份完整 kallsyms 全符号表；重复的 .ksg 不再进入 APK；去除旧 99490 残留。\n- 离线全量测试 454 项通过；五道静态闸门与 Release 构建通过；APK v2 签名验证通过。无真机连接，未做真机运行验证。\n\n资产\n- ExtractKit-9.741.apk\n- 大小：40,484,239 字节\n- SHA-256：4b7142ca4d3ff4a4fe911c651bdeb71efa0801ee5e3775a955c847650bff903d",
+          "shortDescription": "ExtractKit 是 Android arm64 内核漏洞研究与验证工具（包名 `com.extractkit.app`，minSdk 31 / targetSdk 35）。它按**所选链路**下发文件、把内核漏洞跑到 `uid=0`，再把收尾工作统一交给 `ek_finalize.sh`：按所选装载器调用所选管理器、核实管理器模块存活并恢复 SELin",
+          "longDescription": "ExtractKit 是 Android arm64 内核漏洞研究与验证工具（包名 `com.extractkit.app`，minSdk 31 / targetSdk 35）。它按**所选链路**下发文件、把内核漏洞跑到 `uid=0`，再把收尾工作统一交给 `ek_finalize.sh`：按所选装载器调用所选管理器、核实管理器模块存活并恢复 SELinux enforcing。统一收尾不要求 SELinux Permissive；是否能全程保持 enforcing=1 由各漏洞引擎自己的写原语决定。\n\n1. **选链与门禁**：界面选一条链路、一个装载器和管理器。`ChainGate` 先核对当前内核是否有该链的精确档案/标定；不满足就停在门前，不改用另一条链。\n\n2. **只推所选链**：Runner 覆盖写入所选链的引擎、启动脚本、本链 profile、本次需要的符号表，以及共用的 `ek-loader`、`ek-extractko`、`ksu_stage.sh`、`ek_finalize.sh`。其它链的引擎不会下发或参与。\n\n3. **提权即停**：链脚本只负责启动引擎与转发日志。引擎做到 `uid=0`（有效 uid 亦为 0）并确认 SELinux 状态可读后停止提权，交接给唯一收尾脚本；统一收尾、链脚本和 98260/53361/143204/97935 的最终窗口门不再把 `enforce=0` 当必要条件，`enforce=0` 或 `1` 均可通过。**引擎内部仍有为原语服务的 SELinux 写步骤**：98260 的 fake stage、143204 的 stage B、97935 的首个写入仍会尝试置 Permissive 并回读；这些步骤是否能在全程 enforcing 下绕过，尚未经过真机验证。53361 的最终门只回读状态；99235/99491 的窗口逻辑本次未改。不要把它理解为七条链均已验证全程 enforcing=1。驻留引擎只为保住已回收的内核对象，不再执行任何装载。\n\n4. **统一收尾**：`ek_finalize.sh` 只硬性复核 `uid=0`，`enforce` 读取为 0 或 1 都放行；按所选装载器修补/装载或走管理器 late-load，尝试对所选管理器注册绑定，再确保并回读 `enforce=1`。模块是否存活按实时 `/proc/modules` 独立验收，注册绑定证据仅作诊断，不再否决已存活模块。\n\n六链共用 [stage/ek_finalize.sh](app/src/main/assets/stage/ek_finalize.sh) 与 [stage/ksu_stage.sh](app/src/main/assets/stage/ksu_stage.sh)。各链完整可重建源码、出厂资产来源和已恢复/已重构范围见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 与 [payload/PROVENANCE.md](payload/PROVENANCE.md)。已做的离线构建、回归和真机验证进度以 [docs/CHAIN-AUDIT.md](docs/CHAIN-AUDIT.md) 为准；随包档案来自静态标定不代表每台机器都实跑通过。\n\n主页选择「执行链路」「管理器」「装载器」，再点「开始提权」。生产界面是 Kotlin Compose（`GlassMainActivity` + `GlassSheets`）；`ui-rust` 是实验场景，不绘制生产界面。链路执行列表、后端名和标题只显示纯 `CVE-2026-xxxx`，各漏洞机制说明只作为副标题，不拼入链路名。运行阶段统一为：① 推送本链文件 → ② 执行提权 → ③ 检查管理器注册。\n\n主页「更换装载器」有两种模式，选择写入 SharedPreferences `backend.loaderMode`，对现役六链生效：\n\n两条路都只在 `uid=0` 已实测后，由 `ek_finalize.sh` 启动，并且只操作所选管理器；是否曾进入 Permissive 窗口不构成前置门槛。\n\n标定页只读取镜像、计算参数并保存本机档案：不提权、不需要 root、不下发文件到设备。请导入**与当前系统对应的** `boot.img` 或内核 raw Image（可识别压缩容器；不要选 OTA 整包 zip、recovery/vendor_boot）。解析日志会写 release、缺哪些符号/BTF 字段及保存结果。标定页按六条纯 CVE 名称 `CVE-2026-53361 / CVE-2026-99491 / CVE-2026-99235 / CVE-2026-143204 / CVE-2026-98260 / CVE-2026-97935` 逐条给出可跑/不可跑结论；主页「内核适配」标签也取同一 `ChainGate` 的真实结果，不再恒显示「已适配」。标定成功只说明参数生成通过，不等于该次漏洞运行必然成功。97935 可从导入的内核镜像现场标定：从 BTF/kallsyms/分配器 BL 生成 profile 并保存本机档案，Runner 与门禁优先读取，未命中本机档案才回落随包 30 份精确档案，其它 release fail-closed；98260 同样可生成并保存本机 profile，且 Runner 优先使用本机全符号表。143204 的 `6.6.139-android15-8-g160d27909d27-abogki586174352-4k` 只校验随包官方 Honor 档案（全 111 键、身份与布局几何），不会用旧模板现场 forge 或保存 legacy 档案；档案缺失、损坏或 release 不匹配时该链显示不可跑。\n\n「找包」将本机厂商/型号与内核 `os.version` 对照随包荣耀内核索引，匹配官方 OTA。可选「下载 boot.img」（只按 HTTP Range 取 boot 分区并还原成完整镜像，存到 `Download/ExtractKit/`）或「下载全量包」（流式下载完整 OTA zip，可能数 GB；需自行解出 boot）。索引在 `assets/symlib/linux_kernel_index.tsv`；未匹配到内核包时不会发起下载。\n\napp/src/main/kotlin/com/extractkit/app/    生产 UI（GlassMainActivity/GlassSheets）、RunModel、ChainGate、各链 Runner/标定",
+          "changelog": "- **修复 143204 标定提示 `profile built but could not be saved`**：`EkProfileForge.forge143204` 对负 64 位字段（真实 arm64 高半区内核符号地址）输出带引号十六进制，不再写负十进制；`Ek143204Store.usableProfile` 允许 `sym_*` / `heap_va_min` / `heap_va_max` 的带引号高地址，仍拒绝负值、非法长度与非允许键。新增真实五个高地址符号的生成与可保存性测试。\n- **修复 97935 标定“推导完成但档案未通过校验或无法写入”**：`Ek97935Profiles.parse/validText` 改为校验真实存在的 `profile.kernel_release`，显式区分 27 个文本键与数值键，不再要求不存在的 `release`；全 30 份随包档案通过回读/加载，真实镜像派生结果能保存。`maybe-dirty` 无 `-g` 的 token 由统一函数生成。\n- **修复首页/预检误报「无内核匹配」**：`RunModel.preflight` 只在 `Shell.exec(\"uname -r\")` 返回 `rc==0` 时采用输出（trim），失败回退本机 `Os.uname()`；新增 `KernelRelease.current()` 供首页、预检回退、标定与诊断共用。六链内置档案仍优先直接放行；未适配的门禁标题改为「未适配·去标定」，提示导入镜像标定。\n- **验收与发布**：离线 `./gradlew --offline --console=plain testDebugUnitTest assembleRelease` BUILD SUCCESSFUL；109 套 / 490 tests / 0 failures / 0 errors / 15 skipped。五闸门通过：`gen-sums` 254 行双份一致、`gen-ksu-stage --check` matches、comment-nesting OK、Kotlin BALANCE OK、artifacts 8/8。`ExtractKit-9.770.apk` 41,648,654 B / SHA-256 `7eef18c5c8b50b6343b64a61dd15ae47ccfd50085a0a7f21511fe90031639434`，versionCode 959 / versionName 9.770 / targetSdk35；apksigner v2 Verifies（Android Debug 证书 `aeb5e7cf…5c92`）；zipalign `-P 4 4` 通过；ZIP 862 条 CRC 全好，256 个源 assets 与包内逐字节一致（另 2 个 dexopt baseline）。**仅离线/静态验证，未真机复测；99490 仍停用。**",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -61175,18 +61175,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v9.741",
-          "version": "9.741",
-          "versionName": "9.741",
-          "versionCode": "930",
-          "releaseUrl": "https://github.com/Subtle-profound/ExtractKit/releases/tag/v9.741",
-          "publishedAt": "2026-12-23T16:15:18Z",
+          "releaseTag": "v9.770",
+          "version": "9.770",
+          "versionName": "9.770",
+          "versionCode": "959",
+          "releaseUrl": "https://github.com/Subtle-profound/ExtractKit/releases/tag/v9.770",
+          "publishedAt": "2026-12-25T06:10:14Z",
           "apk": {
-            "name": "ExtractKit-9.741.apk",
-            "id": 929045585,
-            "download": "https://github.com/Subtle-profound/ExtractKit/releases/download/v9.741/ExtractKit-9.741.apk",
-            "size": 40484239,
-            "sha256": "4b7142ca4d3ff4a4fe911c651bdeb71efa0801ee5e3775a955c847650bff903d",
+            "name": "ExtractKit-9.770.apk",
+            "id": 938897129,
+            "download": "https://github.com/Subtle-profound/ExtractKit/releases/download/v9.770/ExtractKit-9.770.apk",
+            "size": 41648654,
+            "sha256": "7eef18c5c8b50b6343b64a61dd15ae47ccfd50085a0a7f21511fe90031639434",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "aeb5e7cff1c8e2bc6812b2324ab13ff87379222a9b00c96c3022789ccde55c92"
@@ -611729,6 +611729,95 @@
         "deferred_update_guard": 2,
         "deferred_incomplete_scan": 1,
         "unchanged": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T07:01:23.005942+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
         "updated": 1
       },
       "status": "Targeted releases verified",
