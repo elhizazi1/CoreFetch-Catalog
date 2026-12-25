@@ -111668,8 +111668,8 @@
         {
           "name": "DroidCar",
           "shortDescription": "Connect an Android phone to a CarPlay head unit, just like an iPhone. No root needed.",
-          "longDescription": "Connect an Android phone to a CarPlay head unit, just like an iPhone. No root needed.\n\nDroidCar lets an Android phone take the iPhone's place in wireless CarPlay: the car connects as usual, with no dongle and no changes. Its screen shows DroidCar's launcher with maps, music and your phone's apps, run by the car's touchscreen and knob. No root, only [Shizuku](https://shizuku.rikka.app/). CarLife, ICCOA CarLink and Android Auto head units are experimental.\n\nDashboard: the map on the left is directly usable, music controls on the right (1920×720)\n\nNative mode with Gemini on the car display (experimental)\n\nGoogle Maps and Waze (patched with Morphe) show their Android Auto car screen, see [below](#android-auto-car-screen-for-google-maps-and-waze); the Amap car edition runs as is.\n\nGoogle Maps (Android Auto car screen)\n\nThe layout adapts to the head unit's resolution: wide screens split side by side, narrow screens move the Dock to the bottom to give the map more room.\n\nThe Floating Dock option (Settings > Dock) turns the Dock into a pill over the dashboard and the home screen; beside a full-screen app it goes back to the normal edge-to-edge Dock.\n\nPhone home screen (Material Design 3; follows the phone's dark/light mode and the system accent color)\n\n1. Install DroidCar, then read and accept the disclaimer on first launch.\n\n2. Start Shizuku and grant access from the DroidCar home screen.\n\n3. Turn on wireless CarPlay (pairing mode) on the head unit, then tap **Start connection** on the phone.",
-          "changelog": "## What's changed\n\n### Keep audio and video steady when the link to the car is slow\n\nAll four protocols now lower the video bitrate while the link is congested and raise it again once it recovers, and ask for a new key frame when the encoder stops producing pictures.\nAndroid Auto, CarLife and CarLink send audio at its own pace instead of in bursts, which some cars dropped, and system audio capture is started again when it breaks off.\nAdapted in part from Tes1121/DroidCar.\n\n### Apply the app size setting to every app display\n\nThe per-car app size now also covers supersampled apps and is kept when chat mode ends.\nThe keyboard of an app on the supersampled display no longer hides behind the dock.\n\n### Show the car compatibility choice only for cars that have one\n\nConnected cars listed the choice for every car although most had nothing to pick. A car that was connected before the choice existed is now recognised as well.\nHead units are identified in one place instead of by name comparisons across the code.\nThe notification row on the phone no longer repeats the on / off switch of the Connect page.\n\n### CFMOTO FA85: start the session the way the bike expects\n\nFor issue 1, not yet confirmed on the bike.\nBluetooth messages follow the order of a working session, the phone's real Wi-Fi address replaces a placeholder, and the phone's own Wi-Fi joins the bike's hotspot.\nNo touch set-up command and no audio stream are sent; sound stays on the phone for now.\n\n### Stop an old connection attempt from breaking the new one\n\nAfter a dropped Bluetooth link two attempts could pair with the car at the same time, which ended in a black screen and a disconnect. Only the newest attempt goes on now.\nCar displays left behind by an interrupted attempt are released.\n\n### Fit the dock, cards and banners to curved and slanted screens\n\nThe dock background reaches the edge of the screen while its buttons stay in the visible part. The media card follows slanted sides and rounded corners, and banners keep clear of them.\nThe safe area can be set separately for the top and bottom of the left and right side. Sliders show a preview on the car, and nothing changes until you press Apply.\n\n### Make map buttons readable over a light map\n\nButtons of Waze and other map apps with a car screen are white during the day, and their icons always contrast with the button.\n\n### Start listening sooner when Gemini opens on the car\n\nDroidCar looks for Gemini's microphone button earlier and tries again while the screen is still opening, instead of giving up after one look.\n\n### Fix returning to the car's own screen from CarPlay\n\nFor issue 9, not yet confirmed on the car.\nWhen a car asked for its screen back, DroidCar took it again at once, so the car's button seemed to do nothing. It now lets go and returns when the car asks for CarPlay.\n\n### Draw the instrument cluster map only when the car shows it\n\nCars that announce a cluster screen but never show it no longer cost the phone a second full-speed map stream, which could slow down the map app.\n\n### Open the map again when it cannot be moved back after a reconnect\n\nThe old map sometimes could not be moved to the new car screen, which left the map card blank for the rest of the session. It is now closed and opened again; a running route has to be started again.\n\n### Detect and restart a broken Shizuku service before connecting\n\nOn one phone the service had lost the right to create car displays, so touch did not work and the phone's lock screen appeared on the car. DroidCar now checks this before connecting and restarts the service once.\nThe reason for a failure is written to the log.\n\n### Play phone calls through the car over CarPlay\n\nRegular phone calls now use the car's speakers and microphone. This needs Android 14 or later and a phone that gives access to the call's audio; otherwise the call stays on the phone.\nA ringing call shows its real caller on the car, and the answer button picks it up.\nThe dialer's call screen moves back to the phone instead of turning black on the car.\n\n### Update the contributor guide\n\nAdds shared working rules for AI coding assistants and notes on earlier changes.\n\n**Full changelog**: https://github.com/ezn24/DroidCar/compare/v1.48.281...v1.48.295\n\n## Download and verify\n\nRelease-signed APK: `DroidCar-v1.48.295-release.apk`\n\n- APK SHA-256: `8a7d1a24a4e830e1a923ec703f7751dde184abd07f15ad01127863740e238550`\n- Signing certificate SHA-256: `6c7e708c3f3d7d613844a42851f8c66f10fc5a8de284a5dbbcdf26d1fa50d05d`",
+          "longDescription": "Connect an Android phone to a CarPlay head unit, just like an iPhone. No root needed.\n\nDroidCar is built with AI assistance. Sponsor some tokens to keep development going.\n\nDroidCar lets an Android phone take the iPhone's place in wireless CarPlay: the car connects as usual, with no dongle and no changes. Its screen shows DroidCar's launcher with maps, music and your phone's apps, run by the car's touchscreen and knob. No root, only [Shizuku](https://shizuku.rikka.app/). CarLife, ICCOA CarLink and Android Auto head units are experimental.\n\nDashboard: the map on the left is directly usable, music controls on the right (1920×720)\n\nNative mode with Gemini on the car display (experimental)\n\nGoogle Maps and Waze (patched with Morphe) show their Android Auto car screen, see [below](#android-auto-car-screen-for-google-maps-and-waze); the Amap car edition runs as is.\n\nGoogle Maps (Android Auto car screen)\n\nThe layout adapts to the head unit's resolution: wide screens split side by side, narrow screens move the Dock to the bottom to give the map more room.\n\nThe Floating Dock option (Settings > Dock) turns the Dock into a pill over the dashboard and the home screen; beside a full-screen app it goes back to the normal edge-to-edge Dock.\n\nPhone home screen (Material Design 3; follows the phone's dark/light mode and the system accent color)\n\n1. Install DroidCar, then read and accept the disclaimer on first launch.\n\n2. Start Shizuku and grant access from the DroidCar home screen.",
+          "changelog": "## What's changed\n\n### CFMOTO FA85: follow the connection steps of a working sender\n\nFor issue 1. 1.48.295 sent the wrong first message, so the bike never sent its hotspot details and CarPlay could not start.\nThe whole start now follows Slipstream's source: the device name first, no feature list in the session request (the bike closed its hotspot right after ours), the stream starts with its first picture, and nothing is said on the extra Wi-Fi link. Other cars are not affected. Not yet confirmed on the bike.\n\n### Tell the car who has the screen when it asks for it\n\nFor issue 9. A car that asks for its own screen waits for an answer with the new state. DroidCar only said OK, so the button back to the car's menu could do nothing. The answer now carries the state, and music stays with the phone unless the car asks for the sound. Not yet confirmed on the car.\n\n### Keep phone calls on the car when their sound stops\n\nFor issue 9. Call audio that stops is opened again, and the call goes back to the phone if that keeps failing.\nThe dialer's screen leaves the car as soon as a call starts, a ringing call no longer flickers, and a recording map app is no longer shown as the call.\n\n### Move an app that is open on the phone to the car\n\nFor issue 9. Apps that keep a single window, such as Douyin Lite, stayed on the phone and left a black screen on the car.\n\n### CFMOTO: make the bike's buttons and voice key work\n\nThe bike's \"Knob & Buttons\" device reports its up / down buttons as a\nGeneric Desktop Dial (-127 / +127 once per press). Only Wheel and Hat\ncounted as a knob, so every press was logged and dropped. A Dial now\nmoves the focus one step per report; Back and Forward/Set work too.\n\nIts voice key sends siriAction 1 on press and 3 on release, never 2, so\nthe assistant never opened. A 3 right after a 1 now counts as the press.\n\n### Add sponsor links to the README\n\nGitHub Sponsors and Ko-fi badges in the header of all three READMEs, and\nFUNDING.yml for the repository's Sponsor button.\n\n### Show the keyboard in the ICCOA pairing code dialog\n\nThe dialog window got ALT_FOCUSABLE_IM from AlertDialog, which looks for an EditText\nwhen it is created and finds only the Compose view, so tapping the code field never\nopened the keyboard (issue #12, Motorola Android 16).\n\n### Keep the car screen from going black after a while without touches\n\nThe car displays form their own power group, which went to sleep after the screen-off\ntimeout without user activity and could not be woken again: the picture turned black\nwhile the dock stayed (issue #13). User activity is now reported on the car displays\nevery 10 s while they exist.\n\n### Restart the touch service when it never answers\n\nOn one phone the Shizuku service of DroidCar never answered a bind, so the car got the\nfallback screen without touch or sound (issue #4). After about 48 s without an answer\nthe hung service process is ended once and a new one is started.\n\n### Cadillac CT5: use the screen up to its left, top and bottom edges\n\nThe car reports a rectangular safe area, so the dock and controls kept a 178 px empty\ncolumn on the left although only the right shoulder is curved (issue #4). Only the right\nside keeps its inset now.\n\n### Jetour T-1: pause the picture while the car shows its own screen\n\nThe car took the screen after its own button but kept showing CarPlay (issue #9). The\nmode messages match Apple's reference receiver and catplay, so the remaining suspect is\nthe video we kept sending. For this car only, video now pauses while the car holds the\nscreen and resumes from a key frame when it comes back.\n\n### Fill in new issue titles and fields from the report form\n\nThe forms gain a required summary. A workflow then builds the title as\n\"[Type] Car: summary\", moves a log pasted into the wrong field, takes the version and\nphone from the log, labels the protocol, and asks for a log when there is none.\n\n### Update the contributor guide\n\nCFMOTO notes: the 90 s session of issue #1 ended because the bike was switched off,\nand the reporter confirmed the buttons.\n\n### Check Bluetooth before connecting right after Shizuku is authorized\n\nThe connection that continues by itself once Shizuku is authorized skipped the\nBluetooth permission check, so it started without Bluetooth and stayed that way\nalthough the permission was granted a moment later (issue #11).\n\n### Tell the user when the phone keeps stopping Shizuku\n\nWhen the Shizuku server stops three times within 10 minutes, DroidCar asks to set\nShizuku's battery use to no restrictions and allow it to start automatically. On\none Xiaomi it was stopped every 20-50 s, which left DroidCar without touch and\nBluetooth visibility (issue #11).\n\n### Volkswagen: keep calling a car that refuses the phone right after it starts\n\nA Volkswagen refuses the phone for the first 20-40 s after it was switched on. DroidCar called once\nand then restarted the phone's Bluetooth, so the driver had to pair again. A Volkswagen that worked\nbefore is now called every 3 s, sees the same phone identity over Bluetooth and Wi-Fi, and finds the\nCarPlay services while DroidCar is idle. Not confirmed on a car yet (issues #2 and #14).\n\n### Connect on entry to any car that has worked before, whatever its Bluetooth name\n\nWithout a chosen car, only Bluetooth names with a car brand started a connection. \"VW BT 2831\" did\nnot (issue #14).\n\n### Say goodbye to the car before leaving its Wi-Fi\n\nThe end message was sent after the hotspot had been dropped and never arrived; a Volkswagen rebooted\nwhen the stream was stopped (issue #14). Volkswagen and Audi cars also get their screen and sound\nback first. Not confirmed on a car yet.\n\n### Jetour T-1: leave the voice key and the car button to the car\n\nThe steering wheel's voice key opened the phone's assistant and ended the car's own. The \"back to\ncar\" button now only asks the car and waits for it to take the screen. Not confirmed on the car yet\n(issue #9).\n\n### Answer only the phone status a car asks for over Wi-Fi\n\nSome Vo",
           "icon": "https://raw.githubusercontent.com/ezn24/DroidCar/8abc516bbeda4313e1e8ec0dad390f3281259cee/docs/images/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -111703,18 +111703,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v1.48.295",
-          "version": "1.48.295",
-          "versionName": "1.48.295",
-          "versionCode": "1480295",
-          "releaseUrl": "https://github.com/ezn24/DroidCar/releases/tag/v1.48.295",
-          "publishedAt": "2026-12-16T15:42:31Z",
+          "releaseTag": "v1.49.328",
+          "version": "1.49.328",
+          "versionName": "1.49.328",
+          "versionCode": "1490328",
+          "releaseUrl": "https://github.com/ezn24/DroidCar/releases/tag/v1.49.328",
+          "publishedAt": "2026-12-25T05:33:21Z",
           "apk": {
-            "name": "DroidCar-v1.48.295-release.apk",
-            "id": 891166266,
-            "download": "https://github.com/ezn24/DroidCar/releases/download/v1.48.295/DroidCar-v1.48.295-release.apk",
-            "size": 38252140,
-            "sha256": "8a7d1a24a4e830e1a923ec703f7751dde184abd07f15ad01127863740e238550",
+            "name": "DroidCar-v1.49.328-release.apk",
+            "id": 938753887,
+            "download": "https://github.com/ezn24/DroidCar/releases/download/v1.49.328/DroidCar-v1.49.328-release.apk",
+            "size": 38410717,
+            "sha256": "f60f9cf51ab1f892371dff0eab6b0f443401b099a6d504df93efd501d2aa1330",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6c7e708c3f3d7d613844a42851f8c66f10fc5a8de284a5dbbcdf26d1fa50d05d"
@@ -111792,7 +111792,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 34,
-            "downloadCount": 62
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -244166,7 +244166,7 @@
           "name": "Android Mods Manager",
           "shortDescription": "Android Mods Tools のアプリをひとつの画面で検索・インストール・更新できる Android 向け管理アプリです。",
           "longDescription": "Android Mods Tools のアプリをひとつの画面で検索・インストール・更新できる Android 向け管理アプリです。\n\nアプリの起動中に[公開カタログ](catalog/apps.json)を更新できます。ビルド時に同じファイルから生成したカタログを APK に同梱しているため、オフラインでもアプリ一覧を閲覧できます。\n\n「設定 → インストーラー」で、Android 標準のインストーラー（デフォルト）、Shizuku、root、Sui、サードパーティ製の APK インストーラーを選べます。サードパーティ製の場合は、特定のアプリを指定するか、毎回選択できます。\n\nR8 でコードを最適化し（`minifyEnabled`）、未使用のリソースを削除します（`shrinkResources`）。さらに、対象 ABI を `arm64-v8a`、言語リソースを日本語と英語に限定し、不要なビルド情報やライブラリのメタデータを除外して APK のサイズを抑えています。",
-          "changelog": "## 日本語\n\n### 変更内容\n- **アプリ削除権限の追加**: アンインストール操作に必要な `REQUEST_DELETE_PACKAGES` 権限をマニフェストに追加しました。\n- **バックグラウンドダウンロードの安定性向上**: ダウンロードサービスの起動・重複実行・終了処理をメインスレッドへ集約し、サービス終了時や連続操作時にもフォアグラウンドサービス契約を満たすよう修正しました。\n- **連続インストールの安定性向上**: 遅延インストール処理を一元化し、画面終了中やキュー状態の変化時にクラッシュしないよう安全チェックを強化しました。\n- **GitHub トークン設定ダイアログの安全性向上**: トークン保存完了時に画面やダイアログがすでに閉じている場合の不具合を防止しました。\n- **バージョン比較の堅牢化**: バージョン文字列が未設定（`null`）の場合にも安全に比較できるようガードを追加しました。\n- **公開カタログ更新**: 同梱カタログに「App Isolation Tools」を追加しました。\n\n### 対応環境・更新方法\n- **対応 OS / ABI**: Android 15（API 35）以降 / ARM64（`arm64-v8a`）専用\n- **更新方法**: 既存の署名証明書で署名済みのため、旧バージョンからの上書きインストールで更新できます。\n\n---\n\n## English\n\n### Changes\n- **Uninstall permission**: Declared `REQUEST_DELETE_PACKAGES` in the manifest for app uninstall flows.\n- **Download stability**: Consolidated background download service lifecycle handling onto the main thread so repeated starts and teardown consistently satisfy Android's foreground service contract.\n- **Installer queue stability**: Unified deferred install scheduling with null-safety, activity-lifecycle, and queue-head guards to prevent crashes when closing the installer screen.\n- **GitHub token dialog safety**: Added lifecycle and dialog-visibility guards before updating UI after saving a token.\n- **Version comparison robustness**: Added null-input guards to version comparison logic.\n- **Catalog update**: Added App Isolation Tools to the bundled app catalog.\n\n### Compatibility & Update\n- **Requirements**: Android 15 (API 35) or later, ARM64 (`arm64-v8a`) only.\n- **Upgrade**: Signed with the same release certificate; install directly over an existing installation.\n\n---\n\n### APK Info\n- **File**: `AndroidModsManager-0.1.14-release.apk`\n- **Version**: `0.1.14` (`versionCode` `15`)\n- **Size**: `1,812,409` bytes (`1.73 MiB`)\n- **SHA-256**: `4128d0d79021d47ed07ecaf63a7aeaba285863bd69b51f24cb0e396163b1986f`\n- **Signing Certificate SHA-256**: `10f2f92725dbf2c4c4ae87f6149b6e3ac605c4278abae6128dff92b6a24359a6` (APK Signature Scheme v3, 16 KiB aligned)",
+          "changelog": "## 変更点\n- Gradle 9.9.4 / AGP 9.5.3 / Kotlin 2.5.0 へ更新\n- 依存ライブラリを最新安定版へ更新",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -244202,18 +244202,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRt4BAABXRUJQVlA4INIBAACwEACdASqAAIAAPj0ci0OiIaEYOfQAIAPEsoBrEhG1k6C/noH0v/QdSK2WMGlnxwmZmSbS/YJnlXdMqC85t27KkEhbZwmlulRxt9rhFb2W1OrM/KoC0HVvxigIqsO7Vay32x9ruHNUXVGhpFjbrknYlHEbXn5yidrMTg9/s+fejbFimp9jM2cxOFDPLuOAAP77nvf/ztwo4UOQAeqZcpRwRP6H3hg4nFm57Efu1VRjyKrqfycCfBEMDxGoleR+JbzndVJLdpZsha0YKb1bKStU+VZ18Gc91iayA6H5nbaTgbBwTAOjuNhiIFh4LwANaFO0LklLU4rucSoUQFjeJf8R9O17hUfWpxTC4UcfHWXxOTvTlTQhq0DqXjSXq06kA76ePhKUlUssMRRIkxsNTdlG2asp9mWN+h+na+iO6qULRsP06NAocE8Pj3C5viGZWWcZ38iWFHcX7zuHiSphuNQYofZ2nVAxjE2WG/nhNfaO36pc4XnKhgwfkgesP10D4WasBbYf6eev8AOFxbiMQxHLtvW7cQZM50Pe8O0ORsn+9CAd5khlBPyF+H8XkuOOKAAk/gm+hEUbuG9YZX5GMvvT6jXuyG2WX/rKP2v0rFagAAAA",
-          "releaseTag": "v0.1.14",
-          "version": "0.1.14",
-          "versionName": "0.1.14",
-          "versionCode": "15",
-          "releaseUrl": "https://github.com/Android-Mods-Tools/AndroidModsManager/releases/tag/v0.1.14",
-          "publishedAt": "2026-12-24T13:42:32Z",
+          "releaseTag": "v0.1.15",
+          "version": "0.1.15",
+          "versionName": "0.1.15",
+          "versionCode": "16",
+          "releaseUrl": "https://github.com/Android-Mods-Tools/AndroidModsManager/releases/tag/v0.1.15",
+          "publishedAt": "2026-12-25T05:34:27Z",
           "apk": {
-            "name": "AndroidModsManager-0.1.14-release.apk",
-            "id": 934746970,
-            "download": "https://github.com/Android-Mods-Tools/AndroidModsManager/releases/download/v0.1.14/AndroidModsManager-0.1.14-release.apk",
-            "size": 1812409,
-            "sha256": "4128d0d79021d47ed07ecaf63a7aeaba285863bd69b51f24cb0e396163b1986f",
+            "name": "AndroidModsManager-0.1.15-release.apk",
+            "id": 938758346,
+            "download": "https://github.com/Android-Mods-Tools/AndroidModsManager/releases/download/v0.1.15/AndroidModsManager-0.1.15-release.apk",
+            "size": 1812408,
+            "sha256": "ce5539bc66961299baa404851ef95282f5267737053024b502b018104dc75d27",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "10f2f92725dbf2c4c4ae87f6149b6e3ac605c4278abae6128dff92b6a24359a6"
@@ -244246,7 +244246,7 @@
             ],
             "minSdkVersion": 35,
             "targetSdkVersion": 37,
-            "downloadCount": 4
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -244488,7 +244488,7 @@
           "name": "OneUI Mods Manager",
           "shortDescription": "OneUI-Modsのアプリを一覧で確認し、各アプリのGitHub Releasesからインストール・更新できるAndroidアプリです。",
           "longDescription": "OneUI-Modsのアプリを一覧で確認し、各アプリのGitHub Releasesからインストール・更新できるAndroidアプリです。\n\nManagerはAndroid 15以降で使えます。root・Vectorは不要です。各アプリの対応OSと導入条件は、それぞれのREADMEを確認してください。ダウンロードしたAPKが端末より新しいAndroidを必要とする場合は、OS非対応と表示します。\n\nモジュールの更新後に必要な再読み込みは、対象アプリの案内に従ってください。Managerが端末を自動で再起動することはありません。\n\n公開カタログ[`catalog/apps.json`](catalog/apps.json)には、アプリ名、パッケージ名、リポジトリ、署名証明書のSHA-256などを登録しています。アプリの追加やパッケージ名の変更は、Managerを更新せずに反映されます。\n\n「更新を確認」を押すと、カタログを更新し、各アプリのGitHub Releasesとインストール済みのバージョンを比較します。バージョン、変更内容、公開日、実験版の区分、APKは各リリースから取得します。ETagを使った確認で変更がない場合（HTTP 304）は、保存済みのリリース情報を再利用します。\n\n起動時の自動確認は、前回の確認が正常に完了してから6時間以上経過したときに行います。「設定 → 起動時に更新を確認」でオフにできます。バックグラウンドでの定期確認は行いません。オフライン時は前回取得した情報を使い、初回の取得前は同梱のカタログを表示します。\n\nGitHubから公開カタログ・リリース情報・APKを取得します。GitHubへのログインは不要です。APIの利用上限を引き上げたい場合は、「設定 → GitHubトークン」に個人アクセストークン（公開リポジトリの読み取り権限のみ）を設定できます。上限に達した場合は再試行できる時刻を表示します。\n\nインストール済みアプリの判定は端末内で行い、アプリ一覧や設定は送信しません。利用状況の解析・広告はありません。\n\nリリースビルドでは、R8でコードとリソースを縮小し、不要なメタデータを除外して配布APKを軽量化しています。\n\n本体は[MIT License](LICENSE)で公開しています。",
-          "changelog": "## 主な変更点 (v0.2.26)\n- **ダウンロード処理の安定化**: バックグラウンドダウンロード実行中に再度ダウンロード要求が発生した場合でもフォアグラウンド通知と実行状態が一貫して維持されるようにし、終了・中断時の状態不整合や異常終了を防ぎました。\n- **パッケージ移行検知の補完**: パッケージ名が変更された旧版モジュール（Gallery OneDrive 連携・Package Installer 互換モジュール）を Android 15 以降の端末でも確実に検出できるよう、参照対象パッケージ宣言を補完しました。\n- **まとめ更新・連続インストールの安定化**: 複数アプリを順にインストールする際の遅延スケジュール管理を統一し、画面終了や途中キャンセル後に意図しないインストールが起動する不具合を修正しました。\n- **GitHub トークン設定ダイアログの安全性向上**: トークン保存完了時に画面やダイアログがすでに閉じている場合の不整合を防ぎました。\n- **バージョン比較の堅牢化**: バージョン文字列が欠損している場合でも安全に比較判定を継続できるよう改善しました。\n\n## What's Changed (v0.2.26)\n- **More reliable background downloads**: Ensured foreground notification and download state remain consistent when new download requests arrive while a download is already running, preventing state mismatches and lifecycle crashes on completion or teardown.\n- **Complete legacy package detection**: Added the missing legacy package visibility entries so OneUI Mods Manager reliably detects older packages awaiting migration on Android 15+.\n- **Safer queued batch installs**: Unified delayed install scheduling during sequential updates and ensured pending tasks are cancelled cleanly when the screen closes or a new install starts.\n- **Safer GitHub token dialog handling**: Guarded token-save completion callbacks when the host screen or dialog is already finishing or dismissed.\n- **More resilient version comparison**: Handled missing version strings safely during update checks.\n\n## APK 情報 / APK Info\n- **File**: `OneUIModsManager-0.2.26-release.apk`\n- **Version**: `0.2.26` (`versionCode` `30`)\n- **Size**: `1,866,441` bytes (`1.78 MiB`)\n- **SHA-256**: `16a18e4959324dc2d266b092f36a9f782d7abc281ca125d2e79185535b037ccc`\n- **Signing Certificate SHA-256**: `f37313a1ddbe006257653b4772e9a2f43f0ddd5c0bcbf6dfe0f71c2fbd9aad73`",
+          "changelog": "## 主な変更点 (v0.2.27)\n\n- ビルド環境およびツールチェーン（Android Gradle Plugin 9.5.3、Kotlin 2.5.0、Gradle 9.9.4）を最新の安定版へ更新しました。\n- バージョンを `v0.2.27` (`versionCode` 31) へ更新しました。\n\n### 対応環境・更新手順\n\n- **対応環境**: Android 15（minSdk 35）以降、Android 17（targetSdk 37）対応\n- **更新手順**: 既存のアプリへ上書きインストールすると設定を引き継げます。\n\n### APK 情報\n\n- **ファイル名**: `OneUIModsManager-0.2.27-release.apk`\n- **バージョン**: `0.2.27` (`versionCode` `31`)\n- **サイズ**: `1,866,441` bytes (`1.78 MiB`)\n- **SHA-256**: `8b929de1cccd3138e34aff1dd20f89dbab9aad61776c4bd5867802ecc9f278ca`\n- **署名証明書 SHA-256**: `f37313a1ddbe006257653b4772e9a2f43f0ddd5c0bcbf6dfe0f71c2fbd9aad73`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -244524,18 +244524,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRt4BAABXRUJQVlA4INIBAACwEACdASqAAIAAPj0ci0OiIaEYOfQAIAPEsoBrEhG1k6C/noH0v/QdSK2WMGlnxwmZmSbS/YJnlXdMqC85t27KkEhbZwmlulRxt9rhFb2W1OrM/KoC0HVvxigIqsO7Vay32x9ruHNUXVGhpFjbrknYlHEbXn5yidrMTg9/s+fejbFimp9jM2cxOFDPLuOAAP77nvf/ztwo4UOQAeqZcpRwRP6H3hg4nFm57Efu1VRjyKrqfycCfBEMDxGoleR+JbzndVJLdpZsha0YKb1bKStU+VZ18Gc91iayA6H5nbaTgbBwTAOjuNhiIFh4LwANaFO0LklLU4rucSoUQFjeJf8R9O17hUfWpxTC4UcfHWXxOTvTlTQhq0DqXjSXq06kA76ePhKUlUssMRRIkxsNTdlG2asp9mWN+h+na+iO6qULRsP06NAocE8Pj3C5viGZWWcZ38iWFHcX7zuHiSphuNQYofZ2nVAxjE2WG/nhNfaO36pc4XnKhgwfkgesP10D4WasBbYf6eev8AOFxbiMQxHLtvW7cQZM50Pe8O0ORsn+9CAd5khlBPyF+H8XkuOOKAAk/gm+hEUbuG9YZX5GMvvT6jXuyG2WX/rKP2v0rFagAAAA",
-          "releaseTag": "v0.2.26",
-          "version": "0.2.26",
-          "versionName": "0.2.26",
-          "versionCode": "30",
-          "releaseUrl": "https://github.com/OneUI-Mods/OneUIModsManager/releases/tag/v0.2.26",
-          "publishedAt": "2026-12-24T13:39:17Z",
+          "releaseTag": "v0.2.27",
+          "version": "0.2.27",
+          "versionName": "0.2.27",
+          "versionCode": "31",
+          "releaseUrl": "https://github.com/OneUI-Mods/OneUIModsManager/releases/tag/v0.2.27",
+          "publishedAt": "2026-12-25T05:36:00Z",
           "apk": {
-            "name": "OneUIModsManager-0.2.26-release.apk",
-            "id": 934731956,
-            "download": "https://github.com/OneUI-Mods/OneUIModsManager/releases/download/v0.2.26/OneUIModsManager-0.2.26-release.apk",
+            "name": "OneUIModsManager-0.2.27-release.apk",
+            "id": 938763458,
+            "download": "https://github.com/OneUI-Mods/OneUIModsManager/releases/download/v0.2.27/OneUIModsManager-0.2.27-release.apk",
             "size": 1866441,
-            "sha256": "16a18e4959324dc2d266b092f36a9f782d7abc281ca125d2e79185535b037ccc",
+            "sha256": "8b929de1cccd3138e34aff1dd20f89dbab9aad61776c4bd5867802ecc9f278ca",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f37313a1ddbe006257653b4772e9a2f43f0ddd5c0bcbf6dfe0f71c2fbd9aad73"
@@ -244568,7 +244568,7 @@
             ],
             "minSdkVersion": 35,
             "targetSdkVersion": 37,
-            "downloadCount": 6
+            "downloadCount": 7
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -515497,8 +515497,8 @@
         {
           "name": "Galaxy Shutter Mute Manager",
           "shortDescription": "Galaxy Shutter Mute Manager は、Shizuku を使って [Galaxy Shutter Mute](https://github.com/OneUI-Mods/galaxy-shutter-mute) 本体の導入・更新・権限付与を支援します。",
-          "longDescription": "Galaxy Shutter Mute Manager は、Shizuku を使って [Galaxy Shutter Mute](https://github.com/OneUI-Mods/galaxy-shutter-mute) 本体の導入・更新・権限付与を支援します。\n\n最新版は **v1.2.16** です。[OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) からインストール・更新できます。[GitHub Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases) から APK をダウンロードしてインストール・更新することもできます。\n\n1. Shizuku を起動し、Galaxy Shutter Mute Manager を開いて、Manager に Shizuku へのアクセスを許可します。\n\n2. **Galaxy Shutter Mute をインストール** または **アップデート** をタップします。端末に保存した APK を使う場合は、**APK ファイルからインストール** をタップしてファイルを選びます。\n\n3. 導入後に **Galaxy Shutter Mute を開く** をタップします。**本体が 1.2 以降の場合は、本体側でも Shizuku へのアクセスを許可してください。**\n\n不具合は [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/issues) に、端末名、OS・Manager・Galaxy Shutter Mute 本体のバージョン、再現手順を添えて報告してください。\n\nリリース APK は、R8 によるコード縮小とリソース縮小に加え、対応 ABI を `arm64-v8a`、言語リソースを英語・日本語に限定して軽量化しています。",
-          "changelog": "## 主な変更点 (v1.2.16)\n- メイン画面の最新バージョン判定を、簡易ドット分割ロジックから **SemVer 2.0.0 準拠のバージョン比較実装**（`VersionComparator`）へ刷新しました。\n- 大文字 `V` / 小文字 `v` プレフィックスおよび前後空白の正規化、ビルドメタデータ（`+...`）の無視、任意桁のコア数値比較（`BigInteger`）、プレリリース識別子（型・数値・個数）の優先順位比較に対応しました。\n- 解釈できないタグやバージョン文字列を受けた場合は安全側に倒して更新ボタンを誤って無効化しないよう改善し、9 件のユニットテストを追加しました。\n\n## What's Changed (v1.2.16)\n- Replaced the simple dot-splitting version check on the main screen with a **SemVer 2.0.0-compliant comparator** (`VersionComparator`).\n- Added support for stripping `v`/`V` prefixes and surrounding whitespace, ignoring build metadata (`+...`), arbitrary-precision numeric core comparison (`BigInteger`), and proper pre-release precedence ordering by identifier type, numeric value, and length.\n- Handled malformed version strings safely (never falsely disabling the update button) and added 9 unit tests.\n\n## APK 情報 / APK Information\n- **File:** `GalaxyShutterMuteManager-1.2.16-release.apk`\n- **Version:** `1.2.16` (`versionCode: 19`)\n- **Size:** `1,570,710 bytes` (`1.50 MiB`)\n- **SHA-256:** `9e3934de13117a46696c9327ddd5e53b7fcb7030df1c4ecfafc5dc0fa3e40128`",
+          "longDescription": "Galaxy Shutter Mute Manager は、Shizuku を使って [Galaxy Shutter Mute](https://github.com/OneUI-Mods/galaxy-shutter-mute) 本体の導入・更新・権限付与を支援します。\n\n最新版は **v1.2.17** です。[OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) からインストール・更新できます。[GitHub Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases) から APK をダウンロードしてインストール・更新することもできます。\n\n1. Shizuku を起動し、Galaxy Shutter Mute Manager を開いて、Manager に Shizuku へのアクセスを許可します。\n\n2. **Galaxy Shutter Mute をインストール** または **アップデート** をタップします。端末に保存した APK を使う場合は、**APK ファイルからインストール** をタップしてファイルを選びます。\n\n3. 導入後に **Galaxy Shutter Mute を開く** をタップします。**本体が 1.2 以降の場合は、本体側でも Shizuku へのアクセスを許可してください。**\n\n不具合は [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/issues) に、端末名、OS・Manager・Galaxy Shutter Mute 本体のバージョン、再現手順を添えて報告してください。\n\nリリース APK は、R8 によるコード縮小とリソース縮小に加え、対応 ABI を `arm64-v8a`、言語リソースを英語・日本語に限定して軽量化しています。",
+          "changelog": "## 主な変更点 (v1.2.17)\n- Gradle を `9.9.4`、Android Gradle Plugin (AGP) を `9.5.3`、Kotlin を `2.5.0`、foojay-resolver を `1.0.0` へ更新しました。\n- AndroidX / Jetpack Compose / Coil 依存ライブラリを最新安定版（`Compose BOM 2026.12.00`、`core-ktx 1.20.0`、`lifecycle-runtime-ktx 2.11.1`、`activity-compose 1.13.1`、`Coil 3.7.0`）へ更新しました。\n- ユニットテスト（`testDebugUnitTest`）・Release ビルド・16 KB ページアライメント・配布署名検証を通過済みです。\n\n## APK 情報\n- **File**: `GalaxyShutterMuteManager-1.2.17-release.apk`\n- **Version**: `1.2.17` (`versionCode: 20`)\n- **Size**: `1,611,670` bytes\n- **SHA-256**: `5e8fb2c8f75b366e27dc9f29346569284b669eb8647d2f159da65f75eb6ac5ae`",
           "icon": "https://raw.githubusercontent.com/OneUI-Mods/galaxy-shutter-mute-manager/08fe917dc6b82c8adbc59dee2536cd1d6231e09d/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -515533,18 +515533,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.2.16",
-          "version": "1.2.16",
-          "versionName": "1.2.16",
-          "versionCode": "19",
-          "releaseUrl": "https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases/tag/v1.2.16",
-          "publishedAt": "2026-12-24T13:44:40Z",
+          "releaseTag": "v1.2.17",
+          "version": "1.2.17",
+          "versionName": "1.2.17",
+          "versionCode": "20",
+          "releaseUrl": "https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases/tag/v1.2.17",
+          "publishedAt": "2026-12-25T05:39:13Z",
           "apk": {
-            "name": "GalaxyShutterMuteManager-1.2.16-release.apk",
-            "id": 934755996,
-            "download": "https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases/download/v1.2.16/GalaxyShutterMuteManager-1.2.16-release.apk",
-            "size": 1570710,
-            "sha256": "9e3934de13117a46696c9327ddd5e53b7fcb7030df1c4ecfafc5dc0fa3e40128",
+            "name": "GalaxyShutterMuteManager-1.2.17-release.apk",
+            "id": 938774816,
+            "download": "https://github.com/OneUI-Mods/galaxy-shutter-mute-manager/releases/download/v1.2.17/GalaxyShutterMuteManager-1.2.17-release.apk",
+            "size": 1611670,
+            "sha256": "5e8fb2c8f75b366e27dc9f29346569284b669eb8647d2f159da65f75eb6ac5ae",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5fcf43c524c48708405bd61f78300a91a4e10ca0ceebfe130c650c7d679f2da5"
@@ -515566,7 +515566,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 5
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -515782,7 +515782,7 @@
           "name": "Galaxy Shutter Mute",
           "shortDescription": "Samsung Galaxy のカメラのシャッター音をオン・オフできる [OneUI Mods](https://github.com/OneUI-Mods) のアプリです。Samsung の公式アプリではありません。",
           "longDescription": "Samsung Galaxy のカメラのシャッター音をオン・オフできる [OneUI Mods](https://github.com/OneUI-Mods) のアプリです。Samsung の公式アプリではありません。\n\nAndroid 5・6 では引き続き **v1.1.3** を利用できます。シャッター音の設定を変更できるかどうかは、端末・地域・カメラアプリのバージョンによって異なります。\n\nv1.2 以降は通常の Android インストーラで導入します。Shizuku でアプリのアクセスを許可すると、Shizuku 経由で設定を変更できます。\n\n1. [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager)、[Galaxy Shutter Mute Manager](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager)、[Releases](https://github.com/OneUI-Mods/galaxy-shutter-mute/releases) のいずれかから署名済みのリリース APK を入手し、インストールします。\n\n3. Galaxy Shutter Mute を開き、**「アクセスを許可」** をタップして Shizuku の確認画面で許可します。\n\n4. **「シャッター音」** スイッチを **OFF** にすると消音できます。音を戻すには **ON** にします。\n\n不具合は [Issues](https://github.com/OneUI-Mods/galaxy-shutter-mute/issues) にご報告ください。端末名、Android・Galaxy Shutter Mute・カメラアプリの各バージョン、再現手順を添えてください。",
-          "changelog": "## 主な変更点 (v1.2.11)\n- **Android 15+ Edge-to-Edge レイアウト修正**: 権限案内画面（`PermissionScreen`）のルートコンテナに `safeDrawingPadding()` を適用し、ステータスバー・カメラパンチホール・ナビゲーションバーとタイトルやライセンスボタンが重ならないよう改善しました。\n\n## What's Changed (v1.2.11)\n- **Android 15+ Edge-to-Edge layout fix**: Applied `safeDrawingPadding()` to the root container of `PermissionScreen` so the title and license button no longer overlap with the status bar, display cutout, or navigation bar.\n\n## APK 情報 / APK Information\n- **File**: `GalaxyShutterMute-1.2.11-release.apk`\n- **Version**: `1.2.11` (`versionCode: 17`)\n- **Size**: `1,300,095 bytes` (`1.24 MiB`)\n- **SHA-256**: `16f7182392d9ff98b37f71d40243433d0bb35a2ce2e82e023dc604857b00be31`",
+          "changelog": "## 主な変更点 (v1.2.12)\n- Gradle を `9.9.4`、Android Gradle Plugin (AGP) を `9.5.3`、Kotlin を `2.5.0`、foojay-resolver を `1.0.0` へ更新しました。\n- AndroidX / Jetpack Compose 依存ライブラリを最新安定版（`Compose BOM 2026.12.00`、`core-ktx 1.20.0`、`lifecycle-runtime-ktx 2.11.1`、`activity-compose 1.13.1`）へ更新しました。\n- ユニットテスト（`testDebugUnitTest`）・Release ビルド・16 KB ページアライメント・配布署名検証を通過済みです。\n\n## APK 情報\n- **File**: `GalaxyShutterMute-1.2.12-release.apk`\n- **Version**: `1.2.12` (`versionCode: 18`)\n- **Size**: `1,427,071` bytes\n- **SHA-256**: `65bc8715ba122d3768d3b42b4cc52c319db56e04197276a75f24c2c3e17b5f74`",
           "icon": "https://raw.githubusercontent.com/OneUI-Mods/galaxy-shutter-mute/cd642954a234e065457be6b18730928650e7ff12/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -515819,18 +515819,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.2.11",
-          "version": "1.2.11",
-          "versionName": "1.2.11",
-          "versionCode": "17",
-          "releaseUrl": "https://github.com/OneUI-Mods/galaxy-shutter-mute/releases/tag/v1.2.11",
-          "publishedAt": "2026-12-24T13:44:31Z",
+          "releaseTag": "v1.2.12",
+          "version": "1.2.12",
+          "versionName": "1.2.12",
+          "versionCode": "18",
+          "releaseUrl": "https://github.com/OneUI-Mods/galaxy-shutter-mute/releases/tag/v1.2.12",
+          "publishedAt": "2026-12-25T05:38:29Z",
           "apk": {
-            "name": "GalaxyShutterMute-1.2.11-release.apk",
-            "id": 934755394,
-            "download": "https://github.com/OneUI-Mods/galaxy-shutter-mute/releases/download/v1.2.11/GalaxyShutterMute-1.2.11-release.apk",
-            "size": 1300095,
-            "sha256": "16f7182392d9ff98b37f71d40243433d0bb35a2ce2e82e023dc604857b00be31",
+            "name": "GalaxyShutterMute-1.2.12-release.apk",
+            "id": 938772440,
+            "download": "https://github.com/OneUI-Mods/galaxy-shutter-mute/releases/download/v1.2.12/GalaxyShutterMute-1.2.12-release.apk",
+            "size": 1427071,
+            "sha256": "65bc8715ba122d3768d3b42b4cc52c319db56e04197276a75f24c2c3e17b5f74",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5fcf43c524c48708405bd61f78300a91a4e10ca0ceebfe130c650c7d679f2da5"
@@ -515848,7 +515848,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 35,
-            "downloadCount": 5
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -611548,6 +611548,96 @@
       "results": {
         "updated": 1,
         "deferred_source": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2534,
+      "totalApps": 900,
+      "sourceTypes": {
+        "open_source": 345,
+        "source_available": 510,
+        "source_unverified": 36,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 728,
+        "optional": 168,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 860,
+      "pendingArtworkTracked": 206,
+      "pendingArtworkAvailable": 179,
+      "publisherClassified": 1,
+      "reviewEntries": 547,
+      "verifiedGitHubAPKs": 671,
+      "pendingVerifiedDownloads": 205,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-23",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 9
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 323,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "unavailable",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 129,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0,
+        "error": "TimeoutExpired"
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-25T06:31:18.375121+00:00",
+      "checked": 6,
+      "apiRequests": 12,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 5,
+        "deferred_incomplete_scan": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
