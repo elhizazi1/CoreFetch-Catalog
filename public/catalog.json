@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T20:31:33.520372+00:00",
+  "generatedAt": "2026-12-25T21:16:31.760503+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -71338,25 +71338,25 @@
       "name": "pocket-bolts",
       "shortDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.",
       "longDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.\n\nPocket Bolts sets up RetroArch and the standalone emulators on AYANEO and Konkr Android handhelds,\n\nand you drive the whole thing with the built-in controller. It installs the emulators from their\n\nofficial sources, creates the folders, picks a core for every system, tunes the settings for your\n\nchip, maps your controller once for every system and signs you in to RetroAchievements. It never\n\nincludes games, BIOS files or any copyrighted material.\n\nFree homebrew games in RetroArch on a Pocket S, with the filters Pocket Bolts sets for it.\n\nThe screenshots of CC BY-SA games are shared under CC BY-SA 4.0. Pocket Bolts does not include or\n\nRecognized models get picks made for each. Any other Android handheld works too: Pocket Bolts picks by\n\nthe chip's power. Treat untested devices as unverified and please tell us how it goes\n\n([Report a problem](#report-a-problem)).\n\nroot (AYANEO's built-in helper, Magisk or KernelSU), AYANEO's own system service, or",
-      "changelog": "**This version fixes one thing: installing Cemu (Wii U) on handhelds with one screen.**\n\n### Fixed\n- **Cemu installed another app.** The project Pocket Bolts gets Cemu from now publishes a new emulator, WatermelonU, as its latest version. On handhelds with one screen, Pocket Bolts downloaded it in Cemu's place, kept showing Cemu as not installed, and offered people who already had Cemu 0.5.2 an update that never finished. It now installs Cemu 0.5.2, the last Cemu release from that project, and no longer offers that update.\n- The Pocket DS was not affected. It still gets Cemu 0.3.1, which can use both of its screens.\n\n### If WatermelonU was installed on your handheld\nIt is a separate app, so your Cemu, its games and its settings were not changed. Keep it if you like it, or uninstall it in Android's settings. If you didn't have Cemu, install it from Emulators after updating.\n\nPocket Bolts doesn't set up WatermelonU yet.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Install\n- From 0.9.0 to 0.9.9: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.10.apk` below (Android 11 or newer).\n- Updating from 0.9.8 or older? Read the [0.9.9 notes](https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.9) too: one fix there needs a choice from you.\n\n### Verify\n- APK SHA-256: `f9e8fc1574a9c35e2f28a3aac6d11ced4734492db71bc1fe695cce564eca1d7a`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
+      "changelog": "**This version fixes the setup of ARMSX2 3.0.6 (PlayStation 2) without root.**\n\n### Fixed\n- **Set it up for me stopped on ARMSX2 3.0.6.** ARMSX2 3.0.6, out on December 24, only takes a settings backup in its full form and asks before restoring it. Without root, Pocket Bolts hands its settings over that way, so the setup stopped with \"the restore failed\", and the recommended settings, your controller and your hotkeys were not applied. Pocket Bolts now sends what ARMSX2 asks for and answers its question.\n- **ARMSX2's offer of a newer GPU driver stopped the setup too.** After an update, ARMSX2 can show \"A newer GPU driver is out\" over its main screen. Pocket Bolts now answers \"Not now\" and goes on: the driver you use stays, and you can change it in ARMSX2's settings.\n- If ARMSX2 or ARMSX1 says the restore failed, or stays open without finishing it, the setup now stops and says so.\n- **Joey64: its \"Update available\" question stopped the setup.** Pocket Bolts now answers \"Later\" and goes on. You can update Joey64 from Emulators.\n- Dolphin 2612 has its own hotkeys on Android, and Pocket Bolts said it had none. The Hotkeys page now says where to set them; Pocket Bolts doesn't set them for you.\n\n### Checked with new versions\n- Joey64 0.2.19 and Dolphin 2612: installing, updating and Set it up for me.\n\n### If your setup stopped\nUpdate Pocket Bolts, then use Set it up for me on ARMSX2 again. ARMSX2 changed nothing when it refused the settings, so your games, memory cards and folders are as they were.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Install\n- From 0.9.0 to 0.9.10: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.11.apk` below (Android 11 or newer).\n- Updating from 0.9.8 or older? Read the [0.9.9 notes](https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.9) too: one fix there needs a choice from you.\n\n### Verify\n- APK SHA-256: `3303e62bc812ccd9ae5f00d4ee4af49f34e9125580080c69ee4933cfdc216d74`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
       "package": "com.brumeh.pocketbolts",
       "repository": "BruhMeh/pocket-bolts",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.9.10",
-      "version": "0.9.10",
-      "versionName": "0.9.10",
-      "publishedAt": "2026-12-25T02:39:58Z",
-      "versionCode": "11",
+      "releaseTag": "v0.9.11",
+      "version": "0.9.11",
+      "versionName": "0.9.11",
+      "publishedAt": "2026-12-25T19:59:22Z",
+      "versionCode": "12",
       "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-bolts/3ca4e2511c82175dbd3669173844e68a46609d07/docs/icon-512.png",
-      "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.10",
+      "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.11",
       "embeddedIcon": "data:image/webp;base64,UklGRqYEAABXRUJQVlA4IJoEAADwHgCdASqAAIAAPj0ai0MiIaEYuv08IAPEsQBo2mso899/IfiVe4HTJ01+QPyA9gDpAP0g/t38A3gH6AejN+gHuA9AD/Mf3TrSfRP8tf2Q/uA9kD///v/sNnjL+xdovMCsHfGHhP11fyA4JnG+53xAaSmdK/qP1x86H0H7AX60+iT7APQlTt9ThJnMmt+cHs/Qg9VHHGSRpdvZ5+hlaI01fSzoMNUWteV7q6dbgwil5LU+hBjT1tTh3eVjUiN+OLobSSGHl/IZMbNqLo8xS2fy01GM7tQGU1HXJwBoStoO6Cyu+uhtJfQnfTQrPkc3e//hj/gVGYet/urDU/h+XSIAAP7+P0UCtnCPuKNJUkTVNZ2zmIUwZe5HtCfVo1QFXWrVtbLa3WaQP/aIAry/ta70ljZCBGyvdnqb8m+JJUXRvXhsvRaGcMUXcsdFOS62Y9HFdBBHm4TDcNduKBrJ9vmf9o17cOMcVebKkm/32WQwGbs9jTCoZBZdftWmKmKV2S9ROySJh+hO/5VqqXSz0legLbxic3BoZaA4mF5nW89wZWOIveYQNq2ZXdiGSsDmx6HHAx+w2Oe3+uzmqvslYfFkeWdGHFiM14OC3xP7J1f9wrjxHNPXBJY7zY6LP97QQXJGYpbevO1a2DOwCg2yIzsOiofxs7hXM9TJEd2XJjlZ55aSRxDWzN4kLTXU0uBvSAd7IopYo/ihTr5zpkdf/eyGAarsJG1UTd9xbA2tLQ+gDi+Mcfd9qGmC8j/tdU32LqEpcunz4SUhrlmUNPGzPY10BvrJMeZ/Tf/jvX/m3coexkZG5XDIzgdY2uafQr6gYdBf/1Id/6XTr/NBghBdBbcdQEMu5vdQVaejCUHAXOAocNclN8UVIQwYAIxgJYwWF6+APRi2ZM9Phaf/+r08dLdgCYvjE0VJquKquTfXtqDv1BKSAzhX7jovHKnYg06712lZwHgyeejyuumqvuhK5X+YGvVC0NuPcHoeLH3piUCn//1TPYq1RnjquKkyYTipMmA4pUeOU5sLL6faB2j4rmQGVRCJO44GDWeg9dsM8TKJ2fHSwsTAG7n3lH8Ni6QmoCnWT4AveKQKnO0dKu2kap06UvFkJATpUbYSD2VrF6NXOMDYAIhApSSpC3Sql+WcqDqCXQlkMyLZGTV+l1hJkU91t9iFT30QWPAkCpCj8ar5C/8b8AZKVaqYNtsMawWbmOr8nNVMrQPW0o9L5G37CcJxKOIVXLJOweVLspKhd6Vui2aHRscZ0lRF8J43Lhq3vt9/KKd5XmGf6Lrbv/RqKiuDZXpoWkSbwT86arp/g6Pd80RCCbmzwzyIzjzgqycaaHu634f0Lc45N7x/je2KpPBwh5TVXA56Jl8v2KR2j71FDC9j5Vd0bYt1rAmEcV0xLEEp1dWERjH8PJYt3gFqPVpZe3mNWAdAE5eLAAD/MUKaV9lLmKaHP7kp8yLErnakMvAN9KMAMQTah35NZdw1xPQAaWUcqGZXONSTi8tzR9uTim4V+Z9DxkAlHR5j/4I0vC4bf+LE6Hn4XEMAHfFfANfnO563onwdcAAAAA==",
       "githubStars": 13,
       "apk": {
-        "name": "PocketBolts-0.9.10.apk",
-        "size": 6130430,
-        "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.10/PocketBolts-0.9.10.apk",
+        "name": "PocketBolts-0.9.11.apk",
+        "size": 6130586,
+        "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.11/PocketBolts-0.9.11.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -71391,7 +71391,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 35,
-        "downloadCount": 4,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd"
