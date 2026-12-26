@@ -131863,8 +131863,8 @@
         {
           "name": "GKME",
           "shortDescription": "Gamepad Keyboard Mouse Emulator",
-          "longDescription": "Gamepad Keyboard Mouse Emulator\n\nalso. General Key Mapping Engine\n\nTurn your Android phone into a virtual gamepad — or a virtual keyboard and mouse! Supports WiFi LAN, direct USB, and direct Bluetooth connections.\n\nGKME organizes its functionality along two dimensions: the **connection method** determines how input reaches the target device, and the **working mode** determines the role the phone plays in the link.\n\nConnect the phone and PC to the same WiFi, open the app, and tap start service; the PC will discover it and can connect with one click. You can also enter the IP manually.\n\nEnable Bluetooth mode in the app, then search and pair from the Bluetooth settings of your PC or another Android phone, and the phone becomes a real wireless gamepad.\n\nConnect the phone to the PC with a cable and select USB mode in the app. On first use, enable USB debugging on the phone:\n\n1. Open \"Settings → About phone\" and tap \"Build number\" 7 times to enable developer options;\n\n2. Go back to \"Settings → System → Developer options\" and enable \"USB debugging\";\n\n3. Connect the phone to the PC with a cable and allow USB debugging for that PC on the phone.\n\nThe PC side prefers an already-running adb, then adb from PATH / Android SDK, and finally the bundled adb in the program directory under `platform-tools` (the bundled `platform-tools` has been trimmed to contain only adb). PC-side USB discovery aligns with WiFi broadcast; once a USB device is detected, just click \"Connect\".\n\nIn USB mode, two chips select the transport: **AOA** (default) or **ADB**. ADB requires USB debugging and reaches the PC through `adb forward`. **AOA (Android Open Accessory)** needs neither adb nor USB debugging: turn USB debugging off (simplest; with it on the phone enumerates as accessory + ADB and may need an extra WinUSB binding), keep the phone's USB mode on File transfer (MTP), select AOA, start the service, and the desktop app offers an AOA card. The desktop sends the standard AOA handshake and streams the same protobuf frames over the accessory's bulk endpoints; Android launches GKME through the manifest accessory filter even if the app was not in the foreground. The first connect may install a WinUSB driver for the phone on the PC (prompted). After using AOA, unplug and replug the cable to return to MTP/ADB.",
-          "changelog": "**English**\n\n## 4.12.2\n\n4.12.2 is a feature and bug-fix release for 4.12.1: Android adds USB driver support for Flydigi APEX 6, SInput and Steam Controller 2026, AOA transport with ADB/AOA switching, new Home gestures, and performance/input fixes; Windows and Linux add USB AOA transport without adb, including WinUSB installation on Windows and bundled libusb in the Linux AppImage.\n\n## Android\n\n### Added\n\n- **USB driver support for new controllers**: Flydigi APEX 6 Pro (GPA6 voice coil real-time streaming, trigger rendering, 8 ms cadence and 3 s return to firmware), SInput controllers (features/input parsing, type 1/type 2 vibration, touchpad events, player LED and RGB), and Steam Controller 2026 (Triton 0x42 input, lizard-off feature, 8 kHz mu-law PCM). AUTO prefers the USB driver so SDL HIDAPI does not occupy vendor interfaces.\n- **AOA transport and ADB/AOA switching**: added an AOA service and a framed stream protocol shared with ADB; USB mode gains an AOA/ADB switch, with AOA selected by default and persisted; registers `USB_ACCESSORY_ATTACHED` and an accessory filter for cold-start launch; the accessory sends Hello after opening and the PC waits before replying ServerHello.\n- **Home gestures**: long-press Home to stop the service when it is running; when the service is not running, long-press Home still starts it, while holding Home + Select switches to Bluetooth mode and re-pairs. Physical gamepads and on-screen virtual buttons share one detector, and a gesture triggers at most once per Home press; the Home + Select combo suppresses the single-Home start timer.\n- USB physical gamepad driver renamed to **GKME-USB** (settings remain compatible through ordinal persistence); the about page credits add ApexSenseBridge and openflydigi.\n\n### Improved\n\n- Performance hot paths: send loop uses dirty checking (skip serialization/sending when unchanged, 500 ms keep-alive when idle, forced send when external keyboard/mouse input is pending), `System.nanoTime()` phase accumulation with cached polling rate and timeout reset; UDP/USB services remove redundant `withContext(IO)`, reuse `DatagramPacket`, and parse protobuf at buffer offsets; settings writes are debounced 300 ms with flush on stop/switch and same-value early return; layout state refresh is coalesced once per vsync, with index caches for buttons and output tokens; touch MOVE/UP drop `toMap()` copies and unchanged alpha writes are skipped; gyro sensitivity/deadzone/curve dragging updates only gyro fields; cold-start preset parsing, preset lists and macro scanning move to `Dispatchers.IO`; SDL gyro/accelerometer publish only on value change; sensor axis remapping reuses arrays; static Web resources are cached after first read; `ShapeImageUtil` caches `BitmapShader` per `Paint`; per-frame debug logs are removed from input hot paths.\n\n### Fixed\n\n- Corrected the Bluetooth Joy-Con right controller X/Y button mapping.\n- Gyro page values now refresh per sensor sample again while keeping `findViewById` caching.\n- Removed redundant `conflate()` calls on `StateFlow` and fixed protobuf offset parsing with zero-copy `ByteBuffer.wrap`.\n- The settings button wheel gesture now shifts its logical center toward the finger after the finger leaves the wheel radius, so edge and corner settings buttons can trigger all swipe directions while the visible wheel stays centered on screen.\n\n## Windows\n\n- **USB AOA transport and WinUSB installation**: libusb-based AOA 2.0 enumeration, handshake and accessory bulk endpoint streaming; discovers MTP/ADB devices and creates AOA cards, preserving sessions across re-enumeration via USB port path; pauses ADB scanning and stops adb before connecting to release the WinUSB interface; first connection installs WinUSB through libwdi, falls back to pnputil on failure and logs SetupAPI details; the installer explicitly bundles and validates the libusb/libwdi runtimes.\n- Merged the build scripts into `Install\\Build-Installer.ps1` with per-platform selection (`win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`) plus output, target, clean, dependency and Inno Setup options; a failed platform no longer aborts the others and a summary is printed at the end.\n\n## Linux\n\n- **USB AOA support**: libusb automatically detaches and restores kernel drivers; the handshake falls back to an EP0 control transfer when the interface cannot be claimed; AOA open failure messages are platform-specific.\n- The AppImage bundles `libusb-1.0.so.0` for the target architecture (overridable with `GKME_LIBUSB_SO`).\n\n## Web (GKME-Web)\n\n- Synced the physical USB driver display name to **GKME-USB** and added ApexSenseBridge and openflydigi to the about page project credits.\n\n## GKMD (virtual gamepad driver)\n\nBundles GKMD 4.12.0; the driver engine is unchanged in this release.\n\n*Build artifacts are listed at the end of this page.*\n\n---\n\n**中文**\n\n## 4.12.2\n\n4.12.2 是 4.12.1 的功能与修复版本：Android 新增 Flydigi APEX 6、SInput 与 Steam Controller 2026 的 USB 驱动接入、AOA 传输与 ADB/AOA 切换、新的 Home 手势，并带来性能与输入修复；Windows 与 Linux 新增无需 adb 的 USB AOA 传输，Windows 支持 WinUSB 安装流程，Linux AppImage 内置 libusb。\n\n## Android\n\n### 新增\n\n- **新控制器 USB 驱动接入**：Flydigi APEX 6 Pro（GPA6 音圈实时流、扳机渲染、8 ms 节拍与 3 s 交还固件）、SInput（features/输入解析、type 1/type 2 震动、触摸板事件、玩家灯与 RGB）、Steam Controller 2026（Triton 0x42 输入、lizard-off feature、8 kHz mu-law PCM）。AUTO 优先使用 USB 驱动，避免 SDL HIDAPI 占用厂商接口。\n- **AOA 传输与 ADB/AOA 切换**：新增 AOA 服务与和 ADB 共用的帧流协议；USB 模式新增 AOA/ADB 切换，默认选择 AOA 并持久化；注册 `USB_ACCESSORY_ATTACHED` 与配件过滤器，支持冷启动拉起；配件打开后主动发送 Hello，PC 等待后再回 ServerHello。\n- **Home 手势**：服务运行时长按 Home 停止服务；服务未启动时单独长按 Home 仍启动服务，同时长按 Home + Select 则切换到蓝牙模式并重新配对。实体手柄与屏幕虚拟按键共用同一检测器，同一次 Home 按压最多触发一次；Home + Select 组合期间抑制单独 Home 的启动计时。\n- 实体手柄 USB 驱动更名为 **GKME-USB**（设置按 ordinal 持久化，旧存档无需迁移）；关于页新增 ApexSenseBridge、openflydigi 上游项目鸣谢。\n\n### 优化\n\n- 性能热路径优化：发送循环改为脏检查（状态未变化跳过序列化与发送，空闲按 500 ms keep-alive 补发，外部键鼠队列有待发项时强制发送），发送节拍改用 `System.nanoTime()` 相位累加并缓存 pollingRate、超时后重置相位；UDP/USB 服务去掉传输层多余的 `withContext(IO)`，复用 `DatagramPacket`，接收侧按缓冲区偏移解析 protobuf；设置写盘改为 300",
+          "longDescription": "Gamepad Keyboard Mouse Emulator\n\nalso. General Key Mapping Engine\n\nTurn your Android phone into a virtual gamepad — or a virtual keyboard and mouse! Supports WiFi LAN, direct USB, and direct Bluetooth connections.\n\nGKME organizes its functionality along two dimensions: the **connection method** determines how input reaches the target device, and the **working mode** determines the role the phone plays in the link.\n\nConnect the phone and PC to the same WiFi, open the app, and tap start service; the PC will discover it and can connect with one click. You can also enter the IP manually.\n\nBluetooth mode offers two transports:\n\nConnect the phone to the PC with a cable and select USB mode in the app. On first use, enable USB debugging on the phone:\n\n1. Open \"Settings → About phone\" and tap \"Build number\" 7 times to enable developer options;\n\n2. Go back to \"Settings → System → Developer options\" and enable \"USB debugging\";\n\n3. Connect the phone to the PC with a cable and allow USB debugging for that PC on the phone.\n\nThe PC side prefers an already-running adb, then adb from PATH / Android SDK, and finally the bundled adb in the program directory under `platform-tools` (the bundled `platform-tools` has been trimmed to contain only adb). PC-side USB discovery aligns with WiFi broadcast; once a USB device is detected, just click \"Connect\".\n\nIn USB mode, two chips select the transport: **AOA** (default) or **ADB**. ADB requires USB debugging and reaches the PC through `adb forward`. **AOA (Android Open Accessory)** needs neither adb nor USB debugging: turn USB debugging off (simplest; with it on the phone enumerates as accessory + ADB and may need an extra WinUSB binding), keep the phone's USB mode on File transfer (MTP), select AOA, start the service, and the desktop app offers an AOA card. The desktop sends the standard AOA handshake and streams the same protobuf frames over the accessory's bulk endpoints; Android launches GKME through the manifest accessory filter even if the app was not in the foreground. The first connect may install a WinUSB driver for the phone on the PC (prompted). After using AOA, unplug and replug the cable to return to MTP/ADB.",
+          "changelog": "**English**\n\n## 4.13.0\n\n4.13.0 is a feature release for 4.12.2: Android, Windows and Linux add full-BLE GKME direct connection with low-latency audio, Android adds an in-app log page, Joy-Con HD rumble and SDL-first input selection, while Windows and Linux gain performance improvements and GKMD 4.13.0 with pure-audio UAC1 USB devices.\n\n## Android\n\n### Added\n\n- **Full-BLE GKME direct connection**: the phone acts as a BLE peripheral and advertises a connectable GKME GATT service, so the PC can discover and connect without pairing or classic Bluetooth discoverability. Notifications are coalesced by MTU / 512 bytes and BLE input polling is capped to avoid protocol-stack backlog. Adds compact IMA-ADPCM BLE audio frames (40 ms downlink: 8 kHz mono speaker + 2 kHz stereo voice coil, about 6.5 KB/s) and a 4 kHz 8-bit microphone uplink (about 4.5 KB/s), plus settings UI, protocol docs and localized strings.\n- **Log page**: a new page in Settings shows the latest 1000 app log entries in real time with one-tap copy and clear. `GkLog` / `AppLog` redirect all application logs into an in-memory buffer while keeping logcat output, unify log messages in English, and log basic phone and app information at startup.\n- **Joy-Con pair HD rumble**: Bluetooth Joy-Con pairs now report `controllerSupportsHdRumble`, encode left/right classic side HD rumble reports, retry the latest vibration state on failure, map normal rumble to HD rumble, and send neutral reports on stop/disconnect.\n\n### Improved\n\n- `AUTO` now always prefers SDL3 over InputManager, falling back to InputManager only when SDL3 cannot enumerate the current controller; availability probing is cached per device set.\n- README and feature comparison updated for USB AOA support; in-app about credits kept in sync with README.\n\n### Fixed\n\n- WiFi local IP addresses are shown one per line, and service information is hidden when not connected via WiFi.\n\n## Windows\n\n- **BLE GKME transport**: WinRT GATT client and byte stream, BLE-only scanning via the GKME service UUID, Bluetooth cards in the network session with reconnect and active-session keepalive, compact frame throttling, BLE compact IMA-ADPCM audio, and 8/16-bit microphone support with BLE low-bitrate uplink.\n- Performance: report loop stays on the thread pool to avoid an extra stack; hot-path allocations reduced for 1000 Hz input; protobuf is serialized at offset 0 before shifting the frame prefix; ARM CI added.\n- Build: GKMD and GKME-Web are now Git submodules; Linux libusb runtimes are stored in the repository; duplicate compilation of GKMD sources by the SDK is avoided.\n- Device card addresses show only the identifier, without the Bluetooth/AOA/USB prefix.\n\n## Linux\n\n- **BlueZ BLE support**: GKME BLE discovery and GATT transport via BlueZ D-Bus, alongside the existing USB AOA and UDP transports.\n- The AppImage bundles libusb from the checked-in `ThirdParty/libusb` runtime for each architecture.\n\n## Web (GKME-Web)\n\n- Version synced to 4.13.0; no functional changes in this release.\n\n## GKMD (virtual gamepad driver)\n\nBundles GKMD 4.13.0: adds pure-audio UAC1 USB devices (no HID function) with configurable channel count, sample rate, bit depth, channel roles, bus speed and UAC1 Feature Units, generated UAC1 descriptors, and an audio engine that supports non-integral-kHz rates such as 44.1 kHz and per-endpoint sampling frequency reads.\n\n*Build artifacts are listed at the end of this page.*\n\n---\n\n**中文**\n\n## 4.13.0\n\n4.13.0 是 4.12.2 的功能版本：Android、Windows 与 Linux 新增全 BLE 的 GKME 直连与低延迟音频，Android 新增应用内日志页、Joy-Con HD 震动与 SDL 优先输入选择，Windows 与 Linux 带来性能优化，并升级到支持纯音频 UAC1 USB 设备的 GKMD 4.13.0。\n\n## Android\n\n### 新增\n\n- **全 BLE 的 GKME 直连**：手机作为 BLE 外设广播可连接的 GKME GATT 服务，电脑无需配对或经典蓝牙可被发现即可发现并连接。通知按 MTU / 512 字节合包并限制 BLE 输入轮询，避免协议栈积压。新增 BLE 紧凑 IMA-ADPCM 音频帧（下行 40 ms：8 kHz 单声道扬声器 + 2 kHz 立体声音圈，约 6.5 KB/s）与 4 kHz 8-bit 麦克风上行（约 4.5 KB/s），并更新设置界面、协议文档与多语言文案。\n- **日志页**：设置中新增日志页，实时显示最近 1000 条应用日志，支持一键复制与清空。`GkLog` / `AppLog` 将全部应用日志重定向到内存缓冲并保留 logcat 输出，日志统一为英文，启动时输出手机与应用基本信息。\n- **Joy-Con 双手柄 HD 震动**：蓝牙 Joy-Con 组合现在报告 `controllerSupportsHdRumble`，编码左右两个经典 side 的 HD 震动报文，发送失败时重试最新震动值，将普通马达映射到固定频段的 HD 震动，并在停止/断开/切换驱动时发送中性报文避免残留震动。\n\n### 优化\n\n- `AUTO` 始终优先选择 SDL3 而非 InputManager，仅在 SDL3 无法枚举当前手柄时回退 InputManager；可用性探测结果按设备集合缓存。\n- README 与功能对比同步 USB AOA 支持；软件内关于页鸣谢与 README 保持同步。\n\n### 修复\n\n- WiFi 本地 IP 每行显示一个，非 WiFi 连接时隐藏服务信息。\n\n## Windows\n\n- **BLE GKME 传输**：新增 WinRT GATT 客户端与字节流、按 GKME 服务 UUID 的仅 BLE 扫描；网络会话接入蓝牙卡片并支持重连与活跃会话保持；下行 CompactFrame 节流与 BLE 紧凑 IMA-ADPCM 音频帧；麦克风支持 8/16-bit 与 BLE 低码率上行。\n- 性能：发送/上报循环留在/回到线程池，避免额外栈占用；降低 1000 Hz 输入热路径分配；帧前缀移位前先在偏移 0 处序列化 protobuf；新增 ARM CI。\n- 构建：GKMD 与 GKME-Web 改为 Git 子模块；Linux 版 libusb 运行时入库；避免 SDK 重复编译 GKMD 子模块源码。\n- 设备卡片地址只显示标识，移除 Bluetooth/AOA/USB 前缀。\n\n## Linux\n\n- **BlueZ BLE 支持**：通过 BlueZ D-Bus 实现 GKME BLE 发现与 GATT 传输，与现有 USB AOA、UDP 传输并存。\n- AppImage 按目标架构打包仓库内 `ThirdParty/libusb` 的 libusb 运行时。\n\n## 网页端 (GKME-Web)\n\n- 版本号同步至 4.13.0，本版本无功能性改动。\n\n## GKMD（虚拟手柄驱动）\n\n内嵌 GKMD 4.13.0：新增纯音频 UAC1 USB 设备（无 HID 功能），支持自定义声道数、采样率、位深、声道角色、总线速度与 UAC1 Feature Unit；生成 UAC1 描述符；音频引擎支持 44.1 kHz 等非整数 kHz 采样率，并按端点配置返回 `SAMPLING_FREQ`。\n\n## 产物\n\n| 文件 | 大小 | SHA-256 |\n| --- | --- | --- |\n| `GKME-4.13.0.apk` | 16,747,815 | `9C337595FB72835BFF755FED3A45FF3B6DA967004F5C791C710E883FFAA63218` |\n| `GKME_Setup_4.13.0.0_x64.exe` | 23,502,085 | `C8D849A89630628DD62181D400F76A490C780AFFB389DD233D3C5552E0CBFECF` |\n| `GKME_Setup_4.13.0.0_arm64.exe` | 20,542,886 | `F116FB5EC53E9AB1C2B1822E5DEE601B9D8E45600AF0AD131D7F8E73D8E82A65` |\n| `GKME-v4.13.0-linux-x64.AppImage` | 25,770,488 | `BAA9ECF7C168CB4BFA2588BF9E8127189EA6F5DA4C583BA62D4931DA99A0BD77` |\n| `GKME-v4.13.0-linux-arm64.AppImage` | 24,721,928 | `D31A6E62BD12BF607CC6E5BF3308FCB8C7859AA32946F09EE5FCD8688965C772` |\n\nAndroid 通用包包含 `armeabi-v7a`、`arm64-v8a`、`x86`、`x86_64`，versionCode 为 `41300`，使用 release 密钥签名，可直接覆盖安装 4.12.2。",
           "icon": "https://raw.githubusercontent.com/4zyz4/GKME/3f82d415e15e0258af7b35179f513115ca734eea/android/src/main/assets/web/assets/apple-touch-icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -131895,18 +131895,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRuACAABXRUJQVlA4INQCAABwGwCdASqwALAAPj0ci0QiIaEXCFQAIAPEtLdwtziN+cP42/kXanXdf0D8nPxu9kD8K96B+M2Se/t/5O/EGMg/sWop/2/2q/ER/Y/cB6Q/sGfyf+ef6nrjeg6Rsh9jd8yJfLfzKLw5b/kKW3UtuBvXwwjoToHNrMsT7ymZTDQT9vEgNHBiEldOxB/ina413GAZINRX172mM8qfP1SdtTZ90pyHlwAUXBiBnvf7rxLTIrKiqrO2WVYC25WoErAO7edJAdFUMvFi3TPUQpfUHCbPBIHIAftFLSLxBRIfY3fMiXy38cAA/v+BtCAJaFhHPWwDXxm+Z7NslWUzI1I43opm4lxA0iOnvRPG3DvdeV/28FnfDRw1+YxFHmCTB6iX54w62GLMsIBhVU894LttLDj2fDlObyIPhsPiChhgkfURyn/+sL+rQneHDY4wUns3Q/HGSKhXfknwv7oFBOWz/Jfn+Hf/4mGiEd6B+eMtX8c9mcoOlitJTwH7ExtB3xcuDoVEMsXYP/f8YoCFe067+A+mAr65piq8mQ6B2An1P4bphqBH424s1Nkp/+qjb//7FYeFI/bmpn33ie1U3l4jiMpQkWkMIwwMUgGjj4Nv37+hqWZb6JZE/5iDVD2q2nBE8Ai4l1ny8CsqNBsKkWA7/+MNljBBmNiwixlx+P/+MLW//yeaLNfntxDWE0cZz/4VivfHoeQyD74cjUy/bDh5k/EjFeLDHcB1uYxW3W38cJQOe6AWHFRGX5KQF1drJhNMYaZD+KDMnBmfYRqH3I///jtiN6Z/5HCmhRyWnzf/9V3wIf6cvvXH+bueR44uB8D+9eVQ0Igi+1VFcBjEdN3B/GkKvOjHWoPsmoW5pYv+dSAB3QAjKxkRcNeT3iDscgb5TmjuDdcJd/PZC3AQWFUj3guRzD0EIBjzKYGzG246tlYa25oLjMBThiURpz8LoeBoPrSAAAAA",
-          "releaseTag": "4.12.2",
-          "version": "4.12.2",
-          "versionName": "4.12.2",
-          "versionCode": "41202",
-          "releaseUrl": "https://github.com/4zyz4/GKME/releases/tag/4.12.2",
-          "publishedAt": "2026-12-19T07:10:28Z",
+          "releaseTag": "4.13.0",
+          "version": "4.13.0",
+          "versionName": "4.13.0",
+          "versionCode": "41300",
+          "releaseUrl": "https://github.com/4zyz4/GKME/releases/tag/4.13.0",
+          "publishedAt": "2026-12-26T09:33:27Z",
           "apk": {
-            "name": "GKME-4.12.2.apk",
-            "id": 904851374,
-            "download": "https://github.com/4zyz4/GKME/releases/download/4.12.2/GKME-4.12.2.apk",
-            "size": 16717355,
-            "sha256": "587e3e3e93672bfbf396e372204b5bd7a30a771c6bf686cce948a72380d854e2",
+            "name": "GKME-4.13.0.apk",
+            "id": 945586272,
+            "download": "https://github.com/4zyz4/GKME/releases/download/4.13.0/GKME-4.13.0.apk",
+            "size": 16747815,
+            "sha256": "9c337595fb72835bff755fed3a45ff3b6da967004f5c791c710e883ffaa63218",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "570a01ce4c1d5e8dfe7c32c9a3e18f1a9e44c7f4a484f145e712269ea82aa9ba"
@@ -131963,7 +131963,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 547
+            "downloadCount": 12
           },
           "variants": []
         }
@@ -623029,6 +623029,96 @@
         "deferred_update_guard": 2,
         "deferred_incomplete_scan": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2567,
+      "totalApps": 916,
+      "sourceTypes": {
+        "open_source": 350,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 742,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 875,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 689,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T11:01:23.590757+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 2,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
