@@ -418204,7 +418204,7 @@
           "name": "Veil",
           "shortDescription": "Fast, open-source VPN client powered by veil-core",
           "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
-          "changelog": "- Full Material 3 Expressive (MD3E) redesign with morphing shapes, spring motion, wavy progress indicators, and expressive buttons\n- Cleaner 4-tab navigation, dedicated first-run onboarding with URL/file/QR import, and compact subscription switcher\n- New Stats tab with 7-day traffic chart, packet loss counters & probe, and quick core logs\n- 7 color themes, 4 switchable app icons, Auto-reconnect, Random local port, and unified Spoofer & HWID settings",
+          "changelog": "### Changed\n\n- Streamlined the Home screen top bar and server controls: moved **Add (`+`)** to the leading slot, replaced the separate subscription switcher and controls row with an inline search pill (plus quick **Favorites** toggle), and grouped **View & filters** and an expressive overflow menu (**Sources**, **Refresh**, **Test ping**, **Select manual**, **Logs**) in the top bar. Added source filtering chips inside **View & filters** and active source chips under search.\n- Redesigned the QR code card and sheet with rounded modules, sculpted finder eyes, a centered Veil shield badge (Level-H error correction), async cached path rendering, protocol label, and side-by-side **Copy** / **Share** actions with link preview.\n- Turned **Live notification** off by default for new installs.\n- Refined bottom sheets (larger top corners, disabled upward overscroll stretch, smoother page transitions, and updated delete confirmation buttons) and updated the source removal button styling.\n\n### Fixed\n\n- Reduced unnecessary recompositions and frame allocations by memoizing `OrbitTheme`, `dynamicColorScheme`, and resting `rememberMorphShape` states, and smoothed `PredictiveNavigation` transitions.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.5.0...v0.5.1",
           "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
           "declaredRequiresShizuku": null,
@@ -418228,10 +418228,10 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/aa07890102890e94a5388a5961a27b902d254d92/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/aa07890102890e94a5388a5961a27b902d254d92/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/aa07890102890e94a5388a5961a27b902d254d92/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/aa07890102890e94a5388a5961a27b902d254d92/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
           ],
           "package": "org.veil.app",
           "repository": "The-Veil-Foundation/veil-android",
@@ -418256,18 +418256,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
-          "releaseTag": "v0.5.0",
-          "version": "0.5.0",
-          "versionName": "0.5.0",
-          "versionCode": "50099",
-          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.5.0",
-          "publishedAt": "2026-12-23T21:10:17Z",
+          "releaseTag": "v0.5.1",
+          "version": "0.5.1",
+          "versionName": "0.5.1",
+          "versionCode": "50199",
+          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.5.1",
+          "publishedAt": "2026-12-26T14:52:20Z",
           "apk": {
-            "name": "veil-0.5.0-fdroid-universal.apk",
-            "id": 930473826,
-            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-fdroid-universal.apk",
-            "size": 13062916,
-            "sha256": "06096d8b13c008718fe94095f3bc3ec188c129591d943d1b780cd675a630e89e",
+            "name": "veil-0.5.1-fdroid-universal.apk",
+            "id": 946992814,
+            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.1/veil-0.5.1-fdroid-universal.apk",
+            "size": 13074128,
+            "sha256": "54b8c8a6d23ab2dade0fbc38d130a4898181aa97e3a8575044e759789415df30",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -418306,17 +418306,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 8
+            "downloadCount": 1
           },
           "variants": [
             {
-              "name": "veil-0.5.0-universal.apk",
-              "id": 930473817,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-universal.apk",
-              "size": 13079528,
-              "sha256": "20fa5978a119636f3615ee07e98204aae11fc6e423ed90b847e6cfc5efdc5019",
-              "versionCode": "50099",
-              "versionName": "0.5.0",
+              "name": "veil-0.5.1-universal.apk",
+              "id": 946992811,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.1/veil-0.5.1-universal.apk",
+              "size": 13091820,
+              "sha256": "ed4a7734cd1138a9efbdbc70ce7e35927ce1ab518a79babb8c8d512706933e29",
+              "versionCode": "50199",
+              "versionName": "0.5.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -418358,16 +418358,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 7
+              "downloadCount": 1
             },
             {
-              "name": "veil-0.5.0-arm64-v8a.apk",
-              "id": 930473824,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-arm64-v8a.apk",
-              "size": 6023228,
-              "sha256": "64fca5f42322a7a3546e56026b5b600e03d906cd68777062d44640bb546b41ad",
-              "versionCode": "50099",
-              "versionName": "0.5.0",
+              "name": "veil-0.5.1-arm64-v8a.apk",
+              "id": 946992817,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.1/veil-0.5.1-arm64-v8a.apk",
+              "size": 6035520,
+              "sha256": "e9c26e9dfe11697fd8572db48fec72d48ec43949cdcba48910f80d2d8b60e150",
+              "versionCode": "50199",
+              "versionName": "0.5.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -418409,16 +418409,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 21
+              "downloadCount": 1
             },
             {
-              "name": "veil-0.5.0-armeabi-v7a.apk",
-              "id": 930473821,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-armeabi-v7a.apk",
-              "size": 5581844,
-              "sha256": "ca0caf8578ba7f38f1abdfc5989efc856a0d9c5238f173da51f1fb6cf4f167f9",
-              "versionCode": "50099",
-              "versionName": "0.5.0",
+              "name": "veil-0.5.1-armeabi-v7a.apk",
+              "id": 946992815,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.1/veil-0.5.1-armeabi-v7a.apk",
+              "size": 5594136,
+              "sha256": "43a807f701ae013df052ee3fb9a4ae88f50989ff8be8bf626ccc39a952f2fa32",
+              "versionCode": "50199",
+              "versionName": "0.5.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -418460,16 +418460,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 5
+              "downloadCount": 1
             },
             {
-              "name": "veil-0.5.0-x86_64.apk",
-              "id": 930473825,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.0/veil-0.5.0-x86_64.apk",
-              "size": 6214538,
-              "sha256": "288f603455af2fc2abdf83a25a848f9805ff7d54220d59c94ae6a087ed7399eb",
-              "versionCode": "50099",
-              "versionName": "0.5.0",
+              "name": "veil-0.5.1-x86_64.apk",
+              "id": 946992818,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.1/veil-0.5.1-x86_64.apk",
+              "size": 6226830,
+              "sha256": "8299049cce4e1930f0f9a98a35f89f539720acc05ab85a14319c6ace7b73442a",
+              "versionCode": "50199",
+              "versionName": "0.5.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -418511,7 +418511,7 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 4
+              "downloadCount": 1
             }
           ]
         }
@@ -498463,7 +498463,7 @@
           "name": "SIM Pilot",
           "shortDescription": "デュアルSIM端末で、データ・通話・メッセージの既定SIMを別々に管理するアプリです。電波と通信品質を比較してデータSIMを自動切り替えできます。",
           "longDescription": "デュアルSIM端末で、データ・通話・メッセージの既定SIMを別々に管理するアプリです。電波と通信品質を比較してデータSIMを自動切り替えできます。\n\n「設定」の「端末起動時に自動起動」は初期設定でONです。すでにOFFにしている場合はその設定を維持します。端末起動後は有効にした監視・Wi-Fi復帰だけを再開し、各機能のスイッチや権限、ロック中の制限は変更しません。自動起動がOFFでも、アプリを開くとこれらの機能を再開できます。\n\nAndroid 12（API 31）以降を搭載した `arm64-v8a` 対応のDSDV端末と、ShizukuまたはShizuku Plusが必要です。端末で切り替え方法を検出できた機能だけを有効にします。\n\n安定版 v1.11.4 のターゲットSDKはAPI 37です。リリースAPKでは、R8でコードを圧縮し、未使用のリソースを削除して、収録ロケールを英語と日本語に絞ることで容量を抑えています。\n\n1. [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) または [GitHub Releases](https://github.com/OneUI-Mods/sim-pilot/releases/latest) から配布APKをインストールします。\n\n2. Shizukuを起動してSIM Pilotへのアクセスを許可します。\n\n3. 電話・位置情報の権限を許可し、必要に応じてバッテリー最適化の対象外にします。\n\n4. 「設定」で品質判定とWi-Fi接続時の動作、データプランを確認します。\n\n品質の測定には通信を使用します。Wi-Fi接続中は自動フェイルオーバーを止め、消灯中は監視・通信測定を停止します。切り替えや比較で通信が一時途切れる場合があります。通話中の切り替えは抑制しますが、すべての通信アプリの継続を保証する機能ではありません。\n\n残容量の集計にはOS側の遅延があります。請求や正確な残容量は通信事業者の案内を確認し、必要なら手動残量を使ってください。自動復帰がONでも、Shizukuが起動するまでは切り替えを待ちます。\n\n診断ログは端末内へ保存します。電話番号・ICCID・IMEIは記録しません。回線名、電波値、セル識別情報、通信量、切り替え履歴を含むため、ログを共有する前に内容を確認してください。疎通確認にはAndroidの接続確認先、速度測定にはCloudflare Speed Testを使用します。\n\n自動切り替えを止める場合はスイッチをOFFにします。必要ならデータ・通話・メッセージの既定SIMを手動で戻します。",
-          "changelog": "## 主な変更点 (v1.11.8 / versionCode 38)\n\n### 不具合修正・安定性・セキュリティ向上\n- 一時的なデータ SIM 切替をトランザクション永続化し、監視停止・中断時にも `try/finally` と次回起動リカバリで確実に元 SIM へ復帰するよう修正（外部手動変更は上書きしない）\n- 元 SIM 復帰コマンド失敗時に既定データ SIM の実確認と `REVERT_FAILED` 判定を導入\n- データ SIM 切替成功直後に時刻・監査記録を確定し、通話・SMS 追従切替の失敗で記録が欠落しないよう分離\n- 自動切替判定の 3 つのバグを修正：残容量優先切替（両 SIM GOOD 時）の発火条件分離、電波強度 (dBm) 低下のみで実測品質正常な通信の切替抑止、疎通測定失敗候補の採用禁止\n- 通話状態に `UNKNOWN` を導入して取得失敗時の誤切替を保留し、一時比較中の通話開始でも即中断・復帰するよう強化\n- Shizuku Binder 切断時の権限要求クラッシュ修正、診断ログ読み込みと 8 MiB ローテーション競合クラッシュ修正\n- 設定状態を SharedPreferences 連動 `StateFlow`＋差分適用に統一し、通知からの監視停止後に Activity の古い設定で意図せず再開される競合を修正\n- `AppState` を `MutableStateFlow<AppSnapshot>` へ移行し、並行更新時の状態通知逆転を解消\n- `TelephonyCallback` 登録失敗キャッシュ・`unregister()` 後再登録防止、Direct Boot ロック解除前の CE 移行回避、位置情報権限独立確認・帰属不明ネットワーク除外、`BootReceiver` / 保護ブロードキャスト受信器の不要な公開縮減\n- 通信量集計セクション不在時の 0L 誤判定修正、残量差 15 ポイント境界の丸め誤差修正、500 MB 整数ステップ管理、5G NSA LTE アンカーバンド接頭辞修正、`ui_manual` 手動切替の 5 分優先保持適用\n\n### ランタイム軽量化\n- 診断ログのファイル追記・修復・GZIP ローテーションを単一直列バックグラウンドワーカーへ全移設\n- 弱電波時の速度測定に独立最低間隔（30 秒）とキャッシュ（15 秒）を設定し、3 秒再確認を小容量遅延測定に限定\n- サービス 1 周期内のデータプラン JSON 反復パースを 1 回化、電波コールバック処理分離、判定ログ重複抑制キーの構造化\n- 無線画面の 5 秒ポーリングをフォアグラウンド限定化、スライダー保存を `onValueChangeFinished` へ集約、診断ログ画面の末尾逆順読み込み（160 件打ち切り）\n\n### APK・DEX 大幅軽量化\n- Material 3 `DatePicker` を Android 標準 `android.app.DatePickerDialog` へ置換し、ライセンス検索欄を標準 `EditText` ベースへ置換（UX を維持しつつ Compose 入力・日付基盤を大幅削減）\n- `material-icons-extended` を廃止し、使用 10 アイコンを VectorDrawable XML 化して `material-icons-core` へ移行\n- Shizuku パッケージ一括 R8 keep を最小境界へ縮小、未使用 `ui-tooling-preview` 依存削除\n- 配布再署名時に V1 署名を無効化（V2/V3 継続署名・16 KiB ページアライメント検証済み）",
+          "changelog": "- Reduce mobile-radio battery and cellular data drain during commuting/high-mobility conditions:\n  - Add a 5-minute cooldown for radio-only (RSRQ/SINR) speed retests when a recent healthy speed measurement (>= threshold) already exists, while keeping 30s retests for weak signal, high latency, or forced checks.\n  - Extend periodic healthy speed probes from 2.5 min to >= 15 min (scaling with polling interval).\n  - Avoid scheduling forced deep probes after healthy screen wakeups and routine unlocks (preserve Direct Boot first-unlock check and degraded wake follow-up).\n  - Coalesce noisy cellular callbacks (signal_level, network_type, capabilities, radio_topology) with a 10s minimum gap while healthy, keeping immediate failover delays on outages/degradation.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -498500,18 +498500,18 @@
             "roleBasis": "reviewed submission: Upstream overview identifies Shizuku as the backend for Galaxy dual-SIM failover."
           },
           "embeddedIcon": "data:image/webp;base64,UklGRrIEAABXRUJQVlA4IKYEAACwHwCdASqwALAAPj0ejUQiIaGSTS0AIAPEsrdwtoh8gJ/je8/zRdv5FE3PWd+q6UXmAfpl06PMB+znq59IB/fP931uPoQeWf7In7iekhqtnjb+72i+b0GCHgOS2xF/meNTuF8hUz5PsxDzhjRSL9p6QbV5opAssOnGRsSo6VX94gJs65fdHNJ3UiJhHTfmIDUUhjbI2SZwuxvcF8bgrG6M9TS5Ih98/Ya5Qh7I2hNWNOrwUgDQZzx8NQ3f/dkrfgngEiWXR2uMpBjrt4wTCTIHO9gBpRqFKvvmDKMeQzPhTsGD7VeVvttSyI/wIHCoZT9TguXk7pKxEUYCxN0HTpeaKRftPR+AAP7/DKH/8bal5sJP/0h4GZoAAHmyv2xyhj/JqVA5e4XEJEuoOU+VqGALRnjRridjVbNInTao/7lQ9qTztqe1RbQUPnlQvxALNCKIfW58pKfGQc/QpvxUGsKEsOiei3TmXvjCZCvwBCKzv/P14m/HJqTBo/5HcYeAS5oQGGotHNAekJc7SFQEWQqAhyUF/zEcAEM4ilQRN6J6iohfqPydCEV4P8GV403Pu6FdqRnbZdVRUPx/vUv8wveJzE+tZ6M6YLwvfF5Xbcof36VHED6lzaoGqii6eq8WDT7dPoP/5nfb1F/RXtLf9nq8UefnIOjK/SYGTRCH+E1c6qYb5GPWqkrTh+7kzs40JHQAfshCpeTGtDliSIO6eTHvzZp+mhLFDYJ+NzTl2cJ9LXRwZhwSEF+Jns+iHz+W5H0jTshV2geG4+r2v8NylWmv+j3tEBZfuHru0/u1yh/48LxbyTsWnIstBcYy6pGM3qlyT0ooU49H4TdrZBtaZLuGfuFugX5u6a9yZ4CzVoOXGgUvsYnhDTpYljfeCaBhrCvGbvWTEaBmuVdWnCr59FiZ8idv26em+3tdqVa+lzyDlAr1ZcCYtca6OXJXdfm0Hka9wJpVF2PuDxsQJgMA9nWymq1LI9WyCnjajtW1r8Q+HYKLUgV58v/MxH79Narih6e7fR/kRprRr8HNvtZb7xQ4jWvCdNDAUz7YsJRHKVroMOcyBzqsiwOzshuiAiFC6FD6krx2zvxp+pkUpCB2E6QZ0Y/NmXWmlQDuyZfOL5fx+WCrOmlvlFsdr3l30wwIMh2TN1NpZB4mABHmS/08gv3/aA4YI0h/kM+ZZyq7Ot0yhn/k1//X4t17vrxsU4+0jIVg3kdmPcEuurt5v8aVY9sMQ5caL8EXwpnchX3Au56bZ6e/WPBRMe6IBoQXXMttXIcsIwVTYrzHcVTqwdwhLE+ivElkl63ql+Xq/wgBj/GB3oAHodDVv6rvlzFEPPGMMd07R+DCzFyRmBd26aaZsg+UU7sy2hRGt4phkE0JT9VSpp5hUYGwrwzx+Yiy1riUZ5DGN7RNbfcDmys6cmZxuJLuMVcE/WLY3e/SIBj7cBcFNqW56BZz3f8c7YvL/B/Kf2fgr7Gx6ucTg5g9NYrM4OrQv7yn9SKDhzvteXY08N7/YF344hfvfP/tE91bjbl8NW3wP6+L1Au1Xm/+u96IbOd6Zv0KZ55LgQKvVry6yQB4aAAAAAAAAA==",
-          "releaseTag": "v1.11.8",
-          "version": "1.11.8",
-          "versionName": "1.11.8",
-          "versionCode": "38",
-          "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.8",
-          "publishedAt": "2026-12-25T10:01:58Z",
+          "releaseTag": "v1.11.9",
+          "version": "1.11.9",
+          "versionName": "1.11.9",
+          "versionCode": "39",
+          "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.9",
+          "publishedAt": "2026-12-26T14:56:28Z",
           "apk": {
-            "name": "SIM-Pilot-1.11.8-release.apk",
-            "id": 939882793,
-            "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.8/SIM-Pilot-1.11.8-release.apk",
+            "name": "SIM-Pilot-1.11.9-release.apk",
+            "id": 947011180,
+            "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.9/SIM-Pilot-1.11.9-release.apk",
             "size": 2451123,
-            "sha256": "1cbe08bd4f713ce4f008150a8fd23114922b6a0d2f309a3dd94411103c16bba8",
+            "sha256": "a219ba8b4a6bfe3c911cf4e2399f226e458c97eafb9cb3d21bf3cd364d6f6962",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "18014a67e709e973c8723ec4a6cd5ed079cb1fd29436f2c0fbd657f46e3c010b"
@@ -498559,7 +498559,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 37,
-            "downloadCount": 4
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -530093,7 +530093,7 @@
           "name": "A11yMCP",
           "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`*",
           "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, **MCP 보안 보호 3종**(위험 액션 가드 `RiskGuard` · 민감 액션 사전 승인 시트 · 앱 화면 캡처 방지)과 **`루틴에서도 위 설정 따르기`** 토글(기본: 루틴 자동 통과), 한국 금융·인증 앱 26종 차단 프리셋, `제어/상태 → 디스플레이`의 **화면 리스 (`잠금` / `허용`)** 토글, 그리고 Full 전용 **Shizuku ON/OFF 글래스 위젯(2×1 · 1×1)** 을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
-          "changelog": "## A11yMCP v2026.12.26-03\n\n### 주요 변경사항\n빈 A11yMCP 토스트 방지 (a11y_toast 공백 차단 및 message/msg 별칭 폴백, 가상 디스플레이 빈 error 문구 방어)\n\n### 커밋 내역 (v2026.12.26-02..v2026.12.26-03)\n- Prevent blank A11yMCP toasts by guarding empty text/error and supporting message/msg aliases (`4c7fed7`)",
+          "changelog": "## A11yMCP v2026.12.26-07\n\n### 주요 변경사항\nversionCode 821 동기화 릴리즈 및 로컬 테스트 버전코드 고정 규칙 문서화\n- 테스트 기기(814) 포함 모든 기기에서 무중단 덮어쓰기 업데이트 가능하도록 versionCode 오프셋 1회 조정 (+220, versionCode=821)\n- ARCHITECTURE_AND_HANDOFF.md에 로컬 테스트 빌드 시 APP_VERSION_CODE 임의 상향 금지 규칙 명시\n\n### 커밋 내역 (v2026.12.26-06..v2026.12.26-07)\n- chore(release): one-time versionCode offset +220 for v2026.12.26-07 and document no-bump rule for local tests (`dcb92ac`)",
           "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
           "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
           "declaredRequiresShizuku": null,
@@ -530131,18 +530131,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2026.12.26-03",
-          "version": "2026.12.26-03",
-          "versionName": "2026.12.26-03",
-          "versionCode": "782",
-          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.26-03",
-          "publishedAt": "2026-12-26T08:34:21Z",
+          "releaseTag": "v2026.12.26-07",
+          "version": "2026.12.26-07",
+          "versionName": "2026.12.26-07",
+          "versionCode": "821",
+          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.26-07",
+          "publishedAt": "2026-12-26T14:40:38Z",
           "apk": {
             "name": "a11ymcp-full.apk",
-            "id": 945349797,
-            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.26-03/a11ymcp-full.apk",
-            "size": 20040339,
-            "sha256": "1c131803985ec45f05ee32fcee5ef82f874a95a69572be97fe4b56e8c7073c10",
+            "id": 946942402,
+            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.26-07/a11ymcp-full.apk",
+            "size": 20089491,
+            "sha256": "392a24633ec0ce95e3be53bf194920096a1f43db7119ed7de078907e93859404",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -530280,7 +530280,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 8
+            "downloadCount": 23
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -623933,6 +623933,95 @@
       "results": {
         "unchanged": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2567,
+      "totalApps": 916,
+      "sourceTypes": {
+        "open_source": 350,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 742,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 875,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 689,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T16:16:32.019140+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3,
+        "deferred_incomplete_scan": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
