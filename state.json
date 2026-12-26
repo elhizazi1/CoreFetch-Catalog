@@ -375579,7 +375579,7 @@
           "name": "SaneLink",
           "shortDescription": "Strips trackers and junk from links, offline and on your device",
           "longDescription": "SaneLink removes tracking parameters, referral tokens and redirect wrappers from links, so the links you share and open are just the links. Everything runs on your phone: SaneLink has no internet permission, no analytics and no ads.\n\n<b>Ways to clean a link</b>\n<ul>\n<li><b>Copy it.</b> With background auto-clean on, a copied link is cleaned before you paste it.</li>\n<li><b>Share it</b> to SaneLink, and the clean link is copied for you.</li>\n<li><b>Select text</b> and tap <i>Clean Link</i> to fix it in place.</li>\n<li><b>Open it</b> with <i>Open clean link</i>, and it opens in your browser without the trackers.</li>\n<li><b>Quick Settings tile</b> cleans whatever is on the clipboard.</li>\n<li><b>Test &amp; Clean</b> on the dashboard shows exactly what gets removed.</li>\n</ul>\n\n<b>Rules</b>\n<ul>\n<li>200+ built-in rules from the ClearURLs project, plus SaneLink's own patches.</li>\n<li>Your own rules without regex: type a website, the parameters to remove and, optionally, a site to open instead (for example reddit.com to a Redlib instance).</li>\n<li>Patch any built-in rule to keep or strip extra parameters, with a live preview.</li>\n<li>Export and import your rules and settings as text or a file.</li>\n</ul>\n\n<b>Background auto-clean</b>\nAndroid 10+ only lets the app on screen read the clipboard. SaneLink uses an accessibility service to notice copies, and optionally Shizuku or a one-time ADB command to catch every copy in every app. The setup page in the app walks you through it and shows the live status.\n\n<b>Private by design</b>\n<ul>\n<li>No internet access, by design.</li>\n<li>No analytics, no telemetry, no ads.</li>\n<li>Recent links stay on your phone and are never included in exports.</li>\n</ul>",
-          "changelog": "## Downloads\n* **SaneLink-1.7.0.apk**: the full app. Catches copied links with the accessibility service, and with Shizuku or device logs as extras.\n* **SaneLink-Lite-1.7.0.apk**: no accessibility service, for phones where Play Protect or banking apps object to one. Catches copied links with Shizuku, or with device logs when Shizuku is off.\n\nBoth are the same app, so either one installs over the other and keeps your rules.\n\n## What's Changed\n* chore: bump version to 1.7.0 by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/635a0c7\n* fix: start lite's log watcher again once Shizuku has given it log access by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/27e06f2\n* fix: show the command for log access when this phone refuses it to Shizuku by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/f91c00d\n* fix: say a phone that blocks SaneLink catches no copies instead of claiming copy buttons work by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/80d7f86\n* fix: say so when the phone has no file picker instead of crashing by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/1a1e22e\n* fix: ask before saving as Simple drops a pattern or rewrite you wrote by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/d5bdebd\n* feat: offer to turn on every built-in rule when the master switch brings back only a few by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/7e9a288\n* fix: show the path of a recent link that was shared with a space before it by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/6a5b771\n* fix: show the whole message when a pasted backup is refused by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/e9e8d08\n* fix: keep link times current on Recent links and the rule pages too by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/82379bf\n* fix: keep fast typing and refuse huge pastes in the rule pages' link testers too by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/97aaae6\n* fix: show a broken replacement under Replace with instead of Find by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/6ccc6da\n* fix: announce the copy, share, paste and Done buttons as buttons in TalkBack by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/e226f5d\n* refactor: drop unused parameters and duplicate lookups in the rule editors by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/ff3a958\n* refactor: share the rule editor's detail rows, code style and test messages by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/dd8d530\n* refactor: share the scrolling sheet body between the two rule pages by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/0229169\n* fix: ask before Patch built-in drops a link pattern or rewrite you typed by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/841d7b6\n* fix: let an automatic rule name follow the site it was made from by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/7d0274c\n* fix: keep opening links on the other site when a rule switches to Regex by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/85d3005\n* fix: say a site is already built in only when the link pattern names it by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/6f99eff\n* fix: save a tracker still typed in a built-in rule's add field by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/faa1013\n* fix: keep the site suggestions and error words in place while they collapse by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/1bc8f6a\n* refactor: drop two branches of the setup steps that never run by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/44192a2\n* refactor: share the moment a copy button says Copied by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/d3e4efd\n* refactor: give dialog choices their usual badge colors by default by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/789bdb7\n* refactor: share the settings capsule's repeated parts, title size and version name by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/20eae3a\n* refactor: draw the dashboard hero with the setup page's colors, shape and headline by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/4e87ae6\n* fix: take a first no to notifications as an answer instead of opening Settings by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/35c80d0\n* fix: stop the guide's z animation from drawing every frame on the other pages by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/e44650f\n* fix: keep the backup dialogs and pasted text through a theme change or rotation by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/faf357c\n* fix: say how many recent links Replace all would delete by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/fedd467\n* fix: say when a backup is too big for the clipboard instead of calling it copied by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/2aae077\n* fix: say so when the phone stops sharing device logs instead of claiming every copy is cleaned by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/79d22ca\n* refactor: work out how copies are caught in one tested place by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/466b5ed\n* refactor: share one safe way to open system screens and web pages by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/a38235a\n* fix: keep Get Shizuku from crashing on a phone with no store and no browser by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/186156f\n* fix: keep every letter typed quickly into the rules search and link tester by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/3785562\n* refactor:",
+          "changelog": "## Downloads\n* **SaneLink-1.8.0.apk**: the full app. Catches copied links with the accessibility service, and with Shizuku or device logs as extras.\n* **SaneLink-Lite-1.8.0.apk**: no accessibility service, for phones where Play Protect or banking apps object to one. Catches copied links with Shizuku, or with device logs when Shizuku is off.\n\nBoth are the same app, so either one installs over the other and keeps your rules.\n\n## What's Changed\n* chore: bump version to 1.8.0 by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/e36e15e\n* fix: strip rotating 2-character X/Twitter tracking params by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/59b87cd\n* fix: open Set up on Ask again after declining device logs when Shizuku is installed by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/278f595\n* feat: clean copied links through device logs without accessibility in the full app too by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/50ee12c\n* fix: add 'Ob' rule to x provider in patches.json by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/6541386\n\n**Full Changelog**: https://github.com/GamerJagdish/sanelink/compare/v1.7.0...v1.8.0",
           "icon": "https://raw.githubusercontent.com/GamerJagdish/sanelink/97feaf61e2372c46c8e9c51c5e69df4f86481483/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/GamerJagdish/sanelink/97feaf61e2372c46c8e9c51c5e69df4f86481483/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -375593,12 +375593,12 @@
             "changelog": "GitHub Release"
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/e36e15e86549140cf37cc7ff28a36cf47a3adeb1/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/e36e15e86549140cf37cc7ff28a36cf47a3adeb1/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/e36e15e86549140cf37cc7ff28a36cf47a3adeb1/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/e36e15e86549140cf37cc7ff28a36cf47a3adeb1/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/e36e15e86549140cf37cc7ff28a36cf47a3adeb1/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/e36e15e86549140cf37cc7ff28a36cf47a3adeb1/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
           ],
           "package": "com.gamerjagdish.sanelink",
           "repository": "GamerJagdish/sanelink",
@@ -375622,28 +375622,43 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjoGAABXRUJQVlA4IC4GAABwIwCdASqAAIAAPj0cjUQiIaGTCgVMIAPEtIALaZ8Kfyvsl/p35Idcr4r9nN001IOpP63+VH5je/n9j+QDmAvxH+M/1r8dvzC4woAH4j/I/75+p/+u/pfOT8tf43e6B/juNvoCfyT+0f7v7jPi4/wP8B57vzH+0/7z81/oE/j38//0n9u/xf/e/yv//+m71+/t17KP6+ljGqVtiGvjVKWQ/AqqjP9BCsqt2gEy5tzJVlMMSpiDp0ektioB7YTct/jnzdFz0ABmlM4yj+GZOFiunWXU5k/awqCONvHLtACDqs8BC3GVV7yum3pWGvsuwaWGOmsjPsSXwaar3T3cE+9imlv/nFzVPyIi0e2d4+eLC4SzauhdOVDZMKgu4hr41StsQ0wAAP7+FKAA+bnz/SjOfDpkok+pEHO1G1om/vJdjcT8uWjnYHIYNtYgBD689IBYWnv388qdZqv1awYlQR/E0MLDzn3TWftWoguHei2zEIGqn/StLSLeUMjlv+13zuedNqhMTOJx4o3Flpqpsod/Cz5YNR4NvhA8fjirz/UCxoXu9LAvw7PwVcGq1rQC2jGy5f/85QBPTxV7e2f5pMl9VWEIJXmcXzivn/uh5Fha0U2kT1oaHxafL/VPycpvmrz0/62pDYhTUmnsX1g79qcAvf1PP7RTf3dNjoDA6RtsA93VZrQ1PHb36uXR4wLmtIauww3y+Z/PCedTHQTYTd9L52UJ3rrWHUgXiG2wgZY9V63YiTSB+V1QYgmqWnlf1e5+X1mnnDlmc+VaBfguROeTkryRbuSCZh/2wtlmleWCGV+u5aM6rXIz1M9A331x/DT4JCfRhT6LkN+MG4SkmPzPz40VzHunqM9vzqVJD7ZFbdOa8gzlI9oix7a0KJfQGnz8mgO4xb47waXpP+qPJ95tq4wW/uZG1f7RI4ng3OaVhS1gnEZK0Bn+XGAoRevuVzLatfJXxP+91fKaHzF2ojaGk8dltXEejEcZaUHpyDJV2AXDmUgFM4U8fDLl82bRh6AtzMOHCjD7+MJVuYM8VRVT+TaBwBbcTJWj5o+q9jAbBjE4Kfpm1RC1eFWf0LJ2S4xyKAnUaELdpGPmJzLOSVw4v4lrdywaOXsb/5QnJLip1OR8sBgVovUa3YozOg8ghFO9TBdQChsibYQSGIxSR78Mr+KevudL5SxYzzCJeQkpySPCpeOk5nqf/kQwst6Uixpky1yXEc0vGg5ctiy9APCmFeNsOcC9CpuAbhZW4BZSfC+8rORHzW62HGj58hq//5d0Pc4Wmu0jA/jOl9Hh16TUu/pcDgt25oO9fT7iSL1z7Wv6pMRUjDMyGfPrpuYiovjMOHfeWfQoIKn69nEHkmrMHCYm8lbP826NCHlaAPvQjhVHqJHFiubVgvClJb8CPGW45JPcFtPjwbIIuao3/3RKs+Atk4WnZcEjuf78cdi/ry8sAfWRWeEauvhOqK3ekTPSZcZFUDbp7btJyF3/9RPXK/P889xPtPeANPE8Deb9ULA7KrVWf1n1gqY/hpqb4aniTkH31BbCMgHhs4aSO/Wn4BcbTJulW/QRMBAj9nwe3V6fJECvdDutJuOmr367gPN0hMWhRka1QHOhCw6djxd0EkxDybjbEHrw2xyUFnfgOiLE8l8vjJl9c0K6gkmepcynBPXGVaOAqt2qlFuQc0dn7lX6pSmAmbMRxMCSX1Y5HwlFgq3IFttz5KNUdk7nAjpES/3eVKZP9gTmp7tHzJgGf+bCcLAy7JdJuB3NKIguKrRdLjtaOyzs1t2ELvoAA7DAftwXmL45yyUf/V+pUu2fRxm+5TqdhUGS1V0/55UpPBSr/gyix15bph+Xk7aqUozghvgr7U/7odt/2e6JS3WyD6596BXs0MzvafiK6Tfgv1RIPxV4UNtR77P87KNTcTv8LbO45NFmSK02zqHqJUpvSlBPZM+FpleIIGUc+Wg3eo4ryyDhxXRaXN8oth5fGTJEdi0yO3wx5p+Ab5gMOvcPUpbbwl0hEGB4XWd3PWzcvg2w7hJVvAzOWympYceiJdLl8PVtEtELrhdNiF48vztb11EzhdC9psqiAC9CMZiwayWJvcV5rOgXQAAAAAAA",
-          "releaseTag": "v1.7.0",
-          "version": "1.7.0",
-          "versionName": "1.7.0",
-          "versionCode": "17",
-          "releaseUrl": "https://github.com/GamerJagdish/sanelink/releases/tag/v1.7.0",
-          "publishedAt": "2026-12-26T15:51:43Z",
+          "releaseTag": "v1.8.0",
+          "version": "1.8.0",
+          "versionName": "1.8.0",
+          "versionCode": "18",
+          "releaseUrl": "https://github.com/GamerJagdish/sanelink/releases/tag/v1.8.0",
+          "publishedAt": "2026-12-26T18:41:55Z",
           "apk": {
-            "name": "SaneLink-1.7.0.apk",
-            "id": 947263129,
-            "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.7.0/SaneLink-1.7.0.apk",
-            "size": 4120563,
-            "sha256": "09b063125774e0c59abb6fb11182e9b5b60da0a5d949c209f1fd964c94a59b41",
+            "name": "SaneLink-1.8.0.apk",
+            "id": 948028312,
+            "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.8.0/SaneLink-1.8.0.apk",
+            "size": 4121519,
+            "sha256": "694342a8becac81229d009727fbe8ef79770a9c22c7aa0b4951e803b61e3bb88",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "12b6bb77589bae42753ef91296c96fa5b4d52bcf7ed7fe66b3ba0deb3e3f7459"
             ],
             "manifestPermissions": [
               {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
                 "name": "android.permission.READ_LOGS"
               },
               {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
                 "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
               },
               {
                 "name": "android.permission.VIBRATE"
@@ -375657,17 +375672,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 2
+            "downloadCount": 1
           },
           "variants": [
             {
-              "name": "SaneLink-Lite-1.7.0.apk",
-              "id": 947263130,
-              "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.7.0/SaneLink-Lite-1.7.0.apk",
-              "size": 4119231,
-              "sha256": "6f520fd450db034881cd96fa9132658c0f4a31f8a31946aa4a87e6eeaa200293",
-              "versionCode": "17",
-              "versionName": "1.7.0-lite",
+              "name": "SaneLink-Lite-1.8.0.apk",
+              "id": 948028311,
+              "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.8.0/SaneLink-Lite-1.8.0.apk",
+              "size": 4119283,
+              "sha256": "89fb7770411f09524c85524b15243d8047e9a912685f9fe410b1fb53a36ad614",
+              "versionCode": "18",
+              "versionName": "1.8.0-lite",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "12b6bb77589bae42753ef91296c96fa5b4d52bcf7ed7fe66b3ba0deb3e3f7459"
@@ -375706,7 +375721,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 35,
-              "downloadCount": 3
+              "downloadCount": 1
             }
           ],
           "publisherMetadataMatched": false,
@@ -530099,7 +530114,7 @@
           "name": "A11yMCP",
           "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`*",
           "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, **MCP 보안 보호 3종**(위험 액션 가드 `RiskGuard` · 민감 액션 사전 승인 시트 · 앱 화면 캡처 방지)과 **`루틴에서도 위 설정 따르기`** 토글(기본: 루틴 자동 통과), 한국 금융·인증 앱 26종 차단 프리셋, `제어/상태 → 디스플레이`의 **화면 리스 (`잠금` / `허용`)** 토글, 그리고 Full 전용 **Shizuku ON/OFF 글래스 위젯(2×1 · 1×1)** 을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
-          "changelog": "## A11yMCP v2026.12.26-07\n\n### 주요 변경사항\nversionCode 821 동기화 릴리즈 및 로컬 테스트 버전코드 고정 규칙 문서화\n- 테스트 기기(814) 포함 모든 기기에서 무중단 덮어쓰기 업데이트 가능하도록 versionCode 오프셋 1회 조정 (+220, versionCode=821)\n- ARCHITECTURE_AND_HANDOFF.md에 로컬 테스트 빌드 시 APP_VERSION_CODE 임의 상향 금지 규칙 명시\n\n### 커밋 내역 (v2026.12.26-06..v2026.12.26-07)\n- chore(release): one-time versionCode offset +220 for v2026.12.26-07 and document no-bump rule for local tests (`dcb92ac`)",
+          "changelog": "## A11yMCP v2026.12.27-04\n\n### 주요 변경사항\nA11yMCP v2026.12.27-04\n- 루틴 스토어 상세 화면에 연관 예약작업(스케줄)·트리거(조건/설명) 실제 내용 미리보기 카드 추가\n- 루틴 스토어 목록 카드에 '⏰ 예약 N · ⚡ 트리거 N' 배지 표시 개선\n\n### 커밋 내역 (v2026.12.27-03..v2026.12.27-04)\n- chore(release): bump VERSION to 2026.12.27-04 (`d807ebc`)\n- feat(store): show linked scheduled tasks and triggers details in Routine Store detail dialog (`e20fbf8`)",
           "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
           "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
           "declaredRequiresShizuku": null,
@@ -530137,18 +530152,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2026.12.26-07",
-          "version": "2026.12.26-07",
-          "versionName": "2026.12.26-07",
-          "versionCode": "821",
-          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.26-07",
-          "publishedAt": "2026-12-26T14:40:38Z",
+          "releaseTag": "v2026.12.27-04",
+          "version": "2026.12.27-04",
+          "versionName": "2026.12.27-04",
+          "versionCode": "833",
+          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.27-04",
+          "publishedAt": "2026-12-26T18:38:49Z",
           "apk": {
             "name": "a11ymcp-full.apk",
-            "id": 946942402,
-            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.26-07/a11ymcp-full.apk",
-            "size": 20089491,
-            "sha256": "392a24633ec0ce95e3be53bf194920096a1f43db7119ed7de078907e93859404",
+            "id": 948015175,
+            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.27-04/a11ymcp-full.apk",
+            "size": 20093587,
+            "sha256": "209254b39addaab73824f8df900fa722343aa2d3cb7d27cccb391f5480342902",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -530286,7 +530301,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 23
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -625746,6 +625761,95 @@
       "results": {
         "updated": 2,
         "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2569,
+      "totalApps": 918,
+      "sourceTypes": {
+        "open_source": 352,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 744,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 877,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 691,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T20:16:29.884136+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_incomplete_scan": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
