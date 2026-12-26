@@ -296148,7 +296148,7 @@
           "name": "Time-My-Galaxy",
           "shortDescription": "CVE-2026-98260 timerfd exploit with DirtyFrag support for Samsung devices.",
           "longDescription": "CVE-2026-98260 timerfd exploit with DirtyFrag support for Samsung devices.\n\nPayloads are keyed by the Samsung PDA string from\n\n`ro.build.version.incremental`.\n\nThe exploit runs as the Android shell user (uid 2000) and loads the selected\n\nprovider, KernelSU 3.2.5 (`me.weishu.kernelsu`) or KernelSU-Next 3.4.2\n\n(`com.rifsxd.ksunext`). It never runs inside the app sandbox. The shell comes\n\nfrom the app's own adb port when that is set up, and from Shizuku otherwise, so\n\nonly the first run on a device needs Shizuku.\n\nPayloads are not bundled in the APK and are not needed to build it. On first\n\nuse the app downloads the signed bundle for the running build and keeps it for\n\noffline use. The app needs Android 12 or newer. The green Material 3 interface\n\nhas three pages: Exploit, Tools, and History.",
-          "changelog": "## Fixes revision 4 of TMG v1.7\r\n\r\n## What's Changed (_From MocLG_)\r\n- fixed issues in DirtyFrag implementation that caused it not to work (v1.7.4 verified working)\r\n\r\n**Full Changelog**: https://github.com/MocLG/Time-My-Galaxy/compare/v1.7.3...v1.7.4",
+          "changelog": "## Fixes revision 5 of TMG v1.7\r\n\r\n## What's Changed (_From MocLG_)\r\n- fixed DirtyFrag LogBuffer sometimes returning empty string and try to set it to some value so DirtyFrag doesn't report not vulnerable on vulnerable devices\r\n- download (odin) mode authorization verified on device (SM-S731B CZIF firmware)\r\n\r\n## New Contributors\r\n* @raywdude made their first contribution in https://github.com/MocLG/Time-My-Galaxy/pull/59\r\n* @FUFSoB made their first contribution in https://github.com/MocLG/Time-My-Galaxy/pull/70\r\n\r\n**Full Changelog**: https://github.com/MocLG/Time-My-Galaxy/compare/v1.7.4...v1.7.5",
           "icon": "https://raw.githubusercontent.com/MocLG/Time-My-Galaxy/025b0eafdc098920490f18be5c9091ff8a61032d/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -296183,18 +296183,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.7.4",
-          "version": "1.7.4",
-          "versionName": "1.7.4",
-          "versionCode": "13",
-          "releaseUrl": "https://github.com/MocLG/Time-My-Galaxy/releases/tag/v1.7.4",
-          "publishedAt": "2026-12-12T16:50:22Z",
+          "releaseTag": "v1.7.5",
+          "version": "1.7.5",
+          "versionName": "1.7.5",
+          "versionCode": "14",
+          "releaseUrl": "https://github.com/MocLG/Time-My-Galaxy/releases/tag/v1.7.5",
+          "publishedAt": "2026-12-26T14:32:57Z",
           "apk": {
-            "name": "Time-My-Galaxy-1.7.4.apk",
-            "id": 870935203,
-            "download": "https://github.com/MocLG/Time-My-Galaxy/releases/download/v1.7.4/Time-My-Galaxy-1.7.4.apk",
-            "size": 10147246,
-            "sha256": "94f14492b24405d4eb6a227c9e268ba165a1cdcf34c3f6c0d06531b68e5b7c8c",
+            "name": "Time-My-Galaxy-1.7.5.apk",
+            "id": 946907044,
+            "download": "https://github.com/MocLG/Time-My-Galaxy/releases/download/v1.7.5/Time-My-Galaxy-1.7.5.apk",
+            "size": 10148514,
+            "sha256": "afede156d4bc34d0ac1c033a6c667555344ca069cff9c1a8276c3a7eeb048452",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "dcbcaac332d0730c37396c7713fd44d3bae400726f55d38b4f78260edeb980ec"
@@ -296233,7 +296233,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 35,
-            "downloadCount": 1459
+            "downloadCount": 29
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -623844,6 +623844,95 @@
       "results": {
         "updated": 3,
         "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2567,
+      "totalApps": 916,
+      "sourceTypes": {
+        "open_source": 350,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 742,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 875,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 689,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T16:01:35.567470+00:00",
+      "checked": 2,
+      "apiRequests": 3,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
