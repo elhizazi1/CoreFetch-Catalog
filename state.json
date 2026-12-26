@@ -299214,7 +299214,7 @@
           "name": "Magic_V2Ray",
           "shortDescription": "A system-level transparent proxy routing engine using Xray-core",
           "longDescription": "",
-          "changelog": "# Magic V2Ray v8.0.1 Release Notes\n\nPatches for Magic V2Ray v8.0:\n\n- **Better block IPv6 when VpnService disables IPv6**, don't add route for IPv6 addresses.\n- **New `drop` outbound and routing target.** A `freedom` outbound whose firewall blocks everything silently (`delay: 0`, no reply, no log), available in the routing rule editor next to proxy / direct / block.\n\n# Magic V2Ray v8.0 Release Notes\n\nBuilt on Xray-core v26.12.22\n\n## New\n\n- **TPROXY root engine (experimental).** Root mode can now use the kernel's `xt_TPROXY` instead of a TUN device or eBPF. Xray receives the traffic on a `dokodemo-door` inbound, so every routing and DNS rule works unchanged. Select it with **Root engine = TPROXY**; `tun` remains the default.\n  - Hotspot clients are intercepted only on detected AP / USB / Bluetooth-PAN interfaces, and the rules follow handovers between networks.\n  - ICMP echo is answered on the device, also for hotspot clients, on whatever interface the hotspot is running on (including `wlan0`).\n  - Bypassed subnets of the upstream interface (all of its addresses, IPv4 and IPv6) go out directly.\n- **SNI spoofing.** Send a fake SNI before the real TLS handshake, with settings for the spoof domain, method, packet count and TTL.\n  - Methods: `low-ttl` and the new **`decoy222`** (by pattNG). The TTL can be left empty and is measured automatically.\n  - **Auto Spoof SNI:** a TLS node that connects to a domain other than its SNI sends that domain as the decoy SNI.\n  - An empty spoof domain is pre-filled with the server's hostname (never an IP address).\n  - Fragmentation moved from the deprecated sockopt to a TCP final mask, with a configurable maximum split count. Fragment stays on together with spoofing, except with `decoy222`.\n- **DNS-over-TLS** support.\n- **Built-in DNS presets:** Auto (from the device time zone), Global, China, Russia and Iran. A preset replaces the foreign / direct DNS settings only when the config is generated, so your own values are kept. **Country-aware routing presets** are available the same way, also from the routing reset dialog.\n- **TCP Fast Open** option for proxy outbounds.\n- **Failover strategy for policy groups:** members are tried in the order you set.\n- **Drag to reorder nodes** (long-press a node). The order is kept when subscriptions reload.\n- **Hourly subscription updates in non-root mode.**\n- **FakeDNS maps survive Xray restarts.** The fake IP to domain mappings are kept across restarts of Xray, so a fake IP that an app still has cached keeps resolving to the same domain. The mappings are cleared when the service itself restarts.\n\n## Improvements\n\n- **No internet means no route for Xray.** When no physical network exists, Xray's sockets fail at once instead of leaking into a VPN or a stale routing table.\n- **Subscriptions with the same hostname are kept separate**, and routing targets are identified by subscription and node IDs instead of by name.\n- **`process` rules no longer depend on `routeOnly`.**\n- **Blackhole outbounds replaced** by `freedom` outbounds with a firewall block, since `blackhole` is deprecated in Xray.\n- **DNS:** results are preserved when a lookup times out, and the probe config pins the DNS results of outbound domains.\n- Sniffing used by FakeDNS stays enabled even when sniffing is turned off.\n- Restoring a backup is now synchronous.\n- The WebUI behaves like an installed app.\n\n---\n\n[Click here for older release notes](https://github.com/vincentng295/Magic_V2Ray/releases)",
+          "changelog": "# Magic V2Ray v8.1 Release Notes\n\n## New\n\n- **Linux server version (amd64 / arm64).** Run Magic V2Ray as a systemd service and manage it from a browser.\n  - `install.sh` installs, updates and uninstalls it; the `mv2` command shows the status and panel addresses and sets a custom user name and password (`mv2 help` lists everything).\n  - Password-protected panel, with optional HTTPS (`--tls`) or local-only access (`--local`). The default is plain HTTP on all interfaces, so use one of these options or a VPN on untrusted networks.\n  - Connections to the server stay outside the tunnel.\n- **Remember me** on the remote WebUI login page. It saves the user name and password in that browser, so use it only on your own device.\n\n## Windows & Linux\n\n- System DNS servers are discovered automatically.\n- **Upstream network interface** can be selected. On Linux, tethering through the proxy can also be turned off.\n- With IPv6 disabled, IPv6 traffic is now dropped by the TUN.\n- Android-only settings are hidden.\n- The app version is shown correctly.\n\n## Improvements\n\n- Direct routing connects to the original IP when the domain was only sniffed from it.\n- Direct and Proxy DNS servers are now used for app queries and routing lookups only; outbound server names are left to the outbound DNS servers.\n- Node and category menus open in a centered, scrollable overlay.\n- Section headers stay visible while scrolling, with Save / Apply buttons moved into them. Exclude Apps controls moved there too.\n\n## Fixes\n\n- With the remote WebUI enabled, hotspot clients' traffic to the same port on other servers no longer bypasses the proxy.\n- TPROXY engine: the remote WebUI bypass no longer catches Xray's replies to apps when a server uses the same port.\n\n---\n\n[Click here for older release notes](https://github.com/vincentng295/Magic_V2Ray/releases)",
           "icon": "https://raw.githubusercontent.com/vincentng295/Magic_V2Ray/ccd5717381c9c65d11809b63e640337d87d6930d/app/src/main/assets/webroot/favicon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -299251,18 +299251,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v8.0.1",
-          "version": "8.0.1",
-          "versionName": "v8.0.1",
-          "versionCode": "255",
-          "releaseUrl": "https://github.com/vincentng295/Magic_V2Ray/releases/tag/v8.0.1",
-          "publishedAt": "2026-12-24T03:50:30Z",
+          "releaseTag": "v8.1",
+          "version": "8.1",
+          "versionName": "v8.1",
+          "versionCode": "257",
+          "releaseUrl": "https://github.com/vincentng295/Magic_V2Ray/releases/tag/v8.1",
+          "publishedAt": "2026-12-26T09:50:13Z",
           "apk": {
-            "name": "magic_v2ray-v8.0.1-universal.apk",
-            "id": 932172909,
-            "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.0.1/magic_v2ray-v8.0.1-universal.apk",
-            "size": 71962355,
-            "sha256": "57e44551ba2aa3e6c19c177cd1dfaf62d4bffd816d3670d28b76efa9072a9401",
+            "name": "magic_v2ray-v8.1-universal.apk",
+            "id": 945661046,
+            "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-universal.apk",
+            "size": 71966931,
+            "sha256": "15509e3a429a93c19587b68254ae02c07bd9a455c25434be9171053c7f6876be",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299313,17 +299313,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 3
+            "downloadCount": 7
           },
           "variants": [
             {
-              "name": "magic_v2ray-v8.0.1-arm64-v8a.apk",
-              "id": 932172911,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.0.1/magic_v2ray-v8.0.1-arm64-v8a.apk",
-              "size": 23719345,
-              "sha256": "5706400a6888fb3e0e0ea2317d1e1810bcb66cfeb82d29e3ef5ea6079421da76",
-              "versionCode": "255",
-              "versionName": "v8.0.1",
+              "name": "magic_v2ray-v8.1-arm64-v8a.apk",
+              "id": 945661039,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-arm64-v8a.apk",
+              "size": 23722313,
+              "sha256": "7bddafec667a1b17406d29140af2dd8b9641efb017faf5790d716e1722b3e3cf",
+              "versionCode": "257",
+              "versionName": "v8.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299374,16 +299374,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 16
+              "downloadCount": 29
             },
             {
-              "name": "magic_v2ray-v8.0.1-armeabi-v7a.apk",
-              "id": 932172907,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.0.1/magic_v2ray-v8.0.1-armeabi-v7a.apk",
-              "size": 23986995,
-              "sha256": "7c93c7ed7fd8810997bd0ae7356eb6b92bde30186d7419f8a3d736ce0952d87f",
-              "versionCode": "255",
-              "versionName": "v8.0.1",
+              "name": "magic_v2ray-v8.1-armeabi-v7a.apk",
+              "id": 945661044,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-armeabi-v7a.apk",
+              "size": 23989907,
+              "sha256": "13734668bcb6ee249d541916aabe2be93baac9803bc5d670d166a54acbb4f970",
+              "versionCode": "257",
+              "versionName": "v8.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299434,16 +299434,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 3
+              "downloadCount": 2
             },
             {
-              "name": "magic_v2ray-v8.0.1-x86.apk",
-              "id": 932172906,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.0.1/magic_v2ray-v8.0.1-x86.apk",
-              "size": 25507151,
-              "sha256": "e81824d0f3f11da201e030666618482393f08c3349e4fe334d3510849bc095c7",
-              "versionCode": "255",
-              "versionName": "v8.0.1",
+              "name": "magic_v2ray-v8.1-x86.apk",
+              "id": 945661042,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-x86.apk",
+              "size": 25510175,
+              "sha256": "2f34e271436aca8c316d9c4f2a6fb727228215bd669b346812aa02d16f8989b6",
+              "versionCode": "257",
+              "versionName": "v8.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299494,16 +299494,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 3
+              "downloadCount": 1
             },
             {
-              "name": "magic_v2ray-v8.0.1-x86_64.apk",
-              "id": 932172908,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.0.1/magic_v2ray-v8.0.1-x86_64.apk",
-              "size": 24871658,
-              "sha256": "7dc783f32e6e4a37c22747cca792c049ee80219971f0076a5758702b3ce117d5",
-              "versionCode": "255",
-              "versionName": "v8.0.1",
+              "name": "magic_v2ray-v8.1-x86_64.apk",
+              "id": 945661036,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-x86_64.apk",
+              "size": 24875422,
+              "sha256": "b0c13378e25886f6ef2f479e027c26f1fa63c867fa1f278a21f25b80f68d88d3",
+              "versionCode": "257",
+              "versionName": "v8.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299554,7 +299554,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 3
+              "downloadCount": 1
             }
           ],
           "publisherMetadataMatched": false
@@ -623118,6 +623118,95 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 2,
+        "unchanged": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2567,
+      "totalApps": 916,
+      "sourceTypes": {
+        "open_source": 350,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 742,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 875,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 689,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T11:31:31.882797+00:00",
+      "checked": 2,
+      "apiRequests": 3,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
         "unchanged": 1
       },
       "status": "Targeted releases verified",
