@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T12:46:28.305849+00:00",
+  "generatedAt": "2026-12-26T14:31:19.964229+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -9068,25 +9068,25 @@
     {
       "name": "BoxScreen",
       "shortDescription": "BoxScreen 把手机变成一台「安卓盒子」：外接显示器上独立运行安卓应用，以**鼠标为核心输入**进行大屏展示与操作——看视频、玩游戏、轻办公。手机屏幕保留控制界面，外接屏显示所选应用。当前版本支持下方列出的 OnePlus 16 和 OnePlus 8 两种设备与系统配置。",
-      "longDescription": "BoxScreen 把手机变成一台「安卓盒子」：外接显示器上独立运行安卓应用，以**鼠标为核心输入**进行大屏展示与操作——看视频、玩游戏、轻办公。手机屏幕保留控制界面，外接屏显示所选应用。当前版本支持下方列出的 OnePlus 16 和 OnePlus 8 两种设备与系统配置。\n\n快捷开关新增 BoxScreen 应用入口，点击即可在外接屏打开 BoxScreen。主屏设置也可管理开关与列数。详见[本次发布说明](docs/releases/RELEASE_NOTES_v1.0.27.md)。\n\n仓库文档按使用手册、发布说明、测试和设计方案组织，见[文档索引](docs/README.md)。\n\n高频使用场景：大屏看视频/刷剧、便携屏+手柄或鼠标玩游戏、轻办公、息屏省电挂机。\n\n2. 安装并打开 BoxScreen。连接 Shizuku 时按提示授权。\n\n3. 在“可启动的应用”中点选应用。BoxScreen 会按需创建或复用虚拟屏，并把应用启动到外接屏。\n\n4. 若连接了鼠标，点击应用启动后会自动启用鼠标转发；手机随后进入黑屏。触摸手机即可恢复显示和原来的亮度。\n\n5. 需要同时看两个应用时，在外接屏快捷面板点“分屏”，再从选择器里挑第二个应用。\n\n更完整的界面说明、操作方法和故障处理见[使用手册](docs/guides/USER_GUIDE_zh-CN.md)。\n\n从 [GitHub Releases](https://github.com/armyja/boxscreen/releases/latest) 下载最新 APK。首次安装时，按 Android 提示允许该来源安装应用。v1.0.27 使用项目正式发布签名，可覆盖升级并保留本地设置；若设备上装的是签名不同的 Debug 版，则需先卸载旧版（会清除 BoxScreen 的本地收藏和 DPI 设置）。\n\nAPK 输出路径：`app/build/outputs/apk/debug/app-debug.apk`。\n\n正式发布构建需要在 `~/.gradle/boxscreen-release.properties` 配置 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`。签名密钥和配置不在仓库中；私钥丢失后，已安装官方 Release 的用户将无法通过新签名 APK 原地更新。普通开发和调试不需要发布签名文件。",
-      "changelog": "# BoxScreen v1.0.27 · 分屏滑块鼠标命中范围收敛\n\n- **分屏鼠标输入**：只有可见滑块本身会拦截鼠标事件；分隔线其他位置的点击、悬停和滚轮继续透传给对应应用。按住滑块开始拖动后，直到松手仍由滑块捕获事件。\n\n本版使用 BoxScreen 正式 Release 签名，可覆盖升级并保留本地设置。需要 Shizuku 授权。\n\n- 版本：`versionName 1.0.27`，`versionCode 30`\n- APK：`BoxScreen-v1.0.27.apk`\n- APK SHA-256：`63a1510ef4a976fb7c83e44d698606b0716a658777d2b592433defffcd86fddb`\n\n操作见 [README](https://github.com/armyja/boxscreen/blob/main/README.md) 和[中文使用手册](https://github.com/armyja/boxscreen/blob/main/docs/guides/USER_GUIDE_zh-CN.md)。",
+      "longDescription": "BoxScreen 把手机变成一台「安卓盒子」：外接显示器上独立运行安卓应用，以**鼠标为核心输入**进行大屏展示与操作——看视频、玩游戏、轻办公。手机屏幕保留控制界面，外接屏显示所选应用。当前版本支持下方列出的 OnePlus 16 和 OnePlus 8 两种设备与系统配置。\n\nBoxScreen 只向确认过的实体外接显示器输出。拔线后鼠标回到手机，分屏会话保留。重新接上显示器可自动恢复画面和鼠标绑定。详见[本次发布说明](docs/releases/RELEASE_NOTES_v1.0.28.md)。\n\n仓库文档按使用手册、发布说明、测试和设计方案组织，见[文档索引](docs/README.md)。\n\n高频使用场景：大屏看视频/刷剧、便携屏+手柄或鼠标玩游戏、轻办公、息屏省电挂机。\n\n2. 安装并打开 BoxScreen。连接 Shizuku 时按提示授权。\n\n3. 在“可启动的应用”中点选应用。BoxScreen 会按需创建或复用虚拟屏，并把应用启动到外接屏。\n\n4. 若连接了鼠标，点击应用启动后会自动启用鼠标转发；手机随后进入黑屏。触摸手机即可恢复显示和原来的亮度。\n\n5. 需要同时看两个应用时，在外接屏快捷面板点“分屏”，再从选择器里挑第二个应用。\n\n更完整的界面说明、操作方法和故障处理见[使用手册](docs/guides/USER_GUIDE_zh-CN.md)。\n\n从 [GitHub Releases](https://github.com/armyja/boxscreen/releases/latest) 下载最新 APK。首次安装时，按 Android 提示允许该来源安装应用。v1.0.28 使用项目正式发布签名，可覆盖升级并保留本地设置；若设备上装的是签名不同的 Debug 版，则需先卸载旧版（会清除 BoxScreen 的本地收藏和 DPI 设置）。\n\nAPK 输出路径：`app/build/outputs/apk/debug/app-debug.apk`。\n\n正式发布构建需要在 `~/.gradle/boxscreen-release.properties` 配置 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`。签名密钥和配置不在仓库中；私钥丢失后，已安装官方 Release 的用户将无法通过新签名 APK 原地更新。普通开发和调试不需要发布签名文件。",
+      "changelog": "# BoxScreen v1.0.28 · 清透玻璃主题与外接屏隔离\n\n- **新增清透玻璃主题**。在「设置 → 外观」中选择清透玻璃，主页和设置会换上蓝绿色波纹背景。外接屏快捷面板采用单层玻璃，鼠标悬停时按钮底色轻微变化。播放明暗交替的视频时，状态栏和面板的字色跟随所选明暗模式，保持稳定。\n- **原有主题保留**。「液态玻璃」更名为「磨砂玻璃」，升级后沿用原来的外观和偏好。锤子、磨砂玻璃和清透玻璃三套主题均覆盖手机主页、设置、BoxScreen 状态栏、快捷面板、截图缩略图和放大预览。\n- **外接屏隔离**。BoxScreen 通过 Shizuku 确认实体外接显示器后才会创建输出窗口。其他应用新建、调整或移除虚拟屏时，BoxScreen 保持原来的输出目标。无法确认屏幕类型时会跳过输出。\n- **拔线与重连**。拔线后，BoxScreen 撤下输出窗口、解除鼠标绑定并保留应用和分屏会话。重新接上实体显示器后，即使系统分配了新的屏幕 ID，也能接回原画面并恢复之前的鼠标绑定。\n\n本版使用 BoxScreen 正式签名，可覆盖升级并保留本地设置。需要 Shizuku 授权。\n\n- 版本 `versionName 1.0.28`，`versionCode 31`\n- 安装包 `BoxScreen-v1.0.28.apk`\n- SHA-256 `40ecfa3f8a55d1acdcd71c9713c8f2ccc3cefd2edfeed77fdb16de4e32aa5a94`\n\n操作见 [README](https://github.com/armyja/boxscreen/blob/v1.0.28/README.md) 和[中文使用手册](https://github.com/armyja/boxscreen/blob/v1.0.28/docs/guides/USER_GUIDE_zh-CN.md)。",
       "package": "com.armyja.boxscreen",
       "repository": "armyja/boxscreen",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.27",
-      "version": "1.0.27",
-      "versionName": "1.0.27",
-      "publishedAt": "2026-12-11T11:57:15Z",
-      "versionCode": "30",
+      "releaseTag": "v1.0.28",
+      "version": "1.0.28",
+      "versionName": "1.0.28",
+      "publishedAt": "2026-12-26T13:14:49Z",
+      "versionCode": "31",
       "icon": "https://raw.githubusercontent.com/armyja/boxscreen/8022438830b714228f48bde29c1471ff78c6c7e0/docs/guides/images/gesture-single-icon.svg",
-      "releaseUrl": "https://github.com/armyja/boxscreen/releases/tag/v1.0.27",
+      "releaseUrl": "https://github.com/armyja/boxscreen/releases/tag/v1.0.28",
       "githubStars": 19,
       "apk": {
-        "name": "BoxScreen-v1.0.27.apk",
-        "size": 590367,
-        "download": "https://github.com/armyja/boxscreen/releases/download/v1.0.27/BoxScreen-v1.0.27.apk",
+        "name": "BoxScreen-v1.0.28.apk",
+        "size": 599019,
+        "download": "https://github.com/armyja/boxscreen/releases/download/v1.0.28/BoxScreen-v1.0.28.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -9115,7 +9115,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 35,
-        "downloadCount": 37,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "6588ba49a0111e3017113bd16242b606f7e47a22cd1c9651b5cddbb8ed0f9f6c"
@@ -14390,24 +14390,24 @@
       "name": "DroidBridge",
       "shortDescription": "An MCP server that runs on your Android phone, so ChatGPT, Gemini, Claude and other agents can use it.",
       "longDescription": "An MCP server that runs on your Android phone, so ChatGPT, Gemini, Claude and other agents can use it.\n\nNo PC, no ADB. Free and open source.\n\nInstall · Connect an agent · Automations · Tools · Security and privacy\n\nGemini on the phone, at original speed, with some of the waiting cut out.\n\nOnce connected, tell your agent what you want in plain words:\n\nYou need Android 13 to 17. Pick an edition:\n\nBoth editions can be installed on the same phone without getting in each other's way.\n\n1. **Choose a connection.** Open DroidBridge, tap **Start setup** and choose by the agent you use; see [Connect an agent](#connect-an-agent).\n\n2. **Turn on permissions.** Each item has a button that opens the right settings page. All of them are optional: an agent can do what you turn on. For the second screen, install and start Shizuku first, then allow it here.\n\n3. **Connect the agent.** Follow the steps on the page. A remote connection also asks for the 6-digit pairing code from the phone.\n\n4. **Say something.** Ask the agent \"How is my phone doing?\" If it can tell you, you are set.\n\nThe root edition needs neither of the first two steps: open **DroidBridge Root** and start at **Agent connection**.",
-      "changelog": "**DroidBridge 0.9.5, the App for phones without root.** Install `droidbridge-0.9.5-arm64-v8a.apk` on ARM64 phones, or `droidbridge-0.9.5-x86_64.apk` on x86_64 devices/emulators. For the root edition, see [`magisk-v0.9.5`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.5).\n\n**卓爱桥 0.9.5，面向未 Root 手机的 App。** 主流手机安装 `droidbridge-0.9.5-arm64-v8a.apk`，x86_64 设备或模拟器安装 `droidbridge-0.9.5-x86_64.apk`。Root 版请见 [`magisk-v0.9.5`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.5)。\n\nNew\n- Home shows everything agents did, newest first and as it happens.\n- The approved agents of a remote connection show how they connect, such as Tailscale Funnel or Cloudflare Tunnel.\n- The small window of the second screen can start collapsed at the side of the screen. It still opens when the agent needs you.\n- The ChatGPT connection is now called \"ChatGPT (dot) official tunnel\", as your dot uses it too, and its guide follows the new steps in ChatGPT.\n- Agents that wait for a running task get the answer when it ends, instead of asking again and again.\n- The \"in use\" sign on the main screen goes 1 minute after the agent's last step, an unused second screen after 2.\n- Root edition: when your Cloudflare route does not lead to this phone, the remote connection says so and shows the address to enter.\n- Root edition: when an updated version does not start, the previous one comes back by itself.\n\nFixed\n- Root edition: a remote connection through Cloudflare reconnects by itself after a VPN app such as Clash restarted.\n- Root edition: typing Chinese and similar text gives back what you had copied.\n- After an update or a sudden end of the App, commands could be refused until the phone was restarted.\n- End stops only the agent it names, not others that work at the same time.\n- An agent no longer types or taps on a second screen page that has changed since it looked.\n- Automations no longer start on DroidBridge's own notifications, and \"Run now\" shows the run it started.\n- An archive no longer contains itself, and undoing a failed copy never deletes other files.\n- Result files left behind by a sudden end are removed at the next start.\n\nGemini may ask for your permission again after this update, because the tool descriptions changed.",
+      "changelog": "**DroidBridge 0.9.6, the App for phones without root.** Install `droidbridge-0.9.6-arm64-v8a.apk` on ARM64 phones, or `droidbridge-0.9.6-x86_64.apk` on x86_64 devices/emulators. For the root edition, see [`magisk-v0.9.6`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.6).\n\n**卓爱桥 0.9.6，面向未 Root 手机的 App。** 主流手机安装 `droidbridge-0.9.6-arm64-v8a.apk`，x86_64 设备或模拟器安装 `droidbridge-0.9.6-x86_64.apk`。Root 版请见 [`magisk-v0.9.6`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.6)。\n\nNew\n- Agents can install apps that come as .xapk, .apks or .apkm, with the data files an .xapk brings.\n- Agents see the version of an app as you know it, such as 159.0.8154.109, when they install it or look it up.\n- You can change the port DroidBridge listens on, in Settings.\n\nChanged\n- \"To main screen\" in the small window now gives you the app for good, with no \"Done\" to press, and the agent is told so.\n- After \"End\", you can go on in the chat right away: the agent is refused only once.\n- The hints on the ChatGPT page say that your Dot uses the same connection.\n- The \"in use\" sign on the main screen no longer shows when an agent only looks at the screen.\n- That sign and the small window go 10 seconds after the agent's last step. The small window comes back with the next one, where you left it.\n- The Activity page lists the same as Home, running tasks included, and clearing it clears both.\n- The switches for stopping an agent and for the small window are now under Settings > Operation preferences.\n\nFixed\n- When the screen changed before an agent could tap, it now gets the new screen at once. Longer tasks in Gemini no longer run out of steps so easily.\n- Home no longer says \"Ready to use\" while a connection that is on needs your attention.\n- Home and other pages no longer show \"Error\" for a moment after the App is opened.\n- Agents that ask you for a client ID, as the Muse app can, now connect with any ID you enter, such as 1.\n- The message for Muse now avoids an error 403 from Cloudflare, and points to the new \"Common errors\" section of the README when something fails.\n- An app you had open stays open when you press Done on an agent's last step, and long requests are no longer cut off in the small window.\n- Opening the app an agent works in from your home screen always hands it to you.\n- Root edition: opening Diagnostics while the backend is not running no longer closes the App, and the export works then too.\n- The button for the ChatGPT plugins page opens the browser, not the ChatGPT app.\n- Scrolling is smoother, most of all on Home and Settings, and an open App at rest no longer uses the battery for a hidden animation.\n- Moving between pages is smoother right after the App is opened, and in the root edition right after an update.",
       "package": "com.droidbridge.standalone",
       "repository": "zephyr7030/DroidBridge",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "apk-v0.9.5",
-      "version": "apk-v0.9.5",
-      "versionName": "0.9.5",
-      "publishedAt": "2026-12-26T02:46:51Z",
-      "versionCode": "9005",
+      "releaseTag": "apk-v0.9.6",
+      "version": "apk-v0.9.6",
+      "versionName": "0.9.6",
+      "publishedAt": "2026-12-26T13:22:27Z",
+      "versionCode": "9006",
       "icon": "https://raw.githubusercontent.com/zephyr7030/DroidBridge/655ac6759f822932dcecc4786235d180831bf5a3/.github/assets/icon.png",
-      "releaseUrl": "https://github.com/zephyr7030/DroidBridge/releases/tag/apk-v0.9.5",
+      "releaseUrl": "https://github.com/zephyr7030/DroidBridge/releases/tag/apk-v0.9.6",
       "githubStars": 75,
       "apk": {
-        "name": "droidbridge-0.9.5-arm64-v8a.apk",
-        "size": 42314995,
-        "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.5/droidbridge-0.9.5-arm64-v8a.apk",
+        "name": "droidbridge-0.9.6-arm64-v8a.apk",
+        "size": 42454327,
+        "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.6/droidbridge-0.9.6-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -14454,7 +14454,7 @@
         ],
         "minSdkVersion": 33,
         "targetSdkVersion": 37,
-        "downloadCount": 6,
+        "downloadCount": 7,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f4220a0f1672a43ec8dab46102ba9c9600116f2ef1bb94033b1f64dee8126e68"
@@ -14462,11 +14462,11 @@
       },
       "variants": [
         {
-          "name": "droidbridge-0.9.5-x86_64.apk",
-          "size": 43568356,
-          "versionCode": "9005",
-          "versionName": "0.9.5",
-          "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.5/droidbridge-0.9.5-x86_64.apk",
+          "name": "droidbridge-0.9.6-x86_64.apk",
+          "size": 43719976,
+          "versionCode": "9006",
+          "versionName": "0.9.6",
+          "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.6/droidbridge-0.9.6-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -73590,25 +73590,24 @@
     {
       "name": "Xóa Bộ Nhớ",
       "shortDescription": "App Android dọn dung lượng của app khác (mặc định Zalo) mà không phải chờ màn hình \"Dữ liệu trên máy\" của Zalo.",
-      "longDescription": "App Android dọn dung lượng của app khác (mặc định Zalo) mà không phải chờ màn hình \"Dữ liệu trên máy\" của Zalo.\n\nCần **Shizuku** (cấp quyền ADB, không cần root):\n\n1. Cài Shizuku (Play Store hoặc github.com/RikkaApps/Shizuku/releases).\n\n2. Bật Tùy chọn nhà phát triển → Gỡ lỗi không dây, mở Shizuku → \"Ghép nối\" → \"Bắt đầu\".\n\n3. Mở Xóa Bộ Nhớ → bấm \"Cấp quyền Shizuku\".\n\nTính năng: quét dung lượng thư mục Android/data, Android/media của app; vào từng thư mục xem cái nào nặng;\n\nchọn để xóa; xóa file cũ hơn 7/30/90/180/365 ngày; xóa cache mọi app; xóa sạch dữ liệu app (pm clear);\n\nmở nhanh trang cài đặt của app.\n\nFile APK được GitHub Actions tự build — tải ở mục **Releases**.",
-      "changelog": "",
+      "longDescription": "App Android dọn dung lượng của app khác (mặc định Zalo) mà không phải chờ màn hình \"Dữ liệu trên máy\" của Zalo.\n\nAndroid 13 trở lên cần **Shizuku** (cấp quyền ADB, không cần root):\n\n1. Cài Shizuku (Play Store hoặc github.com/RikkaApps/Shizuku/releases).\n\n2. Bật Tùy chọn nhà phát triển → Gỡ lỗi không dây, mở Shizuku → \"Ghép nối\" → \"Bắt đầu\".\n\n3. Mở Xóa Bộ Nhớ → bấm \"Cấp quyền Shizuku\".\n\nNút **⚡ DỌN NGAY**: xóa thẳng ở chế độ nền, không quét trước, không quét lại.\n\nTính năng khác: quét dung lượng thư mục Android/data, Android/media của app; vào từng thư mục xem cái nào nặng;\n\nchọn để xóa; xóa file cũ hơn 7/30/90/180/365 ngày; xóa cache mọi app; xóa sạch dữ liệu app (pm clear);\n\nmở nhanh trang cài đặt của app.\n\nFile APK được GitHub Actions tự build — tải ở mục **Releases**.",
       "package": "vn.quang.xoabonho",
       "repository": "Harrydeep-bit/XOA-BO-NHO",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.1",
-      "version": "1.0.1",
-      "versionName": "1.0",
-      "publishedAt": "2026-11-30T00:10:54Z",
-      "versionCode": "1",
-      "releaseUrl": "https://github.com/Harrydeep-bit/XOA-BO-NHO/releases/tag/v1.0.1",
+      "releaseTag": "v1.0.2",
+      "version": "1.0.2",
+      "versionName": "1.2",
+      "publishedAt": "2026-12-26T13:22:11Z",
+      "versionCode": "3",
+      "releaseUrl": "https://github.com/Harrydeep-bit/XOA-BO-NHO/releases/tag/v1.0.2",
       "embeddedIcon": "data:image/webp;base64,UklGRi4EAABXRUJQVlA4ICIEAAAQHACdASqAAIAAPj0cikMiIiEYvUQAIAPEsQBp6wU/TfxJ8K7bvePyPxI7rfk3/b/cz9I/6B6vvMA5zHmA/gH9v/2Psq/5D1QfTNxwHoL/tF6bf7HfD99gHszar14w/p/Zr+l1gDmHvtJyF3jL/AP5t/ov4tsO0w7+mf8X0mtA7e22q67NQlqH4F9FSoDQ8tUv6YT0wdchdJM6jV1d72ibjj/qLG5SgdVUMf0hWhZIPX620IhdMVADFMXyDSiTq+l5mIs6q0SgneR8E9C5F3vGboTzGlI1GIJSkikW7g4zHUj5AljBKfrQAAD+8iI2WX+AO019T/ER/iI//i5gAAJdd4IsYbcodSD//fJIoL5iBHzBJ5dvIDRTB3BdEmHmOEvnkOsRQelTM/x9NQF1zJeep+usfgXT4eDNZmtM6fUCf8TyvfJFsvdAPotytvmH/iBqSz4tCo5u8Y+m8GpyIBNa/d0igDWqC6VrNk3obPHqkG1bwm1H+ClcnPbcIv5zX/MFP/aguqAk81s/Nv+sqbTS8gv/PMDee3NDKmkVZqHo2TAJmXoy1lY8GQAfBT/O+rrHbxjuY3Zg1U3Zf20hpKhjeUsVmgHmCp101mSOubKt1edAYgf+te3/azG5C7dUZsLUPqZZpuMb0HDxB9nY/txmZJyVWDlv/92xcieOz4/jTOHfU5Zl/gkzhzcEv9iAxk4B+fIjp8Mdxi+yxqqMDd8YV5n3XbLBL1cuX8IC2cf4/LYRn7TL/T3gnbu/Z7ZVY6HfT4HjddoA9iL9xsNPg/NBR/b1ZTXACERuaz8vfLhkCCbnrZrwwfcJ92jpQi94vGY8gb+pyrs1Ja0xZ2fhXX3YczYy5xsis4PlySu1eg1WPzo/BF+s2c+85f8Hkwn6OY/hB9+XB6HzqbylZtz1nqzZYHuntWfL2yS/R1hGqgVj0Mlh3in+zrqNu6JwlTMNcEAn0XnpZIB6QyF5744LsstbD++iecTwW4YEAE6RvBn2AMfgHFRxw742XlO8s6ESUZqAEjayLvZ1xE5U9oST6v9DSi3GVot05ctBVkyT52eu4BwQMDkJOS3F1cPDRVObL8mZURAyhtg9y3O4foin9VWqOLFb6zqGxEiRxrH8DPN0V4watX+QbjIZ3LV/znPQ3tZJHgWquUofPEh4WIgH/+dmkgHFg4aVIZW7KmqG1hHmWWr9NUokok9s4/mMyPzy5jOCfn860UwjHlNeN6JuJ3Ij5exNTkgoluVzx+U4Oq7fApdUNb/Hc3d4WvpoiM/16FSTTa9EqSZ776jjlG0Wl7sJoejDrnAaucq/TBZ42HBRQkNaB/QJn+6rxSLPKJcmVM0dnTs7j/E+mcDDOqRoGhA8hY+rSq8skU/tXtpNW/ZXRsVj7N0dbAHE1DGevn+NNugAAA==",
       "githubStars": 0,
       "apk": {
         "name": "XoaBoNho.apk",
-        "size": 50012,
-        "download": "https://github.com/Harrydeep-bit/XOA-BO-NHO/releases/download/v1.0.1/XoaBoNho.apk",
+        "size": 55300,
+        "download": "https://github.com/Harrydeep-bit/XOA-BO-NHO/releases/download/v1.0.2/XoaBoNho.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.QUERY_ALL_PACKAGES"
@@ -73619,7 +73618,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 4,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "88a079c36f26d972b378a7922d745e0bfa3ffe1a5c3421acbaa9507214e43458"
