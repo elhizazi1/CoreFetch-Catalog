@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T02:16:28.818744+00:00",
+  "generatedAt": "2026-12-26T03:46:25.269206+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -14390,24 +14390,24 @@
       "name": "DroidBridge",
       "shortDescription": "An MCP server that runs on your Android phone, so ChatGPT, Gemini, Claude and other agents can use it.",
       "longDescription": "An MCP server that runs on your Android phone, so ChatGPT, Gemini, Claude and other agents can use it.\n\nNo PC, no ADB. Free and open source.\n\nInstall · Connect an agent · Automations · Tools · Security and privacy\n\nGemini on the phone, at original speed, with some of the waiting cut out.\n\nOnce connected, tell your agent what you want in plain words:\n\nYou need Android 13 to 17. Pick an edition:\n\nBoth editions can be installed on the same phone without getting in each other's way.\n\n1. **Choose a connection.** Open DroidBridge, tap **Start setup** and choose by the agent you use; see [Connect an agent](#connect-an-agent).\n\n2. **Turn on permissions.** Each item has a button that opens the right settings page. All of them are optional: an agent can do what you turn on. For the second screen, install and start Shizuku first, then allow it here.\n\n3. **Connect the agent.** Follow the steps on the page. A remote connection also asks for the 6-digit pairing code from the phone.\n\n4. **Say something.** Ask the agent \"How is my phone doing?\" If it can tell you, you are set.\n\nThe root edition needs neither of the first two steps: open **DroidBridge Root** and start at **Agent connection**.",
-      "changelog": "**DroidBridge 0.9.4, the App for phones without root.** Install `droidbridge-0.9.4-arm64-v8a.apk` on ARM64 phones, or `droidbridge-0.9.4-x86_64.apk` on x86_64 devices/emulators. For the root edition, see [`magisk-v0.9.4`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.4).\n\n**卓爱桥 0.9.4，面向未 Root 手机的 App。** 主流手机安装 `droidbridge-0.9.4-arm64-v8a.apk`，x86_64 设备或模拟器安装 `droidbridge-0.9.4-x86_64.apk`。Root 版请见 [`magisk-v0.9.4`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.4)。\n\n### English\nEverything here came from letting small models do everyday tasks through DroidBridge alone. Both editions, unless noted.\n\nNew\n- Agents find an app by the name on its icon, install an APK, send you a notification, and see the battery level.\n- An app left open in the background opens on the second screen right away, and goes back afterwards. The app in front of you is still not taken.\n- Agents scroll to a text in one step, and follow a running download or command.\n- Automations can open a web address, send a notification, and run only by hand. They show the next run, and which step failed and why.\n- Missing folders are created when an agent saves, copies, moves, downloads or unpacks a file.\n- Fewer retries: a refused value is answered with the range that is allowed, and keys go by name, such as back or enter.\n\nFixed\n- An agent on the main screen no longer gets the small window in its pictures, and its taps reach the app underneath.\n- Two agents sharing the second screen: a tap by a button's text is refused once the other agent has opened an app there, instead of pressing the same text in the wrong app.\n- Web pages are read completely the first time. When a page still shows nothing, the agent is told so.\n- Long text is read page by page without broken characters, which mostly affected Chinese and Japanese. Command output too long for one answer can now be read in full.\n- App edition with Shizuku: commands run as shell have the same network and system access as in adb shell.\n- App edition without Shizuku: agents are told what is missing and what to ask you to turn on, when they read the screen, list apps, or open an app that does not exist.\n- A wrong or outdated reference to a control is reported as such, no longer as a missing permission.\n- Agents know that starting an automation does not mean it succeeded, and where to look up the result.\n- Root edition: a packet capture saved to a folder that does not exist is no longer lost.\n\n### 中文\n本次改动均来自让小模型只凭 DroidBridge 完成日常任务的测试。未注明的两版均适用。\n\n新增\n- 智能体可按图标下的名称查找应用、安装 APK、向你发送通知，并查看电量。\n- 留在后台的应用可直接在副屏打开，用完归还；你正在前台使用的应用仍不会被占用。\n- 智能体可一步滚动到指定文字，并可跟进下载和命令的进度。\n- 自动化可打开网址、发送通知，并可设为仅手动运行；会显示下次运行时间，以及失败的步骤和原因。\n- 智能体保存、复制、移动、下载或解压文件时，自动创建缺少的文件夹。\n- 减少重试：数值超出范围时告知允许的范围；按键可直接用名称，如 back、enter。\n\n修复\n- 智能体操作主屏时，截图中不再出现小窗，点击也能到达小窗下方的应用。\n- 两个智能体共用副屏时，若对方已打开其他应用，按文字点击会被拒绝，不再误点其他应用中的同名按钮。\n- 首次读取网页即可获得完整内容；页面仍无内容时会告知智能体。\n- 分页读取长文本不再出现残缺字符（主要影响中文和日文）；过长的命令输出现可完整读取。\n- 免 Root 版（使用 Shizuku）：以 shell 身份执行的命令，网络和系统访问范围与 adb shell 一致。\n- 免 Root 版（未使用 Shizuku）：读取屏幕、列出应用或打开不存在的应用时，智能体会得知缺少哪项权限，以及应请你开启什么。\n- 控件编号错误或已过期时如实说明，不再误报为缺少权限。\n- 智能体会得知启动自动化不等于执行成功，以及在何处查看结果。\n- Root 版：抓包保存到不存在的文件夹时，结果不再丢失。",
+      "changelog": "**DroidBridge 0.9.5, the App for phones without root.** Install `droidbridge-0.9.5-arm64-v8a.apk` on ARM64 phones, or `droidbridge-0.9.5-x86_64.apk` on x86_64 devices/emulators. For the root edition, see [`magisk-v0.9.5`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.5).\n\n**卓爱桥 0.9.5，面向未 Root 手机的 App。** 主流手机安装 `droidbridge-0.9.5-arm64-v8a.apk`，x86_64 设备或模拟器安装 `droidbridge-0.9.5-x86_64.apk`。Root 版请见 [`magisk-v0.9.5`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.5)。\n\nNew\n- Home shows everything agents did, newest first and as it happens.\n- The approved agents of a remote connection show how they connect, such as Tailscale Funnel or Cloudflare Tunnel.\n- The small window of the second screen can start collapsed at the side of the screen. It still opens when the agent needs you.\n- The ChatGPT connection is now called \"ChatGPT (dot) official tunnel\", as your dot uses it too, and its guide follows the new steps in ChatGPT.\n- Agents that wait for a running task get the answer when it ends, instead of asking again and again.\n- The \"in use\" sign on the main screen goes 1 minute after the agent's last step, an unused second screen after 2.\n- Root edition: when your Cloudflare route does not lead to this phone, the remote connection says so and shows the address to enter.\n- Root edition: when an updated version does not start, the previous one comes back by itself.\n\nFixed\n- Root edition: a remote connection through Cloudflare reconnects by itself after a VPN app such as Clash restarted.\n- Root edition: typing Chinese and similar text gives back what you had copied.\n- After an update or a sudden end of the App, commands could be refused until the phone was restarted.\n- End stops only the agent it names, not others that work at the same time.\n- An agent no longer types or taps on a second screen page that has changed since it looked.\n- Automations no longer start on DroidBridge's own notifications, and \"Run now\" shows the run it started.\n- An archive no longer contains itself, and undoing a failed copy never deletes other files.\n- Result files left behind by a sudden end are removed at the next start.\n\nGemini may ask for your permission again after this update, because the tool descriptions changed.",
       "package": "com.droidbridge.standalone",
       "repository": "zephyr7030/DroidBridge",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "apk-v0.9.4",
-      "version": "apk-v0.9.4",
-      "versionName": "0.9.4",
-      "publishedAt": "2026-12-25T11:20:15Z",
-      "versionCode": "9004",
+      "releaseTag": "apk-v0.9.5",
+      "version": "apk-v0.9.5",
+      "versionName": "0.9.5",
+      "publishedAt": "2026-12-26T02:46:51Z",
+      "versionCode": "9005",
       "icon": "https://raw.githubusercontent.com/zephyr7030/DroidBridge/655ac6759f822932dcecc4786235d180831bf5a3/.github/assets/icon.png",
-      "releaseUrl": "https://github.com/zephyr7030/DroidBridge/releases/tag/apk-v0.9.4",
+      "releaseUrl": "https://github.com/zephyr7030/DroidBridge/releases/tag/apk-v0.9.5",
       "githubStars": 75,
       "apk": {
-        "name": "droidbridge-0.9.4-arm64-v8a.apk",
-        "size": 42856018,
-        "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.4/droidbridge-0.9.4-arm64-v8a.apk",
+        "name": "droidbridge-0.9.5-arm64-v8a.apk",
+        "size": 42314995,
+        "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.5/droidbridge-0.9.5-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -14454,7 +14454,7 @@
         ],
         "minSdkVersion": 33,
         "targetSdkVersion": 37,
-        "downloadCount": 32,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f4220a0f1672a43ec8dab46102ba9c9600116f2ef1bb94033b1f64dee8126e68"
@@ -14462,11 +14462,11 @@
       },
       "variants": [
         {
-          "name": "droidbridge-0.9.4-x86_64.apk",
-          "size": 44105283,
-          "versionCode": "9004",
-          "versionName": "0.9.4",
-          "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.4/droidbridge-0.9.4-x86_64.apk",
+          "name": "droidbridge-0.9.5-x86_64.apk",
+          "size": 43568356,
+          "versionCode": "9005",
+          "versionName": "0.9.5",
+          "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.5/droidbridge-0.9.5-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -26200,26 +26200,26 @@
       "name": "Metrolist",
       "shortDescription": "A multi-platform Material Design YouTube Music client",
       "longDescription": "- Blazingly fast interruption-free YouTube Music playback\n- YouTube Music login support, logged-out users can also enjoy the app\n- Material 3 Expressive design\n- Discord Rich Presence, Scrobbling thru Last.fm and Listenbrainz\n- No ads\n- Listen Together with other people online in real-time\n- Casting to Google Cast, F-Cast, SONOS speakers, and over DLNA\n- Importing backups/playlists from 30+ other clients and 6 different services\n- Music recognition thru Shazam\n- Fast custom lyrics provider, lyrics translations and romanization\n- Translations in over 15 languages\n- Video playback support\n- Extensive content filtering options\n- Canvas from Apple Music, Spotify, and YouTube Music\n- Multiple player, thumbnail, miniplayer, and background types to choose from\n- ... and much more!",
-      "changelog": "- Android Auto gets search, a queue and pinned playlists you can open\n- Playback starts faster, uses less battery and caches whole songs by default\n- Redesigned artist header, sleep timer and predictive back\n- Downloaded and liked filters and new sort options in Library\n- Sonosphere and teal.fm scrobbling, an opt-in API and MCP server, and Neural app icons\n- AI song detection also uses YouTube Music's AI-generated label\n- Fixed audio stalls, Android 17 background audio and Cast, DLNA and Sonos",
+      "changelog": "# Winter SMP and Mix\nThe Metrolist Winter SMP launches on December 26 around 12:00 UTC. Join on [Discord](https://dsc.gg/metrolist).\n\nThis update also adds Mix (beta), which beat-matches and blends a playlist's songs. Turn it on from the playlist header.\n\n## Highlights\n- Mix, with a transition editor and live preview, on Android 8+ and Linux (@adrielGGmotion @maximillions-dev @nyxiereal)\n- Songs start faster for signed-out listeners and free accounts on Android and desktop (@nyxiereal)\n- Smoother app, and lower CPU, GPU and memory use on desktop (@nyxiereal @heladeradr)\n- Better remote control navigation on Android TV and Fire TV (@nyxiereal @franz-rosenzweig)\n- New desktop full screen player with the cover beside larger controls (@nyxiereal)\n\n## New features\n- Open Spotify and Apple Music links from search (@nyxiereal)\n- Pick your Home sections and reorder Speed Dial pins (@nyxiereal)\n- Save podcasts without an account (@nyxiereal)\n- AI lyrics translation without an account or key (@nyxiereal)\n- Song info while swiping the player artwork (@Oops6650)\n- Keep the screen on during desktop playback (@nyxiereal @4LPH7)\n- Christmas and Palestine app icons (@mostafaalagamy)\n\n## Fixes\n- Playback recovers after network and stream failures (@nyxiereal)\n- Playlist imports finish and match the right song versions (@nyxiereal @angrycat67)\n- YouTube Music playlist and library changes sync reliably (@nyxiereal @CrackedOnTiti @Klavaro66)\n- More reliable Sonos, DLNA and Windows media keys (@nyxiereal)\n\nNew contributors: @Nanboom233 (#6317), @Gab4545 (#6371), @MLZ94 (#6399), @heladeradr (#6482), @Agroqirax (#6621), @alexma233 (#6647), @angrycat67 (#6692), @gaurav-066 (#6701), @franz-rosenzweig (#6704), @Klavaro66 (#6710), @ken-muritu (#6715), @fjramirez1 (#6723), @Vedrillan (#6733), @Oops6650 (#6746), @Affan0786isOP (#6756) and @James-Crockett (#6765)\n\nFull changelog: https://github.com/MetrolistGroup/Metrolist/compare/v14.2.0...v14.2.1",
       "package": "com.metrolist.music",
       "repository": "MetrolistGroup/Metrolist",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v14.2.0",
-      "version": "14.2.0",
-      "versionName": "14.2.0",
-      "publishedAt": "2026-12-18T02:03:20Z",
-      "versionCode": "157",
+      "releaseTag": "v14.2.1",
+      "version": "14.2.1",
+      "versionName": "14.2.1",
+      "publishedAt": "2026-12-26T02:40:36Z",
+      "versionCode": "158",
       "icon": "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/837bf3e981fe672fa0f6a0a839017936b5235d6e/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/837bf3e981fe672fa0f6a0a839017936b5235d6e/androidApp/src/main/res/mipmap-xhdpi/tv_banner.png",
-      "releaseUrl": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0",
+      "releaseUrl": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.1",
       "embeddedIcon": "data:image/webp;base64,UklGRloDAABXRUJQVlA4IE4DAADQGACdASqwALAAPj0ejESiIaES6jQUIAPEtLdwuI8ADOznDvYr/iNZxdG/aeIFX43uwYKX1/1f675nfoz2Av45/Tv+r12P2y9hj9c//+IOmba8bXja8bXja8bMI6CZMpm2vGS3wmMT+V2rBmzXEAtC0sCsfC203aL43QEieJtd94ssuGWLgZEQgkrrojNWRZ4w6a8ZJiLpytro7Zr7TG6T6yrLM/ZzBTbQzXiljqmijVPcMxQE5Eg1QXvC+StiZhRh5ja8bXja8bXja8bXjGAA/vp1UA1b0lyMbA90C7lP1G5RqN7DcOICxWxdgIqUv0cjHbkIPdKe+GaxaeYjfYSR8NwPLh7sjbpT/6N6pPKviaFbowhsigQMpCyK1tPwP/nEtxH2U/F8s9AMYIasH1NExwkqTVBcM7HWKDwjktuiRx4+GshXABUNhhxcc5/8bQtU3P/lO8QR1fnaJp2/LcEpH/UHo9lUmMHzANDXY7WvTMTa9qLg19tGm7tsKy2NgkEA+2aWkpX+kV3eNjvPD8bQFBVb2r9fzJGS5taau3LfOm/Rza4pnwINX/3RU/3z/zGfDznQCRyn6eUCEN66mBDNjUeHgTp6PrfxMZZopFMYu/oEI++oU3Su4Xcp/v9nEdGQ7MLhS+GOcdKKJ9NFkt6L+//TDMnh2394vWY4zGOAFjGfl1vSADbuBSd8++P+J2H27lurzPreT/PAMq2phs1lfLgW1iAR2C8Rb1LFukwkgp7GPnyYml8TOqjvAtSSmjfK7m3cqB6pq6ebfSz47U1CAif7rqXRX61ZmuDtgIK5LFTkYkALDRlh/oERnoSMAvMnD9I/Z7GrRBlNcfz+sE/69/9ikx7fiY3W3O+3g7Y00bvreLaXIyGwwpQQMEpBougCWrtsk7q+HLooUm5eoqen/9ok5OE62LhbQkTPHIrMfbRfk75efwsTIRsqLJHtpjtz5uBhkHn4vtTx7KF7D7Xcq+0f4mGcBrbna/libjfsOQfiJYC5TLGXAh+7hdVjA+ClZXq1rock2y0N941JGwXOPicdY4of9Lp/TUNI7mGB7rKBPnRQC9xsBVqsTdg/rL8VIKLQjfl1flz8WoO9vs3JWNrJWMClKPIVOfAAAAA=",
       "githubStars": 15931,
       "apk": {
         "name": "Metrolist-foss.apk",
-        "size": 17420527,
-        "download": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/Metrolist-foss.apk",
+        "size": 16269560,
+        "download": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.1/Metrolist-foss.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_FINE_LOCATION",
@@ -26306,7 +26306,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 37,
-        "downloadCount": 11099,
+        "downloadCount": 183,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "e32c4f2efd7ee9548faee22e45a60425f7728a55a610fd5e8ab9364f74b7bcc9"
@@ -26315,10 +26315,10 @@
       "variants": [
         {
           "name": "Metrolist.apk",
-          "size": 18480785,
-          "versionCode": "157",
-          "versionName": "14.2.0",
-          "download": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/Metrolist.apk",
+          "size": 17405267,
+          "versionCode": "158",
+          "versionName": "14.2.1",
+          "download": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.1/Metrolist.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_FINE_LOCATION",
@@ -26411,7 +26411,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 37,
-          "downloadCount": 213614,
+          "downloadCount": 3147,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "e32c4f2efd7ee9548faee22e45a60425f7728a55a610fd5e8ab9364f74b7bcc9"
@@ -26419,12 +26419,12 @@
         }
       ],
       "screenshots": [
-        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/837bf3e981fe672fa0f6a0a839017936b5235d6e/fastlane/metadata/android/en-US/images/phoneScreenshots/android-1.png",
-        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/837bf3e981fe672fa0f6a0a839017936b5235d6e/fastlane/metadata/android/en-US/images/phoneScreenshots/android-2.png",
-        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/837bf3e981fe672fa0f6a0a839017936b5235d6e/fastlane/metadata/android/en-US/images/phoneScreenshots/android-3.png",
-        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/837bf3e981fe672fa0f6a0a839017936b5235d6e/fastlane/metadata/android/en-US/images/phoneScreenshots/android-4.png",
-        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/837bf3e981fe672fa0f6a0a839017936b5235d6e/fastlane/metadata/android/en-US/images/phoneScreenshots/android-5.png",
-        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/837bf3e981fe672fa0f6a0a839017936b5235d6e/fastlane/metadata/android/en-US/images/phoneScreenshots/android-6.png"
+        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/e9bf2b6ce0f23ded3c7fa32c747f8654aade3909/fastlane/metadata/android/en-US/images/phoneScreenshots/android-1.png",
+        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/e9bf2b6ce0f23ded3c7fa32c747f8654aade3909/fastlane/metadata/android/en-US/images/phoneScreenshots/android-2.png",
+        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/e9bf2b6ce0f23ded3c7fa32c747f8654aade3909/fastlane/metadata/android/en-US/images/phoneScreenshots/android-3.png",
+        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/e9bf2b6ce0f23ded3c7fa32c747f8654aade3909/fastlane/metadata/android/en-US/images/phoneScreenshots/android-4.png",
+        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/e9bf2b6ce0f23ded3c7fa32c747f8654aade3909/fastlane/metadata/android/en-US/images/phoneScreenshots/android-5.png",
+        "https://raw.githubusercontent.com/MetrolistGroup/Metrolist/e9bf2b6ce0f23ded3c7fa32c747f8654aade3909/fastlane/metadata/android/en-US/images/phoneScreenshots/android-6.png"
       ],
       "detectedPrice": "free"
     },
