@@ -164902,7 +164902,7 @@
           "name": "OpenManager",
           "shortDescription": "Dual-panel file manager with APK, DEX/Smali, hex and archive tools",
           "longDescription": "<b>OpenManager</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.\n\n<b>Files</b>\n• Two panels side by side: copy, move and compare between them\n• Archives: browse, extract and create ZIP, 7z, RAR, TAR and more; edit inside a ZIP or APK like a folder (cut, copy, paste, delete, rename, create)\n• FTP, SFTP, SMB and WebDAV, bookmarks, recycle bin, search, checksums\n• Encrypted vault (.om4) for private files\n• Icon packs (Classic, 3D, Paper, Material, Duotone and more) and Material You themes\n\n<b>APK and reverse engineering</b>\n• APK info, install, extract, sign (v1–v3) and AntiSplit (APKS/XAPK/APKM to APK)\n• DEX/Smali editor, Java decompiler (JADX), Apktool round trip\n• ARSC and AXML editors, hex editor with data inspector, ELF viewer, SQLite browser\n\n<b>Tools</b>\n• Code editor with syntax highlighting for dozens of languages\n• Terminal with root or Shizuku, and a script auditor that warns before a script touches the system\n• App manager and debloater, running processes, RAM and CPU monitor\n• Image, video (including AV1), audio and PDF viewers\n\n<b>Privacy</b>\nNo ads, no trackers, no Google services. The app only goes online for the servers you add.\n\nSource code (GPL-3.0): https://github.com/uamo11/OpenManager",
-          "changelog": "# OpenManager v3.8.14: Restaurar una app borrada, ahora sí\n\n### 💾 Backups de apps (root)\n- **Arreglado: si habías desinstalado la app, restaurar su backup fallaba siempre.** Ahora se instala desde el propio backup y recupera sus datos: probado con Brave, que vuelve con sus sesiones.\n- Nueva sección **Backups de apps**: Aplicaciones → icono de restaurar, arriba. Salen todas las apps con backup, **también las que ya no están instaladas**.\n- Si tienes **otra versión instalada**, eliges: mantenerla y ponerle los datos, o volver a la versión del backup.\n- Se guardan y se devuelven también los permisos concedidos, como la cámara o mostrar sobre otras apps.\n- **Varias apps a la vez**: mantén pulsada una app en Aplicaciones para hacer backup de varias, o en Backups de apps para restaurarlas.\n- El backup se comprueba entero antes de tocar nada: si está dañado, la app y sus datos actuales se quedan como estaban.\n\n### 🔄 Backups de ROM-Shifter\n- Los que hiciste con **ROM-Shifter** aparecen en la misma lista, y puedes restaurarlos aquí: app, datos y permisos.\n---\n### SHA-256\n```\n98f561482701d2318413998384ba366e39a893c347223ff5f37fdccd926bcc43  OpenManager-v3.8.14-release.apk\n53f0156ccddce2e42f19bf3af8798fa7c449f1d104e94bb758c75b607a02644b  OpenManager-v3.8.14-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
+          "changelog": "# OpenManager v3.8.20: Más plugins, más ligera y más estable\n\n### 🆕 Nueve plugins nuevos en la tienda\nTodos funcionan **en el teléfono, sin root y sin Termux**. Mantén pulsado un archivo o una carpeta y elige. Necesitan un teléfono de 64 bits.\n- **Text from Images (OCR)**: saca el texto de una foto, una captura o un PDF escaneado, o crea un PDF en el que se puede buscar y copiar.\n- **Document Converter**: pasa `.doc`, `.docx`, `.odt`, `.rtf`, `.xls` y `.xlsx` a PDF, Word, Excel, web o texto. El motor ligero es AbiWord y Gnumeric; LibreOffice es opcional, mucho más grande, y añade las presentaciones.\n- **FFmpeg**: convierte vídeos y sonido, los hace más pequeños para compartirlos y se queda con una parte.\n- **yt-dlp**: mantén pulsada una carpeta, pega el enlace y descarga el vídeo o solo el sonido.\n- **Cloud Drives (rclone)**: Dropbox, OneDrive, Google Drive, MEGA, pCloud, Box y Yandex Disk como carpetas de la app. Google Drive te pide tu propio identificador de cliente. Los demás servicios de rclone (S3, B2…) se añaden desde la terminal con `rclone config` y salen en la misma lista.\n- **Offline Voices**: más de 160 voces sin conexión para el lector y para todo el teléfono, porque también aparecen en los ajustes de voz de Android.\n- **Il2Cpp Dumper (Rodroid)**: las clases, campos y métodos de un juego hecho con Unity, con sus direcciones. Mantén pulsado el APK (también si está dividido en varios) o `libil2cpp.so` y `global-metadata.dat`. Eliges qué sacar (`dump.cs`, o también `script.json`, `il2cpp.h` y las DLL), el modo CODM y un filtro; ves cómo va y al terminar `dump.cs` se abre en el editor.\n- **Lua 5.4**: ejecuta scripts `.lua` desde su menú, con argumentos, o abre la consola en una carpeta. Ocupa menos de 1 MB y trae `lfs`, `cjson` y `lpeg`.\n\n### 🔑 Key Attestation Checker\n- Otro plugin de la tienda: lo que **certifica el chip de seguridad** de tu teléfono. Bootloader bloqueado o no, nivel de las claves (TEE, StrongBox o software), Verified Boot, parches y la cadena de certificados hasta la raíz de Google.\n- Dice si el **keybox está revocado**, con la lista de Google que trae dentro (se puede actualizar con un botón). Todo lo demás funciona sin conexión, y el resultado se guarda en un archivo. Android 7 o posterior.\n\n### ⬇️ Descargas en segundo plano\n- Al instalar el programa de un plugin o una voz, toca **En segundo plano** y sigue usando el teléfono: una notificación dice por dónde va y desde ella se puede cancelar. Al terminar, otra avisa y abre el plugin.\n- En la tienda, el botón del plugin muestra el porcentaje; tócalo para volver a ver los detalles.\n- **La actualización de OpenManager** también: su ventana tiene ahora **En segundo plano** (o el botón Atrás) y la descarga sigue aunque cambies de pantalla. Para volver a verla, toca Buscar actualizaciones.\n\n### 📂 Almacenamiento de apps duales (opcional)\n- En Ajustes → Marcadores y Barra de Acciones → **Mostrar el almacenamiento dual**, el menú lateral añade el de las apps clonadas, como el 999 de Xiaomi, OnePlus u OPPO. Viene apagado. Algunos teléfonos solo lo permiten con root.\n\n### 📱 Cabecera de Aplicaciones más baja\n- En **Aplicaciones** y **Apps en ejecución** ya no queda una franja vacía encima del título, y la barra y las pestañas son más bajas: caben más apps en la pantalla.\n\n### 💬 Abrir archivos desde WhatsApp y otras apps\n- OpenManager aparece también cuando la otra app **no dice de qué tipo es el archivo**. Antes, Android la dejaba fuera y WhatsApp podía avisar de que no había ninguna app para abrirlo.\n\n### 🔗 Compartir por enlace o QR\n- Mantén pulsados uno o varios archivos → Herramientas → **Compartir por enlace o QR**: el otro teléfono o PC, en la misma Wi-Fi, escanea el código y los descarga sin instalar nada. Las carpetas llegan como ZIP.\n- Solo se ve lo que elegiste y no se puede cambiar nada. Termina al tocar Detener.\n\n### ✍️ Sugerencias en el editor\n- Al escribir, el editor propone **las palabras que ya están en el archivo**, además de las del lenguaje. Enter solo acepta una si la has elegido.\n\n### 🧩 Plugins que vienen con la app\n- **Python Runner** y **Text Translator** ya vienen instalados: no hay que descargarlos de la tienda y ocupan unos 40 KB entre los dos.\n- Se ajustan en **Ajustes → Plugins**, donde también puedes apagarlos. Si ya los tenías, se conservan tus ajustes, y si los tenías apagados, siguen apagados.\n- Sus ajustes están ahora en los 7 idiomas de la app.\n\n### 🌐 Traducir en el editor\n- Selecciona un texto y toca **Traducir**: la traducción sale ahí mismo, y puedes reemplazar el texto con ella. Con **Otra app** la envías a tu traductor de siempre, como antes.\n- Traduce al idioma de la app, y recuerda el último que elijas. Antes empezaba siempre en español.\n- El texto solo se envía al tocar Traducir: a Google, o al servicio que tú pongas en los ajustes. Si prefieres que se use siempre otra app, apaga el traductor en Ajustes → Plugins.\n\n### 🪶 La app pesa menos\n- Las **herramientas de Java** (JAR a DEX, DEX a JAR y ver el código Java) pasan a ser un plugin. La app te ofrece descargarlo la primera vez que las uses: unos 3,5 MB, **una sola vez**, y después funcionan sin conexión.\n- Hacen lo mismo que antes. Necesitan Android 7 o posterior; pasar de JAR a DEX, Android 8. **En Android 6 dejan de estar disponibles.**\n\n### 🛡️ Estabilidad\n- **Cancelar la instalación de un plugin** ahora la detiene de verdad: antes el programa podía seguir descargando por detrás.\n- Con **miles de archivos seleccionados**, salir un momento de la app con el diálogo de borrar o de comprimir abierto ya no la cierra. Compartir demasiados a la vez avisa, en lugar de cerrarse.\n- Si un servidor **FTP deja de responder** (cambias de Wi-Fi, el router se duerme), la carpeta y la copia ya no se quedan esperando para siempre: avisa y vuelve a conectar la próxima vez.\n- Una copia desde **WebDAV** que se corta por falta de respuesta también avisa: antes terminaba en silencio, como si la hubieras cancelado.\n- Una tarea que falla por falta de ",
           "icon": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -164930,14 +164930,14 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff7eee02fa713782d1d02eb2aaa22c140caf900f/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff7eee02fa713782d1d02eb2aaa22c140caf900f/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff7eee02fa713782d1d02eb2aaa22c140caf900f/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff7eee02fa713782d1d02eb2aaa22c140caf900f/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff7eee02fa713782d1d02eb2aaa22c140caf900f/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff7eee02fa713782d1d02eb2aaa22c140caf900f/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff7eee02fa713782d1d02eb2aaa22c140caf900f/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/ff7eee02fa713782d1d02eb2aaa22c140caf900f/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+            "https://raw.githubusercontent.com/uamo11/OpenManager/6ef89e790d88504598bf96608292982f2911a99a/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/6ef89e790d88504598bf96608292982f2911a99a/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/6ef89e790d88504598bf96608292982f2911a99a/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/6ef89e790d88504598bf96608292982f2911a99a/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/6ef89e790d88504598bf96608292982f2911a99a/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/6ef89e790d88504598bf96608292982f2911a99a/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/6ef89e790d88504598bf96608292982f2911a99a/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/6ef89e790d88504598bf96608292982f2911a99a/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
           ],
           "package": "com.y.om",
           "repository": "uamo11/OpenManager",
@@ -164970,18 +164970,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.8.14",
-          "version": "3.8.14",
-          "versionName": "3.8.14",
-          "versionCode": "258",
-          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.8.14",
-          "publishedAt": "2026-12-25T23:02:58Z",
+          "releaseTag": "v3.8.20",
+          "version": "3.8.20",
+          "versionName": "3.8.20",
+          "versionCode": "259",
+          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.8.20",
+          "publishedAt": "2026-12-26T08:34:33Z",
           "apk": {
-            "name": "OpenManager-v3.8.14-release.apk",
-            "id": 943214317,
-            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.8.14/OpenManager-v3.8.14-release.apk",
-            "size": 33940491,
-            "sha256": "98f561482701d2318413998384ba366e39a893c347223ff5f37fdccd926bcc43",
+            "name": "OpenManager-v3.8.20-release.apk",
+            "id": 945350551,
+            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.8.20/OpenManager-v3.8.20-release.apk",
+            "size": 30361296,
+            "sha256": "9317123fcadfd0ad0fa33c4035d1c61f144ea0c8cb3dbec5973f5081adcc97d6",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "31db402d37caaf085204e622271068c9a46471b9973270bba4605a259be6c428"
@@ -165057,7 +165057,7 @@
             ],
             "minSdkVersion": 23,
             "targetSdkVersion": 36,
-            "downloadCount": 43
+            "downloadCount": 64
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -530079,7 +530079,7 @@
           "name": "A11yMCP",
           "shortDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`*",
           "longDescription": "`자체 (Display 0)` · `가상 (기기 해상도 PiP)` · `데스크탑 (1920×1080 PiP)` 전환 시 포커스 격리가 자동 조절되며, 가상 디스플레이 창은 **`ON(PiP) / 알약 / 원형 버블 / OFF(헤드리스)`** 4단으로 전환할 수 있습니다. PiP 전체화면 이동 후에는 단일 **`PiP로`** 플로팅 버튼(탭: PiP로 복귀 · 드래그: 이동 · 길게 누르기: 숨김)으로 바로 되돌릴 수 있습니다.\n\nPiP를 상단 알약이나 커맨드 반응형 원형 네온 버블로 접어두고, 메인 화면 잠금을 풀지 않은 채 백그라운드에서 앱을 조작합니다.\n\n`Display 0` 제어 중 Gemini 5색 회전 테두리(1탭 `[■ 중지]` 긴급 정지)와 AMOLED 올블랙 오버레이를 제공하며, 작업 완료 시 **글래스 · 벨벳 · 펄스** 3종 스테레오 완료음(알림 볼륨)과 햅틱을 선택해 미리듣기할 수 있습니다.\n\n자체·가상·데스크탑 모든 디스플레이 모드에서 동작하는 **고속 모드(핵심 26개 초경량 스키마)**를 지원하며, `1005:C \"매장명 | 배달팁 0원\"` 형태의 초압축 출력(클릭 가능한 카드 하위 텍스트 자동 병합), 액션 응답 `ui_diff` 동봉, 고속↔전체 모드 자율 전환(`a11y_set_tool_mode`)으로 턴 수와 토큰을 최소화합니다.\n\n현재 앱 위 오버레이 선택/입력 팝업(`a11y_dialog_*`), 캡차·OTP 직접 조작 인계(`a11y_handover`), 터치 통과 포인터와 멀티라인 안내 배너(`a11y_guide_user`, `watch_gone`/`watch_text` 자동 완료)를 상황별로 구분해 제공합니다.\n\n볼륨 다운 3연타 킬스위치, **MCP 보안 보호 3종**(위험 액션 가드 `RiskGuard` · 민감 액션 사전 승인 시트 · 앱 화면 캡처 방지)과 **`루틴에서도 위 설정 따르기`** 토글(기본: 루틴 자동 통과), 한국 금융·인증 앱 26종 차단 프리셋, `제어/상태 → 디스플레이`의 **화면 리스 (`잠금` / `허용`)** 토글, 그리고 Full 전용 **Shizuku ON/OFF 글래스 위젯(2×1 · 1×1)** 을 제공합니다.\n\n평상시 신규 인증을 `HTTP 403`으로 차단하고, 상단 스위치나 1회용 OTP 발급 시 5분간만 엽니다.\n\nPKCE S256 · Device Flow와 5분 유효 OTP를 모두 지원하며, 5회 실패 시 지수 백오프로 잠깁니다.\n\n별도 앱 설치 없이 `https://..ts.net` 외부 공개 및 Tailnet 내부망 모드를 전환합니다.\n\nAI 호출 없이 저장된 루틴을 즉시 실행하고 전체화면 로그/스크립트 뷰어로 확인합니다.\n\n`a11y_ocr(from_screen=true)`로 5개 문자권(한·영·일·중·힌디) 텍스트와 실제 화면 탭 좌표를 이미지 토큰 없이 추출합니다. **`[설정 → 로컬 LLM]`**에서 MCP/툴 호출·한국어 특화 추천 GGUF 모델 9종(Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B 등)을 내려받아 **Vulkan → OpenCL → CPU** 단계적 폴백으로 오프라인 추론하며, 네이티브 GPU/PSS/RSS 모델 메모리 대시보드·비동기 모델 전환/해제·즉시 취소 다운로드·**등록된 전체 `a11y_*` MCP 툴을 제어하는 로컬 AI 에이전트(`a11y_local_llm(action=\"agent\")`, 2단계 툴 카탈로그·온디맨드 화면 수집·`a11y_find_tools`·실행 횟수 1~30·로그 지우기)** 및 **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, `Last-Event-ID` SSE 재전송)**을 지원합니다.\n\n디지털 시계 `TimePicker`로 매일/매주/간격/1회 주기를 설정하고 **대상 바로가기** 후 뒤로가기로 원래 탭에 복귀합니다. 마지막 조회 탭을 기억하며, 즐겨찾기·루틴·예약작업·트리거 카드를 길게 눌러 위아래 순서를 바꿀 수 있습니다.",
-          "changelog": "## A11yMCP v2026.12.26-02\n\n### 주요 변경사항\nCI llama.cpp 검증 커밋 고정(업스트림 OpenCL 컴파일 오류 수정) 및 Legacy VD 우선·main 전환 버그 수정 릴리즈\n\n### 커밋 내역 (v2026.12.26-01..v2026.12.26-02)\n- Pin llama.cpp to known-good commit in CI workflows to fix OpenCL build failure (`61c4c57`)",
+          "changelog": "## A11yMCP v2026.12.26-03\n\n### 주요 변경사항\n빈 A11yMCP 토스트 방지 (a11y_toast 공백 차단 및 message/msg 별칭 폴백, 가상 디스플레이 빈 error 문구 방어)\n\n### 커밋 내역 (v2026.12.26-02..v2026.12.26-03)\n- Prevent blank A11yMCP toasts by guarding empty text/error and supporting message/msg aliases (`4c7fed7`)",
           "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
           "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
           "declaredRequiresShizuku": null,
@@ -530117,18 +530117,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2026.12.26-02",
-          "version": "2026.12.26-02",
-          "versionName": "2026.12.26-02",
-          "versionCode": "781",
-          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.26-02",
-          "publishedAt": "2026-12-26T04:56:00Z",
+          "releaseTag": "v2026.12.26-03",
+          "version": "2026.12.26-03",
+          "versionName": "2026.12.26-03",
+          "versionCode": "782",
+          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.26-03",
+          "publishedAt": "2026-12-26T08:34:21Z",
           "apk": {
             "name": "a11ymcp-full.apk",
-            "id": 944531971,
-            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.26-02/a11ymcp-full.apk",
+            "id": 945349797,
+            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.26-03/a11ymcp-full.apk",
             "size": 20040339,
-            "sha256": "db48ff899d275e8f082a6e082da5ea73f893d447977987ad86a51f9f88340dcf",
+            "sha256": "1c131803985ec45f05ee32fcee5ef82f874a95a69572be97fe4b56e8c7073c10",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -530266,7 +530266,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 5
+            "downloadCount": 8
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -621641,6 +621641,95 @@
       "results": {
         "deferred_update_guard": 1,
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2564,
+      "totalApps": 913,
+      "sourceTypes": {
+        "open_source": 349,
+        "source_available": 518,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 739,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 872,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 686,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T09:46:33.162524+00:00",
+      "checked": 2,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_budget": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
