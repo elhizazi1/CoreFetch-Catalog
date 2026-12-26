@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:46:29.349391+00:00",
+  "generatedAt": "2026-12-26T09:01:25.628507+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -29457,26 +29457,26 @@
     {
       "name": "RootKit · 越狱助手（Flutter + Shizuku）",
       "shortDescription": "把本项目的 root 链（CVE-2026-64560 → cred 两阶段写 → 自制内核模块 → KernelSU LKM）",
-      "longDescription": "把本项目的 root 链（CVE-2026-64560 → cred 两阶段写 → 自制内核模块 → KernelSU LKM）\n\n打包成手机端 App：**Shizuku 提供 shell 身份，App 负责编排、显示阶段/状态/成功率/建议**，\n\n环境检查 · 资产部署   （x645 / pc / module.ko / ml2 / ksupatch / ksu_template.ko → /data/local/tmp/rk；\n\n① SELinux → Permissive   （零写 selinux alias，最多 4 轮 × 4 发，单发 77%）\n\n② 候选进程捕获 cred      （perf kmem_cache_alloc(324) + 一次成功 capset）\n\n③ 零写 cap_bset          （cred+0x48 = 0，最多 3 轮 × 8 发，按 bit16 排序目标）\n\n④ 指针写 cap_effective    （cred+0x40；必须 mode 4，mode 3 在 parent=0 时会写 0x8 触发 panic）\n\n⑤ 加载模块 → uid=0       （候选自己 finit_module；模块做 uid=0 + 全 caps + 恢复 selinux initialized + 起 5556 root shell）\n\n⑥ 补丁 + 加载 KernelSU   （ksupatch 写 kallsyms 绝对地址 + ml2 装载 LKM，allow_shell=1）\n\n⑦ su 验证 · 跳转         （su -c id 通过 → 自动打开 KernelSU；成功后状态变为「越狱成功」）\n\n界面上每个阶段有：**状态**（待执行/进行中/成功/失败）、**命中率**（tries/hits）、\n\n`6.12.58-android16-6-g3a7ac1674240-abogki541502914`（MagicOS 11.0.0.110 / ASB-2026-09）。",
-      "changelog": "## v1.0.18\n\n### 修复\n- **permissive 阶段「判据通过但内核零写入」**：App 只下发 `P645_FORCE_LEFT`，而载荷构造 `fake_node`\n  读的是 `P645_LEFT`（符号 `g_left_arg`，配置结构 `+0xA8`）；`P645_FORCE_LEFT` 要更晚一步才回填进\n  同一个字段，而 `fake_node …` 打印与 `WARN mode4 left==0` 判断都发生在回填**之前**。只给前者时\n  `fake_node.left` 可能是 `0`，`mode=4` 退化到 `rb_left == 0` 的 case1 分支 —— race 命中、判据成立，\n  但 `rb_erase` 不产生任何写，permissive 永远不落地（stderr 里那句 `WARN mode4 left==0 … 无写入!`\n  就是现场特征）。现在两个键同值一起下发。\n\n### 新增已验证机型\n- **HONOR BKQ-AN10（Magic8 Pro）**：内核 `6.12.58-android16-6-g3a7ac1674240-abogki541502914-4k`\n  与 MLY-AN00 逐字符一致，`physBase` / `selinux_state` 偏移直接复用；整链实测通过\n  （`ksupatch` 225/225 符号、`ml2` `finit ret=0`、`su -c id` 返回 `u:r:ksu:s0`）。\n  同镜像机型（WIN RT2 / BRT-AN00）此前已通过 ①–⑦。\n- 补充 6.12 实测事实：`struct cred` slab objsize = 192，但 caps 偏移与 6.6 相同\n  （`cap_permitted@0x38` / `cap_effective@0x40` / `cap_bset@0x48`）——差异在尾部，改 cred 偏移是错的方向。\n\n### 工程\n- x645 的 env 串抽成 `lib/x645_env.dart`，新增 `test/x645_env_test.dart`\n  （漏键 / 粘键 / 重复键 / 整串 golden）。\n- CI `build-debug` 在打 APK 之前跑 `flutter test`（纯 Dart，几秒）；删掉 Flutter 模板遗留、\n  引用不存在 `MyApp` 的 `test/widget_test.dart` —— 也就是说以前这份\"单测\"从来没跑过。\n- 文档对齐：`docs/04-benchmark.md` 的复现命令补 `P645_LEFT`（原文缺这一项，照抄会复现旧 bug）；\n  README 补 BKQ-AN10 与 `-4k/-8k/-16k` 后缀按同镜像归一化的说明。\n- **许可证（#9）**：仓库转为 **MIT License**，并对 KernelSU 相关的二进制/源码补齐 GPL-2.0 合规材料（`COPYING` / `NOTICE` / `SOURCE_OFFER` / 源码与 `SHA256SUMS`）。\n\n### 贡献者\n- [@mayuxiao2021](https://github.com/mayuxiao2021)\n- [@No-World](https://github.com/No-World)\n\n**Full Changelog**: [v1.0.17...v1.0.18](https://github.com/No-World/rootkit/compare/v1.0.17...v1.0.18)\n\n### 安装\n- 支持内核：`6.12.58-android16-6-g3a7ac1674240-abogki541502914`（含 `-4k`；vermagic 逐字节相同）\n- **不打算 root 请立刻关闭本页并升级系统**\n\n> 命中后仍有概率内核 panic 重启（固有效果）；软重启不清内核状态，异常时请硬重启。",
+      "longDescription": "把本项目的 root 链（CVE-2026-64560 → cred 两阶段写 → 自制内核模块 → KernelSU LKM）\n\n打包成手机端 App：**Shizuku 提供 shell 身份，App 负责编排、显示阶段/状态/成功率/建议**，\n\n环境检查 · 资产部署   （x645 / pc / module.ko / ml2 / ksupatch / ksu_template.ko → /data/local/tmp/rk；\n\n① SELinux → Permissive   （零写 selinux alias，最多 4 轮 × 4 发，单发 77%）\n\n② 候选进程捕获 cred      （perf kmem_cache_alloc(324) + 一次成功 capset）\n\n③ 零写 cap_bset          （cred+0x48 = 0，最多 3 轮 × 8 发，按 bit16 排序目标）\n\n④ 指针写 cap_effective    （`3:cred+0x38:cred+0x40`；值节点改挂同一 cred 的全零 cap 区 `cred+0x30` 当哑节点\n\n（`P645_PTRW_TERM`，默认开）⇒ 收尸时 `leftmost` 归零、不进颜色回溯 ⇒ 不再有延迟 panic）\n\n⑤ 加载模块 → uid=0       （候选自己 finit_module；模块做 uid=0 + 全 caps + 恢复 selinux initialized + 起 5556 root shell）\n\n⑥ 补丁 + 加载 KernelSU   （ksupatch 写 kallsyms 绝对地址 + ml2 装载 LKM，allow_shell=1）\n\n⑦ su 验证 · 跳转         （su -c id 通过 → 自动打开 KernelSU；成功后状态变为「越狱成功」）\n\n界面上每个阶段有：**状态**（待执行/进行中/成功/失败）、**命中率**（tries/hits）、",
+      "changelog": "## v1.1.0\r\n\r\n### 新增\r\n- **CVE-2026-98260 独立路线（选项可切换：64560 / 98260）**（#17）\r\n  - ONE_SHOT 一发全链：一次 UAF → `uid0 + enforce=0 + cap16` → 当场 slide → 自研 kopatch → `finit(KernelSU)` → ksud 子命令一套（install / feature / post-fs-data / services / boot-completed / sepolicy / resetprop / initrc）→ su 验证。\r\n  - 路线内资产 9 件：`rk98260`、`rk98260_run.sh`、自研 `rk98260_kopatch`、`tiny`、`syms_61258.txt`、`ksud_kernelsu.manager`、`libadbroot.so` 等（不再依赖第三方链代码）。\r\n  - 两枚开关：**加载 KernelSU**（`KSU_ENABLE`）与 **启用 su**（`SU_ENABLE`）。\r\n  - 真机验证：5/5 个 boot 全链成功（attempt 1/30），`su -c id → uid=0(root) context=u:r:ksu:s0`；不自动跳 KernelSU 管理器。\r\n- **64560 载荷优化**（#16）：assets 重编（x645 / pc / ksupatch）—— 落地判据 `is_landed_node`、mode4 `node+0x20=0`、drain `min_drain=4500`、pc bit16 口径 `((cred+0x40)>>16)&1`、ksupatch vermagic 改写 + SHN_XINDEX；真机全链验证通过。\r\n\r\n### 修复\r\n- **64560 命中后 5–9 分钟延迟 panic（issue #14）**（#22）：mode3 哑节点终止链（`P645_PTRW_TERM`，默认开，=0 可回滚）—— 值节点 right 改放同 cred 的全零 cap 区（`C=cred+0x30`），`rb_next` 停在 C、`leftmost=NULL` 收尾，不进 `____rb_erase_color`、不解引用野指针。真机命中后 38 分钟无 panic（boot_id 不变、uptime 连续）。\r\n- **冷启阶段停在 1/5**（#20）：选项读取异步导致的阶段竞态（`_optionsLoaded` 门控 / `_stage` 空安全 / 读完选项重探）。\r\n\r\n### 改进\r\n- **日志终端式自动滚动**（#20）：只有贴底才自动跟随，上翻停住并显示「新日志 ↓」按钮（点回底部恢复跟随）。\r\n- **设置页**（#19）：温度闸强度改为下拉框（与开关同一行）；新增「启动时检查软件更新」开关；更新弹窗新增「不再提醒」复选框；补回手动「检查更新」入口。\r\n- **开跑前就绪度检测**（#15）：tracefs / 事件 / 内存就绪才开打（可关）。\r\n- **重构**（#21）：`lib/main.dart` 按职责拆分（2344→343 行）：`update_controller` + `ui/*` + `ui/dialogs/*`（纯搬运不改行为）。\r\n\r\n### 贡献者\r\n- [@No-World](https://github.com/No-World)\r\n\r\n**Full Changelog**: [v1.0.18...v1.1.0](https://github.com/No-World/rootkit/compare/v1.0.18...v1.1.0)\r\n\r\n### 安装\r\n- 支持内核：`6.12.58-android16-6-g3a7ac1674240-abogki541502914`（含 `-4k`；vermagic 逐字节相同）\r\n- **不打算 root 请立刻关闭本页并升级系统**",
       "package": "com.noworld.rootkit",
       "repository": "No-World/rootkit",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.18",
-      "version": "1.0.18",
-      "versionName": "1.0.18",
-      "publishedAt": "2026-11-17T06:39:30Z",
-      "versionCode": "10018",
+      "releaseTag": "v1.1.0",
+      "version": "1.1.0",
+      "versionName": "1.1.0",
+      "publishedAt": "2026-12-26T07:49:31Z",
+      "versionCode": "10100",
       "icon": "https://raw.githubusercontent.com/No-World/rootkit/b4c5fc1352df19cad96d89598d7cb1560572605f/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "releaseUrl": "https://github.com/No-World/rootkit/releases/tag/v1.0.18",
+      "releaseUrl": "https://github.com/No-World/rootkit/releases/tag/v1.1.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 12,
       "apk": {
-        "name": "RootKit-v1.0.18.apk",
-        "size": 19430199,
-        "download": "https://github.com/No-World/rootkit/releases/download/v1.0.18/RootKit-v1.0.18.apk",
+        "name": "RootKit-v1.1.0.apk",
+        "size": 24498565,
+        "download": "https://github.com/No-World/rootkit/releases/download/v1.1.0/RootKit-v1.1.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.INTERNET"
@@ -29490,7 +29490,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 322,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "0e53f61ff75d021faa9abe480b3b4cba4a08bd1028e9065f3e5fdc8fce1ef866"
@@ -84761,18 +84761,18 @@
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "optional",
-      "releaseTag": "V1.4.1",
-      "version": "1.4.1",
-      "versionName": "1.4.1",
-      "publishedAt": "2026-12-26T05:02:28Z",
-      "versionCode": "10",
-      "releaseUrl": "https://github.com/redz-hong/ShizukuBridge/releases/tag/V1.4.1",
+      "releaseTag": "V1.4.2",
+      "version": "1.4.2",
+      "versionName": "1.4.2",
+      "publishedAt": "2026-12-26T07:45:38Z",
+      "versionCode": "11",
+      "releaseUrl": "https://github.com/redz-hong/ShizukuBridge/releases/tag/V1.4.2",
       "embeddedIcon": "data:image/webp;base64,UklGRhgEAABXRUJQVlA4IAwEAACQHQCdASqwALAAPj0ejkSiIaGUOoQMIAPEsbdwufh6iv/vH45bNH1z8R/yK5CPtbzyZ1+lb8H0mPMA/Rj/LdSLzAecB/AP1V7AD+gf6rrAPQA/gH+A9Kr9qPgm/cn9gPZE6gCYv0S/TB+M3OrKYuAfw21BTJv1p8034/vbRbOzRPLtlmieXbLNE8uzVL/mTVkW9e1I0VXo+iPeahw5J4phPaV5iNLmzoPlrHUydOPqyj7htwEb7DWe/i7YrrQIDeIQcgiK2j8ydB8y0NY9Mzd9XRHTjoDsZ8wK0VTXxH26ZozgLTDdgG2r6XbLNE8u2WaJ5dsSAAD+/nxK2sxnOZ1Tch+FoCUUAAABSHJcKTn37Px+QgANcHIN1+U+jnM0ozRtgDgTkSYyfWmYWvpTuOzuic96IAC6m+L81kiyFTjb8DMii6IlH3QGgB6ncYuezvasQr5GkFM493bl3b000u3sLoR83JQDpMApAeN5RytwHNRQhm6GhtDI+DCguDBf/hTJZ/gKGG1PbwrRJ6vknjg2HcmifCTcAPfQJ/Y4QBz3VDsyvKv16BbWcLcEKbIH7TnvQj4Oks2LenTVUPeOIJXbO5cDPVDUxfVv290u+mqEkzXJzAjff/hN0V71KLK/WBE3q/avby2yeKvX/6+74V5/FAgwOVaG1jygmKIzXbJ92lO2+90Ox/ufgWZLqy3+tyiu4+enctOBNjzG60ra4DjhSCSjsNEuOwquQUEMbpHhp0vfoIlgL4zaUwaYnm4kTup0iCKEAi4KjsCZr2vZm+kr1TbgKyGGnuD9UhSx5cKg+e7Wf/Q//BVlpO7rk+PTqP9z/9oz/GnKTsi7folQy8m5+coTLfYFuGIV5FdL7qctG7T4ZSvhn4790SUhjoODC8zp118AQXzH5bx+/ElA/mUKUgqdVrPkF7ykjSSSXEISBignqw9r3sK6qhx7Jn2J76IvoiZvfrMJncxvoFcoUQaiwsmFD7X1f1FNcUNWUXh7DS7KQVFu5wxeMg4W9gdL0kMii7cpF6ND0Yq/Mco/0LJjtZa+dkciWhsNjac6Zi5AJ9Ax5lIGsY/PpZPqcATdr7FEcE4wh9vTMn79dZCtoVrk8rgNmaLJA2ggFf0pmHSSd+8dJ7uuVgl2vcAOp0chZub9RFEprb97QFFaI2m/n93VrTk+Lm/7xkjZVt1+JtiNj07/CKfsJsQOWn1lVepJNk2uMw34WolfMdsX+rZfRbMkXFv/LD4UkwLr3coHdwp1YVSIq9NFwL3Rvn0egdOxQEeyPm+zsWJPw82rVClxeIB+HuAsgvhfPd65y60jCDvspFh/y/wQZT+X3NV75BJ/nWUeC3Evvj9vfjcNzL3jPvKy+MXbhHff4AAAAAAA",
       "githubStars": 0,
       "apk": {
         "name": "app-release.apk",
-        "size": 102372,
-        "download": "https://github.com/redz-hong/ShizukuBridge/releases/download/V1.4.1/app-release.apk",
+        "size": 103052,
+        "download": "https://github.com/redz-hong/ShizukuBridge/releases/download/V1.4.2/app-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
