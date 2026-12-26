@@ -130285,7 +130285,7 @@
           "name": "vigil",
           "shortDescription": "No-root, zero-background push diagnostics for HyperOS — check live FCM status from Quick Settings, spot background limits, and jump straight to the right system settings.",
           "longDescription": "No-root, zero-background push diagnostics for HyperOS — check live FCM status from Quick Settings, spot background limits, and jump straight to the right system settings.\n\nBuilt for unrooted daily-driver HyperOS devices that want clear push visibility without unlocking the bootloader, running background services, or leaving debugging enabled:\n\nSeeing `FCM connection: unknown` on first launch is normal — core checks work immediately, while live FCM telemetry and sleep/freeze checks unlock after one optional grant:\n\nFull commands, multi-user/work-profile notes, and revoke steps live in [One-Time Diagnostic Grants](docs/DIRECT_DIAGNOSTIC_ACCESS.md#english).\n\n1. **Check proxy routing and node stability**: Make sure `mtalk.google.com` and `alt1`–`alt8-mtalk.google.com` (TCP `5228`, `5229`, `5230`, `443`) are **not matched to `DIRECT`** on networks that cannot reach Google reliably, and avoid nodes with aggressive idle NAT timeouts.\n\n2. **Relax limits on your VPN / proxy app**: Watch it from **Apps → Choose apps** (**All** filter), then enable **Autostart**, **Unrestricted** battery policy, and optionally **Recents lock**.\n\n3. **Compare Wi-Fi vs mobile data**: Tap **Push server network** inside **Environment** (when reachable or offline) to open the Internet panel and isolate router or carrier NAT drops.\n\nStock Android typically waits ~30–64 minutes before Deep Doze; Vigil displays a tip whenever entry delay is under 5 minutes. At the Android Deep Doze layer, **high-priority FCM** (most instant messaging) can still wake the device as long as the target app is not frozen by HyperOS `greezer`, whereas **normal-priority FCM** (some email or non-urgent alerts) may be batched — per-app battery exemption does not change FCM priority. Check that Battery Saver or scheduled Sleep mode is off; only if you previously wrote custom `device_idle_constants`, follow [Step 3 of the Troubleshooting Guide](docs/PUSH_TROUBLESHOOTING.md#step-3-diagnose-deep-sleep-shortened-under-1-minute-and-check-reversible-adb-reset) for reversible ADB checks.\n\nLicensed under MIT — see [LICENSE](LICENSE). Based on [ReedGAOOO/FCMGuard-HyperOS](https://github.com/ReedGAOOO/FCMGuard-HyperOS), with HyperOS policy research informed by [dingwen07/hyperos-fcm-fix](https://github.com/dingwen07/hyperos-fcm-fix).",
-          "changelog": "## 更新内容\n\n- 新增脱敏诊断日志导出与一键保存到下载：在「设置 → 问题排查」和「关于」中新增「导出日志」入口，本地自动脱敏后支持分享文件、一键保存到系统下载目录或复制全文，方便快速定位推送异常。\n- 新增应用列表实证角标与按需扫描：已获诊断权限时在应用页直接展示「仍处冻结」「FCM 广播未响应」等实证提示，默认优先诊断已关注应用、切换「查看全部」时再按需补扫，并在强行停止的应用详情中补充「打开应用」快捷按钮。\n- 新增 HyperOS 防冻结名单重置提醒：从应用电池设置返回 Vigil 时自动复核 Play 服务是否被系统移出省电无限制名单，若被重置则立即提示并支持「前往补回」。\n- 优化授权引导与全局轻提示体验：未授予诊断权限时点击连接页提示可直达「设置 → 诊断权限」，电脑 ADB 授权整合为单行命令，同时将全应用操作反馈统一为支持滑动关闭的底部居中胶囊提示条。\n\n## APK SHA-256\n\n```\n81df2aac345c1b099d52b75f8b3f41a6127f7ff31b00d35236abcf8144272fec  Vigil.apk\n```",
+          "changelog": "## 更新内容\n\n- 新增首页与电池返回提示原地补回防冻结名单：在 HyperOS 上当 Play 服务被移出防冻结名单且 Shizuku 正在运行时，可直接从首页「运行环境」或电池设置返回提醒中原地确认补回，无需跳转设置页。\n- 新增首页就地启动 Shizuku 快捷引导：当 Shizuku 已安装但未运行时，首页「运行环境」提供「启动 Shizuku」快捷入口并原地给出启动或前往设置引导，启动后自动收起并切换为一键补回。\n- 新增快捷设置磁贴未防冻结副标题提示：下拉展开快捷设置磁贴时，若 Play 服务已连接或已断开但不在 HyperOS 防冻结名单中，副标题会直接提示「Play 服务未防冻结」，主标签与零后台行为不变。\n- 新增「通过电脑 ADB 补回」入口与重置说明：在「设置 → Play 服务防冻结」卡片中提供单行跨平台电脑 ADB 补回命令，便于未安装 Shizuku 时安全追加，同时说明安装或卸载应用及部分重启更新也可能触发名单重置。\n\n## APK SHA-256\n\n```\n19a338967f67a2813576a8c749eb6d625e0995841594b87736e7fdf28ba1448b  Vigil.apk\n```",
           "icon": "https://raw.githubusercontent.com/qhsailing/vigil/7ec93d5a3968a4647937ba921e43a8e91b62c3d0/docs/assets/vigil-logo.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -130317,18 +130317,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRtgDAABXRUJQVlA4IMwDAABwGQCdASqAAIAAPj0cjUQiIaGSS40oIAPEs4A0KPT7uBVANsB5gP2A6gHk3dYB6AH6zdaR+2f7K+0dq1fSDtH/q/2AYgDep/XvqA1QXbdYAd4n+J/4XjBqAH8A/o3/T/qv8v9qP/g8t30f/1/cJ/lH9V/4fYdIvp3MKcfiE4ZBNBSXnIIAUCEPXOzikCMkmqyn3QG0tXgkfVl4x2yJzioHGbXB4bicH417jgPTEU5ZeDa/aO3dpM3HcRa2tp2gMck0Jkf4UvAK1PT5dMocmh0ArLjPwAD+/WMIc38KLe/H/KZ/1X5clBUi06sTpYtvFGyVj0/1C8N6S8d7xr+QzWHfpCpaZf+Taaf5rZD+UfHb4UjWx0+AB4NzUY+FRbhofn0u7lK3xhQpoR5a22+dQB3K4AXBysEcGkKdqnSwfqgSvDHT/SxKeKErNxptRHRrUyyHz6d765c9Ue/PQL7vycWgrM1xUy9a+yLQ/je+e4T9rD7//MF7pEI0braEtWEZr6nfPd4KVHeWw6kvbR+kuyDXIG9UXXT/+KBi6Gdf9DCN9/4NWZnf/6RsOr0koS6lxiW70sSIDQyj/621/0ufoquq6lRMv4iied0pOR4olR7jr5HpxhFg7xlGkZfevNtujT9w5Tq4WMEF4gumYEP/aOyOh2Ck6WCzqQrtHMcLp8Ncr5yNvo8oKcDFe52tUQgSUgx/klzXpXoO9BCdaDUrPAdlQHl40Sd5uPqLqetgF+vSj8t8H3S2wvsjV+y898ZqVfQfp/YSlhIL6ytqcQNMc2LzgcRkxydDv0GoH6xJ4Ln251/+i40vnOOjnWNBY9P9Qp0Ul98VgeJ8kLk4wQl3VCVLWU7Rrx88phyUuKqV1j8L2VnmjVy+HY+st+9vhLBYZ6pOj/2jsjoeLjps+DzzQsh/74jRKT79rpRAft64+BNyOzWO4OxAT2tE182hiIb9+49jYP24FfODwyTJgoptgSB6yFJ7cyyNBZ4WMKVEdKNqhjCjdqPZsQL6tJlaxtPm94pHh2+8Wv3Gp/+vLO5lJkl7SLm6/1037kiiqgBv2+gDPU9hMtTztlIz01x+weGE64kiHgH83u9QTvjzJ16zAXWyI43sGFVanZnH3tuD34y+esdAFIJGesWax8NyircP45JXvas1z72zWtjo73hIYBbk7LHZP58L67rSm2o3kOTBCI/Pz3PD0R9aTfB1AEIWrxvOno6gFl90UbiHHEKomX7rfd/7c9n+Gc9+zc3bnGNQWLrP/gqHA8mNKhPbm8C3qAvp/hqPQhy2AAAAAAA=",
-          "releaseTag": "v1.4.4",
-          "version": "1.4.4",
-          "versionName": "1.4.4",
-          "versionCode": "20",
-          "releaseUrl": "https://github.com/qhsailing/vigil/releases/tag/v1.4.4",
-          "publishedAt": "2026-12-12T16:29:57Z",
+          "releaseTag": "v1.4.5",
+          "version": "1.4.5",
+          "versionName": "1.4.5",
+          "versionCode": "21",
+          "releaseUrl": "https://github.com/qhsailing/vigil/releases/tag/v1.4.5",
+          "publishedAt": "2026-12-26T04:03:50Z",
           "apk": {
             "name": "Vigil.apk",
-            "id": 870861401,
-            "download": "https://github.com/qhsailing/vigil/releases/download/v1.4.4/Vigil.apk",
-            "size": 2841746,
-            "sha256": "81df2aac345c1b099d52b75f8b3f41a6127f7ff31b00d35236abcf8144272fec",
+            "id": 944346890,
+            "download": "https://github.com/qhsailing/vigil/releases/download/v1.4.5/Vigil.apk",
+            "size": 2855842,
+            "sha256": "19a338967f67a2813576a8c749eb6d625e0995841594b87736e7fdf28ba1448b",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "d4efcc7a346e2b717b6da7d0a1dd730864686b525bd1fa005dacda01729f604a"
@@ -130361,7 +130361,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 37,
-            "downloadCount": 149
+            "downloadCount": 7
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -147176,7 +147176,7 @@
           "name": "Buge Files",
           "shortDescription": "A simple, easy-to-use, and powerful file manager",
           "longDescription": "Buge Files is a modern, lightweight and privacy‑friendly file manager\nthat helps you browse, organize and manage files stored on your device.\n\nBuilt with Material Design 3 Expressive, it offers a clean and intuitive\ninterface for efficient file browsing and storage management.\n\n<b>Features</b>\n<ul>\n    <li>Browse and manage files and folders with a modern card-style layout</li>\n    <li>Storage overview with visual progress indicators</li>\n    <li>View file details including size and modification date</li>\n    <li>Switch between multiple languages and Light, Dark, or System theme</li>\n    <li>Toggle visibility of hidden files and folders</li>\n    <li>Modern, clean and minimal UI</li>\n    <li>No ads, no analytics, fully open source</li>\n</ul>\n\n<b>Notes</b>\n<ul>\n    <li>Requires Android 8.0 (API 26) or higher</li>\n    <li>ROOT is optional / available for rooted and authorized devices</li>\n    <li>Shizuku is optional / available for installed and authorized devices</li>\n    <li>Local-only file access, so your data stays on your device</li>\n</ul>\n\nSource code: https://github.com/BugeStudioTeam/Buge-Files",
-          "changelog": "**3.72.92**\n\n**Added**\n- Open With\n- Open As\n- Allow setting as default archive or text preview app\n- Extraction functionality\n- Last visited highlight\n- Dual-pane mode\n- Swipe dual-pane mode\n- Shared codebase with other FM (BST.FM.lib)\n- Back to parent directory entry\n- Ability to exit the keyboard in the search menu without returning to the home screen, and to select files while searching\n- Sliding marquee to mitigate text truncation bugs\n- About window\n\n**Fixes**\n- Task list corresponding options not cleared after operations\n- VC 136 crashes with an ANR and Java trace when observing 102 MiB TIFFs\n- SMB connection timing out on Android 17\n- Refresh beam in Two-pan-Mode\n- File modification time changed when copying files\n- Root directory search functionality\n\n**Optimizations**\n- Improved interface UI\n\n**Contributors of this version:**\n- @cynex1068\n- @TobiasBBesemer\n- @0009-0009-1013-986X\n- @YourLocalAndroidNerd\n- @AndrzejKowalski9917\n- @glxguard",
+          "changelog": "**3.90.101**\r\n\r\n**Added**\r\n- Rewrote text editor\r\n- Added highlighted search button\r\n- Reorganized all settings options and groups\r\n- Added category capability for storage selection list\r\n- Added navigation bar customization\r\n- Added pill navigation\r\n- Added search box hide functionality\r\n- Added APKS, XAPK, and APKM support\r\n- Added multi-APK merge installation\r\n- Added install to specified work profile\r\n- Added default page setting\r\n- Added ultra-detailed attribute content\r\n- Added external device access to private directories\r\n- Added image swipe functionality\r\n- Added hide toast message capability\r\n- Added video playback functionality\r\n- Added setting to keep the \"+\" button always visible\r\n\r\n**Removed**\r\n- Removed hide recents setting option\r\n\r\n**Fixes**\r\n- Fixed attribute box being too tall and brought it under control\r\n- Fixed internal storage requiring \"Refresh list\" click for copied files to appear\r\n- Fixed files disappearing after renaming .nomedia\r\n- Fixed \"Copied\" and \"Deleted\" toast bars positioned too high; moved to bottom\r\n- Fixed image preview interface buttons not working\r\n- Fixed text editor unable to scroll category box\r\n- Fixed layout issues caused by text editor rotation\r\n- Fixed history restoration issues caused by text editor rotation\r\n\r\n**Optimizations**\r\n- Improved pill navigation style and appearance\r\n\r\n**Contributors of this version:**\r\n- Viktor_Orban_67\r\n- @TobiasBBesemer\r\n- @brucetheelephant\r\n- @Eziscar\r\n- @cynex1068\r\n- @danielytbr-mc\r\n- @koko258369\r\n- @stardomains3",
           "icon": "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/6b90517a2081eaece83ccb6d0b319c3b86035d9f/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -147195,12 +147195,12 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/59f36a816526c8832851fb444e1ef1cc71a7c03d/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/59f36a816526c8832851fb444e1ef1cc71a7c03d/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/59f36a816526c8832851fb444e1ef1cc71a7c03d/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/59f36a816526c8832851fb444e1ef1cc71a7c03d/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/59f36a816526c8832851fb444e1ef1cc71a7c03d/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/59f36a816526c8832851fb444e1ef1cc71a7c03d/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
+            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/a186684aef078e4c69dabfd474e2c0e72affa92b/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/a186684aef078e4c69dabfd474e2c0e72affa92b/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/a186684aef078e4c69dabfd474e2c0e72affa92b/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/a186684aef078e4c69dabfd474e2c0e72affa92b/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/a186684aef078e4c69dabfd474e2c0e72affa92b/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/BugeStudioTeam/Buge-Files/a186684aef078e4c69dabfd474e2c0e72affa92b/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
           ],
           "package": "com.buge.files",
           "repository": "BugeStudioTeam/Buge-Files",
@@ -147228,18 +147228,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRm4DAABXRUJQVlA4IGIDAABQFQCdASqAAIAAPj0ejEQiIaGUixzIIAPEsYBqgQC/cti+8NyTXUEuJ6TzJ6Hf1V9hniYf3bqO+YD9mfW79AG8P8+f7K/7h+jmTRJJ7h7ODrk1bMivoo0s4GrX2WwFsoCEZU1oORdZm0fsQ2eFEt5zplwMuN+egzSlO0S5eoxfpm4+6QX4vON6fZ4duvnWZUnszHL55KJiSH8LviBzF0OkbWC7fxkVq85ZJ0nUyZubT/jMAAD+/lXQABb5CJf9s/592D1jL9rAgBL8v2sBBhhbFA4qhx/8I9X9E/8eAPgclgnefkcXrvcyp5C85KDrm/O7ZGzeY8iAymmd+ir6qXv8aeyQ+0OIXw6ZBslWQldVFecnbUlBV8iqfIZ4ED46Cxyf+/oHSmyQTTfBJKYqKFTe/uL0J6IN5agvZyF/6zOblZBqIWB/mM7/dR1XRPpldgtxejwrEKXSZeXJMGGKRrwc5Z+GZjAMy3r9YoH+jK/3jdl1vTw47REe7v3OV/Y6X2DvGThgtiOLl/0tXUtkZw6daeUGk5+VKFdJp/4iG3k/wweNT4JfJpGEHCfVN6091b5HtbGmp0Ar6kzecBlDTrX1eF9s2cpeN3Yis2j8/jwSG2pd2A9uZszHMf6+UhVzr4yU99VFXnqNGbvO8P6XUf7n6kl4H0J+ap2u71w0YDzS7cIxqWgzlIIxq+7wIeM8aNHGV3ppejcNUomjA0qJwcgEqUeT0fnvRFBxVW6c30VZL4OhNyFVY6FjeZgmqyQl/wMo1oXq5B/7H7iuIok01whiHoLFHwbfiAW4Sr3zWjOOjVLqXqZ35wVXRpxKTvFEOWGTqPdLpePL6a1piTMb0CW0R/u4qUoqhHg+4Iv/fsvqaRy5b1SeyP80Rhej5VrRKiOk04tUn1UblieFG1ZPdaKRD6AKAAPebhIxyspFTMTGKHGzlkUs/sVXyd7N7x2LQNvwyJrPDEwuJ9BqylGGReqiOtJlZjNZgRPyDwb7gglk85BcLMBE7XGy4c2dbqk502ZZ/Y64cxMgx79sicRtASO6L3ziezKVoqNyvRdLW/JqOeI9EMlwtPud6/S8mm85pchmy/RcIQHlMOgIkXwETNcT9I1osW0FMtKxQMUxPxleMMjIHN8fGQ+Tbr2wCOEAAAAAAA==",
-          "releaseTag": "3.72.92",
-          "version": "3.72.92",
-          "versionName": "3.72.92",
-          "versionCode": "155",
-          "releaseUrl": "https://github.com/BugeStudioTeam/Buge-Files/releases/tag/3.72.92",
-          "publishedAt": "2026-12-19T07:41:19Z",
+          "releaseTag": "3.90.101",
+          "version": "3.90.101",
+          "versionName": "3.90.101",
+          "versionCode": "182",
+          "releaseUrl": "https://github.com/BugeStudioTeam/Buge-Files/releases/tag/3.90.101",
+          "publishedAt": "2026-12-26T04:04:27Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 904948578,
-            "download": "https://github.com/BugeStudioTeam/Buge-Files/releases/download/3.72.92/app-release.apk",
-            "size": 29753229,
-            "sha256": "e378941a8e20037c0323a8538c55a2c839289a3481c7566c6eda203d90a80285",
+            "id": 944348581,
+            "download": "https://github.com/BugeStudioTeam/Buge-Files/releases/download/3.90.101/app-release.apk",
+            "size": 29874417,
+            "sha256": "c041a84b2bb7555a4487dd2962c8974d990440a9f9f44db28be24c6fdc89aa74",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "4b0e4446330530801756b5a2680ee5526b64ba982c327f56758e05497377885b"
@@ -147283,7 +147283,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 173
+            "downloadCount": 22
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -620835,6 +620835,95 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2564,
+      "totalApps": 913,
+      "sourceTypes": {
+        "open_source": 349,
+        "source_available": 518,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 739,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 872,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 686,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T05:16:18.498288+00:00",
+      "checked": 3,
+      "apiRequests": 5,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
