@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T11:31:31.882797+00:00",
+  "generatedAt": "2026-12-26T12:01:23.785591+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -28896,25 +28896,25 @@
     {
       "name": "Pixel IMS 5G",
       "shortDescription": "IMS controls, radio configuration and live network diagnostics for Google Tensor Pixel phones, with **built-in access** (no root, no other app), **Root** and **Shizuku** backends.",
-      "longDescription": "IMS controls, radio configuration and live network diagnostics for Google Tensor Pixel phones, with **built-in access** (no root, no other app), **Root** and **Shizuku** backends.\n\n2.3.2 video: watch the 2.3.2 video with sound · Earlier: 2.3 promo · 16:9 · 9:16\n\nBoth patches need root. **With a Sri Lankan SIM no Pixel gets 5G without root:** Pixel 6, 7 and 8 need the carrier database (`cfg.db`) patch, and Pixel 9 and 10 need both patches. VoLTE and LTE+ still work without root. In other countries root may be needed for 5G.\n\nThe 5G band patch is applied automatically only where it was verified on air (Sri Lanka, MCC 413). For other countries it is offered under **Manual patches**.\n\nThe optimized release APK is signed with the established public release identity and verified after publication; see the [verification details](docs/release-guide.md#public-apk-verification).\n\nThe app targets Tensor Pixels from Pixel 6 through Pixel 10 and includes support for Android 16, Android 17 and Android 18 Beta 1. Device, firmware and carrier behavior varies. Development and field testing have included a Pixel 7 Pro running Android 17 and Android 18 Beta 1; this does not establish validation of every model or carrier.\n\nKernelSU users must grant Superuser access to Pixel IMS 5G. This app's single-file modem module does not require a mounting metamodule. Band and radio requests still depend on what the firmware exposes and accepts.\n\n1. Download [Pixel-IMS-5G-v2.4.3.apk](https://github.com/barrylk/Pixel-IMS-5G/releases/download/v2.4.3/Pixel-IMS-5G-v2.4.3.apk).\n\n2. Install it over an existing public GitHub release, or install it as a new app.\n\n3. Open Pixel IMS 5G and choose **built-in access**, Root or the Shizuku app. For built-in access tap **Start pairing**, turn on Wireless debugging, open **Pair device with pairing code** and type the code into the app's notification.\n\n4. Select the intended SIM and review Setup. Start with **Automatic** bands and a normal LTE + NR preference.\n\n5. Use the action offered for a failing Setup check, then inspect the actual network state.",
-      "changelog": "# Pixel IMS 5G 2.4.3\n\nVersion code 49 updates existing public GitHub installations in place.\n\n## Corrected: 5G in Sri Lanka needs root\n\nFix 5G told Pixel 6 to 8 users without root that root is not needed for 5G. **With a Sri Lankan SIM that was wrong.** The app now says what your phone needs:\n\n| Phone | Sri Lankan SIM | Other countries |\n|---|---|---|\n| Pixel 6, 7, 8 | 5G needs root, for the carrier database patch | 5G may need root |\n| Pixel 9, 10 | 5G needs root, for the carrier database patch and the 5G band patch | 5G may need root |\n\n**VoLTE and LTE+ still work without root.** The root & 5G guide button now shows for everyone without root.\n\n## New\n\n- **WhatsApp channel:** tap the WhatsApp icon on Home, or open About, for updates and news about the app.\n\n## Updating\n\nInstall `Pixel-IMS-5G-v2.4.3.apk` over your current version. It is signed with the established public release identity.",
+      "longDescription": "IMS controls, radio configuration and live network diagnostics for Google Tensor Pixel phones, with **built-in access** (no root, no other app), **Root** and **Shizuku** backends.\n\n2.3.2 video: watch the 2.3.2 video with sound · Earlier: 2.3 promo · 16:9 · 9:16\n\nBoth patches need root. **With a Sri Lankan SIM no Pixel gets 5G without root:** Pixel 6, 7 and 8 need the carrier database (`cfg.db`) patch, and Pixel 9 and 10 need both patches. VoLTE and LTE+ still work without root. In other countries root may be needed for 5G.\n\nThe 5G band patch is applied automatically only where it was verified on air (Sri Lanka, MCC 413). For other countries it is offered under **Manual patches**.\n\nThe optimized release APK is signed with the established public release identity and verified after publication; see the [verification details](docs/release-guide.md#public-apk-verification).\n\nThe app targets Tensor Pixels from Pixel 6 through Pixel 10 and includes support for Android 16, Android 17 and Android 18 up to Beta 2. Device, firmware and carrier behavior varies. Development and field testing have included a Pixel 7 Pro running Android 17 and Android 18 Beta 1; this does not establish validation of every model or carrier.\n\nKernelSU users must grant Superuser access to Pixel IMS 5G. This app's single-file modem module does not require a mounting metamodule. Band and radio requests still depend on what the firmware exposes and accepts.\n\n1. Download [Pixel-IMS-5G-v2.4.4.apk](https://github.com/barrylk/Pixel-IMS-5G/releases/download/v2.4.4/Pixel-IMS-5G-v2.4.4.apk).\n\n2. Install it over an existing public GitHub release, or install it as a new app.\n\n3. Open Pixel IMS 5G and choose **built-in access**, Root or the Shizuku app. For built-in access tap **Start pairing**, turn on Wireless debugging, open **Pair device with pairing code** and type the code into the app's notification.\n\n4. Select the intended SIM and review Setup. Start with **Automatic** bands and a normal LTE + NR preference.\n\n5. Use the action offered for a failing Setup check, then inspect the actual network state.",
+      "changelog": "# Pixel IMS 5G 2.4.4\n\nVersion code 50 updates existing public GitHub installations in place.\n\n## The VoLTE icon stays\n\n- The VoLTE and VoWiFi icons stay in the status bar after you swipe the app away.\n- They now work without root as well, with Shizuku or built-in access. Android needs a small ongoing notification for that. With built-in access, Wireless debugging stays on while the icons are on.\n- The app asks once for unrestricted battery use. You can change it in About.\n\n## 5G, VoLTE and Wi-Fi calling\n\n- **Fix 5G** now also turns on Wi-Fi calling (VoWiFi), allows LTE and 5G if one of them was off, and lets the modem add 5G next to LTE. Calls keep preferring the mobile network, so VoLTE still works on Wi-Fi if your carrier has no Wi-Fi calling.\n- **Install both patches** works on every supported Tensor Pixel, 6 to 10. The app adds the parts your phone uses. The modem of a Pixel 6, 7 or 8 needs only the carrier database patch, and the app says so.\n- After a system update the app tells you when a patch was made for the older version.\n\nBoth patches still need root. With a Sri Lankan SIM every Pixel needs root for 5G. VoLTE and LTE+ work without root.\n\n## Live network\n\n- Home shows your network, signal and calling registration live.\n- The Network page updates every 2 seconds, no longer shows old values as live, and says which access is missing.\n- The carriers in use can be read without root, where Android allows it.\n\n## Also new\n\n- **Buy Me A Coffee!** tab with the bank account, one-tap copy and LankaQR, and a Donate button on Home. The vote is gone.\n- Christmas and New Year 2027 look until 7 January. Switch it off in About.\n- A New Year wish as a notification at midnight on 1 January 2027, if notifications are allowed.\n- Prepared for Android 18 Beta 2. It has not been tested on a Beta 2 phone yet. If Shizuku does not start there, use built-in access.\n- Quick-settings tiles work with root, and a root service that does not answer no longer leaves the app on \"Connecting\".\n\n## Updating\n\nInstall `Pixel-IMS-5G-v2.4.4.apk` over your current version. It is signed with the established public release identity.",
       "package": "com.nirmala.pixel5gims",
       "repository": "barrylk/Pixel-IMS-5G",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v2.4.3",
-      "version": "2.4.3",
-      "versionName": "2.4.3",
-      "publishedAt": "2026-12-14T10:27:25Z",
-      "versionCode": "49",
+      "releaseTag": "v2.4.4",
+      "version": "2.4.4",
+      "versionName": "2.4.4",
+      "publishedAt": "2026-12-26T10:14:44Z",
+      "versionCode": "50",
       "icon": "https://raw.githubusercontent.com/barrylk/Pixel-IMS-5G/e8380b84f241bed0903573d57679fd9410523981/docs/screenshots/pixel-ims-1.0.5-about-status-icons.png",
-      "releaseUrl": "https://github.com/barrylk/Pixel-IMS-5G/releases/tag/v2.4.3",
+      "releaseUrl": "https://github.com/barrylk/Pixel-IMS-5G/releases/tag/v2.4.4",
       "githubStars": 118,
       "apk": {
-        "name": "Pixel-IMS-5G-v2.4.3.apk",
-        "size": 4921748,
-        "download": "https://github.com/barrylk/Pixel-IMS-5G/releases/download/v2.4.3/Pixel-IMS-5G-v2.4.3.apk",
+        "name": "Pixel-IMS-5G-v2.4.4.apk",
+        "size": 4959248,
+        "download": "https://github.com/barrylk/Pixel-IMS-5G/releases/download/v2.4.4/Pixel-IMS-5G-v2.4.4.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -28932,6 +28932,9 @@
             "name": "android.permission.FOREGROUND_SERVICE"
           },
           {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
             "name": "android.permission.INTERNET"
           },
           {
@@ -28945,6 +28948,9 @@
           },
           {
             "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
           },
           {
             "name": "android.permission.REQUEST_INSTALL_PACKAGES"
@@ -28967,7 +28973,7 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 36,
-        "downloadCount": 879,
+        "downloadCount": 88,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "784be02ecb5b5144008282db33e61ba285dbfcd508ff834e0905f7941b3872c9"
@@ -47385,32 +47391,32 @@
       "name": "FreeFileManager",
       "shortDescription": "A duel panel file manager for Android",
       "longDescription": "<p>Duel panel file manager for android</p>\n\n<h3>Features</h3>\n\n<ul>\n<li>Completely free</li>\n<li>Everything basic of a file manager</li>\n<li>Powerful duel panel file manager</li>\n<li>Hex editor</li>\n<li>Built-in image viewer</li>\n<li>Root/Shizuku support</li>\n<li>Bookmarks</li>\n<li>External mounts support</li>\n</ul>",
-      "changelog": "New features:\n- Add \"Copy to...\" opening method/sharing method\n- Add multifile context menu\n\nUI/UX changes:\n- Add 300ms threshold for the task progress bar",
+      "changelog": "UI/UX changes:\n- Add animation in trash screen\n- Long press file icon to enter drag select\n- Revert anchor selection when dragging back in drag select",
       "package": "dev.cubewhy.freefilemanager",
       "repository": "cubewhy/FreeFileManager",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.9.3",
-      "version": "1.9.3",
-      "versionName": "1.9.3",
-      "publishedAt": "2026-12-23T04:39:18Z",
-      "versionCode": "23",
+      "releaseTag": "v1.10.1",
+      "version": "1.10.1",
+      "versionName": "1.10.1",
+      "publishedAt": "2026-12-26T10:37:40Z",
+      "versionCode": "25",
       "icon": "https://raw.githubusercontent.com/cubewhy/FreeFileManager/7f9ff8a85401be3349919d1e6a3168296b77f688/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/cubewhy/FreeFileManager/releases/tag/v1.9.3",
+      "releaseUrl": "https://github.com/cubewhy/FreeFileManager/releases/tag/v1.10.1",
       "embeddedIcon": "data:image/webp;base64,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",
       "screenshots": [
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/67c3817823349f18a96a0a24a6aa4e20af141c9b/fastlane/metadata/android/en-US/images/phoneScreenshots/0.png",
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/67c3817823349f18a96a0a24a6aa4e20af141c9b/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/67c3817823349f18a96a0a24a6aa4e20af141c9b/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/67c3817823349f18a96a0a24a6aa4e20af141c9b/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/67c3817823349f18a96a0a24a6aa4e20af141c9b/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/5618baa00121fc5f48874ea59fb8f7c6980ec3b2/fastlane/metadata/android/en-US/images/phoneScreenshots/0.png",
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/5618baa00121fc5f48874ea59fb8f7c6980ec3b2/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/5618baa00121fc5f48874ea59fb8f7c6980ec3b2/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/5618baa00121fc5f48874ea59fb8f7c6980ec3b2/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/cubewhy/FreeFileManager/5618baa00121fc5f48874ea59fb8f7c6980ec3b2/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
       ],
       "githubStars": 24,
       "apk": {
         "name": "app-release.apk",
-        "size": 23402481,
-        "download": "https://github.com/cubewhy/FreeFileManager/releases/download/v1.9.3/app-release.apk",
+        "size": 23474577,
+        "download": "https://github.com/cubewhy/FreeFileManager/releases/download/v1.10.1/app-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -47462,7 +47468,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 37,
-        "downloadCount": 1,
+        "downloadCount": 5,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffe06d891e47f6e518a731f35855ef7f19c70a01673b23fa26a8ec7350d0af95"
