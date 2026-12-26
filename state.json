@@ -418850,8 +418850,8 @@
         {
           "name": "Codex Mobile",
           "shortDescription": "App Android ARM64 com Kotlin, Jetpack Compose e Material 3. O APK traz Ubuntu Base, PRoot, Node.js, Codex CLI e o armazenamento de conversas em Rust. A distribuição e as credenciai",
-          "longDescription": "App Android ARM64 com Kotlin, Jetpack Compose e Material 3. O APK traz Ubuntu Base, PRoot, Node.js, Codex CLI e o armazenamento de conversas em Rust. A distribuição e as credenciais ficam no armazenamento privado do app. O Termux instalado é dispensável para executar o APK.\n\nNo primeiro uso, siga **Bem-vindo**, **Permissões**, **Login** e **Usar Codex**. A permissão de arquivos compartilhados dá ao Bash acesso às pastas do Android e habilita o destino padrão `/sdcard/codex-android/arquivos do chat`. O modo privado usa `/root/Projetos` dentro do Ubuntu embutido. Na primeira instalação, um mini shell mostra o arquivo em extração e o progresso medido de cada pacote. O aplicativo abre o login do Codex no navegador do sistema.\n\nO botão **Uso** mostra porcentagens restantes de cada janela que o Codex relata. A troca de modelo e esforço fica junto ao compositor. O botão **+** abre o menu do explorador integrado. As execuções do Bash aparecem recolhidas e mostram comando, saída e código de saída ao expandir.\n\nNo Ubuntu integrado, o binário Rust supervisiona o Codex App Server e encaminha os quadros JSON-RPC entre o serviço e o Codex. O mesmo binário grava o histórico e mantém um índice leve para abrir o app sem ler as mensagens das conversas. Na primeira abertura após a atualização, os históricos antigos são indexados uma vez. O servidor Node.js ainda atende o Android e mantém a lógica de sessões, aprovações e arquivos.\n\nPara testar o transporte localmente, execute `cargo test --locked --manifest-path runtime/Cargo.toml`.\n\nHá dois APKs ARM64, ambos com o mesmo nome de pacote e a mesma assinatura. Escolha **um** deles:\n\nOs dois atualizam a mesma instalação quando assinados com a mesma chave. O suporte começa no Android 11. As capturas do controle são solicitadas pelo Codex durante a tarefa; não são uma transmissão contínua de vídeo.\n\nO Shizuku e o Termux são necessários apenas para este método de instalação. Inicie o Shizuku via depuração sem fio ou ADB, autorize o Termux no Shizuku e, no aplicativo Shizuku, exporte os arquivos `rish` e `rish_shizuku.dex` para o diretório privado `~/rish` do Termux. No Android 14 ou posterior, deixe o DEX somente de leitura. Com o APK baixado em `Download`, no Termux execute:\n\nchmod 400 ~/rish/rish_shizuku.dex\n\nexport RISH_APPLICATION_ID=com.termux\n\n~/rish/rish -c 'if [ -e /data/local/tmp/codex-mobile-2.1.16-controle-arm64.apk ]; then echo Arquivo-temporario-ja-existe; exit 1; fi; cp /sdcard/Download/Codex-Mobile-2.1.16-controle-arm64.apk /data/local/tmp/codex-mobile-2.1.16-controle-arm64.apk && pm install -r /data/local/tmp/codex-mobile-2.1.16-controle-arm64.apk'\n\nConfirme o pedido de instalação no aparelho se aparecer. A cópia em `/data/local/tmp` permite que o instalador Android leia o arquivo; se ela já existir, confira que é a versão desejada antes de repetir o comando. `Success` indica que o instalador aceitou o APK. O método não garante contornar bloqueios do sistema ou do Play Protect; se aparecer `INSTALL_FAILED_USER_RESTRICTED`, confira o pedido exibido e as opções de instalação por depuração do aparelho. Nunca é necessário desinstalar a versão anterior para atualizar com a mesma assinatura.",
-          "changelog": "Melhorias em anexos e câmera, retomada de conversas e permissões do modo YOLO.",
+          "longDescription": "App Android ARM64 com Kotlin, Jetpack Compose e Material 3. O APK traz Ubuntu Base, PRoot, Node.js, Codex CLI e o armazenamento de conversas em Rust. A distribuição e as credenciais ficam no armazenamento privado do app. O Termux instalado é dispensável para executar o APK.\n\nNo primeiro uso, siga **Bem-vindo**, **Permissões**, **Login** e **Usar Codex**. A permissão de arquivos compartilhados dá ao Bash acesso às pastas do Android e habilita o destino padrão `/sdcard/codex-android/arquivos do chat`. O modo privado usa `/root/Projetos` dentro do Ubuntu embutido. Na primeira instalação, um mini shell mostra o arquivo em extração e o progresso medido de cada pacote. O aplicativo abre o login do Codex no navegador do sistema.\n\nToque no nome do modelo no topo do chat para ajustar modelo e esforço. **+** abre as opções de anexos. A pasta no topo abre o projeto. Para mudar a pasta, use o menu **⋯**. Segure uma conversa para ver as ações.\n\nNo Ubuntu integrado, o binário Rust supervisiona o Codex App Server e encaminha os quadros JSON-RPC entre o serviço e o Codex. O mesmo binário grava o histórico e mantém um índice leve para abrir o app sem ler as mensagens das conversas. Na primeira abertura após a atualização, os históricos antigos são indexados uma vez. O servidor Node.js ainda atende o Android e mantém a lógica de sessões, aprovações e arquivos.\n\nPara testar o transporte localmente, execute `cargo test --locked --manifest-path runtime/Cargo.toml`.\n\nA distribuição ARM64 é `codex-mobile-arm64.apk` e inclui suporte a controle do dispositivo. O suporte começa no Android 11. O controle usa acessibilidade, confirmação do bloqueio e um indicador visual durante a execução. As capturas são solicitadas pelo Codex durante a tarefa. A variante sem o serviço continua disponível no código.\n\nO Shizuku e o Termux são necessários apenas para este método de instalação. Inicie o Shizuku via depuração sem fio ou ADB, autorize o Termux no Shizuku e, no aplicativo Shizuku, exporte os arquivos `rish` e `rish_shizuku.dex` para o diretório privado `~/rish` do Termux. No Android 14 ou posterior, deixe o DEX somente de leitura. Com o APK baixado em `Download`, no Termux execute:\n\nchmod 400 ~/rish/rish_shizuku.dex\n\nexport RISH_APPLICATION_ID=com.termux\n\n~/rish/rish -c 'if [ -e /data/local/tmp/codex-mobile-2.2.0-arm64.apk ]; then echo Arquivo-temporario-ja-existe; exit 1; fi; cp /sdcard/Download/codex-mobile-arm64.apk /data/local/tmp/codex-mobile-2.2.0-arm64.apk && pm install -r /data/local/tmp/codex-mobile-2.2.0-arm64.apk'\n\nConfirme o pedido de instalação no aparelho se aparecer. A cópia em `/data/local/tmp` permite que o instalador Android leia o arquivo; se ela já existir, confira que é a versão desejada antes de repetir o comando. `Success` indica que o instalador aceitou o APK. O método não garante contornar bloqueios do sistema ou do Play Protect; se aparecer `INSTALL_FAILED_USER_RESTRICTED`, confira o pedido exibido e as opções de instalação por depuração do aparelho. Nunca é necessário desinstalar a versão anterior para atualizar com a mesma assinatura.\n\nDepois, solicite o controle em uma conversa. Ative **Controle do Codex Mobile** em Acessibilidade e confirme o bloqueio do aparelho para liberar aquela sessão. A acessibilidade deve ser desativada nas configurações do Android se você quiser remover a permissão do sistema, além de encerrar a sessão no app.",
+          "changelog": "## Codex Mobile 2.2.1\n\nBaixe **codex-mobile-arm64.apk** para Android 11 ou superior em aparelhos ARM64. A assinatura é a mesma da versão 2.1.27.\n\n### Novidades\n\n- Conversas, anexos, explorador de arquivos e configurações reorganizados.\n- Atividades agrupadas com busca no terminal, progresso de ferramentas MCP e subagentes.\n- Diffs expansíveis com totais por arquivo, cores e numeração de linhas.\n- Correção do Markdown em mensagens curtas, suporte a GIFs animados e reprodução de vídeos locais.\n- Gerenciamento de skills, compactação manual e integração opcional do [Context Mode](https://github.com/JuninSB/codex-android/blob/v2.2.1/docs/context-mode.md) em **Configurações → Integrações**.\n- Prévia de projetos locais com WebView e controle do agente enquanto a janela estiver aberta.\n- Atualizações incrementais da conversa e do catálogo de chats.\n\n### Validação e limites\n\nTestes de Kotlin, Rust e servidor passaram. A interface foi conferida em simulação Android 15 e em prévias de Compose Desktop. WebView, mídia e Shizuku ainda precisam de validação em aparelho físico. Para scripts sem eventos de edição, a comparação adicional cobre até 64 arquivos-fonte e 512 KiB nas pastas padrão de chat.\n\n**SHA-256** de `codex-mobile-arm64.apk`\n\n```\nd56fb04ba7f63c64ea29dbd188b93ecd2372a64609a1402df800087223f1a4c0\n```",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -418885,18 +418885,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.1.24",
-          "version": "2.1.24",
-          "versionName": "2.1.24",
-          "versionCode": "28",
-          "releaseUrl": "https://github.com/JuninSB/codex-android/releases/tag/v2.1.24",
-          "publishedAt": "2026-12-07T03:59:13Z",
+          "releaseTag": "v2.2.1",
+          "version": "2.2.1",
+          "versionName": "2.2.1",
+          "versionCode": "33",
+          "releaseUrl": "https://github.com/JuninSB/codex-android/releases/tag/v2.2.1",
+          "publishedAt": "2026-12-26T19:56:30Z",
           "apk": {
             "name": "codex-mobile-arm64.apk",
-            "id": 843781010,
-            "download": "https://github.com/JuninSB/codex-android/releases/download/v2.1.24/codex-mobile-arm64.apk",
-            "size": 244716351,
-            "sha256": "f7e0ba83b8351ae1881f80ca35cc10dc0e8bc90047fa71e70211778eae0041d0",
+            "id": 948337190,
+            "download": "https://github.com/JuninSB/codex-android/releases/download/v2.2.1/codex-mobile-arm64.apk",
+            "size": 250051600,
+            "sha256": "d56fb04ba7f63c64ea29dbd188b93ecd2372a64609a1402df800087223f1a4c0",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "0e78f4c428f5e6c8d5664eed72863c8e055d2e45c3b49926a3463012e1b3e90a"
@@ -418935,7 +418935,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 7
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -626119,6 +626119,95 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2569,
+      "totalApps": 918,
+      "sourceTypes": {
+        "open_source": 352,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 744,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 877,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 691,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T21:31:33.104677+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
