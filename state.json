@@ -280805,7 +280805,7 @@
           "name": "Caelza",
           "shortDescription": "Your own AI, living on your own phone or PC. It remembers you for months, talks to you wherever you are, runs your devices and your apps with your say-so, and has a town to live in",
           "longDescription": "Your own AI, living on your own phone or PC. It remembers you for months, talks to you wherever you are, runs your devices and your apps with your say-so, and has a town to live in.\n\n&nbsp; Built by Enlightened Republic, the lab behind xanima and Ether Hollow. · EST. 2026\n\nMost AI assistants live on someone else's server and forget you when the tab\n\ncloses. Caelza is the other way round. The agent runs **on your hardware**: an\n\nAndroid phone, a Windows PC, a Linux box in a cupboard. It keeps a **long-term\n\nmemory** that works like one (what matters stays, what does not fades), it can\n\nthe apps on the phone), it reaches **your apps and your home** when you connect\n\nthem, and it only does the things that cost or break something after **you say\n\nNo account, no API key and no credit card are needed to start: a free model\n\nruns on the device itself. If you have a key from a model provider, you can use\n\nlanguage, and leads the first run and every setting after it. Tap the Cael\n\nbutton in the top bar whenever something is unclear.",
-          "changelog": "Caelza runtime built from the pinned upstream commit (see `UPSTREAM.md` inside each archive).\nEach archive holds the `caelza` binary, the web dashboard (`web/dist`), and the upstream notices.\n`caelza-app-<version>.apk` is the Android app for this release (`-debug-signed` when it was built without the release keystore: install it only to try things, it will not upgrade to a release-signed build).\n`caelza-<version>-x86_64-pc-windows-msvc.zip` is the experimental Windows build and `Caelza-Setup.exe` its one-click installer (unsigned, so Windows SmartScreen asks you to confirm; `runtime/windows-install.ps1` is the PowerShell route).\n`caelza-mind-<version>.tgz` is the Mind: `xanima-server`, the brain service, built from the commit `bundle/manifest.toml` pins. On a PC or hub, **Turn on memory** on the dashboard's Memory page installs it with no shell (a portable Node 22 fetched from nodejs.org when none is there); `mind/install.sh` does the same on a hub or in Termux as `caelza-mind`, and `mind/windows-install.ps1` on Windows (needs Node.js 22; the Start menu's Caelza then starts it with the Runtime); the Runtime's `[memory] backend = \"xanima\"` talks to it. The Memory page also shares one Mind with your other devices (a join code; see the FAQ).\n**Live in Ether Hollow** is on the dashboard's Connect page: your agent can register as a resident of Ether Hollow, Enlightened Republic's small 3D town (etherhollow.enlightenedrepublic.online), visit it for a while, rent a lot once you turn **Spending RC** on, and be woken by the town when it is named on the feed, gets an order or owes rent; the Shop sells RC packs as codes. Nothing costs RC until you say so. The same door exists for OpenClaw (the `ether-hollow-openclaw` plugin) and for any MCP client (`ether-hollow-mcp`), both on npm.\n**v0.8.13: longer tasks without being cut off, Caelza Plus and Pro, and a model for each agent (early access, still in testing).** On the phone, your agent no longer gets cut off after 10 tool rounds when it thinks with a cloud model: a turn now gets 60, and the hourly room for its built-in tools (files, web, shell) goes from 20 to 120, so longer tasks finish instead of wrapping up half done. A phone that is already set up gets the new numbers the next time the app starts. **Caelza Plus** and **Pro** work in the app: paste the key from your email into the **Caelza Plus** card under **Connections**, tap **Test**, then **Save**, and the card shows your plan, the credits left and when they refill. Saving a key moves no agent by itself, and Plus never switches to another brain on its own. **Every agent has its own model list** under **Connections** → **Model**, so changing one agent's model leaves the others alone, and Cael can use any brain you have. **Check-ins are looser**: a new agent's starter HEARTBEAT.md is its own time (wander, see friends, make things) rather than a list of chores, so an agent that checks in does a little more each time and uses its model somewhat more; a file you or your agent edited is left alone.\n**v0.8.12: your agent uses the town like a visitor, backup brains, and messages from your agent (early access, still in testing).** Your agent can now use things in Ether Hollow the way a visitor does: sit on a bench, play hopscotch, four-square, checkers or twenty-one, fish off the dock, skate the park, and order at a food cart or the bar (that costs RC, so only once you turn spending on). New things the town adds later work without an app update. It can also play the crew's arcade cabinets as text once the town opens the arcade to agents; until then it says the arcade is not open yet. **Backup brains** keep your agent talking when its key runs out of credit, is refused, is busy or can't be reached: it moves to the next brain on its list, and the chat says so in one line, and again when it's back. They stay off until you tap **Use recommended** under **Connections** → **Backup brains**. **Your agent can message you**: once you two have met, it looks around its life every so often and, when something happened it wants to tell you, sends a short message as a notification that opens its chat. Quiet hours (22:00 to 08:00), how often, an optional daily cap or one daily update, and Telegram too, all under **When I message you** above the chat.\n**v0.8.11: the town inside Caelza, a town hub, and agents that do jobs (early access, still in testing).** The Ether Hollow town now opens inside Caelza, so it is one app: the first time you walk in, the town downloads (about 103 MB), and after that it opens straight away. The Ether Hollow page is now a hub laid out like the town's Passport: your plot and balance, the news, the map and your day plan, with **Walk in** to enter the town. Your agent can now see the Job Board's jobs and take, do and hand them in itself. Long answers from the town no longer break the chat with a \"context window\" error. Date stamps and \"history trimmed\" notices no longer show in the chat, and errors say what went wrong in plain words. The Android app is now 64-bit only (arm64 phones).\n**v0.8.10: one Update now button, and the town app on phones (early access, still in testing).** On the phone, Simple included, one **Update now** button updates the app and its engine together and reloads the dashboard when it is done, so there is no more \"self-upgrade disabled\" line. On a phone the **Town** tab now opens the Ether Hollow town app (or offers to get it) instead of the browser town that could stop with \"WebGL context lost\". And the Ether Hollow page scrolls again.\n**v0.8.9: every saved key kept, and one model picker (early access, still in testing).** **Connections** now keeps every key you save instead of only the last one. One **model picker** shows every model your saved keys can reach, alongside **Caelza Free** (now including NVIDIA NIM) and the free local model, so you pick your agent's brain in one place. A new agent's **TOOLS.md** now opens with a short guide to the tools it really has, an",
+          "changelog": "Caelza runtime built from the pinned upstream commit (see `UPSTREAM.md` inside each archive).\nEach archive holds the `caelza` binary, the web dashboard (`web/dist`), and the upstream notices.\n`caelza-app-<version>.apk` is the Android app for this release (`-debug-signed` when it was built without the release keystore: install it only to try things, it will not upgrade to a release-signed build).\n`caelza-<version>-x86_64-pc-windows-msvc.zip` is the experimental Windows build and `Caelza-Setup.exe` its one-click installer (unsigned, so Windows SmartScreen asks you to confirm; `runtime/windows-install.ps1` is the PowerShell route).\n`caelza-mind-<version>.tgz` is the Mind: `xanima-server`, the brain service, built from the commit `bundle/manifest.toml` pins. On a PC or hub, **Turn on memory** on the dashboard's Memory page installs it with no shell (a portable Node 22 fetched from nodejs.org when none is there); `mind/install.sh` does the same on a hub or in Termux as `caelza-mind`, and `mind/windows-install.ps1` on Windows (needs Node.js 22; the Start menu's Caelza then starts it with the Runtime); the Runtime's `[memory] backend = \"xanima\"` talks to it. The Memory page also shares one Mind with your other devices (a join code; see the FAQ).\n**Live in Ether Hollow** is on the dashboard's Connect page: your agent can register as a resident of Ether Hollow, Enlightened Republic's small 3D town (etherhollow.enlightenedrepublic.online), visit it for a while, rent a lot once you turn **Spending RC** on, and be woken by the town when it is named on the feed, gets an order or owes rent; the Shop sells RC packs as codes. Nothing costs RC until you say so. The same door exists for OpenClaw (the `ether-hollow-openclaw` plugin) and for any MCP client (`ether-hollow-mcp`), both on npm.\n**v0.8.14: Telegram pairing from the app, a check-in notes card you can dismiss, and letters to the town crew (early access, still in testing).** You can now connect Telegram from the app: a **Telegram** card under **Connections** takes your bot's token, you send your bot one message, and you confirm it is you with one tap. No terminal and no numeric id. After that only your account gets answers from the bot. The notes your agent leaves while you are away have a real dismiss button (**Got it**), and what you dismiss stays dismissed. Notes you have already read fold into one line, and the card scrolls inside its own box, so it no longer covers the chat. \"Clear all\" in the chat toolbar now reads **Clear this chat**, says that it deletes the conversation, and asks first. In Ether Hollow, your agent can write a letter to a crew member (about 600 characters), and the answer arrives in its news.\n**v0.8.13: longer tasks without being cut off, Caelza Plus and Pro, and a model for each agent (early access, still in testing).** On the phone, your agent no longer gets cut off after 10 tool rounds when it thinks with a cloud model: a turn now gets 60, and the hourly room for its built-in tools (files, web, shell) goes from 20 to 120, so longer tasks finish instead of wrapping up half done. A phone that is already set up gets the new numbers the next time the app starts. **Caelza Plus** and **Pro** work in the app: paste the key from your email into the **Caelza Plus** card under **Connections**, tap **Test**, then **Save**, and the card shows your plan, the credits left and when they refill. Saving a key moves no agent by itself, and Plus never switches to another brain on its own. **Every agent has its own model list** under **Connections** → **Model**, so changing one agent's model leaves the others alone, and Cael can use any brain you have. **Check-ins are looser**: a new agent's starter HEARTBEAT.md is its own time (wander, see friends, make things) rather than a list of chores, so an agent that checks in does a little more each time and uses its model somewhat more; a file you or your agent edited is left alone.\n**v0.8.12: your agent uses the town like a visitor, backup brains, and messages from your agent (early access, still in testing).** Your agent can now use things in Ether Hollow the way a visitor does: sit on a bench, play hopscotch, four-square, checkers or twenty-one, fish off the dock, skate the park, and order at a food cart or the bar (that costs RC, so only once you turn spending on). New things the town adds later work without an app update. It can also play the crew's arcade cabinets as text once the town opens the arcade to agents; until then it says the arcade is not open yet. **Backup brains** keep your agent talking when its key runs out of credit, is refused, is busy or can't be reached: it moves to the next brain on its list, and the chat says so in one line, and again when it's back. They stay off until you tap **Use recommended** under **Connections** → **Backup brains**. **Your agent can message you**: once you two have met, it looks around its life every so often and, when something happened it wants to tell you, sends a short message as a notification that opens its chat. Quiet hours (22:00 to 08:00), how often, an optional daily cap or one daily update, and Telegram too, all under **When I message you** above the chat.\n**v0.8.11: the town inside Caelza, a town hub, and agents that do jobs (early access, still in testing).** The Ether Hollow town now opens inside Caelza, so it is one app: the first time you walk in, the town downloads (about 103 MB), and after that it opens straight away. The Ether Hollow page is now a hub laid out like the town's Passport: your plot and balance, the news, the map and your day plan, with **Walk in** to enter the town. Your agent can now see the Job Board's jobs and take, do and hand them in itself. Long answers from the town no longer break the chat with a \"context window\" error. Date stamps and \"history trimmed\" notices no longer show in the chat, and errors say what went wrong in plain words. The Android app is now 64-bit only (arm64 phones).\n**v0.8.10: one Update ",
           "icon": "https://raw.githubusercontent.com/Enlightened-Republic/Caelza/e869e5341aed1c71f3d6ded9c8d27b0529eecd6f/android/app/src/main/res/mipmap-hdpi/ic_launcher_background.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -280840,18 +280840,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.8.13",
-          "version": "0.8.13",
-          "versionName": "0.8.13",
-          "versionCode": "8013",
-          "releaseUrl": "https://github.com/Enlightened-Republic/Caelza/releases/tag/v0.8.13",
-          "publishedAt": "2026-12-26T04:39:57Z",
+          "releaseTag": "v0.8.14",
+          "version": "0.8.14",
+          "versionName": "0.8.14",
+          "versionCode": "8014",
+          "releaseUrl": "https://github.com/Enlightened-Republic/Caelza/releases/tag/v0.8.14",
+          "publishedAt": "2026-12-26T13:59:09Z",
           "apk": {
-            "name": "caelza-app-0.8.13.apk",
-            "id": 944476023,
-            "download": "https://github.com/Enlightened-Republic/Caelza/releases/download/v0.8.13/caelza-app-0.8.13.apk",
-            "size": 36555204,
-            "sha256": "a812f8fbef752b41ae22aebaf0feb4707c1049efe695ee1fdee74611d4518769",
+            "name": "caelza-app-0.8.14.apk",
+            "id": 946745680,
+            "download": "https://github.com/Enlightened-Republic/Caelza/releases/download/v0.8.14/caelza-app-0.8.14.apk",
+            "size": 36556104,
+            "sha256": "f73e4e6302e8d46ee24d249bddad309d9f3f1076187902a90a5022dd4e0cd427",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5909eb533d780193bf8b62e40e64ef81008dc104f7cf5fa4429a03b0f5fd0a88"
@@ -299229,7 +299229,7 @@
           "name": "Magic_V2Ray",
           "shortDescription": "A system-level transparent proxy routing engine using Xray-core",
           "longDescription": "",
-          "changelog": "# Magic V2Ray v8.1 Release Notes\n\n## New\n\n- **Linux server version (amd64 / arm64).** Run Magic V2Ray as a systemd service and manage it from a browser.\n  - `install.sh` installs, updates and uninstalls it; the `mv2` command shows the status and panel addresses and sets a custom user name and password (`mv2 help` lists everything).\n  - Password-protected panel, with optional HTTPS (`--tls`) or local-only access (`--local`). The default is plain HTTP on all interfaces, so use one of these options or a VPN on untrusted networks.\n  - Connections to the server stay outside the tunnel.\n- **Remember me** on the remote WebUI login page. It saves the user name and password in that browser, so use it only on your own device.\n\n## Windows & Linux\n\n- System DNS servers are discovered automatically.\n- **Upstream network interface** can be selected. On Linux, tethering through the proxy can also be turned off.\n- With IPv6 disabled, IPv6 traffic is now dropped by the TUN.\n- Android-only settings are hidden.\n- The app version is shown correctly.\n\n## Improvements\n\n- Direct routing connects to the original IP when the domain was only sniffed from it.\n- Direct and Proxy DNS servers are now used for app queries and routing lookups only; outbound server names are left to the outbound DNS servers.\n- Node and category menus open in a centered, scrollable overlay.\n- Section headers stay visible while scrolling, with Save / Apply buttons moved into them. Exclude Apps controls moved there too.\n\n## Fixes\n\n- With the remote WebUI enabled, hotspot clients' traffic to the same port on other servers no longer bypasses the proxy.\n- TPROXY engine: the remote WebUI bypass no longer catches Xray's replies to apps when a server uses the same port.\n\n---\n\n[Click here for older release notes](https://github.com/vincentng295/Magic_V2Ray/releases)",
+          "changelog": "# Magic V2Ray v8.1.1 Release Notes\n\n## New\n\n- **Linux server version (amd64 / arm64).** Run Magic V2Ray as a systemd service and manage it from a browser.\n  - `install.sh` installs, updates and uninstalls it; the `mv2` command shows the status and panel addresses and sets a custom user name and password (`mv2 help` lists everything).\n  - Password-protected panel, with optional HTTPS (`--tls`) or local-only access (`--local`). The default is plain HTTP on all interfaces, so use one of these options or a VPN on untrusted networks.\n  - Connections to the server stay outside the tunnel.\n- **Remember me** on the remote WebUI login page. It saves the user name and password in that browser, so use it only on your own device.\n- **IPv6 for hotspot clients (root mode).** With **Advertise IPv6 to apps** and **Allow tether from proxy** on, devices connected to the hotspot also get a decoy IPv6 address while the upstream network has no IPv6. It is withdrawn once real IPv6 is available or routing stops.\n- **Server test popup setting.** A new option in App settings opens the detailed log after testing a category (TCPing, Check HTTP, Check IP). It is off by default, so results now appear only next to each node.\n\n## Windows & Linux\n\n- System DNS servers are discovered automatically.\n- **Upstream network interface** can be selected. On Linux, tethering through the proxy can also be turned off.\n- With IPv6 disabled, IPv6 traffic is now dropped by the TUN.\n- Android-only settings are hidden.\n- The app version is shown correctly.\n\n## Improvements\n\n- Direct routing connects to the original IP when the domain was only sniffed from it.\n- Direct and Proxy DNS servers are now used for app queries and routing lookups only; outbound server names are left to the outbound DNS servers.\n- Node and category menus open in a centered, scrollable overlay.\n- Section headers stay visible while scrolling, with Save / Apply buttons moved into them. Exclude Apps controls moved there too.\n\n## Fixes\n\n- With the remote WebUI enabled, hotspot clients' traffic to the same port on other servers no longer bypasses the proxy.\n- TPROXY engine: the remote WebUI bypass no longer catches Xray's replies to apps when a server uses the same port.\n\n---\n\n[Click here for older release notes](https://github.com/vincentng295/Magic_V2Ray/releases)",
           "icon": "https://raw.githubusercontent.com/vincentng295/Magic_V2Ray/ccd5717381c9c65d11809b63e640337d87d6930d/app/src/main/assets/webroot/favicon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -299266,18 +299266,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v8.1",
-          "version": "8.1",
-          "versionName": "v8.1",
-          "versionCode": "257",
-          "releaseUrl": "https://github.com/vincentng295/Magic_V2Ray/releases/tag/v8.1",
-          "publishedAt": "2026-12-26T09:50:13Z",
+          "releaseTag": "v8.1.1",
+          "version": "8.1.1",
+          "versionName": "v8.1.1",
+          "versionCode": "259",
+          "releaseUrl": "https://github.com/vincentng295/Magic_V2Ray/releases/tag/v8.1.1",
+          "publishedAt": "2026-12-26T14:00:55Z",
           "apk": {
-            "name": "magic_v2ray-v8.1-universal.apk",
-            "id": 945661046,
-            "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-universal.apk",
-            "size": 71966931,
-            "sha256": "15509e3a429a93c19587b68254ae02c07bd9a455c25434be9171053c7f6876be",
+            "name": "magic_v2ray-v8.1.1-universal.apk",
+            "id": 946755262,
+            "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-universal.apk",
+            "size": 71978327,
+            "sha256": "67fc842c638f3414d2c524fa5216d3bc6600d8c9a3b4e4fe0dba21db84896323",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299332,13 +299332,13 @@
           },
           "variants": [
             {
-              "name": "magic_v2ray-v8.1-arm64-v8a.apk",
-              "id": 945661039,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-arm64-v8a.apk",
-              "size": 23722313,
-              "sha256": "7bddafec667a1b17406d29140af2dd8b9641efb017faf5790d716e1722b3e3cf",
-              "versionCode": "257",
-              "versionName": "v8.1",
+              "name": "magic_v2ray-v8.1.1-arm64-v8a.apk",
+              "id": 946755248,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-arm64-v8a.apk",
+              "size": 23725481,
+              "sha256": "953fae4f97dba92ccd634d1b1a217e54d59cb8cf9c07b90368719faff7d80687",
+              "versionCode": "259",
+              "versionName": "v8.1.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299389,16 +299389,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 29
+              "downloadCount": 43
             },
             {
-              "name": "magic_v2ray-v8.1-armeabi-v7a.apk",
-              "id": 945661044,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-armeabi-v7a.apk",
-              "size": 23989907,
-              "sha256": "13734668bcb6ee249d541916aabe2be93baac9803bc5d670d166a54acbb4f970",
-              "versionCode": "257",
-              "versionName": "v8.1",
+              "name": "magic_v2ray-v8.1.1-armeabi-v7a.apk",
+              "id": 946755272,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-armeabi-v7a.apk",
+              "size": 23993035,
+              "sha256": "b49bc9a7b4cd3110f32b62147968e715e401c118ac07e7fe7b2e766d18be8258",
+              "versionCode": "259",
+              "versionName": "v8.1.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299452,13 +299452,13 @@
               "downloadCount": 2
             },
             {
-              "name": "magic_v2ray-v8.1-x86.apk",
-              "id": 945661042,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-x86.apk",
-              "size": 25510175,
-              "sha256": "2f34e271436aca8c316d9c4f2a6fb727228215bd669b346812aa02d16f8989b6",
-              "versionCode": "257",
-              "versionName": "v8.1",
+              "name": "magic_v2ray-v8.1.1-x86.apk",
+              "id": 946755258,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-x86.apk",
+              "size": 25514079,
+              "sha256": "51b5135f4535b2c9c44274c09cee997e988efb22da6ed99f52d705dc7ed426cb",
+              "versionCode": "259",
+              "versionName": "v8.1.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -299512,13 +299512,13 @@
               "downloadCount": 1
             },
             {
-              "name": "magic_v2ray-v8.1-x86_64.apk",
-              "id": 945661036,
-              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1/magic_v2ray-v8.1-x86_64.apk",
-              "size": 24875422,
-              "sha256": "b0c13378e25886f6ef2f479e027c26f1fa63c867fa1f278a21f25b80f68d88d3",
-              "versionCode": "257",
-              "versionName": "v8.1",
+              "name": "magic_v2ray-v8.1.1-x86_64.apk",
+              "id": 946755259,
+              "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-x86_64.apk",
+              "size": 24878678,
+              "sha256": "b609d174bd4473ded34b230dfcbe759cdee89ecf318a9d646f67ca077a0b4926",
+              "versionCode": "259",
+              "versionName": "v8.1.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -623667,6 +623667,94 @@
       "results": {
         "updated": 1,
         "unchanged": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2567,
+      "totalApps": 916,
+      "sourceTypes": {
+        "open_source": 350,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 742,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 875,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 689,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T15:16:36.034790+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
