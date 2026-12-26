@@ -234439,7 +234439,7 @@
           "name": "VRec",
           "shortDescription": "VRec records supported SIM and VoIP calls locally using a separate, authorized",
           "longDescription": "VRec records supported SIM and VoIP calls locally using a separate, authorized\n\nAndroid shell recording helper (UID 2000). All new recordings are ADB-backed:\n\nthere is no Standard/ADB mode selector or automatic microphone fallback.\n\n1. Open Android Developer options. Enable **USB debugging** and, on Android 11+\n\ndevices with Wi-Fi, **Wireless debugging**.\n\n2. In VRec Home, tap **Set up ADB recording** and open Android Wireless debugging.\n\nSelect **Pair device with pairing code**.\n\n3. With the user-enabled **VRec Accessibility** service, automatic pairing-code\n\ndetection is on by default: keep Android's pairing dialog open and VRec\n\nreads the displayed code. Without Accessibility, enter the six-digit code\n\nmanually in VRec or its pairing notification. Android controls pairing\n\napproval; VRec cannot self-authorize.",
-          "changelog": "## VREC 8.9\nVersion code: 101479\nVREC backends: ADB + Shizuku\n\n### What's new\n- Do not save confirmed unanswered outgoing WhatsApp calls (#114)\n\n### Install\nDownload the APK below and install it on your phone.\n\n_Built from d7a005a · changes since v8.8_",
+          "changelog": "## VREC 9.0\nVersion code: 101485\nVREC backends: ADB + Shizuku\n\n### What's new\n- Keep the search hint on one line\n- Scroll the emulator check by the size of its screen\n- Keep screenshots of the emulator check and stop it tripping over its own pipes\n- Let Quit end transcript work, and start the helper the way a phone does in the check\n- Record a call VREC lost track of, and write down calls on the phone\n- Guard Android 27–29 APIs and retain Android 8.0 alternatives\n- Gate Telecom observer to Android 12 and surface lint errors\n- Separate dependency PR validation from APK publishing\n\n### Install\nDownload the APK below and install it on your phone.\n\n_Built from 98df04b · changes since v8.9_",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -234472,23 +234472,22 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRpgEAABXRUJQVlA4IIwEAAAwGwCdASqAAIAAPj0ejUSiIaESCQTIIAPEsoBrUwC/gNUi8BxSXAJmj19/mekB+VfQt6QHmA/ar9gOwB6AH9y6hr0APLL9kD9vv279lXNK+uP/DWRX64xArV26EXS+ADqQdKuu0Fr/+T/H/2z0lfP/65/AZ+sXVN9CD9qh7Vaq1MOnxs5MgWzZBTlHyGtQLwcYcrji8EvSpYU3KvYNj+X3H1D75xPC7TwoJ82Tmap0TE0l89TlDlqEGrktgOHLLc7OyGAu+Q7hYJnr2fyrFX4Nnfqz193Hu4D3qx1uOj1jNW6AAP734+/zo36VfHOogAHhV5kJM59iKeLXm1gGtyUle07Ei7UU+1cac41pQK08C36eUYo9T5dGlr2POAAoX/Vmsd9Nh3qxsGAeJj3kj/sPfKIH0J64CVyN73c3hPJT/CGsjQb3xtXUXJzknGnakW+wOehOxesPNOpcFszGrsc1uDvAyULz3f5RNA/xWb12EjNdTU8kQW/lqCHbf1d4vQOQjm0SWBfg81JYreM/rBcXdAkwp0/U/GOVr3ZcRCYd51YVSiiIENV++6cMdujh+0HIwUeTur9GCK2934dO4mdKKIwqDNuCic6zomJxmxI0vpKI5syoO+YF0PuEzcz4ZSr4orRXG7huvrr8Luf5/9HrzONkHMPv0cvMeCeY85gF3p/998mg/JsTYCkLShNub7zUtGBc60vk1U44jsAe/l9xmszhh97NuEADkjeR36szssdS0Mv/a0l4Y+i4wWdWYw5KgY7rRsYNQerFHJ2CboCd3Yy2wZUoSde+yvXy8yxmwlIr4MO8KatDsKO890IUXRfOMA5dTn4XK6zI/ryzpJC2kJhfpxp1RyO311pJEV6Xa7c8RamWc4lnt7Wleg5/HM8B2tLQps12zA86hQN50dsUqNx01pB0tZCFAcBADzOQg2XcXc5Iul8z8bWFuQF5mETewal+Hs0v+Wuv3IQDxKw1qpvglCI6GHw/1629w/wPZdb7FqBco0pwEyX4VtK/WnbC8XgcqRPld0YZZRD0o3QZddO1HzIRt/6+2HPVo14BGAgLFn2fGnJV+Oxo6+VKb+EczpZVjaN/DSSl1o3uRuyjItyVTPg9xXyy7OxtHg733mgzLyAOSZWc9bwL0ZDB5fi05ieLNgNPzJOFz6HERhL5rqZDJOegARsUdLj+zLzi1n8PFvpworzLvYVzGMMIWGsrZtO8/pZCO/9sBW7ne4DycmFxkzSQGUx1yY49gUkCDgGQvWKPzi7vBWm1wZBB1lWtqYZUipVygQ3kdcb2KmtNiaMHw76j40sczwNdqfB+/GAgt/fbSjwSyGKL0LZ9D+cPsx9LwD9Ubl1zW7+5QuIdJZ502USm2G6QD+8zo3jMFfI5hvp61d1IYwGuPtpffDwHRxWwvsGso9kKtoZMpPk+v2GVYc85t8Ve5/e7RgdKsFlLWZt+QrVqg93mAnKeRCFqDgV8gJ5LgzCfdsYna83vcHTcmhmyh8GH5cVshwWLUjj6b+dddRFHXO2T51eeREGmS88Js3OYgAAAAAA=",
-          "releaseTag": "v8.9",
-          "version": "8.9",
-          "versionName": "8.9",
-          "versionCode": "101479",
-          "releaseUrl": "https://github.com/N2K02/VREC/releases/tag/v8.9",
-          "publishedAt": "2026-12-04T18:28:26Z",
+          "releaseTag": "v9.0",
+          "version": "9.0",
+          "versionName": "9.0",
+          "versionCode": "101485",
+          "releaseUrl": "https://github.com/N2K02/VREC/releases/tag/v9.0",
+          "publishedAt": "2026-12-26T17:11:37Z",
           "apk": {
-            "name": "VREC-8.9.apk",
-            "id": 833428960,
-            "download": "https://github.com/N2K02/VREC/releases/download/v8.9/VREC-8.9.apk",
-            "size": 13018309,
-            "sha256": "62fd29ba1ebcac2a45fd5a252b25a9f3371579606f55e4a03694d82784d3f5f9",
+            "name": "VREC-9.0.apk",
+            "id": 947629423,
+            "download": "https://github.com/N2K02/VREC/releases/download/v9.0/VREC-9.0.apk",
+            "size": 21548702,
+            "sha256": "75a6a50ab94aff4bbd0631b87b4d58d00dc8e38f00b508a9692ea871e2a4f8d7",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "fae0f08f5f9886a7759536ec8f102aa77bda86eaa7c93c9d36ef81b07d922394"
             ],
-            "downloadCount": 13,
             "manifestPermissions": [
               {
                 "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -234567,7 +234566,8 @@
               }
             ],
             "minSdkVersion": 26,
-            "targetSdkVersion": 37
+            "targetSdkVersion": 37,
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -625478,6 +625478,95 @@
       "newApps": 0,
       "results": {
         "not_indexed": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2569,
+      "totalApps": 918,
+      "sourceTypes": {
+        "open_source": 352,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 744,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 877,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 691,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T19:16:18.694693+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
         "updated": 1
       },
       "status": "Targeted releases verified",
