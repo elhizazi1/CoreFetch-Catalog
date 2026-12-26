@@ -125521,8 +125521,8 @@
         {
           "name": "droid-mcp",
           "shortDescription": "Let an AI use your Android phone.",
-          "longDescription": "Let an AI use your Android phone.\n\nAn app and an SDK that turn calendar, contacts, SMS, files, camera, notifications, screen control and more\n\ninto MCP tools for Claude, Codex, Cursor or an on-device model.\n\nThere are 170+ tools in 50+ modules, each with only its own permissions. See [all tools](docs/TOOLS.md).\n\n1. **Install the app.** Download `droid-mcp--arm64-v8a.apk` from the [latest release](https://github.com/stixez/droid-mcp/releases/latest) (older 32-bit phones: `armeabi-v7a`). [Obtainium](https://github.com/ImranR98/Obtainium) can keep it updated.\n\n2. **Allow what clients may use.** The setup screen explains each permission and how many tools it unlocks. Only notifications are needed.\n\n3. **Start the server and copy the command** into a terminal on your computer:\n\nclaude mcp add --transport http phone http://192.168.1.20:8080/mcp --header \"Authorization: Bearer \"\n\nThe same card has config for Codex and JSON for other clients. Clients on older MCP versions work too. Phone and computer must share a Wi-Fi, use USB with `adb forward tcp:8080 tcp:8080`, or reach each other over [Tailscale](docs/PAIRING.md#tailscale-and-other-vpns). With HTTPS on, one command per shell also saves the phone's certificate and starts Claude Code trusting it.\n\nThen ask *\"What's on my calendar today?\"*\n\nThe app asks you before a client sends, deletes or changes anything (once, for an hour, or always; per computer, if you like), copies files of any size between phone and computer, takes photos, files and links you send it with the Share button of any app, logs every call with totals and CSV export, can give each computer its own token and its own set of tools (picked by hand or from ready-made sets), can pause itself off your home Wi-Fi or outside set hours, and can stop when unused. Clients can subscribe to your notifications and text messages to hear when they change. With HTTPS it answers as `droid-mcp.local` on Wi-Fi, moves to a new phone through a password-protected backup, and is in English, Chinese (Simplified), Spanish and German. It isn't on Google Play, whose policies don't allow AI control through accessibility or SMS access, so the app checks GitHub once a day and notifies you of a new version (Settings > Check for updates).\n\nFor steps only you should do, the agent can point at the right spot on your screen and wait until you've done it (`guide_user`, the clip on the right). Your taps go through to the app underneath.",
-          "changelog": "## droid-mcp 0.21.0\n\nMove files of any size between your computer and phone, share things from any app straight to your AI, and send pictures and group messages. Screen control now tells the model what changed after each tap. Download `droid-mcp-0.21.0-arm64-v8a.apk` below (`armeabi-v7a` for older 32-bit phones), or update through Obtainium.\n\n### Before you upgrade\n\n- **App and SDK, messages:** `read_messages` and `search_messages` now include picture and group messages (MMS). Each message has a `type`; an `id` is unique only together with it.\n- **App, new permission:** `HIDE_OVERLAY_WINDOWS`, so no other app can cover a question the Share screen asks. Android grants it without asking.\n- **SDK, `droid-mcp-sms`:** adds a content provider, `${applicationId}.droidmcp.mms`, not exported, which hands one outgoing MMS at a time to Android.\n- **SDK, `droid-mcp-all`:** includes the new `droid-mcp-share`. Its tools find nothing until your app has an activity for the Share menu; see [TOOLS.md](https://github.com/stixez/droid-mcp/blob/main/docs/TOOLS.md).\n\n### App\n\n- **Share to your computer:** tap Share in any app and pick droid-mcp, then ask your AI about it. Items stay on the phone for 7 days. When droid-mcp can't tell whether the sending app may read a file itself, as with contacts, it asks you before saving.\n- **File links setup:** Home and Computers have a command to copy that sets `DROID_MCP_TOKEN` on the computer (bash and PowerShell), which the download and upload commands use.\n\n### SDK and tools\n\n- **`create_download_link` and `create_upload_link`** give a temporary URL for one file of any type or size, with a ready `curl` command. A link works only with the token of the client that asked for it. Downloads can be resumed. See [File links](https://github.com/stixez/droid-mcp/blob/main/docs/PAIRING.md#file-links).\n- **New module `droid-mcp-share`:** `list_shared_items`, `get_shared_item` and `delete_shared_items`.\n- **`send_mms`** sends a picture, video, sound or contact card, or a message to a group. `list_conversations` and `get_message_attachment` read group conversations and attachments. Sending hasn't been tested over a real SIM yet.\n- **`return_changes`** on the screen control and keyboard tools returns what changed on screen, so the model doesn't have to read the screen again after each step.\n- **Release checks:** a version is published only after end-to-end tests of the minified app pass on Android 9 and 15.\n\nAPK signing certificate SHA-256: `F3:E3:41:7A:90:50:1E:BC:23:45:44:68:01:CB:20:BB:57:47:6E:04:A5:93:20:D7:7C:AC:E6:25:0E:03:78:D4`\n\n---\n\n## What's Changed\n* Release 0.21.0 by @stixez in https://github.com/stixez/droid-mcp/pull/39\n\n\n**Full Changelog**: https://github.com/stixez/droid-mcp/compare/v0.20.0...v0.21.0",
+          "longDescription": "Let an AI use your Android phone.\n\nAn app and an SDK that turn calendar, contacts, SMS, files, camera, notifications, screen control and more\n\ninto MCP tools for Claude, Codex, Cursor or an on-device model.\n\nThere are 170+ tools in 50+ modules, each with only its own permissions. See [all tools](docs/TOOLS.md).\n\n1. **Install the app.** Download `droid-mcp--arm64-v8a.apk` from the [latest release](https://github.com/stixez/droid-mcp/releases/latest) (older 32-bit phones: `armeabi-v7a`). [Obtainium](https://github.com/ImranR98/Obtainium) can keep it updated.\n\n2. **Allow what clients may use.** The setup screen explains each permission and how many tools it unlocks. Only notifications are needed.\n\n3. **Start the server and copy the command** into a terminal on your computer:\n\nclaude mcp add --transport http phone http://192.168.1.20:8080/mcp --header \"Authorization: Bearer \"\n\nTo skip retyping the token, open Computers > Add a computer > \"Connect through its browser\" and copy the command from the page it gives you.\n\nThe same card has config for Codex and JSON for other clients. Clients on older MCP versions work too. Phone and computer must share a Wi-Fi, use USB with `adb forward tcp:8080 tcp:8080`, or reach each other over [Tailscale](docs/PAIRING.md#tailscale-and-other-vpns). With HTTPS on, one command per shell also saves the phone's certificate and starts Claude Code trusting it.\n\nThen ask *\"What's on my calendar today?\"*\n\nThe app asks you before a client sends, deletes or changes anything (once, for an hour, or always; per computer, if you like), copies files of any size between phone and computer, takes photos, files and links you send it with the Share button of any app, logs every call with totals and CSV export, can give each computer its own token and its own set of tools (picked by hand or from ready-made sets), can pause itself off your home Wi-Fi or outside set hours, and can stop when unused. Clients can subscribe to your notifications and text messages to hear when they change. With HTTPS it answers as `droid-mcp.local` on Wi-Fi, moves to a new phone through a password-protected backup, and is in English, Chinese (Simplified), Spanish and German. It isn't on Google Play, whose policies don't allow AI control through accessibility or SMS access, so the app checks GitHub once a day and notifies you of a new version (Settings > Check for updates).",
+          "changelog": "## droid-mcp 0.22.0\n\nYour AI can now look at photos, video frames and PDF pages, handle repeating calendar events, and catch you up on notifications you've already dismissed. Connecting a computer no longer means retyping a token. Download `droid-mcp-0.22.0-arm64-v8a.apk` below (`armeabi-v7a` for older 32-bit phones), or update through Obtainium.\n\n### Before you upgrade\n\n- **App, new permission:** \"All files\" (`MANAGE_EXTERNAL_STORAGE`, Android 11+). It's off until you allow it under Permissions. Everything works without it; the file tools just don't see documents other apps saved.\n- **App and SDK, contacts:** `search_contacts` also matches phone numbers, email addresses and companies, so it can return people whose name doesn't contain the query. A blank query is now an error.\n- **SDK, `droid-mcp-media`:** the media resources are hidden while `view_media` is switched off, as they already were for `get_media_metadata`.\n\n### App\n\n- **Connect through its browser:** in Computers > Add a computer, open the address shown on the computer, check that both screens show the same code, and copy the command from the page. Works without HTTPS only; over HTTPS use the one-line command on Home.\n- **Notification history:** turn on \"Keep notification history\" in Tools and your AI can read the last 24 hours, dismissed notifications included. It's off by default, stays on the phone, and is deleted when you turn it off. One-time codes it recognises are skipped, but it can miss one.\n- **All files:** lets the file tools see documents other apps saved, such as PDFs in Downloads.\n\n### SDK and tools\n\n- **`view_media`** shows the model a gallery photo or one frame of a video.\n- **`view_pdf`** shows one page of a PDF. Filled-in fields, signatures and comments can be missing from the picture, above all before Android 15. PDFs with a password can't be opened.\n- **Calendar:** `create_event` makes all-day and repeating events with a reminder. `update_event` can move or change one occurrence, change how a series repeats or when it ends, and replace its reminder. `delete_event` can delete a single occurrence. Single occurrences work only in calendars synced to an account.\n- **`list_notification_history`** reads the notification history. In the SDK, start it with `NotificationHistory.start(context)` and pass `includeHistory = true`.\n- **Contacts:** `read_contact` adds company, job title, birthday and note.\n- **`what_did_i_miss`** is a new prompt that sums up notifications, missed calls and messages since you last looked.\n- **`BrowserPairing`** in core offers the browser connection to SDK hosts. See [Pairing through the browser](https://github.com/stixez/droid-mcp/blob/main/docs/PAIRING.md#pairing-through-the-browser).\n\nAPK signing certificate SHA-256: `F3:E3:41:7A:90:50:1E:BC:23:45:44:68:01:CB:20:BB:57:47:6E:04:A5:93:20:D7:7C:AC:E6:25:0E:03:78:D4`\n\n---\n\n## What's Changed\n* Release 0.22.0 by @stixez in https://github.com/stixez/droid-mcp/pull/40\n\n\n**Full Changelog**: https://github.com/stixez/droid-mcp/compare/v0.21.0...v0.22.0",
           "icon": "https://raw.githubusercontent.com/stixez/droid-mcp/32e4208030e617b6f69e4cca2d88a11f8a6d6478/docs/images/logo-512.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -125555,18 +125555,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRkAEAABXRUJQVlA4IDQEAADQGQCdASqAAIAAPj0ajEOiIaGUC4WUIAPEsoBq1kBWPC/+dGdFtzbAAso3xh/T+0D+0cpdJjMGfXr8Twr7Wm7EDuY7PPT/yPKb8/f+D3Ef5Z/YP+Z19/3A9jP9gBod3dilRJhJCtdo+Z+m5aje7qsMa7Mb/bQ1pvmMCTN3r5iNBwPhtwxGRD7pwb1qJwsv0YeKwxrvDJ3lejOyKnHGDOJzTFyn6qpOFRNDjhh3zG8DszWifv9Wixr47IAdTmllCpyLjgXrUQKYjInrsnXTRe3Yf2a2bYweEAD++9Fl/+Vfjz9D5rAAxZDdgmJBuRiLF9fC/HP99FB1v6Y3tp0CW5nb9GQL9aouwwG07g9exZUzqIrp+fFrDlOgmYMMc9zdo6pYe7tuDXG+/UdQJden1h++kg6Dxa/UADqXiZX6y/2yRFvH9re1r3IObe0E/vIn+EHD/iw6BvkV3rNnbbbdvg10IjB8kZSJ61Hr4lzp6oTh23N+nKXRsSPib0uD2IXpokPJpRit6fXJpRv8553aZ3uOBrZ0sTUW/R1P8fM5AYayHkCa8V3OHQJmdrmsWMny7/ME8Sz9/Dy3v8+2jf1t4qwVGkRI3ARa5bdbO20elPsBJcUpB7HA+AnzzacNM1fUo9P5Ee9mcpuSGhkHOrSo+sM1S2JgqNLpdC1YUG1Pn2YBdgaS9E2NoBm7lr4cz6K22jkcwEaLX7elbuX//Gpb3bjxEDk2e2s0mp16HoTLmx9us/QKc9m7mqan2s68p9t/42u+sIvgfSoe8poZfn8IlOac+KKbYPhf3mHSeQT/bfFQXRImwIMinhw8AodUakalB3JFFeu0FLd5+yfUHjt7+DVrFN9oRCWkHsmq4wK7jd8rn5X6xm03qF0dhwqJsh6WHwl9EfbDwr/+K6lRY5F7pBfR+43gz6VP1cv6Z+jSOsOLn2AgQFERYepo8JHnjHCLHc2+KgWkmNnB+Mv/7zg0Vw/Hi9tPPfArtCSQWMYjfvhqVsMKsKHPx3C7K7UXGmi/qj3DPX8ORECbDP0hLBxDgjd1bCsiNsB3BBG3xAn/eB/bFoB2itXBL3jgpGbzLtoqlM0vMsaFz9zkHKGyLzvisexmbG5wEYQes8q/IR+r+GUAbOFTzB8kl5b+U7YSUt9wojKSHByhEPMeU5HzkC4ZEaEy1UMM3imwRR9kz0Eq2Cs7BjFJCVk7+B9dobwUW9QfTXKDSvV3KyiK/QaBRnl/oPoG3tfrVHyWuYPg1H1nup//liZzfcagYeeb7cXSp97mRj+/+qlzxdMWpFtc5IRrulTyzrf7CrWLmokoCtwB3M+RhGDS35qmMbYfCXgnlmWnxPXbh3/xzxCgdmg7V/Nrmt1zOl7jDLzqYQuEPW0UWoNFavVpvu3xebj944yvuBcH+WKf3b81jMKTABBb3BbCYmAAAAAAAA==",
-          "releaseTag": "v0.21.0",
-          "version": "0.21.0",
-          "versionName": "0.21.0",
-          "versionCode": "2100",
-          "releaseUrl": "https://github.com/stixez/droid-mcp/releases/tag/v0.21.0",
-          "publishedAt": "2026-12-23T13:04:26Z",
+          "releaseTag": "v0.22.0",
+          "version": "0.22.0",
+          "versionName": "0.22.0",
+          "versionCode": "2200",
+          "releaseUrl": "https://github.com/stixez/droid-mcp/releases/tag/v0.22.0",
+          "publishedAt": "2026-12-26T13:35:18Z",
           "apk": {
-            "name": "droid-mcp-0.21.0-arm64-v8a.apk",
-            "id": 928080160,
-            "download": "https://github.com/stixez/droid-mcp/releases/download/v0.21.0/droid-mcp-0.21.0-arm64-v8a.apk",
-            "size": 45962771,
-            "sha256": "6557b8fdb7f0e0d81a5b38f70424233847d4471e85fc0563c9e40dfd66bec85f",
+            "name": "droid-mcp-0.22.0-arm64-v8a.apk",
+            "id": 946630296,
+            "download": "https://github.com/stixez/droid-mcp/releases/download/v0.22.0/droid-mcp-0.22.0-arm64-v8a.apk",
+            "size": 46049027,
+            "sha256": "7d903cdef0079fd7ddfcc1c73be3dc3c954186fd0d44c9f63a6461d7880a1d54",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
@@ -125632,6 +125632,9 @@
               },
               {
                 "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
               },
               {
                 "name": "android.permission.NFC"
@@ -125743,17 +125746,17 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 3
+            "downloadCount": 8
           },
           "variants": [
             {
-              "name": "droid-mcp-0.21.0-armeabi-v7a.apk",
-              "id": 928080161,
-              "download": "https://github.com/stixez/droid-mcp/releases/download/v0.21.0/droid-mcp-0.21.0-armeabi-v7a.apk",
-              "size": 43418323,
-              "sha256": "90e71a04d2062ddf697a03524b26ade5e5079ce17cc55936590bd5c45b11bb3f",
-              "versionCode": "2100",
-              "versionName": "0.21.0",
+              "name": "droid-mcp-0.22.0-armeabi-v7a.apk",
+              "id": 946630294,
+              "download": "https://github.com/stixez/droid-mcp/releases/download/v0.22.0/droid-mcp-0.22.0-armeabi-v7a.apk",
+              "size": 43504579,
+              "sha256": "c23f5a28fda6c496f29c9ae8f16966ae684d7579f9c1a886d43edd8705cf572f",
+              "versionCode": "2200",
+              "versionName": "0.22.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
@@ -125819,6 +125822,9 @@
                 },
                 {
                   "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
                 },
                 {
                   "name": "android.permission.NFC"
@@ -125930,16 +125936,16 @@
               ],
               "minSdkVersion": 28,
               "targetSdkVersion": 36,
-              "downloadCount": 3
+              "downloadCount": 5
             },
             {
-              "name": "droid-mcp-0.21.0-x86_64.apk",
-              "id": 928080163,
-              "download": "https://github.com/stixez/droid-mcp/releases/download/v0.21.0/droid-mcp-0.21.0-x86_64.apk",
-              "size": 47034681,
-              "sha256": "7d5fc2841404c046bd8f92ee9342a50117460694f531b2b16b4c1210ba4483bb",
-              "versionCode": "2100",
-              "versionName": "0.21.0",
+              "name": "droid-mcp-0.22.0-x86_64.apk",
+              "id": 946630302,
+              "download": "https://github.com/stixez/droid-mcp/releases/download/v0.22.0/droid-mcp-0.22.0-x86_64.apk",
+              "size": 47120937,
+              "sha256": "46d0f77fb8fc7b14999afe20fadc4fcf6e0910421494d34758a021fef7a15212",
+              "versionCode": "2200",
+              "versionName": "0.22.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "f3e3417a90501ebc2345446801cb20bb57476e04a59320d77cace6250e0378d4"
@@ -126005,6 +126011,9 @@
                 },
                 {
                   "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
                 },
                 {
                   "name": "android.permission.NFC"
@@ -623569,6 +623578,95 @@
         "updated": 3,
         "unchanged": 1,
         "deferred_incomplete_scan": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2567,
+      "totalApps": 916,
+      "sourceTypes": {
+        "open_source": 350,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 742,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 875,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 689,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T14:46:26.057799+00:00",
+      "checked": 2,
+      "apiRequests": 3,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
