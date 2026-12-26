@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T12:01:23.785591+00:00",
+  "generatedAt": "2026-12-26T12:31:26.067411+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -81578,25 +81578,25 @@
       "name": "EdgeSwitch",
       "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
       "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics or an accessibility service. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.",
-      "changelog": "Fix keyboard-on-launch and package thaw readiness before opening exact published shortcuts. Public and Android-authorized launcher routes are supported; private shortcuts require launcher permission. Built-in engine, updater and previous features retained. All 41 original regression groups plus an authorized private-shortcut test passed for this exact signed APK. Dhizuku offline reboot passed on Android 14 and the Android 16 Google APIs extension 19 image. Important: the older Android 16 default emulator image exhibited a platform Device Policy Manager boot crash when reapplying app-hiding policies. Avoid Dhizuku on affected or unverified Android 16 builds; use the built-in Shizuku engine or root instead. Rootless Shizuku still needs authorized startup after a reboot; Dhizuku is a separate device-owner provider.",
+      "changelog": "## What’s new\r\n- The Show/Hide shortcuts control now hides the inline app tile shortcuts and unfiltered shortcut rows only; valid shortcuts remain searchable and launchable in Full, Compact and Simple. Frozen apps are enabled before opening the exact published shortcut.\r\n- Files Recents now discovers recently created, downloaded or modified accessible files **and folders**, newest first, including files that have never been opened in EdgeSwitch. It scans on demand within authorized storage and granted folders; opened-file history is separate and clearable without deleting original files.\r\n- Original signing identity, built-in Shizuku-compatible engine, updater and previous features retained.\r\n\r\n## Verification\r\nAll 42 required regression groups passed on the exact signed candidate, including Android 14/16 Files and shortcut tests, Android 11–16 watchdog tests, built-in/external Shizuku and root, and the 1.0.80 → 1.0.81 upgrade and updater controls. Physical devices have not been tested.\r\n\r\n## Important Dhizuku warning\r\nAndroid Device Policy Manager can crash during boot when reapplying Dhizuku device-owner app-hiding policies on affected Android 14 and Android 16 builds. Full offline Dhizuku reboot is not reliable and is excluded from the required verification groups. Avoid Dhizuku on affected or unverified builds; use built-in Shizuku, external Shizuku or root instead. Rootless Shizuku still requires authorized startup after reboot.",
       "package": "za.co.edgeswitch.sidebar",
       "repository": "tbzmike/edgeswitch",
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.0.79",
-      "version": "1.0.79",
-      "versionName": "1.0.79",
-      "publishedAt": "2026-12-25T22:03:44Z",
-      "versionCode": "193",
+      "releaseTag": "v1.0.81",
+      "version": "1.0.81",
+      "versionName": "1.0.81",
+      "publishedAt": "2026-12-26T11:19:31Z",
+      "versionCode": "195",
       "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.79",
+      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.81",
       "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
       "githubStars": 0,
       "apk": {
-        "name": "EdgeSwitch-1.0.79.apk",
-        "size": 88508045,
-        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.79/EdgeSwitch-1.0.79.apk",
+        "name": "EdgeSwitch-1.0.81.apk",
+        "size": 88545021,
+        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.81/EdgeSwitch-1.0.81.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -81701,7 +81701,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 36,
-        "downloadCount": 5,
+        "downloadCount": 8,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
