@@ -369991,7 +369991,7 @@
           "name": "Mobilepad",
           "shortDescription": "Turn your Android phone into a low-latency game controller for Windows, Linux, macOS,",
           "longDescription": "Turn your Android phone into a low-latency game controller for Windows, Linux, macOS,\n\nAndroid phones, tablets and TVs, and Nintendo Switch.\n\nUSB · Wi‑Fi · Bluetooth · editable layouts and presets · game profiles · motion · macros and radial menus · skins\n\nhttps://github.com/user-attachments/assets/23830aa1-3279-40f5-998a-7bd0f6a0e140\n\nLaunch video (90 s, with sound, in Portuguese). Also in the repository as\n\ndocs/video/mobilepad-lancamento.mp4; made with Remotion, source in\n\nMobilepad has two halves. The **app** goes on the phone. For a cable or Wi‑Fi connection, the\n\ncomputer also needs the small **companion** program: it is what creates the controller that games\n\nsee. Only Bluetooth works with nothing installed on the other side.\n\nWhich one to pick on a PC: the **cable** is the fastest and most stable link, **Wi‑Fi** is the same\n\nthing without the wire, and **Bluetooth** is the one to use when you cannot or do not want to\n\nEverything is on the [Releases](../../releases) page. The app shows this guide the first time it",
-          "changelog": "- Connection: a phone that vanishes mid-game (dead battery, Wi-Fi gone, cable pulled) no longer leaves\n  buttons held on the PC: the controller goes neutral within about a second and a half. The PC and the\n  phone now check on each other twice a second, so the app also notices a PC that went away and\n  reconnects by itself.\n- Connection: after a drop the game keeps the same controller for 15 seconds, so a quick reconnect\n  does not pause it or add a second player; reconnecting closes the old half-open session.\n- Wi-Fi: states that arrive out of order are dropped instead of undoing a newer press or release.\n- A macro key released during a drop no longer stays held on the PC.\n- Companion log: the disconnect line follows the language (it was Italian everywhere).\n- New \"Monitor\" preset for playing while looking at the PC screen: main controls on each thumb's arc, shoulders side by side and larger, L3/R3 large in the bottom corners.\n- The phone vibrates when the connection drops and once more when it is back; nothing covers the controls.\n- iOS: computers connected to before are listed on the connection screen, one tap to reconnect.\n- HOME is the menu button: a tap opens the menu, holding it presses Guide on the PC. A lit ring around it shows the connection: orange by cable, teal over Wi-Fi, blue over Bluetooth; pulsing while connecting, red when it dropped. Connected, the house itself lights up in that colour too. The separate Menu button and connection icon are gone.\n- The recenter shortcut shows only when it does something: with tilt steering on, or with the motion sensor on while connected to a Switch (the PC ignores motion).\n- Layout editor: with nothing picked, its toolbar opens over whichever of the top and bottom edges has fewer controls under it.\n- Layout preset: Mario Kart 8 Deluxe (Switch emulators): steering stick, locking accelerator, drift,\n  item, rear view, brake and pause. Its MENUS button switches to the Nintendo Switch layout: a preset\n  the PC asks for can bring the layout its MENUS button goes to.\n- The layout picker tells presets apart by their extra buttons too.\n- Layout editor: a hidden part leaves the screen instead of staying as a faint ghost; the + button\n  lists the hidden parts to put back, next to \"Add a button\".\n- A layout the PC asked for keeps what the user changed in it: asking again for the preset in use\n  changes nothing, asking for the other layout switches to it, and an edited preset comes back as it\n  was left (before, every request rebuilt the preset and the edits were lost). Picking the preset by\n  hand in the app gives a fresh copy.",
+          "changelog": "- O app avisa quando há versão nova, baixa, confere e abre a instalação. Olha as releases do GitHub só com o app aberto, no máximo a cada 12 horas; em Ajustes → Sobre dá para procurar na hora.\n- Cabo sem depuração USB no Linux: ligue o celular, toque em OK e o Mobilepad abre já conectado. Exige reinstalar a regra udev. No Windows a depuração continua necessária.\n- A Apresentação ganhou \"Usar o cabo\": marca sozinha cada etapa feita e abre a tela certa do celular.\n- Fechar o app agora desconecta na hora; sair sem fechar desconecta depois de 5 minutos. Antes o celular continuava conectado por horas.\n- Conectado por cabo, Wi‑Fi ou Bluetooth, a notificação tem um botão vermelho Desconectar. O app pede a permissão de notificação na primeira conexão.\n- Ajustes tem a chave \"Bluetooth do celular\" (o Android pede confirmação). Ligar por ela não transforma mais o celular em controle.\n- Desconectar pelo app encerra também o modo Bluetooth, que antes continuava ativo.\n- Bluetooth: o celular pode ser também um controle de Xbox ou um DualSense (Bluetooth LE), além do universal e do Pro Controller. Vale para PC, celular e TV; os consoles Xbox e PlayStation não aceitam o celular direto.\n- Bluetooth: o app liga e desliga o Bluetooth do celular, com a confirmação do Android, e guarda os aparelhos usados com o tipo de controle de cada um: um toque reconecta, também pela página Jogar.\n- Switch por Bluetooth: os canais abrem assim que o pareamento é aceito, sem depender do Shizuku. No Android 14 ou mais novo o app avisa que o Switch com sistema 12 em diante recusa o celular e indica o Wi‑Fi (Atmosphère).\n- Um toque muito curto não se perde mais quando o rádio ou o cabo está ocupado.\n- Lab: relógio mais preciso, testes novos (toque curto, aperto depois de parado, queda sem aviso), veredito por conexão e bateria com um botão (`--battery usb|wifi|bt` no Linux).\n\n- App: a primeira página é \"Jogar\": acha sozinha o cabo e os computadores do Wi‑Fi e conecta com um toque. O menu do controle ganhou Início (sem desconectar), troca de layout e o atraso em ms.\n- Controle redesenhado, com o mesmo visual: botões com relevo e encaixe, letras legíveis em todas as skins, e um anel fino de luz em volta do que está apertado.\n- Menu do controle refeito como tela de pausa: Continuar em destaque e páginas próprias para jogos, layouts e macros.\n- App: páginas com nova disposição, no mesmo estilo. Jogar é um bloco grande com o seu controle e, ao lado, os computadores ou os jogos do PC. Controle, Movimento e Ajustes são blocos, cada um com página própria; o que é só ligar e desligar fica no próprio bloco. Os blocos cabem na tela sem rolar, deitado e em pé.\n- Guia inicial refeito no app e no companion, uma tela por vez: o app procura o computador e termina conectado, e liga o Bluetooth ali mesmo; o companion percebe o celular e mostra o controle ao vivo. Portas, adb e permissões ficaram em \"Não conectou?\".\n- O polegar pode escorregar entre A, B, X e Y e apertar dois juntos; um botão só solta quando o dedo levanta.\n- Companion (Linux): controle ao vivo com forma de controle de verdade, quatro lugares de jogador com atraso, menu em dock, página de jogos com um clique para abrir ou adicionar, e escolha de idioma. Gasta menos processador com o celular conectado.\n- Companion em português do Brasil (Linux e Windows).\n- Protocol: message 38 carries the computer's name to the phone.\n\n- A segunda tela do PC só existe nos layouts feitos para ela (Mario Kart com tela, 3DS, Switch), onde ocupa o maior espaço livre; nos outros ela fica desligada e some do menu, em vez de cobrir os controles.\n- Conectado ao companion (cabo ou Wi‑Fi), o celular para de mandar comandos também pelo Bluetooth: o mesmo PC via dois controles mexendo juntos.\n- `tools/celular-falso.py`: um segundo controle simulado (teclado ou demonstração) para testar vários jogadores sem outro celular.\n\n- Several phones at once: each phone keeps a fixed player slot on the PC (Linux), across reconnects\n  and restarts. The first one's controller keeps its usual name; the others are named after their\n  slot (\"Microsoft X-Box 360 pad 2\"), so emulators map each phone by name and a reconnect no longer\n  swaps players.\n- The PC keeps a dropped phone's controller for 60 s (was 15), neutral: a loose cable no longer makes\n  the player vanish from the game. `--reconnect-hold <seconds>` changes it.\n- Companion log: dated lines, saved to a file (`~/.local/state/mobilepad/companion.log`), and each\n  disconnect says why.\n- `mobilepad-companion --doctor`: phones on the cable and whether each allowed USB debugging,\n  controllers, Bluetooth gamepads and player slots.\n- Bluetooth: the report rate follows the radio (slower while it is busy, back when it calms down); the\n  phone waits a moment before connecting so it does not race the computer; the app warns when the\n  computer also gets the phone's audio, which delays the controls.\n- Cable: when the computer does not see the phone, the app says so (USB debugging, the prompt, the\n  companion) instead of showing 127.0.0.1; the first reconnects come at 250 ms and 500 ms.",
           "icon": "https://raw.githubusercontent.com/pedropasinn/Mobilepad/4fe825fb0e17128ea1a93c4bf25c6336af506bd8/docs/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -370025,18 +370025,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRhIFAABXRUJQVlA4IAYFAACwHACdASqAAIAAPj0ejkQiIaGUSeTEIAPEpEd97lF/ogDYAQUTIf3TtFRLdu5Rzm3v5+M3X911/hPt27QHmAc6DzAfrp+s3u3+IB7gH6l9Zn6AH6temN7L37eelpmO/VrrrP8tnD/7xjUPGBpAsZvohf53lo+n/YL/V4mX8VcTKvzkjrfL7uUVzOQMDmVMqIC+NX3gE0n5whqtWakqpegEvoVf2SFtGz6CBVZyk6zDJiofkENpWDwOhVm95PJ1ZIClLtV+88aO4pYuFFWd2DixzJiEhcEx3y6ZJssZCz5+jvy/KXE0LzXg7oq4mV4AAP7urbouH8Cd/wJ3/AneBOrpCcONUSAERIHiHjP2UK2Ull77+uyKVGyAQamjhBtb10VMbHi0p2/5ETFcVAtnwy/nxCUcrJ35Y4Wn8HLXnbzF9dJV1KyOEfz0XpADGNbD/Ru35+pdZXHECi+TWpUnbKPUAHK68yg3WM93/wSYIXj/cwpCCMDiHakX8x9FHYydMCQtwmf5M7+CrjQLlffmWt4Vf+s2A9SZWd7dsf4an15ftyjFDa7RXHeAG9JcoQWf/SI68vgKxXp1xNFdi6MkNUIREpH96krVh2MHwFvarTxsh9lgwzQutFBR8bxcDvTz6tboLNeFNenX32DkNVKMEINg4gvRoi36jM1K+DXQCgoZ0rW/ooSUiefe//DHnrrZqdi30ZLM4C54N7n2eP6QVol/kzaTed2fc1Zb5+cwf4y5X0D+Ie2O30QqjF9BxmdVdVbIcq0aNTH/+/8XG/S6OP4W0E1fJ54EcEQoDUkw7RowSrH6Ujjy73oDf2BChNpiTIb5ZGGhHnnxVzj0vxtO3w4nlZ1HfA9Y7kUcF/qMnrDFpn1b5H4uA8ATDQgCp7WfxhxYc/3fVXhIU4AFy1rNhIfm/qgguu6cfJPQtd803Wkil+93Em3h+ke3ZF9HfDt/f71wowv7P1l5uHp2Zd+GlWi7emaBm8KNhxVjSFgKBf0GJBJ3fxhxYBb0Ygvd/mtbKQR4mbYnqr6CTFe2Ud/I6KuIbmnlYjh4607A/5eMjCckG2sWOSwawNnP+UvGUubOe5HhPMKpV5b7Pnez4C11PWQlxC80srslT9baf9fr//B5+LjfoB+BLKlvU57x/FdMjmudeCCoDr/DoYThswLi77Z18GsiUR6tqkuYJS3CIbW8xraKvP/0xVsz4nYbwI9xlxDGd12PpIOU2FmJ/Wp2X7VCv/xcnj0krEQC8B/jGm3Zl64qaotgyyJWLrUl1nMrzvzhhQAEs3GJSBWQLIX+R95312k+jyzQ+dasfj7JOhf7wx7vzBgXlWJ8qbq1PGHwTvYRAn2AnxJlZSyvY7bHNd/KawacpBC/OjXTs7mgsq9FLWkFIEZCfgFOPOkDWgwKg8GT80CbWQizQ7AjotZmJ2QcQUAwO3WIgTLOREjywIkqTB1bD47WFe96HRnh6Ocp8VKG7rxM/wS5N+xQcBp92LuJqtkd9fY/QyMaDfnwRxzxIBwo0lv7bOo6U/UziWWmOUngNJGyb7HUVm2Z45m+z2BJcs71rfgOW3LUUPuZ/keQtAvrqvRgs3QyXwM67+fZsZxpdrTd0kEITX0/g8pnaR6D1ETtyX57WUmN+9FlDMOsGNgYjQED/bUyhDxpQeXCbfu4Q2nApPtOMe+P35CuYDVRgkUPQow1sxMSUEqAHRur07gAAAAAAA==",
-          "releaseTag": "v0.3.0",
-          "version": "0.3.0",
-          "versionName": "0.3.0",
-          "versionCode": "4",
-          "releaseUrl": "https://github.com/pedropasinn/Mobilepad/releases/tag/v0.3.0",
-          "publishedAt": "2026-12-11T21:13:03Z",
+          "releaseTag": "v0.4.0",
+          "version": "0.4.0",
+          "versionName": "0.4.0",
+          "versionCode": "5",
+          "releaseUrl": "https://github.com/pedropasinn/Mobilepad/releases/tag/v0.4.0",
+          "publishedAt": "2026-12-26T15:51:42Z",
           "apk": {
-            "name": "Mobilepad-v0.3.0.apk",
-            "id": 867278182,
-            "download": "https://github.com/pedropasinn/Mobilepad/releases/download/v0.3.0/Mobilepad-v0.3.0.apk",
-            "size": 3576547,
-            "sha256": "17b013fabb6d736b730ba64b460cc5eb2da2f9c9987cf80ca5d07b42ed297e63",
+            "name": "Mobilepad-v0.4.0.apk",
+            "id": 947254030,
+            "download": "https://github.com/pedropasinn/Mobilepad/releases/download/v0.4.0/Mobilepad-v0.4.0.apk",
+            "size": 3741351,
+            "sha256": "9bc8315513ed66deb0175f1a1ae4e73ec80f96b7281737e8df6cf42b0af6f52c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "b9dba369df3878fe7630f258355ed05f5f08c1b5c0dae9452add0e587732d195"
@@ -370063,6 +370063,9 @@
                 "name": "android.permission.CAMERA"
               },
               {
+                "name": "android.permission.CHANGE_NETWORK_STATE"
+              },
+              {
                 "name": "android.permission.FOREGROUND_SERVICE"
               },
               {
@@ -370073,6 +370076,9 @@
               },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
               },
               {
                 "name": "android.permission.VIBRATE"
@@ -370089,7 +370095,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 15
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -375573,7 +375579,7 @@
           "name": "SaneLink",
           "shortDescription": "Strips trackers and junk from links, offline and on your device",
           "longDescription": "SaneLink removes tracking parameters, referral tokens and redirect wrappers from links, so the links you share and open are just the links. Everything runs on your phone: SaneLink has no internet permission, no analytics and no ads.\n\n<b>Ways to clean a link</b>\n<ul>\n<li><b>Copy it.</b> With background auto-clean on, a copied link is cleaned before you paste it.</li>\n<li><b>Share it</b> to SaneLink, and the clean link is copied for you.</li>\n<li><b>Select text</b> and tap <i>Clean Link</i> to fix it in place.</li>\n<li><b>Open it</b> with <i>Open clean link</i>, and it opens in your browser without the trackers.</li>\n<li><b>Quick Settings tile</b> cleans whatever is on the clipboard.</li>\n<li><b>Test &amp; Clean</b> on the dashboard shows exactly what gets removed.</li>\n</ul>\n\n<b>Rules</b>\n<ul>\n<li>200+ built-in rules from the ClearURLs project, plus SaneLink's own patches.</li>\n<li>Your own rules without regex: type a website, the parameters to remove and, optionally, a site to open instead (for example reddit.com to a Redlib instance).</li>\n<li>Patch any built-in rule to keep or strip extra parameters, with a live preview.</li>\n<li>Export and import your rules and settings as text or a file.</li>\n</ul>\n\n<b>Background auto-clean</b>\nAndroid 10+ only lets the app on screen read the clipboard. SaneLink uses an accessibility service to notice copies, and optionally Shizuku or a one-time ADB command to catch every copy in every app. The setup page in the app walks you through it and shows the live status.\n\n<b>Private by design</b>\n<ul>\n<li>No internet access, by design.</li>\n<li>No analytics, no telemetry, no ads.</li>\n<li>Recent links stay on your phone and are never included in exports.</li>\n</ul>",
-          "changelog": "## Downloads\n* **SaneLink-1.6.0.apk**: the full app. Catches copied links with the accessibility service, and with Shizuku or device logs as extras.\n* **SaneLink-Lite-1.6.0.apk**: no accessibility service, for phones where Play Protect or banking apps object to one. Catches copied links with Shizuku, or with device logs when Shizuku is off.\n\nBoth are the same app, so either one installs over the other and keeps your rules.\n\n## What's Changed\n* chore: bump version to 1.6.0 by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/2c1c0a8\n* fix: center the About popup fact rows by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/c99b6d8\n* feat: keep the About popup cookie turning by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/f231335\n* refactor: simplify the About popup text by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/ebcf728\n* refactor: remove unused UI components and domain swap options by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/2cdd4a2\n* feat: use the expressive text field for pasting a backup by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/adb4a57\n* chore: sync ClearURLs rules (#2) by @github-actions[bot] in https://github.com/GamerJagdish/sanelink/commit/75a19a3\n* feat: sync ClearURLs rules weekly through a pull request by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/3b09c45\n* test: check that every ClearURLs regex compiles by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/96d04da\n* feat: grow nav labels in step with the moving pill and keep nav icons filled by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/8c2eb2b\n\n## New Contributors\n* @github-actions[bot] made their first contribution in https://github.com/GamerJagdish/sanelink/commit/75a19a3\n\n**Full Changelog**: https://github.com/GamerJagdish/sanelink/compare/v1.5.0...v1.6.0",
+          "changelog": "## Downloads\n* **SaneLink-1.7.0.apk**: the full app. Catches copied links with the accessibility service, and with Shizuku or device logs as extras.\n* **SaneLink-Lite-1.7.0.apk**: no accessibility service, for phones where Play Protect or banking apps object to one. Catches copied links with Shizuku, or with device logs when Shizuku is off.\n\nBoth are the same app, so either one installs over the other and keeps your rules.\n\n## What's Changed\n* chore: bump version to 1.7.0 by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/635a0c7\n* fix: start lite's log watcher again once Shizuku has given it log access by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/27e06f2\n* fix: show the command for log access when this phone refuses it to Shizuku by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/f91c00d\n* fix: say a phone that blocks SaneLink catches no copies instead of claiming copy buttons work by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/80d7f86\n* fix: say so when the phone has no file picker instead of crashing by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/1a1e22e\n* fix: ask before saving as Simple drops a pattern or rewrite you wrote by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/d5bdebd\n* feat: offer to turn on every built-in rule when the master switch brings back only a few by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/7e9a288\n* fix: show the path of a recent link that was shared with a space before it by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/6a5b771\n* fix: show the whole message when a pasted backup is refused by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/e9e8d08\n* fix: keep link times current on Recent links and the rule pages too by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/82379bf\n* fix: keep fast typing and refuse huge pastes in the rule pages' link testers too by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/97aaae6\n* fix: show a broken replacement under Replace with instead of Find by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/6ccc6da\n* fix: announce the copy, share, paste and Done buttons as buttons in TalkBack by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/e226f5d\n* refactor: drop unused parameters and duplicate lookups in the rule editors by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/ff3a958\n* refactor: share the rule editor's detail rows, code style and test messages by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/dd8d530\n* refactor: share the scrolling sheet body between the two rule pages by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/0229169\n* fix: ask before Patch built-in drops a link pattern or rewrite you typed by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/841d7b6\n* fix: let an automatic rule name follow the site it was made from by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/7d0274c\n* fix: keep opening links on the other site when a rule switches to Regex by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/85d3005\n* fix: say a site is already built in only when the link pattern names it by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/6f99eff\n* fix: save a tracker still typed in a built-in rule's add field by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/faa1013\n* fix: keep the site suggestions and error words in place while they collapse by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/1bc8f6a\n* refactor: drop two branches of the setup steps that never run by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/44192a2\n* refactor: share the moment a copy button says Copied by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/d3e4efd\n* refactor: give dialog choices their usual badge colors by default by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/789bdb7\n* refactor: share the settings capsule's repeated parts, title size and version name by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/20eae3a\n* refactor: draw the dashboard hero with the setup page's colors, shape and headline by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/4e87ae6\n* fix: take a first no to notifications as an answer instead of opening Settings by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/35c80d0\n* fix: stop the guide's z animation from drawing every frame on the other pages by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/e44650f\n* fix: keep the backup dialogs and pasted text through a theme change or rotation by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/faf357c\n* fix: say how many recent links Replace all would delete by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/fedd467\n* fix: say when a backup is too big for the clipboard instead of calling it copied by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/2aae077\n* fix: say so when the phone stops sharing device logs instead of claiming every copy is cleaned by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/79d22ca\n* refactor: work out how copies are caught in one tested place by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/466b5ed\n* refactor: share one safe way to open system screens and web pages by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/a38235a\n* fix: keep Get Shizuku from crashing on a phone with no store and no browser by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/186156f\n* fix: keep every letter typed quickly into the rules search and link tester by @GamerJagdish in https://github.com/GamerJagdish/sanelink/commit/3785562\n* refactor:",
           "icon": "https://raw.githubusercontent.com/GamerJagdish/sanelink/97feaf61e2372c46c8e9c51c5e69df4f86481483/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/GamerJagdish/sanelink/97feaf61e2372c46c8e9c51c5e69df4f86481483/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -375587,12 +375593,12 @@
             "changelog": "GitHub Release"
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/GamerJagdish/sanelink/2c1c0a80975e239ec5e08ea24ba41dbd51e9e325/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/GamerJagdish/sanelink/635a0c7b40afd718cf4bf21a6c6b91652b96c736/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
           ],
           "package": "com.gamerjagdish.sanelink",
           "repository": "GamerJagdish/sanelink",
@@ -375616,18 +375622,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.6.0",
-          "version": "1.6.0",
-          "versionName": "1.6.0",
-          "versionCode": "16",
-          "releaseUrl": "https://github.com/GamerJagdish/sanelink/releases/tag/v1.6.0",
-          "publishedAt": "2026-12-22T21:11:33Z",
+          "releaseTag": "v1.7.0",
+          "version": "1.7.0",
+          "versionName": "1.7.0",
+          "versionCode": "17",
+          "releaseUrl": "https://github.com/GamerJagdish/sanelink/releases/tag/v1.7.0",
+          "publishedAt": "2026-12-26T15:51:43Z",
           "apk": {
-            "name": "SaneLink-1.6.0.apk",
-            "id": 923961734,
-            "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.6.0/SaneLink-1.6.0.apk",
-            "size": 4226082,
-            "sha256": "8d73d611f039159dc1c2608d1dc89fb0b4e16699aa6e23d4eada93cdcc3257b1",
+            "name": "SaneLink-1.7.0.apk",
+            "id": 947263129,
+            "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.7.0/SaneLink-1.7.0.apk",
+            "size": 4120563,
+            "sha256": "09b063125774e0c59abb6fb11182e9b5b60da0a5d949c209f1fd964c94a59b41",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "12b6bb77589bae42753ef91296c96fa5b4d52bcf7ed7fe66b3ba0deb3e3f7459"
@@ -375651,17 +375657,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 1
+            "downloadCount": 2
           },
           "variants": [
             {
-              "name": "SaneLink-Lite-1.6.0.apk",
-              "id": 923961731,
-              "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.6.0/SaneLink-Lite-1.6.0.apk",
-              "size": 4241810,
-              "sha256": "89e6342d5351928257f428b5e686745f7ae2dc23e6acdc4ad9751375aefbaec0",
-              "versionCode": "16",
-              "versionName": "1.6.0-lite",
+              "name": "SaneLink-Lite-1.7.0.apk",
+              "id": 947263130,
+              "download": "https://github.com/GamerJagdish/sanelink/releases/download/v1.7.0/SaneLink-Lite-1.7.0.apk",
+              "size": 4119231,
+              "sha256": "6f520fd450db034881cd96fa9132658c0f4a31f8a31946aa4a87e6eeaa200293",
+              "versionCode": "17",
+              "versionName": "1.7.0-lite",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "12b6bb77589bae42753ef91296c96fa5b4d52bcf7ed7fe66b3ba0deb3e3f7459"
@@ -375700,7 +375706,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 35,
-              "downloadCount": 2
+              "downloadCount": 3
             }
           ],
           "publisherMetadataMatched": false,
@@ -624291,6 +624297,95 @@
       "results": {
         "updated": 2,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2567,
+      "totalApps": 916,
+      "sourceTypes": {
+        "open_source": 350,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 742,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 875,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 689,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-26T17:16:25.471216+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
