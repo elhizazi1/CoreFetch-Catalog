@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T06:01:30.824363+00:00",
+  "generatedAt": "2026-12-26T06:31:26.981619+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -84754,25 +84754,25 @@
     {
       "name": "ShizukuBridge",
       "shortDescription": "Minecraft Java 版（含 PojavLauncher / FCL 等移动端启动器）运行在独立的 JVM 中，无法直接访问 Android 系统能力。现在由 **`ShizukuBridgeLib`** 在 Minecraft 进程中启动本地 HTTPS 服务（默认 `127.0.0.1:47110`），**`ShizukuBridge`** 则作",
-      "longDescription": "Minecraft Java 版（含 PojavLauncher / FCL 等移动端启动器）运行在独立的 JVM 中，无法直接访问 Android 系统能力。现在由 **`ShizukuBridgeLib`** 在 Minecraft 进程中启动本地 HTTPS 服务（默认 `127.0.0.1:47110`），**`ShizukuBridge`** 则作为 Android 侧 HTTPS 客户端连接该服务并携带共享 Token 进行鉴权。\n\nShizukuBridge Android 应用（HTTPS 客户端，不监听端口）\n\n│  POST https://127.0.0.1:47110/api/...\n\n│  TLS + 固定证书校验（assets/shizukubridge_cert.der）\n\nShizukuBridgeLib（Minecraft 进程内本地 HTTPS 服务端）\n\n│  先读取请求体 → Token 鉴权 → 路由 → 统一 JSON 响应\n\n├──▶ /api/hello           服务与平台状态（含命令队列数量）\n\n├──▶ /api/playSystemSound 提示音命令入队（由 Android 客户端执行）\n\n├──▶ /api/vibrate         震动命令入队（由 Android 客户端执行）\n\n├──▶ /api/commands/poll   拉取服务端下发的设备命令\n\n├──▶ /api/commands/result 回传设备命令执行结果\n\n└──▶ /api/shutdown        停止本地 HTTPS 服务",
-      "changelog": "使用Dhizuku来加强后台保活机制",
+      "longDescription": "Minecraft Java 版（含 PojavLauncher / FCL 等移动端启动器）运行在独立的 JVM 中，无法直接访问 Android 系统能力。现在由 **`ShizukuBridgeLib`** 在 Minecraft 进程中启动本地 HTTPS 服务（默认 `127.0.0.1:47110`），**`ShizukuBridge`** 则作为 Android 侧 HTTPS 客户端连接该服务并携带共享 Token 进行鉴权。\n\nShizukuBridge Android 应用（HTTPS 客户端，不监听端口）\n\n│  POST https://127.0.0.1:47110/api/...\n\n│  TLS + 固定证书校验（assets/shizukubridge_cert.der）\n\nShizukuBridgeLib（Minecraft 进程内本地 HTTPS 服务端）\n\n│  先读取请求体 → Token 鉴权 → 路由 → 统一 JSON 响应\n\n├──▶ /api/hello           服务与平台状态（含命令队列数量）\n\n├──▶ /api/playSystemSound 提示音命令入队（由 Android 客户端执行）\n\n├──▶ /api/vibrate         震动命令入队（由 Android 客户端执行）\n\n├──▶ /api/tts             文本转语音任务入队\n\n├──▶ /api/notify          自定义通知任务入队（高优先级/提示音）\n\n├──▶ /api/shell           服务端白名单/作者模式校验后 Shell 任务入队",
+      "changelog": "修复了一些已知问题",
       "package": "com.hongzhong.shizukubridge",
       "repository": "redz-hong/ShizukuBridge",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "optional",
-      "releaseTag": "V1.3.0",
-      "version": "1.3.0",
-      "versionName": "1.3.0",
-      "publishedAt": "2026-12-25T13:17:35Z",
-      "versionCode": "7",
-      "releaseUrl": "https://github.com/redz-hong/ShizukuBridge/releases/tag/V1.3.0",
+      "releaseTag": "V1.4.1",
+      "version": "1.4.1",
+      "versionName": "1.4.1",
+      "publishedAt": "2026-12-26T05:02:28Z",
+      "versionCode": "10",
+      "releaseUrl": "https://github.com/redz-hong/ShizukuBridge/releases/tag/V1.4.1",
       "embeddedIcon": "data:image/webp;base64,UklGRhgEAABXRUJQVlA4IAwEAACQHQCdASqwALAAPj0ejkSiIaGUOoQMIAPEsbdwufh6iv/vH45bNH1z8R/yK5CPtbzyZ1+lb8H0mPMA/Rj/LdSLzAecB/AP1V7AD+gf6rrAPQA/gH+A9Kr9qPgm/cn9gPZE6gCYv0S/TB+M3OrKYuAfw21BTJv1p8034/vbRbOzRPLtlmieXbLNE8uzVL/mTVkW9e1I0VXo+iPeahw5J4phPaV5iNLmzoPlrHUydOPqyj7htwEb7DWe/i7YrrQIDeIQcgiK2j8ydB8y0NY9Mzd9XRHTjoDsZ8wK0VTXxH26ZozgLTDdgG2r6XbLNE8u2WaJ5dsSAAD+/nxK2sxnOZ1Tch+FoCUUAAABSHJcKTn37Px+QgANcHIN1+U+jnM0ozRtgDgTkSYyfWmYWvpTuOzuic96IAC6m+L81kiyFTjb8DMii6IlH3QGgB6ncYuezvasQr5GkFM493bl3b000u3sLoR83JQDpMApAeN5RytwHNRQhm6GhtDI+DCguDBf/hTJZ/gKGG1PbwrRJ6vknjg2HcmifCTcAPfQJ/Y4QBz3VDsyvKv16BbWcLcEKbIH7TnvQj4Oks2LenTVUPeOIJXbO5cDPVDUxfVv290u+mqEkzXJzAjff/hN0V71KLK/WBE3q/avby2yeKvX/6+74V5/FAgwOVaG1jygmKIzXbJ92lO2+90Ox/ufgWZLqy3+tyiu4+enctOBNjzG60ra4DjhSCSjsNEuOwquQUEMbpHhp0vfoIlgL4zaUwaYnm4kTup0iCKEAi4KjsCZr2vZm+kr1TbgKyGGnuD9UhSx5cKg+e7Wf/Q//BVlpO7rk+PTqP9z/9oz/GnKTsi7folQy8m5+coTLfYFuGIV5FdL7qctG7T4ZSvhn4790SUhjoODC8zp118AQXzH5bx+/ElA/mUKUgqdVrPkF7ykjSSSXEISBignqw9r3sK6qhx7Jn2J76IvoiZvfrMJncxvoFcoUQaiwsmFD7X1f1FNcUNWUXh7DS7KQVFu5wxeMg4W9gdL0kMii7cpF6ND0Yq/Mco/0LJjtZa+dkciWhsNjac6Zi5AJ9Ax5lIGsY/PpZPqcATdr7FEcE4wh9vTMn79dZCtoVrk8rgNmaLJA2ggFf0pmHSSd+8dJ7uuVgl2vcAOp0chZub9RFEprb97QFFaI2m/n93VrTk+Lm/7xkjZVt1+JtiNj07/CKfsJsQOWn1lVepJNk2uMw34WolfMdsX+rZfRbMkXFv/LD4UkwLr3coHdwp1YVSIq9NFwL3Rvn0egdOxQEeyPm+zsWJPw82rVClxeIB+HuAsgvhfPd65y60jCDvspFh/y/wQZT+X3NV75BJ/nWUeC3Evvj9vfjcNzL3jPvKy+MXbhHff4AAAAAAA",
       "githubStars": 0,
       "apk": {
         "name": "app-release.apk",
-        "size": 92192,
-        "download": "https://github.com/redz-hong/ShizukuBridge/releases/download/V1.3.0/app-release.apk",
+        "size": 102372,
+        "download": "https://github.com/redz-hong/ShizukuBridge/releases/download/V1.4.1/app-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -84790,7 +84790,13 @@
             "name": "android.permission.RECEIVE_BOOT_COMPLETED"
           },
           {
+            "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+          },
+          {
             "name": "android.permission.VIBRATE"
+          },
+          {
+            "name": "android.permission.WAKE_LOCK"
           },
           {
             "name": "com.rosan.dhizuku.permission.API"
@@ -84801,7 +84807,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 2,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "69bd0c18bc200000cba8aac3c50e0a339cf1259393f2219dbd5bf58a5ca2f67e"
