@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T16:16:32.019140+00:00",
+  "generatedAt": "2026-12-26T16:31:24.187117+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -57324,25 +57324,25 @@
       "name": "LogSleuth",
       "shortDescription": "Logcat viewer and logging SDK. Shizuku, root, or ADB.",
       "longDescription": "LogSleuth is an Android logging toolkit with two modes.\n\nViewer app: a polished live logcat viewer with level coloring, filters\n(level/tag/keyword/regex/exclusion), saved filter presets, per-app filtering\n(via Shizuku or root), background recording sessions, crash & ANR detection with\nnotifications, a floating bookmark bubble, and export to txt/zip with device\ninfo.\n\nEmbedded SDK: developers can integrate logsleuth-sdk into their own app to\nrecord its logs, crashes and ANRs with zero permissions and zero network. End\nusers share a log zip in two taps.\n\nReading other apps' logs needs a grant. Shizuku needs no root (on Android 11+\nit can be activated on-device via Wireless Debugging). Root works too, if the\ndevice has Magisk, KernelSU, or APatch — it stays off until you turn it on.\nOr grant once over ADB: adb shell pm grant io.github.shiaho777.logsleuth.app\nandroid.permission.READ_LOGS. On Android 13 and later that grant only starts\nlogcat while LogSleuth is on screen; Shizuku and root keep working in the\nbackground. The embedded SDK mode needs no grant at all.\n\nOpen source (Apache-2.0). No ads, no tracking. Network is used only to check\nGitHub for updates.",
-      "changelog": "Added\n• Connect a local MCP client with a URL from Settings. Termux stdio users can upgrade the bridge and set LOGSLEUTH_MCP_URL.\n• Preview log fields and timestamps in Settings.\n\nImproved\n• Capture controls, filters, session replay and crash search share a clearer layout. Setup shows the status of each access method.\n\nFixed\n• Automation rule drafts survive rotation. Remote ADB settings catch invalid ports before saving.",
+      "changelog": "**LogSleuth 0.6.1 brings a consistent teal theme to phones and tablets. You can now choose your colors independently of light and dark mode.**\n\n## What's Changed\n\nAndroid 8.0 (API 26) or newer · `versionCode` 19 · Previous release 0.6.0\n\n### Added\n\n- **Dynamic color switch.** On Android 12 or later, turn on **Settings → App preferences → Dynamic color** to keep the system colors used in 0.6.0. The switch is off by default. ([e8e33d5](https://github.com/shiaho777/LogSleuth/commit/e8e33d5f99657d2583a8ce631b9c156a67d1e2c6))\n\n### Improved\n\n- **A consistent palette.** The phone tab bar, tablet navigation rail, filters and sharing buttons now use matching teal and mint accents. Floating controls update as soon as you change colors. ([e8e33d5](https://github.com/shiaho777/LogSleuth/commit/e8e33d5f99657d2583a8ce631b9c156a67d1e2c6))\n- **Downloads and guides.** Download the APK directly from the README. The English and Chinese guides include new phone and tablet screenshots, step-by-step recording instructions and a walkthrough of the sample crash. ([70f1af0](https://github.com/shiaho777/LogSleuth/commit/70f1af001347fbd906549df5382ae8e3b642b316), [782f9cb](https://github.com/shiaho777/LogSleuth/commit/782f9cb5ff150aeb71ec152ecafe5aebe8c05008), [e8e33d5](https://github.com/shiaho777/LogSleuth/commit/e8e33d5f99657d2583a8ce631b9c156a67d1e2c6))\n\n### Fixed\n\n- **Report instructions.** The guide now includes the missing **Next** step between selecting an app and tapping **Start recording**. It also explains when a crash stops recording automatically. ([782f9cb](https://github.com/shiaho777/LogSleuth/commit/782f9cb5ff150aeb71ec152ecafe5aebe8c05008))\n\n**Upgrading from 0.6.0.** Install `LogSleuth-0.6.1.APK` over the previous GitHub release. The SDK Maven archive is `logsleuth-sdk-0.6.1-maven.zip`. The optional Termux bridge is `logsleuth-mcp-0.6.1.tgz`.\n\n<!-- zh-CN -->\n\n## 更新内容\n\n**LogSleuth 0.6.1 为手机和平板统一了青绿色主题。现在可以单独选择配色，不影响浅色、深色或跟随系统的设置。**\n\n支持 Android 8.0（API 26）及以上 · `versionCode` 19 · 上一版本为 0.6.0\n\n### 新增\n\n- **动态取色开关。** Android 12 及以上版本可在 **设置 → 应用偏好 → 动态取色** 中开启系统配色，延续 0.6.0 的显示效果。该开关默认关闭。([e8e33d5](https://github.com/shiaho777/LogSleuth/commit/e8e33d5f99657d2583a8ce631b9c156a67d1e2c6))\n\n### 改进\n\n- **统一界面配色。** 手机底栏、平板侧栏、筛选项和分享按钮统一采用青绿色与薄荷绿。切换配色后，悬浮控件也会立即更新。([e8e33d5](https://github.com/shiaho777/LogSleuth/commit/e8e33d5f99657d2583a8ce631b9c156a67d1e2c6))\n- **下载和使用指南。** 现在可以从 README 直接下载 APK。中英文指南更新了手机和平板截图，逐步介绍如何录制日志、通过示例报告定位崩溃。([70f1af0](https://github.com/shiaho777/LogSleuth/commit/70f1af001347fbd906549df5382ae8e3b642b316), [782f9cb](https://github.com/shiaho777/LogSleuth/commit/782f9cb5ff150aeb71ec152ecafe5aebe8c05008), [e8e33d5](https://github.com/shiaho777/LogSleuth/commit/e8e33d5f99657d2583a8ce631b9c156a67d1e2c6))\n\n### 修复\n\n- **补全上报步骤。** 指南补上了选择应用后、开始录制前需要点的 **下一步**，并说明了检测到崩溃时哪些录制会自动结束。([782f9cb](https://github.com/shiaho777/LogSleuth/commit/782f9cb5ff150aeb71ec152ecafe5aebe8c05008))\n\n**从 0.6.0 升级。** GitHub 版用户可直接用 `LogSleuth-0.6.1.APK` 覆盖安装。SDK 的 Maven 归档为 `logsleuth-sdk-0.6.1-maven.zip`，可选的 Termux 桥接包为 `logsleuth-mcp-0.6.1.tgz`。\n\n[Full changelog / 完整提交记录](https://github.com/shiaho777/LogSleuth/compare/v0.6.0...v0.6.1)",
       "package": "io.github.shiaho777.logsleuth.app",
       "repository": "shiaho777/LogSleuth",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.5.0",
-      "version": "0.5.0",
-      "versionName": "0.5.0",
-      "publishedAt": "2026-12-04T01:48:27Z",
-      "versionCode": "16",
+      "releaseTag": "v0.6.1",
+      "version": "0.6.1",
+      "versionName": "0.6.1",
+      "publishedAt": "2026-12-26T15:05:48Z",
+      "versionCode": "19",
       "icon": "https://raw.githubusercontent.com/shiaho777/LogSleuth/54b4df1068eccc8eeacac4f2229710dddbb07e91/docs/screenshots/app-icon.svg",
-      "releaseUrl": "https://github.com/shiaho777/LogSleuth/releases/tag/v0.5.0",
+      "releaseUrl": "https://github.com/shiaho777/LogSleuth/releases/tag/v0.6.1",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 47,
       "apk": {
-        "name": "LogSleuth-0.5.0.APK",
-        "size": 2956862,
-        "download": "https://github.com/shiaho777/LogSleuth/releases/download/v0.5.0/LogSleuth-0.5.0.APK",
+        "name": "LogSleuth-0.6.1.APK",
+        "size": 3650736,
+        "download": "https://github.com/shiaho777/LogSleuth/releases/download/v0.6.1/LogSleuth-0.6.1.APK",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -57377,7 +57377,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 282,
+        "downloadCount": 19,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f01991ef705e9946b9122b825de6200918f5fcf88a9517ad64702981638ec563"
