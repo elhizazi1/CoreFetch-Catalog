@@ -392124,7 +392124,7 @@
           "name": "xdesx",
           "shortDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen",
           "longDescription": "Run a desktop browser on your phone next to an Android chat window. Connect to a Mac on your local network when you need it. Unplug the monitor and keep working on the phone screen.\n\n1. Install **xdesx.apk** on your phone. Pair via wireless debugging or authorize a running Shizuku instance. After a reboot, check **More → Connection & Permissions** if input stops working.\n\n2. Connect a monitor or tap **More → Use desktop on phone**.\n\n3. For Linux apps, open **X** at the top left of the desktop. Click the gear at the bottom of the menu, then **Ubuntu / Linux → Install Ubuntu**.\n\nA[\"Android apps\"] -->|Virtual displays| X[\"xdesx desktop · X11 / xdesx-wm / xdesx-panel\"]\n\nU[\"Ubuntu apps · Burrow\"] -->|X11| X\n\nM[\"Mac on LAN\"] -->|Screen Sharing| X\n\nHow to choose Turnip for a single program\n\nAfter passing the render test under **Settings → Ubuntu / Linux → Graphics**, you can switch to the Qualcomm vendor driver. Save your work first, then restart Ubuntu.\n\nIn a vendor-driver session, fully quit Firefox, then run the following command in the desktop terminal to launch it with Turnip alone. Other programs continue to use the vendor driver.\n\nxdesx shares its origins with [XDesk](https://github.com/n2ray/xdesk) and is released independently. The xdesx team develops Burrow, integrates desktop windows and displays, and maintains the panel plugins and graphics, media and input bridges.\n\nWe thank the developers and maintainers of these projects.",
-          "changelog": "## 简体中文\n\n**开放平台操作安卓应用更可靠**\n- 搜索：`key enter` 现在在抖音、TikTok 等应用里也能触发搜索。\n- 滚动：不写编号的 `scroll` 翻的是屏幕中央或前面面板里的列表，更少误翻到旁边的标签页。\n- 点击：只认手指的按钮也能按编号点；被前面页面盖住的控件不再列出。\n- 页面变化会用 `gone` 说明消失了多少行。\n- 一条命令在等待时，其他命令会排队，不再超时；`status` 和 `apps` 立刻返回。\n- 手机熄屏、应用被系统暂停时，会明确返回 `SCREEN_OFF`。\n\nAgent 使用的 xdesx Skill 也已更新，现在可以从 GitHub 安装。\n\n升级前请先保存工作，在手机上用 `xdesx.apk` 覆盖安装，不要先卸载。装好后从手机主屏幕打开一次 xdesx。此次改动在手机端，使用 1.2.0 或更新版本的 Android 接收端无需更新。\n\n[完整改动](https://github.com/n2ray/xdesx/compare/v1.3.1...v1.3.2)\n\n## English\n\n**Working Android apps through the open platform is more reliable**\n- Search: `key enter` now starts a search in apps such as Douyin and TikTok too.\n- Scrolling: `scroll` without a number moves the list in the middle of the screen or in the panel in front, and turns to a neighbouring tab less often.\n- Clicking: buttons that only take a finger can be clicked by number, and controls covered by a page in front are no longer listed.\n- `gone` says how many rows have left the page.\n- While one command waits, others queue instead of timing out. `status` and `apps` answer at once.\n- When the phone's screen is off and the system has paused the app, the answer is a clear `SCREEN_OFF`.\n\nThe xdesx skill for agents is updated as well and can now be installed from GitHub.\n\nSave your work, then install `xdesx.apk` over the existing app on your phone. Do not uninstall first. Open xdesx once from the home screen afterwards. This change is on the phone side, so Android receivers running 1.2.0 or later need no update.\n\n[All changes](https://github.com/n2ray/xdesx/compare/v1.3.1...v1.3.2)",
+          "changelog": "## 简体中文\n\n**开放平台支持双开应用**\n- 应用白名单会列出双开应用，名称后面标明「双开」。它和原来的应用分别授权。安卓不允许把 Linux 文件直接交给双开应用。\n- 刚开启的应用立刻归到「已添加」，列表不再跳动。安装或卸载应用后，列表会自动更新，也可以按包名搜索。\n- 说明页里给 Agent 的话点一下就能复制，其他文字可以长按选取。\n- 还没接通时，会写明缺的是 Ubuntu 还是无线调试，并可以直接去设置。\n\n**「更多」菜单**\n- 页面刷新时，手指正按着的那一下点击不再丢失。\n- 无线显示的网页地址点一下就能复制。\n- 音频输出的当前选择会高亮，「连接与授权」直接显示是否已授权。\n- 没有桌面在运行时，不再列出用不上的恢复选项。\n- 检查更新失败时，不再同时显示「没有发现更新的版本」。\n\n升级前请先保存工作，在手机上用 `xdesx.apk` 覆盖安装，不要先卸载。装好后从手机主屏幕打开一次 xdesx。此次改动在手机端，使用 1.2.0 或更新版本的 Android 接收端无需更新。\n\n[完整改动](https://github.com/n2ray/xdesx/compare/v1.3.2...v1.3.3)\n\n## English\n\n**The open platform works with dual apps**\n- The allowlist shows dual apps, marked “(dual app)”. Each is allowed separately from the original app. Android does not let a dual app receive Linux files directly.\n- An app you switch on moves to the added ones at once, and the list stays where it is. It follows installs and uninstalls, and can be searched by package name.\n- In the guide, the text for your agent copies with one tap, and everything else can be selected.\n- While it cannot connect, the page says whether Ubuntu or wireless debugging is missing, and takes you to the settings.\n\n**The More menu**\n- A tap is no longer lost when the page refreshes under your finger.\n- The web addresses of the wireless display copy with one tap.\n- The current audio output is highlighted, and “Connection & Permissions” shows when it is authorized.\n- Recovery options are only listed while a desktop is running.\n- When checking for updates fails, the page no longer also says that there is no newer release.\n\nSave your work, then install `xdesx.apk` over the existing app on your phone. Do not uninstall first. Open xdesx once from the home screen afterwards. This change is on the phone side, so Android receivers running 1.2.0 or later need no update.\n\n[All changes](https://github.com/n2ray/xdesx/compare/v1.3.2...v1.3.3)",
           "icon": "https://raw.githubusercontent.com/n2ray/xdesx/9b18f312f3952c11c2168f89d73e01a33f162700/design/1.2.0/shots/launcher-light.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -392167,18 +392167,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.3.2",
-          "version": "1.3.2",
-          "versionName": "1.3.2",
-          "versionCode": "11302999",
-          "releaseUrl": "https://github.com/n2ray/xdesx/releases/tag/v1.3.2",
-          "publishedAt": "2026-12-27T16:42:55Z",
+          "releaseTag": "v1.3.3",
+          "version": "1.3.3",
+          "versionName": "1.3.3",
+          "versionCode": "11303999",
+          "releaseUrl": "https://github.com/n2ray/xdesx/releases/tag/v1.3.3",
+          "publishedAt": "2026-12-27T20:03:25Z",
           "apk": {
             "name": "xdesx.apk",
-            "id": 953297057,
-            "download": "https://github.com/n2ray/xdesx/releases/download/v1.3.2/xdesx.apk",
-            "size": 27486781,
-            "sha256": "a1548e0d403b3fbb049a22d8b970c73a4b05ed1229ea7f94dfd28b3a6d42ebdd",
+            "id": 954173381,
+            "download": "https://github.com/n2ray/xdesx/releases/download/v1.3.3/xdesx.apk",
+            "size": 27495069,
+            "sha256": "8120065bee5fb2cde729bd75b7cecd2912cfc5cc152c68668bee0b7b0040b83c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "889f083c828739d982442bed6fed02d69f7a381830709827dc919fa891b606d9"
@@ -392265,7 +392265,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 37,
-            "downloadCount": 3
+            "downloadCount": 4
           },
           "variants": []
         }
@@ -417672,7 +417672,7 @@
           "name": "KeyMap Lite",
           "shortDescription": "A small remote-button remapper for Android TV, made to use as little memory as possible. It reads",
           "longDescription": "A small remote-button remapper for Android TV, made to use as little memory as possible. It reads\n\nmappings over without setting them up again.\n\nruns. The APK is about 80 KB and uses no AndroidX UI libraries.\n\nper-remote triggers, short/long/double presses, repeat and hold-down, modifiers, and \"only in\" /\n\n\"except in\" app conditions are kept. Mappings it can't run are listed with the reason.\n\nsame button, the one for that remote wins.\n\na \"Home opens my launcher\" mapping.\n\nThis works no matter what the mappings do. The pause is remembered across restarts.\n\n1. Install [Shizuku](https://shizuku.rikka.app/) and start it.\n\n2. Install the APK from [Releases](../../releases) and open **KeyMap Lite**.\n\n4. Turn on **KeyMap Lite** in Settings → Accessibility.\n\n5. Select **Import Key Mapper backup** (or **Add mapping**).",
-          "changelog": "First release.\n\n- Imports Key Mapper backups (.zip or data.json), keeping labels, groups and per-remote triggers.\n- Short, long and double presses, repeat and hold-down, modifiers, and app conditions.\n- Mappings can catch keys that other mappings send (for example, Home → open your launcher).\n- An editor to add and change mappings, and export to a backup Key Mapper can read.\n- Hold Home for 10 seconds to pause or resume all remapping.\n\nNeeds Shizuku to send keys. Install the APK, allow Shizuku in the app, and turn on KeyMap Lite in Settings → Accessibility.",
+          "changelog": "Fixes focus jumping back to the first button after you change a setting, on both the main screen and the mapping editor.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -417708,18 +417708,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRrwDAABXRUJQVlA4ILADAABwGwCdASqwALAAPj0ejUQiIaGVSswYIAPEsrdxoA5MhoiaMF/85hz3MQ52258wH6m9QD/gb6r6AHll+zjgIHZDXd1iehRxAaSPF556Get6a9Fjq5k/aGHR9rrn8WwrhX6Aakuq67qMNU8/lJ7g3jWoFU0nvRkBoNrOJ1FbRchB27YRPdl92GxEZXco2BMFQC78hxgTn9DakQcsanKCYmiRZ04oL1j200Y8nEXykp6MoOKi8OxaSSrYh4TcR5Uq1WyemRlSr3sVJpvCTCWL6b9IVipVV4HlVOgFDp8uG1xuSaGHQYAA/v9HKOWLGSvnJeQTV28BffDTNb5sCRO4W/YSzOHEOXpUTKDyECN9+I+/TqpngvnAQgfpajSmXgREfRdbVFbdmhm8czwH/HXFnrcXACAi//E8D3Feh250TUnh82hzPOjzPGouP0k/Q+mgOfd/gq0iVhFYzl3yhPaClOxiLa7TnMlrnF9VOgWhQSIn8/vSSMWhPazD6SYyjv2b9vyskAit/wgNAwsZqnqnN7VIzPDH91MgJwPTA7uPqB5ycDBHPOUohsg+m44Q88yVjg2lWkx4Ay6RgquWvkTCzXvfFbWazkI/L/LXRRVMhAHW7kN5Zgb6rzpwJgWCRuudIPvZgUyzE4b3UgR+OIvzHM8ENmf+nPW1UeC0ObPkkGyHwQfliQfOT8WjPrDvs/VyBiXbuZP65ueR0yf9cj9U3tOHRkXUYh0wPkQTDMwcxx8ykRcnokvBVZj5N049N/vzGVc0cUMubAOUw8sSCYUIdVF/9hYu4naCw3HPgLNoRPeG5n75T1h6vHwkiN8iNCWAVQnVinRz/f/+ooY97Lt5KskCLn877IlF63ufb4EMiZO1NpfEmp11fvDop+6a8f3eaO+Zcq3sDR3t8fPodp9qDfT6cR8icOFS20Ko3QIAze9udF/rr0QU2xX2/7QRjnvrlfNR/7ZxLU/34ZYW0Jmu7SvgXE7RTDXZ1/Jxw/pr4lbATy04d7YDkbIK2/CS+BRJzHwZQawAVDh8Ihb+pzeu+qVrIofxL5IyBlfmO2G4/wPJEru5okfrngyu0ea3XDxcPp9N+xZG1DAmzijDHAYlrwJhDjQOjmJVReZyAjS1wUL4UGZe56D6XDGl/tRpf6BZkK7Vw0bdsfhDlkCQ/g5MmvtEbUDG3FFaQaiRxbSmYjlgtXpZLtF8/rzm+i+sE2CLRQf7Dmg8aVy89fZzt4egIj5SMKhxRzzPpqlWhowAAAAAAA==",
-          "releaseTag": "v0.1.0",
-          "version": "0.1.0",
-          "versionName": "0.1.0",
-          "versionCode": "1",
-          "releaseUrl": "https://github.com/etherlucid/keymap-lite/releases/tag/v0.1.0",
-          "publishedAt": "2026-12-02T18:39:00Z",
+          "releaseTag": "v0.1.1",
+          "version": "0.1.1",
+          "versionName": "0.1.1",
+          "versionCode": "2",
+          "releaseUrl": "https://github.com/etherlucid/keymap-lite/releases/tag/v0.1.1",
+          "publishedAt": "2026-12-27T19:57:40Z",
           "apk": {
-            "name": "keymap-lite-0.1.0.apk",
-            "id": 823559954,
-            "download": "https://github.com/etherlucid/keymap-lite/releases/download/v0.1.0/keymap-lite-0.1.0.apk",
+            "name": "keymap-lite-0.1.1.apk",
+            "id": 954150026,
+            "download": "https://github.com/etherlucid/keymap-lite/releases/download/v0.1.1/keymap-lite-0.1.1.apk",
             "size": 79277,
-            "sha256": "443a99bf56751cda7c76e8cd5261c514fa67d66ba3c9d4ffc2f18f138118a6ce",
+            "sha256": "a1e4ad2d27b91c3c4de3d6c7187c942e7d2e641a9e2f18ba9b4ff1944c7a8160",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a9c749d0d01891922ff813677fcb5277bc7b13920071f65b52fcf2789173b792"
@@ -633013,6 +633013,94 @@
       "newApps": 0,
       "results": {
         "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2577,
+      "totalApps": 926,
+      "sourceTypes": {
+        "open_source": 356,
+        "source_available": 524,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 751,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 884,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 699,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-27T22:01:31.206472+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
