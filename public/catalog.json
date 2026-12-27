@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T02:31:21.052339+00:00",
+  "generatedAt": "2026-12-27T03:01:37.072308+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -15799,26 +15799,26 @@
     {
       "name": "Backstage",
       "shortDescription": "A background DeX desktop for AI agents",
-      "longDescription": "A background DeX desktop for AI agents\n\nBackstage runs a full desktop ([Dextop](https://github.com/NarYuki/Dextop)) on your phone and an AI agent that\n\noperates its apps for you, in the background, with your own model and keys.\n\nBackstage appBackground popupIn-app chatIn-app agent work\n\nIn-app, unfolded viewBackstage in action\n\nunder the hood to drive it on Android more effectively.\n\nsuch as \"open Maps on the desktop\" or \"launch WhatsApp on the phone\" pick the right screen.\n\nphone. The agent and its subagents work on their own; open more yourself, watch and touch them in the chat or pop\n\nAI provider and key as Backstage, no second setup. The Backstage agent can also hand coding tasks to omp itself.\n\nwhile the phone is locked if you allow it (its apps are then usable without unlocking).\n\n1. Allow installing apps from outside the Play Store\n\n([Android: install unknown apps](https://developer.android.com/distribute/marketing-tools/alternative-distribution#unknown-sources)).",
-      "changelog": "## What's new in 1.1.1\n\n- **Hidden screens:** apps now open there directly. Backstage wakes the hidden screen and holds it awake, opens apps that also wait in the background on the phone, and switches to another kind of screen by itself when the first shows no picture. If an app still does not open, the message says why.\n- The chat shows hidden screens live. Touch the picture to use the app, open it full screen, or pop it out into a floating window that you can move and resize.\n- Open several hidden screens yourself: tap **+** in the chat and choose an app. Each screen runs one app and stays until you close it. The agent can open and close them too when you ask, whichever screen it works on. Up to 5 in total, including the agent's own.\n- On a hidden screen the agent opens and controls apps without shell commands, so it no longer asks for approval to do so.\n- An app that allows one window only moves from the phone's background to the hidden screen without asking, and goes back when that screen closes. If Backstage itself is stopped by Android meanwhile, that app is closed with the screen.\n\n\n## Source code\n\nBackstage is GPL-3.0-or-later (a modified version of Dextop). The corresponding source of these APKs is this\nrepository at tag `v1.1.1` (commit `fa1a3ec18f6f5b565dc6c963ae1ec3a726e59187`): the \"Source code\" archives of this release.\nThe main app APKs name that commit in `assets/backstage/THIRD_PARTY_NOTICES.txt`.\n\nPrebuilt third-party binaries inside the APK are redistributed unchanged; NOTICE.md and\n`licenses/third-party-sources.tsv` name each one and where its source is published.\n\nThe APK also contains closed-source Google SDKs inherited from upstream Dextop (see NOTICE.md).\n\n\n**Full Changelog**: https://github.com/TheEggmanEmpire/Backstage/compare/v1.1.0...v1.1.1",
+      "longDescription": "A background DeX desktop for AI agents\n\nBackstage runs a full desktop ([Dextop](https://github.com/NarYuki/Dextop)) on your phone and an AI agent that\n\noperates its apps for you, in the background, with your own model and keys.\n\nBackstage appBackground popupIn-app chatIn-app agent work\n\nIn-app, unfolded viewBackstage in action\n\nunder the hood to drive it on Android more effectively.\n\nsuch as \"open Maps on the desktop\" or \"launch WhatsApp on the phone\" pick the right screen.\n\nphone. The agent works in the ones you have open, and its subagents can use their own. Watch and touch them on Home or\n\nAI provider and key as Backstage, no second setup. The Backstage agent can also hand coding tasks to omp itself.\n\nwhile the phone is locked if you allow it (its apps are then usable without unlocking).\n\n1. Allow installing apps from outside the Play Store\n\n([Android: install unknown apps](https://developer.android.com/distribute/marketing-tools/alternative-distribution#unknown-sources)).",
+      "changelog": "## What's new in 1.1.2\n\n- **Hidden screens are now called per-app screens.** Saying \"hidden screen\" to the agent still works.\n- **Home has tabs:** DeX first, per-app screens second. The second tab shows the open apps live; use them there, open more, pop them out, show them full screen or close them.\n- **Popped-out per-app screens work like the DeX popup:** the same buttons in the same place (background, chat, Backstage, full screen, close), drag at the top, resize at the corner or with two fingers. They snap to the edges, remember their place and size, follow the popup shape setting and move out of the way of the keyboard.\n- When you work with per-app screens and exactly one is open, it pops out by itself as you leave Backstage and returns when you come back. The setting **Pop out when leaving the app** covers both popups.\n- The agent knows your open per-app screens and works in them. An app that is already open is used where it is instead of on a new screen.\n- A blue frame marks the per-app screen an agent works in.\n- The app list shows app icons, and per-app screens show the app's name instead of its package name.\n- The per-app screens in the chat can be collapsed, like the DeX preview.\n- Fixed: with the keyboard open, the chat left an empty strip above it and squeezed the input field. The previews make room while you type.\n\n\n## Source code\n\nBackstage is GPL-3.0-or-later (a modified version of Dextop). The corresponding source of these APKs is this\nrepository at tag `v1.1.2` (commit `4b006c5ecc53b12373f15a463854ade5bb300fb9`): the \"Source code\" archives of this release.\nThe main app APKs name that commit in `assets/backstage/THIRD_PARTY_NOTICES.txt`.\n\nPrebuilt third-party binaries inside the APK are redistributed unchanged; NOTICE.md and\n`licenses/third-party-sources.tsv` name each one and where its source is published.\n\nThe APK also contains closed-source Google SDKs inherited from upstream Dextop (see NOTICE.md).\n\n\n**Full Changelog**: https://github.com/TheEggmanEmpire/Backstage/compare/v1.1.1...v1.1.2",
       "package": "com.eggman.backstage.agent",
       "repository": "TheEggmanEmpire/Backstage",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.1.1",
-      "version": "1.1.1",
-      "versionName": "1.1.1",
-      "publishedAt": "2026-12-26T17:48:39Z",
-      "versionCode": "10101040",
+      "releaseTag": "v1.1.2",
+      "version": "1.1.2",
+      "versionName": "1.1.2",
+      "publishedAt": "2026-12-27T01:39:15Z",
+      "versionCode": "10102040",
       "icon": "https://raw.githubusercontent.com/TheEggmanEmpire/Backstage/c5ebe559041e412b81571a75fa42c085d74d2f9a/backstage/android/src/main/res/mipmap-hdpi/bs_ic_launcher.png",
-      "releaseUrl": "https://github.com/TheEggmanEmpire/Backstage/releases/tag/v1.1.1",
+      "releaseUrl": "https://github.com/TheEggmanEmpire/Backstage/releases/tag/v1.1.2",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 7,
       "apk": {
-        "name": "backstage-play-agent-1.1.1-release.apk",
+        "name": "backstage-play-agent-1.1.2-release.apk",
         "size": 166333337,
-        "download": "https://github.com/TheEggmanEmpire/Backstage/releases/download/v1.1.1/backstage-play-agent-1.1.1-release.apk",
+        "download": "https://github.com/TheEggmanEmpire/Backstage/releases/download/v1.1.2/backstage-play-agent-1.1.2-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.INTERNET"
@@ -20337,25 +20337,25 @@
       "name": "Magic_V2Ray",
       "shortDescription": "A system-level transparent proxy routing engine using Xray-core",
       "longDescription": "",
-      "changelog": "# Magic V2Ray v8.1.1 Release Notes\n\n## New\n\n- **Linux server version (amd64 / arm64).** Run Magic V2Ray as a systemd service and manage it from a browser.\n  - `install.sh` installs, updates and uninstalls it; the `mv2` command shows the status and panel addresses and sets a custom user name and password (`mv2 help` lists everything).\n  - Password-protected panel, with optional HTTPS (`--tls`) or local-only access (`--local`). The default is plain HTTP on all interfaces, so use one of these options or a VPN on untrusted networks.\n  - Connections to the server stay outside the tunnel.\n- **Remember me** on the remote WebUI login page. It saves the user name and password in that browser, so use it only on your own device.\n- **IPv6 for hotspot clients (root mode).** With **Advertise IPv6 to apps** and **Allow tether from proxy** on, devices connected to the hotspot also get a decoy IPv6 address while the upstream network has no IPv6. It is withdrawn once real IPv6 is available or routing stops.\n- **Server test popup setting.** A new option in App settings opens the detailed log after testing a category (TCPing, Check HTTP, Check IP). It is off by default, so results now appear only next to each node.\n\n## Windows & Linux\n\n- System DNS servers are discovered automatically.\n- **Upstream network interface** can be selected. On Linux, tethering through the proxy can also be turned off.\n- With IPv6 disabled, IPv6 traffic is now dropped by the TUN.\n- Android-only settings are hidden.\n- The app version is shown correctly.\n\n## Improvements\n\n- Direct routing connects to the original IP when the domain was only sniffed from it.\n- Direct and Proxy DNS servers are now used for app queries and routing lookups only; outbound server names are left to the outbound DNS servers.\n- Node and category menus open in a centered, scrollable overlay.\n- Section headers stay visible while scrolling, with Save / Apply buttons moved into them. Exclude Apps controls moved there too.\n\n## Fixes\n\n- With the remote WebUI enabled, hotspot clients' traffic to the same port on other servers no longer bypasses the proxy.\n- TPROXY engine: the remote WebUI bypass no longer catches Xray's replies to apps when a server uses the same port.\n\n---\n\n[Click here for older release notes](https://github.com/vincentng295/Magic_V2Ray/releases)",
+      "changelog": "# Magic V2Ray v8.1.2 Release Notes\n\nPatches for Magic V2Ray v8.1.1:\n\n- **MUX works again with the new Xray-core format.** It is now set with `settings.multiplex`, for VLESS and VMess only. With XTLS Vision, only UDP is multiplexed. Hand-written JSON configs that still use `\"mux\"` need to be updated.\n- **Apply proxy on (non-root mode).** Xray now keeps running on the unselected network, so its local inbounds stay usable there. The device's traffic still goes out directly. Xray restarts when you switch networks.\n\n# Magic V2Ray v8.1.1 Release Notes\n\n## New\n\n- **Linux server version (amd64 / arm64).** Run Magic V2Ray as a systemd service and manage it from a browser.\n  - `install.sh` installs, updates and uninstalls it; the `mv2` command shows the status and panel addresses and sets a custom user name and password (`mv2 help` lists everything).\n  - Password-protected panel, with optional HTTPS (`--tls`) or local-only access (`--local`). The default is plain HTTP on all interfaces, so use one of these options or a VPN on untrusted networks.\n  - Connections to the server stay outside the tunnel.\n- **Remember me** on the remote WebUI login page. It saves the user name and password in that browser, so use it only on your own device.\n- **IPv6 for hotspot clients (root mode).** With **Advertise IPv6 to apps** and **Allow tether from proxy** on, devices connected to the hotspot also get a decoy IPv6 address while the upstream network has no IPv6. It is withdrawn once real IPv6 is available or routing stops.\n- **Server test popup setting.** A new option in App settings opens the detailed log after testing a category (TCPing, Check HTTP, Check IP). It is off by default, so results now appear only next to each node.\n\n## Windows & Linux\n\n- System DNS servers are discovered automatically.\n- **Upstream network interface** can be selected. On Linux, tethering through the proxy can also be turned off.\n- With IPv6 disabled, IPv6 traffic is now dropped by the TUN.\n- Android-only settings are hidden.\n- The app version is shown correctly.\n\n## Improvements\n\n- Direct routing connects to the original IP when the domain was only sniffed from it.\n- Direct and Proxy DNS servers are now used for app queries and routing lookups only; outbound server names are left to the outbound DNS servers.\n- Node and category menus open in a centered, scrollable overlay.\n- Section headers stay visible while scrolling, with Save / Apply buttons moved into them. Exclude Apps controls moved there too.\n\n## Fixes\n\n- With the remote WebUI enabled, hotspot clients' traffic to the same port on other servers no longer bypasses the proxy.\n- TPROXY engine: the remote WebUI bypass no longer catches Xray's replies to apps when a server uses the same port.\n\n---\n\n[Click here for older release notes](https://github.com/vincentng295/Magic_V2Ray/releases)",
       "package": "com.huskydg.magicv2ray",
       "repository": "vincentng295/Magic_V2Ray",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v8.1.1",
-      "version": "8.1.1",
-      "versionName": "v8.1.1",
-      "publishedAt": "2026-12-26T14:00:55Z",
-      "versionCode": "259",
+      "releaseTag": "v8.1.2",
+      "version": "8.1.2",
+      "versionName": "v8.1.2",
+      "publishedAt": "2026-12-27T01:31:35Z",
+      "versionCode": "261",
       "icon": "https://raw.githubusercontent.com/vincentng295/Magic_V2Ray/ccd5717381c9c65d11809b63e640337d87d6930d/app/src/main/assets/webroot/favicon.png",
-      "releaseUrl": "https://github.com/vincentng295/Magic_V2Ray/releases/tag/v8.1.1",
+      "releaseUrl": "https://github.com/vincentng295/Magic_V2Ray/releases/tag/v8.1.2",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 84,
       "apk": {
-        "name": "magic_v2ray-v8.1.1-universal.apk",
-        "size": 71978327,
-        "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-universal.apk",
+        "name": "magic_v2ray-v8.1.2-universal.apk",
+        "size": 71978763,
+        "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.2/magic_v2ray-v8.1.2-universal.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -20402,7 +20402,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 7,
+        "downloadCount": 5,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
@@ -20410,11 +20410,11 @@
       },
       "variants": [
         {
-          "name": "magic_v2ray-v8.1.1-arm64-v8a.apk",
-          "size": 23725481,
-          "versionCode": "259",
-          "versionName": "v8.1.1",
-          "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-arm64-v8a.apk",
+          "name": "magic_v2ray-v8.1.2-arm64-v8a.apk",
+          "size": 23725917,
+          "versionCode": "261",
+          "versionName": "v8.1.2",
+          "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.2/magic_v2ray-v8.1.2-arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -20461,76 +20461,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 37,
-          "downloadCount": 43,
+          "downloadCount": 40,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
           ]
         },
         {
-          "name": "magic_v2ray-v8.1.1-armeabi-v7a.apk",
-          "size": 23993035,
-          "versionCode": "259",
-          "versionName": "v8.1.1",
-          "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-armeabi-v7a.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_LOCAL_NETWORK"
-            },
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
-            },
-            {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.QUERY_ALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.READ_EXTERNAL_STORAGE"
-            },
-            {
-              "name": "android.permission.READ_PHONE_STATE"
-            },
-            {
-              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-            },
-            {
-              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-            },
-            {
-              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.WRITE_EXTERNAL_STORAGE"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            }
-          ],
-          "minSdkVersion": 26,
-          "targetSdkVersion": 37,
-          "downloadCount": 2,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
-          ]
-        },
-        {
-          "name": "magic_v2ray-v8.1.1-x86.apk",
-          "size": 25514079,
-          "versionCode": "259",
-          "versionName": "v8.1.1",
-          "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-x86.apk",
+          "name": "magic_v2ray-v8.1.2-armeabi-v7a.apk",
+          "size": 23993467,
+          "versionCode": "261",
+          "versionName": "v8.1.2",
+          "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.2/magic_v2ray-v8.1.2-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -20584,11 +20526,69 @@
           ]
         },
         {
-          "name": "magic_v2ray-v8.1.1-x86_64.apk",
-          "size": 24878678,
-          "versionCode": "259",
-          "versionName": "v8.1.1",
-          "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.1/magic_v2ray-v8.1.1-x86_64.apk",
+          "name": "magic_v2ray-v8.1.2-x86.apk",
+          "size": 25514515,
+          "versionCode": "261",
+          "versionName": "v8.1.2",
+          "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.2/magic_v2ray-v8.1.2-x86.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
+            },
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.READ_PHONE_STATE"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 37,
+          "downloadCount": 1,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "29c9bf7d31917a1e1758d478c9da1f9b518b6179a216d0e5a7289f27b67e0438"
+          ]
+        },
+        {
+          "name": "magic_v2ray-v8.1.2-x86_64.apk",
+          "size": 24879110,
+          "versionCode": "261",
+          "versionName": "v8.1.2",
+          "download": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.2/magic_v2ray-v8.1.2-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -44419,26 +44419,26 @@
     },
     {
       "name": "QAlbum",
-      "shortDescription": "QQ 聊天里的图片随着时间越积越多，体积占用越来越大，QQ内置清理又过于宽大，不想全部删除？想看看哪个人发送的图片最多？或是仅仅想看看某些群里的图片？来试试 QAlbum 吧！QAlbum 通过 Shizuku 或 Root 读取这些图片，让你像翻相册一样浏览，并支持按来源、规则与分类清理这些图片",
-      "longDescription": "QQ 聊天里的图片随着时间越积越多，体积占用越来越大，QQ内置清理又过于宽大，不想全部删除？想看看哪个人发送的图片最多？或是仅仅想看看某些群里的图片？来试试 QAlbum 吧！QAlbum 通过 Shizuku 或 Root 读取这些图片，让你像翻相册一样浏览，并支持按来源、规则与分类清理这些图片\n\nQAlbum 永久开源免费，只在 [GitHub Releases](https://github.com/xiaojiuwo233/QAlbum/releases) 发布。\n\n任何其他渠道的安装包都未经授权，可能被篡改或含有恶意代码，请注意甄别！\n\n如果你在使用过程中遇到了问题，欢迎在 [issue](https://github.com/xiaojiuwo233/QAlbum/issues/new) 中提出，提出问题时请附上日志与必要的复现步骤。\n\n本项目仅供学习与研究使用。使用时请遵守《腾讯 QQ 软件许可及服务协议》与《应用用户协议》，因使用本工具造成的任何损失由使用者自行承担。\n\n本项目采用 [GNU Affero General Public License v3.0（AGPL-3.0）](LICENSE) 许可。",
-      "changelog": "## Feat\n- 优化来源读取\n\n## Bugfix\n- 修复分享失败\n- 修复扫描读取失败\n- 修复界面崩溃\n- 优化数据库查表性能\n- 优化大数据量下关联性能\n- 修复超大来源数据量情况下的内存占用",
+      "shortDescription": "QQ 聊天里的图片随着时间越积越多，体积占用越来越大，QQ内置清理又过于宽大，不想全部删除？想看看哪个人发送的图片最多？或是仅仅想看看某些群里的图片？来试试 QAlbum 吧！QAlbum 通过 Root、Shizuku 或系统授权读取这些图片，让你像翻相册一样浏览，并支持按来源、规则与分类清理这些图片",
+      "longDescription": "QQ 聊天里的图片随着时间越积越多，体积占用越来越大，QQ内置清理又过于宽大，不想全部删除？想看看哪个人发送的图片最多？或是仅仅想看看某些群里的图片？来试试 QAlbum 吧！QAlbum 通过 Root、Shizuku 或系统授权读取这些图片，让你像翻相册一样浏览，并支持按来源、规则与分类清理这些图片\n\nQAlbum 永久开源免费，只在 [GitHub Releases](https://github.com/xiaojiuwo233/QAlbum/releases) 发布。\n\n任何其他渠道的安装包都未经授权，可能被篡改或含有恶意代码，请注意甄别！\n\n如果你在使用过程中遇到了问题，欢迎在 [issue](https://github.com/xiaojiuwo233/QAlbum/issues/new) 中提出，提出问题时请附上日志与必要的复现步骤。\n\n本项目仅供学习与研究使用。使用时请遵守《腾讯 QQ 软件许可及服务协议》与《应用用户协议》，因使用本工具造成的任何损失由使用者自行承担。\n\n本项目采用 [GNU Affero General Public License v3.0（AGPL-3.0）](LICENSE) 许可。",
+      "changelog": "## Feat\n- 大幅提升性能与流畅度，精简数据库\n- 新增直接访问，适用于部分旧系统\n- 图片详情支持按时间定位\n- 优化快速滚动条，拖动更精准\n- 删除前显示图片数量与大小\n\n## Bugfix\n- 修复读取新消息时遗漏图片来源\n- 修复部分图片恢复失败或丢失\n- 修复重装 QQ 后无法扫描\n- 修复选中大量图片后闪退\n- 修复旋转屏幕后退出看图与视频",
       "package": "com.xjw.qalbum",
       "repository": "xiaojiuwo233/QAlbum",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "29959141-1.0.2",
-      "version": "29959141-1.0.2",
-      "versionName": "1.0.2.d1e2e4f",
-      "publishedAt": "2026-12-17T23:12:03Z",
-      "versionCode": "29959141",
-      "releaseUrl": "https://github.com/xiaojiuwo233/QAlbum/releases/tag/29959141-1.0.2",
+      "releaseTag": "29972240-1.1.0",
+      "version": "29972240-1.1.0",
+      "versionName": "1.1.0.6e7af69",
+      "publishedAt": "2026-12-27T01:32:44Z",
+      "versionCode": "29972240",
+      "releaseUrl": "https://github.com/xiaojiuwo233/QAlbum/releases/tag/29972240-1.1.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 7,
       "apk": {
-        "name": "QAlbum-1.0.2-29959141.apk",
-        "size": 10863935,
-        "download": "https://github.com/xiaojiuwo233/QAlbum/releases/download/29959141-1.0.2/QAlbum-1.0.2-29959141.apk",
+        "name": "QAlbum-1.1.0-29972240.apk",
+        "size": 12177021,
+        "download": "https://github.com/xiaojiuwo233/QAlbum/releases/download/29972240-1.1.0/QAlbum-1.1.0-29972240.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -44463,7 +44463,7 @@
           },
           {
             "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-            "maxSdk": 28
+            "maxSdk": 29
           },
           {
             "name": "com.xjw.qalbum.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -44473,8 +44473,8 @@
           }
         ],
         "minSdkVersion": 26,
-        "targetSdkVersion": 35,
-        "downloadCount": 15,
+        "targetSdkVersion": 37,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "df67702b7c3bee6c6e9018ee2b17b4d226ecc97e956cd3586d2e2bdfa2565fc1"
@@ -81613,25 +81613,25 @@
       "name": "EdgeSwitch",
       "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
       "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics. Optional accessibility features require explicit Android permission; Screen AI's separately opted-in service receives no accessibility events and reads permitted visible text only after an explicit tap. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.\n\nOptional Screen AI is off by default. It supports typed, selected and shared text, offline read aloud, validated extraction and private Read later. Android 14+ can optionally read permitted foreground text after an explicit request and Android protection check. Separate private invitation-only cloud text pilot uses Groq through Supabase with explicit request preview and consent; off by default, shared free allowance rather than public unrestricted access. No background inference, media uploads or automatic sending.",
-      "changelog": "## Screen AI: action-first tools\r\n- Android 14+: grant Screen AI accessibility access once. Open Screen AI over a permitted app or webpage to capture visible text automatically. The editor is optional.\r\n- Direct Summary, Writer, Chat Screen, Read aloud, Smart extract, Save content, Flashcards and Custom actions. Extra tools include AI extraction, translation, explanation and read later.\r\n- Local Info Vault and explicitly saved resumable chats. Free shared cloud AI requires no account, with reviewed requests and no background reading or uploads.\r\n- Android 11–13: selected/shared/manual text. Protected and sensitive content excluded. Screenshot OCR/visual analysis and call transcription remain pending.\r\n\r\n## Verification\r\nAll 10 verification groups passed, including real Android 14/16 permission and WebView capture, direct actions, protected screens, Android 11 selected/manual text, vault/chat, and signed upgrades on Android 11/14/16. Physical device testing separate. [Verified build](https://github.com/tbzmike/edgeswitch/actions/runs/52016124861).\r\nAPK, source ZIP and checksums attached.",
+      "changelog": "### Tebza IR integration\r\n- Search every saved IR remote, Android TV remote and scene by its real name, independently of the Android dynamic-shortcut quota.\r\n- Directly open the exact selected remote or setting; thaw frozen apps first using the selected built-in engine.\r\n- The publisher refreshes on panel opening, without periodic background polling or a full semantic reindex. New names, renames and deletions are reflected automatically.\r\n\r\nVerified: 14 Android regression groups plus signed build verification, including actual Pulse IR 1.2.5 publisher with 100 saved IR remotes and one Android TV, exact target launch and Android 11/14/16 synthetic tests. Built-in engine, root, Screen AI, upgrades and updater passed. Physical IR transmission and TV pairing remain device tests.\r\n\r\nUse built-in Shizuku or root instead of Dhizuku on affected Android 16 builds.\r\n\r\n[Verification](https://github.com/tbzmike/edgeswitch/actions/runs/52028130042)",
       "package": "za.co.edgeswitch.sidebar",
       "repository": "tbzmike/edgeswitch",
       "sourceType": "source_unverified",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.0.89",
-      "version": "1.0.89",
-      "versionName": "1.0.89",
-      "publishedAt": "2026-12-26T22:28:29Z",
-      "versionCode": "203",
+      "releaseTag": "v1.0.90",
+      "version": "1.0.90",
+      "versionName": "1.0.90",
+      "publishedAt": "2026-12-27T01:43:36Z",
+      "versionCode": "204",
       "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.89",
+      "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.90",
       "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
       "githubStars": 0,
       "apk": {
-        "name": "EdgeSwitch-1.0.89.apk",
-        "size": 88864722,
-        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.89/EdgeSwitch-1.0.89.apk",
+        "name": "EdgeSwitch-1.0.90.apk",
+        "size": 88872914,
+        "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.90/EdgeSwitch-1.0.90.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -81736,7 +81736,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 36,
-        "downloadCount": 2,
+        "downloadCount": 4,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
