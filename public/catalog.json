@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T11:01:21.600522+00:00",
+  "generatedAt": "2026-12-27T11:16:24.532724+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -64358,26 +64358,26 @@
       "name": "Veil",
       "shortDescription": "Fast, open-source VPN client powered by veil-core",
       "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
-      "changelog": "### Changed\n\n- Updated bundled `veil-core` to **v0.2.8** (upstream ryNet v1.25.0 sync, Yggdrasil outbound support, shared routing outbounds/balancers, exit-country probe and streaming speedtest improvements).\n\n### Fixed\n\n- Fixed a bug where the Filters sheet, Sources sheet, or manual selection mode could reopen on their own when swiping back to the Home tab after previously opening them.\n\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.5.1...v0.5.2",
+      "changelog": "### Fixed\n\n- **DNS leak prevention**: removed the plain UDP `dns-bootstrap` resolver from DNS server lists and marked non-primary local/direct resolvers with `skipFallback: true` (emitted only when matched by explicit domain rules) so failed or nonexistent lookups never leak outside the tunnel in clear text.\n- **Accurate connection status**: detected offline state (`No network`) and degraded tunnel state (`Server unreachable`) in `VeilVpnService`, StatusCard, top bar, stats card, and VPN notifications instead of displaying \"Protected\" when there is no network or the proxy is failing.\n- **Subscription title decoding**: `profile-title` and `announce` headers are now Base64-decoded only when explicitly prefixed with `base64:` using strict UTF-8 validation, preventing plain titles such as `Test-Sub` or `Premium` from turning into garbled text.\n- **Subscription privacy**: disabled sending `X-Hwid` by default and gated `X-Device-OS`, `X-Device-Model`, and `X-Ver-OS` behind the HWID toggle so no device-identifying headers are sent unless opted in.\n- **Weekly traffic statistics**: persisted session checkpoints (`generation`, `startedMs`, counters) in `AndroidStatsStore` and synced traffic from `VeilVpnService` on lifecycle transitions and periodically so background VPN traffic, server switches, and tile/widget sessions are accurately counted using the device's local timezone.\n- **Localization**: localized hardcoded Russian error messages across subscription, geo database, transfer, parser, routing, and VPN service layers.\n\n\n\n## What's Changed\n* Fix F-Droid review issues, weekly traffic stats, and prepare v0.5.3 by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/26\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.5.2...v0.5.3",
       "package": "org.veil.app",
       "repository": "The-Veil-Foundation/veil-android",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.5.2",
-      "version": "0.5.2",
-      "versionName": "0.5.2",
-      "publishedAt": "2026-12-26T17:57:26Z",
-      "versionCode": "50299",
+      "releaseTag": "v0.5.3",
+      "version": "0.5.3",
+      "versionName": "0.5.3",
+      "publishedAt": "2026-12-27T09:27:50Z",
+      "versionCode": "50399",
       "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
-      "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.5.2",
+      "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.5.3",
       "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
       "githubStars": 8,
       "apk": {
-        "name": "veil-0.5.2-fdroid-universal.apk",
-        "size": 14085604,
-        "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.2/veil-0.5.2-fdroid-universal.apk",
+        "name": "veil-0.5.3-fdroid-universal.apk",
+        "size": 14092348,
+        "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.3/veil-0.5.3-fdroid-universal.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -64412,7 +64412,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 2,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -64420,60 +64420,11 @@
       },
       "variants": [
         {
-          "name": "veil-0.5.2-universal.apk",
-          "size": 14103556,
-          "versionCode": "50299",
-          "versionName": "0.5.2",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.2/veil-0.5.2-universal.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.CAMERA"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
-            },
-            {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.QUERY_ALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            },
-            {
-              "name": "org.veil.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-            }
-          ],
-          "minSdkVersion": 24,
-          "targetSdkVersion": 36,
-          "downloadCount": 1,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
-          ]
-        },
-        {
-          "name": "veil-0.5.2-arm64-v8a.apk",
-          "size": 6343892,
-          "versionCode": "50299",
-          "versionName": "0.5.2",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.2/veil-0.5.2-arm64-v8a.apk",
+          "name": "veil-0.5.3-universal.apk",
+          "size": 14110480,
+          "versionCode": "50399",
+          "versionName": "0.5.3",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.3/veil-0.5.3-universal.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -64518,11 +64469,11 @@
           ]
         },
         {
-          "name": "veil-0.5.2-armeabi-v7a.apk",
-          "size": 5930940,
-          "versionCode": "50299",
-          "versionName": "0.5.2",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.2/veil-0.5.2-armeabi-v7a.apk",
+          "name": "veil-0.5.3-arm64-v8a.apk",
+          "size": 6350816,
+          "versionCode": "50399",
+          "versionName": "0.5.3",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.3/veil-0.5.3-arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -64560,18 +64511,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1,
+          "downloadCount": 7,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
           ]
         },
         {
-          "name": "veil-0.5.2-x86_64.apk",
-          "size": 6593934,
-          "versionCode": "50299",
-          "versionName": "0.5.2",
-          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.2/veil-0.5.2-x86_64.apk",
+          "name": "veil-0.5.3-armeabi-v7a.apk",
+          "size": 5937864,
+          "versionCode": "50399",
+          "versionName": "0.5.3",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.3/veil-0.5.3-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -64609,7 +64560,56 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1,
+          "downloadCount": 2,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
+          ]
+        },
+        {
+          "name": "veil-0.5.3-x86_64.apk",
+          "size": 6600854,
+          "versionCode": "50399",
+          "versionName": "0.5.3",
+          "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.3/veil-0.5.3-x86_64.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.CAMERA"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            },
+            {
+              "name": "org.veil.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            }
+          ],
+          "minSdkVersion": 24,
+          "targetSdkVersion": 36,
+          "downloadCount": 2,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -64618,10 +64618,10 @@
       ],
       "detectedPrice": "free",
       "screenshots": [
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/ce04cee8066c1cbc861f9ba3c68afc0e6e0026b5/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/ce04cee8066c1cbc861f9ba3c68afc0e6e0026b5/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/ce04cee8066c1cbc861f9ba3c68afc0e6e0026b5/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/ce04cee8066c1cbc861f9ba3c68afc0e6e0026b5/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/82b20c65556dc2b31d0dd3280f2b8bcb1bed770e/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/82b20c65556dc2b31d0dd3280f2b8bcb1bed770e/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/82b20c65556dc2b31d0dd3280f2b8bcb1bed770e/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/82b20c65556dc2b31d0dd3280f2b8bcb1bed770e/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
       ]
     },
     {
@@ -87402,25 +87402,25 @@
       "name": "NetMode",
       "shortDescription": "NetMode is a single Android APK that changes a phone's *allowed network types* between",
       "longDescription": "NetMode is a single Android APK that changes a phone's *allowed network types* between\n\nNo root, no PC, no custom ROM. It works on Samsung's own One UI build and adapts at runtime to other\n\nAndroid 12+ devices. Verified on a **Samsung Galaxy A53 5G** (One UI 8, Android 16); the OnePlus 13 is\n\nthe first external target and remains *unverified* until its owner runs the acceptance test.\n\nand reports back only after a read-only **readback** proves the phone accepted the new value.\n\n(*Mode allowed*) are shown separately and never conflated. If 5G is allowed but the phone is\n\nregistered on 4G, the app says so.\n\nown original-preference baseline, bound to the SIM identity.\n\ndevice every time the shade opens.\n\nneeded?\" and a reconnect flow after a restart.\n\nShizuku authorization, forget the pairing, and a copyable diagnostics report.\n\n`TelephonyManager.setAllowedNetworkTypesForReason(ALLOWED_NETWORK_TYPES_REASON_USER, …)` requires",
-      "changelog": "NetMode 0.4.6 — helper detaches harder from the adb session.\n\n- The helper now drops its stdin/stdout/stderr connection to the adb shell right after the READY handshake\n  (stdin from /dev/null at launch, fds 1 and 2 closed afterwards), so nothing it does depends on the adbd\n  session that started it. This is aimed at OEM builds where turning Wireless debugging off takes the\n  helper with it.\n- Build fix: the release signing config now accepts an absolute keystore path in keystore.properties, so\n  reorganising the keystore folder outside the repo does not break the build.\n- No change to the switching engine, the protocol or the Android 17 fallback.\n\nVerified on a Samsung A53 (Android 16): fresh helper via Reconnect, 4G Only <-> 5G Auto both ways with\nreadback.\n\n- Version: 0.4.6 (versionCode 13)\n- SHA-256: 90d5edf7fd6cd2cd623ebfb32147eb2c27004e465ed8463f256b097a618ee7b5",
+      "changelog": "NetMode 0.4.8 — the Quick Settings tile reconnects by itself too.\n\n0.4.7 brought the helper back automatically, but only while the app was open. The tile had the same\ngap: after the helper was killed (ColorOS does this when Wireless debugging goes off), opening the\nshade showed \"Setup needed\" and a tap sent you to the app.\n\n- While the QS panel is open, the tile now listens for the port adbd advertises and starts a fresh\n  helper by itself, exactly as the app does. Turn Wireless debugging on, open the shade, and the\n  tile fills in with the real mode — tap it and it switches, no app launch needed.\n- It still never turns Wireless debugging on for you, and never starts a second helper while one is\n  already serving.\n\nVerified on a Samsung A53 (Android 16): helper killed with the app closed -> shade opened -> helper\nback within seconds -> tile showed \"5G allowed\" -> tapped to 4G Only -> tapped back to 5G Auto.\n\n- Version: 0.4.8 (versionCode 15)\n- SHA-256: e77763144768c56749e4fedc9970d77e58b595f5fa91932824324ae365e56cc7",
       "package": "com.hossam.netmode",
       "repository": "Devhoss/netmode",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.4.6",
-      "version": "0.4.6",
-      "versionName": "0.4.6",
-      "publishedAt": "2026-12-26T15:23:25Z",
-      "versionCode": "13",
+      "releaseTag": "v0.4.8",
+      "version": "0.4.8",
+      "versionName": "0.4.8",
+      "publishedAt": "2026-12-27T09:14:12Z",
+      "versionCode": "15",
       "icon": "https://raw.githubusercontent.com/Devhoss/netmode/fd4e60366609482981a519c8580e97bb50561652/docs/screenshots/icon.png",
-      "releaseUrl": "https://github.com/Devhoss/netmode/releases/tag/v0.4.6",
+      "releaseUrl": "https://github.com/Devhoss/netmode/releases/tag/v0.4.8",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
-        "name": "NetMode-0.4.6.apk",
+        "name": "NetMode-0.4.8.apk",
         "size": 4313746,
-        "download": "https://github.com/Devhoss/netmode/releases/download/v0.4.6/NetMode-0.4.6.apk",
+        "download": "https://github.com/Devhoss/netmode/releases/download/v0.4.8/NetMode-0.4.8.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.INTERNET"
