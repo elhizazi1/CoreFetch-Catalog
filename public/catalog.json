@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T09:31:19.494968+00:00",
+  "generatedAt": "2026-12-27T09:46:29.278885+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -70198,18 +70198,18 @@
       "longDescription": "デュアルSIM端末で、データ・通話・メッセージの既定SIMを別々に管理するアプリです。電波と通信品質を比較してデータSIMを自動切り替えできます。\n\n「設定」の「端末起動時に自動起動」は初期設定でONです。すでにOFFにしている場合はその設定を維持します。端末起動後は有効にした監視・Wi-Fi復帰だけを再開し、各機能のスイッチや権限、ロック中の制限は変更しません。自動起動がOFFでも、アプリを開くとこれらの機能を再開できます。\n\nAndroid 12（API 31）以降を搭載した `arm64-v8a` 対応のDSDV端末と、ShizukuまたはShizuku Plusが必要です。端末で切り替え方法を検出できた機能だけを有効にします。\n\n安定版 v1.11.4 のターゲットSDKはAPI 37です。リリースAPKでは、R8でコードを圧縮し、未使用のリソースを削除して、収録ロケールを英語と日本語に絞ることで容量を抑えています。\n\n1. [OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) または [GitHub Releases](https://github.com/OneUI-Mods/sim-pilot/releases/latest) から配布APKをインストールします。\n\n2. Shizukuを起動してSIM Pilotへのアクセスを許可します。\n\n3. 電話・位置情報の権限を許可し、必要に応じてバッテリー最適化の対象外にします。\n\n4. 「設定」で品質判定とWi-Fi接続時の動作、データプランを確認します。\n\n品質の測定には通信を使用します。Wi-Fi接続中は自動フェイルオーバーを止め、消灯中は監視・通信測定を停止します。切り替えや比較で通信が一時途切れる場合があります。通話中の切り替えは抑制しますが、すべての通信アプリの継続を保証する機能ではありません。\n\n残容量の集計にはOS側の遅延があります。請求や正確な残容量は通信事業者の案内を確認し、必要なら手動残量を使ってください。自動復帰がONでも、Shizukuが起動するまでは切り替えを待ちます。\n\n診断ログは端末内へ保存します。電話番号・ICCID・IMEIは記録しません。回線名、電波値、セル識別情報、通信量、切り替え履歴を含むため、ログを共有する前に内容を確認してください。疎通確認にはAndroidの接続確認先、速度測定にはCloudflare Speed Testを使用します。\n\n自動切り替えを止める場合はスイッチをOFFにします。必要ならデータ・通話・メッセージの既定SIMを手動で戻します。",
       "package": "dev.simpilot",
       "repository": "OneUI-Mods/sim-pilot",
-      "releaseTag": "v1.11.9",
-      "versionName": "1.11.9",
-      "version": "1.11.9",
-      "publishedAt": "2026-12-26T14:56:28Z",
+      "releaseTag": "v1.11.10",
+      "versionName": "1.11.10",
+      "version": "1.11.10",
+      "publishedAt": "2026-12-27T08:24:44Z",
       "sourceType": "source_available",
-      "versionCode": "39",
-      "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.9",
+      "versionCode": "40",
+      "releaseUrl": "https://github.com/OneUI-Mods/sim-pilot/releases/tag/v1.11.10",
       "githubStars": 7,
       "apk": {
-        "name": "SIM-Pilot-1.11.9-release.apk",
+        "name": "SIM-Pilot-1.11.10-release.apk",
         "size": 2451123,
-        "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.9/SIM-Pilot-1.11.9-release.apk",
+        "download": "https://github.com/OneUI-Mods/sim-pilot/releases/download/v1.11.10/SIM-Pilot-1.11.10-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -70260,7 +70260,7 @@
         ]
       },
       "variants": [],
-      "changelog": "- Reduce mobile-radio battery and cellular data drain during commuting/high-mobility conditions:\n  - Add a 5-minute cooldown for radio-only (RSRQ/SINR) speed retests when a recent healthy speed measurement (>= threshold) already exists, while keeping 30s retests for weak signal, high latency, or forced checks.\n  - Extend periodic healthy speed probes from 2.5 min to >= 15 min (scaling with polling interval).\n  - Avoid scheduling forced deep probes after healthy screen wakeups and routine unlocks (preserve Direct Boot first-unlock check and degraded wake follow-up).\n  - Coalesce noisy cellular callbacks (signal_level, network_type, capabilities, radio_topology) with a 10s minimum gap while healthy, keeping immediate failover delays on outages/degradation.",
+      "changelog": "## 日本語\n\n### 省電力最適化\n- **Wi-Fi 安定接続時の定期監視間隔を 5 分へ自動緩和**: Wi-Fi 接続中で復帰不要または既定 SIM への復帰が完了済みの安定状態では、定期監視間隔を 30 秒 → 5 分（`300,000 ms`、設定値が 5 分超の場合は設定値を優先）へ自動的に広げます。Wi-Fi 切断や既定回線変更時は `ConnectivityManager.NetworkCallback` が 250ms で即座に再評価を再開するため、モバイル回線への切り替わり応答性は維持されます。\n- **Wi-Fi 接続中のセルラー専用トリガーを抑止**: Wi-Fi 接続中（`onWifi == true`）の間は、電波強度・基地局・セルラー能力変化などのセルラー専用トリガー（`CELLULAR_ONLY_TRIGGERS`）による無駄な起床・ログ出力を完全にスキップします。\n- **安全フォールバック維持**: Shizuku 起動待ち・権限待ち・通話中保留・切替失敗リトライ時は従来どおり短い間隔で再確認を行います。\n\n### 検証済み\n- `./gradlew spotlessCheck testDebugUnitTest lintDebug lintRelease assembleRelease` 全件パス（`MonitorTimingTest` 5 件追加）\n- `python3 tools/package_release.py` にて 16 KB ページアライメント・V2/V3 継続署名・チェックサム検証済み\n\n---\n\n## English\n\n### Power Optimizations\n- **Automatic 5-minute idle cadence on stable Wi-Fi**: When connected to Wi-Fi and no SIM restoration is pending (either Wi-Fi restore is disabled or the preferred SIM is already restored), periodic polling automatically backs off from 30s to 5 minutes (`300,000 ms`, or the user's configured interval if larger). Disconnecting from Wi-Fi or changing the default network still wakes the monitor within 250ms via `ConnectivityManager.NetworkCallback`.\n- **Suppressed cellular-only wake triggers while on Wi-Fi**: Ignores cellular-only events (`CELLULAR_ONLY_TRIGGERS`, such as signal/cell/cellular-capability fluctuations) while Wi-Fi is active, preventing unnecessary wakeups and log churn.\n- **Safety retries preserved**: Keeps the shorter recheck cadence whenever Shizuku is unavailable/ungranted, a call is active, or a Wi-Fi SIM restore failed/partially succeeded.\n\n### Verification\n- `./gradlew spotlessCheck testDebugUnitTest lintDebug lintRelease assembleRelease` passed (+5 unit tests in `MonitorTimingTest`)\n- Verified 16 KB page alignment, continuous V2/V3 release signature, and SHA-256 checksums via `tools/package_release.py`",
       "license": "NOASSERTION",
       "embeddedIcon": "data:image/webp;base64,UklGRrIEAABXRUJQVlA4IKYEAACwHwCdASqwALAAPj0ejUQiIaGSTS0AIAPEsrdwtoh8gJ/je8/zRdv5FE3PWd+q6UXmAfpl06PMB+znq59IB/fP931uPoQeWf7In7iekhqtnjb+72i+b0GCHgOS2xF/meNTuF8hUz5PsxDzhjRSL9p6QbV5opAssOnGRsSo6VX94gJs65fdHNJ3UiJhHTfmIDUUhjbI2SZwuxvcF8bgrG6M9TS5Ih98/Ya5Qh7I2hNWNOrwUgDQZzx8NQ3f/dkrfgngEiWXR2uMpBjrt4wTCTIHO9gBpRqFKvvmDKMeQzPhTsGD7VeVvttSyI/wIHCoZT9TguXk7pKxEUYCxN0HTpeaKRftPR+AAP7/DKH/8bal5sJP/0h4GZoAAHmyv2xyhj/JqVA5e4XEJEuoOU+VqGALRnjRridjVbNInTao/7lQ9qTztqe1RbQUPnlQvxALNCKIfW58pKfGQc/QpvxUGsKEsOiei3TmXvjCZCvwBCKzv/P14m/HJqTBo/5HcYeAS5oQGGotHNAekJc7SFQEWQqAhyUF/zEcAEM4ilQRN6J6iohfqPydCEV4P8GV403Pu6FdqRnbZdVRUPx/vUv8wveJzE+tZ6M6YLwvfF5Xbcof36VHED6lzaoGqii6eq8WDT7dPoP/5nfb1F/RXtLf9nq8UefnIOjK/SYGTRCH+E1c6qYb5GPWqkrTh+7kzs40JHQAfshCpeTGtDliSIO6eTHvzZp+mhLFDYJ+NzTl2cJ9LXRwZhwSEF+Jns+iHz+W5H0jTshV2geG4+r2v8NylWmv+j3tEBZfuHru0/u1yh/48LxbyTsWnIstBcYy6pGM3qlyT0ooU49H4TdrZBtaZLuGfuFugX5u6a9yZ4CzVoOXGgUvsYnhDTpYljfeCaBhrCvGbvWTEaBmuVdWnCr59FiZ8idv26em+3tdqVa+lzyDlAr1ZcCYtca6OXJXdfm0Hka9wJpVF2PuDxsQJgMA9nWymq1LI9WyCnjajtW1r8Q+HYKLUgV58v/MxH79Narih6e7fR/kRprRr8HNvtZb7xQ4jWvCdNDAUz7YsJRHKVroMOcyBzqsiwOzshuiAiFC6FD6krx2zvxp+pkUpCB2E6QZ0Y/NmXWmlQDuyZfOL5fx+WCrOmlvlFsdr3l30wwIMh2TN1NpZB4mABHmS/08gv3/aA4YI0h/kM+ZZyq7Ot0yhn/k1//X4t17vrxsU4+0jIVg3kdmPcEuurt5v8aVY9sMQ5caL8EXwpnchX3Au56bZ6e/WPBRMe6IBoQXXMttXIcsIwVTYrzHcVTqwdwhLE+ivElkl63ql+Xq/wgBj/GB3oAHodDVv6rvlzFEPPGMMd07R+DCzFyRmBd26aaZsg+UU7sy2hRGt4phkE0JT9VSpp5hUYGwrwzx+Yiy1riUZ5DGN7RNbfcDmys6cmZxuJLuMVcE/WLY3e/SIBj7cBcFNqW56BZz3f8c7YvL/B/Kf2fgr7Gx6ucTg5g9NYrM4OrQv7yn9SKDhzvteXY08N7/YF344hfvfP/tE91bjbl8NW3wP6+L1Au1Xm/+u96IbOd6Zv0KZ55LgQKvVry6yQB4aAAAAAAAAA==",
       "topics": [
