@@ -495674,7 +495674,7 @@
           "name": "TV Launcher",
           "shortDescription": "A feature rich TV launcher with widget / badge / shortcut support.",
           "longDescription": "A feature rich TV launcher with widget / badge / shortcut support.\n\nBuilt with Native Java, no WebView, no JS bridge.\n\npkg install openjdk-17 gradle aapt2\n\n`gradle.properties` points `android.aapt2FromMavenOverride` to aapt2 and sets `-Xmx1g` / 2 workers.\n\nApps can add live content and buttons to Home as RemoteViews, without any system widget binding:\n\nsee `docs/live-tiles.md` for the contract and `samples/live-tile-demo`.\n\nBuild the demo with `cd samples/live-tile-demo && gradle :app:assembleRelease`.\n\nRecent-apps carousel activity with dpad DOWN to force-stops app.\n\nWith Shizuku it reads the system's own task list and shows which apps are really running;\n\nwithout it, it uses a list recorded by the optional accessibility service.\n\n(Launcher menu > Permissions & Shizuku)\n\nThe launcher (with Shizuku connected) can grant itself the widget-bind permission;",
-          "changelog": "**Full Changelog**: https://github.com/throwarray/tv-launcher/compare/v1.0.2...v1.0.3",
+          "changelog": "**Full Changelog**: https://github.com/throwarray/tv-launcher/compare/v1.0.3...v1.0.4\r\n\r\n## Menus\r\n- Tiles, built-ins, widgets and live tiles  **Appearance** menu, with -/+ steppers for width, height and 5% scaling.\r\n- **Icon…** holds image, emoji and status icons, icon colour, scale and alignment.\r\n- **Move to…** replaces the separate section and group moves and is grouped by tab.\r\n- Status bar settings match other sections (except move and delete). \"New group\" is back in the group menu.\r\n\r\n## Sections\r\n- Text and header colour, background, wrap-around navigation, sideways overflow, default target for new items.\r\n- Picking Auto for a section resets per-item colours.\r\n\r\n## Colours and text\r\n- Auto derives from the median background colour, with contrast applied.\r\n- Text colour and shadow options for tiles and widgets; opacity slider and HSL readouts in the picker.\r\n- Launcher text is drawn as paths when high-contrast text is enabled, to avoid the system outline.\r\n\r\n## Built-ins\r\n- New clock, search (new `SearchActivity`) and TV guide tiles.\r\n- Built-ins can be placed in any section and keep all their settings across restarts.\r\n- Actions can be a remote key, app screen or shortcut. The guide opens Fire TV's guide activity directly.\r\n- Bluetooth and VPN try fallback screens.\r\n\r\n## Memory\r\n- App icons and banners are downscaled; large backgrounds decode as RGB_565.\r\n- Views and assets are released on stop, and the process ends once no launcher screen is visible.\r\n\r\n## KNOWN ISSUES\r\n- Horizontal scrolling ('overflow') option on rows is showing but isn't fully implemented.\r\n- Appearance options missing i.e guide tile corner radius.\r\n- Background auto option of built-ins, i.e Date & Time widget -- treated as transparent.\r\n\r\n## Other\r\n- File browser: capped width, Up button, paths, content URIs and URLs.\r\n- Notification popups respect system importance, include quiet notifications (toggle) and are narrower.\r\n- Recents permissions picker replaced with toggles; random photos show attribution.\r\n- Live tiles get the same auto-fit and alignment as widgets; the Now Playing demo timeline updates.\r\n- Widget alignment.\r\n\r\n## Needs device testing",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -495710,18 +495710,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnwBAABXRUJQVlA4IHABAADQEQCdASqwALAAPj0ejUSiIaGSz5wAIAPEsrdwuJiEDA/gH4Z6Zj8M/xApwH8Y+wD2ANEB4gH9V9Rr9Hcsv8oD9AOuAAmW4n8bBQR5EhNKuOm2qO1PJDtDYbBQMR4u31Yx6buwz/eNggtEV2WBHjpd+TpcdYuU8R1ajQ0S2AEE0oRU7LM7CFD+8cZ6se8bBQR5EhNKuNgAAP77b9lHtJMwH8dbkmE6m/+SQAA3E9AMO268P35IJztTMdJbPUB1696yCXpxktoAEssAZXdb1kxmjgkwfZuXXd3DsY5LsMcf3any3siRVTBrVciIo6z5FbKJ5HARBf518M+e4JlB11mkBV3gU2jjVChTAHc/a7UcadOtMHQIYdYY/zrH+Igr/dsJd4WDxkwgymnLbG2orT/VnMn67MS0DvzKqJ/YTq5b3RUwtsZSGLTbB4dXMv1xOk2e1DokXkEmRr6/0zXSVhZ6JLuy9HZIGmL9aD7u1gAAAA==",
-          "releaseTag": "v1.0.3",
-          "version": "1.0.3",
-          "versionName": "1.0.3",
-          "versionCode": "4",
-          "releaseUrl": "https://github.com/throwarray/tv-launcher/releases/tag/v1.0.3",
-          "publishedAt": "2026-12-21T15:46:25Z",
+          "releaseTag": "v1.0.4",
+          "version": "1.0.4",
+          "versionName": "1.0.4",
+          "versionCode": "5",
+          "releaseUrl": "https://github.com/throwarray/tv-launcher/releases/tag/v1.0.4",
+          "publishedAt": "2026-12-27T05:14:18Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 916590260,
-            "download": "https://github.com/throwarray/tv-launcher/releases/download/v1.0.3/app-release.apk",
-            "size": 796086,
-            "sha256": "611ccbce5c56681a681c3064ff6737f25cfd22b78c6bb1ba144cbb701454c11f",
+            "id": 950454417,
+            "download": "https://github.com/throwarray/tv-launcher/releases/download/v1.0.4/app-release.apk",
+            "size": 817414,
+            "sha256": "a9f5d06de91b6234a8287be9feb9d5461d5102161192286a30ba9a3e6ca54ec5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9b44e1e11e5293b0edfeff0717162de179df2d6781b908ee0f3522c24e537825"
@@ -495754,7 +495754,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 30,
-            "downloadCount": 1
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -628805,6 +628805,96 @@
       },
       "status": "Targeted discovery verified",
       "mode": "discovery_batch",
+      "knownRepositories": 2572,
+      "totalApps": 921,
+      "sourceTypes": {
+        "open_source": 353,
+        "source_available": 522,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 747,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 880,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 694,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-27T10:16:17.130635+00:00",
+      "checked": 2,
+      "apiRequests": 5,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
+        "updated": 1,
+        "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
       "knownRepositories": 2572,
       "totalApps": 921,
       "sourceTypes": {
