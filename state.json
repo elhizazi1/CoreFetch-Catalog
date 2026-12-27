@@ -606045,6 +606045,1619 @@
       "reviews": [],
       "state": "indexed",
       "retry": false
+    },
+    "1514012633": {
+      "last": 1798394473,
+      "repo": {
+        "name": "liyuzhou79-star/TuxunCharge",
+        "description": "停充守卫：充到设定电量真停充，支持 Root/Shizuku/Dhizuku 驱动、温度保护、慢充限流与定时夜间智能充电",
+        "branch": "main",
+        "license": "GPL-3.0",
+        "pushed": "2026-12-27T17:45:48Z",
+        "created": "2026-12-27T16:48:14Z",
+        "githubStars": 0,
+        "topics": [
+          "shizuku"
+        ],
+        "allTopics": [
+          "android",
+          "battery",
+          "charging",
+          "compose",
+          "dhizuku",
+          "kotlin",
+          "root",
+          "shizuku"
+        ]
+      },
+      "assetDownloads": {
+        "v0.2.0/TuxunCharge-v0.2.0.apk": 3,
+        "v0.3.0/TuxunCharge-v0.3.0.apk": 0
+      },
+      "binaryCache": {
+        "953580660": {
+          "package": "com.tuxuncharge.android",
+          "versionCode": "3",
+          "versionName": "0.3.0",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/tuxuncharge/android/DriversKt;->requestDriverPermission"
+          ],
+          "alts": {
+            "dhizuku": [
+              "Lcom/rosan/dhizuku/api/Dhizuku;->requestPermission"
+            ]
+          },
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "com.rosan.dhizuku.permission.API"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 37,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": null,
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "5164d4f3b27bbd2cd963a88c4baebdf8b7f500771a3cf64471daa5348376efa5"
+          ],
+          "sha256": "eeea8797a1e139a9b8cb07f41670d1d3fecf03e0b62bfc6fbdc22edb12672ac0"
+        }
+      },
+      "workMarker": [
+        [
+          499831227,
+          "v0.3.0",
+          953580660,
+          "sha256:eeea8797a1e139a9b8cb07f41670d1d3fecf03e0b62bfc6fbdc22edb12672ac0",
+          "2026-12-27T17:45:51Z",
+          1806501,
+          "TuxunCharge-v0.3.0.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v0.3.0",
+      "sourcePushed": "2026-12-27T17:45:48Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "com.tuxuncharge.android"
+            ],
+            "code": [
+              "app/src/main/java/com/tuxuncharge/android/Core.kt",
+              "app/src/main/java/com/tuxuncharge/android/Drivers.kt",
+              "app/src/main/java/com/tuxuncharge/android/Engine.kt",
+              "app/src/main/java/com/tuxuncharge/android/MainActivity.kt"
+            ],
+            "manifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "calls": [
+              "app/src/main/java/com/tuxuncharge/android/Drivers.kt"
+            ],
+            "alts": {
+              "dhizuku": [
+                "app/src/main/java/com/tuxuncharge/android/Drivers.kt"
+              ]
+            },
+            "fallbackIds": [],
+            "deps": [],
+            "android": true
+          }
+        },
+        "metadata_paths": [],
+        "icon_paths": [],
+        "fastlane_text": {}
+      },
+      "sourceSha": "9a485351a4cf5934769e9fa99ed18c8c71a3da71",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          499831227,
+          "v0.3.0",
+          953580660,
+          "sha256:eeea8797a1e139a9b8cb07f41670d1d3fecf03e0b62bfc6fbdc22edb12672ac0",
+          "2026-12-27T17:45:51Z",
+          1806501,
+          "TuxunCharge-v0.3.0.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-27T17:45:48Z",
+        "GPL-3.0",
+        null
+      ],
+      "etag": "\"eb01e55b54989f5636e0b7008ba673a852f9eb0cae238492c1b7f6f865b6def8\"",
+      "apps": [
+        {
+          "name": "TuxunCharge（停充守卫）",
+          "shortDescription": "充到你设的电量就真停充的 Android 小工具。停充后充电电流真掉到接近零，不是假显示；掉到恢复线、拔线或关守卫都会自动恢复充电，绝不把手机卡在充不了电。",
+          "longDescription": "充到你设的电量就真停充的 Android 小工具。停充后充电电流真掉到接近零，不是假显示；掉到恢复线、拔线或关守卫都会自动恢复充电，绝不把手机卡在充不了电。\n\n2. 首次启动按引导选驱动方式并完成设置；Root 驱动需要已 root（临时 root 掉了 App 会明说不工作）。\n\n3. 打开「到点自动停充」守卫开关，给通知权限即可。停充时发通知，恢复通知可开关。\n\n需要 Android SDK build-tools、Kotlin 编译器与 Compose 依赖（见脚本头部说明），Shizuku / Dhizuku API 库先跑 `bash tools/fetch-extra-deps.sh` 从 Maven Central 下载（dev.rikka.shizuku 13.1.5、io.github.iamr0s:Dhizuku-API 2.8.0）。签名 keystore 路径与口令用环境变量 `KEYSTORE` / `KS_ALIAS` / `KS_PASS` 提供。",
+          "changelog": "## 修复\n\n- **关于页反复弹提示、反复导出日志**：点击回调被误绑到 trailingContent，在界面组合时直接执行，每次刷新就弹一次。已修正参数绑定，全仓审计同类问题。\n- 停充/慢充回读失败且恢复也失败时保留状态，让恢复路径能重试，不假装已恢复。\n- 驱动命令输出改为并发读取，避免管道堵死；引擎动作加锁，服务与手动操作不并发打架。\n- 手动停充不再被守卫关闭/服务停止误撤；慢充决策日志节流，常驻通知减少无意义更新。\n\n## 新功能\n\n- **充电旁路**（设置页，默认关）：写 Flyme 旁路设置并回读验证，旁路电量 5–95 可调，状态卡显示旁路状态。是否真让电池不充电因机型而异，以电流显示为准，未真机验证。\n- **快捷磁贴**：下拉栏点按切换停充/恢复，副标题显示电量与状态，长按打开 App。\n- **桌面小组件**：显示电量与状态，带停充/恢复按钮，只在状态变化时更新。\n- **设置页**：底栏新增设置页，低电量提醒、充电旁路、驱动方式切换都在这里，主界面不堆新卡片。\n- **低电量提醒**（默认关）：电量掉到阈值（5–50%）提醒一次，充回阈值+5% 后才再提醒。\n\n## 其他\n\n- 关于页源代码/更新改打开 GitHub 仓库与 Releases，版本号动态显示。\n- 桌面图标仍用 Android 系统默认图标；无网络权限。\n- Shizuku / Dhizuku 驱动仍未真机验证能写进充电节点，写不进会明说请换 Root；Root 驱动停充机制已真机验证。\n- 签名与上一版相同，可直接覆盖安装，设置保留。\n\nAPK 大小 1,806,501 B，sha256 `eeea8797a1e139a9b8cb07f41670d1d3fecf03e0b62bfc6fbdc22edb12672ac0`。",
+          "icon": null,
+          "banner": null,
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "name": "README",
+            "shortDescription": "README",
+            "longDescription": "README",
+            "changelog": "GitHub Release"
+          },
+          "package": "com.tuxuncharge.android",
+          "repository": "liyuzhou79-star/TuxunCharge",
+          "sourceType": "source_available",
+          "license": "GPL-3.0",
+          "shizukuRole": "optional",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/main/java/com/tuxuncharge/android/Drivers.kt"
+            ],
+            "sourceManifest": [
+              "Shizuku legacy permission",
+              "ShizukuProvider"
+            ],
+            "apkManifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/tuxuncharge/android/DriversKt;->requestDriverPermission"
+            ],
+            "otherEngines": {
+              "dhizuku": [
+                "Lcom/rosan/dhizuku/api/Dhizuku;->requestPermission"
+              ]
+            },
+            "dexComplete": true,
+            "roleBasis": "Other runtime engine detected; functional scope is inferred"
+          },
+          "releaseTag": "v0.3.0",
+          "version": "0.3.0",
+          "versionName": "0.3.0",
+          "versionCode": "3",
+          "releaseUrl": "https://github.com/liyuzhou79-star/TuxunCharge/releases/tag/v0.3.0",
+          "publishedAt": "2026-12-27T17:45:49Z",
+          "apk": {
+            "name": "TuxunCharge-v0.3.0.apk",
+            "id": 953580660,
+            "download": "https://github.com/liyuzhou79-star/TuxunCharge/releases/download/v0.3.0/TuxunCharge-v0.3.0.apk",
+            "size": 1806501,
+            "sha256": "eeea8797a1e139a9b8cb07f41670d1d3fecf03e0b62bfc6fbdc22edb12672ac0",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "5164d4f3b27bbd2cd963a88c4baebdf8b7f500771a3cf64471daa5348376efa5"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "com.rosan.dhizuku.permission.API"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 29,
+            "targetSdkVersion": 37,
+            "downloadCount": 0
+          },
+          "variants": []
+        }
+      ],
+      "reviews": [],
+      "state": "indexed",
+      "retry": false
+    },
+    "1512456991": {
+      "last": 1798394473,
+      "repo": {
+        "name": "SuTeCH007/DirtyVivo",
+        "description": "Temporary root + KernelSU / KernelSU Next for vivo X200 Pro (V2413 / PD2405F, 17.2.12.1) via CVE-2026-99491. Tested only on PD2405F_EX_A_17.2.12.1.W30; older firmware profiles are firmware-derived and untested.",
+        "branch": "main",
+        "license": "GPL-2.0",
+        "pushed": "2026-12-27T17:38:45Z",
+        "created": "2026-12-26T11:31:37Z",
+        "githubStars": 0,
+        "topics": [
+          "shizuku"
+        ],
+        "allTopics": [
+          "android",
+          "cve-2026-99491",
+          "kernelsu",
+          "kernelsu-next",
+          "root",
+          "shizuku",
+          "temporary-root",
+          "vivo",
+          "x200-pro"
+        ]
+      },
+      "assetDownloads": {
+        "v1.2.5/DirtyVivo-v1.2.5.apk": 2
+      },
+      "binaryCache": {
+        "953549055": {
+          "package": "com.dirtyvivo",
+          "versionCode": "14",
+          "versionName": "1.2.5",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/dirtyvivo/MainActivity;->askPermission"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 28,
+          "targetSdkVersion": 36,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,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",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "1e2b1b62dd1ca4e1e097578ea1d160754499468e16c6455a5d2501e3fb257921"
+          ],
+          "sha256": "b56a8d2eed3d124e707e3fe7ea38348ee671251bbb12a09ccb13af222782b6c0"
+        }
+      },
+      "workMarker": [
+        [
+          499280556,
+          "v1.2.5",
+          953549055,
+          "sha256:b56a8d2eed3d124e707e3fe7ea38348ee671251bbb12a09ccb13af222782b6c0",
+          "2026-12-27T17:38:48Z",
+          3727680,
+          "DirtyVivo-v1.2.5.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v1.2.5",
+      "sourcePushed": "2026-12-27T17:38:45Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "com.dirtyvivo"
+            ],
+            "code": [
+              "app/src/main/java/com/dirtyvivo/AutoRunService.java",
+              "app/src/main/java/com/dirtyvivo/BootReceiver.java",
+              "app/src/main/java/com/dirtyvivo/DeviceSupport.java",
+              "app/src/main/java/com/dirtyvivo/LocaleHelper.java"
+            ],
+            "manifest": [
+              "ShizukuProvider"
+            ],
+            "calls": [
+              "app/src/main/java/com/dirtyvivo/MainActivity.java"
+            ],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [],
+            "android": true
+          },
+          ".": {
+            "ids": [],
+            "code": [],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          }
+        },
+        "metadata_paths": [],
+        "icon_paths": [],
+        "fastlane_text": {}
+      },
+      "sourceSha": "d4b5e59933e442ce6bbcc0fdf009475a4107d0f8",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          499280556,
+          "v1.2.5",
+          953549055,
+          "sha256:b56a8d2eed3d124e707e3fe7ea38348ee671251bbb12a09ccb13af222782b6c0",
+          "2026-12-27T17:38:48Z",
+          3727680,
+          "DirtyVivo-v1.2.5.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-27T17:38:45Z",
+        "GPL-2.0",
+        null
+      ],
+      "etag": "\"34c1aa831023203ee25c61f317f89ae30299bffcd0cca39eccf7a3d6547b404c\"",
+      "apps": [
+        {
+          "name": "DirtyVivo",
+          "shortDescription": "The root is **ephemeral** — a reboot returns the phone to a clean, unrooted state (the bootloader stays locked). DirtyVivo also includes a build/profile gate, an SU-manager picker",
+          "longDescription": "The root is **ephemeral** — a reboot returns the phone to a clean, unrooted state (the bootloader stays locked). DirtyVivo also includes a build/profile gate, an SU-manager picker that stages `ksud` from the selected manager's own APK, auto-run after boot (once Shizuku/Shevery is running), a failed-run interlock, a module-disable escape hatch, RO partition protection, a step progress UI with notifications, strict `su` + manager driver-fd verification, and 7 UI languages.\n\nNothing is written on another build. `hkdprobe` and `ksloader` select the matching symbol table; the loader patches the module vermagic for the running kernel.\n\nBoth are tested as fully working on `17.2.12.1.W30`; Magisk is not compatible — details in [docs/MANAGERS.md](docs/MANAGERS.md).\n\n1. Install **Shevery** and either **official KernelSU v3.3.x** (`me.weishu.kernelsu`) or **KernelSU Next v3.4.x** (`com.rifsxd.ksunext`).\n\n2. Install the DirtyVivo APK (build it below, or download it from Releases).\n\n3. Enable **wireless debugging** in Shevery and start the server.\n\n2. If needed, tap the status pill / `RUN EXPLOIT` and allow the **Shizuku permission**.\n\n3. Press **▶ RUN EXPLOIT** (or just wait if **Auto-run on boot** is enabled and Shevery is already running).\n\n4. Watch the notification / log — the steps are:\n\n5. Open your SU manager (**KernelSU** or **KernelSU Next**) → **Superuser** → allow root for the apps that need it (e.g. Root Checker Basic).\n\n6. Test: `su -c id` → `uid=0(root)`, context `u:r:ksu:s0`.\n\n1. **CVE-2026-99491** — UHID fake Wacom touch+pad → `input_dev` UAF → skb spray → write primitive (8 zero bytes or a fixed word to an arbitrary kernel address).",
+          "changelog": "DirtyVivo **v1.2.5** — consolidated release\n\nSingle consolidated release notes for DirtyVivo. The version was renumbered from the temporary 1.6.x scheme (1.6 → 1.6.5) back to **v1.2.5**, and all changes from the one-day build-up are combined into this one release.\n\n## Root & KernelSU\n- Temporary root via CVE-2026-99491 (UHID/Wacom UAF → credential overwrite), SELinux `initialized` fix, `vr.ko` sys_exit probe disable, `hooks_defend` neutralization, KernelSU LKM load, ksud late-load and manager driver-fd verification.\n- **SU managers:** official KernelSU v3.3.x (`me.weishu.kernelsu`, bundled `kernelsu_official.ko`, throne-tracker auto-crown, skips `setmgr`) and KernelSU Next v3.4.x (`com.rifsxd.ksunext`, Next LKM, `setmgr`). Magisk is not compatible. Unknown managers with `libksud.so` get an untested warning and default to the Next LKM.\n- **Firmware profiles:** tested `PD2405F_EX_A_17.2.12.1.W30` (new kernel); derived from firmware only and **never tested on hardware** — `PD2405F_EX_A_17.2.11.3.W20/W30` and `PD2405F_EX_A_16.1.18.6.W30` (old kernel). The hero card shows the active profile; untested profiles require confirmation and auto-run skips them.\n- Build/profile gate, RO partition protection, failed-run interlock, module-disable escape hatch, partial repair mode.\n- **Performance:** persistent `RootShellSession` (one uid-0 shell for hkdprobe + ksloader), `PZ_ABORT=3`, `su`-based step 6; clean auto-run ~59 s.\n- **PARKED safety UX:** partial state (module loaded but su/manager incomplete) is stored and shown as a dialog with **Repair** (ksud/manager setup via `su` when root already works), **Open manager** and **Later**.\n- **Cleanup:** debug files only with `DV_DEBUG=1`; all staged and legacy `/data/local/tmp` files are cleaned before/after every run.\n\n## UI\n- **Grouped device card** (SwiftUI-docs / grouped-inset inspired) with colored icon tiles for Device, Android, Kernel and Profile; labels stay light, values stay yellow.\n- **SU Manager card** with the active manager's real app icon, package, LKM chip and tappable manager launch; the manager picker shows app icons, labels, packages and a check mark.\n- **Quick actions** tiles with colored icons (open manager, copy `su -c id`, clean temp files, clean KernelSU data); 16dp rounded cards/buttons; dialogs follow light/dark theme.\n- **Themes:** dark, light and AMOLED black; top-bar moon/sun toggle; checkable `AMOLED black` and `Light theme` menu items.\n- Live `mm:ss` run timer, determinate step progress, log filter + FULL/STEPS mode, diagnostics share, GitHub update check, cleanup/uninstall guide, haptics, selectable log.\n- 7 UI languages: English, German, Spanish, Chinese (Simplified), French, Portuguese, Russian.\n\n## Robustness, signing and tooling\n- Root status cached for 5 s (no `su` spawn every 800 ms); `flow.log` rotates after 256 KB to last 128 KB; `last_log` pref capped at 32 KB.\n- Removed `QUERY_ALL_PACKAGES`; package visibility restricted via `<queries>` (official Shizuku, Shevery, KernelSU Next, official KernelSU). Shizuku texts generalized (`Shizuku (e.g. Shevery)`); fixed duplicated Shizuku strings.\n- Release APK signed with the local release key (`CN=DirtyVivo Release`) instead of the Android debug certificate; see `docs/SIGNING.md`.\n- Added `CHANGELOG.md`, docs, README translations and a GitHub Actions debug-APK build workflow.\n\n## Notes\n- Only `PD2405F_EX_A_17.2.12.1.W30` was tested on real hardware; older firmware profiles are firmware-derived and untested.\n- APK asset: `DirtyVivo-v1.2.5.apk` (release-signed).",
+          "icon": null,
+          "banner": null,
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "shortDescription": "README",
+            "longDescription": "README",
+            "changelog": "GitHub Release"
+          },
+          "package": "com.dirtyvivo",
+          "repository": "SuTeCH007/DirtyVivo",
+          "sourceType": "source_available",
+          "license": "GPL-2.0",
+          "shizukuRole": "mandatory",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/main/java/com/dirtyvivo/MainActivity.java"
+            ],
+            "sourceManifest": [
+              "ShizukuProvider"
+            ],
+            "apkManifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/dirtyvivo/MainActivity;->askPermission"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
+          },
+          "embeddedIcon": "data:image/webp;base64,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",
+          "releaseTag": "v1.2.5",
+          "version": "1.2.5",
+          "versionName": "1.2.5",
+          "versionCode": "14",
+          "releaseUrl": "https://github.com/SuTeCH007/DirtyVivo/releases/tag/v1.2.5",
+          "publishedAt": "2026-12-27T07:14:50Z",
+          "apk": {
+            "name": "DirtyVivo-v1.2.5.apk",
+            "id": 953549055,
+            "download": "https://github.com/SuTeCH007/DirtyVivo/releases/download/v1.2.5/DirtyVivo-v1.2.5.apk",
+            "size": 3727680,
+            "sha256": "b56a8d2eed3d124e707e3fe7ea38348ee671251bbb12a09ccb13af222782b6c0",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "1e2b1b62dd1ca4e1e097578ea1d160754499468e16c6455a5d2501e3fb257921"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 28,
+            "targetSdkVersion": 36,
+            "downloadCount": 2
+          },
+          "variants": []
+        }
+      ],
+      "reviews": [],
+      "state": "indexed",
+      "retry": false
+    },
+    "1513972406": {
+      "last": 1798394473,
+      "repo": {
+        "name": "HyperCriSiS/Tsuyu-Check",
+        "description": "Android app that tests on your own phone whether Tsuyu or Shizuku works, and puts the results into a report.",
+        "branch": "main",
+        "license": "Apache-2.0",
+        "pushed": "2026-12-27T16:43:05Z",
+        "created": "2026-12-27T16:12:20Z",
+        "githubStars": 0,
+        "topics": [
+          "shizuku"
+        ],
+        "allTopics": [
+          "adb",
+          "android",
+          "android-app",
+          "android-testing",
+          "diagnostics",
+          "obtainium",
+          "shizuku",
+          "shizuku-api",
+          "troubleshooting",
+          "wireless-debugging"
+        ]
+      },
+      "assetDownloads": {
+        "v1.0.1/Tsuyu-Check-1.0.1.apk": 2,
+        "v1.0/Tsuyu-Check-1.0.apk": 3
+      },
+      "binaryCache": {
+        "953265391": {
+          "package": "io.github.hypercrisis.tsuyucheck",
+          "versionCode": "2",
+          "versionName": "1.0.1",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lmoe/shizuku/apicheck/Checks;->bind",
+            "Lmoe/shizuku/apicheck/MainActivity;->showNext$lambda$6"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 24,
+          "targetSdkVersion": 37,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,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",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "07eb9e783ade8a9792265cd6d2d9d12b722dba13e712e51c0ea9aa07b5cd34cd"
+          ],
+          "sha256": "2ebf33dfd1a1576a9bdb58e7a5cab75521feaa2ad9da64d1708bb950f3e5ff70"
+        }
+      },
+      "workMarker": [
+        [
+          499764852,
+          "v1.0.1",
+          953265391,
+          "sha256:2ebf33dfd1a1576a9bdb58e7a5cab75521feaa2ad9da64d1708bb950f3e5ff70",
+          "2026-12-27T16:36:32Z",
+          870328,
+          "Tsuyu-Check-1.0.1.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v1.0.1",
+      "sourcePushed": "2026-12-27T16:43:05Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "io.github.hypercrisis.tsuyucheck"
+            ],
+            "code": [
+              "app/src/checker/java/moe/shizuku/apicheck/CheckApp.kt",
+              "app/src/checker/java/moe/shizuku/apicheck/CheckUserService.java",
+              "app/src/checker/java/moe/shizuku/apicheck/Checks.java",
+              "app/src/checker/java/moe/shizuku/apicheck/Logs.kt"
+            ],
+            "manifest": [
+              "ShizukuProvider"
+            ],
+            "calls": [
+              "app/src/checker/java/moe/shizuku/apicheck/Checks.java",
+              "app/src/checker/java/moe/shizuku/apicheck/MainActivity.kt"
+            ],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [],
+            "android": true
+          },
+          ".": {
+            "ids": [],
+            "code": [],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          }
+        },
+        "metadata_paths": [],
+        "icon_paths": [
+          "docs/icon.svg"
+        ],
+        "fastlane_text": {}
+      },
+      "sourceSha": "692d26c6eab3d0bcc53d17495ad4ed147140df96",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          499764852,
+          "v1.0.1",
+          953265391,
+          "sha256:2ebf33dfd1a1576a9bdb58e7a5cab75521feaa2ad9da64d1708bb950f3e5ff70",
+          "2026-12-27T16:36:32Z",
+          870328,
+          "Tsuyu-Check-1.0.1.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-27T16:43:05Z",
+        "Apache-2.0",
+        null
+      ],
+      "etag": "\"2e44cdb984956c288922b65c2b355254271c586d79f4dace66f381534e81c2aa\"",
+      "apps": [
+        {
+          "name": "Tsuyu Check",
+          "shortDescription": "Some problems exist only on devices of certain manufacturers. This small app tests the service of [Tsuyu](https://github.com/HyperCriSiS/Tsuyu) on your device and writes a report t",
+          "longDescription": "Some problems exist only on devices of certain manufacturers. This small app tests the service of [Tsuyu](https://github.com/HyperCriSiS/Tsuyu) on your device and writes a report that helps to find them. It also works with Shizuku and other forks. What only Tsuyu offers is then shown as not available.\n\nOr download the APK from the [latest release](https://github.com/HyperCriSiS/Tsuyu-Check/releases/latest) and open it on your device.\n\n1. Start the service in Tsuyu and turn on **Start on boot** there.\n\n2. Open Tsuyu Check and allow its request for access.\n\n3. Tap **Start full test**. The single tests are under **Show single tests**.\n\n4. Leave airplane mode off during the night, because it can end the service.\n\n5. Open the report and tap **Create a GitHub report**. The form of Tsuyu opens in your browser with the report filled in, and only you can submit it.\n\nNames of other apps, networks, devices and files, keys, accounts and addresses are replaced before you see the log. Times count from the start of a test, so no time zone shows. You see the whole report before you copy or share it. Please read it once: whatever you post on GitHub is public.\n\nApache 2.0. See [LICENSE](LICENSE).",
+          "changelog": "Reports now go where they belong.\n\n## Changes\n- **Create a GitHub report** opens the form of Tsuyu, because what the app finds is about Tsuyu. The issues of Tsuyu Check are for problems of the app itself.\n\nInstalls over 1.0 and keeps your results.",
+          "icon": "https://raw.githubusercontent.com/HyperCriSiS/Tsuyu-Check/692d26c6eab3d0bcc53d17495ad4ed147140df96/docs/icon.svg",
+          "banner": null,
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "name": "README",
+            "shortDescription": "README",
+            "longDescription": "README",
+            "icon": "repository asset",
+            "changelog": "GitHub Release"
+          },
+          "package": "io.github.hypercrisis.tsuyucheck",
+          "repository": "HyperCriSiS/Tsuyu-Check",
+          "sourceType": "open_source",
+          "license": "Apache-2.0",
+          "shizukuRole": "mandatory",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/checker/java/moe/shizuku/apicheck/Checks.java",
+              "app/src/checker/java/moe/shizuku/apicheck/MainActivity.kt"
+            ],
+            "sourceManifest": [
+              "ShizukuProvider"
+            ],
+            "apkManifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lmoe/shizuku/apicheck/Checks;->bind",
+              "Lmoe/shizuku/apicheck/MainActivity;->showNext$lambda$6"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
+          },
+          "embeddedIcon": "data:image/webp;base64,UklGRqYIAABXRUJQVlA4IJoIAACQKQCdASqAAIAAPj0ci0OiIaEUTLWIIAPEoA1E3evA/znms2D+48JmZXsE/megf1Afbd7g/6r9IDzC/t96uP9r/ZX3zegB/Nf+d1mXoK/sZ6bXstft3+5PtkZox/WO0z+0+d/VblE2BfrL+Q9pHYDwAvwv+lf5v8reAKAB80vGT3J/pF3g3jH6jfAB+ef9z7Kv8T/xv7r+VHsy/KP8n/2PcM/mP9d/6nrO+tn9n/Yf/Yr//nIO8N7pXa9abOKPMGpm8sS6AnTrpE8LUN5d1rW+g/nRTQmW4itXhmrRXkbZ1hi+oxbPrqFZEKh9zx6r7xAMwMAyIy3ZCYutilitKm5qDymNcvVCUc4PmixEia9doNr7WzKejkLFT+j+p42clPqTIGVIntrJJdSMCbDboFnvurFByE8Gltx06SboO3sxYkr+4ungRhaTUUefaeeZ5NvbHUloAAD+/bXhp5+2Er4nYwPoQoZ56vX/wtTn7OPxl29+lXJKb7YKt0DYQIpJV9oYvFCTXUp6d1VTH8wLmN7+R2O974GGqBwBMQM9rAGPcp8HcPybb/mOxZyac3JwgyY9MbKgOW4GVAfDKjT8Oex4A6qz+vGNyVyIIKreM+/m3/y9InPXmsKJ5JlzjKptR5frfxIiO2fryT1t9x6Q1pZ4FiC049LZ2GLa47Ezwrbkt7z563dXCxTWG7FdgQawIRN9SrI/c11u6VuQXKIih97vEh4IlM5I5HV9N/uZ+pct9TLPlxyBAjW8514qmP39oH/av/KSDDf/vGn7R0tMLBXjFNGrxPpFsBUdYeiacNHRmIkJ9hwEKuq3Rek0f56OZ3hhVuNPpMAXL1sUL3z/mP5+m9lg5e/y8Z571GQw/UaF7WfuuuzvRwznZAJpCGDO32ubSVUEafXbI2hZ5GoAuc33eEFk7hdfb90Fc37l7iRqB1HqAm1Yn07D7KuZHRo4TXwAE+7S41/zK5Oqvz0Gf5dVm4HJvfWCSL8Wua8ImZ7eaXqGm7insSK/djNE3Jr6mw5yS96xSMfdwtClScxVJp5tmLuzQiJ8gAjSRL8aBf92coMbQ/29sH65mfPly4z+859WnUVSqnPMRCdUtcAdNC/krSvZvYGLHxR4GgwS8V/v/AMr7i+FrtlF9pgv3KZ375lHxSPzuFhPHt2rQpjaTYqpzKXb8AWodADbmuDloqZpiJ2eF8A5qQPkllAy8SzvYI3K66zXAcnYkqJDeQoY8J4p2La+Zwv4+TbPSuMKc9iqLcTvu+XxFSka6fIIEhm2mlhcxICCDFagseeOwpALWY1IdTPvtDAA0mGclwrsV4WkiMXUZE0BNU/RO6XwYbHM72T+4++BaXjyiBZkvPoH7wmERespc3fcbZwHuHO8fkfYhxpO+JS0cXgZlw5k/9H7f93P8oGTqvg/bBL5bzxnswPUUhPhbWAo8/1FmxEEPyCSBh6MwXnfN678lecRs1tLSB88tQWFcRQDscUEzeLXbYAu76zz6rLcw3M/MP3qBzLNEwsr2r+oRUBbt+/zLP8FPAxhh+Z2JimnjVB6OEBVHo68mHQb85K/3FVP/Xmw0Mo8R21bzfO+5hymdFaHn9Mx6iFiDdPbqIYnTMSwLzysbxdsEF6R3/u122ViX8iu0vR6k1w56nYrHEz1nPB7CPTIZcW1E019IxctHScZEI21pB4rELYakKgKXcyWb1p5W2DcrlbDy7B+rKbAd+2qKl07k7P5B/7yE/4d09Tsz/+d/8W8ixc9GGMFHUKWkEgKy9n9efWNeyT/Z/YYwWNzdrugnco9xsNBi30gEA62+CbonZLpSZStohtWLw7GzohjgXtvpMJJy4YrgctegptrHYNjLKWP0XHiJ4+9iu3vV6FriUkO7WM7FWGXMeKLjhzDPecreWixyqWfMHTHmdehS1+fRK4vQ98RwsVpLM0q3530luxLEcyPEzlFbXb0E0DnLIbjShS2LkzIWfK9vijEDyk2yJNmmwSqN7qd36frnRXRELlFVuutoA/C5x2IVxIDffDv+WhzV7pY81FqgUM5Gm7TAohnKlYN+YO7QHzS7D+cj4yalEikGvvHOx9GXVgi3vfic+bIAmUDxd0otgzjokcpIiRXYQO2Nfr2xqBBxnDkglj2GhtWNqOtWTabhcN+BKNlPiMBCXucQS3sWC4q7W2sGJPxinUqFdx2FFZkIfgq+OOPzKDZhJ7THG5pVXEp+6kEE7aosiS2OVYX4kZRy/PFGckCSuHdS3uWZ0LRciGdEnxR5TeIgu4Z7QQhdNqojmJWIB1EXBxeMOrxyfl1i6frCP+/Qnxbq84HY8UsU3U4+QA/acWxYdS+gYePFkpvwYsOlH77XgZjN0Plo7jNhMLZwMBnunBzfklcAQ9Bhaa+tKUf/gWieujQCwEltnZKEnFrQnqp8o32Newmy1pxBL2A3eJNaCr8GGvBO59RoHYc7Cw90skrJO7PelQywM6/7jOZshJsKrAMTZl0PmuJv9JLraYDnxhMB2NccSZ/9p9Np+PwCr867cWC5QT99oV9JUpdgFsTyQZWSBqWDOudAADDecQtSSx2RCO/m61qhmLx08V5Kz6/fvx+gb00L7yr8xcGIAVeLAmrr4dOMed2IEKMRmrXZvL4Rxkwl4iwxlxz4GQOQMhct3kOI/Y4wAWxFTWjU4J1yQP6aR0boibjGlW90OvqvpkCRYURRNVQym8y8fL7Ua8mS5ndMX0ZulamZ0eD2nuzjEwkKnKLEyt7iXkQnqSN7FhiB/nCqRo/xQ0vJtyK/Cn/oR94dSFrRHQ0wlV5h+AlKld2yZytHWWx3xcXhgsXnjDCrxJCyxxS0NMnvsUG6K9aWxACrnMusX0heRmlOl6FgDNn7pFWnYYEwZ7p58ysIb40CjzcMr7/ivZUM/kV3r9xOTEtuVuGAvLaBPg8SVUsU8WOkAAAAAA=",
+          "releaseTag": "v1.0.1",
+          "version": "1.0.1",
+          "versionName": "1.0.1",
+          "versionCode": "2",
+          "releaseUrl": "https://github.com/HyperCriSiS/Tsuyu-Check/releases/tag/v1.0.1",
+          "publishedAt": "2026-12-27T16:36:33Z",
+          "apk": {
+            "name": "Tsuyu-Check-1.0.1.apk",
+            "id": 953265391,
+            "download": "https://github.com/HyperCriSiS/Tsuyu-Check/releases/download/v1.0.1/Tsuyu-Check-1.0.1.apk",
+            "size": 870328,
+            "sha256": "2ebf33dfd1a1576a9bdb58e7a5cab75521feaa2ad9da64d1708bb950f3e5ff70",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "07eb9e783ade8a9792265cd6d2d9d12b722dba13e712e51c0ea9aa07b5cd34cd"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 24,
+            "targetSdkVersion": 37,
+            "downloadCount": 2
+          },
+          "variants": []
+        }
+      ],
+      "reviews": [],
+      "state": "indexed",
+      "retry": false
+    },
+    "1502948239": {
+      "last": 1798394473,
+      "repo": {
+        "name": "zmxnpquryet-gif/PhoneLLMAPI",
+        "description": "Android on-device LLM API server powered by upstream llama.cpp master, Ollama-first + OpenAI /v1 API, Material 3 Expressive 1.5.0, strong WakeLock, and optional Shizuku Turbo optimization",
+        "branch": "main",
+        "license": "Apache-2.0",
+        "pushed": "2026-12-27T15:49:04Z",
+        "created": "2026-12-19T06:49:52Z",
+        "githubStars": 1,
+        "topics": [
+          "shizuku"
+        ],
+        "allTopics": [
+          "android",
+          "api-server",
+          "edge-ai",
+          "gguf",
+          "hugging-face",
+          "inference-server",
+          "kotlin",
+          "llama-cpp",
+          "llm",
+          "local-llm",
+          "material3",
+          "offline-ai"
+        ]
+      },
+      "assetDownloads": {
+        "v1.0.0-debug/app-debug.apk": 3,
+        "v1.0.1-debug/app-debug.apk": 5,
+        "v1.1.0/PhoneLLMAPI-v1.1.0-arm64-release.apk": 6,
+        "v1.1.1/PhoneLLMAPI-v1.1.1-arm64-release.apk": 5,
+        "v1.2.0/PhoneLLMAPI-v1.2.0-arm64-legacy-upgrade.apk": 1,
+        "v1.2.0/PhoneLLMAPI-v1.2.0-arm64-release.apk": 5,
+        "v1.2.1/PhoneLLMAPI-v1.2.1-arm64-legacy-upgrade.apk": 1,
+        "v1.2.1/PhoneLLMAPI-v1.2.1-arm64-release.apk": 3,
+        "v1.2.2/PhoneLLMAPI-v1.2.2-arm64-legacy-upgrade.apk": 2,
+        "v1.2.2/PhoneLLMAPI-v1.2.2-arm64-release.apk": 2,
+        "v1.2.3/PhoneLLMAPI-v1.2.3-arm64-legacy-upgrade.apk": 2,
+        "v1.2.3/PhoneLLMAPI-v1.2.3-arm64-release.apk": 1,
+        "v1.2.4/PhoneLLMAPI-v1.2.4-arm64-legacy-upgrade.apk": 3,
+        "v1.2.4/PhoneLLMAPI-v1.2.4-arm64-release.apk": 5,
+        "v1.2.5/PhoneLLMAPI-v1.2.5-arm64-legacy-upgrade.apk": 5,
+        "v1.2.5/PhoneLLMAPI-v1.2.5-arm64-release.apk": 6,
+        "v2.5.1/PhoneLLMAPI-v2.5.1-arm64-legacy-upgrade.apk": 12,
+        "v2.5.1/PhoneLLMAPI-v2.5.1-arm64-release.apk": 15
+      },
+      "binaryCache": {
+        "920907752": {
+          "package": "com.pocketllm.api",
+          "versionCode": "12",
+          "versionName": "2.5.1",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/pocketllm/api/shizuku/ShizukuTurboManager;->bindServiceAndWait",
+            "Lcom/pocketllm/api/shizuku/ShizukuTurboManager;->requestPermission"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "com.pocketllm.api.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 36,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,UklGRiwJAABXRUJQVlA4ICAJAAAQKwCdASqAAIAAPj0ajEQiIaEUic14IAPEswN8czTZ0W3OibLQ10k/D/g7mwbl/4v3K/C/+2e0/89/6T3AP03/zPVq8wn6w/7r/Ae7D/o/7X7HPQA/pf+X6yT0C/2U9ND9rvhW/bj9w/aS/+d2U5ZE/ajE+AP8Z6Cf86/xvBTZe4ntJ9Mt/8v+T8+P0L7BX6udVz9jvY8/W83+27ChB0SdnQuEKQx/k/xVYN7tpr/mkiEloqy3w//nawieXzrjOo4r8nq9UMRqjR6/042+IDD3+ztkAfncFSQzitbXc1nsOQQxBDR5YxN22WURAj9ONqccp0Qk4CLlh3/MyvHHoxNyvkKasPSg8+ywJIUm6C9wrQpw10Qf4n5tj06IunakgW/n3U/XhqvwuXz71Yn24VPg2IHpuWfjCiI6OdY9RbEx6DaOk8EDONroI656F+2vkTWlkq0/ao9/j1dwPKL2ar0vAAD+7p5rp/7xn/92T/+7J8Ff/Ndv/lP3/zADympEU1HqNRHtXqZUmeQg0vOMW1NBQCXpz8BO7mnC6pYT2Fa+1sCRMilnsZBfsJL0gU3e9WspwrcHr3g6VmSUnrXNuZRDGJipwSi9gAW7+h4TLbbZlBWnwnaclO+slBk0bRnIESW5yn4urfEGcW+3Jxl5XUbo+snAXNopJr2Vx3P1ARatVb+e3miALRrrpBK3Mm5UTQ9qDqwjvtgF43efgcUCE/4FiIS3GbfF8iXSPgMyatSP0PJb21gSQtWiGUWsHyRJFnALO+1+bjxhe3iqZxFjseqHcUSEn2H5i60a2ZmOr3qjl7iJgKunaZ4aZ/BP1gsLeCVCSYEle3VndKRsq6kjGaWxlZzlh4sQHzcr/iaiMJWP3f6QQ5QbwrJsTJb7uwPoe6xogsuNbaGxb14e4q0gJG3oDDYJwQsTt4lCodKUgA2DZinu2zS6bwfDf7sIQ4unZsFmmuHp55uq/NhMyJ+8jTxcztfG8GKful4wj+N/GqJv+3123SER+xTSmWjBkLXF/SGf/l1z6rKWdFpYv+W8OpdLioi86+X5QblWlJE7g579twWt675RiM9EF2L13tRRlj17bte6n4wCZ6BRbLM9zRsbvJGo1weKphnONTfXk9dfXApWIyM+bn5Z5fGkg5WtmOzi386dEtXlCk5UhE9AQY0jCYIeWgXcDQGO43B7xhEpgPYpSEKjbuz/9qizpdfHX/97qV1tUjZN+qUlD+b4X3JP1xpmF8dFo+1DMOAtZUyx//ZAd+6v/YhRHoTg/XM/UT8D5X/1P2UNLXo+Qx135XX1IgxDBXg1MFi9cUvw3JGcwwW5mz+nLMxH+TDuTlLbO+0M3dK0D/JLTM/8wFuGCDY3bzY+rp6CdJxN3oc10UNowc3gsJ6mTFbRoPIrSQ7N0lqfYq6/7FFZmGRwXOaCstTCc026/RuxiYCgK8oJSm6MycTcSoNSbYz427Xn0zU2a92pM3/leyJfY2O2zpdg1BiJ9mmojDadP0sCaVFVREXBploq6/F8PaVvMj7jofpS6WycFj3mrmgpBjhqsIO2eXW2Md2Oi8qoif2RNjEqc2un0oD6mjFwssNRz/SxoH9mAPdMt3uce1qbY2SA5kxTPIxnoctDwJh4krjs3KS6pLKbwG+R7d7cQDUPiP5cU4h2nawzzRBKOKpbOtLRHBTdgtUxx5l+YNzsq/q8f6nJwHnJEwJN+dy4pyHtTM69MLrhLaZdLnFwt//BzMRXe7+9B2TQ4ZPlE+Tb8enm0RXjD74DzLttlrIyzZPDHnVLvg/p7Y8H1+RUKzfNY2v7E3KyTq4qM2T/eGTuuEuuo8L3p35ALHI0EAl/rkNax+6UldDyDV36D7ew9P8LyVzY6nDw8e354hr6hK2f/+fC+sD/o+0g/Wz+9WMlkieHJ9mF/i/E0/+OhcxDMMBSusyad11oj4eQ7GibIEJdtz5Zq8v3VDHGWtu4HxpKqO/CP4stXke0MhaXnIOdG/pPV375+LRowdLYgBRPEutvqOWcjmOvH+rHhxj5AiIKffWKNUpAftZvcGlNgOBfdL6PWmxhVreGqgbvHv4xP/DDGh2/89sFK2XQYxqzaobxzM/tym4Z1wneoOycdxY0wN/Jz23bk8LcIcl2PUFv+WT8u7T32eZYZW1nuajRky160aYMJz3KH9QtK4WAEjwfhbfHZv7+UAv9WkBgPDzwJle0rQ4fxKy0x0GkTdyI+fuwkdRIv2Ei4dq65SVZLA5/r0FKt3Row6wVnASjr/StTDplLmpQvLMdUPA796tQuHFe480S3mco64vHEDf9iiLWeI3c4zyAbRFy+7DA7d+WwC4id0uOudN1V/zRni1ml7FuhE7S5VzfqaaKpu4Il688JoMOgUWak4zGZhsjFo5/Hq8Oval2JO5IuW8Iqs9x5o+J75nKRBZmHdgDWNfUY4Ml+XE9eySRYK+ScD+YFCt5fuFOum7hVEYDrb2gJTsrUnspqTADuV1dlx9+tn9g8qRDKFT7dSsThvUVeHI+615S5pPuy2+z0DUHfnvV8DT0lQAWdhpGo+OqxgdscNCKOcrqvSBLu8LBdIgaEPaJGjuVdCRYNDL0QLClbewtpkqu0s4tCy86ua51O3iWu0nELGLB0jZFCwtnxhott3/l8gsIyjF9MAqEPUknKGCeav6e4T1vKafyTPC+bF2q1//bdKRrLDq6dEBAjvlYv7KhLTbqjJ/b/aebu68ckqAV6nKe/GZFf1AI31Gk5hYcIblOgdddetY0qIxl/hj4JbqHeIzLm3b6hPGPV8XxAUSG9LFZ8A4FuQbiw2ygQdXC5uTotzFpqA2ZKdYEcWTHPuMMym1Jzgx86TIEyA2d6Frp2d8tGDptCSyQTyMOezcmaSEkBrWkE9VV05RH3Ch43cO5y2D6CtJYzRZ+U4ju6C14++F8PTP2pgw3/3w0byLiAn04vgJHNxSF9zDeTSUaFfN5NX+WjbaWMh+3ZdDVdS2dRsqy7hWp9hQ6KaI6VcL7ba9hOjJA67DOxtpqPYWg/Vv4VXuHagBF63XZHINER+zzO3BFTyNJiQH1B5lveg8WEdXlh+I1skKJ0hLivcOhT2YBejSdz4T7XMqD7F7sAAAAAA==",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "633544dacd62df4837b6e43e24979a2fa5393f325ed1d6b3ac6443b66a4a7f3a"
+          ],
+          "sha256": "56089d5deee5675f6ffba9fd3736092abc919bff30ca5589e70b28aed19b5a4f"
+        },
+        "920907762": {
+          "package": "com.pocketllm.api",
+          "versionCode": "12",
+          "versionName": "2.5.1",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/pocketllm/api/shizuku/ShizukuTurboManager;->bindServiceAndWait",
+            "Lcom/pocketllm/api/shizuku/ShizukuTurboManager;->requestPermission"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "com.pocketllm.api.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 36,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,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",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "3e138190a093f7b847b07f4949285688d1cb609af2949e11b7dc467fab84ec4c"
+          ],
+          "sha256": "cf42ebb50cee9edfeb0c227cc5a4b9842447f7b637c7b4a4ade13a80696d1912"
+        }
+      },
+      "workMarker": [
+        [
+          492608443,
+          "v2.5.1",
+          920907752,
+          "sha256:56089d5deee5675f6ffba9fd3736092abc919bff30ca5589e70b28aed19b5a4f",
+          "2026-12-22T10:12:55Z",
+          25847986,
+          "PhoneLLMAPI-v2.5.1-arm64-release.apk"
+        ],
+        [
+          492608443,
+          "v2.5.1",
+          920907762,
+          "sha256:cf42ebb50cee9edfeb0c227cc5a4b9842447f7b637c7b4a4ade13a80696d1912",
+          "2026-12-22T10:12:56Z",
+          25843890,
+          "PhoneLLMAPI-v2.5.1-arm64-legacy-upgrade.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v2.5.1",
+      "sourcePushed": "2026-12-27T15:49:04Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "com.pocketllm.api"
+            ],
+            "code": [
+              "app/src/main/kotlin/com/pocketllm/api/AppContainer.kt",
+              "app/src/main/kotlin/com/pocketllm/api/MainActivity.kt",
+              "app/src/main/kotlin/com/pocketllm/api/PocketLlmApplication.kt",
+              "app/src/main/kotlin/com/pocketllm/api/data/ModelCatalog.kt"
+            ],
+            "manifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "calls": [
+              "app/src/main/kotlin/com/pocketllm/api/shizuku/ShizukuTurboManager.kt"
+            ],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [
+              ":core-protocol",
+              ":core-engine",
+              ":core-server"
+            ],
+            "android": true
+          },
+          ".": {
+            "ids": [],
+            "code": [],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          },
+          "core-engine": {
+            "ids": [],
+            "code": [
+              "core-engine/src/main/kotlin/com/pocketllm/api/engine/DiagnosticLocalEngine.kt",
+              "core-engine/src/main/kotlin/com/pocketllm/api/engine/EngineExceptions.kt",
+              "core-engine/src/main/kotlin/com/pocketllm/api/engine/EngineModels.kt",
+              "core-engine/src/main/kotlin/com/pocketllm/api/engine/InferenceEngine.kt"
+            ],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [
+              ":core-protocol"
+            ]
+          },
+          "core-protocol": {
+            "ids": [],
+            "code": [
+              "core-protocol/src/main/kotlin/com/pocketllm/api/protocol/ProtocolJson.kt",
+              "core-protocol/src/main/kotlin/com/pocketllm/api/protocol/ThinkingControl.kt",
+              "core-protocol/src/main/kotlin/com/pocketllm/api/protocol/ollama/OllamaDtos.kt",
+              "core-protocol/src/main/kotlin/com/pocketllm/api/protocol/openai/OpenAiDtos.kt"
+            ],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          },
+          "core-server": {
+            "ids": [],
+            "code": [
+              "core-server/src/main/kotlin/com/pocketllm/api/server/DecisionModelGuard.kt",
+              "core-server/src/main/kotlin/com/pocketllm/api/server/DeviceGuardProvider.kt",
+              "core-server/src/main/kotlin/com/pocketllm/api/server/LlmApiServer.kt",
+              "core-server/src/main/kotlin/com/pocketllm/api/server/ModelCatalogBridge.kt"
+            ],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [
+              ":core-protocol",
+              ":core-engine"
+            ]
+          }
+        },
+        "metadata_paths": [],
+        "icon_paths": [],
+        "fastlane_text": {}
+      },
+      "sourceSha": "3a8a55a73a65f64e4460abc6b121b1e7172f3e7a",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          492608443,
+          "v2.5.1",
+          920907752,
+          "sha256:56089d5deee5675f6ffba9fd3736092abc919bff30ca5589e70b28aed19b5a4f",
+          "2026-12-22T10:12:55Z",
+          25847986,
+          "PhoneLLMAPI-v2.5.1-arm64-release.apk"
+        ],
+        [
+          492608443,
+          "v2.5.1",
+          920907762,
+          "sha256:cf42ebb50cee9edfeb0c227cc5a4b9842447f7b637c7b4a4ade13a80696d1912",
+          "2026-12-22T10:12:56Z",
+          25843890,
+          "PhoneLLMAPI-v2.5.1-arm64-legacy-upgrade.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-27T15:49:04Z",
+        "Apache-2.0",
+        null
+      ],
+      "etag": "\"e4e43d56d1393466e2755d453e928698b71381bce4c4006316ebc5ad34515525\"",
+      "apps": [
+        {
+          "name": "PhoneLLMAPI",
+          "shortDescription": "Native `llama.cpp` · Ollama-first REST API · OpenAI-compatible `/v1` · System One decisions · Vulkan GPU · Material 3 Expressive",
+          "longDescription": "Native `llama.cpp` · Ollama-first REST API · OpenAI-compatible `/v1` · System One decisions · Vulkan GPU · Material 3 Expressive\n\nNo cloud. No GPU server. No PC required — just a phone in your pocket.\n\nLandscape dashboard mode — loaded model, live system metrics, and the HTTP request log at a glance.\n\nSystem One answers `choice`, `score`, and `noul` (calibrated yes/no probability) questions in a **single forward pass** per question — no autoregressive text generation.\n\nPer-request reasoning controls shared by both APIs and the app defaults:\n\nThe budget is enforced inside the native decode loop. With thinking disabled, the model is prefilled with an empty `​` block (including Gemma 4 `thought`) to skip reasoning. If a model does not close its thinking block within `num_predict`, raise `num_predict` or `thinking_budget`.\n\nThe app is fully functional without Shizuku; everything below activates only when Shizuku is installed, running, and you grant it. Only a fixed set of shell commands is ever executed.\n\n┌──────────────────────────── Android phone ────────────────────────────┐\n\n│  Jetpack Compose UI  ·  Material 3 Expressive  ·  6 languages         │\n\n│  Home · Models · Chat · Logs · Settings · Landscape mode              │\n\n│                                                                       │\n\n│  core-server    Ktor CIO HTTP server · Ollama, OpenAI & System One    │",
+          "changelog": "## PhoneLLMAPI v2.5.1 · ARM64\n\n### 테마 설정\n\n**설정 → 테마**에서 앱 전체와 설정 화면의 테마를 따로 고를 수 있습니다. 기본값은 **Material**입니다.\n\n- **대시보드는 Material, 설정은 Miuix**로 쓰려면 **앱 테마**를 **Material**로 두고 **설정 화면**에서 **Miuix**를 선택하세요.\n- **앱과 동일**을 선택하면 설정 화면도 앱 테마를 따릅니다. 앱 테마를 바꾸면 대시보드의 서버 제어판, 하단 탐색 메뉴와 태블릿의 왼쪽 탐색 메뉴, 모델과 로그 필터가 함께 바뀝니다.\n- 테마 변경은 즉시 적용되고 앱을 다시 열어도 유지됩니다. 실행 중인 API 서버에 영향을 주지 않습니다.\n- Android 12 이상에서는 두 테마 모두 배경화면의 색상을 사용할 수 있습니다.\n\n### 설치 파일\n\n| 현재 설치 상태 | 받을 파일 |\n| --- | --- |\n| 처음 설치하거나 기존 정식 서명 앱 사용 중 | `PhoneLLMAPI-v2.5.1-arm64-release.apk` |\n| v1.1.1 이하 또는 이전 `legacy-upgrade` 사용 중 | `PhoneLLMAPI-v2.5.1-arm64-legacy-upgrade.apk` |\n\n기존 앱과 같은 서명의 파일로 업데이트하면 설정과 다운로드한 모델을 유지할 수 있습니다. 앱을 삭제하면 해당 데이터도 지워집니다.\n\n**PhoneLLMAPI Preview**는 별도 앱입니다. 미리보기에서 선택한 테마와 저장한 모델은 정식 앱에 자동으로 이전되지 않습니다.\n\n### 빌드 및 검증\n\n- `versionName 2.5.1` · `versionCode 12` · `arm64-v8a` · R8 최적화\n- 앱, 프로토콜, 엔진, 서버 테스트 94개 통과\n- 두 APK 모두 v1.2.5의 해당 서명 인증서와 일치하며 APK 서명과 16KB 정렬 검사를 통과했습니다.\n\n[v1.2.5에서 변경된 코드 보기](https://github.com/zmxnpquryet-gif/PhoneLLMAPI/compare/v1.2.5...v2.5.1)\n\n<details>\n<summary>SHA-256</summary>\n\n```text\n56089d5deee5675f6ffba9fd3736092abc919bff30ca5589e70b28aed19b5a4f  PhoneLLMAPI-v2.5.1-arm64-release.apk\ncf42ebb50cee9edfeb0c227cc5a4b9842447f7b637c7b4a4ade13a80696d1912  PhoneLLMAPI-v2.5.1-arm64-legacy-upgrade.apk\n```\n\n</details>",
+          "icon": null,
+          "banner": null,
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "name": "README",
+            "shortDescription": "README",
+            "longDescription": "README",
+            "changelog": "GitHub Release"
+          },
+          "package": "com.pocketllm.api",
+          "repository": "zmxnpquryet-gif/PhoneLLMAPI",
+          "sourceType": "open_source",
+          "license": "Apache-2.0",
+          "shizukuRole": "mandatory",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/main/kotlin/com/pocketllm/api/shizuku/ShizukuTurboManager.kt"
+            ],
+            "sourceManifest": [
+              "Shizuku legacy permission",
+              "ShizukuProvider"
+            ],
+            "apkManifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/pocketllm/api/shizuku/ShizukuTurboManager;->bindServiceAndWait",
+              "Lcom/pocketllm/api/shizuku/ShizukuTurboManager;->requestPermission"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
+          },
+          "embeddedIcon": "data:image/webp;base64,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",
+          "releaseTag": "v2.5.1",
+          "version": "2.5.1",
+          "versionName": "2.5.1",
+          "versionCode": "12",
+          "releaseUrl": "https://github.com/zmxnpquryet-gif/PhoneLLMAPI/releases/tag/v2.5.1",
+          "publishedAt": "2026-12-22T10:12:57Z",
+          "apk": {
+            "name": "PhoneLLMAPI-v2.5.1-arm64-release.apk",
+            "id": 920907752,
+            "download": "https://github.com/zmxnpquryet-gif/PhoneLLMAPI/releases/download/v2.5.1/PhoneLLMAPI-v2.5.1-arm64-release.apk",
+            "size": 25847986,
+            "sha256": "56089d5deee5675f6ffba9fd3736092abc919bff30ca5589e70b28aed19b5a4f",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "633544dacd62df4837b6e43e24979a2fa5393f325ed1d6b3ac6443b66a4a7f3a"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "com.pocketllm.api.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 26,
+            "targetSdkVersion": 36,
+            "downloadCount": 15
+          },
+          "variants": [
+            {
+              "name": "PhoneLLMAPI-v2.5.1-arm64-legacy-upgrade.apk",
+              "id": 920907762,
+              "download": "https://github.com/zmxnpquryet-gif/PhoneLLMAPI/releases/download/v2.5.1/PhoneLLMAPI-v2.5.1-arm64-legacy-upgrade.apk",
+              "size": 25843890,
+              "sha256": "cf42ebb50cee9edfeb0c227cc5a4b9842447f7b637c7b4a4ade13a80696d1912",
+              "versionCode": "12",
+              "versionName": "2.5.1",
+              "signatureStatus": "verified",
+              "signerSha256Set": [
+                "3e138190a093f7b847b07f4949285688d1cb609af2949e11b7dc467fab84ec4c"
+              ],
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.ACCESS_WIFI_STATE"
+                },
+                {
+                  "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+                },
+                {
+                  "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+                },
+                {
+                  "name": "android.permission.WAKE_LOCK"
+                },
+                {
+                  "name": "com.pocketllm.api.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 26,
+              "targetSdkVersion": 36,
+              "downloadCount": 12
+            }
+          ]
+        }
+      ],
+      "reviews": [],
+      "state": "indexed",
+      "retry": false
+    },
+    "1399380424": {
+      "last": 1798394473,
+      "repo": {
+        "name": "ArddMobX/Runner",
+        "description": "Автономный Android ИИ-агент с tool calling, Live-управлением экраном, UI-макросами, автоматизациями и MCP (Jetpack Compose, Kotlin)",
+        "branch": "main",
+        "license": "MIT",
+        "pushed": "2026-12-27T15:30:36Z",
+        "created": "2026-10-01T07:11:31Z",
+        "githubStars": 3,
+        "topics": [
+          "shizuku"
+        ],
+        "allTopics": [
+          "accessibility",
+          "ai-agent",
+          "android",
+          "automation",
+          "gemini",
+          "jetpack-compose",
+          "kotlin",
+          "llm",
+          "material-you",
+          "mcp",
+          "openai",
+          "shizuku"
+        ]
+      },
+      "assetDownloads": {
+        "v1.0.141/Runner-1.0.141-release.apk": 4,
+        "v1.0.141/Runner-1.0.141-release.apk.sha256": 1,
+        "v1.0.144/Runner-1.0.144-release.apk": 2,
+        "v1.0.144/Runner-1.0.144-release.apk.sha256": 1,
+        "v1.0.146/Runner-1.0.146-release.apk": 14,
+        "v1.0.146/Runner-1.0.146-release.apk.sha256": 1,
+        "v1.0.147/Runner-1.0.147-release.apk": 4,
+        "v1.0.147/Runner-1.0.147-release.apk.sha256": 1,
+        "v1.0.148/Runner-1.0.148-release.apk": 2,
+        "v1.0.148/Runner-1.0.148-release.apk.sha256": 1,
+        "v1.0.149/Runner-1.0.149-release.apk": 2,
+        "v1.0.149/Runner-1.0.149-release.apk.sha256": 1,
+        "v1.0.150/Runner-1.0.150-release.apk": 4,
+        "v1.0.150/Runner-1.0.150-release.apk.sha256": 1,
+        "v1.0.151/Runner-1.0.151-release.apk": 2,
+        "v1.0.151/Runner-1.0.151-release.apk.sha256": 1,
+        "v1.0.152/Runner-1.0.152-release.apk": 2,
+        "v1.0.152/Runner-1.0.152-release.apk.sha256": 1,
+        "v1.0.153/Runner-1.0.153-release.apk": 2,
+        "v1.0.153/Runner-1.0.153-release.apk.sha256": 1,
+        "v1.0.154/Runner-1.0.154-release.apk": 1,
+        "v1.0.154/Runner-1.0.154-release.apk.sha256": 1,
+        "v1.0.156/Runner-1.0.156-release.apk": 1,
+        "v1.0.156/Runner-1.0.156-release.apk.sha256": 1,
+        "v1.0.160/Runner-1.0.160-release.apk": 2,
+        "v1.0.160/Runner-1.0.160-release.apk.sha256": 1,
+        "v1.0.164/Runner-1.0.164-release.apk": 2,
+        "v1.0.164/Runner-1.0.164-release.apk.sha256": 1,
+        "v1.0.168/Runner-1.0.168-release.apk": 2,
+        "v1.0.168/Runner-1.0.168-release.apk.sha256": 1,
+        "v1.0.176/Runner-1.0.176-release.apk": 1,
+        "v1.0.176/Runner-1.0.176-release.apk.sha256": 1,
+        "v1.0.177/Runner-1.0.177-release.apk": 1,
+        "v1.0.177/Runner-1.0.177-release.apk.sha256": 1,
+        "v1.0.181/Runner-1.0.181-release.apk": 3,
+        "v1.0.181/Runner-1.0.181-release.apk.sha256": 1,
+        "v1.0.189/Runner-1.0.189-release.apk": 1,
+        "v1.0.189/Runner-1.0.189-release.apk.sha256": 1,
+        "v1.0.190/Runner-1.0.190-release.apk": 5,
+        "v1.0.190/Runner-1.0.190-release.apk.sha256": 1
+      },
+      "binaryCache": {
+        "947561024": {
+          "package": "com.runner.app",
+          "versionCode": "190",
+          "versionName": "1.0.190",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/runner/app/tools/ShizukuBridge;->getOrBindService",
+            "Lcom/runner/app/tools/ShizukuBridge;->requestPermission"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_NOTIFICATION_POLICY"
+            },
+            {
+              "name": "android.permission.BLUETOOTH",
+              "maxSdk": 30
+            },
+            {
+              "name": "android.permission.BLUETOOTH_CONNECT"
+            },
+            {
+              "name": "android.permission.CALL_PHONE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_CALENDAR"
+            },
+            {
+              "name": "android.permission.READ_CONTACTS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 32
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECORD_AUDIO"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "android.permission.VIBRATE"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_CALENDAR"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "android.permission.WRITE_SETTINGS"
+            },
+            {
+              "name": "com.android.alarm.permission.SET_ALARM"
+            },
+            {
+              "name": "com.runner.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "com.termux.permission.RUN_COMMAND"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 35,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,UklGRoYFAABXRUJQVlA4IHoFAAAwHgCdASqwALAAPj0ejkSiIaGRudzkIAPEs7dwt5Avlse4TYm+uz/0XsM7Edqz/Eb0VdLxkaYaY//2/7p6APp3/w+4N+rf/N6+n7OeyWO4PKrpx8C4WH8Ow72VBHyhQWNxQnZg3rvuxUfZHSzK0H03B5RYmSv5U+rtYyh5QgvHRqk3s5vNhg8XRQ5mBi8g7nCIseB7YcAN2x/oLbChg8VaYzWHjgQU/17V0TDwCky8qVvwzkp1atXTmu16j5tdi54EiLPCe6GzeXXYWwjhdHMrTdLvL/FuEisZoVnHJLSib36+eL40UMyaR7aKDIItRZUEfAuE4ph8p+gAAP7+foFTetIgq0hV0c0A1qXzXiNyVjp7vZaPlw/G/Ofl6eN0IiScj6Q6mfuq0mUteXan5YMAdBC41LroIC8X8X9//t/+NPFt+lin+P0XKaxtCkk21feS+on2InsEQQg4B/s3QmqdP3pj96URfiQhFggQzsx9E0XxfVA9l7WibIcoUMu2TdZjOP5F5/HApor1iC6r4VkMaCzj7c9RiqgNoK4TV6Q/70t1tyXZ/2OQF4K75ZeMGCXCKDhNkk5WsgnEtbLX2aH//QlSaMHWKo+7ryQgQhiZ0QxHu02Nn5je+xyeIH0aRI/klbS3d1AR6EWOv/1cnCOcP3GQ7yxeWPjbNzr/2nqpWOPJW39xR3ma/cDcc66Q0tumg0ioPATwjN2V0D/elyi2tkDkme6mm6Z3/kV2/TxwupM//wBP23mnn171rWOyes3+/roql1gQNDcWZw36etGseSGVL64JSkp/vabQZEDO/8hdESAyJZHIibMe6TrgRaAnNwZuNlOgNiclsVsBqN/b5arXaEyWSphIUR4f71BP2YjImcwmYUyajcWKgMDuehwRp6sIke3Aca8r9VmzQaMMqlG1WpL4YXquZ5I7OSlISjSI7O+zP22pNBsZ2kXLtNihOWm0CYr8t1Hx1nxS8grSKFg3OrUe9PCAGLZiPPeS1bSvH8zQ5ZySlmW9cElfm4Cfdp+/uYuRDmOMQiLtlHShvHL0N4ULllrU9KMvmLmhWt2qHIFk0sOhDy7F0IGfD4Dmh+oI0vbL4rg5Lt/fSr+EcUcDIm/oJkK+UeMwJLz/N/OPcEsmuto5fkcM06a7Sv2fdDtRn44M1/wgkPKtfh6PfovnNNFBJuugpEQU9J5Fdi9mQpszizpoO5guNnoPQdynGCT5mqHnQrJveLiDecrJIPRziANWfSehVN59cwksRlfjAiZrnw3DNsp7KAv+ftxxtA47iBux3QAbXShRnTJ8AnHpxSvApBcHGOT6wSnl7LoQG/31/a3bYDt6EMBZx6ioU2Zu1kZv8p/2zyZbL5/ihydqaD2AnSG3bTnEqCmxnEYaKTp0B7jO9besCkeVNSO1SZS+3O0wuVf15sNc+WJ1OkW7Wn2+cQs9XioEOXIrsDIHx1yD/iEcQEI1eyFglJpCl9jh/1xcSuj5v/P+6xYpFe3NC09eKz2M5s98hxh2jXf3IsIYTMVUz682YsPQtzoOF2wVvp+kf0047sujL8UP77Ar5u98PAYZefdGuEunT52/tH04YIpylFkfRik2DGK5KISksudiG02S4Ed8l6P/fZfXV8yIflxoGJscJCNA6Ax8LJ9QwCO58pAw930O8za0pXC/pZ8dibYyYec4nGzaaVuXqSNGd5lF3c4WiscQ2Nsert070F9AziwVqrV5TsxWe9ThoR9Y5muntNCMTEOKdor9VNlzQrU1EcmmIaF13X3c0NvlmzlbBQBFbov/JvsINGrDZ3eRGQAGUgfUBzABuaA8Jl0lMTVBQdvHEgAd89hbCdpIRl36EOZ0n4hC9PJBmEYzZp/X+AAA",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "4f0a30fe01d8358af51e221cc4f0243c528f67abc99ba66d23d8a81ac1aa9672"
+          ],
+          "sha256": "7ca93cec821b32dd945d795b03eee370c8ce06d2be3756aab8c0c213b15bb6c3"
+        }
+      },
+      "workMarker": [
+        [
+          498644137,
+          "v1.0.190",
+          947561024,
+          "sha256:7ca93cec821b32dd945d795b03eee370c8ce06d2be3756aab8c0c213b15bb6c3",
+          "2026-12-26T16:57:18Z",
+          20354536,
+          "Runner-1.0.190-release.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v1.0.190",
+      "sourcePushed": "2026-12-27T15:30:36Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "com.runner.app"
+            ],
+            "code": [
+              "app/src/main/java/com/runner/app/MainActivity.kt",
+              "app/src/main/java/com/runner/app/RunnerApp.kt",
+              "app/src/main/java/com/runner/app/data/ApiKeyPoolPolicy.kt",
+              "app/src/main/java/com/runner/app/data/AppSettings.kt"
+            ],
+            "manifest": [
+              "ShizukuProvider"
+            ],
+            "calls": [
+              "app/src/main/java/com/runner/app/tools/ShizukuBridge.kt"
+            ],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [],
+            "android": true
+          },
+          ".": {
+            "ids": [],
+            "code": [],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          }
+        },
+        "metadata_paths": [],
+        "icon_paths": [
+          "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+          "app/src/main/res/mipmap-hdpi/ic_launcher_monochrome.png",
+          "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+          "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+          "app/src/main/res/mipmap-mdpi/ic_launcher_monochrome.png",
+          "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+          "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+          "app/src/main/res/mipmap-xhdpi/ic_launcher_monochrome.png",
+          "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+          "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+          "app/src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.png",
+          "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+          "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+          "app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png",
+          "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png"
+        ],
+        "fastlane_text": {}
+      },
+      "sourceSha": "d4b0ec19f67eea7298bb9fd6b3554a32aa8c94a9",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          498644137,
+          "v1.0.190",
+          947561024,
+          "sha256:7ca93cec821b32dd945d795b03eee370c8ce06d2be3756aab8c0c213b15bb6c3",
+          "2026-12-26T16:57:18Z",
+          20354536,
+          "Runner-1.0.190-release.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-27T15:30:36Z",
+        "MIT",
+        null
+      ],
+      "etag": "\"0cf09f75fc6b427f7e2a2ef509725c508c67663d2b67e7dacd1618614b8380f9\"",
+      "apps": [
+        {
+          "name": "Runner",
+          "shortDescription": "Автономный Android-агент с tool calling. Работает без бэкенда: приложение обращается к любому OpenAI-совместимому провайдеру напрямую.",
+          "longDescription": "Автономный Android-агент с tool calling. Работает без бэкенда: приложение обращается к любому OpenAI-совместимому провайдеру напрямую.\n\n`delete_file` не удаляет, а переносит в корзину. `move_file` не перезаписывает существующую цель. `run_shell_command` использует Toybox: короткие флаги, без GNU-опций вроде `--max-depth`.\n\nНастройки -> Провайдеры. Для каждого провайдера нужны Base URL, ключ и модель.\n\nНастоящий список моделей приходит из `GET {base}/models`. Стартовые ID в коде — только подсказка; они устаревают, поэтому проверяйте список у провайдера. Если модель отвечает 404, скорее всего изменился её ID, а не Base URL.\n\nДля агента модель должна поддерживать tool calling. Бесплатные модели OpenRouter могут использовать запросы для обучения, а агент читает файлы и буфер обмена.\n\n2. Настройки -> Провайдеры: выбрать провайдера, вставить ключ, обновить список моделей.\n\n3. Настройки -> Доступы: выдать «Доступ ко всем файлам» на системном экране.\n\n4. Вернуться в чат, выбрать модель и дать задачу.\n\nДолгую задачу можно остановить кнопкой «Стоп»: уже сгенерированная часть ответа сохранится.",
+          "changelog": "Автоматическая сборка APK автономного ИИ-агента Runner для Android.\n\nAPK подписан ключом проекта и устанавливается поверх предыдущих версий.\nРядом лежит `.sha256` — сверьте его после скачивания.",
+          "icon": "https://raw.githubusercontent.com/ArddMobX/Runner/d4b0ec19f67eea7298bb9fd6b3554a32aa8c94a9/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "banner": null,
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "name": "README",
+            "shortDescription": "README",
+            "longDescription": "README",
+            "icon": "repository asset",
+            "changelog": "GitHub Release"
+          },
+          "package": "com.runner.app",
+          "repository": "ArddMobX/Runner",
+          "sourceType": "open_source",
+          "license": "MIT",
+          "shizukuRole": "mandatory",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/main/java/com/runner/app/tools/ShizukuBridge.kt"
+            ],
+            "sourceManifest": [
+              "ShizukuProvider"
+            ],
+            "apkManifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/runner/app/tools/ShizukuBridge;->getOrBindService",
+              "Lcom/runner/app/tools/ShizukuBridge;->requestPermission"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
+          },
+          "embeddedIcon": "data:image/webp;base64,UklGRoYFAABXRUJQVlA4IHoFAAAwHgCdASqwALAAPj0ejkSiIaGRudzkIAPEs7dwt5Avlse4TYm+uz/0XsM7Edqz/Eb0VdLxkaYaY//2/7p6APp3/w+4N+rf/N6+n7OeyWO4PKrpx8C4WH8Ow72VBHyhQWNxQnZg3rvuxUfZHSzK0H03B5RYmSv5U+rtYyh5QgvHRqk3s5vNhg8XRQ5mBi8g7nCIseB7YcAN2x/oLbChg8VaYzWHjgQU/17V0TDwCky8qVvwzkp1atXTmu16j5tdi54EiLPCe6GzeXXYWwjhdHMrTdLvL/FuEisZoVnHJLSib36+eL40UMyaR7aKDIItRZUEfAuE4ph8p+gAAP7+foFTetIgq0hV0c0A1qXzXiNyVjp7vZaPlw/G/Ofl6eN0IiScj6Q6mfuq0mUteXan5YMAdBC41LroIC8X8X9//t/+NPFt+lin+P0XKaxtCkk21feS+on2InsEQQg4B/s3QmqdP3pj96URfiQhFggQzsx9E0XxfVA9l7WibIcoUMu2TdZjOP5F5/HApor1iC6r4VkMaCzj7c9RiqgNoK4TV6Q/70t1tyXZ/2OQF4K75ZeMGCXCKDhNkk5WsgnEtbLX2aH//QlSaMHWKo+7ryQgQhiZ0QxHu02Nn5je+xyeIH0aRI/klbS3d1AR6EWOv/1cnCOcP3GQ7yxeWPjbNzr/2nqpWOPJW39xR3ma/cDcc66Q0tumg0ioPATwjN2V0D/elyi2tkDkme6mm6Z3/kV2/TxwupM//wBP23mnn171rWOyes3+/roql1gQNDcWZw36etGseSGVL64JSkp/vabQZEDO/8hdESAyJZHIibMe6TrgRaAnNwZuNlOgNiclsVsBqN/b5arXaEyWSphIUR4f71BP2YjImcwmYUyajcWKgMDuehwRp6sIke3Aca8r9VmzQaMMqlG1WpL4YXquZ5I7OSlISjSI7O+zP22pNBsZ2kXLtNihOWm0CYr8t1Hx1nxS8grSKFg3OrUe9PCAGLZiPPeS1bSvH8zQ5ZySlmW9cElfm4Cfdp+/uYuRDmOMQiLtlHShvHL0N4ULllrU9KMvmLmhWt2qHIFk0sOhDy7F0IGfD4Dmh+oI0vbL4rg5Lt/fSr+EcUcDIm/oJkK+UeMwJLz/N/OPcEsmuto5fkcM06a7Sv2fdDtRn44M1/wgkPKtfh6PfovnNNFBJuugpEQU9J5Fdi9mQpszizpoO5guNnoPQdynGCT5mqHnQrJveLiDecrJIPRziANWfSehVN59cwksRlfjAiZrnw3DNsp7KAv+ftxxtA47iBux3QAbXShRnTJ8AnHpxSvApBcHGOT6wSnl7LoQG/31/a3bYDt6EMBZx6ioU2Zu1kZv8p/2zyZbL5/ihydqaD2AnSG3bTnEqCmxnEYaKTp0B7jO9besCkeVNSO1SZS+3O0wuVf15sNc+WJ1OkW7Wn2+cQs9XioEOXIrsDIHx1yD/iEcQEI1eyFglJpCl9jh/1xcSuj5v/P+6xYpFe3NC09eKz2M5s98hxh2jXf3IsIYTMVUz682YsPQtzoOF2wVvp+kf0047sujL8UP77Ar5u98PAYZefdGuEunT52/tH04YIpylFkfRik2DGK5KISksudiG02S4Ed8l6P/fZfXV8yIflxoGJscJCNA6Ax8LJ9QwCO58pAw930O8za0pXC/pZ8dibYyYec4nGzaaVuXqSNGd5lF3c4WiscQ2Nsert070F9AziwVqrV5TsxWe9ThoR9Y5muntNCMTEOKdor9VNlzQrU1EcmmIaF13X3c0NvlmzlbBQBFbov/JvsINGrDZ3eRGQAGUgfUBzABuaA8Jl0lMTVBQdvHEgAd89hbCdpIRl36EOZ0n4hC9PJBmEYzZp/X+AAA",
+          "releaseTag": "v1.0.190",
+          "version": "1.0.190",
+          "versionName": "1.0.190",
+          "versionCode": "190",
+          "releaseUrl": "https://github.com/ArddMobX/Runner/releases/tag/v1.0.190",
+          "publishedAt": "2026-12-26T16:57:19Z",
+          "apk": {
+            "name": "Runner-1.0.190-release.apk",
+            "id": 947561024,
+            "download": "https://github.com/ArddMobX/Runner/releases/download/v1.0.190/Runner-1.0.190-release.apk",
+            "size": 20354536,
+            "sha256": "7ca93cec821b32dd945d795b03eee370c8ce06d2be3756aab8c0c213b15bb6c3",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "4f0a30fe01d8358af51e221cc4f0243c528f67abc99ba66d23d8a81ac1aa9672"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_NOTIFICATION_POLICY"
+              },
+              {
+                "name": "android.permission.BLUETOOTH",
+                "maxSdk": 30
+              },
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.READ_CALENDAR"
+              },
+              {
+                "name": "android.permission.READ_CONTACTS"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdk": 32
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.WRITE_CALENDAR"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdk": 29
+              },
+              {
+                "name": "android.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "com.android.alarm.permission.SET_ALARM"
+              },
+              {
+                "name": "com.runner.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "com.termux.permission.RUN_COMMAND"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 26,
+            "targetSdkVersion": 35,
+            "downloadCount": 5
+          },
+          "variants": []
+        }
+      ],
+      "reviews": [],
+      "state": "indexed",
+      "retry": false
     }
   },
   "discovery": [],
@@ -630526,6 +632139,97 @@
       "publisherClassified": 1,
       "reviewEntries": 563,
       "verifiedGitHubAPKs": 694,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-27T18:01:13.282347+00:00",
+      "checked": 12,
+      "apiRequests": 31,
+      "newRepositories": 5,
+      "newApps": 5,
+      "results": {
+        "no_release_apk": 5,
+        "accepted": 5,
+        "no_signal": 1,
+        "review": 1
+      },
+      "status": "Targeted discovery verified",
+      "mode": "discovery_batch",
+      "knownRepositories": 2577,
+      "totalApps": 926,
+      "sourceTypes": {
+        "open_source": 356,
+        "source_available": 524,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 751,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 884,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 699,
       "pendingVerifiedDownloads": 211,
       "betaVerifiedBuilds": 125,
       "separateSignedSources": 0,
