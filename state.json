@@ -171632,7 +171632,7 @@
           "name": "MicMask",
           "shortDescription": "MicMask 在手机本地把你的声音实时转换成另一个音色，并直接送进 QQ、微信、游戏等应用的麦克风。对方听到的，就是变声后的声音。",
           "longDescription": "MicMask 在手机本地把你的声音实时转换成另一个音色，并直接送进 QQ、微信、游戏等应用的麦克风。对方听到的，就是变声后的声音。\n\n宣传图由 [NimoteShot](https://github.com/mobiledevloperlab/nimoteshot) 基于实机截图（`docs/screenshots/01–06.png`）生成。\n\n前往 [GitHub Releases](https://github.com/Taocrypt/MicMask/releases/latest) 下载 `MicMask--android-arm64-v8a.apk`。已安装的用户可以在 App 内「设置 → 其他 → 关于 MicMask → 检查更新」直接升级。\n\n1. **安装 MicMask**，首次打开阅读并同意使用说明，允许麦克风权限。\n\n2. **安装并启动 Shizuku**（Android 11+ 可用无线调试启动，无需电脑和 Root），在 MicMask「设置 → 运行模式」选择「Shizuku 模式」并授权。\n\n3. **获取音色**：在「设置 → 模型仓库」添加你信任的仓库后下载音色，或在「变声 → AI 变声」点「导入模型」导入 `.pth` + `.index`。\n\n4. **开始变声**：选中音色，调整音高偏移（男声→女声 +12），点「开始」。\n\n5. **打开 QQ / 微信 / 游戏** 正常语音即可。戴耳机并打开「实时耳返」可以听到自己的变声效果。\n\n详细步骤、参数说明和排错见 **[使用手册](docs/manual.md)**。\n\n更多问题见手册的 [常见问题与排查](docs/manual.md#常见问题与排查)。\n\nMicMask **不附带任何音色模型**。在「设置 → 模型仓库」填写仓库地址（models.json 链接、GitHub 或 CNB 仓库），或在 AI 变声页导入本地模型。请只使用你本人的声音或已获得授权的模型。\n\n2.1 测试版起，AI 实时变声可以把部分推理交给骁龙 NPU（QNN HTP）；2.1.4-alpha.7 起天玑也可以用 NPU（见本节末）：",
-          "changelog": "MicMask 3.0 重磅升级：虚拟声卡模式。把 kX 机架、调音台、伴奏、音效包整套声卡装进安卓手机，唱歌、喊麦、娱乐直接送进 QQ、微信、游戏等 App 的麦克风。\n\n**虚拟声卡**\n\n- kX 机架：导入 kX 设置（.kx），在手机上实时运行 kX 插件链；插件页细滑块与数字输入、恢复导入值 / 插件默认值；kX 机架悬浮窗随时调参，支持皮肤（.mkxs，可用图片、GIF、动画 WebP / APNG、MP4 做背景）\n- 调音台：人声 / 音效 / 伴奏三路，发送（对方听到）与耳返（本机）两条总线；快捷开关（虚拟声卡、耳返、降噪、闪避）与模式、链路延迟、伴奏延后信息；调音台悬浮窗有主控 / 伴奏 / 音效三页，可锁定位置；调音台皮肤（.mmcs），内置多套并可新建\n- 伴奏：本地导入或抓取其他 App 正在播放的伴奏，自动对齐与手动微调；「防止伴奏被打断」可在录音 App 抢占时保持并自动续播；抓取前有说明与确认\n- 说话闪避：说话时自动压低伴奏（只压发送与耳返）\n- 回荡：独立回声单元，程度与位置可调，关闭时保留尾音；悬浮窗长按回荡 / 闪避弹出详细设置\n- 音效包：调音台悬浮窗「音效」页，卡片 / 列表两种显示，可本机监听\n\n**其他**\n\n- 「炸房」预设改名「炸麦」（旧选择自动迁移）\n- 高级里所有「从文件导入」取消选择时统一提示；高级三组拖动条改小号\n- 系统预处理诊断，可试验关闭对方录音会话的回声消除 / 降噪\n- 修复 kX 机架皮肤列表置顶后缩略图不刷新；修复重启 App 后 kX 机架悬浮窗不出现\n- 调音台卡打开开关后自动展开，与其他模块一致",
+          "changelog": "3.0.0 之后的正式版，包含 3.0.1-alpha.1 到 alpha.4 的全部改动（逐条说明见下方测试版小节）及以下新增。\n\n### 文件变声重构\n\n文件变声（AI 变声页「更多 → 文件变声」）整体重做。3.0.0 里它只能用一个固定的亚托莉句级模型，不管选了哪个音色都一样；现在可以用自己的 RVC 音色、声纹音色和 so-vits-svc 模型把整段音频离线转换，还能翻唱带伴奏的歌，长音频更省内存，支持的手机可以用 NPU 加速。\n\n#### 三种变声引擎\n\n- 页面顶部「RVC 音色」「声纹音色」「SVC 模型」三个按钮排成一行，下面一段介绍写明各自的特点和大致速度（真机参考：声纹音色约为音频时长的 0.2 倍，RVC 音色 int8 约 0.4 倍、fp32 约 0.9 倍，SVC 模型约 1 倍；打开 NPU 加速后更快）。字体调大时整排可以左右滑动，不换行、不截断。\n- **RVC 音色**：默认跟随变声页当前选中的音色，也可以在「RVC 音色」下拉框里单独选一个已导入的音色，只用于文件变声、不改实时音色；单独选的音色被删后自动回到跟随当前音色。用这个音色自己的合成器整段算 HuBERT、检索和音高，输出 48 kHz。\n  - 「文件模式 fp32」（默认开）：用 fp32 合成器，音质更好；低端机可关掉改用 int8。可用内存不够或转换中内存不足时自动改用 int8 重做并提示。\n  - 手机导入 .pth 音色时顺带生成一份 fp32 文件模式模型（每个音色多占约 110 MB，导入多用不到 1 秒）；之前导入的音色第一次文件变声时自动补生成。\n- **声纹音色**：用「提取音色」提取的 MeanVC2 声纹音色整段转换，可单独选，默认当前声纹音色。长音频分成几段同时算，比实时快得多、占内存少；高频补全跟随 AI 变声页的设置（开着输出 48 kHz 全频带，关着 16 kHz）；「变调」对它是整体移调。需要 MeanVC2 实时套装（在「提取音色」页下载过就有）。\n- **SVC 模型**（so-vits-svc 4.0 / 4.1，内容编码器 vec768l12 或 vec256l9）：\n  - 直接导入训练得到的 `G_xxx.pth` 加训练用 `config.json`（`compress_model.py` 压缩过的、半精度的也可以），手机上转换成可用模型；也可以导入电脑上用官方 `onnx_export.py` 导出的 `_SoVits.onnx` + json（所有配置都能用）。可多选，也可以打成 zip 一次导入好几个模型。改过结构、不在支持范围内的配置会写明原因并提示用电脑导出。\n  - 支持多说话人（「说话人」下拉框）、音量嵌入，新参数「噪声比例」（默认 0.4）。\n  - 可附加聚类模型 `kmeans_10000.pt` 或特征检索文件 `feature_and_index.pkl`（也认 `Index-<编号>.index`），减少音色泄漏：导入时一起选上自动挂上，已导入的模型点「附加文件」；参数「聚类 / 检索占比」默认 0（结果不变），两种都挂了可选用哪种。\n  - 「SVC 推理线程」可选自动 / 2 / 4 / 6。\n  - 在「AI 变声」页「导入模型」里选到 SVC 的文件时不导入，弹窗指引到文件变声页。\n- 移除「亚托莉句级」引擎：之前选它的自动改成「RVC 音色」；升级后第一次启动自动删除已下载的句级模型（atri_net_g_t1024_q8.onnx、index_mobile.bin，约 75 MB，只删一次）。\n- 当前引擎没有选到可用的音色或模型时，「开始变声」按钮变灰，点一下说明原因（「未选择音色，在上面选一个 RVC 音色 / 声纹音色」「未选择 SVC 模型」，一个都没有时提示去下载 / 提取 / 导入）；以前会悄悄用列表里第一个音色。\n\n#### 分离人声和伴奏（翻唱带伴奏的歌）\n\n- 参数卡片新增「分离人声和伴奏」（默认关）：先把歌里的人声和伴奏分开，只把人声交给所选引擎（三种都可以）变声，再按「人声音量」「伴奏音量」（0–2，默认 1.0）和原伴奏混回去。变声后的人声自动对齐到原人声的响度；合并结果用峰值限制器防削波（−1 dBFS，只压超标的峰，其它地方音量不变）。\n- 分离模型 nvs-m-v1（约 26 MB，NeriPlayer 作者发布，原作者限非商用）不随安装包分发：开关下方「下载模型」从启用的模型仓库下载（逐片下载、逐片校验，网络中断自动重试并从断点续传，一个仓库不行自动换下一个），或「导入模型文件」选 .pte / zip，都按大小和 SHA-256 校验。装好后开关才可点，不会自动打开。\n- 「另存人声和伴奏」（默认关）：除合并结果 `_mix` 外，再存变声人声 `_vocal`、伴奏 `_inst`、原人声 `_vocal_orig` 三条（后两条是分离原样，不乘音量、不限幅，方便自己混音），都是 44.1 kHz 16 位 WAV，「历史结果」里每条带类型标签，结果卡片里可分别试听、导出。\n- 同一首歌第二次转换（换音色、换参数、换了文件位置都算）直接复用上次的分离结果，不再重新分离（App 内缓存最近 2 首，也认你以 WAV 导出过的原人声和伴奏）。\n- 没有模型、可用内存不足或分离出错时，这次按原音频直接变声并提示原因。\n\n#### 输入\n\n- 「历史录音」改为「历史输入」，一直显示：除了 App 里录的音（标「录音」），还记住用「选择音频」选过的手机文件（标「外部」，只记位置、不复制、不占空间，最多 30 条）；文件被移动或删除时提示并可从列表移除。删除前确认，外部文件只移除记录，绝不删除手机里的原文件。\n- 选好的输入可以试听，带波形进度条（点一下或拖动跳转）。\n- 解码结果按文件内容缓存最近 2 个，同一个文件换了位置、改了名字再选直接复用，不用再等解码。\n- 去掉输入卡片里的「导入到历史录音」，要转换手机里的音频直接「选择音频」。\n\n#### 参数与界面\n\n- RVC 音色、声纹音色、SVC 模型、说话人改为下拉框；SVC 的「导入 SVC 模型」「附加文件」「删除」一排放在模型下拉框下面，删除前确认并写明释放多少空间。\n- 「高级参数」并入「参数」卡片底部，默认收起；所有数字滑块点数值就能直接输入（超出范围自动夹取、按步长取整）。\n- 长音频在静音处分段，「分段长度上限」（10–60 秒，默认 30）和「段间重叠」（0.5–1 秒，默认 0.8，交叉淡化）可调，结果逐段写入存储，长音频不再整段占内存。\n- 「恢复默认参数」恢复参数卡片和高级参数里的每一项（以前有些项不生效），不改引擎和选中的音色 / 模型。\n- 暂时不能改的开关是灰的，点一下弹出原因（如「先下载或导入分离模型」「先下载 NPU 组件」「转换进行中，结束后再改」）。\n- **NPU 加速**：\n  - SVC 模型可开「NPU 加速」（默认关）：合成器（声码器）放到 NPU 上跑，骁龙手机上 HuBERT 也一起上 NPU。\n  - RVC 音色和 SVC 模型可开「音高用 NPU」（默认关），与实时变声共用 NPU 音高图。\n  - 骁龙手机需要先下载 NPU 组件（开关下方直接下载，与 AI 变声页同一个），天玑不需要。\n  - 第一次使用要在手机上准备 NPU 图并和 CPU 结果比对，不通过或出错自动改用 CPU 并记住，下次不再白等。骁龙第一次生成 HuBERT 的 NPU 图约 2 分钟，进度显示已用时间；这时取消转换会马上停下，NPU 图在后台继续生成并保存，下次直接用。\n\n#### 结果、试听与导出\n\n- 结果写明用的引擎、精度和段数（如「SVC xx · NPU fp16」）；试听用和输入一样的波形进度条。\n- 全 App（文件变声、文字转语音）只用一个试听播放器，同一时间只响一条；换输入、换结果、点「开始变声」、离开页面都会停。修复以前换了文件旧的那条还在响、结果卡片收起后停不下来。\n- 结果只保存在 App 自己的目录里，不再每次自动复制到「音乐/MicMask」；需要时点「导出」（WAV 或 M4A）。M4A 保持原来的声道和采样率（44.1 / 48 kHz 不重采样），编码流程重写、比以前快很多，显示进度、可「取消导出」，导出后核对时长，失败会提示。\n- 「加入音效包」改为「加入本地音频」，结果加进语音页的「本地音频」。\n- 「历史结果」：点一条设为当前结果；多选支持「全选 / 全不选」、删除前确认，以及批量「导出」（显示「导出 2/4」进度）。\n\n#### 性能与修复\n\n- 连续转换时内存不再一次比一次高：推理用的临时内存每次转完就释放，只常驻模型本身。\n- SVC 提速：谐波源重写并多线程计算；分成几段时，一段在 NPU 上合成的同时提前算下一段的特征；HuBERT 改为整段一次算，NPU 结果与 CPU 一致。\n- 修复骁龙「NPU 加速」在 App 里加载失败一律回 CPU（组件改为复制到 App 内部再加载）。\n- 修复前一个文件还在解码时又选了一个文件，解码结果丢失。\n- 模型下载遇到「连接被关闭」等网络中断时按网络问题提示「下载慢或中断？」（以前误报「模型下载失败」），RVC 音色、文字转语音的下载同样受益。\n- 导入 SVC / 人声分离模型时没选文件或选错文件，弹窗说明要选什么，并可直接打开官网资源下载页对应的卡片。\n\n### 3.0.0 以来的其他要点\n\n- **airwindows 效果**：虚拟声卡「高级」卡新增「airwindows 效果」，插槽可增减（最多 8 个，拖动排序），内置 84 个人声效果（压缩、均衡、混响、回声、饱和、音箱、怪声等），选择弹窗带搜索和分类折叠；手机处理不过来时只暂停最后打开的插槽。\n- **调音台**：「发送」「耳返」两条总线加 M 静音（App 与悬浮窗都有）。\n- **伴奏播放器**：抓取播放与导入文件共用一个播放器卡片（封面 / 歌词、进度条、上一首 / 播放暂停 / 下一首、播放模式、播放列表）；悬浮窗「伴奏」页改为同款精简播放器，三行歌词；支持车载 / 蓝牙歌词、内嵌歌词、同名 .lrc 和在线 LRCLIB（默认关）；播放模式 / 播放列表按播放器实际能力置灰并提示。\n- **伴奏抓取**：新增「伴奏只进耳返（不外放）」；部分机型抓取建不出来或一直是空的时自动换方式重开，仍不行明确提示「抓取没开起来」或建议改用导入。\n- **耳返**：部分机型 + USB 耳机开耳返没声音时自动模拟一次拔插恢复；耳返排队自适应（25–60 ms）；修复切换伴奏来源后耳返持续卡顿。\n- **录音源自动回退**：「语音识别」录音一帧都读不到时约 1.5 秒内换回原录音方式并记住这台机器；其它录音方式没声音时依次换源。\n- **天玑绑核**：系统暂停某个大核时仍绑在其余大核上；性能测试按全部大核寻优，基线测速修正。\n- **启动兜底**：修复个别手机因应用数据目录里的数据库文件权限损坏一打开就闪退。\n- **AI 变声**：咬字与拼接优化（音高后处理默认开，咬字增强、辅音少用检索、清辅音保护增强等，参考 RVC Studio），SOLA 拼接与停顿后保留上文（实验功能）；AI 页说明调音台、伴奏、伴奏延迟对齐和耳返在 AI 变声下都生效；伴奏延迟对齐遇到大变化时一次切换，不再分十来步跳。\n- **降噪与回声消除**：输出降噪可选 DeepFilterNet3；输入 / 输出降噪统一为「谱门限 | 模型」并对声纹音色生效；软件回声消除 AEC3 直接跑 48 kHz（少约 10 ms 延迟），可选 LocalVQE 后端（实验）；输出降噪只在静音处学噪声，减少「水声」。\n- **其他**：输入通道只列实际插着的设备并支持 OTG USB 声卡；MeanVC2 重采样更干净；断流分「应用」「设备」两项统计；声纹聚焦降级条件放宽；kX 机架列表点名称不再误触改名；套用旧预设后本机听不到音效的问题修复。\n\n### 本次新增（3.0.1-alpha.4 之后）\n\n- **清理卡降噪强度改为「不说话时最多压低多少」**：0–100% 对应 0 到约 40 dB（70% 约 28 dB），100% 全部交给 RNNoise；说话时不再混入原声。以前是原声和降噪声按比例混合，70% 最多只压约 10 dB，电流声压不住。**旧版保存的降噪值（设置、自存预设、分享码、.mvscp）读入时自动换算**，保持「不说话时压低的量」不变、听感不突变，但旋钮上显示的数字会变小（例如原来的 70% 显示为 26%）；内置场景预设同样换算。清理卡下方显示当前最多压低多少 dB。\n- **系统降噪没生效时提示**：开着「降噪模式」、开局改用了别的录音方式时，系统降噪 / 回声消除没挂上会再试一次，仍不行时首页状态行提示「系统降噪没生效，请用「清理」卡」（AI 变声且后期效果不是虚拟声卡时提示打开「输入降噪」）。设置新增「保留通话录音（源 7）」（默认关，只对有线 / USB 耳机麦生效）：开局保留通话录音和系统降噪，代价是目标应用同时录音时本机可能被系统静音。\n- **kX 机架抬高底噪提示**：kX 机架在不说话时把底噪抬高 10 dB 以上时，kX 卡提示抬高了约多少 dB，建议调低输出 / 增益类参数或打开清理卡的噪声门；底噪降回去后自动消失。\n- **修复游戏开麦串道**：部分手机（如 vivo + 暗区突围）开着「降噪模式」时游戏内语音收不到声音——变声器自己的录音被系统带进了注入通道。现在目标没在录音时也会检查，发现串道立刻换录音方式，并记住这台手机，以后开始变声直接避开；目标开麦哪怕只有几十毫秒也能及时检查。「重置换源」会一并清除这条记录。\n- **游戏低延迟提示**：AI 变声指定目标里有已知游戏（新增暗区突围）而档位是「自动」或「省电 0.5s」时，AI 页提示改为「标准 0.3s」（点一下就改，不自动改）；手册补充游戏按住说话「说完多按约 1 秒再松手」。\n- 诊断日志补充：清理卡参数、系统降噪重试结果、kX 静音段底噪、录音设备变化、目标短时开麦等，方便排查。\n\n### 已知限制\n\n- 部分音乐 App（如酷狗音乐概念版、波点音乐）不向系统公开播放列表和播放模式，播放器卡片里这两个按钮会置灰；歌词需要在音乐 App ",
           "icon": "https://raw.githubusercontent.com/Taocrypt/MicMask/1f69817cea21d6ff9201e3a57fe2b78ffcdc590e/app/src/main/res/drawable-nodpi/float_logo.png",
           "banner": "https://raw.githubusercontent.com/Taocrypt/MicMask/1f69817cea21d6ff9201e3a57fe2b78ffcdc590e/docs/screenshots/banner.png",
           "declaredRequiresShizuku": null,
@@ -171669,18 +171669,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.0.0",
-          "version": "3.0.0",
-          "versionName": "3.0.0",
-          "versionCode": "211",
-          "releaseUrl": "https://github.com/Taocrypt/MicMask/releases/tag/v3.0.0",
-          "publishedAt": "2026-12-25T05:06:44Z",
+          "releaseTag": "v3.0.1",
+          "version": "3.0.1",
+          "versionName": "3.0.1",
+          "versionCode": "216",
+          "releaseUrl": "https://github.com/Taocrypt/MicMask/releases/tag/v3.0.1",
+          "publishedAt": "2026-12-27T06:17:06Z",
           "apk": {
-            "name": "MicMask-3.0.0-android-arm64-v8a.apk",
-            "id": 938656599,
-            "download": "https://github.com/Taocrypt/MicMask/releases/download/v3.0.0/MicMask-3.0.0-android-arm64-v8a.apk",
-            "size": 40693386,
-            "sha256": "8125eedef03e3d82c3cdcf44933886104a23f836e20ec6e6f4bf6b711683d7a7",
+            "name": "MicMask-3.0.1-android-arm64-v8a.apk",
+            "id": 950675756,
+            "download": "https://github.com/Taocrypt/MicMask/releases/download/v3.0.1/MicMask-3.0.1-android-arm64-v8a.apk",
+            "size": 44508802,
+            "sha256": "62720339c409fb6d10470dba4272d81e09d76a5141c6ee73813f47c5ce0ab733",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a4c0eec5b98a245332b5bcfe48f1b3b925e3dac87dbffd9b8f4286918b143ca4"
@@ -171778,7 +171778,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 4126
+            "downloadCount": 1564
           },
           "variants": []
         }
@@ -459273,9 +459273,9 @@
       "apps": [
         {
           "name": "DeepSeek Harness for Android",
-          "shortDescription": "装好之后 DSH 就跑在手机本地的一个 Linux 容器里 —— 不需要电脑、不需要服务器、不需要 root。",
-          "longDescription": "装好之后 DSH 就跑在手机本地的一个 Linux 容器里 —— 不需要电脑、不需要服务器、不需要 root。\n\n一个把「proot + Ubuntu + Node.js + DSH + WebView」打包在一起的安卓 App：\n\n┌─────────────────── 安卓 App (本仓库) ───────────────────┐\n\n│  MainActivity ── WebView ──► http://127.0.0.1:3080      │\n\n│       │                                                  │\n\n│       └─ DshService（前台服务，保活）                    │\n\n│              └─ proot ── Ubuntu rootfs ── Node ── dsh web│\n\n│                                                          │\n\n│  可选：无障碍服务 + 回环控制桥 → 让 agent 操作指定 App   │\n\n│  可选：本地 TTS（sherpa-onnx）→ 离线把回复念出来          │\n\n└──────────────────────────────────────────────────────────┘\n\n也可以把自己的开源模型链接（`.tar.bz2` / `.zip`）粘进去，自动下载解包、自动认类型（VITS / Matcha / ZipVoice）。",
-          "changelog": "# Tdsh v0.4.10.6-r4\n\n> 同签名（`com.dshmobile.probe`，`versionCode 121`，`targetSdk 28`，`arm64-v8a`），**可直接覆盖安装**，完整保留容器、全部历史会话、API Key、第三方插件与白名单。\n\n> [!TIP]\n> ### ⚡ 独立极速分支 **[Tdsh—su](https://github.com/Tongyu3/Tdsh-su)** 同步更新至 `v0.1.3-su-r4`（零 proot 秒启动）\n> 同步搭载 DSH `0.3.0-rc.4`、Service Worker 系统提醒及本次 DSML 异常工具标记兜底修复，**独立包名同机并存，不影响正式版数据**。\n> 👉 仓库与下载：**https://github.com/Tongyu3/Tdsh-su**（[Releases](https://github.com/Tongyu3/Tdsh-su/releases)）\n\n---\n\n## 本版核心更新（含 `r2` – `r4`，自 v0.4.10.6-r1）\n\n### 1. 官方直连 DSML 异常工具标记兜底（`v0.4.10.6-r4`）\n- 官方直连时，如果模型把 DSML 工具调用写进回复开头，应用会提示这段命令未执行；发送「继续」可让模型重新尝试，不会自动提交第二次请求。\n- 续聊时仅在发给模型的副本中替换识别出的整段异常回复，完整保留本地记录、审批流程、正常工具调用和中转站设置。\n- 正式版沿用 R2 的启动流程，不包含 R3 实验版的插件池。\n\n### 2. 内核与体验增强（随包包含 `v0.4.10.6-r2`）\n- **内核与补丁**：随包内核升级至 **DSH `0.3.0-rc.4`**（适配 Linux ARM64 glibc），手机界面补丁更新至 `dsh-mobile-ui@1.0.13`。\n- **Service Worker 通知桥**：内置浏览器补齐页面侧 Service Worker 通知接口，支持 `dsh-notify-me` 普通提醒、静默提醒、按标签替换和关闭；点按通知返回应用，审批须在应用内操作（页面完全关闭后不会代替插件持续推送）。\n- **显示与平板适配**：在「外观与交互」新增**隐藏状态栏**和**前台常亮**开关（默认关闭）；平板默认预留顶部安全区（已有设置优先）；原子岛开关固定显示「常驻显示」。\n- **DNS 与渲染容错**：容器 DNS 使用 `timeout:1 attempts:1`，新增「公共 DNS 优先」选项（默认系统优先）；WebView 渲染进程退出时单独重建页面，连续失败后可选择重载页面或重启 DSH；低内存设备跳过预热。\n- **本地启动扩展（默认关闭）**：开启「加载本地启动扩展」并重启 DSH 后，可读取 `~/.dsh/.env.user`（每行一个原样 `KEY=VALUE`，不执行 Shell，不覆盖密钥与运行时保留变量）与 `~/.dsh/preload.user.cjs`（主进程加载；仅限可信脚本）。\n\n---\n\n## 附件与校验\n\n| 文件 | 大小 | SHA-256 |\n|---|---:|---|\n| `Tdsh-0.4.10.6-r4.apk` | 19.33 MB（20,267,465 字节） | `20BE4D8BE9A6C4587D317476B6D269CA1A12E9F6CB0081569B17405418AF0495` |\n\n签名证书 SHA-256：`a838064b75b29c631ed6ababf76b76d8eda822c7f0f12918f412dc7a29c15c51`",
+          "shortDescription": "Tdsh · DeepSeek Harness for Android",
+          "longDescription": "Tdsh · DeepSeek Harness for Android\n\n把 DeepSeek Harness（DSH）完整装进安卓手机里运行的开源本地工作台\n\n免 Root · 免电脑 · 免服务器 · 随包支持 DSH 0.4.0-rc.1 + Node v24.22.3 · 安装包约 32.5 MB\n\n左起：120Hz 宇宙开屏动画 · 手机权限页与 120Hz 动态 OrbitView 品牌头 · 新版插件市场 · 真全屏深色对话实机截图\n\n一个将「`proot` + `Ubuntu rootfs` + `Node v24.22.3` + `DSH 0.3.0-rc.4` + 定制移动端 WebView 与原生能力桥」打包进单个 APK 的本地 AI 工作台：\n\n┌─────────────────────────── Tdsh 安卓客户端 (免 Root) ───────────────────────────┐\n\n│  MainActivity (120Hz 宇宙 / 自定义 HTML 开屏 + WebView 真全屏 + 底部设置抽屉)    │\n\n│       │                                                                         │\n\n│       ├─► http://127.0.0.1:3080  (DSH 0.3.0-rc.4 Web UI + dsh-mobile-ui@1.0.13) │\n\n│       ├─► DshService 前台保活 + PureKernelInstall (纯 Java 零 SIGBUS 并发直装)   │\n\n│       │       └─ proot ── Ubuntu arm64 ── Node v24.22.3 + su-preload.cjs        │\n\n│       ├─► PhoneBridge (127.0.0.1:3099，随机 token 只读挂载)                      │",
+          "changelog": "# Tdsh v0.4.10.6-r5.6\n\n> 同签名（`com.dshmobile.probe`，`versionCode 128`，`targetSdk 28`，`arm64-v8a`），**可直接覆盖安装**，完整保留容器、全部历史会话、API Key、第三方插件与白名单。\n\n> [!TIP]\n> ### ⚡ 独立极速分支 **[Tdsh—su](https://github.com/Tongyu3/Tdsh-su)** 同步更新至 `v0.1.3-su-r5.6`（零 proot 秒启动）\n> 同步搭载 DSH `0.4.0-rc.1`、大肥鱼透明桌宠动效与气泡记忆、极简原子岛及全部 R5 系列升级，**独立包名同机并存，不影响正式版数据**。\n> 👉 仓库与下载：**https://github.com/Tongyu3/Tdsh-su**（[Releases](https://github.com/Tongyu3/Tdsh-su/releases)）\n\n---\n\n## 本版核心更新（含 `r5` – `r5.6`，自 v0.4.10.6-r4）\n\n### 1. 透明桌宠、灵动动效与气泡记忆（`r5.3` – `r5.6`）\n- **「大肥鱼」透明桌宠**：支持自由拖动定位、导入自定义图片及按任务状态自动换装。\n- **桌宠动效（`r5.5`）**：内置四格支持呼吸、眨眼、摆尾和拖动反馈，完成任务会欢呼；自定义图片支持轻微浮动；省电模式或关闭系统动画时自动停帧。\n- **桌宠气泡记忆（`r5.6`）**：桌宠默认显示气泡，轻点桌宠隐藏或恢复、轻点气泡收起，任务状态变化与重启应用后均记住你的选择；经典球保留 6 秒提示。\n\n### 2. 极简原子岛与准确任务同步（`r5.3` – `r5.5`）\n- **极简原子岛外观与动效**：收起态采用 36dp 紧凑胶囊，展示圆形头像、短状态、进行中计时与完成小勾；加入硬件加速轮廓收放与状态切换动效；展开可查看任务详情与来源，可随时切回经典外观。\n- **全链路状态精准反馈**：`su-preload.cjs` 全模式观测后端 SSE 流并支持错误/中断即时收敛，消除空闲误报并联动审批通知。\n\n### 3. 内核升级至 DSH `0.4.0-rc.1` 与界面精简（`r5` – `r5.5`）\n- **DSH `0.4.0-rc.1` 内核适配**：同步更新 Linux ARM64 668 包安装清单（3,053 条依赖边 0 冲突），覆盖安装后自动无损升级。\n- **移动端界面补丁 `dsh-mobile-ui@1.0.16`**：设置页支持插件搜索、返回目录与经典版切换，修复从插件详情返回后设置目录挤成一行的问题并保留滚动/搜索位置。\n- **原生设置页精简与模型入口扩展**：精简容器运行模式、外观与浮窗设置页；「模型与中转站」新增 OpenAI / Gemini 官方 API 配置、ChatGPT 套餐登录实验入口与 Antigravity 工具入口。\n- **三模式容器运行与安全加固**：整合自研 ARM64 加载器（`tdsh-loader`）与极速/自研实验/兼容三模式安全切换，修复跨模式工作区路径、PRoot `.l2s.` 老插件透明加载与原生命令执行，共享存储日志统一脱敏。\n\n---\n\n## 附件与校验\n\n| 文件 | 大小 | SHA-256 |\n|---|---:|---|\n| `Tdsh-0.4.10.6-r5.6.apk` | 32.49 MB（34,068,776 字节） | `0167F0283316055DCC4D96CB4B2D36BAB070AF1141BAD9005C08C54423BA5E87` |\n\n签名证书 SHA-256：`a838064b75b29c631ed6ababf76b76d8eda822c7f0f12918f412dc7a29c15c51`",
           "icon": "https://raw.githubusercontent.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/25d4c36706c648df2cb301c178bfc5dd82c7c3bc/app/src/main/res/drawable-nodpi/ic_launcher_uu01.jpg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -459312,18 +459312,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.4.10.6-r4",
-          "version": "0.4.10.6-r4",
-          "versionName": "0.4.10.6-r4",
-          "versionCode": "121",
-          "releaseUrl": "https://github.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/releases/tag/v0.4.10.6-r4",
-          "publishedAt": "2026-12-19T03:37:31Z",
+          "releaseTag": "v0.4.10.6-r5.6",
+          "version": "0.4.10.6-r5.6",
+          "versionName": "0.4.10.6-r5.6",
+          "versionCode": "128",
+          "releaseUrl": "https://github.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/releases/tag/v0.4.10.6-r5.6",
+          "publishedAt": "2026-12-27T06:25:53Z",
           "apk": {
-            "name": "Tdsh-0.4.10.6-r4.apk",
-            "id": 904254736,
-            "download": "https://github.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/releases/download/v0.4.10.6-r4/Tdsh-0.4.10.6-r4.apk",
-            "size": 20267465,
-            "sha256": "20be4d8be9a6c4587d317476b6d269ca1a12e9f6cb0081569b17405418af0495",
+            "name": "Tdsh-0.4.10.6-r5.6.apk",
+            "id": 950709569,
+            "download": "https://github.com/Tongyu3/Tdsh-DSH-Mobile-Android-NO-ROOT/releases/download/v0.4.10.6-r5.6/Tdsh-0.4.10.6-r5.6.apk",
+            "size": 34068776,
+            "sha256": "0167f0283316055dcc4d96cb4b2d36bab070af1141bad9005c08c54423ba5e87",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a838064b75b29c631ed6ababf76b76d8eda822c7f0f12918f412dc7a29c15c51"
@@ -459389,7 +459389,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 28,
-            "downloadCount": 391
+            "downloadCount": 2
           },
           "variants": []
         }
@@ -627332,6 +627332,95 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2569,
+      "totalApps": 918,
+      "sourceTypes": {
+        "open_source": 352,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 744,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 877,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 691,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-27T07:46:17.771927+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_incomplete_scan": 1,
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
