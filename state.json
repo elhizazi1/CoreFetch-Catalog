@@ -109644,9 +109644,9 @@
       "apps": [
         {
           "name": "HideNav",
-          "shortDescription": "HideNav hides the gesture navigation pill on Pixel phones without root. It uses",
-          "longDescription": "HideNav hides the gesture navigation pill on Pixel phones without root. It uses\n\nsmall service with shell permissions. You can optionally keep Circle to Search working by\n\nholding the spot where the pill used to be.\n\nTested on a Pixel 9 running Android 17 (build CP3A.261005.005) with Pixel Launcher.\n\nOn recent Pixels the pill isn't drawn by SystemUI. Pixel Launcher draws it as part of its\n\ntaskbar, which phones use in place of the old navigation bar. Launcher fades the pill out\n\nwhenever SystemUI reports that the Home button is disabled. That is the\n\n`StatusBarManager.DISABLE_HOME` flag, which kiosk and setup-wizard modes normally use.\n\nThe shell user holds the `STATUS_BAR` permission, so through Shizuku HideNav can set that\n\nflag itself (`IStatusBarService.disable`). With it set:\n\nThe equivalent from a computer is `adb shell cmd statusbar send-disable-flag home`.\n\nThe flag is tied to a binder token owned by HideNav's Shizuku service. If that service",
-          "changelog": "# HideNav v1.0.4\n\nA reliability, polish, and dependency update release since v1.0.3.\n\n## What's Changed\n\n### Reliability & Bug Fixes\n- **Serialized shell service flag changes and Circle to Search replay**: `DISABLE_HOME` updates, `checkForeground` fallback, and `longPressHandle` replay now all run on the shell handler thread with a `liftingForReplay` guard and `finally` cleanup so concurrent toggles can't race or leave replay stuck. Fixed injected tap `ACTION_UP` timing and clamped negative delays.\n- **Non-blocking app respawn**: Moved app-respawn shell commands off the shell handler thread onto a dedicated executor with `/dev/null` I/O redirection so task and gesture handling never stalls.\n- **No startup/respawn pill flicker**: With \"Show outside apps\" enabled, HideNav now waits for the initial foreground report before toggling the pill on startup or respawn.\n- **Improved bridge and keep-alive recovery**: Moved `SYSTEM_ALERT_WINDOW` shell grants off the main thread, improved dead-binder recovery and bind timeouts, and tracked `KeepAliveService` live state so HideNav self-heals if the service is stopped externally.\n- **Touch zone hardening & dynamic sizing**: Prevented tap pass-through self-tap loops, fixed cover-fade vs. hold and multi-touch edge cases, and switched overlay sizing to public `WindowMetrics` with dynamic configuration updates.\n- **Hardened luminance capture**: Guarded against invalid crop rects and bitmap leaks, with fallback from Android 17's `ScreenCaptureInternal` to Android 14–16's `ScreenCapture` API.\n\n### UI & Polish\n- **Localization & semantics**: Localized the \"Support on Ko-fi\" button (including Russian) and removed dead click feedback and disabled wrapper semantics on non-interactive status and switch rows.\n- **Lint & manifest cleanup**: Validated `BootReceiver` broadcast actions, added explicit `dataExtractionRules` for `settings.xml`, and removed obsolete API-level resource qualifiers.\n\n### Dependencies\n- Updated Gradle to 9.9.4, AGP to 9.5.3, Kotlin to 2.5.0, `core-ktx` to 1.20.0, `activity-compose` to 1.13.1, and Compose BOM to `2026.12.00`.\n\n**Full Changelog**: https://github.com/draumaz/hidenav/compare/1.0.3...1.0.4\n\n### Downloads\n- `hidenav-1.0.4-release.apk`",
+          "shortDescription": "Hide the gesture navigation pill on your Pixel without root. Swipe gestures still work,",
+          "longDescription": "Hide the gesture navigation pill on your Pixel without root. Swipe gestures still work,\n\nYou'll need a Pixel running Android 12 or newer with gesture navigation enabled.\n\nTested on a Pixel 9 with Android 17 and Pixel Launcher.\n\n1. Start [Shizuku](https://github.com/RikkaApps/Shizuku) or a compatible fork like [Porter](https://github.com/d4rken-org/porter).\n\n2. Install [HideNav](https://github.com/draumaz/hidenav/releases/latest) and open it.\n\n3. Tap **Permission needed** to allow Shizuku access, then turn on **Hide navigation pill**.\n\nIf Shizuku stops, the pill comes back. Start Shizuku again after a reboot and\n\nHideNav will reapply your settings.\n\nOn supported Android 17 Pixels, Circle to Search follows your Android setting.\n\nHold where the pill used to be.\n\nIf you see **Keep Circle to Search** while the pill is hidden, HideNav is using\n\ncompatibility mode. Turn it on to keep the shortcut. Holds take slightly longer",
+          "changelog": "On supported Android 17 Pixels, swiping home now plays the full Pixel Launcher animation with the pill hidden (#1).\n\n- Circle to Search follows your Android setting. Hold where the pill used to be. HideNav no longer needs a touch overlay in this mode.\n- **Show outside apps** keeps working if Android stops the HideNav app process.\n- On other layouts, HideNav falls back to the previous method. If **Keep Circle to Search** appears while hiding the pill, you're in compatibility mode and the shorter Home animation can still occur.\n\nTested on a Pixel 9 running Android 17 (CP4A.261205.008.B2) with Pixel Launcher 907.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -109678,18 +109678,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnICAABXRUJQVlA4IGYCAAAwEQCdASqAAIAAPj0cjUOiIaGVCZ0AIAPEsrdur3jMUnqELnn6gNu75gPOn6MDqVf2AYDapRPNvSAern9bhp9kPJJ24A64bX1aRkZP6yz1avbUHb+YXD5GuWTAjwPjvly1EGUu4xU6kTQxz4UZXqzp4WYtbVyTRTJmlK3oXlSZ/kMKZT450IF4quFtH+Se81Z0gAD+8Ppv/6gz/+QZ//IM/P3/8B85fEsaAAS356P+HnfwzfRhkzChYDQOOmpb/lG6U8xmwjQPpFpc23715L9Dlkchxqa92T6rPS3d71J1yP/+X+q/IzVo02zSSuQq9Bjzjvd8Y4wtmwTUbW0Tu1aSx5pAsGnfZO0Ejh/i76U3J4Hmcgbhj3z8WJW5VFgY9ykt5McmV1TcGrZJ+sHOTr+5OeyVbakg+laq4Ssr/AhRcf/jOn0Q2W+xKLpzyzn5iCr0E8afGJipZwBxm3El8LQ7YTsNBMnropl0ogjIjwwSjxJpYe0B8D6G4/hYfsTIQiQVXXlfAHIv83MbhUm/3HRoBG07Nr1o/v0p8ux6MBy/kWdA2AkGoSDMV2tgbXZbEhz2gGG1oHr2h8NmMte+MSLNh6Kj0fGsp6xUNODzH7Tr72QXztm9BwVMf6UYXU2ZsGBDwOBKAjCgs8SGBTF0VA5ie/g7QVbfiAYWH42ezD5MIjXIzWIpkv8yc9hsYmqjWeiIR4vYsR6U57uP8YV6e+kNvGQM8OM9WP6f2Zy8X37vyCz/w0gOf+exzfAOLqgG/FejROWIsyL0ul/cLeqAokkZb2k4SQw/yfx3SY4m91J5ZmogAAAAAA==",
-          "releaseTag": "1.0.4",
-          "version": "1.0.4",
-          "versionName": "1.0.4",
-          "versionCode": "5",
-          "releaseUrl": "https://github.com/draumaz/hidenav/releases/tag/1.0.4",
-          "publishedAt": "2026-12-25T23:01:38Z",
+          "releaseTag": "1.0.5",
+          "version": "1.0.5",
+          "versionName": "1.0.5",
+          "versionCode": "6",
+          "releaseUrl": "https://github.com/draumaz/hidenav/releases/tag/1.0.5",
+          "publishedAt": "2026-12-27T21:15:01Z",
           "apk": {
-            "name": "hidenav-1.0.4-release.apk",
-            "id": 943209691,
-            "download": "https://github.com/draumaz/hidenav/releases/download/1.0.4/hidenav-1.0.4-release.apk",
-            "size": 1852264,
-            "sha256": "26254a89f35ff4032f018729e506d27906ad3efc1a2e5c9f36e177e07e3133b2",
+            "name": "hidenav-1.0.5-release.apk",
+            "id": 954477586,
+            "download": "https://github.com/draumaz/hidenav/releases/download/1.0.5/hidenav-1.0.5-release.apk",
+            "size": 1869788,
+            "sha256": "713cd20f78d8e90ce657111901ad1f453ee88437fd1db70656253feaec1d4d16",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "3832d7ed3219fd3059874ad1ca465a693d2e8394fe9bd82762c4e67d4a3f2f5b"
@@ -109716,7 +109716,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 37,
-            "downloadCount": 1
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -633189,6 +633189,94 @@
       "newApps": 0,
       "results": {
         "deferred_update_guard": 3,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2577,
+      "totalApps": 926,
+      "sourceTypes": {
+        "open_source": 356,
+        "source_available": 524,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 751,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 884,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 699,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-27T23:16:32.361632+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
         "updated": 1
       },
       "status": "Targeted releases verified",
