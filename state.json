@@ -423226,7 +423226,7 @@
           "name": "PJM",
           "shortDescription": "PJM 是一个 Android 本地文件资源柜应用。它把图片、视频、音频、压缩包等文件收进应用的私有目录统一管理，支持分类浏览、批量操作、内容去重，并能以自定义的 `.pjm` 容器格式打包文件用于对外分享。",
           "longDescription": "PJM 是一个 Android 本地文件资源柜应用。它把图片、视频、音频、压缩包等文件收进应用的私有目录统一管理，支持分类浏览、批量操作、内容去重，并能以自定义的 `.pjm` 容器格式打包文件用于对外分享。\n\n`.pjm` 的字节变换采用**固定密钥的异或（XOR）**，密钥硬编码在应用源码里。它的设计目标是：\n\n读端**同时兼容全部历史版本**（按容器自带的版本字节/魔数自动判别），历史容器不会失效。\n\nOffice 类文档按「只取文字、不复制版式」处理——手机窄屏上的分栏与页面尺寸只会又挤又乱。\n\n1. **指明 SDK 位置**。在项目根目录建一个 `local.properties`（已被 `.gitignore` 排除，不会误提交）：\n\n或者设环境变量 `ANDROID_HOME`。两者都没有时的报错是 `SDK location not found`。\n\n2. **手动装 NDK 与 CMake**（AGP 不会自动下载，缺了会在配置阶段失败）：\n\nsdkmanager \"platforms;android-37.1\" \"build-tools;36.1.0\" \"ndk;28.2.13676358\" \"cmake;3.22.1\"\n\n注意平台包名带次版本号，且**必须装 37.1 而不是 37.0**：Compose 1.13.x 的 AAR 元数据写着\n\n`minCompileSdk=37` + `minCompileMinorSdk=1`，装 37.0 会在 `checkDebugAarMetadata` 阶段失败\n\n（报错形如 *requires ... version 37.1 or later*），而不是编译时报错。这与\n\n`app/build.gradle.kts` 里的 `compileSdk = 37` + `compileSdkMinor = 1` 是同一件事的两种写法",
-          "changelog": "### 私有插件源\n\n- 在「插件」页新增「私有插件源」，可从自己 GitHub 私有仓库的 Release 检查、下载并安装 `.pjmplugin` 插件包。\n- 细粒度只读令牌经 AndroidKeyStore 加密持久化在设备本地，仅发往 `api.github.com`；安装前展示 `plugin.json` 声明并需用户确认。\n- 添加私有源时先测试连接再保存，错误原因在弹窗内直接显示，不留下错误配置；同一仓库只保留一个源。\n\n完整更新记录见 CHANGELOG.md。",
+          "changelog": "## 2.3.3\n\n- 固实压缩 7z 导入大幅提速；LZMA1 加密头错密码重新弹密码框。\n- 修复 Telegram 等分享文件开启「所有文件访问」后仍删不掉源文件的问题。\n- 导入、加密导出与 B 站导入共享分阶段进度条。\n- 「外观」页新增可选的状态栏常驻小图标（默认关闭，按需申请通知权限）。\n\nSHA-256 (app-release.apk): 27A5B6BA8A864313CEAAF7B518D86E0149A6DB35F777CF4E7A3DAC95A6E2B751",
           "icon": "https://raw.githubusercontent.com/dhhxfggg2023/PJM/177197feefa93490f5dd7a7c0715280988fd22c8/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -423260,18 +423260,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.3.2",
-          "version": "2.3.2",
-          "versionName": "2.3.2",
-          "versionCode": "78",
-          "releaseUrl": "https://github.com/dhhxfggg2023/PJM/releases/tag/v2.3.2",
-          "publishedAt": "2026-12-26T15:59:05Z",
+          "releaseTag": "v2.3.3",
+          "version": "2.3.3",
+          "versionName": "2.3.3",
+          "versionCode": "79",
+          "releaseUrl": "https://github.com/dhhxfggg2023/PJM/releases/tag/v2.3.3",
+          "publishedAt": "2026-12-27T13:38:05Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 947325968,
-            "download": "https://github.com/dhhxfggg2023/PJM/releases/download/v2.3.2/app-release.apk",
-            "size": 8238341,
-            "sha256": "033886be37fa53548bf610410ecdab40a7852d3c100126248db0438c43d81dcf",
+            "id": 952440026,
+            "download": "https://github.com/dhhxfggg2023/PJM/releases/download/v2.3.3/app-release.apk",
+            "size": 8258025,
+            "sha256": "27a5b6ba8a864313ceaaf7b518d86e0149a6db35f777cf4e7a3dac95a6e2b751",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f1e9ce5d429ba20404b165d8cc68bbe965c693548fea4e6a9ed0a81f6291c3cf"
@@ -585386,7 +585386,7 @@
           "name": "记账增强 LedgerBoost",
           "shortDescription": "在手机上轻敲背部或按一下 AI 键，直接打开支持的记账软件（默认 Like记账）的自动记账页，或截屏分享给记账软件识别账单，省掉「解锁 → 找 App → 点记账」的步骤。",
           "longDescription": "在手机上轻敲背部或按一下 AI 键，直接打开支持的记账软件（默认 Like记账）的自动记账页，或截屏分享给记账软件识别账单，省掉「解锁 → 找 App → 点记账」的步骤。\n\n仓库根目录附有公钥证书 [`ledgerboost-cert.pem`](ledgerboost-cert.pem)（**不含私钥**）。记账增强使用独立签名，与同作者的「快捷手势+」签名不同：\n\napksigner verify --print-certs LedgerBoost-v1.0.9-release.apk\n\n1. 首次打开按引导选择触发方式与动作，并按提示开启需要的权限。\n\n3. 点 App 顶部「测试一次」验证链路；没反应时到「关于」页看诊断日志。\n\n4. 开启「打开应用即触发」后，回设置页请**长按桌面图标 →「设置」**，或 系统设置 → 无障碍 → 记账增强 → 设置。\n\n./gradlew assembleRelease        # 或使用本地 Gradle 8.5 + AGP 8.2\n\n签名信息放在仓库外的 `keystore.properties`（不提交）：",
-          "changelog": "「静音/振动下轻敲也触发」改为默认关闭（需要时可手动开启）；关于页新增邮箱反馈 mohanlii@qq.com；Shizuku / MonetSU 授权检测增强（直连 binder、执行探针与日志诊断）；触发页整理为分段标签 + 折叠详情。",
+          "changelog": "修复签名与 App 内更新，建议升级。\n\n- 修复签名：v1.2.7 / v1.2.8 的安装包误用了「快捷手势+」证书，无法覆盖安装；本版恢复 LedgerBoost 独立签名（证书 SHA-256: c610ccf9b7c57dd7d4068cb5afbbe5a9d48d42ce9865aaf3a7eece31fa30961c），可从 v1.2.6 及更早版本直接覆盖升级\n- 若之前装过 v1.2.7 / v1.2.8，请先卸载再安装\n- 更新器：安装包按版本分别缓存，不再把旧版本缓存当成新版本直接安装\n- 更新器：已下载后新增「重新下载安装包」，可清除缓存重新下载\n- 包含「附带来源应用（默认关闭）」：截屏分享时附带当前前台应用包名（extra：beecount_source_package），供支持该字段的记账软件判断支付平台并补默认账户\n\n若当前仍是 v1.2.6 且之前下载过旧安装包：先到系统设置清除本应用缓存，再点 App 内更新；或直接用浏览器下载本页安装包。\n\nSHA-256: f87755422745fc7c768b01a915e1df1842ba0ed5e7b2798416368a46fb599538",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -585423,18 +585423,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.2.6",
-          "version": "1.2.6",
-          "versionName": "1.2.6",
-          "versionCode": "23",
-          "releaseUrl": "https://github.com/mohanli1/LedgerBoost/releases/tag/v1.2.6",
-          "publishedAt": "2026-12-23T13:48:55Z",
+          "releaseTag": "v1.2.9",
+          "version": "1.2.9",
+          "versionName": "1.2.9",
+          "versionCode": "26",
+          "releaseUrl": "https://github.com/mohanli1/LedgerBoost/releases/tag/v1.2.9",
+          "publishedAt": "2026-12-27T13:16:05Z",
           "apk": {
-            "name": "LedgerBoost-v1.2.6-release.apk",
-            "id": 928303509,
-            "download": "https://github.com/mohanli1/LedgerBoost/releases/download/v1.2.6/LedgerBoost-v1.2.6-release.apk",
-            "size": 5614511,
-            "sha256": "4876437e036ab6377d564dbe51119cddac340237dad2b2157505dd7bd6421011",
+            "name": "LedgerBoost-v1.2.9-release.apk",
+            "id": 952345410,
+            "download": "https://github.com/mohanli1/LedgerBoost/releases/download/v1.2.9/LedgerBoost-v1.2.9-release.apk",
+            "size": 5586964,
+            "sha256": "f87755422745fc7c768b01a915e1df1842ba0ed5e7b2798416368a46fb599538",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "c610ccf9b7c57dd7d4068cb5afbbe5a9d48d42ce9865aaf3a7eece31fa30961c"
@@ -585476,7 +585476,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 1
+            "downloadCount": 3
           },
           "variants": []
         }
@@ -629780,6 +629780,95 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2572,
+      "totalApps": 921,
+      "sourceTypes": {
+        "open_source": 353,
+        "source_available": 522,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 747,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 880,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 694,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-27T15:01:26.547544+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
