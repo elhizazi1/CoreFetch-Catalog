@@ -538772,7 +538772,7 @@
           "name": "Freefall",
           "shortDescription": "Use OpenAI Skydive by voice with Shizuku and on-screen annotations",
           "longDescription": "Ask Skydive to point out a control, set a timer or draw an explanation over the app you’re using. Freefall runs directly on your Android device. Tap through the drawings and use the floating controls to mute the microphone, hide annotations or stop the session.\n\nFreefall is an unofficial open-source client. You need a ChatGPT account with Skydive access, Shizuku or local Portal for screen capture and control, and permission to display over other apps.\n\nLive sessions share your screen and enabled microphone with OpenAI, can interact with signed-in apps and use account quota. Close sensitive apps before connecting.",
-          "changelog": "## What's Changed\n* fix(android): polish LG TV sessions after testing on a real TV by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/120\n\n\n**Full Changelog**: https://github.com/colonelpanic8/freefall/compare/v0.18.0...v0.18.1",
+          "changelog": "Screen sharing on large KDE and GNOME desktops uses less CPU and requests the frame rate you set with `--fps`. On KDE, Freefall can type characters missing from the active keyboard layout. Replies now wrap on a single monitor on KDE, Hyprland and Umbriel.\n\n- For **square corners on the floating bar** on Linux or Windows, set `bar_corner_radius = 0` in `config.toml`, then choose **Settings → Reload**. The default is 25.\n- **If Skydive returns HTTP 403**, Freefall now shows the reason when available. Session access and remaining usage are separate checks. Run `freefall --probe` to check availability. Keep credentials, account IDs and full logs private.\n- **On NixOS**, use the [Nix flake](https://github.com/colonelpanic8/freefall/blob/v0.19.0/README.md#install) or launch the downloaded AppImage with `appimage-run ./Freefall-0.19.0-x86_64.AppImage`.\n\n[Release notes](https://github.com/colonelpanic8/freefall/blob/v0.19.0/CHANGELOG.md#0190)\n\n## What's Changed\n* Fix intermittent KDE EIS device discovery timeouts by re-arming socket reads by @NomLom in https://github.com/colonelpanic8/freefall/pull/121\n* docs: add SECURITY.md for private vulnerability reporting by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/129\n* Show why Skydive rejected a desktop offer and clarify usage diagnostics by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/130\n* fix(portal): type characters the keyboard layout lacks on KDE by @vincentlarkin in https://github.com/colonelpanic8/freefall/pull/125\n* Let desktop users set the floating bar corner radius by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/131\n* fix(overlay): fix squished and cut-off text on multiple KDE monitors by @vincentlarkin in https://github.com/colonelpanic8/freefall/pull/124\n* perf(portal): lower CPU use on large KDE Wayland desktops by @leandroxse in https://github.com/colonelpanic8/freefall/pull/122\n\n## New Contributors\n* @NomLom made their first contribution in https://github.com/colonelpanic8/freefall/pull/121\n* @vincentlarkin made their first contribution in https://github.com/colonelpanic8/freefall/pull/125\n* @leandroxse made their first contribution in https://github.com/colonelpanic8/freefall/pull/122\n\n**Full Changelog**: https://github.com/colonelpanic8/freefall/compare/v0.18.1...v0.19.0",
           "icon": "https://raw.githubusercontent.com/colonelpanic8/freefall/b3fd82fb309a49c66202992eadacea4a610fe633/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -538791,7 +538791,7 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/colonelpanic8/freefall/9c2327087f7b55da6a03fce6e44b87fa8973bf35/fastlane/metadata/android/en-US/images/phoneScreenshots/01-ink.png"
+            "https://raw.githubusercontent.com/colonelpanic8/freefall/1fc3290a96d78e7e9f343e46215485887c005690/fastlane/metadata/android/en-US/images/phoneScreenshots/01-ink.png"
           ],
           "package": "io.github.colonelpanic8.freefall",
           "repository": "colonelpanic8/freefall",
@@ -538818,18 +538818,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.18.1",
-          "version": "0.18.1",
-          "versionName": "0.18.1",
-          "versionCode": "18001",
-          "releaseUrl": "https://github.com/colonelpanic8/freefall/releases/tag/v0.18.1",
-          "publishedAt": "2026-12-23T19:56:45Z",
+          "releaseTag": "v0.19.0",
+          "version": "0.19.0",
+          "versionName": "0.19.0",
+          "versionCode": "19000",
+          "releaseUrl": "https://github.com/colonelpanic8/freefall/releases/tag/v0.19.0",
+          "publishedAt": "2026-12-27T03:09:48Z",
           "apk": {
             "name": "freefall.apk",
-            "id": 930128574,
-            "download": "https://github.com/colonelpanic8/freefall/releases/download/v0.18.1/freefall.apk",
+            "id": 950013550,
+            "download": "https://github.com/colonelpanic8/freefall/releases/download/v0.19.0/freefall.apk",
             "size": 59094704,
-            "sha256": "7fede28f8deb6da5bbe483e35bd4e5c93e522b11d1f56b56e153f8b40f080b9c",
+            "sha256": "a32929ee680d106e9177e80c235b1aa9ea38de2960aa78e6e30577d50f8215d1",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "d14f3a7305168a939fd0a110cbb334fe56953cfb188920738f60f01ea73866ec"
@@ -538880,7 +538880,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 37,
-            "downloadCount": 11
+            "downloadCount": 17
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -601389,7 +601389,7 @@
           "name": "mobile-agent",
           "shortDescription": "A pure on-device hybrid Android AI Agent (BYOK) that executes tasks through remote MCP tools first, and seamlessly falls back to cross-app GUI automation when interacting with clos",
           "longDescription": "A pure on-device hybrid Android AI Agent (BYOK) that executes tasks through remote MCP tools first, and seamlessly falls back to cross-app GUI automation when interacting with closed apps that expose no APIs.\n\nMost phone-automation agents either depend on a heavy PC/cloud relay server or blindly tap pixels for everything. **Mobile Agent** runs its entire ReAct orchestration loop directly inside an Android `ForegroundService` with zero mandatory backend:\n\nDownload the latest signed `mobile-agent-v*.apk` directly from [**GitHub Releases**](https://github.com/buguoshixc/mobile-agent/releases/latest) (SHA-256 checksums included in `SHA256SUMS.txt`) and install it on any **Android 11+** device.\n\n2. **Pick a Model Preset (`Models` Tab)**\n\nTap any built-in preset (**OpenAI**, **Gemini Native**, **Claude Native**, **OpenRouter**, **DeepSeek**, **SiliconFlow**, **Zhipu GLM / AutoGLM-Phone**, **Qwen-VL**, or **UI-TARS**), paste your API key, tap **Test Connection**, and save.\n\n3. **Connect Remote MCP Servers (`MCP` Tab, Optional)**\n\nAdd any Streamable HTTP or Legacy SSE MCP server, refresh discovered tools, and configure per-tool confirmation overrides (*Always Allow* / *Always Ask*).\n\n4. **Complete Permissions & Keep-Alive Check (`Automation` Tab)**\n\nEnable **Accessibility Service** (or bind **Shizuku**), grant **Notification** & **Overlay** permissions, whitelist battery optimization, and follow the built-in **OEM ROM Keep-Alive Guide** (HyperOS/MIUI, HarmonyOS/MagicOS, ColorOS, OriginOS, Flyme, One UI).\n\nTap the edge-docked **floating ball** from any app to type or hold-to-speak (or **long-press the ball** for instant voice capture), watch progress on the compact live status pill, approve/take over sensitive steps in place, and inspect full execution traces afterward.\n\nMobile Agent ships with one-tap configuration presets covering both general multimodal providers and GUI-grounding vision specialists:\n\nFor the full state machine and system architecture, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).",
-          "changelog": "## 主要更新\n\n### 核心可靠性与运行时加固\n- **虚拟屏人工接管路由修正**：在虚拟屏后台执行期间将目标应用切回主屏完成人工接管后，会话状态会自动回切至主屏（Display 0），避免恢复执行时继续采图或操作空虚拟屏。\n- **首选操屏后端持久化**：持久化无障碍（Accessibility）与 Shizuku 后端选择，并在应用启动时自动恢复，避免重启后退回默认值。\n- **本地任务与 Phone MCP Server 并发/显示隔离**：本地 Agent 执行与远程 MCP 调用互斥保护，配置热重载在本地任务运行期间自动延迟，并在本地任务结束后自动恢复 Phone MCP Server 虚拟屏会话或释放临时虚拟屏。\n- **步数预算与收敛提醒**：自动化设置页新增可配置步数预算（预设 15 / 25 / 40 / 60 步，支持 10–100 步范围），并在接近步数上限时单次注入系统收敛提醒。\n\n### 快捷宏（零 Token 快路径）升级\n- **端到端 `viewId` 固化**：通过 `ScreenState.buildAuditTreeSnapshot()` 将节点 `id=<viewId>` 写入轨迹审计快照（发给大模型的提示词保持零额外 Token），从轨迹提取快捷宏时可真正固化控件 `viewId`，重放阶段优先按 `viewId` 稳定匹配。\n- **宏交接纠偏优化**：新增 `MacroHandoff` 事件清理快捷宏运行态徽标，并保留原始起始时间与保底 LLM 纠偏步数，避免宏失败交接后立即触达步数上限。\n- **全场景一键跑宏**：在对话页空态、活跃对话页顶栏快捷宏菜单以及系统悬浮窗快捷输入面板中，均支持一键触发已保存的快捷宏。\n\n### 对话体验与 UI 现代化\n- **Material 3 界面焕新**：全面优化主题配色、导航结构、对话气泡与各功能页视觉层级。\n- **轻量 Markdown 渲染**：为助手消息与实时流式输出卡片引入零依赖 Markdown 渲染（标题、有序/无序列表、粗体/斜体、行内代码、可一键复制的代码块、引用块与分隔线，并对流式未闭合代码块做容错渲染与重组缓存）。\n- **会话重命名**：在会话切换菜单中支持直接重命名会话标题。\n\n### 质量体检与细节完善\n- **Android Lint 应用侧清零**：补齐 Android 13+ 单色自适应图标、迁移 `mipmap-anydpi`、补充 Android 12+ 数据提取与备份排除规则、移除冗余 `SDK_INT` 判断，`:app:lintDebug` 达成应用代码/清单/资源 0 错误、0 告警。\n- **MCP 版本对齐**：同步 `RemoteMcpClient` 与内置 `PhoneMcpJsonRpcHandler` 版本号至 `0.2.2`。\n\n---\n\n**Full Changelog**: https://github.com/buguoshixc/mobile-agent/compare/v0.2.1...v0.2.2",
+          "changelog": "**Full Changelog**: https://github.com/buguoshixc/mobile-agent/compare/v0.2.2...v0.2.3",
           "icon": "https://raw.githubusercontent.com/buguoshixc/mobile-agent/c65a6f6bf422ebfb77ba8b201fb3039950d82fd2/docs/assets/logo.svg",
           "banner": "https://raw.githubusercontent.com/buguoshixc/mobile-agent/c65a6f6bf422ebfb77ba8b201fb3039950d82fd2/docs/assets/banner.svg",
           "declaredRequiresShizuku": null,
@@ -601425,18 +601425,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRj4FAABXRUJQVlA4IDIFAADwIACdASqAAIAAPj0cjEOiIaGXCpSsIAPEsQBq+MzwjxI+vfkJ+XfVaa0eAMoT5Vv0v3JfQD+gfzn2AfYB7gH6Z/rJ1gPMB/JP+N+0fvM/4D/AfwD3PegB+vv/07AD0AP4//wvTm9j79mf279q3VQvKX937HP8ZygJ8H+T8QO8HX43gjhn9S7pv+Ax2uOLzuM4H0T+vXwF/rh6JPrV/aT2bj28bJxTOMdjL9uLAJWKmTxP0E84bhjULCKdok5mlVgvcfA8HRso1Z+jUvwI5kJHA3pTXANLOELGwRld4/ra59XouZ/Z04qAuSUmMf+OsAAgZbT5SJEBU2KMTwl+dEGInEznKs8jpQ6YM9pmydDHIAD+9Ykf/ywL5YF8sC8sC//WGif+eu7AACRQeRehQbvgGX/TWHG7XPLb/oxz88928oziei0ZdAaDozZKgUeWH7gGS0G/ApGUUqa4+txCCgHEK5Q/FRXQyGleSZUGJkXcPtq+HYY+wwomgHU842rqnuYoL/Yf+H/wa7Ms3Qd8/l+O/6Ia6Ds+OK4d0ZX/XGRicFbKpdcBsQioaLcOuev+IYeSeoAUCDFk5ckyzEEilCBz3fQTU3x7KlgGA8smlMLVJPTjVkFkbCfAwn/ODa7Y7Bz/xAe5MQAgAn/XwQ/q8u+C6LrC8xjYM2L7/UJqjf9WvZmS1blGHP6ayjmvZ+ln1/vorOcJsraq373DS/OYMhTqRt3tlJ69cCOsLnqPzWcrM5W6aP9ZFDDuNQglrbf5FOvof6ItbFb0vDG2aBvGe+n//fGs/D9ALYbCWNedukm77+VO5al+Ym5kagP3toD8x/gfP8k3+r0PGJrfpyQEGt/Fvi1MJX0QXjQUq8/9lK233BvOVYLS86VB/PePxO3o2m02IZ/S2XItkljz4OZi4wAyXYEVY/Wwm9Dna0LkiSLSFCsig/NyfAoGyY5qISqpGY446DmUer7j6MRoKLUXzG1o5gPCsixaFA3KzdlzLHyvO6B6ii2maakyJdPiYv3xtUm/YZqsvnO9JkIve0tUdvuWQVewkuOigC2LW3w4UAjHc/jspCPcgkL707li3IGO6NciiJnZ3oOO2pOl3fHb1dUgRpHTwoWf4nwavdLulpgrTiLWYN9cxU/RrSMLA7S+JCwSm0sXJULQYPahkcqOMW5rV0/309TXBg20KpOhmzbkMQTPditNXn39aCuPZHcDrw3Y3istExThQH50dVNqqTG+faFcROoyGkBBF8YkL5kwjuRyQtd52DJQ+aCVqsXj31ZvWuOJrEZqgut75IU2Rm2toBbZeawzIrTT3+XEU3nn70G7ldgGId4jgoAACLH0ORbBU7+XfVrzxvLKaQgqYnaU3su2KoRVnlsXTRrVX6cMcs0yHCY9HG4j88QCshexXPDT1yxQ6o5qD0ucgWKbXDRIIQR1A3LZn67FWyWO/5MDGeMNn4hagFEYbOp7NG+E3IgEOntTlpLRtBTbs8oRWwDXExe0qIR/Q5sRLC5L/+nat07eYdrDZQh6pSb24Bgl4d+GN2jSfF81ow+sziZ/L8O/CzrlcDGwCLBK6pNTmviwehdr2HCn/04q91kYHfdge3AMEwyEd8MtU+Dek/1LDDpLec/eOf//ZbyagIavfQV+bzyFqAUk0tiFa/1zASK3mYaXuMkrBe3LmgsKRF/fQpctBpIKd2+3Cq7kOg/oTZgfLdNET96Wnj6/o1bjuyWQpBWbQa21ZrQVhO/VDIt8YBYHLrTJ08jCozaENZ899GAAAAAA",
-          "releaseTag": "v0.2.2",
-          "version": "0.2.2",
-          "versionName": "0.2.2",
-          "versionCode": "8",
-          "releaseUrl": "https://github.com/buguoshixc/mobile-agent/releases/tag/v0.2.2",
-          "publishedAt": "2026-12-26T08:42:29Z",
+          "releaseTag": "v0.2.3",
+          "version": "0.2.3",
+          "versionName": "0.2.3",
+          "versionCode": "9",
+          "releaseUrl": "https://github.com/buguoshixc/mobile-agent/releases/tag/v0.2.3",
+          "publishedAt": "2026-12-27T03:05:30Z",
           "apk": {
-            "name": "mobile-agent-v0.2.2.apk",
-            "id": 945384038,
-            "download": "https://github.com/buguoshixc/mobile-agent/releases/download/v0.2.2/mobile-agent-v0.2.2.apk",
-            "size": 9086224,
-            "sha256": "d87124e0d27724ec2806ca95068c0372e111a981e9ceb0e512c836874f875835",
+            "name": "mobile-agent-v0.2.3.apk",
+            "id": 949998866,
+            "download": "https://github.com/buguoshixc/mobile-agent/releases/download/v0.2.3/mobile-agent-v0.2.3.apk",
+            "size": 6269560,
+            "sha256": "33d8ac4f78e281772eb1d20d1f936c993ec8f7f2bb1f32a06781ae54418165a2",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "0637fc3dc2737463874a0fb4bc99ab39c5d6ca616977efb2b3caa82961e2ac83"
@@ -601447,6 +601447,9 @@
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
@@ -601478,7 +601481,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 2
+            "downloadCount": 1
           },
           "variants": []
         }
@@ -626832,6 +626835,96 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2569,
+      "totalApps": 918,
+      "sourceTypes": {
+        "open_source": 352,
+        "source_available": 520,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 744,
+        "optional": 170,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 877,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 691,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-27T04:31:38.489519+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_incomplete_scan": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
