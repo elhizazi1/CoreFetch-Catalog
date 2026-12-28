@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T19:46:25.661980+00:00",
+  "generatedAt": "2026-12-28T20:01:33.691393+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -84913,34 +84913,34 @@
       "name": "Rapleify",
       "shortDescription": "Turn 5G+ into clean 5G and tweak status bar icons via Shizuku, no root.",
       "longDescription": "Rapleify turns 5G+ into clean 5G on Android without root or LSPosed, using Shizuku.\n\nYour signal bars, carrier aggregation, and real 5G speeds stay completely untouched. Rapleify only updates the network badge and lets you manage real status bar settings supported by Android.\n\nFeatures:\n- Hide only the \"+\" in 5G+ / 5G++ (keeps 5G and signal bars intact)\n- Strict 5G mode (show 5G only on an active NR cell)\n- Per-SIM CarrierConfig controls (SIM 1, SIM 2, or both)\n- Custom carrier name override per SIM (inspired by nullbytepl/CarrierVanityName)\n- Hide 4G+ / LTE+ plus symbol and hide RAT badge when mobile data is off\n- 17 status bar icon toggles via icon_blacklist (VoLTE, VoWiFi, VoNR, Wi-Fi, Mobile, Clock, Battery, Bluetooth, Alarm, NFC, VPN, Auto-rotate, Hotspot, Data Saver, Headset, Cast, DND)\n- System font weight (Normal / Medium / Bold) and text scale (0.85x - 1.3x)\n- Battery percentage and clock seconds toggles\n- Built-in read-only diagnostics and one-tap log sharing\n- Minimal monochrome OLED and light UI with no ads, trackers, or analytics\n\nCompatibility:\n- Confirmed working on Nothing Phone (2a) Plus (Nothing OS 4.1, Android 16)\n- Works on Android 9 - 16+ devices that respect CarrierConfigManager overrides (including a Shizuku Shell Bridge + UiAutomation broker path for Android 16 / MediaTek)\n- All CarrierConfig overrides are in-memory (persistent = false) and revert automatically on reboot or via Restore carrier defaults.\n\nRequirements:\n- Shizuku (started via Wireless Debugging or ADB)\n\nHonest limits:\n- Hiding only the 5G/4G text while keeping signal bars, hiding mobile icons per SIM, and changing font size/weight for the status bar alone are not possible with Shizuku (UID 2000) without root or LSPosed.",
-      "changelog": "## Rapleify v1.0.9\n\nSigned with Rapleify's permanent release keystore so future updates install directly over this version without uninstalling.\n\n*(If you were on an older debug-signed test build, uninstall it once before installing this release.)*\n\n### What's included\n- **New:** Floating **Liquid Glass** bottom navigation tabs with real-time backdrop blur and lens refraction (Android 12+, AGSL lens on Android 13+), with clean monochrome fallback on older/low-RAM devices\n- **New:** **Navigation tabs** option in **Settings → Appearance** to switch between `Liquid glass` and `Normal` standard tabs anytime\n- Refined floating tab bar height and removed the glow halo around selected tab labels\n- Custom carrier provider name override (per-SIM) — credit to [`nullbytepl/CarrierVanityName`](https://github.com/nullbytepl/CarrierVanityName) for the OG idea\n- Hide only the `+` in `5G+` / `5G++` (keeps `5G` and signal bars untouched)\n- Tested working on **Nothing Phone (2a) Plus (Nothing OS 4.1, Android 16)** including proprietary `nt_*` rules\n- Shizuku Shell Bridge (`Shizuku.newProcess()`) + Android 16 `UiAutomation` broker path\n- Per-SIM controls (`SIM 1`, `SIM 2`, `Both`)\n- Real status bar controls: 17 `icon_blacklist` toggles, system font weight & scale, battery %, clock seconds\n- Minimal monochrome OLED UI, zero outlines, zero dividers, solid-black `5G` icon\n- Direct link to source code and credits in Settings (`github.com/duxtami/Rapleify`)\n\n### Verification\n```\nAPK SHA-256: ee7b75eefa4046edbce4c003886e1cea6b7bfd75ab9f119e0955f367d9731322\nCert SHA-256: 33:D0:2D:9D:77:D3:D8:1E:9C:3B:CA:78:A0:88:68:9E:02:91:D7:BB:E5:08:53:A7:BB:C8:41:C3:60:66:65:A4\n```",
+      "changelog": "## Rapleify v1.0.10\n\nSigned with Rapleify's permanent release keystore so future updates install directly over this version without uninstalling.\n\n*(If you were on an older debug-signed test build, uninstall it once before installing this release.)*\n\n### Main Highlight\n-added IOS Theme\n\n### What's New in v1.0.10\n- **iOS & Material You app themes** (`Settings → Appearance → App theme`): **iOS** is now the default theme, alongside **Material You** (with dynamic system colors on Android 12+ and a standard palette on earlier versions)\n- **Glass switches & segmented rows**: animated glass switches with lens refraction on supported Android 13+ devices, transparent icons, and rounded, separated rows across Home, Customize, Shizuku, and Settings\n- **Refined Cupertino vector icons**: refreshed 46+ Cupertino vectors with balanced symbol weights, filled/outlined navigation tab pairs, and aligned live cellular signal preview (no Apple SF Symbols assets included)\n- **Typography & custom fonts**: LastWave iOS-matched type roles pairing rounded **Google Sans Flex** headings with **Inter** body text, plus **local TTF/OTF font import** (up to 20 MB, stored privately and excluded from backups) with one-tap reset/removal\n- **Independent appearance controls**: **System / Light / Dark / AMOLED** color modes stay independent from the app theme; explicit font and navigation bar choices take priority over theme defaults, and all appearance options work without Shizuku\n- **Animation fix**: switched the network mode checkmark to the standalone Compose visibility animation\n\n### Also Included\n- Floating **Liquid Glass** bottom navigation tabs with real-time backdrop blur and lens refraction (Android 12+, AGSL lens on Android 13+), with clean monochrome fallback on older/low-RAM devices\n- **Navigation tabs** option in **Settings → Appearance** to switch between `Liquid glass` and `Normal` standard tabs anytime\n- Custom carrier provider name override (per-SIM) — credit to [`nullbytepl/CarrierVanityName`](https://github.com/nullbytepl/CarrierVanityName) for the OG idea\n- Hide only the `+` in `5G+` / `5G++` (keeps `5G` and signal bars untouched)\n- Strict 5G mode, hide `4G+`/`LTE+` plus symbol, and hide RAT badge when mobile data is off\n- Tested working on **Nothing Phone (2a) Plus (Nothing OS 4.1, Android 16)** including proprietary `nt_*` rules\n- Shizuku Shell Bridge (`Shizuku.newProcess()`) + Android 16 `UiAutomation` broker path\n- Per-SIM controls (`SIM 1`, `SIM 2`, `Both`)\n- Real status bar controls: 17 `icon_blacklist` toggles, system font weight & scale, battery %, clock seconds\n- Built-in read-only diagnostics and one-tap log sharing\n- Direct link to source code and credits in Settings (`github.com/duxtami/Rapleify`)\n\n### Build Info\n- **Version:** `1.0.10` (`versionCode` `11`)\n- **Commit:** `115cdd86a72996ebcd0b16eaa48411a1d5d65e79`\n- **GitHub Actions Run:** [`#52288768851`](https://github.com/duxtami/Rapleify/actions/runs/52288768851)\n\n### Verification\n```\nAPK SHA-256: 4e0bbf6e8eca84ff1870fd173b4bb9fc19f917d4a54cd1b1af0b49316ed98412\nCert SHA-256: 33:D0:2D:9D:77:D3:D8:1E:9C:3B:CA:78:A0:88:68:9E:02:91:D7:BB:E5:08:53:A7:BB:C8:41:C3:60:66:65:A4\n```\n\n### Appearance Credits\n- [Inter Variable](https://github.com/google/fonts/tree/main/ofl/inter) by the Inter Project Authors ([SIL OFL 1.1](https://github.com/duxtami/Rapleify/blob/v1.0.10/app/src/main/assets/licenses/Inter-OFL.txt))\n- [Rounded Google Sans Flex](https://github.com/Clash-Projects/LastWave-iOS/tree/4d3b080936127d71a393d94d8a0634ea7513d1a4/LastWave/Resources/Fonts) by the Google Sans Flex Authors, from LastWave iOS ([SIL OFL 1.1](https://github.com/duxtami/Rapleify/blob/v1.0.10/app/src/main/assets/licenses/GoogleSansFlex-OFL.txt))\n- Cupertino Wi-Fi calling icon handset adapted from [Ionicons](https://github.com/ionic-team/ionicons/tree/89cba595a74a36596b7e3a461474bb517a9685a1/src/svg) by Ionic ([MIT License](https://github.com/duxtami/Rapleify/blob/v1.0.10/app/src/main/assets/licenses/Ionicons-MIT.txt))",
       "package": "com.duxtami.rapleify",
       "repository": "duxtami/Rapleify",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.9",
-      "version": "1.0.9",
-      "versionName": "1.0.9",
-      "publishedAt": "2026-12-23T11:12:29Z",
-      "versionCode": "10",
+      "releaseTag": "v1.0.10",
+      "version": "1.0.10",
+      "versionName": "1.0.10",
+      "publishedAt": "2026-12-28T12:12:41Z",
+      "versionCode": "11",
       "icon": "https://raw.githubusercontent.com/duxtami/Rapleify/e42d690bee208bec821de76c1b4a0dbae191ce2c/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/duxtami/Rapleify/releases/tag/v1.0.9",
+      "releaseUrl": "https://github.com/duxtami/Rapleify/releases/tag/v1.0.10",
       "embeddedIcon": "data:image/webp;base64,UklGRogEAABXRUJQVlA4IHwEAABQGwCdASqAAIAAPj0cjUSiIaESCQU0IAPEtIALZ78S9dn9N/J3oNEi31Q+5/mBpgf8l/yX5S8EdUbxgPqf97/K7WKf1f/T8ZvQA/MP/O/rnrTf7P+T/KP2m/ln9u/4f+Q+AX+U/03/Y9gf9qvZV/WAkT4dy8SKT+rt5rqbYrP1MdO8vS4ox2+kFHROZuQizTqsyQsAo6jU5DA2pj5eLJkK00ZGth0VuHF2SAXqr2idBvX4iPGPNDTnSRS8zG7JpoxbtD9JZzHeXNNUt1LkXqO+1V81s2Trov7uCNXh+Pznw7l4CAD+/keAAFr++tz8PgIBi7am/PtoFqssXO0YnTcAYRUpqRS7/w2sH5pPy6hf4Jxv2/mdS/7J8DuMtpozWZoxv/mCVr7TZD57Hs//HOK6B3NA7pKEUZWy/STbXn4xkGNePOo3eKut95kQa8A9Abyo/p6Bw9F+6581/elvjeqDnqApqeilrOECDr/U3xvDbgLu6Gpjp9O4jP9jbiHdZo+Ur/+89oUMbnL25JODttLm0//8L6DLBMj/fa4s67NY7KkfjeQJij0Foz/h9I8gIySiExeX91Mtr9FG6rTW0ePM0klsoOs0Yg0ewKuF8bVgYa8+n8d+e65x8RaIELOjbKUOd/reF6HFzibW654hLtloPZh63ZeeP3Dngaofp+dTtVDnc4nBRKEXcSVmGd6+dnVDWGZVtpVrR9hiSxBan8nzsXJfKF9nmfOJbYsnG1FDt5EO03Ww74iOc4Y2Mhqa85jJNyrF+tkjXHvYpy6HNWQJyt8MgsbNAlE1eHz8yEfhu2yJyW/Hg8/+0d5HihSP7bTpLAdqdXvThnAKVDv7ZjlEs19UG/pEEGmdqPSdbyNwYFW+teRd6XfNJzP25nfh9lN0lv+fejflf6LSSzIh9FSCKQ9TLW5lcfLiTdM135m4DM/EPrxpRip3HV5tI6+Kw5qtXcOpl5GEW2l5ITijfXjzP58ybef8HdbUYwrcN6inD/Y2YuMMzbz9kUHjjd/jmbGawou3L4iR4LXNjXUfo9CTef+leD5l66ZLsrKn+GxF1NYzaHvipwlGiX9guR3SXVxdg5BFLmYkDWic4v6ZLD1cZQyjQiRdgxYU3NUN24QUtMx/1RyFENRpUXOtaPtnfNOU7rMaNOsM5c9PQc45u4VS7SJt0JdhgOVU4fc1v5k6dwKn0Yo4HEWHKqBeNKOucQWO4qP80QJ9lMUMfdq5wbBIIpU9zCBUFyGquZdayqFgCltVqwN6S+LmkWDN/z2GKNH87QdTRnG9A7FJC66AhvX8FsK/WvR3aSN2+8k2KTzk91AceNAqieaNDJ2dwk3EN3KVqWTxXtA/Vni4SvDMwUp4NUPAhNJFkKmta3cDKJCHoyL3VIpqGP1nfTlN7aNBqX0yYH/RR5UDzlEJeRtK8CZZsM9GjslUyP+hXx404A9FqwZuyl3V/9EKgWYIYBgYdDj3zpG0ezZI38Kru6Ybm8IaBCHvLkSmH4r5PtBpbw1c5eTfAgBG3O6jQAAAAA==",
       "screenshots": [
-        "https://raw.githubusercontent.com/duxtami/Rapleify/5351a464243b47f8fcc6b07025707e0aea91bb6c/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/5351a464243b47f8fcc6b07025707e0aea91bb6c/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/5351a464243b47f8fcc6b07025707e0aea91bb6c/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/5351a464243b47f8fcc6b07025707e0aea91bb6c/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/5351a464243b47f8fcc6b07025707e0aea91bb6c/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-        "https://raw.githubusercontent.com/duxtami/Rapleify/5351a464243b47f8fcc6b07025707e0aea91bb6c/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
+        "https://raw.githubusercontent.com/duxtami/Rapleify/115cdd86a72996ebcd0b16eaa48411a1d5d65e79/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/115cdd86a72996ebcd0b16eaa48411a1d5d65e79/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/115cdd86a72996ebcd0b16eaa48411a1d5d65e79/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/115cdd86a72996ebcd0b16eaa48411a1d5d65e79/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/115cdd86a72996ebcd0b16eaa48411a1d5d65e79/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+        "https://raw.githubusercontent.com/duxtami/Rapleify/115cdd86a72996ebcd0b16eaa48411a1d5d65e79/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
       ],
       "detectedPrice": "free",
       "githubStars": 10,
       "apk": {
-        "name": "Rapleify-v1.0.9-release.apk",
-        "size": 3417371,
-        "download": "https://github.com/duxtami/Rapleify/releases/download/v1.0.9/Rapleify-v1.0.9-release.apk",
+        "name": "Rapleify-v1.0.10-release.apk",
+        "size": 4270426,
+        "download": "https://github.com/duxtami/Rapleify/releases/download/v1.0.10/Rapleify-v1.0.10-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -84957,7 +84957,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 35,
-        "downloadCount": 1,
+        "downloadCount": 55,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "33d02d9d77d3d81e9c3bca78a088689e0291d7bbe50853a7bbc841c3606665a4"
