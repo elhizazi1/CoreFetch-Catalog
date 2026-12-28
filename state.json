@@ -112867,7 +112867,7 @@
           "name": "DroidCar",
           "shortDescription": "Connect an Android phone to a CarPlay head unit, just like an iPhone. No root needed.",
           "longDescription": "Connect an Android phone to a CarPlay head unit, just like an iPhone. No root needed.\n\nDroidCar is built with AI assistance. Sponsor some tokens to keep development going.\n\nDroidCar lets an Android phone take the iPhone's place in wireless CarPlay: the car connects as usual, with no dongle and no changes. Its screen shows DroidCar's launcher with maps, music and your phone's apps, run by the car's touchscreen and knob. No root, only [Shizuku](https://shizuku.rikka.app/). CarLife, ICCOA CarLink and Android Auto head units are experimental.\n\nDashboard: the map on the left is directly usable, music controls on the right (1920×720)\n\nNative mode with Gemini on the car display (experimental)\n\nGoogle Maps and Waze (patched with Morphe) show their Android Auto car screen, see [below](#android-auto-car-screen-for-google-maps-and-waze); the Amap car edition runs as is.\n\nGoogle Maps (Android Auto car screen)\n\nThe layout adapts to the head unit's resolution: wide screens split side by side, narrow screens move the Dock to the bottom to give the map more room.\n\nThe Floating Dock option (Settings > Dock) turns the Dock into a pill over the dashboard and the home screen; beside a full-screen app it goes back to the normal edge-to-edge Dock.\n\nPhone home screen (Material Design 3; follows the phone's dark/light mode and the system accent color)\n\n1. Install DroidCar, then read and accept the disclaimer on first launch.\n\n2. Start Shizuku and grant access from the DroidCar home screen.",
-          "changelog": "## What's changed\n\n### CFMOTO FA85: follow the connection steps of a working sender\n\nFor issue 1. 1.48.295 sent the wrong first message, so the bike never sent its hotspot details and CarPlay could not start.\nThe whole start now follows Slipstream's source: the device name first, no feature list in the session request (the bike closed its hotspot right after ours), the stream starts with its first picture, and nothing is said on the extra Wi-Fi link. Other cars are not affected. Not yet confirmed on the bike.\n\n### Tell the car who has the screen when it asks for it\n\nFor issue 9. A car that asks for its own screen waits for an answer with the new state. DroidCar only said OK, so the button back to the car's menu could do nothing. The answer now carries the state, and music stays with the phone unless the car asks for the sound. Not yet confirmed on the car.\n\n### Keep phone calls on the car when their sound stops\n\nFor issue 9. Call audio that stops is opened again, and the call goes back to the phone if that keeps failing.\nThe dialer's screen leaves the car as soon as a call starts, a ringing call no longer flickers, and a recording map app is no longer shown as the call.\n\n### Move an app that is open on the phone to the car\n\nFor issue 9. Apps that keep a single window, such as Douyin Lite, stayed on the phone and left a black screen on the car.\n\n### CFMOTO: make the bike's buttons and voice key work\n\nThe bike's \"Knob & Buttons\" device reports its up / down buttons as a\nGeneric Desktop Dial (-127 / +127 once per press). Only Wheel and Hat\ncounted as a knob, so every press was logged and dropped. A Dial now\nmoves the focus one step per report; Back and Forward/Set work too.\n\nIts voice key sends siriAction 1 on press and 3 on release, never 2, so\nthe assistant never opened. A 3 right after a 1 now counts as the press.\n\n### Add sponsor links to the README\n\nGitHub Sponsors and Ko-fi badges in the header of all three READMEs, and\nFUNDING.yml for the repository's Sponsor button.\n\n### Show the keyboard in the ICCOA pairing code dialog\n\nThe dialog window got ALT_FOCUSABLE_IM from AlertDialog, which looks for an EditText\nwhen it is created and finds only the Compose view, so tapping the code field never\nopened the keyboard (issue #12, Motorola Android 16).\n\n### Keep the car screen from going black after a while without touches\n\nThe car displays form their own power group, which went to sleep after the screen-off\ntimeout without user activity and could not be woken again: the picture turned black\nwhile the dock stayed (issue #13). User activity is now reported on the car displays\nevery 10 s while they exist.\n\n### Restart the touch service when it never answers\n\nOn one phone the Shizuku service of DroidCar never answered a bind, so the car got the\nfallback screen without touch or sound (issue #4). After about 48 s without an answer\nthe hung service process is ended once and a new one is started.\n\n### Cadillac CT5: use the screen up to its left, top and bottom edges\n\nThe car reports a rectangular safe area, so the dock and controls kept a 178 px empty\ncolumn on the left although only the right shoulder is curved (issue #4). Only the right\nside keeps its inset now.\n\n### Jetour T-1: pause the picture while the car shows its own screen\n\nThe car took the screen after its own button but kept showing CarPlay (issue #9). The\nmode messages match Apple's reference receiver and catplay, so the remaining suspect is\nthe video we kept sending. For this car only, video now pauses while the car holds the\nscreen and resumes from a key frame when it comes back.\n\n### Fill in new issue titles and fields from the report form\n\nThe forms gain a required summary. A workflow then builds the title as\n\"[Type] Car: summary\", moves a log pasted into the wrong field, takes the version and\nphone from the log, labels the protocol, and asks for a log when there is none.\n\n### Update the contributor guide\n\nCFMOTO notes: the 90 s session of issue #1 ended because the bike was switched off,\nand the reporter confirmed the buttons.\n\n### Check Bluetooth before connecting right after Shizuku is authorized\n\nThe connection that continues by itself once Shizuku is authorized skipped the\nBluetooth permission check, so it started without Bluetooth and stayed that way\nalthough the permission was granted a moment later (issue #11).\n\n### Tell the user when the phone keeps stopping Shizuku\n\nWhen the Shizuku server stops three times within 10 minutes, DroidCar asks to set\nShizuku's battery use to no restrictions and allow it to start automatically. On\none Xiaomi it was stopped every 20-50 s, which left DroidCar without touch and\nBluetooth visibility (issue #11).\n\n### Volkswagen: keep calling a car that refuses the phone right after it starts\n\nA Volkswagen refuses the phone for the first 20-40 s after it was switched on. DroidCar called once\nand then restarted the phone's Bluetooth, so the driver had to pair again. A Volkswagen that worked\nbefore is now called every 3 s, sees the same phone identity over Bluetooth and Wi-Fi, and finds the\nCarPlay services while DroidCar is idle. Not confirmed on a car yet (issues #2 and #14).\n\n### Connect on entry to any car that has worked before, whatever its Bluetooth name\n\nWithout a chosen car, only Bluetooth names with a car brand started a connection. \"VW BT 2831\" did\nnot (issue #14).\n\n### Say goodbye to the car before leaving its Wi-Fi\n\nThe end message was sent after the hotspot had been dropped and never arrived; a Volkswagen rebooted\nwhen the stream was stopped (issue #14). Volkswagen and Audi cars also get their screen and sound\nback first. Not confirmed on a car yet.\n\n### Jetour T-1: leave the voice key and the car button to the car\n\nThe steering wheel's voice key opened the phone's assistant and ended the car's own. The \"back to\ncar\" button now only asks the car and waits for it to take the screen. Not confirmed on the car yet\n(issue #9).\n\n### Answer only the phone status a car asks for over Wi-Fi\n\nSome Vo",
+          "changelog": "## What's changed\n\n**Turn the car's volume down before the first connection: the sound is louder than before.**\n\n**第一次連線前請先調低車機音量：聲音會比之前大。**\n\n### Volkswagen: do not let an incoming call restart the head unit\n\nA VW3263 rebooted when the ringtone asked for a sound channel of its own (new in 1.49). Ringtones play\ninside the media sound again on every car, and Volkswagen and Audi units get no separate navigation\nchannel for now. The reader thread no longer fails when the car drops the connection.\n\n### Bring the picture back after the reversing camera or the car's own screen\n\nThe car needs a complete picture to start again and got one only every 30 seconds; now it gets one at\nonce, with the video configuration on BMW MGU-35-P and Magic-Car-Link boxes. The car's CarPlay button is\nalways answered. Untested on both cars.\n\n### Send sound at full level so that the car sets the volume\n\nThe phone keeps a separate volume for this output, often much lower than for Bluetooth. It rises to full\nwithin a few seconds after connecting. Turn the car down before the first connection.\n\n### BMW: use the navigation channel of head units that take only Opus\n\nThe BMW MGU-35-P lists a navigation channel for Opus only and was treated as having none, so navigation\nand music shared one volume. Untested in the car.\n\n### Play Amap's voice on the car's navigation channel\n\nAmap does not mark its prompts as navigation, so they were mixed into the music.\n\n### Log music and calls only while a car shows the projection\n\nTitles and calling apps were logged all day, also without a car.\n\n### Keep the newest half of a full log\n\nA log that reached 2 MB was deleted, also in the middle of a drive.\n\n### Hide private details in logs by default\n\nExported and copied logs went out with Bluetooth addresses and names and Wi-Fi names, and byte dumps held\nthe password of the car's hotspot, positions and serial numbers. The latter are no longer written at all; the\nformer are hidden unless the full log is asked for after an export.\n\n**Full changelog**: https://github.com/ezn24/DroidCar/compare/v1.49.328...v1.49.337\n\n## Download and verify\n\nRelease-signed APK: `DroidCar-v1.49.337-release.apk`\n\n- APK SHA-256: `5edf0f54a498a5118828cb42b9f7ae2431e562d7039942b80f570e1895fe5382`\n- Signing certificate SHA-256: `6c7e708c3f3d7d613844a42851f8c66f10fc5a8de284a5dbbcdf26d1fa50d05d`",
           "icon": "https://raw.githubusercontent.com/ezn24/DroidCar/8abc516bbeda4313e1e8ec0dad390f3281259cee/docs/images/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -112901,18 +112901,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v1.49.328",
-          "version": "1.49.328",
-          "versionName": "1.49.328",
-          "versionCode": "1490328",
-          "releaseUrl": "https://github.com/ezn24/DroidCar/releases/tag/v1.49.328",
-          "publishedAt": "2026-12-25T05:33:21Z",
+          "releaseTag": "v1.49.337",
+          "version": "1.49.337",
+          "versionName": "1.49.337",
+          "versionCode": "1490337",
+          "releaseUrl": "https://github.com/ezn24/DroidCar/releases/tag/v1.49.337",
+          "publishedAt": "2026-12-28T07:35:37Z",
           "apk": {
-            "name": "DroidCar-v1.49.328-release.apk",
-            "id": 938753887,
-            "download": "https://github.com/ezn24/DroidCar/releases/download/v1.49.328/DroidCar-v1.49.328-release.apk",
-            "size": 38410717,
-            "sha256": "f60f9cf51ab1f892371dff0eab6b0f443401b099a6d504df93efd501d2aa1330",
+            "name": "DroidCar-v1.49.337-release.apk",
+            "id": 956961824,
+            "download": "https://github.com/ezn24/DroidCar/releases/download/v1.49.337/DroidCar-v1.49.337-release.apk",
+            "size": 38445457,
+            "sha256": "5edf0f54a498a5118828cb42b9f7ae2431e562d7039942b80f570e1895fe5382",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6c7e708c3f3d7d613844a42851f8c66f10fc5a8de284a5dbbcdf26d1fa50d05d"
@@ -112990,7 +112990,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 34,
-            "downloadCount": 5
+            "downloadCount": 19
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -234215,7 +234215,7 @@
           "name": "LocalAdb",
           "shortDescription": "LocalAdb is an on-device Android ADB client and native Shizuku-compatible",
           "longDescription": "LocalAdb is an on-device Android ADB client and native Shizuku-compatible\n\nmanager. It uses the N2K02 theme and updater, the canonical mRadio single\n\nheader and VRec-style Home status cards.\n\nShizuku manager, and LocalAdb's verified Android permissions. Only Home has\n\nthe Shizuku **Stop / Restart** actions, automatic recovery details, and\n\nselectable startup diagnostics. The permissions card names the **actual\n\nAndroid read-back grants** (Nearby Wi-Fi, Local network, Secure settings\n\nwhen eligible); no placeholder/mock permissions are shown. Counts of\n\nShizuku clients and eligible Android grants are populated from a live scan.\n\nShizuku authorization badges, compact app statistics, search and\n\nUser/System/Disabled/Hidden and Android grant filters. Shizuku API access\n\nand Android development permissions retain separate confirmation and",
-          "changelog": "## LocalAdb 4.2\nVersion code: 100413\n\n### What's new\n- More reliable in-app updates (shared theme 0.1.19, updater 0.1.46) (#40)\n\n### Install\nDownload the APK below and install it on your phone.\n\n_Built from `85a289e` · changes since `v4.1`_",
+          "changelog": "## LocalAdb 4.3\nVersion code: 100415\n\n### What's new\n- Light vibration feedback on buttons, switches and menus (shared theme 0.1.20) (#41)\n\n### Install\nDownload the APK below and install it on your phone.\n\n_Built from `a116aac` · changes since `v4.2`_",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -234245,18 +234245,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnYCAABXRUJQVlA4IGoCAACwEgCdASqwALAAPj0ejUUiIaEQJQAgA8Szt3C5SIAxPc/+pdEwDhBlAqXfi4+oek59V4rUo1jkRc4ciLnDkRc4ciLnBXQezR1NYQfyd5JU31U4mkWLlhM7Gsv1iHll4BrFjI4tiWbNcwTxwViNS49G13CMKtmSDRtlVMgebcYvCAFKWyW+MoMdTN4JM6RrHIi5w5EXOHIi5w5EXOHHIAD+/3qxPbKBPW//43+rXyZDgAABN6dz/2oV//mn/53B+ddgV/UEESyQgfID5aU+gSLcAzOBL1AqY5v0i5ijdzpMfnAI/m/9vIWhmKjdn/8xjMyugLPb+ZAHGAJ9ZQ6NArHEpKd8M/5FWbtaZ0nOLEfW1RGfyqXH1g7Wmy1VYoZA32KUWINPB5ySmNS3t2r2QjJeUTXJ5AXtNjEYFkDb1m/hMAJG8Zf7+FoSaKTij2wCO2FvqQKnCZQr5y1IGUJNAnZm2+e4bPW50dxgTDjxgW/f7NhVYJG48A4i0C7YSxqJxHzQDFhHfAtoDPMh03+oRUYwy2z4Hpp2sw5A3JthNc9ZFa/ckA0CRtsiu9QVv8OguVwB0nsyfqey/zAyuUatb6Lpz0epa+vPeiUNFT+bz+tbwSkFWWgFukkdR5qzRID2hWZFQY+m4PatSWhXGkypkd76biNxWnxv7k3IP42f2FaAOWf6VDHMzDG1Ty1OMN6siS7I5+BwW2MUY6F/Qc0CjVpo0oiHcqbg0//dVnHqfx+KjncfdF0EVNy/h0IyIIl34RyKfRO//y9P87g+gyAJrfa/hVfdqKlPqtp9ZWpzb+o6b0OATK4CAAAAAAA=",
-          "releaseTag": "v4.2",
-          "version": "4.2",
-          "versionName": "4.2",
-          "versionCode": "100413",
-          "releaseUrl": "https://github.com/N2K02/LocalAdb/releases/tag/v4.2",
-          "publishedAt": "2026-12-27T07:23:35Z",
+          "releaseTag": "v4.3",
+          "version": "4.3",
+          "versionName": "4.3",
+          "versionCode": "100415",
+          "releaseUrl": "https://github.com/N2K02/LocalAdb/releases/tag/v4.3",
+          "publishedAt": "2026-12-28T07:32:15Z",
           "apk": {
-            "name": "LocalAdb-4.2.apk",
-            "id": 950918357,
-            "download": "https://github.com/N2K02/LocalAdb/releases/download/v4.2/LocalAdb-4.2.apk",
+            "name": "LocalAdb-4.3.apk",
+            "id": 956948435,
+            "download": "https://github.com/N2K02/LocalAdb/releases/download/v4.3/LocalAdb-4.3.apk",
             "size": 17622782,
-            "sha256": "a1b3865e436d292e412761bf43b555f6848da37e6b876584ca94b9722584facb",
+            "sha256": "a359765e9e91b2d1994616bc8d280929cf3c29cb0e1cd66f843486861297447c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "efd54002a33191e0c4206e2cd68575f2e175a0b4b4dd82c9a778c757aa13e56c"
@@ -234325,7 +234325,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 1
+            "downloadCount": 2
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -284484,7 +284484,7 @@
           "name": "iCode",
           "shortDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.",
           "longDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.\n\niCode is a phone-first Kotlin and Jetpack Compose development environment for ARM64 Android devices. Supported tablets currently use the same single-surface phone shell at every width; adaptive tablet and landscape layouts remain [roadmap work](docs/roadmap.md#adaptive-tablet-landscape-foldable-and-multi-window-shell). iCode keeps workspaces in the app's private storage, exposes them through Android's system document provider, and gives the editor, Git, search, terminal, language servers, and assistant one consistent view of those files.\n\niCode is local-first: workspace editing, local Git operations, search, and terminal execution do not require an iCode account or hosted workspace. Features that inherently use a network do send data outside the device. These include configured Git remotes, AI and speech providers, remote MCP servers, runtime and tool downloads, updates, reports, and opt-in device facts. See [Privacy](PRIVACY.md) for the exact boundaries.\n\nCapabilities in the current source tree may not yet be in the latest public APK, and some device/provider combinations still need acceptance testing. Check the [changelog](CHANGELOG.md), [documentation status](docs/README.md), and [roadmap](docs/roadmap.md) before relying on a capability for production work.\n\nDownload an APK and its checksum from [GitHub Releases](https://github.com/itzmejanak/iCode/releases), verify the published SHA-256, and install the APK through Android.\n\nThe Linux runtime is a separate, checksum-verified download. iCode requests it when a runtime-backed feature needs it, and you decide whether to begin the download. The APK does not silently download the runtime on first launch. Optional developer tools are installed only when you request or approve them.\n\nPermissions are requested in context and are not all required for ordinary editing:\n\nStable, beta, preview, staging, and debug builds use separate application IDs and data. Published beta and preview builds update only within their own channels. See [Build and release](docs/build-and-release.md#build-types-package-ids-and-channels).\n\nSee [Build and release](docs/build-and-release.md#prerequisites) for the complete prerequisite, variant, signing, CI, and release contract. For a local debug build, install these host prerequisites:\n\nSet `ANDROID_HOME` or provide the SDK path in `local.properties`, then build:\n\ngit clone --recurse-submodules https://github.com/itzmejanak/iCode.git\n\ngit submodule update --init --recursive",
-          "changelog": "### Added\n\n- Native **Coding Agents** architecture powered by a bundled Go `agentd` supervisor and persistent PRoot host, supporting **OpenCode**, **Claude Code**, **Codex**, **DeepSeek Harness**, **Antigravity (ACP)**, and **LarpCode** (isolated install, WARP/MASQUE network settings, and auto-retry on IP rotation).\n- Unified **iCode MCP Superpower Bridge** exposing iCode tools (workspace, language services, terminals, phone control, providers, and voice) directly to coding agents.\n- Dynamic **slash command discovery and execution** across coding agents, plus workspace-aware command catalogs.\n- One shared **iCode Permission Policy** enforced consistently across all coding agents and iCode MCP hops (#87).\n- Per-harness **context budget and compaction meter** with a detailed usage/threshold popover and strict cross-agent session isolation.\n- Decoupled live streaming and a windowed chat feed for responsive long sessions.\n\n### Changed\n\n- Refined the assistant composer and coding-agent surfaces: moved the workspace folder action before the mode chip, tightened model/thinking/mode controls, moved **Rewind Workspace** into the overflow menu, surfaced active-agent permission boundaries, and removed cluttered status tags across agent pages.\n- Hardened cross-harness tool step execution with grouped parallel tool calls, canonical tool aliases, on-demand full step output loading, and distinct `Stopped` vs. `Failed` status labels.\n\n### Fixed\n\n- Fixed ElevenLabs text-to-speech and voice listing failing when using restricted API keys that lack `models_read` permission (#78).\n- Fixed Codex installation to resolve official releases directly without brittle install scripts and report determinate download progress.\n- Fixed fresh-install LarpCode WARP toggle failures under Android PRoot by stripping upstream gzip corruption and proactively wrapping `usque` DNS resolution.",
+          "changelog": "### Added\n\n- Unified **Phone Control Architecture** with capability matrix, deterministic Internal/UI/Cooperative router, shared policy tiers (`Free` / `Notify` / `Confirm` / `Never`), redacted audit trail, versioned foreground/snapshot observer, and context-aware scroll capture across native Assistant and all six coding agents (#81, #82, #83).\n- General **Android Package Catalog** (without `QUERY_ALL_PACKAGES`), unified **Typed Intent & App Launcher** with ambiguity and foreground verification, and redacted **Typed Clipboard** operations with foreground honesty and safe undo (#84, #85, #86).\n- Device-level **P1/P2 Phone Capabilities**: device state & settings (`phone_settings`), authorized active notifications (`phone_notifications`), scoped MediaStore & SAF documents (`phone_media`), and legitimate package management (`phone_package_ops`).\n- Dedicated **Control Policy** page (`Settings › Assistant › Phone Control › Control Policy`) with `Strict` / `Balanced` / `Autonomous` presets, compact tap-to-cycle tier rows with inline 4-way expand, and `Policy` / `Activity` on iCode's bottom bar.\n- **Real-time Update & Website Checks** with immediate startup/resume checks, 2-minute foreground live ticks, offline-to-online reconnect catch-up, conditional `ETag / 304` requests, 15-minute background WorkManager release/notice alerts (`App updates` channel), and a clean app-wide centered update modal.\n\n### Changed\n\n- Unified the floating chat menu's **Switch Model** view 1:1 with the in-app searchable model index, sharing `AnswererModelIndex` with live search, filter rail, square-rounded badges, and auth notices.\n- Added debounced foreground status refresh and `Update` status labels for coding agents.\n\n### Fixed\n\n- Eliminated false `SCREEN_CHANGED` rejections on fresh snapshots, `phone_fill` field-1 aborts, and stale transition activity reads during app launches.\n- Fixed Chrome and launchable system-app ranking in the package catalog and inline settled screen reporting for external MCP coding-agent turns.\n- Fixed NDK (Side by side) 27.0.12077973 and 28.2.13676358 checksum mismatch errors by refreshing their pinned archive hashes/sizes, requesting identity encoding on binary downloads, and reading live runtime manifest overrides without requiring an app restart (#88).",
           "icon": "https://raw.githubusercontent.com/itzmejanak/iCode/08ae73751de9600c4e1b793e0e2ae4fe7498821c/app/src/beta/res/drawable-hdpi/icode_launcher_art.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -284516,18 +284516,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.0.0",
-          "version": "1.0.0",
-          "versionName": "1.0.0",
-          "versionCode": "10000900",
-          "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.0.0",
-          "publishedAt": "2026-12-28T00:14:09Z",
+          "releaseTag": "v1.1.0",
+          "version": "1.1.0",
+          "versionName": "1.1.0",
+          "versionCode": "10100900",
+          "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.1.0",
+          "publishedAt": "2026-12-28T07:42:42Z",
           "apk": {
-            "name": "iCode-1.0.0-arm64-v8a.apk",
-            "id": 955190796,
-            "download": "https://github.com/itzmejanak/iCode/releases/download/v1.0.0/iCode-1.0.0-arm64-v8a.apk",
-            "size": 28172069,
-            "sha256": "1fbee3e5390ccd69f6abc008b4e2150d438cf683ac9b7c644b4fdb6c337ce666",
+            "name": "iCode-1.1.0-arm64-v8a.apk",
+            "id": 956991134,
+            "download": "https://github.com/itzmejanak/iCode/releases/download/v1.1.0/iCode-1.1.0-arm64-v8a.apk",
+            "size": 28372773,
+            "sha256": "e12428a5af26b63f2c34d0d74448f24a57aef94e92e4dbdfa369b78081b3ac5c",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9540af0ae1228a4be023bd4b92a2b18ccc898c2f0acc5aa01e63b14b62472f67"
@@ -284555,6 +284555,22 @@
                 "name": "android.permission.POST_NOTIFICATIONS"
               },
               {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdk": 32
+              },
+              {
+                "name": "android.permission.READ_MEDIA_AUDIO"
+              },
+              {
+                "name": "android.permission.READ_MEDIA_IMAGES"
+              },
+              {
+                "name": "android.permission.READ_MEDIA_VIDEO"
+              },
+              {
+                "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+              },
+              {
                 "name": "android.permission.RECEIVE_BOOT_COMPLETED"
               },
               {
@@ -284570,6 +284586,9 @@
                 "name": "android.permission.WAKE_LOCK"
               },
               {
+                "name": "android.permission.WRITE_SETTINGS"
+              },
+              {
                 "name": "dev.icode.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               },
               {
@@ -284578,7 +284597,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 36,
-            "downloadCount": 7
+            "downloadCount": 12
           },
           "variants": []
         }
@@ -306322,7 +306341,7 @@
           "name": "NJUScheduleX Android",
           "shortDescription": "基于 Miuix 的南京大学课表与校园自动化应用。课表可离线查看，支持教务导入、学习管理和按课表执行的自动化。",
           "longDescription": "基于 Miuix 的南京大学课表与校园自动化应用。课表可离线查看，支持教务导入、学习管理和按课表执行的自动化。\n\n发布后，从仓库右侧的 **Releases** 下载 arm64-v8a 签名 APK。使用相同签名的后续 APK 可以覆盖安装。\n\nAndroid 13 及以上。小米超级岛需要兼容的 HyperOS 版本及系统授权。高级设置中的 Root 入口限小米、Redmi 和 POCO，Shizuku / Sui 是另一种可选权限来源。后台自动化配置一次后可在手机重启并首次解锁时恢复，提交系统闹钟还取决于时钟应用和所选权限来源。\n\n从主导航顶栏的头像进入校园账号页，可以查看登录状态并设置本机显示名和头像。账号密码与滑块在校方页面输入，首选来源的课表会话会在本机加密保存用于同步。备份不包含会话。会话到期后需重新登录。学校服务可能需要校园网或校方 VPN。\n\n需要 JDK 25、Android SDK Platform 37.2，以及仓库中的 Gradle Wrapper。用 Android Studio 生成 `local.properties`，或设置 `ANDROID_HOME`。\n\n./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug\n\nnode --test app/src/test/js/school-extract.test.cjs\n\nWindows 上使用 `gradlew.bat`。调试 APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。\n\n项目采用 [Apache-2.0](LICENSE)。界面与工作流参考 MiuixGuiTemplate，第三方依赖和参考项目见[第三方许可与致谢](app/src/main/assets/licenses/NOTICES.txt)。应用的「设置 → 关于」可离线查看相关许可。",
-          "changelog": "> 发布于 2026-12-24\n\n### 优化\n\n- **依赖**：Miuix 升级至 0.9.5-rc06，同步更新 Compose BOM、AndroidX 与 CommonMark。\n- **页面转场**：进入二级页面或返回时，底栏跟随首页一起移动。\n- **Root 操作**：后台命令限制输出长度并并发读取输出，超时后及时终止，避免长时间阻塞。\n\n### 修复\n\n- **超级岛提示行**：地点标签和地点值恢复在展开态底部提示行分列显示，不再与状态标签合并；自定义地点标签照常编辑和显示。\n- **备份导入**：解析前检查文件大小与 JSON 嵌套深度，避免异常备份导致解析溢出。",
+          "changelog": "> 发布于 2026-12-28\n\n### 优化\n\n- **课表模糊**：优化课表页顶部与底部的渐变模糊采样；使用自定义壁纸时边缘只渐变模糊强度，不叠加透明度或底色渐变，避免边缘穿帮。\n\n### 修复\n\n- **课程搜索**：从搜索结果进入课程详情时改用标准页面转场，返回后保留搜索内容与结果位置。",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -306355,18 +306374,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRjgFAABXRUJQVlA4ICwFAACwIQCdASqAAIAAPj0cjEMiIaGYC4QgIAPEsQBpkQs/a9Tg6T+Qv5AdU1vH3d4x8+vVD5O9Rn+A9jXmAfph/of6N1lvMB+s37Ve9t/ivUj6Bn9p/sfWKegB/APPd/XL4Uv3F/bXMXvDX9k7N/8ZXQ/5D5ZtQv/g8lE9gNGg48OK3/eem/nNecv+1/fvgM/kX9p/5XXe9DD9nTGqnrYtad3mrBbpvrqa1ikFQeVLRj9s0pmf9uk6Zj9inK5AYosby4sigcuV/SSDb/DWkyHtQWiJAIg0Q6FayyyJ9hT4t62gkv+D/zdkRTembz5PoIYMPlQ6U7Xtt3sLWilmo2AGlRJNxACd6EczY7YqiAgUddmZgsz+b5DrQAD++8Er918U8U8Y+P4eUzdA6AABcj98OuSV5M7fvgMSlj8GBoxOtsoukEZr3XJMTISuA8ubT/7ToCPjYJptwxZgJYQbHZNL/1v2v/aFVFvHEOXK8Q2kBr3L5GbF6km4xFp9/dU4AqgWXP2tDR1kpQ43H0PBQG1dGe4BjMf5iqj0y3RIY7HCRtR44vOC4LL4ju3tnRiLTI+ZkPfZCeDT4md4MffobfCu3Xz/Yk8hGNq5G2OPeIxIlZmT4mKI00QplBljBUwOq+zhdr/v0unWsHy7W+fRTyznPy6n+Yef5YZ8ZH8eqP20bxXhYoDJX396uU3pmeUgM3anxHn3LKoqGZuXMNlbjas7CDWvHwlMNylqFsCBtaFDPqk2kV+D2PYPotS+sVjjVQLLqXzpLxy1qKUWdUv0JEnz6uAcrRVGb777T4P5UB58HR0TUbGZoHFJqhap9lHB4FHSptdrfbzyzfG4lzKVeua1jdtv3worC08YryVHPnO5QzjpEym/BnQfn3tyPj7D/2e6ZiJLqGkz9f2uZ9I6Jg1kpYcuQTmbd8rHMM1vmZnLrFefv1c8cjVHmEF8Y8YZxlaYBSXnPCGxc1ofoX2F6Qzl5SA9dsoM0ptlewNgTfxz1gBnEduaWoP38IAfjySwmgJQVbBZKq9jy5GN53bqeMNLgdbVfLwtfxM1ria40RR74I9F/2/LzcJIT/TsRpKXSuteGwrKzAOPPtYhkxXESDUh0qRnRSS0uAvPKlMOCS5c3V/U6yhQle96sBLqg6eSl1QdNyk1o3pjr6W6umtJQ2+fyMiWlwIj4/r6sVEKPumtoVvYb0pEN4nPiaUKCfIT9v/yAm8egJ2JFnVXlWf/RRh3iWl7z0dezSRjioZOCYNibPkfBcBr2gKWMxVOgAqaFT+upQLI1Bchwdla1NbLxZDJlXfgf5T8WUWgdT4kp1rUJRdI1olEHX9lTkqSH6GMZjR7+4dvMS/lmojNhKBqXsGtZuRZNH+Q+3Bny6Je1kELO7oAqYuZPr4WqRnqg8gNE/+OwO3Yr39UVAIm/O0h7ngM2bxbszBn7GxngiinhgT3c0N7IJ0100RmO93BGQWnRy4l6JHM+jgCbtTGs85GPZg7Ua6InxJmnL+i432ErQ5r1WiD/j07562H4yUJfFj1ueV+KRY3UgnU5YghJXdVJIPONF6Yw3/U+NdLNiZEkq2+JBy3KNUTJr14OcnZiRO0d4JZfDPc8nPHhRRJ7D1cUgruM/PKblJFs8LqG+38+Dnkck6v5uACBMahKjG4O0Yz4QUHg1b/a7ricUKDfTlnQWU14Qq8sxnFbSFjbAIVodYRFv3JW6vE8ObeleDcdpi6/apwLKXOcvvZGqiIFNNbmHtKbI8h+pxwlRTvlEAAAAAA",
-          "releaseTag": "0.7.1",
-          "version": "0.7.1",
-          "versionName": "0.7.1",
-          "versionCode": "13",
-          "releaseUrl": "https://github.com/Ianzb/NJUScheduleX_Android/releases/tag/0.7.1",
-          "publishedAt": "2026-12-24T09:08:51Z",
+          "releaseTag": "0.7.2",
+          "version": "0.7.2",
+          "versionName": "0.7.2",
+          "versionCode": "14",
+          "releaseUrl": "https://github.com/Ianzb/NJUScheduleX_Android/releases/tag/0.7.2",
+          "publishedAt": "2026-12-28T07:29:55Z",
           "apk": {
-            "name": "NJUScheduleX_0.7.1.apk",
-            "id": 933474335,
-            "download": "https://github.com/Ianzb/NJUScheduleX_Android/releases/download/0.7.1/NJUScheduleX_0.7.1.apk",
-            "size": 2865367,
-            "sha256": "9ee9c6ef8b7e742d9d31b7b571a1cbe5829486d156a666e1f6c16a3b1da1d5cf",
+            "name": "NJUScheduleX_0.7.2.apk",
+            "id": 956939451,
+            "download": "https://github.com/Ianzb/NJUScheduleX_Android/releases/download/0.7.2/NJUScheduleX_0.7.2.apk",
+            "size": 2865483,
+            "sha256": "edf4a0d79d1444c93dca4a4e1f210dc958d76bfc2dd355f334ec8d1c2dade9bf",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5cad48af3274af7ac3209556f9b58e5dd07d30745bbf5a1d13e2050f0a4c3f11"
@@ -306420,7 +306439,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 37,
-            "downloadCount": 2
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -423253,7 +423272,7 @@
           "name": "PJM",
           "shortDescription": "PJM 是一个 Android 本地文件资源柜应用。它把图片、视频、音频、压缩包等文件收进应用的私有目录统一管理，支持分类浏览、批量操作、内容去重，并能以自定义的 `.pjm` 容器格式打包文件用于对外分享。",
           "longDescription": "PJM 是一个 Android 本地文件资源柜应用。它把图片、视频、音频、压缩包等文件收进应用的私有目录统一管理，支持分类浏览、批量操作、内容去重，并能以自定义的 `.pjm` 容器格式打包文件用于对外分享。\n\n`.pjm` 的字节变换采用**固定密钥的异或（XOR）**，密钥硬编码在应用源码里。它的设计目标是：\n\n读端**同时兼容全部历史版本**（按容器自带的版本字节/魔数自动判别），历史容器不会失效。\n\nOffice 类文档按「只取文字、不复制版式」处理——手机窄屏上的分栏与页面尺寸只会又挤又乱。\n\n1. **指明 SDK 位置**。在项目根目录建一个 `local.properties`（已被 `.gitignore` 排除，不会误提交）：\n\n或者设环境变量 `ANDROID_HOME`。两者都没有时的报错是 `SDK location not found`。\n\n2. **手动装 NDK 与 CMake**（AGP 不会自动下载，缺了会在配置阶段失败）：\n\nsdkmanager \"platforms;android-37.1\" \"build-tools;36.1.0\" \"ndk;28.2.13676358\" \"cmake;3.22.1\"\n\n注意平台包名带次版本号，且**必须装 37.1 而不是 37.0**：Compose 1.13.x 的 AAR 元数据写着\n\n`minCompileSdk=37` + `minCompileMinorSdk=1`，装 37.0 会在 `checkDebugAarMetadata` 阶段失败\n\n（报错形如 *requires ... version 37.1 or later*），而不是编译时报错。这与\n\n`app/build.gradle.kts` 里的 `compileSdk = 37` + `compileSdkMinor = 1` 是同一件事的两种写法",
-          "changelog": "## PJM 2.3.4\n\n本版新增 AI 实时过程展示、联网搜索连通性测试与插件页折叠，并修复此前一批体验问题。\n\n- AI 对话实时显示思考增量与工具执行状态，默认展开可折叠，不必等整轮结束\n- 修复模型连续调用工具后最后一轮未给文字总结时误报「服务返回了空内容」：以工具回执兜底展示\n- 联网搜索设置新增「测试连通性」按钮，直接显示连通结果或失败原因\n- 插件页折叠「管理/导入插件」，已装插件默认显示前 2 个，可展开查看全部\n- 删除确认弹窗默认全选；修复 AI 上下文预算显示原始资源 ID（2131624058）\n- 库内右侧快速滚动滑条上下留安全距、拖动映射按滑块中心换算；状态栏常驻通知小字留空\n- 导入与加密批量任务 FIFO 排队；新增「空闲时预计算图片哈希」开关（默认关闭）\n- 修复 Telegram 等来源 UTF-8 被按拉丁-1 误解码与数字 ID 两类中文乱码文件名\n\nAPK SHA-256: `78794312C5DCC2E567510587A86DBA16FB75E3E54AB273E24121D97230AC6D29`\n\n附带 `PJM-Link.zip`（电脑端传输脚本）。",
+          "changelog": "## PJM 2.3.5 — 2026-12-28\n\n本版在 2.3.4 的基础上完成 16 个提交的审查修复与工程治理，涵盖真实缺陷修复、AI 实时过程展示改善、加密原语统一与构建内存管理。\n\n### 问题修复\n\n- **SAF 子树授权路径兼容**：修复 `isCoveredBySafTreeIds` 仅归一化 `/storage/emulated/0`、未处理 `/sdcard/...` 别名的问题；此前对 `/sdcard/Download/...` 这类路径，即便已授予 `primary:Download` 子树权限也会被误判为未覆盖，导致目录选择与接管给出错误提示。两种路径写法现一致。\n- **工具调用空内容兜底**：模型连续调用工具后最后一轮没有给文字总结时，不再整轮报「服务返回了空内容」，改为以本轮工具回执作为回答，并正确剥离内部边界标记。\n- **AI 实时过程展示修正**：标题步数按工具调用次数统计（此前 Started+Finished 各计 1 导致双算）；已结束工具按实际结局区分「已执行 / 被授权策略拒绝 / 执行失败」，不再把拒绝显示成已执行。\n- **插件流式思考接入**：`PjmPluginProvider` 的 `reasoning` 流事件此前被丢弃，现已接入实时思考展示；轮次结束（含取消）时通过 `ReasoningSink` 清理接收器，避免并发串台。\n- **阅读器正则热路径**：`RtfText` 每段、`ChapterDetection` 每章归一化时重复编译正则的问题已改为对象级常量，长书解析不再为每段重复编译。\n\n### 界面与体验\n\n- 插件页「管理 / 导入插件」折叠按钮改用统一的 ChevronDown / ChevronRight 箭头图标，与实时过程块、RoundProcess 折叠语义一致。\n- 插件卸载确认按钮改用统一的 `DangerConfirmButton`（实心红 + 白字），与删除确认弹窗的危险操作强度一致。\n- 实时过程块中只有标题的纯状态事件不再绘制空白内容框。\n\n### 工程与安全治理\n\n- **统一 AndroidKeyStore 加密原语**：将 `AiCredentialStore`、`ArchivePasswordStore`、`SearchCredentialCipher` 中四处重复的 AES-GCM 密钥生成/加解密逻辑合并到 `KeystoreCipher`，保留全部原有密钥别名与 `v1:` 密文格式；新增源码级契约测试钉住跨版本兼容。\n- **编译警告清零**：清理冗余 Elvis、多余安全调用、恒真判断、deprecated override、unchecked cast 与 FlowPreview 等告警；`MainApplication` 内存回调拆为 `PjmMemoryCallbacks.kt`，`FileUtils` 规范名分享副本拆为 `NamedShareFile.kt`，`MediaAudioViewer` 定时滚轮拆为 `AudioSleepTimerPanel.kt`，`ReaderScreen` 常量与纯映射拆为 `ReaderTokens.kt`。\n- **构建内存治理**：Gradle 守护进程堆 4G → 3G、元空间 1G → 768M，Kotlin daemon 单独限 2G；新增 `org.gradle.daemon.idletimeout=600000`（空闲 10 分钟自动回收），`gate4.bat` 结束自动 `--stop`，避免数 GB JVM 长期驻留。\n- **类大小基线收紧**：下调 9 个已瘦身文件的上限并移除 1 个已降到阈值内的条目；删除嵌套重复的 `gate4-groups/gate4-groups/` 副本。\n- **新增纯 JVM 单测**：`KeystoreCipherContractTest`、`NamedShareFileTest`、`FolderSelectionPolicyTest`，计入 JaCoCo 覆盖。\n\n### 验证与下载\n\n- 完整门禁 `gate4.bat` 12 项全绿（编译 / ktlint / 守卫 / 编码 / 架构 / 设计令牌 / 类大小 / Debug+Release 单测 / 覆盖率 / Lint / R8）。\n- `app-release.apk` SHA-256：`6EB24D6D104F55F185A10ECC3DFD31376F5B54B82B5CEC6A4EF7883391DE4B48`（versionCode 81 / 2.3.5，v2 签名校验通过，模拟器安装启动无崩溃）。\n- 附带 `PJM-Link.zip`（电脑端传输脚本）。",
           "icon": "https://raw.githubusercontent.com/dhhxfggg2023/PJM/177197feefa93490f5dd7a7c0715280988fd22c8/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -423287,18 +423306,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.3.4",
-          "version": "2.3.4",
-          "versionName": "2.3.4",
-          "versionCode": "80",
-          "releaseUrl": "https://github.com/dhhxfggg2023/PJM/releases/tag/v2.3.4",
-          "publishedAt": "2026-12-27T16:12:41Z",
+          "releaseTag": "v2.3.5",
+          "version": "2.3.5",
+          "versionName": "2.3.5",
+          "versionCode": "81",
+          "releaseUrl": "https://github.com/dhhxfggg2023/PJM/releases/tag/v2.3.5",
+          "publishedAt": "2026-12-28T07:36:28Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 953155456,
-            "download": "https://github.com/dhhxfggg2023/PJM/releases/download/v2.3.4/app-release.apk",
+            "id": 956941994,
+            "download": "https://github.com/dhhxfggg2023/PJM/releases/download/v2.3.5/app-release.apk",
             "size": 8261461,
-            "sha256": "78794312c5dcc2e567510587a86dba16fb75e3e54ab273e24121d97230ac6d29",
+            "sha256": "6eb24d6d104f55f185a10ecc3dfd31376f5b54b82b5cec6a4ef7883391de4b48",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f1e9ce5d429ba20404b165d8cc68bbe965c693548fea4e6a9ed0a81f6291c3cf"
@@ -423369,7 +423388,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 35,
-            "downloadCount": 2
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -634634,6 +634653,95 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2577,
+      "totalApps": 926,
+      "sourceTypes": {
+        "open_source": 356,
+        "source_available": 524,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 751,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 884,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 699,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T09:46:33.489391+00:00",
+      "checked": 6,
+      "apiRequests": 12,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 5,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
