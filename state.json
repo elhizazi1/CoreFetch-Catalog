@@ -605215,7 +605215,7 @@
           "name": "PavlikEQ",
           "shortDescription": "5-32 band equalizer with 6,033 offline AutoEQ profiles and live visualizers",
           "longDescription": "PavlikEQ lets you tune audio from other Android apps using the built-in DynamicsProcessing effect. No root required.\n\nFeatures:\n- Parametric equalizer with 5 to 32 bands, 7 filter types, adjustable gain (±15 dB), frequency, Q factor, stereo balance, optional independent L/R EQ, and 8 presets.\n- 6,033 offline AutoEQ v2 headphone profiles with ranked fuzzy search, filters, curve preview, and adjustable correction strength.\n- Regularized weighted least-squares curve fitting mapped to 32 DynamicsProcessing bands with sample-rate-aware routing.\n- Per-output device profiles with custom aliases, optional Bluetooth/USB disambiguation, per-app compatibility rules, and Quick Settings tile.\n- Unified automatic headroom, configurable peak limiter, optional multi-band compressor, and latency mode selector.\n- Interactive EQ curve plus live spectrum, waveform, and orbit visualizers.\n- Light/Dark/System themes, customizable accent colors (10 presets + custom HEX/HSV), English & Russian interface, and adaptive tablet/landscape layouts.\n- Zero-permission SAF full backup/restore and ParametricEQ.txt / GraphicEQ.txt import/export.\n- Optional enhanced audio session detection via Shizuku or an ADB DUMP permission grant.\n\nPrivacy & permissions:\n- No internet permission, no ads, no tracking, no Google Play Services.\n- RECORD_AUDIO is only used by Android's Visualizer API for the optional live displays; microphone audio is never recorded or stored.\n- BLUETOOTH_CONNECT is strictly optional for Bluetooth profile disambiguation.\n- REQUEST_IGNORE_BATTERY_OPTIMIZATIONS is optional so users can exempt PavlikEQ from Doze in background.\n- DUMP is an optional protected permission used only to detect non-broadcast player sessions via dumpsys media.audio_flinger.\n\nRequirements:\n- Android 9 (API 28) or newer.\n- Equalizer effectiveness depends on device, audio output, and player (direct/offloaded playback may bypass system effects).",
-          "changelog": "Major update bringing a rewritten DSP pipeline, AutoEQ v2, routing controls, and a refreshed UI with themes, accent colors, and English/Russian localization.\n\n### Highlights\n- **DSP & Reliability:** 5–32 configurable bands (`EqConfig` v3), 7 filter types, weighted least-squares curve fitting, configurable limiter/compressor (MBC), sample-rate-aware routing, unified post-gain headroom, and fixed session-0 effect flapping.\n- **AutoEQ v2 & Backups:** 6,033 profiles at 127-band resolution with ranked fuzzy search, filters, and curve preview; SHA-256 verified SAF backup/restore and `ParametricEQ.txt` / `GraphicEQ.txt` import/export.\n- **Routing & System:** Device Profile Manager with custom wired aliases, per-app compatibility rules, Quick Settings tile, diagnostics export, and background-protection settings screen.\n- **UI & Customization:** System (default) / Light / Dark themes, reworked Light theme with exact accent color parity, accent color picker (10 presets + custom HEX/HSV), EN/RU language switcher, adaptive tablet/landscape layouts, interactive response chart, and smoother visualizers.\n\n### Notes\n- Android 9 (API 28) or newer. No root required; Shizuku / ADB `DUMP` remains optional.\n- `app/src/main/AndroidManifest.xml` adds opt-in `BLUETOOTH_CONNECT` (for optional BT/USB disambiguation) and `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (for background reliability).\n- Upgrading from v1.0.1 preserves saved settings (`v1/v2 → v3` migration) and uses the same release signing certificate.\n- Known limitations: `DynamicsProcessing` uses a 32-band magnitude grid and sample-domain peak limiter (no true-peak API), and `OFFLOAD`/`DIRECT`/`MMAP` playback may bypass global session 0.\n\nSee the full [CHANGELOG](https://github.com/lengaberk-corp/pavlikeq/blob/v1.1.0/CHANGELOG.md).\n\n### Signing certificate SHA-256\n`eb9efabb8b9878204ca9f9b1bb8ae18062cf415ea136e08dbe60ca7a161d9b7b`",
+          "changelog": "Quality-of-life and visualizer performance update.\n\n### Added\n- Undo and Redo buttons next to the preset selector for manual EQ band changes (fader drags, curve drags/pinches/wheel, band parameter edits, preset switches, band count changes, and AutoEQ manual loads), tracked per device without reverting unrelated settings.\n\n### Improved\n- Reworked Spectrum, Wave, and Orbit rendering with a cached static background bitmap, zero steady-state allocations, and GPU-friendly `drawRoundRect` / batched `drawLines` calls.\n- Separated capture, smoothing, and render pacing (`60 FPS` default) with lifecycle/screen-off/idle gating via `AudioPlaybackCallback` and `isMusicActive`.\n- Removed forced 90 Hz display refresh rate override so the system manages refresh rate normally.\n\n### Verification\n- `PavlikEQ-1.1.1.apk` SHA-256: `442101174e89009be509276175696992289f74a473aa5c1e037339edfdc44001`\n- Signed with the same release key as `v1.1.0` (preserves all existing configs on upgrade).",
           "icon": "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/ab2fd502302b4c249871882dc4893527d81b29c6/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/ab2fd502302b4c249871882dc4893527d81b29c6/docs/assets/banner.svg",
           "declaredRequiresShizuku": null,
@@ -605235,10 +605235,10 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/e89f3247d5941f2fccfdf4a518697c838f94daee/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/e89f3247d5941f2fccfdf4a518697c838f94daee/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/e89f3247d5941f2fccfdf4a518697c838f94daee/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/e89f3247d5941f2fccfdf4a518697c838f94daee/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+            "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/dbe72427acfdd1e3d08712ca398d98cc61cc5031/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/dbe72427acfdd1e3d08712ca398d98cc61cc5031/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/dbe72427acfdd1e3d08712ca398d98cc61cc5031/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/lengaberk-corp/pavlikeq/dbe72427acfdd1e3d08712ca398d98cc61cc5031/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
           ],
           "package": "com.pavlikeq.equalizer",
           "repository": "lengaberk-corp/pavlikeq",
@@ -605265,18 +605265,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRkIEAABXRUJQVlA4IDYEAADwHACdASqAAIAAPj0ci0OiIaEXCXQ4IAPEsQBqCRB/Tdcn6P+VXK8cA+AObVKJ07/jPt69jP2X/aT7gH+W/kvr/9AHmA/gH9e/aL2Tv+Z/QPdP9gHwAf0T/GdZR6Bv8h/mv//9dH2M/KA//+tA+ROwn/C13OYQ3Qjh3b3lmcphne+lPRk6onoXnEZmIDEBR91d86dYcaikuSRcYwPlpfzBGoQqyAN/Nae5tnOsCKNrX8HmU75QW1aMpLyWBkp+2AsHjiG8iIQyxTPi8oTzsjRhktOxbF+OpbbMYZTVFrVLo5GjWBGwZR6ODkmrkEDVqgAA/v4BrZfPu9JAAE0GH8H0u+g1FDrY5IhVM1X4uaQ9/oVDofoNKgTTKwCMk3lx+Eq4LfHQy6CtMC2q1nua0182bW7lrw9eQ5kP2DE8Ia/qIryh5eI7LdDvF/0fj6L+TRJWUO/GWyzz8+bjgAiY9RXCr5fUHKo/y14edgcooOPHFJp8Q5a7L4xyqDBAp5iIMmBbh2aCf429+N6w2IfBKxnx5NF1D7lqrUCwLkxD7mo+fTaJh8dQB7Ni+1Izetosemn5h527whGCSn3ncNaXdr/VZ47aefMWEszRXh1bNLIZJUrcXYgwtrV3r96b/02DOHI0aXoWauIH/w285XDd2skmETxHpj+lowh89K0fgErew3e5NWhSPGK7PdOJMDtoHJ7NCbVPRvqcvPY/10pSSJsnrKyV8EasLT+NRUaN+b7687CFvJyYYXmR9NeQRZGwaq6A5VbjxguFg52QUL93slBmQOU1lOM7NwH/8EAGF7IqkAA8WNlrE5/mTrE2DEQ+eFDfVqtMht2+YVfwy8IvSfGc9/S4ztP3MWIQRH/y48acNWOJecg0UF6nCOw9//TpST2fI9iGY1Y7rtAMasAxpQlGnQDjwMB4opDCL70mF/NaEuwkt32MWNUcVYPyCtuofRq5m+LZtB1nyYbdAkHE90nRowK4ayOh2hy9f5GQRk4E9xWnNCRbCg/1GvV9LlYdHLpIArvN3Iw8Hwn05WG/D+sPZtU+cJ02rkbtxRe/8/nBHZae0BoZerLTMoBz+gM594R+O5YreSsxQpsqaP3mjbZFOv6nABTVodHHpjrnTpZXkyJ7tU8isEyeote3K3gcVXbUAWp0F07KXeeNfZDt0v/8B2LjDROeIk4qqu754c8XvJeypM/rgcOEbQjc4Kl/Tug70nnWCB+kKh1dGfzTrFyyOdS5lCH+jk3maPl5qgxkYFSLirk0tyD16S4nfYb4z3MojxemaX3O0BTjDLfYnlQ4huYNKaaAl8qxdKRBexQSovsOOkJsfslm23MeEJRj1TOEqUD3QBC4vOUAYt5DCRVBCX/6RmAC52PcqW4imsXMuCoSsyKRmNLXZJCs6lQaYjokecQQlHi5ZS61r0A5HQ9ZAAAAAAAA",
-          "releaseTag": "v1.1.0",
-          "version": "1.1.0",
-          "versionName": "1.1.0",
-          "versionCode": "3",
-          "releaseUrl": "https://github.com/lengaberk-corp/pavlikeq/releases/tag/v1.1.0",
-          "publishedAt": "2026-12-27T19:45:47Z",
+          "releaseTag": "v1.1.1",
+          "version": "1.1.1",
+          "versionName": "1.1.1",
+          "versionCode": "4",
+          "releaseUrl": "https://github.com/lengaberk-corp/pavlikeq/releases/tag/v1.1.1",
+          "publishedAt": "2026-12-28T12:39:46Z",
           "apk": {
-            "name": "PavlikEQ-1.1.0.apk",
-            "id": 954096465,
-            "download": "https://github.com/lengaberk-corp/pavlikeq/releases/download/v1.1.0/PavlikEQ-1.1.0.apk",
-            "size": 42375642,
-            "sha256": "4b21766c76f5382bb4c1ad47f709c56c7fd90796dfab52e40b40ad6002cd8e09",
+            "name": "PavlikEQ-1.1.1.apk",
+            "id": 958407907,
+            "download": "https://github.com/lengaberk-corp/pavlikeq/releases/download/v1.1.1/PavlikEQ-1.1.1.apk",
+            "size": 42441178,
+            "sha256": "442101174e89009be509276175696992289f74a473aa5c1e037339edfdc44001",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "eb9efabb8b9878204ca9f9b1bb8ae18062cf415ea136e08dbe60ca7a161d9b7b"
@@ -605315,7 +605315,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 34,
-            "downloadCount": 6
+            "downloadCount": 1
           },
           "variants": []
         }
@@ -636385,6 +636385,94 @@
       "newApps": 0,
       "results": {
         "deferred_source": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2579,
+      "totalApps": 928,
+      "sourceTypes": {
+        "open_source": 357,
+        "source_available": 525,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 753,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 886,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 701,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T15:16:30.701790+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
         "updated": 1
       },
       "status": "Targeted releases verified",
