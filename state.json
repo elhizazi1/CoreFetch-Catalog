@@ -170304,8 +170304,8 @@
         {
           "name": "Chisto",
           "shortDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.",
-          "longDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.\n\nThis project builds two APKs from the same UI:\n\nThe TV build uses a separate app id, so both can be installed at once.\n\nLatest release: **[Chisto 4.4.1](https://github.com/moseszz007/Chisto/releases/tag/v4.4.1)**\n\nBoth APKs are signed. The package name is kept from Canta, so updates install over the previous version and keep settings and Shizuku access.\n\nOpen PowerShell in this directory and run:\n\n.\\gradlew :androidApp:assemblePhoneDebug\n\n.\\gradlew :androidApp:assembleTvDebug\n\n.\\gradlew :androidApp:assemblePhoneRelease\n\n.\\gradlew :androidApp:assembleTvRelease\n\nCreate a `key.properties` file with your keystore to sign release builds.\n\n(a bundled translation of the UAD descriptions, English as the fallback)",
-          "changelog": "## Chisto 4.4.1\n\n### Исправлено\n- Текст в приложении снова читаемый: прозрачные Scaffold и стеклянные карточки/диалоги больше не используют чёрный цвет текста, который сливался с тёмным фоном.\n- Светлый цвет текста задан на корневом уровне и явно для диалогов, карточек настроек и инструментов, плиток, вкладок, карточек приложений, логов, фильтров и карточки устройства в ADB-диалоге.\n\n### Файлы\n- androidApp-phone-release.apk — телефон/планшет\n- androidApp-tv-release.apk — Android TV/приставки\n- SHA256SUMS.txt\n\n### SHA256\n- phone: 41755787e2594551026531018f89d9996695aae5881ddf04f8bb6d9d5350f1c5\n- tv: 6399ee0a20b67c6ef69594c315357de206aac72e3113b0f0fcf6f220258d0ddb",
+          "longDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.\n\nThis project builds two APKs from the same UI:\n\nThe TV build uses a separate app id, so both can be installed at once.\n\nLatest release: **[Chisto 4.4.2](https://github.com/moseszz007/Chisto/releases/tag/v4.4.2)**\n\nBoth APKs are signed. The package name is kept from Canta, so updates install over the previous version and keep settings and Shizuku access.\n\nOpen PowerShell in this directory and run:\n\n.\\gradlew :androidApp:assemblePhoneDebug\n\n.\\gradlew :androidApp:assembleTvDebug\n\n.\\gradlew :androidApp:assemblePhoneRelease\n\n.\\gradlew :androidApp:assembleTvRelease\n\nCreate a `key.properties` file with your keystore to sign release builds.\n\n(a bundled translation of the UAD descriptions, English as the fallback)",
+          "changelog": "## Chisto 4.4.2\n\n### Исправлено\n- Мастер очистки ТВ: шаги «Обзор» и «Подтверждение» снова выводятся вертикальным списком — текст и строки пакетов больше не накладываются друг на друга.\n- Установка APK: приложение больше не показывает ошибку, если APK фактически установился.\n  - результат `pm install` / `pm install-multiple` распознаётся без учёта регистра: «Success» считается успехом даже при ненулевом коде выхода, а код 0 без «Failure» — успехом;\n  - установка SmartTube, Happ, LeanKey и CleanYourTV Launcher теперь проверяет код выхода `pm install`, а не только точную строку «Success»;\n  - таймаут ADB-сокета увеличен с 20 до 120 секунд, чтобы медленная установка на ТВ не обрывалась ложной ошибкой.\n\n### Файлы\n- androidApp-phone-release.apk — телефон/планшет\n- androidApp-tv-release.apk — Android TV/приставки\n- SHA256SUMS.txt\n\n### SHA256\n- phone: e234d47de10a061eec30139a0d785822c014c31e6a591f3b9d3c41bc43688255\n- tv: ecfdfbe4a271e76412cdb12e0f22006d9cbd6206a657cd3107ae0b897dfeb533",
           "icon": "https://raw.githubusercontent.com/moseszz007/Chisto/ebc8c23ca4fd0c556247d36ed714d190d6a9f91f/metadata/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -170346,18 +170346,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v4.4.1",
-          "version": "4.4.1",
-          "versionName": "4.4.1",
-          "versionCode": "240",
-          "releaseUrl": "https://github.com/moseszz007/Chisto/releases/tag/v4.4.1",
-          "publishedAt": "2026-12-26T04:19:26Z",
+          "releaseTag": "v4.4.2",
+          "version": "4.4.2",
+          "versionName": "4.4.2",
+          "versionCode": "241",
+          "releaseUrl": "https://github.com/moseszz007/Chisto/releases/tag/v4.4.2",
+          "publishedAt": "2026-12-28T16:49:45Z",
           "apk": {
             "name": "androidApp-phone-release.apk",
-            "id": 944403812,
-            "download": "https://github.com/moseszz007/Chisto/releases/download/v4.4.1/androidApp-phone-release.apk",
+            "id": 959677779,
+            "download": "https://github.com/moseszz007/Chisto/releases/download/v4.4.2/androidApp-phone-release.apk",
             "size": 8559186,
-            "sha256": "41755787e2594551026531018f89d9996695aae5881ddf04f8bb6d9d5350f1c5",
+            "sha256": "e234d47de10a061eec30139a0d785822c014c31e6a591f3b9d3c41bc43688255",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f01bf1fd4dbfb222a613fd2d5e68e34541aef47bbdcd101c5e5d98b5b1f4c839"
@@ -170390,7 +170390,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 37,
-            "downloadCount": 2
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -170398,8 +170398,8 @@
         {
           "name": "Chisto",
           "shortDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.",
-          "longDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.\n\nThis project builds two APKs from the same UI:\n\nThe TV build uses a separate app id, so both can be installed at once.\n\nLatest release: **[Chisto 4.4.1](https://github.com/moseszz007/Chisto/releases/tag/v4.4.1)**\n\nBoth APKs are signed. The package name is kept from Canta, so updates install over the previous version and keep settings and Shizuku access.\n\nOpen PowerShell in this directory and run:\n\n.\\gradlew :androidApp:assemblePhoneDebug\n\n.\\gradlew :androidApp:assembleTvDebug\n\n.\\gradlew :androidApp:assemblePhoneRelease\n\n.\\gradlew :androidApp:assembleTvRelease\n\nCreate a `key.properties` file with your keystore to sign release builds.\n\n(a bundled translation of the UAD descriptions, English as the fallback)",
-          "changelog": "## Chisto 4.4.1\n\n### Исправлено\n- Текст в приложении снова читаемый: прозрачные Scaffold и стеклянные карточки/диалоги больше не используют чёрный цвет текста, который сливался с тёмным фоном.\n- Светлый цвет текста задан на корневом уровне и явно для диалогов, карточек настроек и инструментов, плиток, вкладок, карточек приложений, логов, фильтров и карточки устройства в ADB-диалоге.\n\n### Файлы\n- androidApp-phone-release.apk — телефон/планшет\n- androidApp-tv-release.apk — Android TV/приставки\n- SHA256SUMS.txt\n\n### SHA256\n- phone: 41755787e2594551026531018f89d9996695aae5881ddf04f8bb6d9d5350f1c5\n- tv: 6399ee0a20b67c6ef69594c315357de206aac72e3113b0f0fcf6f220258d0ddb",
+          "longDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.\n\nThis project builds two APKs from the same UI:\n\nThe TV build uses a separate app id, so both can be installed at once.\n\nLatest release: **[Chisto 4.4.2](https://github.com/moseszz007/Chisto/releases/tag/v4.4.2)**\n\nBoth APKs are signed. The package name is kept from Canta, so updates install over the previous version and keep settings and Shizuku access.\n\nOpen PowerShell in this directory and run:\n\n.\\gradlew :androidApp:assemblePhoneDebug\n\n.\\gradlew :androidApp:assembleTvDebug\n\n.\\gradlew :androidApp:assemblePhoneRelease\n\n.\\gradlew :androidApp:assembleTvRelease\n\nCreate a `key.properties` file with your keystore to sign release builds.\n\n(a bundled translation of the UAD descriptions, English as the fallback)",
+          "changelog": "## Chisto 4.4.2\n\n### Исправлено\n- Мастер очистки ТВ: шаги «Обзор» и «Подтверждение» снова выводятся вертикальным списком — текст и строки пакетов больше не накладываются друг на друга.\n- Установка APK: приложение больше не показывает ошибку, если APK фактически установился.\n  - результат `pm install` / `pm install-multiple` распознаётся без учёта регистра: «Success» считается успехом даже при ненулевом коде выхода, а код 0 без «Failure» — успехом;\n  - установка SmartTube, Happ, LeanKey и CleanYourTV Launcher теперь проверяет код выхода `pm install`, а не только точную строку «Success»;\n  - таймаут ADB-сокета увеличен с 20 до 120 секунд, чтобы медленная установка на ТВ не обрывалась ложной ошибкой.\n\n### Файлы\n- androidApp-phone-release.apk — телефон/планшет\n- androidApp-tv-release.apk — Android TV/приставки\n- SHA256SUMS.txt\n\n### SHA256\n- phone: e234d47de10a061eec30139a0d785822c014c31e6a591f3b9d3c41bc43688255\n- tv: ecfdfbe4a271e76412cdb12e0f22006d9cbd6206a657cd3107ae0b897dfeb533",
           "icon": "https://raw.githubusercontent.com/moseszz007/Chisto/ebc8c23ca4fd0c556247d36ed714d190d6a9f91f/metadata/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -170435,18 +170435,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v4.4.1",
-          "version": "4.4.1",
-          "versionName": "4.4.1-tv",
-          "versionCode": "240",
-          "releaseUrl": "https://github.com/moseszz007/Chisto/releases/tag/v4.4.1",
-          "publishedAt": "2026-12-26T04:19:26Z",
+          "releaseTag": "v4.4.2",
+          "version": "4.4.2",
+          "versionName": "4.4.2-tv",
+          "versionCode": "241",
+          "releaseUrl": "https://github.com/moseszz007/Chisto/releases/tag/v4.4.2",
+          "publishedAt": "2026-12-28T16:49:45Z",
           "apk": {
             "name": "androidApp-tv-release.apk",
-            "id": 944404196,
-            "download": "https://github.com/moseszz007/Chisto/releases/download/v4.4.1/androidApp-tv-release.apk",
+            "id": 959678103,
+            "download": "https://github.com/moseszz007/Chisto/releases/download/v4.4.2/androidApp-tv-release.apk",
             "size": 8559930,
-            "sha256": "6399ee0a20b67c6ef69594c315357de206aac72e3113b0f0fcf6f220258d0ddb",
+            "sha256": "ecfdfbe4a271e76412cdb12e0f22006d9cbd6206a657cd3107ae0b897dfeb533",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f01bf1fd4dbfb222a613fd2d5e68e34541aef47bbdcd101c5e5d98b5b1f4c839"
@@ -422881,8 +422881,8 @@
         {
           "name": "Backstage",
           "shortDescription": "A background DeX desktop for AI agents",
-          "longDescription": "A background DeX desktop for AI agents\n\nBackstage runs a full desktop ([Dextop](https://github.com/NarYuki/Dextop)) on your phone and an AI agent that\n\noperates its apps for you, in the background, with your own model and keys.\n\nBackstage appBackground popupIn-app chatIn-app agent work\n\nIn-app, unfolded viewBackstage in action\n\nunder the hood to drive it on Android more effectively.\n\nsuch as \"open Maps on the desktop\" or \"launch WhatsApp on the phone\" pick the right screen.\n\nphone. The agent works in the ones you have open, and its subagents can use their own. Watch and touch them on Home or\n\nAI provider and key as Backstage, no second setup. The Backstage agent can also hand coding tasks to omp itself.\n\nwhile the phone is locked if you allow it (its apps are then usable without unlocking).\n\n1. Allow installing apps from outside the Play Store\n\n([Android: install unknown apps](https://developer.android.com/distribute/marketing-tools/alternative-distribution#unknown-sources)).",
-          "changelog": "## What's new in 1.1.2\n\n- **Hidden screens are now called per-app screens.** Saying \"hidden screen\" to the agent still works.\n- **Home has tabs:** DeX first, per-app screens second. The second tab shows the open apps live; use them there, open more, pop them out, show them full screen or close them.\n- **Popped-out per-app screens work like the DeX popup:** the same buttons in the same place (background, chat, Backstage, full screen, close), drag at the top, resize at the corner or with two fingers. They snap to the edges, remember their place and size, follow the popup shape setting and move out of the way of the keyboard.\n- When you work with per-app screens and exactly one is open, it pops out by itself as you leave Backstage and returns when you come back. The setting **Pop out when leaving the app** covers both popups.\n- The agent knows your open per-app screens and works in them. An app that is already open is used where it is instead of on a new screen.\n- A blue frame marks the per-app screen an agent works in.\n- The app list shows app icons, and per-app screens show the app's name instead of its package name.\n- The per-app screens in the chat can be collapsed, like the DeX preview.\n- Fixed: with the keyboard open, the chat left an empty strip above it and squeezed the input field. The previews make room while you type.\n\n\n## Source code\n\nBackstage is GPL-3.0-or-later (a modified version of Dextop). The corresponding source of these APKs is this\nrepository at tag `v1.1.2` (commit `4b006c5ecc53b12373f15a463854ade5bb300fb9`): the \"Source code\" archives of this release.\nThe main app APKs name that commit in `assets/backstage/THIRD_PARTY_NOTICES.txt`.\n\nPrebuilt third-party binaries inside the APK are redistributed unchanged; NOTICE.md and\n`licenses/third-party-sources.tsv` name each one and where its source is published.\n\nThe APK also contains closed-source Google SDKs inherited from upstream Dextop (see NOTICE.md).\n\n\n**Full Changelog**: https://github.com/TheEggmanEmpire/Backstage/compare/v1.1.1...v1.1.2",
+          "longDescription": "A background DeX desktop for AI agents\n\nBackstage runs a full desktop ([Dextop](https://github.com/NarYuki/Dextop)) on your phone and an AI agent that\n\noperates its apps for you, in the background, with your own model and keys.\n\nBackstage appBackground popupIn-app chatIn-app agent work\n\nIn-app, unfolded viewBackstage in action\n\nunder the hood to drive it on Android more effectively.\n\nsuch as \"open Maps on the desktop\" or \"launch WhatsApp on the phone\" pick the right screen.\n\nphone. The agent works in the ones you have open, and its subagents can use their own. Watch and touch them on the\n\nAI provider and key as Backstage, no second setup. The Backstage agent can also hand coding tasks to omp itself.\n\nwhile the phone is locked if you allow it (its apps are then usable without unlocking).\n\n1. Allow installing apps from outside the Play Store\n\n([Android: install unknown apps](https://developer.android.com/distribute/marketing-tools/alternative-distribution#unknown-sources)).",
+          "changelog": "## What's new in 1.5.0\n\n- **One start screen:** Home and Agent are one page. The live desktop and the per-app screens are at the top, the conversation below.\n- **No navigation bar:** the bottom bar, and the side bar on wide screens, are gone. The menu button leads to Home, Task history, Automate, Linux and Settings.\n- **Desktop on the start screen:** start it in the background or full screen, stop it and choose its resolution, whatever the agent's target is. Per-app screens have their size menu next to them.\n- **Desktop options:** the app launcher, workspaces, orientation, custom resolutions and repair are on a page of their own, opened from the desktop's menu.\n- **Back:** Linux, Settings and Desktop options lead back to the start screen. Opening Backstage from its icon returns to the page you left.\n\n## Source code\n\nBackstage is GPL-3.0-or-later (a modified version of Dextop). The corresponding source of these APKs is this\nrepository at tag `v1.5.0` (commit `53e611c79d8f86bb1100e7a17bd2bb4774bda2cd`): the \"Source code\" archives of this release.\nThe main app APKs name that commit in `assets/backstage/THIRD_PARTY_NOTICES.txt`.\n\nPrebuilt third-party binaries inside the APK are redistributed unchanged; NOTICE.md and\n`licenses/third-party-sources.tsv` name each one and where its source is published.\n\nThe APK also contains closed-source Google SDKs inherited from upstream Dextop (see NOTICE.md).\n\n\n**Full Changelog**: https://github.com/TheEggmanEmpire/Backstage/compare/v1.4.0...v1.5.0",
           "icon": "https://raw.githubusercontent.com/TheEggmanEmpire/Backstage/c5ebe559041e412b81571a75fa42c085d74d2f9a/backstage/android/src/main/res/mipmap-hdpi/bs_ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -422916,18 +422916,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.1.2",
-          "version": "1.1.2",
-          "versionName": "1.1.2",
-          "versionCode": "10102040",
-          "releaseUrl": "https://github.com/TheEggmanEmpire/Backstage/releases/tag/v1.1.2",
-          "publishedAt": "2026-12-27T01:39:15Z",
+          "releaseTag": "v1.5.0",
+          "version": "1.5.0",
+          "versionName": "1.5.0",
+          "versionCode": "10500046",
+          "releaseUrl": "https://github.com/TheEggmanEmpire/Backstage/releases/tag/v1.5.0",
+          "publishedAt": "2026-12-28T11:57:43Z",
           "apk": {
-            "name": "backstage-play-agent-1.1.2-release.apk",
-            "id": 949683600,
-            "download": "https://github.com/TheEggmanEmpire/Backstage/releases/download/v1.1.2/backstage-play-agent-1.1.2-release.apk",
-            "size": 166333337,
-            "sha256": "948c9b3fd9f5ab0478a6b12021e7605c5955910aa06801113feee9055c27a228",
+            "name": "backstage-play-agent-1.5.0-release.apk",
+            "id": 958190803,
+            "download": "https://github.com/TheEggmanEmpire/Backstage/releases/download/v1.5.0/backstage-play-agent-1.5.0-release.apk",
+            "size": 166199733,
+            "sha256": "544d07f99717014abb0d576af3066ffefbfb54cfe5c88dd06d9c5ba6a3085e36",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f7deb2c28a5e45c9f1a13003d25766842bf6940b97116aa2bcc31a39b4976c73"
@@ -422951,7 +422951,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 36,
-            "downloadCount": 1
+            "downloadCount": 5
           },
           "variants": []
         }
@@ -639457,6 +639457,95 @@
         "unchanged": 1,
         "deferred_update_guard": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2583,
+      "totalApps": 932,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 528,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 756,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 890,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 705,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T19:46:25.661980+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
