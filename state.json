@@ -267764,7 +267764,7 @@
           "name": "Input Leaf",
           "shortDescription": "Use your PC's mouse and keyboard on your Android phone over Wi-Fi",
           "longDescription": "Input Leaf turns your Android phone or tablet into an extra screen in your desktop setup. Move your PC's mouse off the edge of the monitor and it glides onto your phone; the keyboard follows. It is a client for <b>Input Leap</b> and <b>Deskflow</b> (and compatible Synergy/Barrier-style servers) on Windows, macOS and Linux.\n\n<b>Three ways to inject input</b>\n• <b>Shizuku</b>: native, low-latency mouse and keyboard without root.\n• <b>Root</b>: the same native path, using su directly.\n• <b>Accessibility</b>: no setup beyond one permission, with its own on-screen cursor and keyboard, a button to switch to your phone's keyboard, and a choice of cursor style, size and colour.\n\n<b>Features</b>\n• Finds servers on every network the phone is on, including its own hotspot\n• Follows your PC when its address changes (with auto-connect and an encrypted connection you have already trusted)\n• Quick Settings tile to connect or disconnect from the notification shade\n• Full mouse: left, right, middle and side buttons, smooth scrolling with adjustable speed\n• Full keyboard: modifiers, shortcuts, number pad, and non-Latin scripts\n• Clipboard sharing in both directions\n• TLS encryption with trust-on-first-use certificate pinning\n• Android TV support: click apps on the launcher, scroll and navigate with the mouse\n• Material 3 design with dynamic colour, light and dark themes\n• 100% local: nothing leaves your network, no accounts, no ads, no tracking\n\n<b>Good to know</b>\nShizuku or root is recommended for the smoothest mouse. On Android 10 and below, Shizuku has to be started from a computer after every restart; Accessibility mode needs no computer at all. The app checks GitHub for new releases only on builds that were not installed from F-Droid, and F-Droid builds update through F-Droid.\n\nInput Leaf is free software under the Apache License 2.0.",
-          "changelog": "## 🍃 Input Leaf v1.5.0\n\nExternal monitors, a mouse speed slider, pointer options for e-ink and slow screens, and a working scroll wheel and right-click in Stylus mode.\n\n### Some Settings Moved\nEverything about the pointer now has its own page, **Pointer options**. Your choices are kept.\n\n| Setting | Before | Now |\n|---|---|---|\n| Scroll speed | Settings → Input | Settings → Input → **Pointer options** |\n| Show cursor (was \"Show cursor overlay\") | Settings → Input | Settings → Input → **Pointer options** |\n| Cursor style | Settings → Input | Settings → Input → **Pointer options** |\n\n### Highlights & Improvements\n\n#### External Monitors\n- When Android moves the mouse pointer to a monitor you plug in, Input Leaf follows it and uses the monitor's full size. Confirmed on a Pixel 10 with a USB-C adapter (#112).\n- Needs the **Mouse** pointer device with Shizuku or root, on a phone that moves the pointer to the monitor (some with Android 16, and Android 17). There is nothing to turn on.\n\n#### Pointer Options\n- **Mouse speed:** a slider from 25% to 200% that only changes this device (#79).\n- **Scroll speed** is a slider too, and both have a reset button.\n- **For e-ink and slow screens**, off by default: **Slow down for small targets**, **Ripple when the pointer stops** and **Pointer trail**.\n\n#### Stylus Mode (Shizuku or root)\n- Scrolling works, and so does right-click in most apps. A few, like Google Files, still treat it as a normal tap (#89).\n\n#### Security and Privacy\n- The Home screen now shows when a connection isn't encrypted. Tunnels and USB cables don't need the warning.\n- Input Leaf asks before checking GitHub for updates when it opens, if it can't tell where it was installed from. You can change this in Settings → Updates.\n- **Find PCs automatically** in Settings → Connection turns off the network search when the app opens.\n\n#### Fixes\n- The Mouse pointer lands where it should when the screen resolution is lowered in Android's settings (Shizuku or root).\n- Opening the app from its notification no longer opens a second copy, which could hide the \"Certificate Changed!\" question.\n- When a trusted server stops using TLS, the message now says what to do.\n- Turning the phone while disconnected no longer leaves the pointer using the old orientation after an automatic reconnect.\n- If Android's own accessibility setting clicks whenever the mouse rests, Settings → Input now says so and takes you to it.\n- Connect options are greyed out while a connection is already in progress.\n\n### Contributors\nThanks to everyone who tested and reported!\n- **@josejaram**: external monitor request, tests and logs (#112).\n- **@aaa1386**: mouse speed and the e-ink pointer ideas (#79).\n- **FearMikey** (GitLab): a careful review for F-Droid that found the resolution bug and suggested the privacy options.\n- **Tao Zeng** (GitLab): a second F-Droid test that found the notification bug and the wrong TLS hint.\n\n### Installation\n1. Download the APK matching your device architecture (or `universal.apk`).\n2. Install the APK on your Android device.\n3. If using Shizuku (Recommended), ensure Shizuku is running before connecting. Rooted devices can use root injection instead.",
+          "changelog": "## 🍃 Input Leaf v1.5.1\n\nA small fix for the Mouse pointer with Shizuku or root.\n\n### Fixes\n- The Mouse pointer stays in the right place when the screen resolution changes while you're connected. In 1.5.0 it could land in the wrong spot until you restarted the app.\n\nNew to 1.5? The [1.5.0 notes](https://github.com/anasvhora284/input-leaf/releases/tag/v1.5.0) cover external monitors, mouse speed, the new **Pointer options** page and more.\n\n### Contributors\n- **FearMikey** (GitLab): tested 1.5.0 again, found this bug and tracked down two of its three causes.\n\n### Installation\n1. Download the APK matching your device architecture (or `universal.apk`).\n2. Install the APK on your Android device.\n3. If using Shizuku (Recommended), ensure Shizuku is running before connecting. Rooted devices can use root injection instead.",
           "icon": "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/anasvhora284/input-leaf/bae1e7062ebcdc0b336bc022d16fcbd17ca87809/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -267784,12 +267784,12 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/anasvhora284/input-leaf/4532027c25f1f241f0fe1a18234f6247d7eab00e/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
-            "https://raw.githubusercontent.com/anasvhora284/input-leaf/4532027c25f1f241f0fe1a18234f6247d7eab00e/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
-            "https://raw.githubusercontent.com/anasvhora284/input-leaf/4532027c25f1f241f0fe1a18234f6247d7eab00e/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
-            "https://raw.githubusercontent.com/anasvhora284/input-leaf/4532027c25f1f241f0fe1a18234f6247d7eab00e/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
-            "https://raw.githubusercontent.com/anasvhora284/input-leaf/4532027c25f1f241f0fe1a18234f6247d7eab00e/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
-            "https://raw.githubusercontent.com/anasvhora284/input-leaf/4532027c25f1f241f0fe1a18234f6247d7eab00e/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg"
+            "https://raw.githubusercontent.com/anasvhora284/input-leaf/9b0f44133351ae587b738c71f1eb2516a5ca5b60/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+            "https://raw.githubusercontent.com/anasvhora284/input-leaf/9b0f44133351ae587b738c71f1eb2516a5ca5b60/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+            "https://raw.githubusercontent.com/anasvhora284/input-leaf/9b0f44133351ae587b738c71f1eb2516a5ca5b60/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
+            "https://raw.githubusercontent.com/anasvhora284/input-leaf/9b0f44133351ae587b738c71f1eb2516a5ca5b60/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
+            "https://raw.githubusercontent.com/anasvhora284/input-leaf/9b0f44133351ae587b738c71f1eb2516a5ca5b60/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
+            "https://raw.githubusercontent.com/anasvhora284/input-leaf/9b0f44133351ae587b738c71f1eb2516a5ca5b60/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg"
           ],
           "package": "com.inputleaf.android",
           "repository": "anasvhora284/input-leaf",
@@ -267818,18 +267818,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.5.0",
-          "version": "1.5.0",
-          "versionName": "1.5.0",
-          "versionCode": "28",
-          "releaseUrl": "https://github.com/anasvhora284/input-leaf/releases/tag/v1.5.0",
-          "publishedAt": "2026-12-26T16:48:47Z",
+          "releaseTag": "v1.5.1",
+          "version": "1.5.1",
+          "versionName": "1.5.1",
+          "versionCode": "29",
+          "releaseUrl": "https://github.com/anasvhora284/input-leaf/releases/tag/v1.5.1",
+          "publishedAt": "2026-12-28T05:19:17Z",
           "apk": {
-            "name": "input-leaf_1.5.0_universal.apk",
-            "id": 947522184,
-            "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_universal.apk",
-            "size": 2771053,
-            "sha256": "3f45785214a2dac7891e42792d8abf44a57e9e4e0b98299068b5b36d8d8d1a7c",
+            "name": "input-leaf_1.5.1_universal.apk",
+            "id": 956390626,
+            "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.1/input-leaf_1.5.1_universal.apk",
+            "size": 2773609,
+            "sha256": "efa28e8bda8189145629d5273ed33313fe64ebbbe0555a5ded1214f7fd5166b6",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
@@ -267877,17 +267877,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 5
+            "downloadCount": 7
           },
           "variants": [
             {
-              "name": "input-leaf_1.5.0_arm64-v8a.apk",
-              "id": 947522197,
-              "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_arm64-v8a.apk",
-              "size": 2746881,
-              "sha256": "7219aaa3933e98a36f2a35eb112b5195a4a83968d562ec1ba551955b586f931f",
-              "versionCode": "28",
-              "versionName": "1.5.0",
+              "name": "input-leaf_1.5.1_arm64-v8a.apk",
+              "id": 956390622,
+              "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.1/input-leaf_1.5.1_arm64-v8a.apk",
+              "size": 2749437,
+              "sha256": "bba66146e935bd03b3b97f6d98fab33d139ef0685947478016eda9444cce1b83",
+              "versionCode": "29",
+              "versionName": "1.5.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
@@ -267938,13 +267938,13 @@
               "downloadCount": 10
             },
             {
-              "name": "input-leaf_1.5.0_armeabi-v7a.apk",
-              "id": 947522188,
-              "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_armeabi-v7a.apk",
-              "size": 2746281,
-              "sha256": "182707d641a7c5b768c376494df56fb320a1d487825927fadb53aeaf84491156",
-              "versionCode": "28",
-              "versionName": "1.5.0",
+              "name": "input-leaf_1.5.1_armeabi-v7a.apk",
+              "id": 956390625,
+              "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.1/input-leaf_1.5.1_armeabi-v7a.apk",
+              "size": 2748833,
+              "sha256": "0bfd160489d1387510f311119980ba59cc620f73a193a77af981471ee1ae0338",
+              "versionCode": "29",
+              "versionName": "1.5.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
@@ -267995,13 +267995,13 @@
               "downloadCount": 3
             },
             {
-              "name": "input-leaf_1.5.0_x86.apk",
-              "id": 947522212,
-              "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_x86.apk",
-              "size": 2747085,
-              "sha256": "e9614d6b73a08e52534564d59126e76bdc639e802609d446caab8f49a2b886d4",
-              "versionCode": "28",
-              "versionName": "1.5.0",
+              "name": "input-leaf_1.5.1_x86.apk",
+              "id": 956390621,
+              "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.1/input-leaf_1.5.1_x86.apk",
+              "size": 2749641,
+              "sha256": "10a8a9632358cec8480b0fa27ee12b586a432ab5c7d9f7d829e6b836b000936d",
+              "versionCode": "29",
+              "versionName": "1.5.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
@@ -268052,13 +268052,13 @@
               "downloadCount": 3
             },
             {
-              "name": "input-leaf_1.5.0_x86_64.apk",
-              "id": 947522202,
-              "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.0/input-leaf_1.5.0_x86_64.apk",
-              "size": 2746867,
-              "sha256": "63020d9a5425a5db1925a59be2b478b6d9c14d829267e03e13448cec8af3bbe0",
-              "versionCode": "28",
-              "versionName": "1.5.0",
+              "name": "input-leaf_1.5.1_x86_64.apk",
+              "id": 956390612,
+              "download": "https://github.com/anasvhora284/input-leaf/releases/download/v1.5.1/input-leaf_1.5.1_x86_64.apk",
+              "size": 2749423,
+              "sha256": "ed073f0269e397ff16fe7ddb5a732ee22992e00a3c1433a77297e324225a76b5",
+              "versionCode": "29",
+              "versionName": "1.5.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "50618178e118afb529537caa6d67d9d0cddc3dceff0f29b3e215c73c12934f52"
@@ -634085,6 +634085,94 @@
         "updated": 1,
         "deferred_update_guard": 1,
         "deferred_incomplete_scan": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2577,
+      "totalApps": 926,
+      "sourceTypes": {
+        "open_source": 356,
+        "source_available": 524,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 751,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 884,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 699,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T07:01:35.535524+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
