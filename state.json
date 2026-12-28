@@ -122851,7 +122851,7 @@
           "name": "Root Files",
           "shortDescription": "Tabbed file manager: root, Shizuku, SFTP, FTP, WebDAV, SMB, Trash, 7z",
           "longDescription": "Root Files is a tabbed file manager that goes as deep into your phone as you let it: your own storage, other apps' Android/data folders through Shizuku, or the whole system with root. Free software, with no ads, no tracking and no account.\n\n<b>Reach more folders</b>\n<ul>\n<li><b>On its own:</b> your storage, SD cards and USB drives, and system folders to look through</li>\n<li><b>With Shizuku, no root needed:</b> other apps' Android/data and Android/obb folders (with thumbnails, app names, and quick recovery), /data/local/tmp, and scripts with shell rights</li>\n<li><b>With root:</b> the whole device, owners and SELinux labels, remounting partitions read-write, links and scripts</li>\n</ul>\n\n<b>Work quickly</b>\n<ul>\n<li>Tabs that remember where you were; detailed, simple and icon views</li>\n<li>Copy, move, rename, delete and share; select many items at once</li>\n<li>Freedesktop.org Trash screen (.Trash/files and .trashinfo) with restore, permanent delete and empty actions</li>\n<li>Sequential background job queue with notification cancel, job count, completion alerts and reopenable progress</li>\n<li>Find files by name with * and ? wildcards; sort for every folder, one tab or one folder</li>\n<li>Saved places, home screen shortcuts and \"copy location\"</li>\n</ul>\n\n<b>Archives and split APKs</b>\n<ul>\n<li>Open and extract zip, jar, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, rar, iso, cab, cpio, deb, rpm, lzh, arj, zipx, split 7z/rar/zip sets, and .gz/.bz2/.xz/.zst/.lz4</li>\n<li>Password-protected zip (AES-256), 7z, and RAR5 files</li>\n<li>Create AES-256 encrypted zip and 7z archives, split-volume archives (.001/.002), tar, tar.gz, tar.bz2, tar.xz, tar.zst, and .gz/.bz2/.xz with compression levels</li>\n<li>Add, rename, and delete files inside zip archives; test archives and pick zip filename encodings</li>\n<li>Install split APK bundles (.apks, .xapk, .apkm) via PackageInstaller</li>\n</ul>\n\n<b>Built-in tools</b>\n<ul>\n<li>Text editor with search; the previous version is kept as a .bak file</li>\n<li>SQLite database viewer that works on a copy, so the original is never changed</li>\n<li>File details: permissions, owner, SELinux label, MD5, SHA-1, SHA-256, SHA-512 and constant-time Verify hash</li>\n</ul>\n\n<b>Network locations</b>\n<ul>\n<li>Unified Network section in the sidebar with eject/disconnect controls and a full-screen Connect to server form with Test connection</li>\n<li>SMB 2/3 (Windows and Samba shares), encrypted when offered, with signed logins</li>\n<li>SFTP with Password, encrypted Private key, Key + Password, and 2FA/interactive prompts, plus strict TOFU SSH host-key verification</li>\n<li>FTP/FTPS (explicit and implicit TLS) with strict CA certificate and hostname validation</li>\n<li>WebDAV / WebDAV (HTTPS) with Basic auth or Bearer token</li>\n</ul>\n\n<b>Careful with your data</b>\n<ul>\n<li>Saved passwords, SSH private keys, passphrases and tokens are sealed with an AES-256-GCM key in the Android Keystore</li>\n<li>Plain FTP and HTTP WebDAV display an unencrypted warning banner</li>\n<li>Root saves to system files swap in the whole file at once, so a cut-off save can't leave them half-written</li>\n<li>Files other apps send are opened read-only; only your own home screen shortcuts open them for editing</li>\n<li>Archives stop unpacking before they fill your phone</li>\n<li>App data stays out of cloud backups and device transfers</li>\n</ul>\n\n<b>Your look</b>\n<ul>\n<li>26 themes, or make your own from five colours; dialogs and screens follow your active theme</li>\n</ul>\n\nNeeds Android 11 or later. Root and Shizuku are optional. Root access can damage a system, so keep backups.",
-          "changelog": "- Enable R8 code shrinking, obfuscation, and resource shrinking for release builds, cutting APK sizes roughly in half (9–10 MB per-ABI, 16 MB universal).\n- Trim unused intermediate weights from bundled Fira Code and Ubuntu fonts.\n- Strip unused BouncyCastle post-quantum and message-bundle resources from release APKs.",
+          "changelog": "- Self-signed TLS certificate trust (TOFU) for FTPS and WebDAV HTTPS: inspect subject, issuer, validity, and SHA-256 fingerprint before trusting, refuse changed certificates, and revoke pinned certificates in Edit server.\n- Cleaner Nautilus/Nemo-style side drawer with quick folders (Downloads, Documents, Pictures, Music, Movies) and single-line active highlights.\n- Pin any folder to the sidebar from the overflow menu or selection menu, with confirmation before removing pinned items.",
           "icon": "https://raw.githubusercontent.com/revdfdev/RootFiles/b6b16eac5cfc3f789ab520f603e0e9bd34e1999a/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/revdfdev/RootFiles/b6b16eac5cfc3f789ab520f603e0e9bd34e1999a/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -122871,14 +122871,14 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/revdfdev/RootFiles/3af95ecddaf03f261c4072dc32997e71a2c2c020/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/revdfdev/RootFiles/3af95ecddaf03f261c4072dc32997e71a2c2c020/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/revdfdev/RootFiles/3af95ecddaf03f261c4072dc32997e71a2c2c020/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/revdfdev/RootFiles/3af95ecddaf03f261c4072dc32997e71a2c2c020/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/revdfdev/RootFiles/3af95ecddaf03f261c4072dc32997e71a2c2c020/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/revdfdev/RootFiles/3af95ecddaf03f261c4072dc32997e71a2c2c020/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-            "https://raw.githubusercontent.com/revdfdev/RootFiles/3af95ecddaf03f261c4072dc32997e71a2c2c020/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-            "https://raw.githubusercontent.com/revdfdev/RootFiles/3af95ecddaf03f261c4072dc32997e71a2c2c020/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+            "https://raw.githubusercontent.com/revdfdev/RootFiles/89611fc6076857b9b9756f40d9730ded847d9655/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/revdfdev/RootFiles/89611fc6076857b9b9756f40d9730ded847d9655/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/revdfdev/RootFiles/89611fc6076857b9b9756f40d9730ded847d9655/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/revdfdev/RootFiles/89611fc6076857b9b9756f40d9730ded847d9655/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/revdfdev/RootFiles/89611fc6076857b9b9756f40d9730ded847d9655/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/revdfdev/RootFiles/89611fc6076857b9b9756f40d9730ded847d9655/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+            "https://raw.githubusercontent.com/revdfdev/RootFiles/89611fc6076857b9b9756f40d9730ded847d9655/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+            "https://raw.githubusercontent.com/revdfdev/RootFiles/89611fc6076857b9b9756f40d9730ded847d9655/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
           ],
           "package": "io.github.revdfdev.rootfiles",
           "repository": "revdfdev/RootFiles",
@@ -122905,18 +122905,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRp4FAABXRUJQVlA4IJIFAABQIACdASqAAIAAPj0cjEQiIaGTib1IIAPEsgvAC17LS4IfwH8A/W7ZQOa/id+4H/A+YGuf1X7h/kr0Nhoemj7d/Uv3P/u/vr/pPsA8wD9G/7n/TPx37mH65eoD+H/3H/kf5/3c/Qj6AH8d/rP/x9nP+X+wf+z3sAfsJ6ZP7mfBl+wv7Ve0feA/4yu6/w/CC0bcROl9zAPwo9e7Qc9TE7har6jQYlbBypDz0OZRoast+ixLDJ1E5HuuQdeW/kZe9XyHIWa406xcPaCyBfVqwWMTgjWQyd6264vo7Z3H3D6YHjdkp45Ogm8U6DBQ0V+DTVmrg16BmIRTYJKGuBzKjp6oPH2vAp/QI7kdvwAA/vv/JJF/vRo2mQkhJevAAJVJkad9J/6Ua+l+CVf2zYby/WIryMPh8kZRpLY5gefsUWg5tUILj9KrXYxWbRW4eOcFCmZZVvwGSWzdMPyuFHGgzTEQO44ViSfthJF/Y5gRnRAqH5tihT6ACDy8h0PuFrE/49ZSjRKjEH2B3oU+FIQWM5z7D8ruSPX01ceeipM9FOnBVrX+5rG7jJO91VfN+zM/q8a4L2c0WfK/m/DKftE70LSc+eHqFfpp+d1PQZZ7Na+qckzlYUkXIlv702O1+lm5I1s/MCEWZcEfvc25aDTtCH/opw7ssjiAkgy2ABIvQP1RcsZJWya5YRCDJoWfsESa4uGudi+oWF6ekVb95pJqUMJSTXmHQ6pxGxcf8C+q7KoEigyvyPaOyePV4BN6MTdNpYrmYjC5b+8gwJqGC0ah0WqbR6WbABIYAYUYUttt/r/oEi4i2oN9UuwZfyayfcTUXvYS60X1V3A4mUXKyX5+PI7asSrKK8ox+mhiIdfM1ucxNeTl1gfjxm9n+yWqLXo5bpC/8ba0YMP9/bV+w6Y2lfCu6Tn+0dmEo1/d+/JrfkuLJn7WaO27drw8Kv12o7BF8Rh+IhVki8DGS42ViOhMyD5JKTT8cTAMp3N1skyiB62Ews43bUMieb5JhSIacQGAVI1Dj+MKNcty1otXtvN9PJ99bezm6pCaKCJshZTR//+GPLQ5mK0wvnwbU2zq7hFv/w1hDvX4aHIUZLGRDxEHsriJ0n7CtR48xkp/AEnoqFsWmH+F8hdDm+r208SGfZybvGbAa6TpBtY/FiwjnXjQPz5LWf0ryoVWUnCtf7qchA8BAzwtx4da+I3d83Nr3Zqv3iKs48651zriSYK8yXB12COKXedoMwvzZw+w3aO/+F/I7ao+MWt18+7I+ql6Ube40xwvBywlpZfXcAP8m24wpbBhr+LYseynr1Z2S9oPJjsTLB4OY7PNf4YcyzXP+zLn2nwL0Vt/0UO2RQP9vwRsGerhaqfAc3rWVnGwnXaHyi1IN07yCPAwxoBavetaZqf6dB08F146yTZj+KV9fyIAdX9P6a9IefK9YbPDBG8nnwDSy7cNp3ismDAuIF8Rfc+2RAlR3nnrtIRfNfOP8GA9/I3I/M4ZpoENV90//5HYcLVjvkt7M/ZHSxjbWWuyAA2sA9TjB2xsyh1NCPyWrVaGINcsF/XvIyRQm60OwYwADJ+yIOuM+L2Z7s4ucDMjS1ZS2MVuNhgut/2z8A5mnTczhj72eRlpYQWIBeTW1myG6qs8Cy2wly0BMCYtmmWfHN7/KhvUBBwYbePkr1EhSz2X4jB9YL/077W48CjyXEr6fB0etdV6nR9omn+ofwl8tXIJXwcLxbd8JwBc/yz9USguZBKtOIeB2oXsYkuy8ryRbCOaL/bquOZSO43RRcTFZS2DeJY9OfDMw5O8U1LRlzJfTqWJ28GgylQdo8rpI2AH5kt7EDVpJBxNAu92IXBbwReUdkfJKHuIPY98CVXSqNvks+K5sbVGg4F+wvyoGfbqSQgAAAAA",
-          "releaseTag": "v1.3.1",
-          "version": "1.3.1",
-          "versionName": "1.3.1",
-          "versionCode": "6",
-          "releaseUrl": "https://github.com/revdfdev/RootFiles/releases/tag/v1.3.1",
-          "publishedAt": "2026-12-25T16:32:29Z",
+          "releaseTag": "v1.3.2",
+          "version": "1.3.2",
+          "versionName": "1.3.2",
+          "versionCode": "7",
+          "releaseUrl": "https://github.com/revdfdev/RootFiles/releases/tag/v1.3.2",
+          "publishedAt": "2026-12-27T23:42:25Z",
           "apk": {
-            "name": "root-files-1.3.1-arm64-v8a-release.apk",
-            "id": 941593040,
-            "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.1/root-files-1.3.1-arm64-v8a-release.apk",
-            "size": 9782385,
-            "sha256": "4739133666ee6563a83b30f68f90ffbffac7422739021573f31085c2a05e3e43",
+            "name": "root-files-1.3.2-arm64-v8a-release.apk",
+            "id": 955071295,
+            "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.2/root-files-1.3.2-arm64-v8a-release.apk",
+            "size": 9782329,
+            "sha256": "d6cb0352efcd2cc3b42af7a238db1f71fdc4156a551d5f90fb17445cfb3218a0",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "39d533d4931a0eb4344edeb5f90882b4a09e933fe974a360d4acacd8fbc50986"
@@ -122955,17 +122955,17 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 6
+            "downloadCount": 17
           },
           "variants": [
             {
-              "name": "root-files-1.3.1-armeabi-v7a-release.apk",
-              "id": 941593038,
-              "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.1/root-files-1.3.1-armeabi-v7a-release.apk",
-              "size": 9331827,
-              "sha256": "e1526b9858e751a38a497c3d9cb5d1a94e94a2fa608a3d8d8aa1d6dee525a72e",
-              "versionCode": "6",
-              "versionName": "1.3.1",
+              "name": "root-files-1.3.2-armeabi-v7a-release.apk",
+              "id": 955071294,
+              "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.2/root-files-1.3.2-armeabi-v7a-release.apk",
+              "size": 9331771,
+              "sha256": "3a79e0aef161ec767b473b010c68397a6aafe01ad7b5fb0ab0d480a1df6e01fb",
+              "versionCode": "7",
+              "versionName": "1.3.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "39d533d4931a0eb4344edeb5f90882b4a09e933fe974a360d4acacd8fbc50986"
@@ -123004,16 +123004,16 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 35,
-              "downloadCount": 2
+              "downloadCount": 4
             },
             {
-              "name": "root-files-1.3.1-release.apk",
-              "id": 941593051,
-              "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.1/root-files-1.3.1-release.apk",
-              "size": 16057681,
-              "sha256": "abfdba81d58f0ca0184ede785b18999ffdef7b942ac2f77fa0d1f486cc210c60",
-              "versionCode": "6",
-              "versionName": "1.3.1",
+              "name": "root-files-1.3.2-release.apk",
+              "id": 955071289,
+              "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.2/root-files-1.3.2-release.apk",
+              "size": 16057625,
+              "sha256": "963d113d9350528acafcfb64e6327ef806160add1dd89e6585abf1bb87772e16",
+              "versionCode": "7",
+              "versionName": "1.3.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "39d533d4931a0eb4344edeb5f90882b4a09e933fe974a360d4acacd8fbc50986"
@@ -123052,16 +123052,16 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 35,
-              "downloadCount": 8
+              "downloadCount": 32
             },
             {
-              "name": "root-files-1.3.1-x86-release.apk",
-              "id": 941593059,
-              "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.1/root-files-1.3.1-x86-release.apk",
-              "size": 10114155,
-              "sha256": "7fb97b11856470092cc8c2f81ff9940702e78ee859199c0a8f61348f03afe027",
-              "versionCode": "6",
-              "versionName": "1.3.1",
+              "name": "root-files-1.3.2-x86-release.apk",
+              "id": 955071292,
+              "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.2/root-files-1.3.2-x86-release.apk",
+              "size": 10114099,
+              "sha256": "4f24f889fc9535d29378802b13b37879ad4cab4f2f8c4789b9b4e6528e276c04",
+              "versionCode": "7",
+              "versionName": "1.3.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "39d533d4931a0eb4344edeb5f90882b4a09e933fe974a360d4acacd8fbc50986"
@@ -123100,16 +123100,16 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 35,
-              "downloadCount": 2
+              "downloadCount": 4
             },
             {
-              "name": "root-files-1.3.1-x86_64-release.apk",
-              "id": 941593035,
-              "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.1/root-files-1.3.1-x86_64-release.apk",
-              "size": 10044526,
-              "sha256": "6748fc2323320282a4409867015f8b568ed3b75dff5c9785dc911d947aef541f",
-              "versionCode": "6",
-              "versionName": "1.3.1",
+              "name": "root-files-1.3.2-x86_64-release.apk",
+              "id": 955071291,
+              "download": "https://github.com/revdfdev/RootFiles/releases/download/v1.3.2/root-files-1.3.2-x86_64-release.apk",
+              "size": 10044470,
+              "sha256": "e22c7c0a97bcac1a0def8f9ad3abe0c485c06b0fe9648a141bc24c81b3ba571b",
+              "versionCode": "7",
+              "versionName": "1.3.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "39d533d4931a0eb4344edeb5f90882b4a09e933fe974a360d4acacd8fbc50986"
@@ -123148,7 +123148,7 @@
               ],
               "minSdkVersion": 30,
               "targetSdkVersion": 35,
-              "downloadCount": 2
+              "downloadCount": 4
             }
           ],
           "publisherMetadataMatched": false
@@ -386961,8 +386961,8 @@
         {
           "name": "无障碍管理器",
           "shortDescription": "无障碍管理器是一个可以完全替代系统「无障碍」设置页的第三方工具。支持直接开关、锁定无障碍服务，并针对各 OEM 系统的后台查杀提供保活与崩溃自动恢复。",
-          "longDescription": "无障碍管理器是一个可以完全替代系统「无障碍」设置页的第三方工具。支持直接开关、锁定无障碍服务，并针对各 OEM 系统的后台查杀提供保活与崩溃自动恢复。\n\n在指定应用处于前台时暂时关闭选定服务，离开后自动恢复。适用于解决应用界面异常、游戏掉帧、无障碍检测与额外耗电问题。\n\nadb shell \"pm grant com.accessibilitymanager.pro android.permission.WRITE_SECURE_SETTINGS; pm grant com.accessibilitymanager.pro android.permission.DUMP\"\n\n4. 如需强杀恢复，在「强杀应用后重启」中授权 Root / Shizuku\n\n1. 在 LSPosed 中启用本模块，作用域勾选「系统框架」，重启手机\n\n2. 打开「设置 → 工作模式 → LSPosed 模块模式」，确认状态为已激活\n\n系统设置页对崩溃状态的刷新有延迟，以管理器列表与系统实际绑定状态为准。\n\n确认已在 LSPosed 中启用本模块、作用域为「系统框架」，并重启手机。\n\n普通模式下仅「强杀应用后重启」需要；LSPosed 模块模式不需要。\n\n本应用会修改系统安全设置，并在 LSPosed 模块模式下运行于系统框架进程，存在一定风险。请自行评估后使用，因使用本应用导致的设备异常或数据丢失，开发者不承担责任。",
-          "changelog": "### 📝 更新日志\n• chore: bump version to 18.7.6.1 (60)\n• fix(app-disable): 修复 Shizuku 包名误判未安装及 Android 隐藏 API 屏蔽导致前台监听失效",
+          "longDescription": "无障碍管理器是一个可以完全替代系统「无障碍」设置页的第三方工具。支持直接开关、锁定无障碍服务，并针对各 OEM 系统的后台查杀提供保活与崩溃自动恢复。\n\n在指定应用处于前台时暂时关闭选定服务，离开后自动恢复。适用于解决应用界面异常、游戏掉帧、无障碍检测与额外耗电问题。\n\nadb shell \"pm grant com.accessibilitymanager.pro android.permission.WRITE_SECURE_SETTINGS; pm grant com.accessibilitymanager.pro android.permission.DUMP\"\n\n4. 如需强杀恢复，在「强杀应用后重启」中授权 Root / Shizuku\n\n1. 在 LSPosed 中启用本模块，作用域勾选「系统框架」，重启手机\n\n2. 打开「设置 → 工作模式 → LSPosed 模块模式」，确认状态为已激活\n\n系统设置页对崩溃状态的刷新有延迟，以管理器列表与系统实际绑定状态为准。\n\n确认已在 LSPosed 中启用本模块、作用域为「系统框架」，并重启手机。\n\n普通模式下仅「强杀应用后重启」需要；LSPosed 模块模式不需要。\n\n本项目基于 [Apache License 2.0](LICENSE) 开源。\n\n本应用会修改系统安全设置，并在 LSPosed 模块模式下运行于系统框架进程，存在一定风险。请自行评估后使用，因使用本应用导致的设备异常或数据丢失，开发者不承担责任。",
+          "changelog": "### 📝 更新日志\n• 修复保活补回跳过问题：修复系统中没有任何无障碍服务开启时（如 HyperOS 等系统清空无障碍启用列表键后），保活逻辑将「空列表」误判为读取失败导致无法自动补回恢复的问题\n• 新增防无障碍检测「伪装系统读屏」策略（LSPosed 模式）：在向目标应用隐藏第三方无障碍服务的同时伪装系统读屏状态以保留控件树暴露能力，兼顾防检测与自动化识别\n• 诊断与体验优化：补齐防无障碍检测自检全链路诊断信息与失败入口复制能力，新增无障碍服务四层对照诊断日志，并优化主列表解析与搜索体验⭐️",
           "icon": "https://raw.githubusercontent.com/luqijun9/AccessibilityManager/39659ceeefc70956e1812ac9b392e0d1311b9be1/app/src/main/res/mipmap/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -387005,18 +387005,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v18.7.6.1",
-          "version": "18.7.6.1",
-          "versionName": "18.7.6.1",
-          "versionCode": "60",
-          "releaseUrl": "https://github.com/luqijun9/AccessibilityManager/releases/tag/v18.7.6.1",
-          "publishedAt": "2026-12-21T05:08:14Z",
+          "releaseTag": "v18.7.7",
+          "version": "18.7.7",
+          "versionName": "18.7.7",
+          "versionCode": "61",
+          "releaseUrl": "https://github.com/luqijun9/AccessibilityManager/releases/tag/v18.7.7",
+          "publishedAt": "2026-12-28T03:13:48Z",
           "apk": {
-            "name": "v18.7.6.1.apk",
-            "id": 914109444,
-            "download": "https://github.com/luqijun9/AccessibilityManager/releases/download/v18.7.6.1/v18.7.6.1.apk",
-            "size": 2183102,
-            "sha256": "51fcba0737b78fc27fe01f97e1a83707c6c5f3c370907cf8d8858b2b761acf49",
+            "name": "v18.7.7.apk",
+            "id": 955901838,
+            "download": "https://github.com/luqijun9/AccessibilityManager/releases/download/v18.7.7/v18.7.7.apk",
+            "size": 2198489,
+            "sha256": "2866969a7b44d84a08f608d9311d701c14a2494e959579741569249fd595e0e6",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "41437ff3d27aac4527f0853254d13566bf38123847fa0039a126d45842673a3b"
@@ -387061,7 +387061,7 @@
             ],
             "minSdkVersion": 21,
             "targetSdkVersion": 35,
-            "downloadCount": 0
+            "downloadCount": 28
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -633812,6 +633812,95 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2577,
+      "totalApps": 926,
+      "sourceTypes": {
+        "open_source": 356,
+        "source_available": 524,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 751,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 884,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 699,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T05:01:36.024937+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
