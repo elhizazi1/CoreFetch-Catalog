@@ -235017,7 +235017,7 @@
           "name": "MCP ADB Android Logger",
           "shortDescription": "Android Logcat monitoring and a read-only AI MCP bridge, using the **same shared N2K02 template** as mRadio and AAYouTube.",
           "longDescription": "Android Logcat monitoring and a read-only AI MCP bridge, using the **same shared N2K02 template** as mRadio and AAYouTube.\n\nThe release layout is **one Stable release** and **one Experimental release**, each published directly to GitHub Releases with **one Shizuku APK** (no grouped download releases). The canonical branches are `main` (stable) and `experimental` (experimental). Existing signed Shizuku APKs and their signing lineage must remain update-compatible.\n\nSee [Release channels and cleanup policy](docs/RELEASE_CHANNELS.md) for the rollout and deletion gates.\n\n1. Deploy **Worker** (not Cloudflare Pages/static site) from GitHub `main`: root directory `stable-relay`, build command **None**, deploy command `npx wrangler deploy`, Worker name `mcpadbandroidlogger` as defined in `stable-relay/wrangler.toml`.\n\n2. Add **runtime Secret** `DEVICE_TOKEN` with your own private 32–256 character secret and deploy it. The phone **Worker registration secret** must be exactly the same value.\n\n3. In Cloudflare **Domains**, copy the actual `https://..workers.dev` hostname. Append `/mcp`. Do not use GitHub Pages or the hidden Quick Tunnel URL.\n\n4. Android **Settings → MCP connection → Public MCP**: enter the complete Worker `/mcp` URL and **Worker registration secret**, tap **Save and connect → Start server → Reconnect tunnel**.\n\n5. When Android reports **Online**, add the single `/mcp` URL to a compatible remote MCP client using **OAuth + Dynamic Client Registration (DCR)**. Your separate existing **MCP client access key** remains unchanged and is entered only on the OAuth approval page.\n\nRequires JDK 17, Android SDK platform 37 and `N2K02_PACKAGES_TOKEN` with read:packages access to `N2K02/n2k02theme` and `N2K02/n2k02updater`:\n\nexport N2K02_PACKAGES_TOKEN='your_read_only_package_token'\n\n./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug\n\nThis repository's Actions secrets must be configured; secrets from other repositories are **not inherited**. CI uses its GitHub token as a fallback if both packages grant this repository access.",
-          "changelog": "## McpAdbAndroidLogger 5.2\nVersion code: 100783\n\n### What's new\n- Read each app's battery estimate from the right columns (#72)\n- Light vibration feedback on buttons, switches and menus (#71)\n- More reliable in-app updates (shared theme 0.1.19, updater 0.1.46) (#70)\n- Add an offline smart log summary and steadier MCP reads (#68)\n- Experimental: recover Cloudflare relay and make Quit reliable (#69)\n- Experimental: LocalAdb connection and resilience parity (#66)\n- Experimental: select ADB or Shizuku using LocalADB connection controls (#65)\n- Migrate Logger OAuth to Cloudflare and harden multi-device diagnostics\n- ci: expire transient verification artifacts after seven days (#63)\n- CI: automatically prune obsolete Actions storage (#62)\n- Bump the \"all-dependencies\" group with 1 update across multiple ecosystems (#55)\n- test(releases): guard against both grouped and index release workflows\n- ci(releases): publish Shizuku stable/experimental directly without download-index releases\n- test(releases): enforce direct Shizuku stable and experimental publishing and updater track\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- fix(updater): select Shizuku-only stable baseline for experimental release naming\n- ci: stop running obsolete grouped-download contract test\n- chore(releases): remove obsolete grouped-download script for single-channel publishing\n- chore(releases): remove obsolete grouped-download workflow for single-channel publishing\n\n### Install\nInstall the signed APK from this release. Android will verify its signer.",
+          "changelog": "## McpAdbAndroidLogger 5.3\nVersion code: 100785\n\n### What's new\n- Use less battery for the always-on connection (#73)\n- Read each app's battery estimate from the right columns (#72)\n- Light vibration feedback on buttons, switches and menus (#71)\n- More reliable in-app updates (shared theme 0.1.19, updater 0.1.46) (#70)\n- Add an offline smart log summary and steadier MCP reads (#68)\n- Experimental: recover Cloudflare relay and make Quit reliable (#69)\n- Experimental: LocalAdb connection and resilience parity (#66)\n- Experimental: select ADB or Shizuku using LocalADB connection controls (#65)\n- Migrate Logger OAuth to Cloudflare and harden multi-device diagnostics\n- ci: expire transient verification artifacts after seven days (#63)\n- CI: automatically prune obsolete Actions storage (#62)\n- Bump the \"all-dependencies\" group with 1 update across multiple ecosystems (#55)\n- test(releases): guard against both grouped and index release workflows\n- ci(releases): publish Shizuku stable/experimental directly without download-index releases\n- test(releases): enforce direct Shizuku stable and experimental publishing and updater track\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- fix(updater): select Shizuku-only stable baseline for experimental release naming\n- ci: stop running obsolete grouped-download contract test\n- chore(releases): remove obsolete grouped-download script for single-channel publishing\n\n### Install\nInstall the signed APK from this release. Android will verify its signer.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -235051,18 +235051,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRkoFAABXRUJQVlA4ID4FAACwHwCdASqAAIAAPj0cjEOiIaGTTE4wIAPEswBoRxf/dNh86x+L35AdnhvT3v/GLpwjQ9eX738o/6T9EPQB90fuAfox/iuqL5gP1q/XP3a/RN6AH9d/snXC+gB5ZX7hfCn+2/7F/AB+wWaq9kmMzGkWgyzdKszhu6Djl08ExtO3ZQsuepPIMs7kAq4wxznZJWeYu9F07iUYfyfyMdO9TwGx7xszSEWu/YW+auofCZ4TNXd3BVMTIAOACAmrH0jgeHnUJxka9hZFMGm1k00Gjq5/rwRyA/FWkTfACIKO3PjCP0S7IusPyVjmlAvyt+2ne/tf7jUOACnSxRxNxKdFFEIYeNLdyqAAAP79RJl0im/JQSNBQAAIXi9RSVz+v59+STitXXsqaT9ZwGw/sOWB4k0mobHnnGBV5m0pgwOn75YznkiNPpTzF5x93xxcbbYpDTuspqCOPNtjU4V74AcANpW9ShhEpokbbVnwC8/Je76tJcr4kmMyzPwHOBenYpv7Zl0gLghpD0niXfdF2wF29qtP/kgpoOLlcjQiPDFO48F+Xljw1crWew8HiuC5TmUmkkLxLTiuN/zmKOGH5Y7h1CYieNK0yT+m+cHmQb+1TsSHFaQzUkeSuhs8Yi0waA7BXqOB2JgYkhIxpz9cnJPxnBnvSRo5rTmjvm5VfwFcFMs5xrrz1atSZjfyJ3t/G3cz1antmIcLbR/MailtyCTXAEpGEPJpqm87T+DxoGYpNicOq9NA/WJ/MRUpTilsjQkfbCMRX0gBdBGRmOCOYcldtQ/Io7+PissAEQ8JLcFWc24bMlC8xGfNwOKttSA8bBnM7G0LCsPPJu2Ggh0+NAy0mNoaCQgUQXNwdg1OD8yxFOC1Z75ybVVS07KBjjd4aQhul+nE7kwth0/Jk90sp+ohncugAuUIOYwVspv8RsccWW7Y3Jlilx4BXYmvx9wcavMZaZmEPo4cJS5YRN+MncPnhL2dAqq7LdNk3WvxnpxXgATa0tmZKQXWvcFbfhgYb9UQQYRDfkqblnrr5HKcnd3h64HHJkqcgCJp48lsRuDpgPEBoHDzaVoJmrt6An8c1iUhW4szYfwoVwQB7of6X4a8bQSDcYgnlX/cNwsEWZckQtvz+LYoC2oDEzF9iAEncmHh+TZCtVYMhbg4I0+9RznSsnlUtdx/MLTKyCLt/dXzCrKjGrZdEHP42Q5bagAG8mXHfQkrFfmH4PnKVZsA6wbVCFGKWG2MNDXDScn3LOKAv9NlKDgLOr4yLH07ajnyEiEBE/v+vzoLiWf4rMTHnZTfuFRlGcCYTA3fDj2smTYaO8ubbopl/oFKJY/NZq5waCSluK+ujJE8KS0GNiK94Rw/Vr6Zk+/oz/TjNx8P0O7tQ5gJ7ZplE+tW7+0os1xEiKA41KBqUCFuM/0Txo8s4Pg7hZr4jH+rfs9ACdqpcEynN4XI6Qet2R+X+nXr3/97Yuv/QPfBakgfIw6PrmFk5pzN/DLp8jCezCY8E3a0f05GY0Oe4tNWEyapVrQus8oWATaXc/dY3WBkEVHlxLb/BsD6ioSk4Vub3u1Mt6IA1I5gp7FtWp2465/2kjxfawqcHgi95yVwpXZe81uQB4xc26ics9A+hlM/Hogj5iPzwp0zt21hpYQ/lEvWd+hFqrDlZfURSB2mD/YOIUQLLSt11e1Fk4dmYALz/73Q9TeF4/esQR7nPiX8OmZQV9YMx6su2F5dIoTrpH145spkv6xSDuWSwT/w8w/0Djd8HRxFITusQ5/RerhN6TuIbosgAAAAAAAA",
-          "releaseTag": "shizuku-v5.2",
-          "version": "shizuku-v5.2",
-          "versionName": "5.2",
-          "versionCode": "100783",
-          "releaseUrl": "https://github.com/N2K02/McpAdbAndroidLogger/releases/tag/shizuku-v5.2",
-          "publishedAt": "2026-12-28T14:51:04Z",
+          "releaseTag": "shizuku-v5.3",
+          "version": "shizuku-v5.3",
+          "versionName": "5.3",
+          "versionCode": "100785",
+          "releaseUrl": "https://github.com/N2K02/McpAdbAndroidLogger/releases/tag/shizuku-v5.3",
+          "publishedAt": "2026-12-28T20:57:53Z",
           "apk": {
-            "name": "McpAdbAndroidLogger-SHIZUKU-5.2.apk",
-            "id": 959070710,
-            "download": "https://github.com/N2K02/McpAdbAndroidLogger/releases/download/shizuku-v5.2/McpAdbAndroidLogger-SHIZUKU-5.2.apk",
-            "size": 29734952,
-            "sha256": "9806a42ec41430ff352e23bfd3f24f00e9de078acb846180aec790e70d0cbb76",
+            "name": "McpAdbAndroidLogger-SHIZUKU-5.3.apk",
+            "id": 960849101,
+            "download": "https://github.com/N2K02/McpAdbAndroidLogger/releases/download/shizuku-v5.3/McpAdbAndroidLogger-SHIZUKU-5.3.apk",
+            "size": 29739048,
+            "sha256": "b03e78313ff6b767c2c6d3916c74ba984303d3002739ca09c00719c0366b1033",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "efd54002a33191e0c4206e2cd68575f2e175a0b4b4dd82c9a778c757aa13e56c"
@@ -235122,7 +235122,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 4
+            "downloadCount": 1
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -374868,7 +374868,7 @@
           "name": "HyperLyrics-Enhanced",
           "shortDescription": "Apple Music 深度优化 · HyperOS 超级岛 · 媒体卡片 · 息屏歌词 &amp; 全屏 Standby",
           "longDescription": "Apple Music 深度优化 · HyperOS 超级岛 · 媒体卡片 · 息屏歌词 &amp; 全屏 Standby\n\nHyperLyrics Enhanced 是为**小米 HyperOS 设备**打造的**超级岛 / 息屏歌词显示 LSPosed 模块**，同时提供**安卓通用的 Apple Music 体验优化**。内置 Lyricon Central （词幕服务）与 Apple Music Provider，可通过插件接入其他音乐App；不使用 LSPosed 的设备也可选择通知歌词模式。\n\n本项目基于 [limczhh/HyperLyric](https://github.com/limczhh/HyperLyric) 二次开发，独立维护。\n\n截图来自不同设备与配置，实际效果可能因版本、系统和个人设置而异。\n\n在 HyperLyric 的系统歌词展示基础上，Enhanced 更侧重于**减少额外模块、深入优化 Apple Music，以及补齐多来源与息屏歌词体验**。\n\n具体样式与可用选项受系统、设备和播放器数据限制；通知型灵动岛模式不会把其他设备变成原生 HyperOS 超级岛。\n\n先从 [Releases](https://github.com/juren233/HyperLyrics-Enhanced/releases) 下载 APK。日常使用优先选择正式版；Beta / Canary 为预发布版本，使用前阅读对应更新说明。\n\n两种展示路径可分别配置。通知模式不提供 Apple Music Hook 或官方 Provider 注入能力。\n\n1. 安装应用，在 **LSPosed** 中启用 HyperLyrics Enhanced，按所需功能勾选作用域。\n\n2. 在“**歌词设置**”选择歌词源。Apple Music 及已适配的音乐App推荐使用 **Lyricon**。\n\n4. 按需打开“**米系超级岛歌词**”“**米系息屏歌词**”或“**Apple Music体验优化**”，再调整对应页面中的选项。\n\n5. 按应用提示重启系统界面和相关音乐 App，使模块与插件生效。",
-          "changelog": "## 新增全屏 Standby、应用内自动更新、全局设置搜索与日志分析，重构核心设置页并优化运行开销\n\n> [直达下载说明 / Jump to Downloads](#download-v8-5-0) · [English](#english-v8-5-0)\n\n## 新增功能：\n\n- **全屏 Standby（锁屏 AOD）**：锁屏 AOD「显示样式」新增「全屏Standby」，打造沉浸式全屏听歌界面。\n  - **横竖屏与动态封面**：新增「Standby方向」（自动 / 竖屏 / 横屏）与平滑旋转动画，自动避让四边屏幕挖孔；新增「动态封面」（支持 Apple Music 动态封面，选「始终」时静态封面也可铺满）与渐进模糊过渡；全界面封面流光统一锁定竖屏画幅并实现进退场无缝衔接。\n  - **逐字动效与局部 HDR 高光**：支持中日韩整词高光、逐字上浮、长音柔光与缩放、平滑间奏倒计时圆点，并新增「在锁屏Standby启用高光HDR」（仅支持局部 HDR 的设备在亮屏锁屏下生效）；支持无时间轴纯文本歌词展示与「减少烧屏可能性」整分平滑微移。\n  - **锁屏交互与系统融合**：支持「锁屏封面点击进入Standby」、防息屏与退出方式配置，亮屏下支持手动滚动歌词、点击跳转进度、左右滑动切歌与双击播放/暂停；支持右上角时间与日期/农历/星期显示、应用白名单通知提醒、接管有线/无线充电动画，以及「无词状态显示样式」（大时钟极简显示，可自由组合音频律动、进度条与通知图标）。\n- **息屏歌词动态效果**：锁屏 AOD 与自定义 AOD 均新增逐字效果、灵动圆点与歌词滚动，两处开关各自独立，支持按时间平滑补亮、伴唱逐字、逐行歌词逐字推进与统一切句转场。\n- **超级岛横屏状态、「应用 logo」封面与始终显示**：\n  - 新增「横屏状态」（#79）、「始终保持超级岛显示」与横屏无挖孔全岛无缝连续歌词；双行及左右分槽歌曲信息默认按较长一侧同步滚动速度（#93）。\n  - 音频封面样式改为两列横排并新增「应用 logo」（优先使用提供方 logo、应用自带白色 logo 或桌面单色图标，无可用 logo 时回退彩色图标）及「logo 着色」；边缘光效进度条新增「右侧起点（上下双向）」轨道。\n- **多来源与歌词扩展**：\n  - 歌词设置新增「繁中歌词转成简中」（为非 Apple Music 的音乐 App 即时转换展示层繁体歌词，保留发音、歌名/歌手与缓存原文）。\n  - Apple Music 使用三方歌词时可手动选用同曲的 Apple Music 原生翻译与发音，切歌从缓存恢复时立即显示（需配合插件 1.0.45+）。\n  - 支持无时间轴纯文本歌词安全回退解析（在线搜词保持「逐字 > 逐行 > 无时间轴」优先级）；新增支持 QQ音乐简洁版，推荐作用域补齐波点音乐。\n- **核心设置页改版与实时预览**：\n  - 「超级岛歌词」重构为「布局 / 组件 / 场景 / 歌词」四标签工作台并配可视化示意，「文字样式」与「切换动画」顶部新增实时预览，放歌时直接显示当前歌曲与真实的下一首信息。\n  - 媒体通知卡片（通知中心 / 超级岛展开）、锁屏 AOD 与自定义 AOD 均按功能分标签并置顶贴近系统真实样式的预览；「Lyricon 配置」与「未添加的插件」拆分为「插件 / 独立 Provider (APP)」双标签并共用底部待重启浮动卡。\n  - 「应用设置」改版新增深浅模式预览卡、功能入口磁贴与「更多」子页，预测性返回与悬浮底栏默认开启。\n- **应用内自动更新与通道切换**：设置页新增「更新」分类，支持按所选通道后台自动检查更新、优先下载增量补丁、自定义检查频率与通知栏进度展示，并支持 Android 17 原地更新后自动恢复页面；关于页点版本号可直接查更新，设置页可直接切换通道，日志页支持一键切换至 Debug 包。\n- **全局设置搜索**：首页新增下拉搜索框，支持中英文搜索已启用入口的全部设置项，点击直达对应页面并高亮定位。\n- **日志分析与崩溃排查**：设置页日志组新增「日志分析」与近 24 小时系统崩溃扫描，自动排查模块激活、作用域、运行状态、Hook 失效、插件异常、AI 翻译与缓存故障，区分本模块与其它应用/模块崩溃并给出原因与一键处理入口。\n\n## 优化与修复：\n\n- **超级岛展开态背景重构与共存修复**（#90）：将展开态自定义背景移至卡片内层背景区域，统一不透明切歌过渡，根治收起重展背景被覆盖、切歌透底闪烁及与第三方 HyperIsland 模块共存时的画面跳变。\n- **超级岛宽度、滚动与歌词显示修复**：\n  - 关闭自动上限后的手动调节合并为「单侧长度」滑块（封面或律动关闭的一侧文字自动更长）；修复单侧长度上限与解除长度限制误作用于充电等原生岛（#88）。\n  - 修复换句时原词与译文反复对调及仅显示译文时二次回退（#91）、对半分离滚动模式歌词切分及伴唱导致主句右侧逐字进度重置、切歌进入极简前奏时旧「下一首」预览残留、歌曲信息与预览行误走逐字进度、「切歌前半岛显示」不显示且未生效时长与强制显示设置、全岛连续歌词短单词在夹缝中滚动，以及旋转圆形封面切回桌面从 0° 跳回历史角度。\n- **自定义与三方歌词源支持间奏倒计时圆点** by @NVG-064 (#86)：保留在线、TTML 与 LRC 歌词行的结束时间并修正重复时间戳行时长判定。\n- **歌词进度、音源与多端体验优化**：\n  - 歌词进度改为平滑纠偏，修复同曲歌词替换抽搐；修复 QQ 音乐逐字时间戳错位与一闪而过、Apple Music 在线兜底期间进度持续超前，以及锁屏 AOD / 自定义 AOD 下首歌曲预告不显示（统一预告为「歌名 - 歌手」）；恢复 SuperLyric 来源「下一句歌词」开关并调整罗马音映射。\n  - 「更多App」中启用的应用在缺翻译与发音时通过三方在线源补全，网易云音乐、QQ 音乐「启用App」开关改为独立配置；加快「更多App」与封面白名单页应用列表加载速度；封面样式白名单自动记住已适配音乐 App 目录，小米音乐、波点音乐及后续新适配音乐 App 默认启用。\n  - 修复通知中心媒体卡片「卡片背景颜色」切换不生效及系统柔光玻璃材质下深浅色不生效，QQ 音乐简洁版媒体卡片按钮改用系统标准播放控制；Apple Music 歌词海报卡片阴影改为仅在自定义颜色/图片背景按开关控制（需插件 1.0.42+）。\n  - 修复 AI 翻译缓存打不开导致整首歌翻译失败及 AI 翻译在间奏中途到达时的显示。\n- **热重载内存回收、运行开销与安装包体积优化**：\n  - 修复热重载后旧版本模块驻留系统界面内存无法回收的问题（#80）；息屏无可见歌词界面时暂停高频时间轴调度与超级岛旋转封面动画，离线分词词典按需加载并优化流体模糊线程开销；精简冗余依赖与资源，在新增全屏 Standby 与离线词库的前提下，Release 安装包体积仍略小于 8.4.1。\n  - 内置 Apple Music 插件在安装或升级后自动转存为已安装插件；区分音乐 App 自身异常与插件异常，减少日志分析误报；修复从回顾基础设置流程页返回后入口状态未刷新，并优化深色莫奈红主色、头卡排版与多处英文文案。\n\n## 插件更新：\n\n- **Apple Music**（1.0.38–1.0.56）：\n  - 适配 Apple Music 7.0.1（1622）、7.0.2（1624）、7.0.3（1626）与 7.1.0（1635）。\n  - 新增全屏 Standby 动态封面提取，优先选用 3:4 满幅画面（1.0.55）。\n  - 「逐行转逐字」目录源与三方补充歌词支持沿用并缓存同曲的 Apple 原生译文与发音；繁体中文系统请求原生译文自动追加简体候选，插件内文案适配繁体通用、香港与台湾用语。\n  - 完善主页扩展大卡电台、目录歌单与个性化内容的中文化及美区简体语言地区同步。\n  - 歌词海报卡片阴影改为按背景类型与开关控制；提升版本更新时的稳定性与容错，避免未适配版本打开卡死，单模块异常自动隔离，并修复请求取消计时泄漏、补充翻译刷新及中文系统字体/发音诊断报错。\n- **QQ 音乐**（1.0.39–1.0.42）：\n  - 新增支持 QQ音乐简洁版（`com.tencent.freemusic`）：支持播放队列与下一首读取、补全媒体卡片与超级岛通知控制，并修复开启「蓝牙歌词」后多歌手歌曲不显示歌词的问题。\n  - 适配 QQ 音乐 20.9.8.8（7608）下首歌曲预览，并提升后续版本兼容性。\n  - 优化启动阶段偏好读取时机，避免干扰 QQ 音乐初始化。\n\n---\n\n<a id=\"english-v8-5-0\"></a>\n\n## Full-Screen Standby, In-App Auto-Updates, Global Settings Search & Log Analysis, Redesigned Settings UI, and Runtime Optimizations\n\n### New Features\n\n- **Full-Screen Standby (Lock Screen AOD):** Added **Full-Screen Standby** under Lock Screen AOD display styles for an immersive full-screen listening view.\n  - **Orientation & Animated Covers:** Added **Standby Orientation** (Auto / Portrait / Landscape) with smooth rotation and display-cutout avoidance; added **Animated Cover** (supports Apple Music animated covers, and fills with static covers when set to Always) with progressive blur dissolves; unified portrait-locked flowing cover backgrounds with seamless entry/exit handoff.\n  - **Word-by-Word Motion & Local HDR Highlights:** Added whole-word CJK highlighting, lift/glow/scale motion, smooth interlude countdown dots, and **Enable highlight HDR on lock screen Standby** (for devices with hardware local HDR support while screen is on); added untimed plain-text lyrics display and **Reduce burn-in risk** subtle per-minute shift.\n  - **Lock Screen Interactions & System Integration:** Added **Tap Lock Screen Cover to Enter Standby**, screen-timeout prevention, exit action options, manual lyric scrolling, tap-to-seek, swipe to switch tracks, and double-tap to play/pause; added clock/date/lunar/weekday display, allowlisted **Notification Alerts**, wired/wireless charging animation takeover, and **No-Lyrics Display Style** (minimal large-clock layout with configurable audio rhythm, progress bar, and notification icons).\n- **AOD Lyric Motion Effects:** Added independent **Word-by-Word**, **Dynamic Dots**, and **Lyric Scroll** toggles to both Lock Screen AOD and Custom AOD, with smooth word fill, backing-vocal word sync, line-to-word progression, and unified line transitions.\n- **HyperIsland Landscape Mode, App Logo Cover & Keep Visible:**\n  - Added **Landscape Mode** (#79), **Always Keep HyperIsland Visible**, and gapless full-island lyrics on landscape screens without top cutouts; two-line and split-slot track info now sync scrolling speed by default (#93).\n  - Reworked audio cover styles into a 2-column grid and added **App Logo** (prioritizing provider logo, built-in white logo, or monochrome icon with colored-icon fallback) and **Logo color**; added a right-start bidirectional edge progres",
+          "changelog": "## 新增 Apple Music CJK 歌词高光与局部 HDR、大幅优化切句与切页流畅度、超级岛下拉小窗兼容汽水音乐，以及修复遗留兼容性问题\n\n> [直达下载说明 / Jump to Downloads](#download-v8-5-1) · [English](#english-v8-5-1)\n\n## 新增功能：\n\n- **Apple Music 歌词高光增强与局部 HDR**：在「Apple Music 体验优化」中新增「补全 CJK 歌词高光」与「为歌词高光启用HDR」两项开关。\n  - **补全 CJK 歌词高光**：与全屏 Standby 共用同一套中日韩分词与动效曲线，为中/日/韩逐字歌词补齐整词柔光、缩放与无压字避让效果，同时改善行末与折行尾字羽化，避免切句前突然填满。\n  - **歌词高光局部 HDR**：在支持局部 HDR 的设备上，通过独立透明叠加层仅对当前高光词句施加 HDR 效果。\n\n## 优化与修复：\n\n- **锁屏 Standby 逐字 HDR 渲染优化**：将跨字形羽化与退光的 HDR 调制升级为单次 GPU 着色器连续绘制，减少内存分配并提升高光边缘过渡细腻度。\n- **支持非 Activity 媒体超级岛小窗启动**：为使用服务类意图的媒体超级岛（如汽水音乐）补充主界面启动兜底，解决解锁小窗白名单后仍无法以小窗打开的问题，不影响原通知与常规点击跳转。\n- **修复自定义 AOD 焦点通知恢复异常报错**（#94）：适配独立 SystemUI 进程权限限制，不再因缺少权限反复抛出异常刷屏日志，改为安全降级并按需重绑通知监听。\n- **完善构建期贡献者统计与发布校验**：补全贡献者拉取来源与发布构建校验流程。\n\n## 插件更新：\n\n- **Apple Music**：\n  - 新增「补全 CJK 歌词高光」与「为歌词高光启用HDR」实现。\n  - 优化歌词页切句流畅度：提升歌词列表视图缓存并启用空闲预绑、缓存原生歌词文本并消除重复字体重入及词级多余绑定，降低切句瞬间的掉帧与停顿。\n  - 优化含歌曲信息覆盖页面的切页流畅度：原名缓存未命中改为按条目精准失效、减少高频反射异常开销、为卡片刷新建立反向索引、首页卡片改为首帧内存直写与可见优先分片处理，并阻止屏外收起状态的歌词预绑抢占主线程。\n\n---\n\n<a id=\"english-v8-5-1\"></a>\n\n## Apple Music CJK Lyrics Highlight & Local HDR, Smoother Line/Page Transitions, HyperIsland Freeform Support for Soda Music & Compatibility Fixes\n\n### New Features\n\n- **Apple Music CJK Lyrics Highlight & Local HDR:** Added **Complete CJK Lyrics Highlight** and **Enable HDR for Lyrics Highlight** toggles under **Apple Music Optimizations**.\n  - **Complete CJK Lyrics Highlight:** Shares the same CJK word-segmentation and animation curves as Full-Screen Standby, bringing word-level glow, scaling, and collision-free spacing to Chinese/Japanese/Korean word-synced lyrics while smoothing end-of-line and wrapped-line feathering to prevent abrupt fill-ins before line transitions.\n  - **Local HDR for Lyrics Highlight:** On supported devices, applies HDR effects strictly to active highlighted lyric words through an isolated transparent overlay.\n\n### Improvements & Fixes\n\n- **Standby Word-Sync HDR Rendering:** Upgraded cross-glyph feathering and fade-out HDR modulation to a single continuous GPU shader pass, reducing memory allocations and smoothing highlight edge transitions.\n- **Freeform Launch Support for Non-Activity Media HyperIslands:** Added a launcher-activity fallback for media HyperIslands backed by service intents (such as Soda Music), fixing cases where apps still failed to open in a freeform window after unlocking the freeform allowlist, without affecting original notifications or normal tap behavior.\n- **Fixed Custom AOD Focus Notification Recovery Errors (#94):** Adapted to separated SystemUI process permission boundaries so missing permissions no longer spam repeated exceptions in logs, falling back safely to on-demand notification listener rebinding.\n- **Improved Build-Time Contributor Statistics & Release Checks:** Expanded contributor discovery sources and release build verification.\n\n### Plugin Updates\n\n- **Apple Music:**\n  - Implemented **Complete CJK Lyrics Highlight** and **Enable HDR for Lyrics Highlight**.\n  - Improved lyrics line-transition smoothness by expanding the lyrics list view cache with idle prefetching, caching native lyric text, and eliminating redundant typeface re-entry and unnecessary word-level bindings to reduce frame drops and pauses on line switches.\n  - Improved page-switching smoothness on pages with song metadata overrides via per-entry original-cache miss invalidation, lower high-frequency reflection overhead, reverse-indexed card binding refreshes, first-frame in-memory Home card writes with visible-first chunked priming, and gating off-screen collapsed lyrics prefetching off the main thread.\n\n## 下载说明 / Download Instructions\n<a id=\"download-v8-5-1\"></a>\n\n- **[下载 Release 包 / Download Release](https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.1/HyperLyrics.Enhanced-release-v8.5.1-251024.apk)**：日常使用选这个。For daily use.\n- [下载 Debug 包 / Download Debug](https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.1/HyperLyrics.Enhanced-debug-v8.5.1-251024.apk)：仅用于调试和查找问题。Only for debugging and troubleshooting.\n\n其余文件（`update-manifest.json` 和 `*.hlepatch`）供模块应用内更新使用，无需手动下载。\nThe other files (`update-manifest.json` and `*.hlepatch`) are used by the in-app updater; you do not need to download them.",
           "icon": "https://raw.githubusercontent.com/juren233/HyperLyrics-Enhanced/5c6d3ea3eb8a5a2c879a768d980f5a7aa36d77ab/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -374900,18 +374900,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v8.5.0",
-          "version": "8.5.0",
-          "versionName": "8.5.0",
-          "versionCode": "250335",
-          "releaseUrl": "https://github.com/juren233/HyperLyrics-Enhanced/releases/tag/v8.5.0",
-          "publishedAt": "2026-12-27T15:22:33Z",
+          "releaseTag": "v8.5.1",
+          "version": "8.5.1",
+          "versionName": "8.5.1",
+          "versionCode": "251024",
+          "releaseUrl": "https://github.com/juren233/HyperLyrics-Enhanced/releases/tag/v8.5.1",
+          "publishedAt": "2026-12-28T21:05:14Z",
           "apk": {
-            "name": "HyperLyrics.Enhanced-release-v8.5.0-250335.apk",
-            "id": 952926647,
-            "download": "https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.0/HyperLyrics.Enhanced-release-v8.5.0-250335.apk",
-            "size": 6459902,
-            "sha256": "f3a351910770495e189206ed029df966b82d3529aed7a40d809e65e001a962b9",
+            "name": "HyperLyrics.Enhanced-release-v8.5.1-251024.apk",
+            "id": 960882919,
+            "download": "https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.1/HyperLyrics.Enhanced-release-v8.5.1-251024.apk",
+            "size": 6586934,
+            "sha256": "32ae69a592e4c63c54f637e8aac0c36520e67299dd8ca82e75975016b73a08a8",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "e0ef53d5a0dc99dee8c27d633d83a711be103f9413a2b543f1118db5c7f661cb"
@@ -374965,7 +374965,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 37,
-            "downloadCount": 32
+            "downloadCount": 13
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -640256,6 +640256,94 @@
       "results": {
         "deferred_update_guard": 2,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2583,
+      "totalApps": 932,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 528,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 756,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 890,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 705,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T23:46:28.733599+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
