@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T01:46:35.978582+00:00",
+  "generatedAt": "2026-12-28T02:01:47.508644+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -48179,25 +48179,25 @@
       "name": "iCode",
       "shortDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.",
       "longDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.\n\niCode is a phone-first Kotlin and Jetpack Compose development environment for ARM64 Android devices. Supported tablets currently use the same single-surface phone shell at every width; adaptive tablet and landscape layouts remain [roadmap work](docs/roadmap.md#adaptive-tablet-landscape-foldable-and-multi-window-shell). iCode keeps workspaces in the app's private storage, exposes them through Android's system document provider, and gives the editor, Git, search, terminal, language servers, and assistant one consistent view of those files.\n\niCode is local-first: workspace editing, local Git operations, search, and terminal execution do not require an iCode account or hosted workspace. Features that inherently use a network do send data outside the device. These include configured Git remotes, AI and speech providers, remote MCP servers, runtime and tool downloads, updates, reports, and opt-in device facts. See [Privacy](PRIVACY.md) for the exact boundaries.\n\nCapabilities in the current source tree may not yet be in the latest public APK, and some device/provider combinations still need acceptance testing. Check the [changelog](CHANGELOG.md), [documentation status](docs/README.md), and [roadmap](docs/roadmap.md) before relying on a capability for production work.\n\nDownload an APK and its checksum from [GitHub Releases](https://github.com/itzmejanak/iCode/releases), verify the published SHA-256, and install the APK through Android.\n\nThe Linux runtime is a separate, checksum-verified download. iCode requests it when a runtime-backed feature needs it, and you decide whether to begin the download. The APK does not silently download the runtime on first launch. Optional developer tools are installed only when you request or approve them.\n\nPermissions are requested in context and are not all required for ordinary editing:\n\nStable, beta, preview, staging, and debug builds use separate application IDs and data. Published beta and preview builds update only within their own channels. See [Build and release](docs/build-and-release.md#build-types-package-ids-and-channels).\n\nSee [Build and release](docs/build-and-release.md#prerequisites) for the complete prerequisite, variant, signing, CI, and release contract. For a local debug build, install these host prerequisites:\n\nSet `ANDROID_HOME` or provide the SDK path in `local.properties`, then build:\n\ngit clone --recurse-submodules https://github.com/itzmejanak/iCode.git\n\ngit submodule update --init --recursive",
-      "changelog": "### Added\n\n- Shared Assistant **Rules** (`Settings › Assistant › Rules`) and **Smart Batching** (`Settings › Assistant › Phone Control`), backed by one policy capability readable and updatable from both Settings and the assistant — covering custom instructions, locked security hand-overs, optional pause boundaries, and configurable check-in pace (#69, #70, #71).\n- App-level update availability surfaces with a unified top-bar Upgrade Ring icon across all states, a non-blocking update sheet, a Workspace rail indicator, and a Settings badge (#76).\n- On-demand Android permission requests from any surface — including microphone, storage, and install prompts from the floating panel and background agent turns — with automatic App Info fallback and seamless resume (#73).\n- Persistent silent pinch-to-zoom across the code editor, terminal, assistant chats, diffs, Markdown previews, and the floating panel (#74).\n- Horizontal workspace and Home chip rail inside floating Chats so switching chat places stays one tap away (#72).\n\n### Fixed\n\n- Fixed the floating error state's recovery button to foreground the target app being operated (or open the chat in iCode when no external app is involved) and reliably launch activities before dismissing the overlay (#75).",
+      "changelog": "### Added\n\n- Native **Coding Agents** architecture powered by a bundled Go `agentd` supervisor and persistent PRoot host, supporting **OpenCode**, **Claude Code**, **Codex**, **DeepSeek Harness**, **Antigravity (ACP)**, and **LarpCode** (isolated install, WARP/MASQUE network settings, and auto-retry on IP rotation).\n- Unified **iCode MCP Superpower Bridge** exposing iCode tools (workspace, language services, terminals, phone control, providers, and voice) directly to coding agents.\n- Dynamic **slash command discovery and execution** across coding agents, plus workspace-aware command catalogs.\n- One shared **iCode Permission Policy** enforced consistently across all coding agents and iCode MCP hops (#87).\n- Per-harness **context budget and compaction meter** with a detailed usage/threshold popover and strict cross-agent session isolation.\n- Decoupled live streaming and a windowed chat feed for responsive long sessions.\n\n### Changed\n\n- Refined the assistant composer and coding-agent surfaces: moved the workspace folder action before the mode chip, tightened model/thinking/mode controls, moved **Rewind Workspace** into the overflow menu, surfaced active-agent permission boundaries, and removed cluttered status tags across agent pages.\n- Hardened cross-harness tool step execution with grouped parallel tool calls, canonical tool aliases, on-demand full step output loading, and distinct `Stopped` vs. `Failed` status labels.\n\n### Fixed\n\n- Fixed ElevenLabs text-to-speech and voice listing failing when using restricted API keys that lack `models_read` permission (#78).\n- Fixed Codex installation to resolve official releases directly without brittle install scripts and report determinate download progress.\n- Fixed fresh-install LarpCode WARP toggle failures under Android PRoot by stripping upstream gzip corruption and proactively wrapping `usque` DNS resolution.",
       "package": "dev.icode.mobile",
       "repository": "itzmejanak/iCode",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.9.0",
-      "version": "0.9.0",
-      "versionName": "0.9.0",
-      "publishedAt": "2026-12-25T09:50:26Z",
-      "versionCode": "900900",
+      "releaseTag": "v1.0.0",
+      "version": "1.0.0",
+      "versionName": "1.0.0",
+      "publishedAt": "2026-12-28T00:14:09Z",
+      "versionCode": "10000900",
       "icon": "https://raw.githubusercontent.com/itzmejanak/iCode/08ae73751de9600c4e1b793e0e2ae4fe7498821c/app/src/beta/res/drawable-hdpi/icode_launcher_art.png",
-      "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v0.9.0",
+      "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.0.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
-        "name": "iCode-0.9.0-arm64-v8a.apk",
-        "size": 23449007,
-        "download": "https://github.com/itzmejanak/iCode/releases/download/v0.9.0/iCode-0.9.0-arm64-v8a.apk",
+        "name": "iCode-1.0.0-arm64-v8a.apk",
+        "size": 28172069,
+        "download": "https://github.com/itzmejanak/iCode/releases/download/v1.0.0/iCode-1.0.0-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -48244,7 +48244,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 36,
-        "downloadCount": 4,
+        "downloadCount": 7,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "9540af0ae1228a4be023bd4b92a2b18ccc898c2f0acc5aa01e63b14b62472f67"
@@ -70147,24 +70147,24 @@
     },
     {
       "name": "BatteryPulse",
-      "shortDescription": "An open-source, strictly read-only Android battery tracker that captures `dumpsys batterystats` (and Samsung SDHMS overnight tables) on demand or on a schedule and renders a self-c",
+      "shortDescription": "An open-source, strictly read-only Android battery tracker with optional background capture. It reads `dumpsys batterystats` (and Samsung SDHMS overnight tables) when you tap a but",
       "shizukuRole": "mandatory",
-      "longDescription": "An open-source, strictly read-only Android battery tracker that captures `dumpsys batterystats` (and Samsung SDHMS overnight tables) on demand or on a schedule and renders a self-contained interactive HTML report.\n\n1. **Shizuku (Recommended):** Uses a short-lived Shizuku `UserService` with a strict read-only command allowlist (`/system/bin/dumpsys batterystats`, `sdhms`, `battery`, `/system/bin/pm list packages`) streamed over a `ParcelFileDescriptor` pipe with 45s watchdogs.\n\n2. **One-time ADB `DUMP` + `BATTERY_STATS` + `PACKAGE_USAGE_STATS` fallback:** Survives reboots without Shizuku via `IBinder.dump()`:\n\nadb shell pm grant io.github.batterypulse android.permission.DUMP\n\nadb shell pm grant io.github.batterypulse android.permission.BATTERY_STATS\n\nadb shell pm grant io.github.batterypulse android.permission.PACKAGE_USAGE_STATS\n\nadb shell appops set io.github.batterypulse GET_USAGE_STATS allow\n\nDownload the latest signed APK (and verify its `.sha256` checksum) from [GitHub Releases](https://github.com/ma-04/batterypulse/releases).\n\nRequirements: JDK 17, Android SDK (API 35).\n\n./gradlew testDebugUnitTest assembleDebug\n\nadb install -r app/build/outputs/apk/debug/app-debug.apk\n\nSigned release build (optional local signing via environment variables):",
+      "longDescription": "An open-source, strictly read-only Android battery tracker with optional background capture. It reads `dumpsys batterystats` (and Samsung SDHMS overnight tables) when you tap a button, or on a schedule if you turn that on, and renders a self-contained interactive HTML report.\n\n1. **Shizuku (Recommended):** Uses a short-lived Shizuku `UserService` with a strict read-only command allowlist (`/system/bin/dumpsys batterystats`, `sdhms`, `battery`, `/system/bin/pm list packages`) streamed over a `ParcelFileDescriptor` pipe with 45s watchdogs.\n\n2. **One-time ADB `DUMP` + `BATTERY_STATS` + `PACKAGE_USAGE_STATS` fallback:** Survives reboots without Shizuku via `IBinder.dump()`:\n\nadb shell pm grant io.github.batterypulse android.permission.DUMP\n\nadb shell pm grant io.github.batterypulse android.permission.BATTERY_STATS\n\nadb shell pm grant io.github.batterypulse android.permission.PACKAGE_USAGE_STATS\n\nadb shell appops set io.github.batterypulse GET_USAGE_STATS allow\n\nDownload the latest signed APK (and verify its `.sha256` checksum) from [GitHub Releases](https://github.com/ma-04/batterypulse/releases).\n\nRequirements: JDK 17, Android SDK (API 35).\n\n./gradlew testDebugUnitTest assembleDebug\n\nadb install -r app/build/outputs/apk/debug/app-debug.apk\n\nSigned release build (optional local signing via environment variables):",
       "package": "io.github.batterypulse",
       "repository": "ma-04/batterypulse",
-      "releaseTag": "v1.3.0",
-      "versionName": "1.3.0",
-      "version": "1.3.0",
-      "publishedAt": "2026-12-27T15:44:37Z",
+      "releaseTag": "v1.3.1",
+      "versionName": "1.3.1",
+      "version": "1.3.1",
+      "publishedAt": "2026-12-28T00:11:12Z",
       "sourceType": "open_source",
       "license": "MIT",
-      "versionCode": "10300",
-      "releaseUrl": "https://github.com/ma-04/batterypulse/releases/tag/v1.3.0",
+      "versionCode": "10301",
+      "releaseUrl": "https://github.com/ma-04/batterypulse/releases/tag/v1.3.1",
       "githubStars": 0,
       "apk": {
-        "name": "BatteryPulse-1.3.0.apk",
-        "size": 2349765,
-        "download": "https://github.com/ma-04/batterypulse/releases/download/v1.3.0/BatteryPulse-1.3.0.apk",
+        "name": "BatteryPulse-1.3.1.apk",
+        "size": 2351993,
+        "download": "https://github.com/ma-04/batterypulse/releases/download/v1.3.1/BatteryPulse-1.3.1.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.BATTERY_STATS"
@@ -70190,14 +70190,14 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 35,
-        "downloadCount": 1,
+        "downloadCount": 4,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "9f076ba780eefa9c1925cb220268758ca5e495a8990572d6a7871b9604240c71"
         ]
       },
       "variants": [],
-      "changelog": "## What's Changed\n* Add auto capture with an adjustable interval and a capture failure log by @ma-04 in https://github.com/ma-04/batterypulse/pull/2\n\n\n**Full Changelog**: https://github.com/ma-04/batterypulse/compare/v1.2.0...v1.3.0",
+      "changelog": "## What's Changed\n* Fix auto capture problems found in review by @ma-04 in https://github.com/ma-04/batterypulse/pull/3\n\n\n**Full Changelog**: https://github.com/ma-04/batterypulse/compare/v1.3.0...v1.3.1",
       "embeddedIcon": "data:image/webp;base64,UklGRgoFAABXRUJQVlA4IP4EAACwHwCdASqAAIAAPj0cjEQiIaETCgXYIAPEoNuuWs5I/2DXSO48izDvnuTW9N33b7s/g7+gHuA8wD9SekB+13qH/Y31vv6B+mfua9AD9Rf//2AHoAfsN6Xv7ifCF+4v7ne1xmnvZD/lbIb9yInx2+lnxAaQLGl6BOiH+HMJhlbpAP+c58JmZFPO//Wp0PlcvlaKDU1MtW9MfwdO5aVxSmUOMw0TDWsk4kIJfGwxJdLxkzkox8v9A0CynxfGpd9sFdAhuCJsoWXK49e1MA97nL2f/+5sxEfV87unGGW95/DhABP0iB/j8VSKWw4ZOp4oZhXF/QgoXYJEginZhd0/SCx/duXF2QBAAP79+4XOpVC+HvkUdYJegAdAX/24ETc6a9sCS95OQv9Xd/7xPPB/6uGn3gtNOvHkXGxgt6kdCZPNwmieUTw4soUVrV3dCIA5lfpu4/5QI/lbSwPQJusPCEDpRcLzA3rnn4IZkImXHrxusDkbQEVxKs5IlehUIGvEQw5daaUB/wAP1UypcFeZwyPubC4ODzrL8//ke4gOY5gk2hRsDY5vLsJYMB/61HiJK/O2eQkArk8qmrKWouivM1q9wua40dp1mCA2nxVGJ38/eAA2D++T//3z/4E+/GpBSp8oPysxHW082f/vrgW/arNRvpN1bBT740kbhG/JfddiAea6fDnbH6NkH4VanBWZPfYgyfyS8qqUyMM9N4GmVLB5RYPzWZlUhfBl+Sz/0Z/ZVTjEvLmqh/MtfgzTjgbwrFZJEiSHliQ6wwahVLmVdGn78V+vsmUoKNjBGHRO16Sj2z0SY4thHdj4thCDzrZZxuk6u5arv6A3G/7+S8Xw8PMmm3iEdlAyM9TLoku+3jikm7gS/CjK/cDmDhNQ+2SzrierrIhr0Xu/mZlBHAK2S5MOjjzKiHcJTg6adxpOCJoM6qLwBgSlVWP5/lzHQ9mS6c9c2htU+68OzHZ+tzaurPdSfuDZel8N01SRXembejNBm+G9halNQDrZIrg6OJQCvwIHxaBunBUr82bajCRGX7KJnVAPgudPVKts+SyH0xe24+3LHjhihak2vstO4fhEH6CmH4ok+ZH6rUkmkgPVMiS77GUrt3rzS7pe3cDf5h/UmgKFq8UmS3c73Gca80WMSJ6LbLwLd5l9hMnlHumMdK4rwWVzP9BC73u4yb9b9LdC27jdJEKzguaRkDngMAMlugfucQcm81zndhPcSbxz9iy+IfFK/GPb4JgP4hWSQZ1af+DMUkMkM38H6Kj9c008PPX6oJhgsUN7uoU9CLskAYwjvowt+vhbFbIT8isx5Al2gO2T5XNGH6g+MYvzFyqvFQe6wtwO4n65CHcyObz48kCm71VBX6qumXttNklMywc6oIzTExwP3fW1Wft/X/f+Y13jmBxFL6+yhujciY/br33s8+56HBjlTAj+u+CFnAds/xP7Bt89pn6W1/+VtQoMqbHX7+GXf9dBUq4Df/dfh1qbD7Jz88gcWM3Asbpb72PEOFO9qwxNkVNoEVQ37lPUCp/hYDjURqW5W/6mHg4zt4uOAMao0864ClcCX9lswnlRFQ3BPaWnXDtSbFOzddEh7EVt7mQQAkPPK4YUevtd7NrTUjPgPkztrpVpcM8vvoQ3wVh6TrTsKDsq2EFkWko1tPav98F2tUcyHHazWGw0jX6Sn00LAuZQwZTekD9AAAA="
     },
     {
@@ -70902,23 +70902,23 @@
       "name": "AF File Manager",
       "shortDescription": "I made AF File Manager mainly for my own phone. I wanted a fast, capable file manager without banners, pop-ups, tracking, or a required account. I keep sharing it because it may be",
       "longDescription": "I made AF File Manager mainly for my own phone. I wanted a fast, capable file manager without banners, pop-ups, tracking, or a required account. I keep sharing it because it may be useful to other people who want the same thing.\n\nAF File Manager is built for Android phones and tablets with Kotlin and Jetpack Compose. It contains no ads, analytics, telemetry, or tracking SDKs.\n\nThe main file-management features work without an account and without sending file names or file contents anywhere. Network connections, cloud accounts, sharing, and update checks happen only when their matching feature is used. More detail is available in [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).\n\nAndroid 11 and newer versions may require **All files access** for full shared-storage browsing. Android or the phone manufacturer can still restrict `Android/data` and `Android/obb`.\n\nAF File Manager can optionally use an already running Shizuku service or a compatible root manager. This mode is off by default. The app does not install, start, or configure Shizuku or root, and its local terminal remains an ordinary app shell rather than a root shell.\n\nDownload the newest APK from [GitHub Releases](https://github.com/sinegard/AF-File-Manager/releases/latest). Android will ask for permission to install an APK and will always show its own confirmation before an update.\n\nAF File Manager checks this public repository for a newer stable version at most once every six hours. Before offering an APK, it verifies the repository, version, size, SHA-256 digest, package name, version code, and signing certificate.\n\nThis is first and foremost a personal project, not a commercial product or service. I share the source and APK so other people can use or improve them for personal and other non-commercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires separate permission. Because of that restriction, AF File Manager is source-available rather than open-source in the OSI sense.\n\nAF File Manager can read, move, overwrite, delete, archive, upload, and download files. Keep backups of anything important and check paths, servers, and conflict choices before confirming an operation.\n\nIf you choose to install or use the app, you do so at your own risk and remain responsible for your device, accounts, credentials, files, servers, backups, and the results of your actions. To the fullest extent allowed by applicable law, the software is provided **as is**, without warranty, and the licensor and contributors accept no liability for damage, data loss, service interruption, security incidents, or any other consequences arising from the software or its use. The complete license terms in [LICENSE](LICENSE) control; this summary does not replace them.\n\nRequirements: JDK 21, Android SDK Platform 37 (`platforms;android-37.0`), and Android NDK `27.3.13750724`. Building the bundled Quick Tunnel component also requires Go 1.26.\n\n$env:JAVA_HOME = 'path-to-jdk-21'",
-      "changelog": "- Add the AF Receive tile to Quick Settings to start Wi-Fi Direct reception. You still decide who can send you files.\n- From the Android share menu, find nearby devices, open a file in AF or use the usual phone-to-phone transfer screen.\n- You can now remember a password you enter for receiving files or hosting a group. The two settings are separate. Uncheck the box to forget a password.\n- AF handles transfers more reliably when a device has more than one network address. It also gives the receiver more time to resolve a name conflict after the last byte arrives.\n- Large transfers use less buffering. We also improved certificate compatibility on older Android versions.\n- The option to share your profile photo is now just below the slider for simultaneous transfers.",
+      "changelog": "- Cancelling Wi-Fi Direct setup now releases the unfinished connection. AF also retries briefly when Android is still closing a previous session.\n- Tap AF Receive in Quick Settings to turn receiving on or off. You still approve each sender. Find nearby devices opens over the app you’re sharing from.\n- When the receiving phone or group uses a password, enter it and compare the short codes on both phones. QR codes and full invitations still work.\n- Tap the bookmark in a password field to remember or forget that password.",
       "package": "com.affilemanager.app",
       "repository": "sinegard/AF-File-Manager",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "optional",
-      "releaseTag": "v0.54.0",
-      "version": "0.54.0",
-      "versionName": "0.54.0",
-      "publishedAt": "2026-12-21T19:07:57Z",
-      "versionCode": "82",
-      "releaseUrl": "https://github.com/sinegard/AF-File-Manager/releases/tag/v0.54.0",
+      "releaseTag": "v0.55.0",
+      "version": "0.55.0",
+      "versionName": "0.55.0",
+      "publishedAt": "2026-12-28T00:03:32Z",
+      "versionCode": "83",
+      "releaseUrl": "https://github.com/sinegard/AF-File-Manager/releases/tag/v0.55.0",
       "githubStars": 21,
       "apk": {
-        "name": "AF-File-Manager-0.54.0-arm64-v8a.apk",
-        "size": 23209694,
-        "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0-arm64-v8a.apk",
+        "name": "AF-File-Manager-0.55.0-arm64-v8a.apk",
+        "size": 23221777,
+        "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.55.0/AF-File-Manager-0.55.0-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION",
@@ -71011,7 +71011,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 96,
+        "downloadCount": 7,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
@@ -71019,11 +71019,11 @@
       },
       "variants": [
         {
-          "name": "AF-File-Manager-0.54.0-armeabi-v7a.apk",
-          "size": 23228155,
-          "versionCode": "82",
-          "versionName": "0.54.0",
-          "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0-armeabi-v7a.apk",
+          "name": "AF-File-Manager-0.55.0-armeabi-v7a.apk",
+          "size": 23240233,
+          "versionCode": "83",
+          "versionName": "0.55.0",
+          "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.55.0/AF-File-Manager-0.55.0-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION",
@@ -71116,18 +71116,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 36,
-          "downloadCount": 6,
+          "downloadCount": 2,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
           ]
         },
         {
-          "name": "AF-File-Manager-0.54.0-x86.apk",
-          "size": 24621597,
-          "versionCode": "82",
-          "versionName": "0.54.0",
-          "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0-x86.apk",
+          "name": "AF-File-Manager-0.55.0-x86.apk",
+          "size": 24633683,
+          "versionCode": "83",
+          "versionName": "0.55.0",
+          "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.55.0/AF-File-Manager-0.55.0-x86.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION",
@@ -71220,18 +71220,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 36,
-          "downloadCount": 6,
+          "downloadCount": 2,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
           ]
         },
         {
-          "name": "AF-File-Manager-0.54.0-x86_64.apk",
-          "size": 23907837,
-          "versionCode": "82",
-          "versionName": "0.54.0",
-          "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0-x86_64.apk",
+          "name": "AF-File-Manager-0.55.0-x86_64.apk",
+          "size": 23919920,
+          "versionCode": "83",
+          "versionName": "0.55.0",
+          "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.55.0/AF-File-Manager-0.55.0-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION",
@@ -71324,18 +71324,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 36,
-          "downloadCount": 6,
+          "downloadCount": 2,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
           ]
         },
         {
-          "name": "AF-File-Manager-0.54.0.apk",
-          "size": 63971070,
-          "versionCode": "82",
-          "versionName": "0.54.0",
-          "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.54.0/AF-File-Manager-0.54.0.apk",
+          "name": "AF-File-Manager-0.55.0.apk",
+          "size": 63983152,
+          "versionCode": "83",
+          "versionName": "0.55.0",
+          "download": "https://github.com/sinegard/AF-File-Manager/releases/download/v0.55.0/AF-File-Manager-0.55.0.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION",
@@ -71428,7 +71428,7 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 36,
-          "downloadCount": 7,
+          "downloadCount": 2,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "08bea7797f34273245d6913bc4125e4b0919d03d168e5647100e76fea051687e"
