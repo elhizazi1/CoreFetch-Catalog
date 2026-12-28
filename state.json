@@ -608278,8 +608278,8 @@
         {
           "name": "NymRec",
           "shortDescription": "NymRec is a screen recorder for Android 8.0 and newer that records at **30, 60, 90, 120 or 144 fps, or a custom rate**, up to what your display and encoder can do.",
-          "longDescription": "NymRec is a screen recorder for Android 8.0 and newer that records at **30, 60, 90, 120 or 144 fps, or a custom rate**, up to what your display and encoder can do.\n\nAndroid's normal screen-capture API is limited, so NymRec runs a scrcpy-style capture server with **shell or root** identity, started through Shizuku, root or a one-time ADB command. Without any of those, a standard mode records through Android's MediaProjection at up to 60 fps.\n\nIt has a frosted-glass Material 3 interface, saves MP4 files to `Movies/NymRec` where every gallery app sees them, and is free and open source under GPL-3.0.\n\nadb shell 'CLASSPATH=$(pm path com.nymrec.recorder | cut -d: -f2) nohup app_process /system/bin --nice-name=nymrec_server com.nymrec.recorder.server.Server > /data/local/tmp/nymrec.log 2>&1 &'\n\n1. Open the [latest release](https://github.com/ThePrime30/NymRec/releases/latest) on GitHub.\n\n2. Under **Assets**, download `NymRec-v1.2.apk`.\n\n3. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.\n\n4. Open NymRec. Later versions arrive through the built-in update checker.\n\nTag releases `vX.Y.Z`, attach the signed `.apk` as a release asset, and optionally add these lines to the release notes:\n\nNymRec has **no analytics, no advertising SDK, no account and no server**. Recordings are saved only on your phone and are never uploaded.\n\nIts only network access is the update check:\n\nNo. Use Shizuku or the one-time ADB command for high frame rates, or Standard mode with no setup at up to 60 fps.",
-          "changelog": "# NymRec v1.2\r\n\r\n## What's new in v1.2\r\n\r\n- **Update checker:** once a day, when NymRec starts and you are online, it checks GitHub for a new release and shows the release notes with **Update now**, **Later** and **Skip this version**.\r\n- **Signature-checked installs:** Update now downloads the APK with progress and refuses any file not signed with the official NymRec key, then opens the system installer (it asks for \"Install unknown apps\" if needed and continues when you come back).\r\n- **Settings › Permissions & about:** Check for updates and an Auto-check for updates switch (on by default).\r\n- Fix: the microphone foreground-service type is requested only on Android 11+, where it exists.\r\n- NymRec is now open source under GPL-3.0.\r\n- New permissions: Internet and Network state (update check and download only) and Request install packages (only for updates you confirm). If you use ADB mode, start the server again after updating.\r\n\r\n## About NymRec\r\n\r\nNymRec is a screen recorder for Android 8.0 and newer that records at **30, 60, 90, 120 or 144 fps, or a custom rate**, up to what your display and encoder can do.\r\n\r\nAndroid's normal screen-capture API is limited, so NymRec runs a scrcpy-style capture server with **shell or root** identity, started through Shizuku, root or a one-time ADB command. Without any of those, a standard mode records through Android's MediaProjection at up to 60 fps.\r\n\r\nIt has a frosted-glass Material 3 interface, saves MP4 files to `Movies/NymRec` where every gallery app sees them, and is free and open source under GPL-3.0.\r\n\r\n## How it works\r\n\r\n### Capture modes\r\n\r\n- **Shizuku**: runs as: shell or root (Shizuku); how it starts: Shizuku starts NymRec's capture service in its own process; max fps: display / encoder limit\r\n- **Root**: runs as: root; how it starts: NymRec runs `su -c` and starts the server with `app_process`; max fps: display / encoder limit\r\n- **ADB**: runs as: shell; how it starts: you start the server once with `adb shell` (USB or wireless debugging); max fps: display / encoder limit\r\n- **Standard**: runs as: the app; how it starts: MediaProjection consent dialog; max fps: 60\r\n\r\n### Shizuku mode\r\n\r\n- Install and start Shizuku (on Android 11+ through Wireless debugging › Pair, or \"Start (root)\" on rooted phones), choose Shizuku in NymRec and grant permission.\r\n- NymRec binds a Shizuku *UserService*: Shizuku starts NymRec's capture code in a separate process (`…:capture`) with shell (or root) identity, and the app controls it over Binder.\r\n- Shizuku started through wireless debugging stops when the phone reboots; start it again after each reboot.\r\n\r\n### Root mode\r\n\r\n- Needs Magisk, KernelSU or APatch with `su`. NymRec runs `su -c` to start the capture server with `app_process` under the name `nymrec_server`; it logs to `/data/local/tmp/nymrec.log` and can be stopped from Settings.\r\n- As root, the capture can include secure (FLAG_SECURE) windows on Android 12+; shell cannot.\r\n\r\n### ADB mode\r\n\r\n- No root and no Shizuku: turn on USB debugging (or wireless debugging on Android 11+) and run the command shown in the app's ADB guide once:\r\n\r\n```sh\r\nadb shell 'CLASSPATH=$(pm path com.nymrec.recorder | cut -d: -f2) nohup app_process /system/bin --nice-name=nymrec_server com.nymrec.recorder.server.Server > /data/local/tmp/nymrec.log 2>&1 &'\r\n```\r\n\r\n- The server keeps running after you unplug, until the phone reboots or NymRec is updated.\r\n- Because SELinux on many phones blocks sockets between apps and the shell, the server hands its Binder to NymRec through the app's content provider. It re-sends it when the NymRec process restarts, accepts calls only from NymRec (plus shell and root), and receives the output file descriptor over Binder, so it never needs storage access.\r\n\r\n### Standard mode (MediaProjection)\r\n\r\n- No privileges: Android shows its screen-capture consent dialog, NymRec records a MediaProjection virtual display in its own process, and internal audio uses AudioPlaybackCapture (Android 10+; apps can opt out). Capped at 60 fps.\r\n\r\n### How a privileged recording works\r\n\r\n- **Display:** on Android 14+ the hidden `DisplayManager.createVirtualDisplay(…, displayIdToMirror, surface)`; on older versions (or as a fallback) `SurfaceControl.createDisplay` with display surface, projection and layer stack set in one transaction. The projection is re-applied when the phone rotates. Hidden-API limits are lifted with HiddenApiBypass.\r\n- **Encoder:** a hardware H.264, HEVC or AV1 encoder (AV1 only when the phone has a hardware AV1 encoder). Frame rate and operating rate are set to your fps, with realtime priority, max-fps-to-encoder (Android 10+) and repeat-previous-frame so still screens keep their cadence. If the encoder rejects these hints NymRec retries without them; the size is aligned to 16 and reduced until the encoder accepts it; the bitrate is clamped to the codec's range.\r\n- **High refresh:** while recording, the display's peak and minimum refresh rate are set to the matching mode (and Show touches if enabled); both are restored afterwards.\r\n- **Audio:** AAC-LC, 48 kHz stereo. Android 13+: an AudioPolicy loop-back of app playback, so sound keeps playing. Android 11–12: remote submix through shell's capture permission (the speaker may go quiet). Microphone through `AudioSource.MIC`. **Both** mixes the two sources sample by sample on the recording clock, so gaps become silence and audio stays in sync.\r\n- **Pause / resume:** the encoder input is suspended, paused time is cut from the timeline and recording resumes on a fresh key frame.\r\n- **Output:** MP4 via MediaMuxer, saved through MediaStore to `Movies/NymRec`.\r\n\r\n## Features\r\n\r\n### Recording\r\n\r\n- 30 / 60 / 90 / 120 / 144 fps or a custom rate (Standard mode up to 60)\r\n- Resolution: native, 1440p, 1080p, 720p or a custom short side\r\n- Bitrate presets and custom Mbps\r\n- H.264, HEVC and AV1 (hardware AV1 only)\r\n- Orientation: auto, portrait, landscape\r\n- Audio: none, internal, microphone, or both mixed\r\n- S",
+          "longDescription": "NymRec is a screen recorder for Android 8.0 and newer that records at **30, 60, 90, 120 or 144 fps, or a custom rate**, up to what your display and encoder can do.\n\nAndroid's normal screen-capture API is limited, so NymRec runs a scrcpy-style capture server with **shell or root** identity, started through Shizuku, root or a one-time ADB command. Without any of those, a standard mode records through Android's MediaProjection at up to 60 fps.\n\nIt has a frosted-glass Material 3 interface, saves MP4 files to `Movies/NymRec` where every gallery app sees them, and is free and open source under GPL-3.0.\n\nadb shell 'CLASSPATH=$(pm path com.nymrec.recorder | cut -d: -f2) nohup app_process /system/bin --nice-name=nymrec_server com.nymrec.recorder.server.Server > /data/local/tmp/nymrec.log 2>&1 &'\n\n1. Open the [latest release](https://github.com/ThePrime30/NymRec/releases/latest) on GitHub.\n\n2. Under **Assets**, download `NymRec-v1.2.1.apk`.\n\n3. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.\n\n4. Open NymRec. Later versions arrive through the built-in update checker.\n\nTag releases `vX.Y.Z`, attach the signed `.apk` as a release asset, and optionally add these lines to the release notes:\n\nNymRec has **no analytics, no advertising SDK, no account and no server**. Recordings are saved only on your phone and are never uploaded.\n\nIts only network access is the update check:\n\nNo. Use Shizuku or the one-time ADB command for high frame rates, or Standard mode with no setup at up to 60 fps.",
+          "changelog": "# NymRec v1.2.1\n\n## What's new in v1.2.1\n\n- **Community & contact** in Settings: one tap to reach us.\n  - **Feedback & support** on Telegram: https://t.me/NymBrows\n  - Instagram: [@_vexo69](https://www.instagram.com/_vexo69/)\n  - X: [@xos71](https://x.com/xos71)\n  - Email: [xos71@hotmail.com](mailto:xos71@hotmail.com)\n- Links open in the matching app or your browser, and Email opens your mail app. If no app can open a link, the address is copied to the clipboard and a short message tells you so.\n- The website and README now link to the Telegram feedback & support group.\n\n## Install\n\n1. Under **Assets**, download `NymRec-v1.2.1.apk`.\n2. Open the file on your phone. If Android asks, allow your browser or file manager to install apps.\n3. Already on v1.2? Use **Settings › Check for updates**: the update is verified against the official signing key before it installs. Your recordings and settings are kept. If you use ADB mode, start the server again after updating.\n\nSigning certificate SHA-256: `a130e04c0ace704ea95c97929f9024e10a5da967d655fd2db247156c99af96d0`\nAPK SHA-256: `459eddeb98f27c39bb77b83803cc3c4b10f1f33a263fe008e50c67950bac09a4`\n\nFull changelog: [CHANGELOG.md](https://github.com/ThePrime30/NymRec/blob/main/CHANGELOG.md)\n\nversionCode: 4",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -608315,18 +608315,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRtAKAABXRUJQVlA4IMQKAACQMgCdASqAAIAAPj0YikOiIaEWClawIAPEoAuGPtj7SkLw/n/xNzo6WO3P9r+VXxt9Gf3Y+4B+l3Tg8wv7Afs97xPpi/2nqAfr5//+xL9An9qvTq9lX9rP3Y9oC8i68b6Pa38Jf9t5md6vqy9QL1x/md+jAB9Xe/K1Ne/estUBPzZ6IWdx629hX9dvSR9iH7Q+jAjxBv5uFzl5627hcKGhHc6DTIwu/NWe8QeyYre4r77rVJ2vRBH3R3p4KfCZ7/fyjuG2+GDHWXbhpKzBXMIVk4EyfftBnA1AiOnEWTnOt6CB2AbXio3IWc98+pVL4JCXup4YvIAcoDPEfgOft+AGcikYQBLfJu+iuXlGLD8FLSSmeM0ErvuCFyeRCStca6xEZSUlbMFvJar+bkzVEWR6lLNx4vF7ls4eLt/BXr9DWRhj9uvzoR2vIetw1CPJehxDONJdeIZe0BI54DhAWwVu40TPulBbDPJCYZOSrr7qMERUW7ml3elw/5Sb/2sMJmc2mMv+AwkG0bwEMOGHaHeTWQBj1xa0OLXxMwf7AAD+/6cSkmL//h//o2+jOaRQr1tDlkOWlbsmem1S6Y4jkLEaClh38pgofUPuN+fVHTcbSrY7ucmj72ynQ0jvMpeK2lqJo3W5T1N1RGThYNcX84RRUDu8N5rbOWALZuC/9FwYKDnJgI1dwoG404HgdSCJR2gf1ilL73JlOZudoh9bUiRjMYMbe2oBePGLHEeGurc6q2k671e1vhxFDwRth3+q4NAnOBt89g/ZvyR9z4uluzND3lRyzwsnq6bHGQAvTvMj5ve3fuMJGn3dSCx+iqi3XUNiUPbxrtKaXrVAqhr7yhX8q9oK/mqDvb025jS0VGFmWfM2wQOR3cpBafzxx5vfO+3LwHaqDE314rhNv62Fbqti9jpvnKQTS1tUQfKOiGiRogEXHwPKlU7dQ0JkxyViCLz0nq+unH0b2+QXC+mMPAejsQjf1sx+eFBEGVjEB1lf38q1r7WJ4IN7MsietHDcKvPEkqvvnTYwrkTMB95OKNeYX6SRNFrwPLC8YfwQGJaPoZHmg7rSbNHTupyi/+5Zh1e+0VAJvDfGQBpm7zEcEm9/utHfuNu64z6B5CIaYeIvgUAFlTtzF+/ewY7p4TkRbbffVtrIGr1Y292jDvAcQaxNacLbZYc5GhHm4+hp6/VK2ZtPUvMzSRR+PNwt+uUoiQQsg/qttGV/tossHzRHdzUZ3EZgq1ZxqoM5Wkt2IMDYsAaDgkVIFTb+Cr0FpcjAM4L8M/A/9Oi2J0fPaiNHOpAcSt4PtKpK/dwZOowKGRgJ3kqoxsUjF6usOXGM8WhwQk/E+X+/flSgtFomBgbhxAN0ulauzeGiX+N9FmTHFz8DBxbGGCh12G5h1X0iSPB1bFxtWvL8/008AU063CuivSQRZqWpM2uuuZr2+QI3ymcN3EeovQ1upz2Wja7llTEFJV2dinnCCs7uHqmbkokXJGey3AA1SGJtp4YC+PwbX81IlHybGEh7cDWZoaUmBWYxdE5miXypaEcB5MFNa+Ac0MnYhXkvrBDAXti9Uke5zDVaH81jE7CtWmf3lEoje6lUmGB0Z9L42FKPs6/hnfgLsk6Os5614o4MjPd8BMdgK95sWPyTtd3fptfFt+ScVITe1AILnatA8kW76ZUKzKxnhpAQKIzg7pMbzbcuqvQ0fmYkaf6kHGB4to4Edoc1nc/XN1kXo+YdQD4Z4cb+QRezL/ebK06n5pxNAPqfq36eYqkySOqHmmEK63km6wX/83OZoXX12twi8Z5dZGK4AslxiKRg0ryX+rzMfOWutNdHaRdVgiqGmePWKin2IBXP/9It/CzE7w2tlKREZ7hK4Y7OgaxWQmHxnULtdzBBiS+lN1dPtbVLvfTeFxIg/91Fed5qlolK9RQ+57ushkSGPVI/ZN/WR8pr9wycKlyXWqzxAylW330EVppixeICO4+hpdMJuvgSnI+b5v+iqHDBvXyyuonZ4Dn2KL1Ixzzf9TAC/WcJGSXZ+thiLbpdzos79IXPiXhh+j8Bw5x9/i1ttCxNUBflue7v07/YwMiL8hqf+5vLoN5Oaqd3KGNkxtHPd7Z5kxAmH2AOFkyVRVKLcOr1NO/+1Ab27+72I02zuJCgkLfcuXL5IPznnZ9mQfOE5ymr+InhKunS+ABNs7IRQaPcTE3wjGE3ZpUizHzXyOWxbk7Ce1is+wEXKchQqSlJePSRh0BA+hgEKYbXZS/tqToEoQWboGKO27PtC5aRIeKZ8fX97QebxFhF0vLLSQJtNdo/1G91T/yWrRjbaxXzvlI+vspaKLvE/3Sp7abFzMOMmKjfjKB9n3fhhwBJkAMOA95lEMLUxlsmpJwHAzvMP/Bmu25M+5xEBz/Jep6+zVlHwZoaulm7grHtyp75e6/VsPoygDwq2c5qxQLI+YJbpFRxPAd/sCR8/MXN52MaY2m4yaB2Ay8LTPmr8RG8DcAa91L1nd4/5lO6w/9vGhxiix3VNd1aWVP+esiwO496Rv6qtBoaCzG2q0zupysZj8AB0BkNo52XpBToFPltvV1+Ej5lVrqGfxqIPsiJc9MMR7plUgCDp3KtM1pCmZ1esK117h4bEZePJi/nUoz4DsLis9ctyFaDFqXzQof/w9Iew+Hj6ru2GgX2PeOnsQozUJrWpytxsUVBJ78tDbJ9u+M4tH15VobN0g40vM5el3aIiXPIcFjJJ3oC9SnDyUosN72n0cHMEHNKbv/MFEBGjB2yZlw/Unk1LhfMjQTgeSkG/vf5caFRXKimCZTPONuRVQLGOwXyuBjdFafar3qB/g23RxQw8dPLFdvfoIZyoc82j+BW9EMoDu0NptEeDqBMjYYz4yPAzCjZSqrDrrMweSthb2QnqTjUUBdxqHp7MG4dcGzYP0SxCxfaQykhzQLUYCO9qnyDCx38AAv4sPtfnIOK+2mS24y3cjOxPiXJmmfX5Net/S1lCR0vIE83UWkBnvI4WUqqV+MfQ1g/Xk0neIHr5Af4NKe7rW6vCElvdU/48n+/OKTwYmA06YzP6XUWmK6pRQ1J63rpj2Oygfw3VYGq8M3jGGP71/BEPVkCA4jV19WqHf+DMebHA7KPZGypQkEzBnAEPVbyEPb1Dc94JW7eQIakXFSEKyX+gwfxqhi0/vBUKTZtJL/QqNk2fyjZyP6l96BsW+0aqLiYj58GaPFJudgrZWvL1N3MN953oEbpmcEGef/E4kfYJJUdmFx9xdrDdCjjVFlmuGx4f5PRER9917ZYew7fgBXrnrC2qRa1UrSqXcXxrmBHZY0U/p1RCHMy4cEfcJF8DtzWy7tNjmn54x4M3hjxwGXdTrQf2vVeB50dNkEZHuoaetLTt4fn4tcVH+RUbR5YMMrL3VJ1iLMHctgy7Om3YxCa+uSCovshci5wpCVWotk4hh9jlnXuBsAW2Bz+eZ3Cpy1+VMKKWBd+gBwfXw6RRMjTIjus28cSt7dJACVVIlxrGWd4xCl4yBFmo4xkpitiSFAH85iYe9L/2YXrHvsBabir5/aU35b/hOaPeFupfUGQZ5xS8py/Py8tTBlWgTh1sgR/NTdU6g+MzHzccFBTiWP77181kP6mxNjtXJxPg1SzlgGnE+Z7iHwbjnrlJeWV4JWbLK/tsjrWFz4Fbs2h9cAAAA==",
-          "releaseTag": "v1.2",
-          "version": "1.2",
-          "versionName": "1.2",
-          "versionCode": "3",
-          "releaseUrl": "https://github.com/ThePrime30/NymRec/releases/tag/v1.2",
-          "publishedAt": "2026-12-28T04:40:51Z",
+          "releaseTag": "v1.2.1",
+          "version": "1.2.1",
+          "versionName": "1.2.1",
+          "versionCode": "4",
+          "releaseUrl": "https://github.com/ThePrime30/NymRec/releases/tag/v1.2.1",
+          "publishedAt": "2026-12-28T17:42:38Z",
           "apk": {
-            "name": "NymRec-v1.2.apk",
-            "id": 956250104,
-            "download": "https://github.com/ThePrime30/NymRec/releases/download/v1.2/NymRec-v1.2.apk",
-            "size": 1266052,
-            "sha256": "d89d6bc0ec97ab8654667dd13ea9f0c791b3de7d639f30077b94cd94fdac39a8",
+            "name": "NymRec-v1.2.1.apk",
+            "id": 959934598,
+            "download": "https://github.com/ThePrime30/NymRec/releases/download/v1.2.1/NymRec-v1.2.1.apk",
+            "size": 1266056,
+            "sha256": "459eddeb98f27c39bb77b83803cc3c4b10f1f33a263fe008e50c67950bac09a4",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a130e04c0ace704ea95c97929f9024e10a5da967d655fd2db247156c99af96d0"
@@ -608382,7 +608382,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 3
+            "downloadCount": 2
           },
           "variants": []
         }
@@ -639628,6 +639628,94 @@
     },
     {
       "at": "2026-12-28T20:01:33.691393+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2583,
+      "totalApps": 932,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 528,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 756,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 890,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 705,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T20:31:38.472879+00:00",
       "checked": 1,
       "apiRequests": 2,
       "newRepositories": 0,
