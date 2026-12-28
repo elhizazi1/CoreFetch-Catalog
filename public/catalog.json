@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T14:01:36.777509+00:00",
+  "generatedAt": "2026-12-28T14:16:23.855631+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -30936,25 +30936,25 @@
       "name": "PerfCat-OSS",
       "shortDescription": "If PerfCat misdetects a game's **Graphics API** (e.g., reports `OpenGL ES` instead of `Vulkan` / desktop `OpenGL`), shows **wrong / `0` / doubled FPS**, or misses hardware sensors,",
       "longDescription": "If PerfCat misdetects a game's **Graphics API** (e.g., reports `OpenGL ES` instead of `Vulkan` / desktop `OpenGL`), shows **wrong / `0` / doubled FPS**, or misses hardware sensors, please submit a report on [**GitHub Issues**](https://github.com/system32crowdstrikewin11/PerfCat-OSS/issues/new) with a verified diagnostic log:\n\n1. Open **Settings → Bug Recorder** *(requires **Root**, **Shizuku**, or **USB/Wireless ADB** mode)*.\n\n2. Enable **API Misdetection Logger**, **FPS Misdetection Logger**, or both, then toggle **Floating Bug Recorder Pill** ON.\n\n3. Launch the affected game or app and wait until you are in **active gameplay / 3D rendering** (avoid splash screens or static menus), then tap the floating **`BUG`** pill.\n\n4. **Wait for `100% DONE`:** The pill displays live stage progress (`● XX% `) and turns green (**`✓ DONE 100%`**) once all capture stages and integrity checks complete.\n\n5. Return to **Settings → Bug Recorder**, confirm **Logging Status** reads **`COMPLETE (100%)`**, and tap **Share Latest Bug Log** — or pick the `.txt` file directly from `/sdcard/PerfCat/Logs/`.\n\nOpen a [**New Issue**](https://github.com/system32crowdstrikewin11/PerfCat-OSS/issues/new) and attach the verified `.txt` log file (drag-and-drop it into the issue description) along with:\n\npkg install git openjdk-17 openjdk-11 aapt2 unzip clang\n\ngit clone https://github.com/system32crowdstrikewin11/PerfCat-OSS.git\n\nchmod +x build-termux.sh gradlew\n\n./build-termux.sh assembleDebug\n\nsu -c \"pm install -r app/build/outputs/apk/debug/app-debug.apk\"",
-      "changelog": "### What's New\n- **Per-Release Changelog Notes:** Tagged GitHub releases (and PerfCat's in-app Update Checker) now show **What's New** and **What's Fixed** at the top above the standard PerfCat download template, powered by `RELEASE_NOTES.md`.\n- **Non-Root Mali CSF Notes:** Added clear notes in **Settings → Hardware & Sysfs Node Probe** and `README.md` explaining `/dev/mali0` cycle-counter GPU clock estimation vs. Root sysfs reads.\n\n### What's Fixed\n- **Mali CSF Non-Root Clock Probe (Final Refinement):** Upgraded `/dev/mali0` clock sampling to back-to-back contiguous `250 µs` pairs (`a → b → c`) that reject power-gated partial slices and use the median of verified continuous readings instead of single-window spikes.\n- **TimeStats FPS Under-Reporting Jitter:** Smoothed 2-tick asynchronous `SurfaceFlinger --timestats` flush batching swings (such as dipping to `35 FPS` on steady `41–45 FPS` Vulkan titles when Force TimeStats is enabled) while preserving instant response to real FPS drops.\n\n---\n\n**PerfCat v7.5.19** — Universal Android performance monitoring, FPS & frametime analytics, floating overlays, interactive PTY terminal, and hardware tuning suite.\n\nWorks across **MediaTek, Qualcomm, Samsung Exynos/Xclipse, Google Tensor, and PowerVR** devices in **Basic**, **USB/Wireless ADB**, **Shizuku**, and **Root** modes.\n\nBuilt automatically from `628c5711ba4c42d9a624dec6f320ade39bff51aa` by GitHub Actions.\n\n- **Separate per-architecture release APKs** (pick the one matching your device — no bloated universal bundle):\n  - `PerfCat-*-arm64-v8a-release.apk` (64-bit ARM — most modern Android phones)\n  - `PerfCat-*-armeabi-v7a-release.apk` (32-bit ARM)\n  - `PerfCat-*-x86_64-release.apk` (64-bit x86 / emulators / Chromebooks)\n- Corresponding `*-debug.apk` builds are also attached.\n- `SHA256SUMS.txt` — SHA-256 checksums for all attached APKs.\n- **Companion Web CSV Analyzer:** https://system32crowdstrikewin11.github.io/PerfCat-OSS/\n- **Device-Specific Extras (Duchamp):** see `docs/DUCHAMP.md`\n\nCredits:\n- FPS monitoring backend — https://github.com/rdevz-ph/FPS-Meter-Android\n- MediaTek tooling — https://github.com/Chandan977808/Duchamp-Essential\n- Interactive PTY terminal (Apache 2.0) — https://github.com/termux/termux-app\n\n\n**Full Changelog**: https://github.com/system32crowdstrikewin11/PerfCat-OSS/compare/v7.5.18...v7.5.19",
+      "changelog": "### What's New\n- **Responsive Multi-Resolution & Landscape UI:** PerfCat's header, Overview dashboard, Menu tiles, bottom navigation bar, and shared controls now adapt dynamically across narrow phones (`320–360 dp`), large system font scales, wide tablets, and landscape screens.\n- **Full-Width SoC Chip Banner:** Redesigned the Overview CPU card with a dedicated full-width chipset header showing the complete marketing name (e.g., `Dimensity 6080` / `6020`), SoC topology/process node, live CPU temp, and total load without truncation.\n- **Expanded Legacy GPU Temperature Discovery:** Added automatic fallback discovery for older Mali, MediaTek, Exynos, Google Tensor, Kirin, and Rockchip/Amlogic GPU thermal sensors across `/sys/devices/virtual/thermal/thermal_zone*`, `/sys/class/hwmon/hwmon*/temp*_input`, `/sys/devices/platform/*.tmu/*temp*`, and `/proc/mtktz/mtktsgpu`.\n\n### What's Fixed\n- **Top Header `R/O/O/T` Vertical Wrap:** Fixed the privilege badge (`ROOT` / `SHIZUKU` / `ADB` / `BASIC`) wrapping letter-by-letter vertically on narrower resolutions and larger font scales; compact screens now cleanly stack the badge under `PerfCat` with tighter action chips.\n- **Fixed-Height Card Clipping:** Replaced hardcoded `.height(104.dp)` (Overview bottom stats row) and `.height(82.dp)` (Menu tiles) with `IntrinsicSize.Min` equal-height rows so text never clips at high DPI or large font scales.\n- **Missing GPU Temps on Older Mali Devices:** Thermal zone discovery now validates readable positive temperatures (skipping unreadable or `-127000` sentinel zones), matches all `gpu`, `gpu1`/`gpu2`/`gpu-*`, `mtktsgpu`, `g3d` (Exynos/Tensor), `gpu-thermal`/`gpu_thermal`, `mali`, and `mfg` zones, and parses labeled/multi-token thermal files cleanly.\n\n---\n\n**PerfCat v7.5.21** — Universal Android performance monitoring, FPS & frametime analytics, floating overlays, interactive PTY terminal, and hardware tuning suite.\n\nWorks across **MediaTek, Qualcomm, Samsung Exynos/Xclipse, Google Tensor, and PowerVR** devices in **Basic**, **USB/Wireless ADB**, **Shizuku**, and **Root** modes.\n\nBuilt automatically from `95d1a6996a72b19c9c436567081e08aad60c1a96` by GitHub Actions.\n\n- **Separate per-architecture release APKs** (pick the one matching your device — no bloated universal bundle):\n  - `PerfCat-*-arm64-v8a-release.apk` (64-bit ARM — most modern Android phones)\n  - `PerfCat-*-armeabi-v7a-release.apk` (32-bit ARM)\n  - `PerfCat-*-x86_64-release.apk` (64-bit x86 / emulators / Chromebooks)\n- Corresponding `*-debug.apk` builds are also attached.\n- `SHA256SUMS.txt` — SHA-256 checksums for all attached APKs.\n- **Companion Web CSV Analyzer:** https://system32crowdstrikewin11.github.io/PerfCat-OSS/\n- **Device-Specific Extras (Duchamp):** see `docs/DUCHAMP.md`\n\nCredits:\n- FPS monitoring backend — https://github.com/rdevz-ph/FPS-Meter-Android\n- MediaTek tooling — https://github.com/Chandan977808/Duchamp-Essential\n- Interactive PTY terminal (Apache 2.0) — https://github.com/termux/termux-app\n\n\n**Full Changelog**: https://github.com/system32crowdstrikewin11/PerfCat-OSS/compare/v7.5.20...v7.5.21",
       "package": "com.perfcat.app",
       "repository": "system32crowdstrikewin11/PerfCat-OSS",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "v7.5.19",
-      "version": "7.5.19",
-      "versionName": "7.5.19",
-      "publishedAt": "2026-12-17T16:39:38Z",
-      "versionCode": "75",
+      "releaseTag": "v7.5.21",
+      "version": "7.5.21",
+      "versionName": "7.5.21",
+      "publishedAt": "2026-12-28T11:42:23Z",
+      "versionCode": "77",
       "icon": "https://raw.githubusercontent.com/system32crowdstrikewin11/PerfCat-OSS/4f14c942aec5ca6b463f18d96667908f020642d8/app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "releaseUrl": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/tag/v7.5.19",
+      "releaseUrl": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/tag/v7.5.21",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 34,
       "apk": {
-        "name": "PerfCat-7.5.19-arm64-v8a-release.apk",
-        "size": 2181011,
-        "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.19/PerfCat-7.5.19-arm64-v8a-release.apk",
+        "name": "PerfCat-7.5.21-arm64-v8a-release.apk",
+        "size": 2196286,
+        "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.21/PerfCat-7.5.21-arm64-v8a-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -31004,7 +31004,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 82,
+        "downloadCount": 11,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "c362cd265b9f2eac0879e76d7da9ae3dc24a987b2f99356d914cd9d611c1b61c"
@@ -31012,11 +31012,11 @@
       },
       "variants": [
         {
-          "name": "PerfCat-7.5.19-armeabi-v7a-release.apk",
-          "size": 2176092,
-          "versionCode": "75",
-          "versionName": "7.5.19",
-          "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.19/PerfCat-7.5.19-armeabi-v7a-release.apk",
+          "name": "PerfCat-7.5.21-armeabi-v7a-release.apk",
+          "size": 2191156,
+          "versionCode": "77",
+          "versionName": "7.5.21",
+          "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.21/PerfCat-7.5.21-armeabi-v7a-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -31066,18 +31066,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 8,
+          "downloadCount": 1,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "c362cd265b9f2eac0879e76d7da9ae3dc24a987b2f99356d914cd9d611c1b61c"
           ]
         },
         {
-          "name": "PerfCat-7.5.19-x86_64-release.apk",
-          "size": 2192817,
-          "versionCode": "75",
-          "versionName": "7.5.19",
-          "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.19/PerfCat-7.5.19-x86_64-release.apk",
+          "name": "PerfCat-7.5.21-x86_64-release.apk",
+          "size": 2208160,
+          "versionCode": "77",
+          "versionName": "7.5.21",
+          "download": "https://github.com/system32crowdstrikewin11/PerfCat-OSS/releases/download/v7.5.21/PerfCat-7.5.21-x86_64-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -31127,7 +31127,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 6,
+          "downloadCount": 1,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "c362cd265b9f2eac0879e76d7da9ae3dc24a987b2f99356d914cd9d611c1b61c"
