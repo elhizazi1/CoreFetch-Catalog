@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T08:46:31.290737+00:00",
+  "generatedAt": "2026-12-28T09:31:27.947513+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -49316,24 +49316,24 @@
       "name": "MCP ADB Android Logger",
       "shortDescription": "Android Logcat monitoring and a read-only AI MCP bridge, using the **same shared N2K02 template** as mRadio and AAYouTube.",
       "longDescription": "Android Logcat monitoring and a read-only AI MCP bridge, using the **same shared N2K02 template** as mRadio and AAYouTube.\n\nThe release layout is **one Stable release** and **one Experimental release**, each published directly to GitHub Releases with **one Shizuku APK** (no grouped download releases). The canonical branches are `main` (stable) and `experimental` (experimental). Existing signed Shizuku APKs and their signing lineage must remain update-compatible.\n\nSee [Release channels and cleanup policy](docs/RELEASE_CHANNELS.md) for the rollout and deletion gates.\n\n1. Deploy **Worker** (not Cloudflare Pages/static site) from GitHub `main`: root directory `stable-relay`, build command **None**, deploy command `npx wrangler deploy`, Worker name `mcpadbandroidlogger` as defined in `stable-relay/wrangler.toml`.\n\n2. Add **runtime Secret** `DEVICE_TOKEN` with your own private 32–256 character secret and deploy it. The phone **Worker registration secret** must be exactly the same value.\n\n3. In Cloudflare **Domains**, copy the actual `https://..workers.dev` hostname. Append `/mcp`. Do not use GitHub Pages or the hidden Quick Tunnel URL.\n\n4. Android **Settings → MCP connection → Public MCP**: enter the complete Worker `/mcp` URL and **Worker registration secret**, tap **Save and connect → Start server → Reconnect tunnel**.\n\n5. When Android reports **Online**, add the single `/mcp` URL to a compatible remote MCP client using **OAuth + Dynamic Client Registration (DCR)**. Your separate existing **MCP client access key** remains unchanged and is entered only on the OAuth approval page.\n\nRequires JDK 17, Android SDK platform 37 and `N2K02_PACKAGES_TOKEN` with read:packages access to `N2K02/n2k02theme` and `N2K02/n2k02updater`:\n\nexport N2K02_PACKAGES_TOKEN='your_read_only_package_token'\n\n./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug\n\nThis repository's Actions secrets must be configured; secrets from other repositories are **not inherited**. CI uses its GitHub token as a fallback if both packages grant this repository access.",
-      "changelog": "## McpAdbAndroidLogger 5.0\nVersion code: 100778\n\n### What's new\n- More reliable in-app updates (shared theme 0.1.19, updater 0.1.46) (#70)\n- Add an offline smart log summary and steadier MCP reads (#68)\n- Experimental: recover Cloudflare relay and make Quit reliable (#69)\n- Experimental: LocalAdb connection and resilience parity (#66)\n- Experimental: select ADB or Shizuku using LocalADB connection controls (#65)\n- Migrate Logger OAuth to Cloudflare and harden multi-device diagnostics\n- ci: expire transient verification artifacts after seven days (#63)\n- CI: automatically prune obsolete Actions storage (#62)\n- Bump the \"all-dependencies\" group with 1 update across multiple ecosystems (#55)\n- test(releases): guard against both grouped and index release workflows\n- ci(releases): publish Shizuku stable/experimental directly without download-index releases\n- test(releases): enforce direct Shizuku stable and experimental publishing and updater track\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- fix(updater): select Shizuku-only stable baseline for experimental release naming\n- ci: stop running obsolete grouped-download contract test\n- chore(releases): remove obsolete grouped-download script for single-channel publishing\n- chore(releases): remove obsolete grouped-download workflow for single-channel publishing\n- fix(releases): correct regex escapes in Shizuku download selection self-test\n- docs(shizuku): remove remaining embedded-ADB assumptions from README\n\n### Install\nInstall the signed APK from this release. Android will verify its signer.",
+      "changelog": "## McpAdbAndroidLogger 5.1\nVersion code: 100781\n\n### What's new\n- Light vibration feedback on buttons, switches and menus (#71)\n- More reliable in-app updates (shared theme 0.1.19, updater 0.1.46) (#70)\n- Add an offline smart log summary and steadier MCP reads (#68)\n- Experimental: recover Cloudflare relay and make Quit reliable (#69)\n- Experimental: LocalAdb connection and resilience parity (#66)\n- Experimental: select ADB or Shizuku using LocalADB connection controls (#65)\n- Migrate Logger OAuth to Cloudflare and harden multi-device diagnostics\n- ci: expire transient verification artifacts after seven days (#63)\n- CI: automatically prune obsolete Actions storage (#62)\n- Bump the \"all-dependencies\" group with 1 update across multiple ecosystems (#55)\n- test(releases): guard against both grouped and index release workflows\n- ci(releases): publish Shizuku stable/experimental directly without download-index releases\n- test(releases): enforce direct Shizuku stable and experimental publishing and updater track\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- fix(updater): select Shizuku-only stable baseline for experimental release naming\n- ci: stop running obsolete grouped-download contract test\n- chore(releases): remove obsolete grouped-download script for single-channel publishing\n- chore(releases): remove obsolete grouped-download workflow for single-channel publishing\n- fix(releases): correct regex escapes in Shizuku download selection self-test\n\n### Install\nInstall the signed APK from this release. Android will verify its signer.",
       "package": "dev.n2k02.mcplogger",
       "repository": "N2K02/McpAdbAndroidLogger",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "shizuku-v5.0",
-      "version": "shizuku-v5.0",
-      "versionName": "5.0",
-      "publishedAt": "2026-12-27T07:25:30Z",
-      "versionCode": "100778",
-      "releaseUrl": "https://github.com/N2K02/McpAdbAndroidLogger/releases/tag/shizuku-v5.0",
+      "releaseTag": "shizuku-v5.1",
+      "version": "shizuku-v5.1",
+      "versionName": "5.1",
+      "publishedAt": "2026-12-28T07:18:22Z",
+      "versionCode": "100781",
+      "releaseUrl": "https://github.com/N2K02/McpAdbAndroidLogger/releases/tag/shizuku-v5.1",
       "embeddedIcon": "data:image/webp;base64,UklGRkoFAABXRUJQVlA4ID4FAACwHwCdASqAAIAAPj0cjEOiIaGTTE4wIAPEswBoRxf/dNh86x+L35AdnhvT3v/GLpwjQ9eX738o/6T9EPQB90fuAfox/iuqL5gP1q/XP3a/RN6AH9d/snXC+gB5ZX7hfCn+2/7F/AB+wWaq9kmMzGkWgyzdKszhu6Djl08ExtO3ZQsuepPIMs7kAq4wxznZJWeYu9F07iUYfyfyMdO9TwGx7xszSEWu/YW+auofCZ4TNXd3BVMTIAOACAmrH0jgeHnUJxka9hZFMGm1k00Gjq5/rwRyA/FWkTfACIKO3PjCP0S7IusPyVjmlAvyt+2ne/tf7jUOACnSxRxNxKdFFEIYeNLdyqAAAP79RJl0im/JQSNBQAAIXi9RSVz+v59+STitXXsqaT9ZwGw/sOWB4k0mobHnnGBV5m0pgwOn75YznkiNPpTzF5x93xxcbbYpDTuspqCOPNtjU4V74AcANpW9ShhEpokbbVnwC8/Je76tJcr4kmMyzPwHOBenYpv7Zl0gLghpD0niXfdF2wF29qtP/kgpoOLlcjQiPDFO48F+Xljw1crWew8HiuC5TmUmkkLxLTiuN/zmKOGH5Y7h1CYieNK0yT+m+cHmQb+1TsSHFaQzUkeSuhs8Yi0waA7BXqOB2JgYkhIxpz9cnJPxnBnvSRo5rTmjvm5VfwFcFMs5xrrz1atSZjfyJ3t/G3cz1antmIcLbR/MailtyCTXAEpGEPJpqm87T+DxoGYpNicOq9NA/WJ/MRUpTilsjQkfbCMRX0gBdBGRmOCOYcldtQ/Io7+PissAEQ8JLcFWc24bMlC8xGfNwOKttSA8bBnM7G0LCsPPJu2Ggh0+NAy0mNoaCQgUQXNwdg1OD8yxFOC1Z75ybVVS07KBjjd4aQhul+nE7kwth0/Jk90sp+ohncugAuUIOYwVspv8RsccWW7Y3Jlilx4BXYmvx9wcavMZaZmEPo4cJS5YRN+MncPnhL2dAqq7LdNk3WvxnpxXgATa0tmZKQXWvcFbfhgYb9UQQYRDfkqblnrr5HKcnd3h64HHJkqcgCJp48lsRuDpgPEBoHDzaVoJmrt6An8c1iUhW4szYfwoVwQB7of6X4a8bQSDcYgnlX/cNwsEWZckQtvz+LYoC2oDEzF9iAEncmHh+TZCtVYMhbg4I0+9RznSsnlUtdx/MLTKyCLt/dXzCrKjGrZdEHP42Q5bagAG8mXHfQkrFfmH4PnKVZsA6wbVCFGKWG2MNDXDScn3LOKAv9NlKDgLOr4yLH07ajnyEiEBE/v+vzoLiWf4rMTHnZTfuFRlGcCYTA3fDj2smTYaO8ubbopl/oFKJY/NZq5waCSluK+ujJE8KS0GNiK94Rw/Vr6Zk+/oz/TjNx8P0O7tQ5gJ7ZplE+tW7+0os1xEiKA41KBqUCFuM/0Txo8s4Pg7hZr4jH+rfs9ACdqpcEynN4XI6Qet2R+X+nXr3/97Yuv/QPfBakgfIw6PrmFk5pzN/DLp8jCezCY8E3a0f05GY0Oe4tNWEyapVrQus8oWATaXc/dY3WBkEVHlxLb/BsD6ioSk4Vub3u1Mt6IA1I5gp7FtWp2465/2kjxfawqcHgi95yVwpXZe81uQB4xc26ics9A+hlM/Hogj5iPzwp0zt21hpYQ/lEvWd+hFqrDlZfURSB2mD/YOIUQLLSt11e1Fk4dmYALz/73Q9TeF4/esQR7nPiX8OmZQV9YMx6su2F5dIoTrpH145spkv6xSDuWSwT/w8w/0Djd8HRxFITusQ5/RerhN6TuIbosgAAAAAAAA",
       "githubStars": 0,
       "apk": {
-        "name": "McpAdbAndroidLogger-SHIZUKU-5.0.apk",
-        "size": 29730856,
-        "download": "https://github.com/N2K02/McpAdbAndroidLogger/releases/download/shizuku-v5.0/McpAdbAndroidLogger-SHIZUKU-5.0.apk",
+        "name": "McpAdbAndroidLogger-SHIZUKU-5.1.apk",
+        "size": 29734952,
+        "download": "https://github.com/N2K02/McpAdbAndroidLogger/releases/download/shizuku-v5.1/McpAdbAndroidLogger-SHIZUKU-5.1.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -49389,7 +49389,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 1,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "efd54002a33191e0c4206e2cd68575f2e175a0b4b4dd82c9a778c757aa13e56c"
