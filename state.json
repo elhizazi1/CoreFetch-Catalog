@@ -553628,7 +553628,7 @@
           "name": "EdgeSwitch",
           "shortDescription": "Open apps and Android settings from a lightweight edge sidebar",
           "longDescription": "EdgeSwitch adds a small handle to either edge of your Android screen. Keep your current launcher and tap the handle to open apps and Android Settings shortcuts.\n\n• Find apps by name or package, or search Settings shortcuts such as Wi-Fi, Bluetooth, and App info.\n• Pin favorites and revisit apps and settings opened from the sidebar.\n• Use light or dark system colors and turn off custom animations with Reduce motion.\n• Find disabled apps that have a launcher screen. Re-enable them through Android Settings, or explicitly opt in to automatic re-enabling on a rooted device.\n\nEdgeSwitch needs permission to draw over other apps. It does not use analytics. Optional accessibility features require explicit Android permission; Screen AI's separately opted-in service receives no accessibility events and reads permitted visible text only after an explicit tap. The optional updater checks public GitHub releases. The optional app usage viewer reads Android’s records on demand only after you grant Usage access. It opens Settings screens rather than toggling radios. Available shortcuts depend on the device.\n\nOptional contact search uses the Android address book on this device and can open phone actions or supported chat contacts. It does not read messages. Search publicly exposed app shortcuts, and manage tags and APK sharing from EdgeSwitch settings.\n\nThe optional Files tab can browse shared storage after you grant Android’s All files access, or a single folder through the Android picker. EdgeSwitch reads files without editing, deleting, or scanning them in the background.\n\nOptional web search opens results in your chosen engine; optional suggestions send search text to that engine as you type. If enabled, web Recents stores EdgeSwitch queries locally, including queries opened in private tabs, and can be cleared or switched off. It does not import Chrome history.\n\nOptional web and email routing handles links Android sends to EdgeSwitch. It can use Shizuku first to re-enable a chosen app, then open the exact link or an email draft. It never sends email or reads inboxes. No links or messages are stored by the router; remembered destinations stay on the device.\n\nOptional Search history keeps submitted web and phone queries locally beyond the Recents limit. It does not record typing, is off by default, and can be cleared from Settings.\n\nOptional Screen AI is off by default. It supports typed, selected and shared text, offline read aloud, validated extraction and private Read later. Android 14+ can optionally read permitted foreground text after an explicit request and Android protection check. Separate private invitation-only cloud text pilot uses Groq through Supabase with explicit request preview and consent; off by default, shared free allowance rather than public unrestricted access. No background inference, media uploads or automatic sending.",
-          "changelog": "### Changes\r\n- Added a lightweight, optional page in Settings → Backup & help, searchable as More apps by Tebza. Related app links only open when tapped.\r\n- Preserves existing panel performance improvements, shortcut handling, freezer, built-in Shizuku and Screen AI. No new background service, permissions, ads or promotional pop-ups.\r\n\r\n### Verification\r\n- Original signing certificate, embedded engine compatibility companion and APK alignment verified.\r\n- All 15 baseline Android regression groups passed, and dedicated UI/link checks passed on Android 14 and 16. Physical-device testing remains outstanding.\r\n- Signed APK, matching source ZIP and SHA-256 checksums are attached. Install over your existing EdgeSwitch version.",
+          "changelog": "## What’s new\r\n- EdgeSwitch checks the official stable release approximately once per day using Android’s built-in scheduler, only with network available and battery not low. Android may defer the check during Doze or restricted background operation.\r\n- A notification appears once per newer verified release. Tap it to open the existing secure updater. Nothing downloads or installs automatically.\r\n- Automatic update notifications are enabled by default and can be switched off from the updater. Android 13+ requires notification permission. The schedule survives reboot and app upgrades; manually checking for updates still works.\r\n- Preserves the 1,000-item Recents history, visible-limit preference, publisher shortcut cache, Tebza IR artwork, embedded Shizuku and existing performance improvements.\r\n\r\n## Verification\r\nOriginal signing certificate and SHA-256 checked. Direct upgrades from 1.0.93 tested on Android 14 and 16. Notification, deduplication, denial, opt-out, reboot, offline and manual updater checks passed on Android 11/14/16 emulators as applicable. Real Tebza IR shortcut and embedded engine/card regressions also passed. Physical device testing remains outstanding.\r\n\r\nSigned APK, matching source ZIP and SHA256SUMS.txt are attached.",
           "icon": "https://raw.githubusercontent.com/tbzmike/edgeswitch/de669a3e65064ccacce3c32db2f1ef7ccf0e5007/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -553674,18 +553674,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsAAAABL0AmbdO7/u1utRERQX1CTSRbDVEAIr6CP0igz/7dvOp1pIj+T4DZc+uiGpGiVCciiWpHMpfx/ff9t4l8/wmXjhSlOpG6qEaz5RoAVlA4IFIDAABwHACdASqwALAAPjkah0MiIg0mahgQAcJTdwtzhZUJ/nf5M6a38kuGD7m5QfWS/jvse+2bSAfph+ne+Adbl6AH6q+lL+wHw0+V3qvATMUvaGxvcHZ4fH41un9NVK2TS+zMvCTKZun6hbwwY4u0pRvCka/WjCt8s45vxmyHk0A5xAwyZbSt7bZT74AVXXngEqUhls5JhrgrUKSOBQZyIyJby2lb2wwJa9rLAzDoiLtJpTGBLHaoSudUsoxaFP78oIKz6FFmydFWZUwv5xurFRXARizkKv0h9irMiQPU5MHEfsszWh5Xs6mL/IAOAAD+/1HD//Fy//iyT//iRaJvsoggFXIVxf/XjHWkAi/k0lUXkJR91Ybju6GSYsHMAPM50IkwBsKjio/X78hxNn1v5cvBJv9O0ny7AHC/KSVOTgAgAQNIJWyH2hUD+Yhic/8CbG725Y+T7HKAVRGkF34FSaZ3mX/0xYYKfyKzgOlosxdKEFOMsb2/HxBzcMUEKLr/vtL0bX/jF//TEVTP8gB+3EUKBP/94AEn2tuP5hwu0S56f2yMHTNwD99R8Kc1sJSBA/cdGJbx77I425PEpX2JfvAibYZY+wUHVNdlErWeqFyZ1uIUMspjhVt+CcKuh3jc3ZO5eUBD7NZrRcMa8tUZJMEoZ9j+lwdGpiFJCF8V+i6Y/g7YVUhv/2I7Yvdv5+T4X8g4WV3OagDxldYse+HezfTohtkKAceSM4d71kX4enfTQRUq6V9NTyuRhzFUNoexaO/Y2zlPBrezSh4M7K0qTdvv6j/FK5fwPZdby6M3HyAhptyl8vOsbLsYyQEpHwsj6Sydm4wqGceHtsVOYh2FqWQTrTRFLaR+P/kMYD/zT/5ru/O/ucW80PgHKooGsZ1dGTckhTIky5/2xfx1FrPa6B+dpFrnzd/f8FFvxgRFF8EVD0xJlzcOZo887+2UQFCXf60s7zZ/6Xmc68NSwVaJrK7MGJI6CGIuhFV+IHIBQyESFe+f68w5ZSbaNh8CqBCVN3y6KRpuRa56cQFPOWODK/Tj4iqzLey21R94WSQr4WcivfjNxZSr2aWs1iBml6cRMSFKkL0dS4oAJnpQuZPgVIPdhAkhv0bRWVd4ToLGfqPAAAAA",
-          "releaseTag": "v1.0.92",
-          "version": "1.0.92",
-          "versionName": "1.0.92",
-          "versionCode": "206",
-          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.92",
-          "publishedAt": "2026-12-27T16:53:42Z",
+          "releaseTag": "v1.0.94",
+          "version": "1.0.94",
+          "versionName": "1.0.94",
+          "versionCode": "208",
+          "releaseUrl": "https://github.com/tbzmike/edgeswitch/releases/tag/v1.0.94",
+          "publishedAt": "2026-12-28T09:27:44Z",
           "apk": {
-            "name": "EdgeSwitch-1.0.92.apk",
-            "id": 953345388,
-            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.92/EdgeSwitch-1.0.92.apk",
-            "size": 88877010,
-            "sha256": "76c638f5e735cbaf9cc83db88a35bed5771b0336469cb0aeafe425e3299ee9f1",
+            "name": "EdgeSwitch-1.0.94.apk",
+            "id": 957461704,
+            "download": "https://github.com/tbzmike/edgeswitch/releases/download/v1.0.94/EdgeSwitch-1.0.94.apk",
+            "size": 88889298,
+            "sha256": "01f47ca4a33c6c69aae922a8ae20153a6ba4678b1a0ffb1663b4876556decb5f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1daca23323cd7a83a58d17fba36f0ce47beb0f957ba47d0c0d7a13b15076a227"
@@ -553794,7 +553794,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 2
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -635854,6 +635854,95 @@
         "updated": 2,
         "not_indexed": 1,
         "deferred_incomplete_scan": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2579,
+      "totalApps": 928,
+      "sourceTypes": {
+        "open_source": 357,
+        "source_available": 525,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 753,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 886,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 701,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T11:46:24.643825+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
