@@ -83120,7 +83120,7 @@
           "name": "CallVault",
           "shortDescription": "Free, no ads, no accounts. Nothing leaves your phone unless you switch on Drive backup.",
           "longDescription": "Free, no ads, no accounts. Nothing leaves your phone unless you switch on Drive backup.\n\nRecording call audio needs shell-level privilege. CallVault gets it one of two ways — pick either in the setup wizard, and switch whenever you like:\n\nRecordings are Opus in an `.ogg` file at 24 kbps by default (AAC/`.m4a` also available, 8–128 kbps), saved to a folder you pick and can open in any other app. CallVault can also write BCR's metadata file beside each recording — off by default — so tools built for BCR, such as [bcr-gui](https://github.com/nicorac/bcr-gui), can read your calls' details.\n\nBoth run on the phone, on the CPU, with no account and no network.\n\nCallVault reaches the network in three places, and nowhere else: **GitHub**, to check for a new release (on by default, roughly daily); **Hugging Face**, to download a model you asked for; and **your local network** during pairing, to find the phone's own debugging service. Drive backup goes through Android's own file picker using the Drive app already on your phone — there is no login in CallVault, and it never talks to Google's servers itself.\n\nSwitch whenever you like; any setting a mode couldn't honour comes back when you switch away. The table is the honest difference between the two.\n\nDownload **`CallVault.apk`** from [Releases](https://github.com/madkongo/CallVault/releases/latest), or add the repo to [Obtainium](https://github.com/ImranR98/Obtainium) for automatic updates.\n\nCallVault can't be on Google Play — Play bans both call recording and the privilege mechanism it depends on. F-Droid is planned.\n\nThen open it and follow the setup wizard: accept the disclaimer, grant permissions, pair once (or pick Shizuku), and choose where recordings are saved.\n\n1. Turn on **Wireless debugging** — *Settings → System → Developer options*. CallVault detects it and offers a shortcut if it's off.\n\n2. On CallVault's Permissions screen, tap **Pair**. It opens the Wireless-debugging screen and waits.\n\n3. Tap **Pair device with pairing code** and type the six digits into CallVault's notification.",
-          "changelog": "**CallVault 2.5.2**\n\n- **A fresh look:** new recording cards with photo and in/out arrow, search on top, tidier Settings, menus-style dropdowns.\n- **One search** finds a call by name, number, tags, summary or what was said.\n- **Turkish and Traditional Chinese** screens; Turkish, Cantonese and Hindi transcription.\n- **Cut-off calls are repaired** when CallVault was closed mid-call.\n- **You're told when a call isn't recorded, and why** — one alert per outage.\n- **Stars, notes, tags and transcripts are kept**; nothing is deleted without asking.\n- **Ask mode decides for you after a time you choose**, with a full-screen list of waiting calls (search, filters, sort, Later: next open / 1 hour / tomorrow).\n- **Playback controls in the notification and on the lock screen**; no player on a locked phone while paused.\n- **After a restart away from Wi-Fi, recording comes back** in the built-in mode once a Wi-Fi you've joined is nearby.\n- **App calls and Wi-Fi calls:** mark any app as a calling app; muting yourself keeps both sides.\n- **Mobile data and roaming are respected** for backup, updates and downloads.\n- **Trash bin:** deleted recordings and transcripts can go to the trash first — Undo, or restore within 30 days (Settings → Trash).\n- **Less load during calls, fewer freezes**, and security fixes.\n\nFull list: [CHANGELOG.md](https://github.com/madkongo/CallVault/blob/main/CHANGELOG.md).",
+          "changelog": "**CallVault 2.5.3**\n\n- **Collections:** your tags are now collections of calls from any app. Auto-delete leaves those calls alone, like Starred calls.\n- **Volume:** make a quiet recording up to twice as loud, or turn on \"Even out voices\". Kept for each recording; the file is not changed.\n- **Notes** show on a call's card, and search finds them.\n- **Samsung Wi-Fi calls:** on phones where these calls came out silent, CallVault now tries to record both sides.\n- **App calls:** if the other person is heard twice at the start, CallVault tries to correct it after the call.\n- **App call, then a phone call:** the app call recorded so far is saved.\n- **Clicks:** fixed a cause of repeated clicks with \"Keep recording if the helper stops\" on.\n- **Merge and un-merge** keep the recordings you started from.\n- **Safer auto-delete:** only files CallVault can prove it made are removed, so some older recordings may stay.\n- **File names:** `{source}` shows Phone, WhatsApp, Telegram and so on.\n- **Fewer notices:** the pop-ups over the call screen and \"Saving…\" can each be switched off.\n- **Fixed:** repeated crashes with no speech model, missing speaker names with Groq, and broken update downloads when Wi-Fi drops.\n\nAfter updating to 2.5.3 you can't go back to an older version without losing CallVault's data.\n\nFull list: [CHANGELOG.md](https://github.com/madkongo/CallVault/blob/main/CHANGELOG.md).",
           "icon": "https://raw.githubusercontent.com/madkongo/CallVault/5ee56f8fb4ae7e8bbe0d81189cefa8c4adfeacc5/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": "https://raw.githubusercontent.com/madkongo/CallVault/5ee56f8fb4ae7e8bbe0d81189cefa8c4adfeacc5/docs/screenshots/banner.svg",
           "declaredRequiresShizuku": null,
@@ -83156,18 +83156,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.5.2.1",
-          "version": "2.5.2.1",
-          "versionName": "2.5.2.1",
-          "versionCode": "20961",
-          "releaseUrl": "https://github.com/madkongo/CallVault/releases/tag/v2.5.2.1",
-          "publishedAt": "2026-12-11T12:06:03Z",
+          "releaseTag": "v2.5.3",
+          "version": "2.5.3",
+          "versionName": "2.5.3",
+          "versionCode": "20980",
+          "releaseUrl": "https://github.com/madkongo/CallVault/releases/tag/v2.5.3",
+          "publishedAt": "2026-12-28T07:51:23Z",
           "apk": {
             "name": "CallVault.apk",
-            "id": 865226081,
-            "download": "https://github.com/madkongo/CallVault/releases/download/v2.5.2.1/CallVault.apk",
-            "size": 85637679,
-            "sha256": "984548703fae06b48116625d7d07430549c14f602ec66d2a5552237526a4ee89",
+            "id": 957025437,
+            "download": "https://github.com/madkongo/CallVault/releases/download/v2.5.3/CallVault.apk",
+            "size": 87673527,
+            "sha256": "3878fd269e8ec8fa26f976ee34aeec94b4933763f4a3559660ab1d651039f664",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "c875ffd0122aa6baceca1826eeb6c6ecbabe023ed551f0be856e8b7a80f285ea"
@@ -83248,7 +83248,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 36,
-            "downloadCount": 4987
+            "downloadCount": 456
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -234588,7 +234588,7 @@
           "name": "VRec",
           "shortDescription": "VRec records supported SIM and VoIP calls locally using a separate, authorized",
           "longDescription": "VRec records supported SIM and VoIP calls locally using a separate, authorized\n\nAndroid shell recording helper (UID 2000). All new recordings are ADB-backed:\n\nthere is no Standard/ADB mode selector or automatic microphone fallback.\n\n1. Open Android Developer options. Enable **USB debugging** and, on Android 11+\n\ndevices with Wi-Fi, **Wireless debugging**.\n\n2. In VRec Home, tap **Set up ADB recording** and open Android Wireless debugging.\n\nSelect **Pair device with pairing code**.\n\n3. With the user-enabled **VRec Accessibility** service, automatic pairing-code\n\ndetection is on by default: keep Android's pairing dialog open and VRec\n\nreads the displayed code. Without Accessibility, enter the six-digit code\n\nmanually in VRec or its pairing notification. Android controls pairing\n\napproval; VRec cannot self-authorize.",
-          "changelog": "## VREC 9.1\nVersion code: 101487\nVREC backends: ADB + Shizuku\n\n### What's new\n- More reliable in-app updates (shared theme 0.1.19, updater 0.1.46) (#115)\n\n### Install\nDownload the APK below and install it on your phone.\n\n_Built from 12119fd · changes since v9.0_",
+          "changelog": "## VREC 9.2\nVersion code: 101494\nVREC backends: ADB + Shizuku\n\n### What's new\n- Polish UI: consolidate colors, improve cards and details (#117)\n\n### Install\nDownload the APK below and install it on your phone.\n\n_Built from 747daf2 · changes since v9.1_",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -234621,18 +234621,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRpgEAABXRUJQVlA4IIwEAAAwGwCdASqAAIAAPj0ejUSiIaESCQTIIAPEsoBrUwC/gNUi8BxSXAJmj19/mekB+VfQt6QHmA/ar9gOwB6AH9y6hr0APLL9kD9vv279lXNK+uP/DWRX64xArV26EXS+ADqQdKuu0Fr/+T/H/2z0lfP/65/AZ+sXVN9CD9qh7Vaq1MOnxs5MgWzZBTlHyGtQLwcYcrji8EvSpYU3KvYNj+X3H1D75xPC7TwoJ82Tmap0TE0l89TlDlqEGrktgOHLLc7OyGAu+Q7hYJnr2fyrFX4Nnfqz193Hu4D3qx1uOj1jNW6AAP734+/zo36VfHOogAHhV5kJM59iKeLXm1gGtyUle07Ei7UU+1cac41pQK08C36eUYo9T5dGlr2POAAoX/Vmsd9Nh3qxsGAeJj3kj/sPfKIH0J64CVyN73c3hPJT/CGsjQb3xtXUXJzknGnakW+wOehOxesPNOpcFszGrsc1uDvAyULz3f5RNA/xWb12EjNdTU8kQW/lqCHbf1d4vQOQjm0SWBfg81JYreM/rBcXdAkwp0/U/GOVr3ZcRCYd51YVSiiIENV++6cMdujh+0HIwUeTur9GCK2934dO4mdKKIwqDNuCic6zomJxmxI0vpKI5syoO+YF0PuEzcz4ZSr4orRXG7huvrr8Luf5/9HrzONkHMPv0cvMeCeY85gF3p/998mg/JsTYCkLShNub7zUtGBc60vk1U44jsAe/l9xmszhh97NuEADkjeR36szssdS0Mv/a0l4Y+i4wWdWYw5KgY7rRsYNQerFHJ2CboCd3Yy2wZUoSde+yvXy8yxmwlIr4MO8KatDsKO890IUXRfOMA5dTn4XK6zI/ryzpJC2kJhfpxp1RyO311pJEV6Xa7c8RamWc4lnt7Wleg5/HM8B2tLQps12zA86hQN50dsUqNx01pB0tZCFAcBADzOQg2XcXc5Iul8z8bWFuQF5mETewal+Hs0v+Wuv3IQDxKw1qpvglCI6GHw/1629w/wPZdb7FqBco0pwEyX4VtK/WnbC8XgcqRPld0YZZRD0o3QZddO1HzIRt/6+2HPVo14BGAgLFn2fGnJV+Oxo6+VKb+EczpZVjaN/DSSl1o3uRuyjItyVTPg9xXyy7OxtHg733mgzLyAOSZWc9bwL0ZDB5fi05ieLNgNPzJOFz6HERhL5rqZDJOegARsUdLj+zLzi1n8PFvpworzLvYVzGMMIWGsrZtO8/pZCO/9sBW7ne4DycmFxkzSQGUx1yY49gUkCDgGQvWKPzi7vBWm1wZBB1lWtqYZUipVygQ3kdcb2KmtNiaMHw76j40sczwNdqfB+/GAgt/fbSjwSyGKL0LZ9D+cPsx9LwD9Ubl1zW7+5QuIdJZ502USm2G6QD+8zo3jMFfI5hvp61d1IYwGuPtpffDwHRxWwvsGso9kKtoZMpPk+v2GVYc85t8Ve5/e7RgdKsFlLWZt+QrVqg93mAnKeRCFqDgV8gJ5LgzCfdsYna83vcHTcmhmyh8GH5cVshwWLUjj6b+dddRFHXO2T51eeREGmS88Js3OYgAAAAAA=",
-          "releaseTag": "v9.1",
-          "version": "9.1",
-          "versionName": "9.1",
-          "versionCode": "101487",
-          "releaseUrl": "https://github.com/N2K02/VREC/releases/tag/v9.1",
-          "publishedAt": "2026-12-27T07:19:52Z",
+          "releaseTag": "v9.2",
+          "version": "9.2",
+          "versionName": "9.2",
+          "versionCode": "101494",
+          "releaseUrl": "https://github.com/N2K02/VREC/releases/tag/v9.2",
+          "publishedAt": "2026-12-28T07:53:32Z",
           "apk": {
-            "name": "VREC-9.1.apk",
-            "id": 950906052,
-            "download": "https://github.com/N2K02/VREC/releases/download/v9.1/VREC-9.1.apk",
-            "size": 21548114,
-            "sha256": "c023430bcaac95dfd5ae72e3cda5f2c91e8f72bc2ec1f34d36da14fdaa9894f4",
+            "name": "VREC-9.2.apk",
+            "id": 957034812,
+            "download": "https://github.com/N2K02/VREC/releases/download/v9.2/VREC-9.2.apk",
+            "size": 21549058,
+            "sha256": "17b367bb2b8b8d0421fca5f7b2b49c208d7d4c1cee5ee1a3d304cdb7fdb1c9a0",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "fae0f08f5f9886a7759536ec8f102aa77bda86eaa7c93c9d36ef81b07d922394"
@@ -234716,7 +234716,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 2
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -635537,6 +635537,95 @@
       },
       "status": "Targeted discovery verified",
       "mode": "discovery_batch",
+      "knownRepositories": 2579,
+      "totalApps": 928,
+      "sourceTypes": {
+        "open_source": 357,
+        "source_available": 525,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 753,
+        "optional": 171,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 886,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 701,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-28T10:16:33.327688+00:00",
+      "checked": 2,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
       "knownRepositories": 2579,
       "totalApps": 928,
       "sourceTypes": {
