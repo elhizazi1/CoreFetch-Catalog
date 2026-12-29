@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T03:16:39.176541+00:00",
+  "generatedAt": "2026-12-29T04:31:31.004517+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -57509,25 +57509,25 @@
       "name": "LogSleuth",
       "shortDescription": "Logcat viewer and logging SDK. Shizuku, root, or ADB.",
       "longDescription": "LogSleuth is an Android logging toolkit with two modes.\n\nViewer app: a polished live logcat viewer with level coloring, filters\n(level/tag/keyword/regex/exclusion), saved filter presets, per-app filtering\n(via Shizuku or root), background recording sessions, crash & ANR detection with\nnotifications, a floating bookmark bubble, and export to txt/zip with device\ninfo.\n\nEmbedded SDK: developers can integrate logsleuth-sdk into their own app to\nrecord its logs, crashes and ANRs with zero permissions and zero network. End\nusers share a log zip in two taps.\n\nReading other apps' logs needs a grant. Shizuku needs no root (on Android 11+\nit can be activated on-device via Wireless Debugging). Root works too, if the\ndevice has Magisk, KernelSU, or APatch — it stays off until you turn it on.\nOr grant once over ADB: adb shell pm grant io.github.shiaho777.logsleuth.app\nandroid.permission.READ_LOGS. On Android 13 and later that grant only starts\nlogcat while LogSleuth is on screen; Shizuku and root keep working in the\nbackground. The embedded SDK mode needs no grant at all.\n\nOpen source (Apache-2.0). No ads, no tracking. Network is used only to check\nGitHub for updates.",
-      "changelog": "**LogSleuth 0.6.3 fixes an Android 11 crash that could close the app after setup or when pausing live logs.**\n\n## What's Changed\n\nAndroid 8.0 (API 26) or newer · `versionCode` 21 · Previous release 0.6.2\n\n### Fixed\n\n- **Android 11 rendering.** Resizing a blurred layer or retrying a dropped frame could crash the app. The fix keeps hardware acceleration, blur, animations and scroll bounce enabled. [Issue 240](https://github.com/shiaho777/LogSleuth/issues/240) · [4afb07d](https://github.com/shiaho777/LogSleuth/commit/4afb07dfb0022ecce8b2ab4aa4171040f6117290)\n\n**Upgrading from 0.6.1 or 0.6.2.** Install `LogSleuth-0.6.3.APK` over the previous GitHub release. You can keep your saved sessions and settings. The SDK Maven archive is `logsleuth-sdk-0.6.3-maven.zip`. The optional Termux bridge is `logsleuth-mcp-0.6.3.tgz`.\n\n<!-- zh-CN -->\n\n## 更新内容\n\n**LogSleuth 0.6.3 修复了 Android 11 上完成首次设置或暂停实时日志时可能出现的闪退。**\n\n支持 Android 8.0（API 26）及以上 · `versionCode` 21 · 上一版本为 0.6.2\n\n### 修复\n\n- **Android 11 界面渲染。** 修复了模糊图层调整大小或丢帧后重试时可能引发的崩溃，保留硬件加速、模糊效果、动画和滚动回弹。[Issue 240](https://github.com/shiaho777/LogSleuth/issues/240) · [4afb07d](https://github.com/shiaho777/LogSleuth/commit/4afb07dfb0022ecce8b2ab4aa4171040f6117290)\n\n**从 0.6.1 或 0.6.2 升级。** 直接用 `LogSleuth-0.6.3.APK` 覆盖安装之前的 GitHub 版本即可保留已保存的会话和设置。SDK 的 Maven 压缩包为 `logsleuth-sdk-0.6.3-maven.zip`，可选的 Termux 桥接包为 `logsleuth-mcp-0.6.3.tgz`。",
+      "changelog": "**LogSleuth 0.6.4 makes switching tabs and pausing live logs smoother on Android 11.**\n\n## What's Changed\n\nAndroid 8.0 (API 26) or newer · `versionCode` 22 · Previous release 0.6.3\n\n### Improved\n\n- **Tab and button animations.** On Android 11, the interface responds faster when you switch tabs or tap Pause or Resume. Mochi keeps its scroll bounce, flowing tab indicator and blur effects. [Issue 240](https://github.com/shiaho777/LogSleuth/issues/240) · [fb3ef7c](https://github.com/shiaho777/LogSleuth/commit/fb3ef7c553f276cfb8d2ea6594acbb1827c25f89)\n\n### Fixed\n\n- **System navigation buttons.** The three-button navigation bar keeps its buttons visible when the app and system use different light and dark themes, including in landscape. [fb3ef7c](https://github.com/shiaho777/LogSleuth/commit/fb3ef7c553f276cfb8d2ea6594acbb1827c25f89)\n\n**Upgrading from 0.6.3.** Install `LogSleuth-0.6.4.APK` over the previous GitHub release to keep your saved sessions and settings. The SDK Maven archive is `logsleuth-sdk-0.6.4-maven.zip`. The optional Termux bridge is `logsleuth-mcp-0.6.4.tgz`.\n\n<!-- zh-CN -->\n\n## 更新内容\n\n**LogSleuth 0.6.4 让 Android 11 上的标签页切换、实时日志暂停和恢复更流畅。**\n\n支持 Android 8.0（API 26）及以上 · `versionCode` 22 · 上一版本为 0.6.3\n\n### 改进\n\n- **标签页和按钮动画。** 减少了 Android 11 上切换标签页、点击暂停或恢复按钮时因等待图形渲染而产生的卡顿，保留 Mochi 的滚动回弹、液态标签指示器和模糊效果。[Issue 240](https://github.com/shiaho777/LogSleuth/issues/240) · [fb3ef7c](https://github.com/shiaho777/LogSleuth/commit/fb3ef7c553f276cfb8d2ea6594acbb1827c25f89)\n\n### 修复\n\n- **系统导航按钮。** 应用与系统的深浅色主题不一致时，三键导航栏的按钮也能清晰显示，横屏时同样生效。[fb3ef7c](https://github.com/shiaho777/LogSleuth/commit/fb3ef7c553f276cfb8d2ea6594acbb1827c25f89)\n\n**从 0.6.3 升级。** 直接用 `LogSleuth-0.6.4.APK` 覆盖安装之前的 GitHub 版本即可保留已保存的会话和设置。SDK 的 Maven 压缩包为 `logsleuth-sdk-0.6.4-maven.zip`，可选的 Termux 桥接包为 `logsleuth-mcp-0.6.4.tgz`。",
       "package": "io.github.shiaho777.logsleuth.app",
       "repository": "shiaho777/LogSleuth",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.6.3",
-      "version": "0.6.3",
-      "versionName": "0.6.3",
-      "publishedAt": "2026-12-28T08:46:37Z",
-      "versionCode": "21",
+      "releaseTag": "v0.6.4",
+      "version": "0.6.4",
+      "versionName": "0.6.4",
+      "publishedAt": "2026-12-29T01:48:26Z",
+      "versionCode": "22",
       "icon": "https://raw.githubusercontent.com/shiaho777/LogSleuth/54b4df1068eccc8eeacac4f2229710dddbb07e91/docs/screenshots/app-icon.svg",
-      "releaseUrl": "https://github.com/shiaho777/LogSleuth/releases/tag/v0.6.3",
+      "releaseUrl": "https://github.com/shiaho777/LogSleuth/releases/tag/v0.6.4",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 47,
       "apk": {
-        "name": "LogSleuth-0.6.3.APK",
-        "size": 3667124,
-        "download": "https://github.com/shiaho777/LogSleuth/releases/download/v0.6.3/LogSleuth-0.6.3.APK",
+        "name": "LogSleuth-0.6.4.APK",
+        "size": 3667120,
+        "download": "https://github.com/shiaho777/LogSleuth/releases/download/v0.6.4/LogSleuth-0.6.4.APK",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -57562,7 +57562,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 24,
+        "downloadCount": 16,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f01991ef705e9946b9122b825de6200918f5fcf88a9517ad64702981638ec563"
