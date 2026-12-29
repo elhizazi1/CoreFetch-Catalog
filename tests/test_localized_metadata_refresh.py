@@ -112,3 +112,33 @@ class LocalizedMetadata(unittest.TestCase):
         wrong['repos']['8']['apps'][0]['apk'] = {'download': 'https://example.org/tampered.apk'}
         with self.assertRaises(ValueError):
             targeted_metadata_patch(public_rows(old), public_rows(wrong), old, wrong, {NAME: SHA})
+
+    def test_recover_historical_publisher_match_lost_in_private_release_scan(self):
+        old = state_with()
+        private_row = old['repos']['8']
+        private_row['apps'][0].pop('publisherMetadataMatched')
+        # The historical source snapshot may be older than newer release data.
+        private_row['publisherMetadata'] = {'key': [NAME, 'main', 'older'],
+                                            'packages': [PACKAGE]}
+        staged = copy.deepcopy(old)
+        self.assertEqual(run_scan(staged), 'metadata_checked')
+        self.assertTrue(staged['repos']['8']['apps'][0]['publisherMetadataMatched'])
+        before = public_rows(state_with())
+        merged, internal, count, _ = targeted_metadata_patch(before, public_rows(staged), old, staged, {NAME: SHA})
+        self.assertEqual(count, 1)
+        self.assertEqual(merged['apps'][0]['publisherDetails'], NEW)
+        self.assertTrue(internal['repos']['8']['apps'][0]['publisherMetadataMatched'])
+        self.assertEqual(merged['apps'][0]['apk'], before['apps'][0]['apk'])
+        self.assertEqual(merged['apps'][1], before['apps'][1])
+
+    def test_historical_match_requires_correct_repository_and_fresh_metadata(self):
+        old = state_with(verified=False)
+        old['repos']['8']['publisherMetadata'] = {'key': ['other/repo', 'main', 'older'],
+                                                 'packages': [PACKAGE]}
+        run_scan(old)
+        self.assertFalse(old['repos']['8']['apps'][0]['publisherMetadataMatched'])
+        old = state_with(verified=False)
+        old['repos']['8']['publisherMetadata'] = {'key': [NAME, 'main', 'older'],
+                                                 'packages': [PACKAGE]}
+        run_scan(old, LocalizedApi('wrong.package'))
+        self.assertFalse(old['repos']['8']['apps'][0]['publisherMetadataMatched'])

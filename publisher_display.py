@@ -50,3 +50,24 @@ def merge_publisher_details(old, observed):
         base = result.get(lang)
         result[lang] = {**(base if isinstance(base, dict) else {}), **values}
     return result
+
+
+def known_publisher(row, app):
+    """Recognize a previously matched package even if a release scan lost its flag.
+
+    A historical cache is only a provenance hint; the metadata scanner must
+    separately observe an exact matching publisher entry at the dispatched
+    source commit before using it.
+    """
+    if app.get('publisherMetadataMatched') is True:
+        return True
+    cached = row.get('publisherMetadata')
+    repo = (row.get('repo') or {}).get('name', '')
+    if not isinstance(cached, dict) or not isinstance(repo, str) or not repo:
+        return False
+    key = cached.get('key')
+    packages = cached.get('packages')
+    return (isinstance(key, list) and len(key) == 3 and isinstance(key[0], str)
+            and key[0].casefold() == repo.casefold()
+            and str(app.get('repository', '')).casefold() == repo.casefold()
+            and isinstance(packages, list) and app.get('package') in packages)

@@ -14,7 +14,7 @@ from apk_signatures import verified_signers
 from discovery_batch import merge_public, names
 from fast_release import batch_targets, DISPLAY_FIELDS, display_patch, merge_release, target_repositories
 from publish_details import release_index
-from publisher_display import merge_publisher_details, project_publisher_details
+from publisher_display import known_publisher, merge_publisher_details, project_publisher_details
 from verify_release_delta import app_map, verify
 
 def slug(row):
@@ -70,7 +70,7 @@ def targeted_metadata_patch(before, candidate, old, staged, targets):
         observations = evidence.get('packages', {})
         for index, base in enumerate(prior['apps']):
             new = by_package[base['package']]
-            not_display = (base.keys() | new.keys()) - DISPLAY_FIELDS - {'sources', 'publisherDetails'}
+            not_display = (base.keys() | new.keys()) - DISPLAY_FIELDS - {'sources', 'publisherDetails', 'publisherMetadataMatched'}
             if any(base.get(k) != new.get(k) for k in not_display):
                 raise ValueError('Metadata target altered verified release fields')
             for field in DISPLAY_FIELDS:
@@ -81,13 +81,14 @@ def targeted_metadata_patch(before, candidate, old, staged, targets):
             observed = observations.get(base['package'], {})
             prior_details = base.get('publisherDetails')
             if observed:
-                if (base.get('publisherMetadataMatched') is not True or
+                if (not known_publisher(prior, base) or new.get('publisherMetadataMatched') is not True or
                         not isinstance(observed, dict) or observed != project_publisher_details(observed)):
                     raise ValueError('Unverified or invalid publisher display metadata')
                 expected = merge_publisher_details(prior_details, observed)
                 if new.get('publisherDetails') != expected:
                     raise ValueError('Localized metadata altered unobserved fields')
-            elif new.get('publisherDetails') != prior_details:
+            elif (new.get('publisherDetails') != prior_details or
+                  new.get('publisherMetadataMatched') != base.get('publisherMetadataMatched')):
                 raise ValueError('Localized metadata changed without exact-commit proof')
             fields = {k for k in DISPLAY_FIELDS if base.get(k) != new.get(k)}
             proven[(base['package'], repo)] = (fields, observed, project_publisher_details(new.get('publisherDetails')))

@@ -5,7 +5,7 @@ import tempfile
 
 from bot import add_display_fallbacks, fastlane_archive_text, inspect, metadata
 from fast_release import DISPLAY_FIELDS, DISPLAY_PRIORITY, display_patch
-from publisher_display import merge_publisher_details, project_publisher_details
+from publisher_display import known_publisher, merge_publisher_details, project_publisher_details
 
 COMMIT = re.compile(r'[a-f0-9]{40}\Z')
 
@@ -48,12 +48,14 @@ def refresh_metadata(api, state, slug, sha):
             **(app.get('sources') or {}), **{k: labels[k] for k in changes}
         }} if changes else {})}
         # metadata() accepts only a shizu_store.json entry with the exact
-        # released package. Never promote an unverified publisher here.
-        if app.get('publisherMetadataMatched') is True:
+        # released package. Restore a historical match only when that exact
+        # package is freshly observed at the reviewed commit.
+        if known_publisher(row, app):
             observed = project_publisher_details(docs.get('publisherDetails'))
             if observed:
                 localized_proof[app['package']] = observed
                 revised['publisherDetails'] = merge_publisher_details(app.get('publisherDetails'), observed)
+                revised['publisherMetadataMatched'] = True
         updated.append(revised)
     row['apps'] = updated
     key = slug.casefold()
