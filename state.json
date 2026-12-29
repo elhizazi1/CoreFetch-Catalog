@@ -374874,7 +374874,7 @@
           "name": "HyperLyrics-Enhanced",
           "shortDescription": "Apple Music 深度优化 · HyperOS 超级岛 · 媒体卡片 · 息屏歌词 &amp; 全屏 Standby",
           "longDescription": "Apple Music 深度优化 · HyperOS 超级岛 · 媒体卡片 · 息屏歌词 &amp; 全屏 Standby\n\nHyperLyrics Enhanced 是为**小米 HyperOS 设备**打造的**超级岛 / 息屏歌词显示 LSPosed 模块**，同时提供**安卓通用的 Apple Music 体验优化**。内置 Lyricon Central （词幕服务）与 Apple Music Provider，可通过插件接入其他音乐App；不使用 LSPosed 的设备也可选择通知歌词模式。\n\n本项目基于 [limczhh/HyperLyric](https://github.com/limczhh/HyperLyric) 二次开发，独立维护。\n\n截图来自不同设备与配置，实际效果可能因版本、系统和个人设置而异。\n\n在 HyperLyric 的系统歌词展示基础上，Enhanced 更侧重于**减少额外模块、深入优化 Apple Music，以及补齐多来源与息屏歌词体验**。\n\n具体样式与可用选项受系统、设备和播放器数据限制；通知型灵动岛模式不会把其他设备变成原生 HyperOS 超级岛。\n\n先从 [Releases](https://github.com/juren233/HyperLyrics-Enhanced/releases) 下载 APK。日常使用优先选择正式版；Beta / Canary 为预发布版本，使用前阅读对应更新说明。\n\n两种展示路径可分别配置。通知模式不提供 Apple Music Hook 或官方 Provider 注入能力。\n\n1. 安装应用，在 **LSPosed** 中启用 HyperLyrics Enhanced，按所需功能勾选作用域。\n\n2. 在“**歌词设置**”选择歌词源。Apple Music 及已适配的音乐App推荐使用 **Lyricon**。\n\n4. 按需打开“**米系超级岛歌词**”“**米系息屏歌词**”或“**Apple Music体验优化**”，再调整对应页面中的选项。\n\n5. 按应用提示重启系统界面和相关音乐 App，使模块与插件生效。",
-          "changelog": "## 新增 Apple Music CJK 歌词高光与局部 HDR、大幅优化切句与切页流畅度、超级岛下拉小窗兼容汽水音乐，以及修复遗留兼容性问题\n\n> [直达下载说明 / Jump to Downloads](#download-v8-5-1) · [English](#english-v8-5-1)\n\n## 新增功能：\n\n- **Apple Music 歌词高光增强与局部 HDR**：在「Apple Music 体验优化」中新增「补全 CJK 歌词高光」与「为歌词高光启用HDR」两项开关。\n  - **补全 CJK 歌词高光**：与全屏 Standby 共用同一套中日韩分词与动效曲线，为中/日/韩逐字歌词补齐整词柔光、缩放与无压字避让效果，同时改善行末与折行尾字羽化，避免切句前突然填满。\n  - **歌词高光局部 HDR**：在支持局部 HDR 的设备上，通过独立透明叠加层仅对当前高光词句施加 HDR 效果。\n\n## 优化与修复：\n\n- **锁屏 Standby 逐字 HDR 渲染优化**：将跨字形羽化与退光的 HDR 调制升级为单次 GPU 着色器连续绘制，减少内存分配并提升高光边缘过渡细腻度。\n- **支持非 Activity 媒体超级岛小窗启动**：为使用服务类意图的媒体超级岛（如汽水音乐）补充主界面启动兜底，解决解锁小窗白名单后仍无法以小窗打开的问题，不影响原通知与常规点击跳转。\n- **修复自定义 AOD 焦点通知恢复异常报错**（#94）：适配独立 SystemUI 进程权限限制，不再因缺少权限反复抛出异常刷屏日志，改为安全降级并按需重绑通知监听。\n- **完善构建期贡献者统计与发布校验**：补全贡献者拉取来源与发布构建校验流程。\n\n## 插件更新：\n\n- **Apple Music**：\n  - 新增「补全 CJK 歌词高光」与「为歌词高光启用HDR」实现。\n  - 优化歌词页切句流畅度：提升歌词列表视图缓存并启用空闲预绑、缓存原生歌词文本并消除重复字体重入及词级多余绑定，降低切句瞬间的掉帧与停顿。\n  - 优化含歌曲信息覆盖页面的切页流畅度：原名缓存未命中改为按条目精准失效、减少高频反射异常开销、为卡片刷新建立反向索引、首页卡片改为首帧内存直写与可见优先分片处理，并阻止屏外收起状态的歌词预绑抢占主线程。\n\n---\n\n<a id=\"english-v8-5-1\"></a>\n\n## Apple Music CJK Lyrics Highlight & Local HDR, Smoother Line/Page Transitions, HyperIsland Freeform Support for Soda Music & Compatibility Fixes\n\n### New Features\n\n- **Apple Music CJK Lyrics Highlight & Local HDR:** Added **Complete CJK Lyrics Highlight** and **Enable HDR for Lyrics Highlight** toggles under **Apple Music Optimizations**.\n  - **Complete CJK Lyrics Highlight:** Shares the same CJK word-segmentation and animation curves as Full-Screen Standby, bringing word-level glow, scaling, and collision-free spacing to Chinese/Japanese/Korean word-synced lyrics while smoothing end-of-line and wrapped-line feathering to prevent abrupt fill-ins before line transitions.\n  - **Local HDR for Lyrics Highlight:** On supported devices, applies HDR effects strictly to active highlighted lyric words through an isolated transparent overlay.\n\n### Improvements & Fixes\n\n- **Standby Word-Sync HDR Rendering:** Upgraded cross-glyph feathering and fade-out HDR modulation to a single continuous GPU shader pass, reducing memory allocations and smoothing highlight edge transitions.\n- **Freeform Launch Support for Non-Activity Media HyperIslands:** Added a launcher-activity fallback for media HyperIslands backed by service intents (such as Soda Music), fixing cases where apps still failed to open in a freeform window after unlocking the freeform allowlist, without affecting original notifications or normal tap behavior.\n- **Fixed Custom AOD Focus Notification Recovery Errors (#94):** Adapted to separated SystemUI process permission boundaries so missing permissions no longer spam repeated exceptions in logs, falling back safely to on-demand notification listener rebinding.\n- **Improved Build-Time Contributor Statistics & Release Checks:** Expanded contributor discovery sources and release build verification.\n\n### Plugin Updates\n\n- **Apple Music:**\n  - Implemented **Complete CJK Lyrics Highlight** and **Enable HDR for Lyrics Highlight**.\n  - Improved lyrics line-transition smoothness by expanding the lyrics list view cache with idle prefetching, caching native lyric text, and eliminating redundant typeface re-entry and unnecessary word-level bindings to reduce frame drops and pauses on line switches.\n  - Improved page-switching smoothness on pages with song metadata overrides via per-entry original-cache miss invalidation, lower high-frequency reflection overhead, reverse-indexed card binding refreshes, first-frame in-memory Home card writes with visible-first chunked priming, and gating off-screen collapsed lyrics prefetching off the main thread.\n\n## 下载说明 / Download Instructions\n<a id=\"download-v8-5-1\"></a>\n\n- **[下载 Release 包 / Download Release](https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.1/HyperLyrics.Enhanced-release-v8.5.1-251024.apk)**：日常使用选这个。For daily use.\n- [下载 Debug 包 / Download Debug](https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.1/HyperLyrics.Enhanced-debug-v8.5.1-251024.apk)：仅用于调试和查找问题。Only for debugging and troubleshooting.\n\n其余文件（`update-manifest.json` 和 `*.hlepatch`）供模块应用内更新使用，无需手动下载。\nThe other files (`update-manifest.json` and `*.hlepatch`) are used by the in-app updater; you do not need to download them.",
+          "changelog": "## 适配椒盐音乐 13.1 下一首预览、完善日志分析自启动引导与开源项目引用清单\n\n> [直达下载说明 / Jump to Downloads](#download-v8-5-2) · [English](#english-v8-5-2)\n\n## 优化与修复：\n\n- **适配椒盐音乐 13.1 下一首预览**：补充 13.1 的 DexKit 兜底查询。\n- **优化自定义 AOD 焦点通知恢复与日志分析指引**（#94）：\n  - 开启系统全屏息屏显示时，跳过不必要的自定义 AOD 焦点通知权限检查与重绑恢复。\n  - 日志分析新增 HyperOS「应用自启动」状态检测：在启用自定义 AOD 焦点通知样式且检测到自启动未开启或系统界面无法自动授予权限时，给出明确的警告卡片与「去开启自启动」快捷跳转；同时精准过滤不阻塞功能的常规重绑降级、已有规则覆盖的 AI 翻译伴随警告、正常的无下一首/队列背压/缓存迁移状态，以及调试版宿主原方法异常透传和纯诊断取证日志，保留真实功能故障告警。\n- **修复高版本椒盐音乐的日志分析插件误报**：按音乐 App 版本号判定是否需要官方歌词插件，已原生适配 Lyricon 的椒盐音乐（12.2.0 及以上）不再在日志分析中提示缺少插件。\n- **完善关于页「引用」开源项目清单与源码版权声明**：补齐全部第三方开源库与离线词库/模型引用，更新旧仓库链接。\n\n---\n\n<a id=\"english-v8-5-2\"></a>\n\n## Salt Player 13.1 Next-Track Preview Support, Log Analysis Auto-Start Guidance & Open-Source Attribution Updates\n\n### Improvements & Fixes\n\n- **Salt Player 13.1 Next-Track Preview Support:** Added DexKit fallback queries for Salt Player 13.1.\n- **Improved Custom AOD Focus Notification Recovery & Log Analysis Guidance (#94):**\n  - Skip unnecessary Custom AOD focus notification permission checks and rebind recovery when system Full-Screen AOD is active.\n  - Added HyperOS **Auto-Start** status detection to Log Analysis: when Custom AOD focus notification style is enabled and Auto-Start is off or SystemUI cannot auto-grant the permission, display an actionable warning card with a direct shortcut to Auto-Start settings. Also precisely filtered non-blocking rebind fallbacks, duplicate AI translation companion warnings already covered by dedicated rules, normal no-next-track/queue-backpressure/cache-migration states, and debug-only host passthrough or diagnostic trace logs while preserving real feature failure alerts.\n- **Fixed False Plugin Warnings for Newer Salt Player Versions in Log Analysis:** Determine official lyrics plugin requirements by player app version so Salt Player 12.2.0+ (with native Lyricon support) no longer triggers missing-plugin warnings.\n- **Updated Open-Source Credits & Source Copyright Headers:** Completed the third-party open-source library and offline lexicon/model list on the About → Credits page and refreshed outdated repository links.\n\n## 下载说明 / Download Instructions\n<a id=\"download-v8-5-2\"></a>\n\n- **[下载 Release 包 / Download Release](https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.2/HyperLyrics.Enhanced-release-v8.5.2-252003.apk)**：日常使用选这个。For daily use.\n- [下载 Debug 包 / Download Debug](https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.2/HyperLyrics.Enhanced-debug-v8.5.2-252003.apk)：仅用于调试和查找问题。Only for debugging and troubleshooting.\n\n其余文件（`update-manifest.json` 和 `*.hlepatch`）供模块应用内更新使用，无需手动下载。\nThe other files (`update-manifest.json` and `*.hlepatch`) are used by the in-app updater; you do not need to download them.",
           "icon": "https://raw.githubusercontent.com/juren233/HyperLyrics-Enhanced/5c6d3ea3eb8a5a2c879a768d980f5a7aa36d77ab/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -374906,18 +374906,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v8.5.1",
-          "version": "8.5.1",
-          "versionName": "8.5.1",
-          "versionCode": "251024",
-          "releaseUrl": "https://github.com/juren233/HyperLyrics-Enhanced/releases/tag/v8.5.1",
-          "publishedAt": "2026-12-28T21:05:14Z",
+          "releaseTag": "v8.5.2",
+          "version": "8.5.2",
+          "versionName": "8.5.2",
+          "versionCode": "252003",
+          "releaseUrl": "https://github.com/juren233/HyperLyrics-Enhanced/releases/tag/v8.5.2",
+          "publishedAt": "2026-12-29T12:40:13Z",
           "apk": {
-            "name": "HyperLyrics.Enhanced-release-v8.5.1-251024.apk",
-            "id": 960882919,
-            "download": "https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.1/HyperLyrics.Enhanced-release-v8.5.1-251024.apk",
-            "size": 6586934,
-            "sha256": "32ae69a592e4c63c54f637e8aac0c36520e67299dd8ca82e75975016b73a08a8",
+            "name": "HyperLyrics.Enhanced-release-v8.5.2-252003.apk",
+            "id": 965030755,
+            "download": "https://github.com/juren233/HyperLyrics-Enhanced/releases/download/v8.5.2/HyperLyrics.Enhanced-release-v8.5.2-252003.apk",
+            "size": 6591030,
+            "sha256": "7c54f96e17adf897fb22558175f64287f28c1e5752f007f78084091d9f823c69",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "e0ef53d5a0dc99dee8c27d633d83a711be103f9413a2b543f1118db5c7f661cb"
@@ -374971,7 +374971,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 37,
-            "downloadCount": 13
+            "downloadCount": 28
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -643073,6 +643073,95 @@
       "newRepositories": 0,
       "newApps": 0,
       "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2584,
+      "totalApps": 933,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 529,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 757,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 891,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 706,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-29T15:46:27.327490+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_incomplete_scan": 1,
         "updated": 1
       },
       "status": "Targeted releases verified",
