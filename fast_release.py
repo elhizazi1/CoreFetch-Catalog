@@ -10,6 +10,7 @@ from pathlib import Path
 
 from apk_signatures import command as signer_command, verified_signers, approved_signer_transition
 from bot import Github, REPO, Stop, check_repo, emit, obj, save
+from publisher_display import merge_new_release_notes
 
 RELEASE_FIELDS = (
     'releaseTag', 'version', 'versionName', 'versionCode', 'releaseUrl',
@@ -110,6 +111,9 @@ def merge_release(old, new):
             merged[key] = copy.deepcopy(new[key])
         elif key in ('variants', 'changelog'):
             merged.pop(key, None)
+    release_details = merge_new_release_notes(old,new)
+    if release_details and release_details != old.get("publisherDetails"):
+        merged["publisherDetails"] = release_details
     revised_display = display_patch(old, new)
     merged.update(revised_display)
     if revised_display and isinstance(sources := new.get('sources'), dict):

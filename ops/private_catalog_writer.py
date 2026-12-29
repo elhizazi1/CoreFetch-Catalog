@@ -14,7 +14,7 @@ from apk_signatures import verified_signers
 from discovery_batch import merge_public, names
 from fast_release import batch_targets, DISPLAY_FIELDS, display_patch, merge_release, target_repositories
 from publish_details import release_index
-from publisher_display import known_publisher, merge_publisher_details, project_publisher_details
+from publisher_display import known_publisher, merge_publisher_details, project_publisher_details, matching_release_notes, NOTE_KEYS
 from verify_release_delta import app_map, verify
 
 def slug(row):
@@ -84,6 +84,10 @@ def targeted_metadata_patch(before, candidate, old, staged, targets):
                 if (not known_publisher(prior, base) or new.get('publisherMetadataMatched') is not True or
                         not isinstance(observed, dict) or observed != project_publisher_details(observed)):
                     raise ValueError('Unverified or invalid publisher display metadata')
+                observed_notes={lang:{k:v for k,v in fields.items() if k in NOTE_KEYS}
+                                for lang,fields in observed.items() if any(k in NOTE_KEYS for k in fields)}
+                if observed_notes != matching_release_notes(observed,base):
+                    raise ValueError('Release translations do not match the current APK version')
                 expected = merge_publisher_details(prior_details, observed)
                 if new.get('publisherDetails') != expected:
                     raise ValueError('Localized metadata altered unobserved fields')

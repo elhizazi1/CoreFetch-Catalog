@@ -305,6 +305,7 @@ def declared_reproducible(value):
 
 
 def publisher_details(entry, repo, ref):
+    from publisher_display import note_fields
     def fields(value):
         if not isinstance(value,dict): return {}
         out={}
@@ -314,9 +315,10 @@ def publisher_details(entry, repo, ref):
             else:
                 v=shorten(value.get(k),6000 if k=='detailed_description' else 280 if k=='short_description' else 1000)
             if v:out[k]=v
+        out.update(note_fields(value.get("changelog"),entry.get("version_name"),entry.get("version_code")))
         return out
     output={}
-    if base:=fields({k:entry.get(k) for k in ('app_website','developer_message')}):
+    if base:=fields({k:entry.get(k) for k in ('app_website','developer_message','changelog')}):
         output['default']=base
     if price:=declared_price(entry.get('price')):
         output.setdefault('default',{})['price']=price
@@ -417,7 +419,7 @@ def fastlane_descriptions(paths,pack,modules,owned_fields,read):
     return output
 
 
-def metadata(api,repo,ref,pack,src):
+def metadata(api,repo,ref,pack,src,version_name=None,version_code=None):
     name=repo['name']
     branch=repo['branch']
     source_text=src.get('fastlane_text')
@@ -432,9 +434,14 @@ def metadata(api,repo,ref,pack,src):
     release=publisher_entry(at('shizu_store.json'),pack) if ref!=branch else default
     custom=release|default
     out={'name': name.split('/')[-1], 'shortDescription':repo['description'],'longDescription':'','changelog':'','icon':None,'banner':None,'declaredRequiresShizuku':None,'sources':{}}
+    from publisher_display import NOTE_KEYS, note_version
+    expected=note_version(version_name,version_code)
     for entry,pin in ((release,ref),(default,branch)):
         for lang,values in publisher_details(entry,name,pin).items():
-            out.setdefault('publisherDetails',{}).setdefault(lang,{}).update(values)
+            if expected and note_version(values.get('changelog_version_name'),values.get('changelog_version_code'))!=expected:
+                values={k:v for k,v in values.items() if k not in NOTE_KEYS}
+            if values:
+                out.setdefault('publisherDetails',{}).setdefault(lang,{}).update(values)
     profile={}
     for entry,pin in ((release,ref),(default,branch)):
         raw=entry.get('developer')
@@ -464,6 +471,8 @@ def metadata(api,repo,ref,pack,src):
         candidates_for_field=((release,ref),(default,branch)) if k=='changelog' else ((default,branch),(release,ref))
         # Blank fields or a wrong package in one file must not hide the other.
         for fields,pin in candidates_for_field:
+            if k=='changelog' and expected and note_version(fields.get('version_name'),fields.get('version_code'))!=expected:
+                continue
             for alias in names[k]:
                 add(k,fields.get(alias),'shizu_store.json',pin)
     if (repro:=declared_reproducible(custom.get('reproducible'))) is not None:
@@ -906,7 +915,7 @@ def check_repo(api,row,max_assets,stamp,refresh_source=True,refresh_dex=True,ref
             reviews.append({'package':pack,'asset':a['name'],'reason':'APK signing key changed; previous build retained pending review',
                             'releaseTag':ref,'releaseUrl':rel.get('html_url')})
             continue
-        docs,add,at,got,logs=metadata(api,repo,row.get('sourceSha') or ref,pack,src)
+        docs,add,at,got,logs=metadata(api,repo,row.get('sourceSha') or ref,pack,src,b['versionName'],b['versionCode'])
         ver=b['versionCode']
         log=next((p for p in sorted(logs,key=lambda s:('/en-US/' not in s,s)) if p.endswith('/'+str(ver)+'.txt')),None)
         if log and 'changelog' not in got:
@@ -1149,7 +1158,7 @@ def refresh_cached_display(api,rows,max_apps=24):
                 continue
             uncached_locales+=1
         try:
-            docs,add,at,got,_=metadata(api,repo,ref,pack,src)
+            docs,add,at,got,_=metadata(api,repo,ref,pack,src,(app or {}).get("versionName"),(app or {}).get("versionCode"))
             add_display_fallbacks(api,repo,ref,src,add,at,got)
         except (OSError,ValueError,TimeoutError):
             continue

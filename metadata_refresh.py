@@ -39,7 +39,7 @@ def refresh_metadata(api, state, slug, sha):
         if app.get('repository', '').casefold() != slug.casefold():
             return 'deferred_metadata'
         # Pin both reads: never blend the queued version with a newer branch.
-        docs, add, at, got, _ = metadata(api, pinned_repo, sha, app['package'], src)
+        docs, add, at, got, _ = metadata(api, pinned_repo, sha, app['package'], src, app.get('versionName'), app.get('versionCode'))
         add_display_fallbacks(api, pinned_repo, sha, src, add, at, got)
         labels = docs.get('sources', {})
         safe = {k: docs[k] for k in DISPLAY_FIELDS if labels.get(k) in DISPLAY_PRIORITY and k in docs}

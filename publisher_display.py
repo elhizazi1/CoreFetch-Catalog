@@ -21,6 +21,44 @@ def display_url(value):
                      and parsed.username is None and parsed.password is None) else None
 
 
+NOTE_KEYS = frozenset(('changelog', 'changelog_version_name', 'changelog_version_code'))
+
+
+def note_version(value, code):
+    if not isinstance(value,str) or not value.strip() or len(value)>100 or any(ord(c)<32 for c in value):
+        return None
+    if type(code) not in (str,int) or len(str(code))>19 or not str(code).isdigit() or not 0<int(code)<=2**63-1:
+        return None
+    name=value.strip()
+    if re.match(r'^[vV]\d',name):
+        name=name[1:]
+    return name,int(code)
+
+
+def note_fields(text, version_name, version_code):
+    if not isinstance(text,str) or not text.strip() or not (identity:=note_version(version_name,version_code)):
+        return {}
+    return {'changelog':text.strip()[:6000],'changelog_version_name':identity[0],
+            'changelog_version_code':identity[1]}
+
+
+def matching_release_notes(value, row):
+    expected=note_version(row.get('versionName'),row.get('versionCode'))
+    if not expected:
+        return {}
+    return {lang: {k:v for k,v in fields.items() if k in NOTE_KEYS}
+            for lang,fields in project_publisher_details(value).items()
+            if note_version(fields.get('changelog_version_name'),fields.get('changelog_version_code'))==expected
+            and fields.get('changelog')}
+
+
+def merge_new_release_notes(old,new):
+    """Only version-bound translation fields may follow a fast release; display fields stay unchanged."""
+    if old.get('publisherMetadataMatched') is not True:
+        return copy.deepcopy(old.get('publisherDetails') or {})
+    return merge_publisher_details(old.get('publisherDetails'),matching_release_notes(new.get('publisherDetails'),new))
+
+
 def project_publisher_details(value):
     """Use the same limits and fields as the public catalog projection."""
     if not isinstance(value, dict):
@@ -34,6 +72,7 @@ def project_publisher_details(value):
         for k in URL_FIELDS:
             if url := display_url(item.get(k)):
                 clean[k] = url
+        clean.update(note_fields(item.get('changelog'),item.get('changelog_version_name'),item.get('changelog_version_code')))
         if item.get('price') in ('free', 'iap', 'paid'):
             clean['price'] = item['price']
         if clean:

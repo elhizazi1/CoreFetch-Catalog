@@ -40,6 +40,8 @@ python tools/catalog_contract.py compare old.json new.json   # exit 1 on a break
 
 Role declarations are accepted from the publisher's `shizu_store.json` (only when usage is verified) or from a reviewed community submission. See [`examples/`](examples/) for the file formats.
 
+Localized release notes can be supplied in the root `changelog` and `locales.<language>.changelog` of `shizu_store.json`. Include the matching Android `version_name` and `version_code`. The catalog carries these notes with their version identity; clients must ignore a translation when it does not match the selected APK release. A missing translation falls back to the original release notes.
+
 ## Suggest an app
 
 Open an issue in [CoreFetch-Community](https://github.com/elhizazi1/CoreFetch-Community). After a maintainer approves it with `/approve https://github.com/OWNER/REPO [mandatory|optional|secondary]`, the bot scans it first. When the maintainer states the dependency type, it is recorded as a human review.

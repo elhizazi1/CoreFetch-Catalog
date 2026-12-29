@@ -40,6 +40,8 @@ python tools/catalog_contract.py compare old.json new.json   # exit 1 on a break
 
 تُقبل تصريحات الدور من ملف `shizu_store.json` عند الناشر (فقط إذا تحقق الاستخدام) أو من اقتراح مجتمعي مُراجَع. صيغ الملفات في [`examples/`](examples/).
 
+يمكن للناشر توفير ملاحظات الإصدار في الحقل `changelog` وفي `locales.<language>.changelog` من ملف `shizu_store.json`، مع قيمتي `version_name` و`version_code` المطابقتين لإصدار APK. يرفق الفهرس هوية الإصدار بالترجمة، ولا تُعرض ترجمة غير مطابقة للإصدار المحدد. عند غياب الترجمة تُعرض ملاحظات الإصدار الأصلية.
+
 ## اقتراح تطبيق
 
 افتح Issue في [CoreFetch-Community](https://github.com/elhizazi1/CoreFetch-Community). بعد موافقة أحد المشرفين بالتعليق `/approve https://github.com/OWNER/REPO [mandatory|optional|secondary]` يفحصه البوت أولاً. وإذا حدّد المشرف نوع الاعتماد يُسجَّل كمراجعة بشرية.
