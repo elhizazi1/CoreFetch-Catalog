@@ -1,0 +1,138 @@
+name: Approved source migration
+on:
+  workflow_dispatch:
+    inputs:
+      migration_id:
+        description: Approved migration ID from the registry
+        type: string
+        default: thor-gitlab-2026-12
+        required: true
+      publish:
+        description: Apply the verified migration (unchecked = preview only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: corefetch-public-catalog
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: shizuku-catalog-data
+          path: private-read
+          persist-credentials: false
+          sparse-checkout: |
+            state.json
+            public/catalog.json
+          sparse-checkout-cone-mode: false
+      - run: python -m pip install -r requirements.txt
+      - name: Ensure APK signature verifier
+        run: |
+          set -euo pipefail
+          if ! python -c 'from apk_signatures import command; raise SystemExit(not command())'; then
+            sdkmanager "build-tools;35.0.0"
+          fi
+          python -c 'from apk_signatures import command; import subprocess; subprocess.run([*command(), "version"], check=True)'
+      - name: Verify the reviewed source migration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COREFETCH_REQUIRE_APK_SIGNATURE: '1'
+          MIGRATION_ID: ${{ inputs.migration_id }}
+        run: |
+          set -euo pipefail
+          umask 077
+          base="$(git -C private-read rev-parse HEAD)"
+          if ! python ops/source_migration.py scan --case "$MIGRATION_ID" --checkpoint private-read --stage "$RUNNER_TEMP/source-migration-stage" --base "$base" > "$RUNNER_TEMP/migration-private.log" 2>&1; then
+            grep -E '^Migration rejected: [A-Za-z0-9 ,.:-]+$' "$RUNNER_TEMP/migration-private.log" || true
+            echo 'Migration verification failed; no catalog data was written.'
+            exit 1
+          fi
+          echo 'Verified approved source migration; preview did not write catalog data.'
+          rm -f "$RUNNER_TEMP/migration-private.log"
+          rm -rf private-read
+      - name: Seal verified migration for this run
+        if: inputs.publish
+        env:
+          COREFETCH_CHECKPOINT_KEY: ${{ secrets.COREFETCH_CHECKPOINT_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python ops/checkpoint_envelope.py seal "$RUNNER_TEMP/source-migration-stage" "$RUNNER_TEMP/source-migration.bin"
+          rm -rf "$RUNNER_TEMP/source-migration-stage"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: inputs.publish
+        with:
+          name: source-migration-verified-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-migration.bin
+          if-no-files-found: error
+          retention-days: 1
+  persist:
+    needs: scan
+    if: inputs.publish && github.ref == 'refs/heads/main' && vars.COREFETCH_WRITES == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: source-migration-verified-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sealed-source-migration
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: shizuku-catalog-data
+          path: private-data
+          persist-credentials: false
+      - run: python -m pip install -r requirements.txt
+      - name: Verify checkpoint and replace exactly one listing
+        env:
+          COREFETCH_CHECKPOINT_KEY: ${{ secrets.COREFETCH_CHECKPOINT_KEY }}
+          MIGRATION_ID: ${{ inputs.migration_id }}
+        run: |
+          set -euo pipefail
+          umask 077
+          base="$(git -C private-data rev-parse HEAD)"
+          incoming="$RUNNER_TEMP/source-migration-incoming"
+          python ops/checkpoint_envelope.py open "$RUNNER_TEMP/sealed-source-migration/source-migration.bin" "$incoming"
+          if ! python ops/source_migration.py apply --case "$MIGRATION_ID" --checkpoint private-data --stage "$incoming" --base "$base" > "$RUNNER_TEMP/migration-private.log" 2>&1; then
+            grep -E '^Migration rejected: [A-Za-z0-9 ,.:-]+$' "$RUNNER_TEMP/migration-private.log" || true
+            echo 'Checkpoint validation failed; no catalog data was published.'
+            exit 1
+          fi
+          grep -E '^Replaced exactly one verified app; [0-9]+ other apps retained\.$' "$RUNNER_TEMP/migration-private.log"
+      - name: Save the verified migration to the data branch
+        env:
+          STATE_WRITE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd private-data
+          git add -- state.json public/catalog.json public/release-watch.json
+          git diff --cached --quiet && exit 1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Migrate verified app source'
+          auth="$(printf 'x-access-token:%s' "$STATE_WRITE_TOKEN" | base64 -w0)"
+          printf '::add-mask::%s\n' "$auth"
+          if ! git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/shizuku-catalog-data > "$RUNNER_TEMP/private-push.log" 2>&1; then
+            echo 'Data branch moved or write denied; existing catalog was not overwritten.'
+            exit 1
+          fi
+          echo 'Verified source migration saved.'

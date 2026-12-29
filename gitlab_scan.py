@@ -22,7 +22,7 @@ HOST = 'gitlab.com'
 TOPICS = ('shizuku', 'shizuku-api', 'rikka-shizuku')
 SEARCH = ('shizuku',)
 SPAM = re.compile(r'deletion_scheduled|(?:^|/)ecoscan', re.I)
-EXPERIMENTAL = re.compile(r'(?:^|[-_.+])(?:alpha\d*|beta\d*|rc\d*|preview\d*|nightly|snapshot|debug)(?:[-_.+]|$)', re.I)
+EXPERIMENTAL = re.compile(r'(?:^|[-_.+])(?:alpha\d*|beta\d*|rc\d*|preview\d*|dev\d*|nightly|snapshot|debug)(?:[-_.+]|$)', re.I)
 APK_SIZE_LIMIT = 350 * 1024 ** 2
 MAX_PROJECTS = 120
 MAX_DOWNLOADS = 40
@@ -157,13 +157,16 @@ def analyse(client, project, release, link):
         if verified['status'] == 'invalid':
             raise ValueError('APK signature verification failed')
         binary = bot.inspect('apk', path)
+        binary['size'] = path.stat().st_size
         binary.update(signing_fields(verified))
     row.update(package=binary.get('package'), versionName=binary.get('versionName'),
                signature=binary.get('signatureStatus'), manifest=binary.get('manifest'),
                versionCode=binary.get('versionCode'), signers=binary.get('signerSha256Set') or [],
                sdk={k: binary[k] for k in ('minSdkVersion', 'targetSdkVersion') if isinstance(binary.get(k), int)},
                permissions=binary.get('manifestPermissions') or [], size=binary.get('size') or None,
-               calls=sorted(binary.get('calls') or [])[:12], dexComplete=binary.get('dexComplete'))
+               calls=sorted(binary.get('calls') or [])[:12], dexComplete=binary.get('dexComplete'),
+               debuggable=binary.get('debuggable'), split=binary.get('split'), testOnly=binary.get('testOnly'),
+               changelog=str(release.get('description') or '')[:6000])
     role, evidence = bot.role({'modules': {}}, binary, {})
     row['role'] = role
     row['roleBasis'] = evidence.get('roleBasis') if isinstance(evidence, dict) else None

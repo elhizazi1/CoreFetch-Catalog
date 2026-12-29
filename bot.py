@@ -1553,11 +1553,12 @@ def refresh_fdroid(st,source='fdroid'):
 def refresh_gitlab(st):
     """Optional GitLab provider (COREFETCH_GITLAB=on). Keeps the last results if GitLab is unreachable."""
     import gitlab_sync
+    import source_migrations
     if not gitlab_sync.enabled():
         return
     old=st.get('gitlab') or {}
     try:
-        st['gitlab']=gitlab_sync.refresh(old,community=[v for v in (st.get('communitySources') or {}).values() if v.get('kind')=='gitlab'])
+        st['gitlab']=gitlab_sync.refresh(old,community=[v for v in (st.get('communitySources') or {}).values() if v.get('kind')=='gitlab'] + source_migrations.community_entries(st))
     except (OSError,ValueError,KeyError,subprocess.SubprocessError) as e:
         st['gitlab']={**old,'stats':{**old.get('stats',{}),'status':'cached' if old.get('results') else 'unavailable','error':type(e).__name__}}
         print('gitlab refresh skipped: '+type(e).__name__,file=sys.stderr)
@@ -1649,10 +1650,14 @@ def apply_repo_rename(app,repo_id,renames):
 
 
 def emit(st,out,run,repo_renames=None):
+    import source_migrations
     out.mkdir(parents=True,exist_ok=True)
+    migrated = source_migrations.active(st)
     groups={}
     for repo_id,r in st['repos'].items():
         for app in r.get('apps',[]):
+            if app.get('package') in migrated:
+                continue
             app=dict(app)
             if (r.get('priceHint') or {}).get('value') in ('free','iap','paid'):
                 app['detectedPrice']=r['priceHint']['value']
@@ -1673,6 +1678,7 @@ def emit(st,out,run,repo_renames=None):
         selected[package]=old_name
         if len(group)>1:
             duplicates.append({'package':package,'primary':primary['repository'],'otherRepositories':[a['repository'] for _,a in group[1:]]})
+    apps.extend(source_migrations.preferred_rows(st))
     source_data={}
     source_stats={}
     signed_options={}
@@ -1690,7 +1696,7 @@ def emit(st,out,run,repo_renames=None):
     apps=distribution_choices(apps,signed_options)
     if st.get('gitlab',{}).get('results'):
         import gitlab_sync
-        taken={a['package'] for a in apps}|{p['package'] for p in fdroid_overlap_rows(st)[1]}
+        taken={a['package'] for a in apps}|{p['package'] for p in fdroid_overlap_rows(st)[1]}|set(migrated)
         apps.extend(gitlab_sync.rows(st['gitlab'],taken))
     fdroid_stats,izzy_stats=source_stats['fdroid'],source_stats['izzy']
     visible_pending={}

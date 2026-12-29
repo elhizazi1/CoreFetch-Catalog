@@ -43,12 +43,18 @@ def refresh(old, client=None, budget=NEW_DOWNLOADS, community=()):
     fresh = downloads = failed = 0
     projects = scan.candidates(client)
     roles = {}
+    preferred_assets = {}
+    preferred_variants = {}
     known = {p['path_with_namespace'].casefold() for p in projects}
     for entry in community:
         path = str(entry.get('ref') or '')
         if not PROJECT.match(path):
             continue
         roles[path.casefold()] = entry.get('role') if entry.get('role') in ROLES else None
+        if isinstance(entry.get('preferred_asset'), str):
+            preferred_assets[path.casefold()] = entry['preferred_asset']
+        if isinstance(entry.get('preferred_variants'), list):
+            preferred_variants[path.casefold()] = set(entry['preferred_variants'])
         if path.casefold() not in known:
             found = client.get('/projects/' + urllib.parse.quote(path, safe=''))
             if isinstance(found, dict) and found.get('id') and not scan.is_spam(found.get('path_with_namespace')):
@@ -61,13 +67,20 @@ def refresh(old, client=None, budget=NEW_DOWNLOADS, community=()):
         path = project['path_with_namespace']
         live.add(path)
         releases = client.get(f"/projects/{project['id']}/releases?per_page=5") or []
-        picked = next(((r, links[0]) for r in releases if (links := scan.apk_links(r, bot.DEBUG))), None)
+        asset = preferred_assets.get(path.casefold())
+        picked = next(((r, links[0]) for r in releases
+                       if (links := [link for link in scan.apk_links(r, bot.DEBUG)
+                                     if not asset or link['name'] == asset])), None)
         if not picked:
             results.pop(path, None)
             continue
         release, link = picked
         before = results.get(path) or {}
-        if before.get('tag') == release.get('tag_name') and before.get('url') == link['url'] and usable(before):
+        expected_variants = {a['name'] for a in scan.apk_links(release, bot.DEBUG)
+                             if a['name'] in preferred_variants.get(path.casefold(), set())}
+        existing_variants = {a.get('asset') for a in before.get('verifiedVariants', []) if isinstance(a, dict)}
+        if (before.get('tag') == release.get('tag_name') and before.get('url') == link['url'] and usable(before)
+                and expected_variants.issubset(existing_variants)):
             before['stars'] = project.get('star_count', 0)
             before['humanRole'] = roles.get(path.casefold())
             continue
@@ -76,6 +89,19 @@ def refresh(old, client=None, budget=NEW_DOWNLOADS, community=()):
         downloads += 1
         try:
             results[path] = scan.analyse(client, project, release, link)
+            variants = []
+            for variant in scan.apk_links(release, bot.DEBUG):
+                if variant['name'] not in preferred_variants.get(path.casefold(), set()):
+                    continue
+                if downloads >= budget or time.time() > client.deadline:
+                    break
+                downloads += 1
+                try:
+                    variants.append(scan.analyse(client, project, release, variant))
+                except (OSError, ValueError, KeyError):
+                    failed += 1
+            if path.casefold() in preferred_variants:
+                results[path]['verifiedVariants'] = variants
             results[path]['humanRole'] = roles.get(path.casefold())
             fresh += 1
         except (OSError, ValueError, KeyError) as error:
