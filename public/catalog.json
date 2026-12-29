@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T18:46:23.531677+00:00",
+  "generatedAt": "2026-12-29T19:01:26.997971+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -19899,25 +19899,25 @@
       "name": "Nexio 课程表",
       "shortDescription": "周视图与时间轴随课表切换，外观可逐项调到像素级；数据只存在本机的一个 SQLite 库里，备份走你自己选的本地目录或 WebDAV。",
       "longDescription": "周视图与时间轴随课表切换，外观可逐项调到像素级；数据只存在本机的一个 SQLite 库里，备份走你自己选的本地目录或 WebDAV。\n\n外观页是一个独立的开洞页面：主课表缩进屏幕中央的洞里，改完即时预览，点「应用」才落盘。\n\n卡片与洞共用同一套连续曲率圆角（Squircle）轮廓，玻璃部分的模糊、折射与边缘高光由独立库 [SoftGlass](https://github.com/HaoZai000/SoftGlass) 实现。\n\n导入前可选择「增量添加」或「覆盖导入」，并预览「当前课表 N 门 + 新增 M 门 → 共 X 门」。\n\n设置页内置「添加到桌面」引导：长按桌面空白处 → 小部件 → 找到「Nexio课程表」并添加。\n\n开启应用偏好里的「莫奈取色」后，小部件的容器、卡片与文字配色跟随系统壁纸变化（Android 12+）。\n\n平板端为双栏布局，左栏直接列出「学期与周次 / 文件口令导入 / AI 文本导入 / 教务系统导入 / 本地备份 / WebDAV 云同步 / 捐赠支持 / 问题反馈」等目的地。\n\n到 [Releases](https://github.com/HaoZai000/NexioSchedule/releases/latest) 下载最新 APK 安装即可，无需 Google 服务。\n\n./gradlew :androidApp:assembleDebug\n\n./gradlew :androidApp:minifyReleaseWithR8\n\n构建需要 JDK 25、Android SDK 37，以及 **Rust + cargo-ndk + Android NDK**（原生算子 `libnexio_native.so` 负责柔光玻璃的模糊金字塔、壁纸模糊与原始像素缓存、图片明暗采样，是运行时必需项，缺工具链会直接构建失败）。iOS 与鸿蒙的构建方式见 [AGENT.md](AGENT.md)。\n\nKotlin Multiplatform + Compose Multiplatform，四个 Gradle 模块：`androidApp` / `ui-shared` / `core` / `desktopApp`。",
-      "changelog": "- 校园新增查询扩展服务与水电管理，支持重置学校登录数据\r\n- 校园返回区支持按住上滑跟手退回课表，优化下拉阈值与触摸穿透\r\n- 校园课表同步在覆盖前先确认；课表支持真实起止时间\r\n- 校园成绩统一保留最多两位小数并自动四舍五入\r\n- 修复非当前课表导出手环导出失败\r\n- 修复自定义时间课程卡片可能被拉到列底\r\n- 修复关闭课程浮层输入备注时，卡片回落偏移\r\n- 修复 Shizuku 静默安装实际成功却提示安装失败\r\n- 优化校园首页预加载与缓存，优化全局连贯动画性能",
+      "changelog": "全新玻璃质感 N 图标，分享卡片同步焕新\r\n更新多家 AI 服务商的可用模型\r\n校园功能支持本地调试包验证与数据隔离\r\n修复编辑备注后课程卡片回落位置偏移的问题\r\n修复设置页面返回时偶尔闪回旧页面的问题\r\n优化 Android 12 模糊效果及文字对比度",
       "package": "com.haooz.chedule",
       "repository": "HaoZai000/NexioSchedule",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.0.8-1228",
-      "version": "2.0.8-1228",
-      "versionName": "2.0.8-1228",
-      "publishedAt": "2026-12-28T06:16:15Z",
-      "versionCode": "208",
+      "releaseTag": "v2.1.0-1229",
+      "version": "2.1.0-1229",
+      "versionName": "2.1.0-1229",
+      "publishedAt": "2026-12-29T15:37:54Z",
+      "versionCode": "210",
       "icon": "https://raw.githubusercontent.com/HaoZai000/NexioSchedule/10ac804d041e2d3308977eb3f7374f4481395d3e/docs/picture/app-icon.jpg",
-      "releaseUrl": "https://github.com/HaoZai000/NexioSchedule/releases/tag/v2.0.8-1228",
+      "releaseUrl": "https://github.com/HaoZai000/NexioSchedule/releases/tag/v2.1.0-1229",
       "embeddedIcon": "data:image/webp;base64,UklGRtgJAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSHECAAANoLNtmyJZed+veuwo7u7uZJ66e+Sk7k7k9geIHDKNHDJ3IneidZ2u+l4cqrmqiDgbEROADWmmsVBy/RvYUFGFYkNFda2nRcEaFYkxAj22nbKwgIOP2nXHYaGWvvnijbfQS96dkNqDr1m9DMCKhDU7b7fX/L1vWUhdCWNcfhyg5Cg0OdryiAtefEAhdcMS7liDNpiFUkHytPUNC7fIvBvx8nWII5ScYIj9G8d3NZ3oLR58CuIQxW9ic/PLb/bH+SzZNWiHqMCm3eSyh8fm2cLyIesQUIUBR7Zv9mM282OXZXVAbXLA61QuCrsiVQLSYIevk3km88E28FAHdO4wNZONGgUQlUisSYv5KKEiCTqyh1QVlpCbqEwCygRCVWGO/5pUXVCEMolUTYBw5Kaw4v8V/6/4f8X/G+TNuhLS8uqKWOg3ygWbnN3OxCqQ4cfB2pSJifp224FQh+Y/cORUFohrXtttI1Qipz9fMy8iqxhXvWmHp1AFKbw3vdmcKQ+QLDxy5voUKiANFp7ZLERD9vG6Vz+7KLgVz3t4dJvtp3rILXhc88DG54e2AQsmxAGe/mbn+WDZIMXQu3OL8zaGXCoUaWzmnvp2j7btk7kE+bg/uP+7k/ff2MhCAZr6+Nkt9hmPBySyy6UY1r705EY7bLPlqExc/PnHbyf3PnA2NuyElDxpY7z89sRyLJOa4Sb7HqJJNBaIDsqVEFOzbtXSZMsy9TYaLU7H0CAQXaS7J8kTm8ZUJHpqPQQyGKkOCFBUguQSykwaicBAdFQOd5cEACyOAICkGdFh6Y9EqDiE+DsSnRbgkCCUmCBBdF4Q6lvV9f+EAFZQOCBABwAAkCwAnQEqsACwAD49GopDIiShFbo++EgDxKNsAb4ArQOqe2F5Pzi7O/ifxP+QHQ/mV7Z/4nog9ZH6A9gD9Nf1O9Y7+ge3P+b/sB7J/45/mfWE/xH7EdgB+ufW2+gj+5Xpr+zd+3H7Ve1RqljUDJs9O0BL1vuE76n+gH6p9gn9Vv+PwAH7OKI4vsWvVeGDDTPJpApaTYQ6ZUmnGjRo0aNBR79ufynT6ubXVkECplP/4BU4gpu5aqEXI9qTxIi1R5uVmZoDPDjFtNffrNGPfyT5p4wqM6gb8HuJCFDFoKtxO1xvhfqnCT2bxBp3qosQJUU/Z5Y0RYd2UPX9MC/GtUMKvTktnH29n3JIGzQQzA+gWg83riw/ViVV4qpKJFFHVcW4c+AUVmvWxfwMbekY45FaszZ1nsaIcvQQvlofAvZAfb1FEZSo5QQx1bMwpka+MkbiP5NUwvGF4uUivT02nga7CYrHCpzwaFLFixXWyAAA/v7QKX//+p0AApf//nAmHN9B9gyrthoV1X3//1DScrffmRHCE80Xv/7xKP/a/6UbhxrXtf2kS59BlJNAfCgDv7/tjDtlAi2E31HzxHv/1Gne/Z3+x+DXLufQSETioH4tW8WwXhd0/3Rbj7Lf7+QWSn/5e///8LrcELrZcgS/pa+j9WfZlqyjRwHO5ScuSwf9pze/DzKTvlQQF/3FMWz2TPrK+T/7NFDjuIZTjU0EyAP+/vfxAVQGZTUxeq87RriML12NiVGJzW/CBO9l828zcloapaAwAbtX1xCmgMaXLEXz46PJi3VcBllMsNQMATI1gq1+96FYyY8mUSeaRoM00cAejrTWR8vJ/f4NMLbmB64K6RJfHf//6gWlOaaOON7XjtfTxf5XjWhwWDkdx0w9b9oAORlC/o+/5Ws4e9/BbBpzJ+4gkVX89YD+++Cy6ccULL2pGkMjoAOPLweK4uJxGD5c03RBf9YRVbFgr42mRgOmiSFPqh9UwaPVQtONokJxqotZFehuIvZuYOitewJm90uvlnkpE0kyuJphtXXLdI7+hcfK2YAosnd/Ohr0+7EsfAbZmZPv1R2SSUoJoafUGUoDXKI1cnZBeBkmecO5fIhk9dtnkF8GJ2CJEnlr1eE4H+WrGkvGydLCXvlv1xj5/Os8RjE0Tqsua/M3jgyEKUNwueIfp26Yh/XFR0sgItVWWWzD6wIVgXeTK2GfAGhPBVZzz1v+OxQLiRZwtqoFEuEFiuphWm6suEAFYGSAB54UmmLJ/8kqfOtdDxFfg9NPBhQc2UcXtUfqX1HYlUqvylvxXrAkr0Ah4OYzS1YPQrNMiVBSmP3Xu5zc8dJqL+EKmawFnagDwAxrG/7JSg6/afet6dgXkJ51sAO5L4cdIBg2h38Q0z5QszVJprKrXVsmOlyntVA7J9q0AcSOVx/XgyoqUpCUSL9FnHXnXPcqI78XD9jBxj5m297LC0YgcRj2JGOqa0h2XBnKYYbN4Cf9nAD9IY8CIlp6cFND9EuNkPQmqANAfKpZ84I54bJaphBNwgusVn2Qc9VK6lxWOKvyRRyVWAWYG65ZVjS4cUc+iCUL72cJPJpgo8qUUh+YxenUGekxLJQJvwnYuytRT+4hH3RYmPcxe2sdvK4GLwnucot7wGPqcsdB5H3BTAO0p5k3UO9i50t1H7vcA9OcBBsU/ljzDWAlpBWFyOjAC0BhfY8CF6YXB3iGzXrQHidbRK2lMxBtDv1WKD6b+4WtHoxABjFOi5D1CRYgtIfxxf+HswmN7N2wxPfTkeXSCFKLBKtrY6xlwvpgZDXw8eZffzESk7WLNqwrJE37IduVsovRQFj0fe56DqhGdvFQ3yxvzB3EheLTi4HOGUmXjs+VTDZ90X+73hrGRvQClDjk9UqEwv/VKnnVt0RbhmJletAMCLVT1Yq4eXCYxtliSn+5grkZ+8gyHK694AebJmVjMIZsxP+7ot9TlHou6kmslnS6p5HZ/VWn9FBvCbMhnqxYNB7xaELfcRvPkZsuN+wJ8MmVUnGUeX0S/uEWY9NDMhr8b+6AKDkMZmt1DkKEQFfiWPOSXicJVslqAQdw9RzRbrtFbRDCOp3kfQa3+/55Ntag6GdZSbt2hBaMawio8Xhl/T7NQVp15ogI37/QmUGdQSUU+dmYZMqCpbnggDk1pUtFdGfSgEtlTAbAemfcTAdJObCkRGlnzeXfX/wa6E807xoJeqhFwku6HlGWl1bkS7suvn/In/jcOKpIlkX4ZBBr5Cf8nouGSZuS9icntQ4lccxuPHCVe+vJ11cchv4T5KoKWaEJHvtemOQg+aD7AcHCnlgWkCMGP1gnmkk8Sf9Pw9+doWvz+yfPlpKHt5L9zIC44Wk8zd0NYLJsLgYudfzgrxehfrdMt7xW33XBHzYKU2K5p5NVjRfZNDKYGS2XVZ4nwNkbZKE5Grjo2hFQq1nJQtfUaiDRcHlvhDguoMzVdHunNBQAAAA=",
       "githubStars": 245,
       "apk": {
         "name": "androidApp-release.apk",
-        "size": 6475386,
-        "download": "https://github.com/HaoZai000/NexioSchedule/releases/download/v2.0.8-1228/androidApp-release.apk",
+        "size": 6596439,
+        "download": "https://github.com/HaoZai000/NexioSchedule/releases/download/v2.1.0-1229/androidApp-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -20000,7 +20000,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 32,
+        "downloadCount": 7,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "97c76321365a3cd16ebb49ee7f547a34ee6858056c0fbdc24e417248a51cf881"
@@ -42979,25 +42979,25 @@
       "name": "CallCtrl",
       "shortDescription": "CallCtrl is a full phone app: a keypad with contact search, your call history, your contacts with a number, and the call screen for incoming and ongoing calls. Calls themselves sti",
       "longDescription": "CallCtrl is a full phone app: a keypad with contact search, your call history, your contacts with a number, and the call screen for incoming and ongoing calls. Calls themselves still go through your phone's own telephony, so your SIM, carrier features and emergency calls work exactly as before. It never goes online.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [latest release](https://github.com/VoidedKN0X/CallCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `CallCtrl-v0.1.1.apk`). The \"Source code\" zip and tar.gz files are not the app; you don't need them.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/CallCtrl` in Obtainium by hand.\n\nSettings and About are behind your profile picture at the top right of every tab. Call screening is in **Settings > Phone app > Call screening**, call recording in **Settings > Phone app > Call recording**.\n\nAndroid doesn't let normal apps record calls. CallCtrl records them through [Shizuku](https://shizuku.rikka.app/), a free, open-source app that lets apps use system features without root. Without Shizuku, CallCtrl doesn't record at all: it explains how to start Shizuku, and never falls back to the microphone.\n\n1. Install Shizuku and start it (with **Wireless debugging** on the phone itself, or with adb from a computer). Start it again after each restart of the phone. With recording set to start on its own (every call, numbers not in your contacts, or the contacts you picked), CallCtrl reminds you with a notification after a restart or an update when Shizuku isn't running, instead of only when a call should already be recording.\n\n2. In CallCtrl, open **Settings > Phone app > Call recording**. The Shizuku card shows what's missing; tap **Allow** and confirm in Shizuku's dialog.\n\n3. Choose **Record calls**: Off (the default), Ask each call, Always, Only numbers not in your contacts, or Only selected contacts. The first time, CallCtrl shows a short note about the law.\n\nHow it works: while a call is recorded (or about to be), Shizuku starts a small part of CallCtrl in its own process with the rights of Android's debugging shell, which may capture call audio. That part can only capture call audio and hand it to CallCtrl through a pipe: it has no other commands, never records the microphone, and ends when the recording does. CallCtrl encodes and saves the file itself.",
-      "changelog": "## What's new\n\nChecked before this release was published, with test builds shrunk like the released ones that can't use the network, made-up calls and a made-up note, and without a crash. **On a Samsung Galaxy S9:** updating from 0.15.4 with the app lock on, where the PIN and the note stayed. **With CallCtrl ended by Android while the file page was open:** the settings were saved whole after the PIN; and when they couldn't be read, no new file was left and an earlier one stayed as it was. **On an Android emulator:** the made-up call history exported with a password and opened again into a CSV file; and with CallCtrl ended by Android while the place for that CSV file was chosen, 0.15.4 left an empty file without a word, and 0.15.5 left none and said so. **Only read in the code:** exporting screening rules or blocked numbers that can't be read. **Only in automatic tests:** a file that couldn't be written to its end. **Not tried again,** because nothing in them changed: turning the lock off and on, the fingerprint, languages, large text and the light theme. **Not tried:** real calls.\n\n### Fixed\n- \"Open a protected export\" says so when Android closed CallCtrl while you chose where to save it, and leaves no empty file. Before, there was an empty file and no message.\n- When your screening rules, blocked numbers or settings can't be read, exporting them leaves no empty file behind. Found by reading the code.\n- An exported file that couldn't be written to its end is deleted, not left half.\n\n**Full diff:** https://github.com/VoidedKN0X/CallCtrl/compare/v0.15.4...v0.15.5\n\nSHA-256: `2ac077526848f1def68d59487b7db3ab0a969f481c95cf502ddf3b6d59b14b68`  CallCtrl-v0.15.5.apk",
+      "changelog": "## What's new\n\nChecked before this release was published, with test copies shrunk like the released one that can't use the network, without a real call and without a crash of CallCtrl. On a Samsung Galaxy S9, with a copy that skips the page asking for permissions and has none: updated from 0.15.5 with the app lock on, the PIN was kept; the lock was turned off and on again, each with a restart. On an Android emulator: not being the phone app, the export of the screening rules said why it can't be made instead of opening Android's file page, and the page of blocked numbers said that Android refuses them; as the phone app it saved the rules as JSON and as CSV; in German at the largest text, the notice before recording calls could be read to its end; \"Forgot PIN?\" in four languages, in normal and the largest text, upright and on its side, showed its last word and whole buttons; the page behind a list followed a change between light and dark. **Not tried:** a real call, a real finger, a phone with full storage, and on the Galaxy S9 everything named here for the emulator only.\n\n### Fixed\n- The export of the screening rules says why it can't be made before Android asks where to save it. Android gives the list of blocked numbers to the phone app only, and the message now says that.\n- When Android refuses the blocked numbers, CallCtrl says so instead of showing an empty list, and there is no \"+\" to add one.\n- With the phone on its side, or with large text, a question uses more of the screen and scrolls as a whole, so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.\n\n**Full diff:** https://github.com/VoidedKN0X/CallCtrl/compare/v0.15.5...v0.15.6\n\nSHA-256: `b42f008372c205204ebd9b7b2073c33cb6b1e063ec72ad2fc68f2c5bb6bf18bd`  CallCtrl-v0.15.6.apk",
       "package": "com.vknxworks.callctrl",
       "repository": "VoidedKN0X/CallCtrl",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.15.5",
-      "version": "0.15.5",
-      "versionName": "0.15.5",
-      "publishedAt": "2026-12-27T19:03:47Z",
-      "versionCode": "33",
+      "releaseTag": "v0.15.6",
+      "version": "0.15.6",
+      "versionName": "0.15.6",
+      "publishedAt": "2026-12-29T15:33:12Z",
+      "versionCode": "34",
       "icon": "https://raw.githubusercontent.com/VoidedKN0X/CallCtrl/4900ff4d6b45e0440501c2320aad0c3d6bb36027/app/src/main/res/mipmap-hdpi/ic_launcher_object.webp",
-      "releaseUrl": "https://github.com/VoidedKN0X/CallCtrl/releases/tag/v0.15.5",
+      "releaseUrl": "https://github.com/VoidedKN0X/CallCtrl/releases/tag/v0.15.6",
       "embeddedIcon": "data:image/webp;base64,UklGRjwDAABXRUJQVlA4IDADAAAQFgCdASqAAIAAPj0cjkUiIaERCgSIIAPEsrdv8gEcA5v+iFgBqzfcfkz6GvbPvNhzH5n7Zu014kf+H6gHmA/V7qU+gB/XP5z1jHoAfsr6XXsm/ud6OMLVmgQgHKT5tn2kRBlLPzmYdCT9yu/ktdwPkqANj+LmcoPhFMPoC8UiDAfmhVbutPrd2auKJgjPjGklNP42wkn0GwCI9OM4wZnoKznqhMzJnK52rA+bzualq8N3jn+En9wY6AD+8BHYHCP9DOsDJ/+8+flz8uajqOGSSVlkrLJ1NkRlagAz/l4XaCZdpvBRTmRXIBKJVFBMhagxrua6yJyZCZEbeoB07bo5zrJAQJiqIQkWVun/5/lRa+Tcf0a/Mgs1ykIjouy5Rf80t/9wmy1wFP74bXciAAlXB1khsI1opnGBB3GHt+fEDm5VwQ7TPuoSczmxJ+AVWgSredDT8lxjXMctDdEXGec4sIaMLfyukhq0rXmm8iN7Pv21ZLOL6Yq41o492JXVFTjS6gIZSF5mdNMHgCsHnaDYatwRelFuoLFC+8+X3Mz8ca2ljyeHRt+086LjsO0HFCGygeYHNDwTMcUfeD6r3trGV4Ab6yeMFNWh9xiyKaWP/5R3CP+DYvI7HItpp0/PwUKuyvQ7R8A1lf4ET8qMZAnNA/03mHk1dbfy1IHvWHsvNQh6mNzAAdUpAY4LOeh2MBcA5QFWNP9jNu8JiWd0+X0/IpJ7D3IpJ3PRoztH0lv+oQgyQtej5lif+g2od7B0KBfvyQ5p361ke1eCyf8aF6rnz6nANLDJXMGf2O7OrdAoFFBOPDDx5P592SStKeN7Rfh04D8mUbnH7MkN47StiZv/0Nj+i2WrsPXbbe7wptaS86e+HPYLO/U3pGtTjip4cyPu0aXI0r4LlNuPxCovj9zIaHa0ORBtdfuANaOWUJ8MhGTDzA01f4XXeBticEe1/ZsRUcE1Bm87Zw1m+iFDY+2SwG8sJHaJTq7/4s5mOcmsir85lfDhL2UObDd0x6bbT0mGnxrUEczAsZ1u4MuDn9lngNZHvX61zsjMASIFRW52cyMvuyAjbS+NmbmzKv0AAAA=",
       "githubStars": 0,
       "apk": {
-        "name": "CallCtrl-v0.15.5.apk",
-        "size": 3745361,
-        "download": "https://github.com/VoidedKN0X/CallCtrl/releases/download/v0.15.5/CallCtrl-v0.15.5.apk",
+        "name": "CallCtrl-v0.15.6.apk",
+        "size": 3765841,
+        "download": "https://github.com/VoidedKN0X/CallCtrl/releases/download/v0.15.6/CallCtrl-v0.15.6.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.CALL_PHONE"
@@ -43041,7 +43041,7 @@
         ],
         "minSdkVersion": 35,
         "targetSdkVersion": 36,
-        "downloadCount": 8,
+        "downloadCount": 13,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "8098044555fd7f3811bb9de739acac33778d22b2dab3c35d9d5e8cb968c51c13"
@@ -44166,26 +44166,26 @@
     {
       "name": "workbuddy-agent-apk",
       "shortDescription": "把 WorkBuddy 账号反代成 OpenAI 兼容 API，给其他 Agent 用。",
-      "longDescription": "把 WorkBuddy 账号反代成 OpenAI 兼容 API，给其他 Agent 用。\n\nWorkBuddy 的账号和额度平时只能在官方客户端里用。这个 App 把账号池放在手机本地，再通过内置的 Go 网关反代成 OpenAI 兼容接口：\n\n1. 在 App 里登录或导入 WorkBuddy 账号，组成账号池。\n\n2. 网关提供 `/v1/models` 和 `/v1/chat/completions`，支持 SSE 流式输出。\n\n3. 其他支持 OpenAI 兼容接口的 Agent 或客户端，填上本机 Base URL 和 API Key 就能用。\n\n不需要电脑、Docker 或自己的服务器。账号、配置、日志和请求记录都留在手机上，网关默认只监听 `127.0.0.1`。\n\nApp 里还带了一个原生助手和一个 DSH 内核控制台，方便直接测试账号池和接口，也能用来做手机自动化。只想拿来做反代的话，可以不用它们。\n\n从 [Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest) 下载 `Workbuddy-Agent-*.apk`，同页有 `SHA256SUMS`。也可以直接：\n\nadb install -r Workbuddy-Agent-*.apk\n\n需要 Android 7.0+（API 24）。debug 包多用于看日志和调试。\n\n网关会随 App 自动启动。默认监听 `http://127.0.0.1:7863`，端口被占用时会顺延，实际端口以 App 显示为准。\n\n在支持 OpenAI 兼容接口的 Agent/客户端里，模型提供方选 OpenAI-Compatible 或自定义接口，填：",
-      "changelog": "# Workbuddy Agent 3.16.0\n\n发布日期：2026-12-21\n\n## 核心更新\n\n- **内置 Go 网关升级到 `yreidev/workbuddy2api-panel` v1.16.0**：从原 `linguo2625469` 1.13.0-panel + 本地 fork 基线直接同步，网关版本号现为 `1.16.0`；React 管理面板也已重新构建并嵌入网关二进制。\n- 上游 v1.10–v1.16 的后端能力随网关入包：账号测活与定时测活、按号代理与代理池、每号 RPM/TPM 限额、批量操作、账号分组与优先级（支持负数）、多平台上游（Trae 国内、Qoder、商汤小浣熊国内）、模型多路由候选池、渠道/分组级模型屏蔽、国际版个人号签到、官方客户端身份与请求头更新等。\n- **原生 Android 界面保持现有页面入口**；代理池、多平台账号、模型路由等新增能力主要位于升级后的网关/内嵌 Web 面板与 API，自定义配置仍可通过原生「服务器配置」编辑。\n\n## 兼容与修复\n\n- 账号凭证导出改接上游 v1.16 的 `POST /panel/api/accounts/export {\"uids\":[...]}`：单号导出仍写单个凭证对象，全量导出仍写可直接再导入的凭证数组；连接旧版远程网关时自动回落旧 GET 接口。\n- 保留本 fork 的 DSH 脱敏与取证：`Tokens prefixed with @` 路径引用说明段在 system / user / assistant / tool 所有角色均改写；拦截取证继续落到 `content-blocks/`；启动目录可写自检和启动补签到继续生效；模型目录错误页继续折叠为单行摘要。上游 v1.16 自带的通用 DSH/品牌净化与 `workspace root` 脱敏同时保留。\n- 网关改用 **Go 1.26.0** 构建；`libwb2api.so`（arm64-v8a / x86_64）强制 16 KB ELF 页对齐，APK 通过 16 KB `zipalign` 校验。\n- 上游 v1.16 行为变更：`socks5://` 由网关本地解析域名，`socks5h://` 才由代理解析；如使用旧代理配置请按需调整。\n\n## 验证\n\n- Android JVM 单测：**15 个测试类 / 103 项，全部通过**（含新增的 v1.16 导出协议、旧网关回落、空账号池导出用例）。\n- `lintDebug`：**0 error**（18 条既有 warning）；`assembleRelease` / `assembleDebug` 成功；APK v2 签名校验通过，签名证书与 3.15.0 相同，可直接覆盖安装。\n- 网关：`go test ./... -run '^$'` 全包编译通过；DSH 脱敏、HTML 错误折叠、取证落盘、启动补签到、版本一致性等定向回归通过；Windows 本机启动冒烟：`/readyz`、`/panel/api/overview`、`/panel/`、导出新路由均符合预期。\n- APK 内 `libwb2api.so` 的 SHA-256 与交叉编译产物一致；已内嵌上游 `LICENSE` 与 `NOTICE`。\n\n## 许可与署名\n\n本项目自研部分仍为 MIT；内置网关基于 [yreidev/workbuddy2api-panel](https://github.com/yreidev/workbuddy2api-panel) v1.16.0 并含本地修改，该部分按 **AGPL-3.0-only** 提供。许可见 `third_party/workbuddy2api-panel/` 与 APK 内 `assets/third_party/workbuddy2api-panel/`；修改后的对应网关源码已公开在 [Hy-ou/workbuddy2api-panel · sync/yreidev-v1.16.0](https://github.com/Hy-ou/workbuddy2api-panel/tree/sync/yreidev-v1.16.0)（提交 `ffad450`）。\n\n## 校验值\n\n```\n16CF7247D80BBFA43F62C95C345442BF2CAB06C85A5808DAA94E5D417BBBF36D  Workbuddy-Agent-3.16.0.apk\n2825357498C6ED15AE5B460A7ECAA31FDB44CB2FB365AAAE093C98675BD39FC5  Workbuddy-Agent-3.16.0-debug.apk\n```\n\n- `Workbuddy-Agent-3.16.0.apk`：122,620,219 字节（116.9 MiB）\n- `Workbuddy-Agent-3.16.0-debug.apk`：135,908,287 字节（129.6 MiB）",
+      "longDescription": "把 WorkBuddy 账号反代成 OpenAI 兼容 API，给其他 Agent 用。\n\nWorkBuddy 的账号和额度平时只能在官方客户端里用。这个 App 把账号池放在手机本地，再通过内置的 Go 网关反代成 OpenAI 兼容接口：\n\n1. 在 App 里登录或导入 WorkBuddy 账号，组成账号池。\n\n2. 网关提供 `/v1/models` 和 `/v1/chat/completions`，支持 SSE 流式输出。\n\n3. 其他支持 OpenAI 兼容接口的 Agent 或客户端，填上本机 Base URL 和 API Key 就能用。\n\n不需要电脑、Docker 或自己的服务器。账号、配置、日志和请求记录都留在手机上，网关默认只监听 `127.0.0.1`。\n\nApp 里还带了一个原生助手和一个 DSH 内核控制台，方便直接测试账号池和接口，也能用来做手机自动化。只想拿来做反代的话，可以不用它们。\n\n原生端除 WorkBuddy 外，还可直接添加**蚂蚁数科 MaaS、豆包、Trae（Work / Code）、Qoder、商汤小浣熊**账号，\n\n从 [Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest) 下载 `Workbuddy-Agent-*.apk`，同页有 `SHA256SUMS`。也可以直接：\n\nadb install -r Workbuddy-Agent-*.apk\n\n需要 Android 7.0+（API 24）。debug 包多用于看日志和调试。\n\n打开 App，进入「账号」页，点右下角「添加账号」，先选择「产品与地区」：",
+      "changelog": "# Workbuddy Agent 3.18.0\n\n发布日期：2026-12-29\n\n## 核心更新\n\n- **原生端直接添加其他平台账号与渠道**：不再必须跳转网页面板。进入「账号」页，可在「WorkBuddy / 其他平台」之间切换；点右下角「添加账号」先选择产品与地区（共 9 项）：\n  - **蚂蚁数科 MaaS**：粘贴 API Key（`sk-...`，支持每行一个批量导入），可选填控制台 Cookie 与备注名。\n  - **豆包**：粘贴 Cookie（`sessionid=...; sid_tt=...; uid_tt=...`）或会话 JSON。Android 内置网关不依赖桌面客户端与 Chrome CDP，本机一键导入/扫码登录仅桌面网关可用。\n  - **TraeWork / Trae Code / Qoder / 商汤小浣熊**：支持浏览器授权（可粘贴完整回调地址；Qoder 自动轮询）以及凭证 JSON / Qoder PAT 导入；Trae 可选填设备 ID（did）。\n- **原生平台账号管理**：新增「其他平台」列表与详情弹层，可查看状态、额度快照/套餐、模型目录、控制台 Cookie 配置与签到摘要，并支持刷新额度、刷新模型目录、签到（Trae 国内 / 豆包只读查询）和删除账号。\n- **设置页瘦身**：原先铺在设置首页的「扩展能力」（AI 通知、Shizuku、Termux 系统工具链、社区插件、CLI 工具）与「DSH 工具」（插件开关、安全模式、备份/还原、我的补丁）整体迁入「**设置 → 扩展与工具**」二级页面；设置首页只保留一个入口卡片。\n- 内置网关版本保持 `workbuddy2api-panel 1.17.0-beta.1`（上游基线 v1.16.2 + 本地 fork 修改：蚂蚁数科 MaaS、豆包接入与跨渠道模型映射中继）。\n\n## 使用提示\n\n- 在「账号 → 其他平台」点「添加账号」默认进入蚂蚁数科 MaaS 表单；左右滑动「产品与地区」可切换豆包、Trae、Qoder、商汤小浣熊与 WorkBuddy。\n- 豆包签到只做只读状态查询，不代发签到写接口，请到豆包客户端手动签到领取。\n- 连接旧版远程网关（不支持 `/panel/api/providers`）时，「其他平台」会提示升级网关，不影响 WorkBuddy 账号。\n- 旧版遗留的 `Workbuddy-Agent-3.17.0*.apk` 仍保留在本目录，3.18.0 为本次最新构建。\n\n## 验证\n\n- Android JVM 单测：**17 个测试类 / 114 项全绿**（新增平台 API 契约、MaaS/豆包/Qoder/Trae/小浣熊凭证解析与归一化测试）；`lintDebug` **0 error / 20 warning**。\n- `assembleRelease` / `assembleDebug` 成功；APK v2 签名验证通过（证书与 3.16.0/3.17.0 相同，可直接覆盖安装）；`zipalign -c -P 16 4` 两个包均通过。\n- 无线调试真机（Xiaomi M332BF / Android 17 / arm64-v8a）：从 3.17.0 覆盖安装 3.18.0 release 成功；应用版本 3.18.0、内置网关 1.17.0-beta.1；验证了「其他平台」空态、添加账号产品列表、MaaS API Key 表单、豆包 Cookie 表单、小浣熊浏览器授权/导入凭证表单；用测试用假 Key 走通 MaaS 原生导入 → 列表 → 详情 → 删除（测试账号已清理）；设置首页已无工具链/插件长列表，「扩展与工具」二级页面正常打开。\n- 未使用真实 MaaS / 豆包 / Trae / Qoder / 小浣熊凭证做上游推理回归；平台适配由网关定向测试覆盖，原生端验证了接口契约与添加/管理链路。\n\n## 许可与署名\n\n本项目自研部分仍为 MIT；内置网关基于 [yreidev/workbuddy2api-panel](https://github.com/yreidev/workbuddy2api-panel) v1.16.2 并含本地修改（1.17.0-beta.1），该部分按 **AGPL-3.0-only** 提供。许可见 `third_party/workbuddy2api-panel/` 与 APK 内 `assets/third_party/workbuddy2api-panel/`；豆包协议参考 [XDTrees/dsh-xdpool](https://github.com/XDTrees/dsh-xdpool)（MIT），致谢见 `PROVIDERS-NOTICE`。对应修改后源码已推送到 [Hy-ou/workbuddy2api-panel · sync/yreidev-v1.16.0](https://github.com/Hy-ou/workbuddy2api-panel/tree/sync/yreidev-v1.16.0)（提交 `8f72370`）。\n\n## 校验值\n\n```\n173D43A05A7C6D32E6DDE131D584CF9E71C9600EE294FFEDDEACC017EDD1EB7B  Workbuddy-Agent-3.18.0.apk\n4C6634E8229F6E6B8C1339F21490EAFE7D2F00BC6E3A02FEB8C5F17FC3C5D51A  Workbuddy-Agent-3.18.0-debug.apk\n```\n\n- `Workbuddy-Agent-3.18.0.apk`：123,443,620 字节（117.7 MiB）\n- `Workbuddy-Agent-3.18.0-debug.apk`：137,045,945 字节（130.7 MiB）",
       "package": "com.workbuddy2api.panel",
       "repository": "Hy-ou/workbuddy-agent-apk",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v3.16.0",
-      "version": "3.16.0",
-      "versionName": "3.16.0",
-      "publishedAt": "2026-12-21T14:40:33Z",
-      "versionCode": "41",
+      "releaseTag": "v3.18.0",
+      "version": "3.18.0",
+      "versionName": "3.18.0",
+      "publishedAt": "2026-12-29T15:29:32Z",
+      "versionCode": "43",
       "icon": "https://raw.githubusercontent.com/Hy-ou/workbuddy-agent-apk/07db7064d055dc68b46cced10886a6e6bd54e688/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "releaseUrl": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/tag/v3.16.0",
+      "releaseUrl": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/tag/v3.18.0",
       "embeddedIcon": "data:image/webp;base64,UklGRhoLAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSJYDAAABDkq2tq1tJOmXFaecmuecIqequQuX0szdW2BYQdEWasY1pi00M3PPU7Pmzi/4GgJOzvE3ang/vT9ExARgxqUjgHrp+ENnb7z3tfSci8aYw9mH0oACcCyxg60isGvl8XMfrckctjTElQy4qtwxMQJ7wvlVIfuuTcD8AFKCkVyNYU+BKu4MVxe484U3hWx8azKHLfkgZH7hTqB2O2AUMX31Y6FnK3M8eQqRp0UcbdsY8ZnXhL97kzlvPguHWGG8PW4Rh6968UFUGLx4HC6i2wYSD38l5k2UaN7kqwTHmVUlT/8gax0VCWMYXBlnFDG+IGyozEDmMeJMHJavSeioTgReS4WbQUR6X9qeCrXE95cRt+SwdEMaKjXwxgC3BdaTLB3VCuZJ7TZVjnFa2l4vljhgXG5mAff90nSiWIQhFQubqN3h76WhagO/h6s34GhyVRoqNxCT5NYb8PjPvtMOvMViWKcqD74lXtTrxXIZAVjCS/3vVHC2AakEIu74jEFDgTGhgjk8K5kqzhzgjNjzjngdeQl74IgHxIuSvRhcuXixX9OS9RdjiemtvtVSMkwLPCIN1RyIYnTOvJ68DWn3x9LqKRHhRGNUtAU8yk5ToJ1k0FRgvsmkqcT4EaEpMH2trUh199oy/u////3/v///9/8/wpq2jOqOhKbAmLSVbrLVVGLMDJoKzI8SmgLtROg1ZQG7P2bSUyLCaDCvJ29DKh6RRk+BKDC9Za2WkmFalIsX+zUtWX8xlg4PiNeSF4Mj9rwjXkdewh64knhWftdR5gBnqHDHZ9JoKDAmVICN8FKfNZRtQCoBRDv4Fr1+vFguI/6+gMd/9p124C0WA9Z1aXJVgnYCMUluPdQ8/L00ugn8Hq4uNh5w3y9NpxmEIRUL2GQ5xmlpe71Y4oBxuRm4enJBOr2AeVK7YvPE0g1ptBJ4Y4DDVissvy9trxFLfH8ZEVt3SNek6fSBwGupcJhlxDgLgzYCmceImG0s3ekfZK3TBIxhcGUsZk3i4a+k96YF8yZfJThi9lzE4atefKOD4MXjcBEdtnWM6pnXhL97m3fms3CIFcbY7lHE9NWPhZ7tPEueQuRpEUfYflcXuPOFN4UMvrV5ZMkHIfMLdwK1K3ZkjMCeh86vCmldm4D5AaQEI7kaw54CVcROLaMDdq08fu6jNZnDloa4kgFXldjBRgKol46Hszfe+1r6+WCMOZx9KA0oAMcSMwZWUDggXgcAALAlAJ0BKrAAsAA+PR6ORKIhoZJKXFggA8Sxt3C6qHgtLWEfKebRW/6/+KuaJP96le6/437T+0B5gH8A/nn6s9anzAftP1FPQA/UD//9gB6AHlkfsx8Jf7Pftz7VX//zmXsTsjX3j0admsoHgP9h9YpoAeJnnweuPYP8sr2YimOZa6XSrf8ayCqH/5+Xgv4wLn4qTUGEgyqM3QqzNoGCLj45sJiGho5OBhHKofOEUv9XHyVbgT/DCMWdAKX0Zf97iN96WOrbBrkaa95989H+OBXZiyAwtktIJyoOIzkhkBZ5WeAVis5vIZbamID4uAJToQfoBrdm4PHw2CSwWYEWpuaYihpVF8qI4LPlSyYaHlxbB6CWcfcXRBSfcVqQIOqIB0DJI25qm/1pQtrPyUQCNgmZnr6qi2AA/v6UwalfuXz/uOC0eQXYks3KxOmNa3ZZGYQEFChZd3gBs/4iaWqjDXvsAGGogZX1P/Qb18z1VHxnJY1yJrrvLC5t/8OeaHan97zWMF8eLqAyZTP/altb+4Z6TYIg88+i0Gp0pauOlYiq+BRtkg7Myu5Bkrr/sYd8507X4tlL6aWyH1DnVMd+ycdgU3yZ7GPVho0ImRJYuD9NPgNZOWK3ZJAB9jzPxenEm63f9FYV49eCLR+DGYDhQWqPTfg8U/trOuVfGxiZul1EcmmirK/kkFJOjvla+adK3Z8ELKFtcYWSkUPtC/jXOGBSZxGsA90/7VcRQgun8xKcrnVH841udE//SxTLxW86Uo18xPuC8B+pIa3vvyjFBX5aXc6ANOKGVyhILX8Ai/CLjfDztQoK7GFfeaVMiA0vmoXCwKIG5y5jStpSQCcfUZmnXv1GQVW0Autyl8Jo4KJddvEamotDZ+N+XOW8eqZy/YcCuYoQvFnOD+yhu5GuPRNuV+N2pDgpSTwcmI3IER4brx9Q8dB2I0/QrsSGVErw9X+f+Ljow28gLedh0XDE1WBJCi0KssBiU2AL/IfXjoiv0AvpcRgCZ9831mGdAgQW0RP+fzKciYO0Uat84/YHP5bRivszc1bvdem4Te3++ofckJv0YixM6BXoCNq9ItWOA3NkWWXD/8Sotno1RhxL0aT+s922nMFdzfHBbL0VA4cZwNeRgF9DCQFLjcRPt9wUao6z8VOQ5EqvxiQcr9DMZqKnenuc8wpEqA8svip+mfbH8LUNYshJy5AiJr7w/VWKESbc3JtYkBJqJzR7jhPz4dt5+f+bjpErJU68bD2ts3LWbnnLXjYIb8NlxHk8YfQE+NFRp9JwYuH6Si1jvua30O1QerU7Bh9qCPkIgK6p9gd6HFxp8sQDoRqgJ/+93ANVVdlGoqa8tLAga/gD/fEz6wGSk1GLcsq6qwyvnlvmvnfRrIsituF8+smo6cc+3vYvcjHYwkQuu0KTAPwExOJc4+3c5Ycf1kB3xBX59RFdhDNU4vI4QEpbN1CJ2f3RTKh/owxK56/LUM+vhlfare+2kEvcKqcE/sEOcMvW25mU5igPSwyDlYJWXmpr/KXkvij1stxUrnT0OohjlZwFBZdG0oiYk7YMtw370J4x4hh4mA1heLWM25wrZzmiC8iaPvsfkC6vNgponbD4NTwonfyuiTTfmC8JtyDYYgEhqZqk99lm+LS6JjMBul2dPQ8CZ0j+LggpS2fdRh8hIi76R5WAUq7u2XzHcraxwGfPsNaP/+4xflViyJyX4Tgt1mxL+G/if/r2lWuGbAXx8gWKCAh0NWhstt9jNEef24A9bu8ECQmq5wNq9Yc2FjzoZ/7b2zKIZ/b0gui8xqiQ/AhQ6JRH4lIOpDcnLhWpi4WKYgP6S29/p40KM/6uSY/Ek7GV8XSrgeV1OHAXnoZ8TldCY2NgJTCJ83s35BRjqyWiIru1oYz6Kn3/WztAReHekzmjmA8YY4YGRKH2gFHipzJ9uGe9R7agdphlV4Ah70m3jqJnsDwEcJVNjoYUJmyN0waOdQHkrwVBF9xCRLPFtnIpsDEl97pZVurQvfnrH8J3A9yzNGuWW9OWjyUCKUJa9oiZuh62INQWZYa9DOBTBa0EzMIAuhHEsZuWaEU/ydokhwxMtjERhu+ZRZYeMxvX402AkTABX7cpvxxsAGdYi3CVHpTeMpL247Zd9m1jYZYq1O4xufqIaKokyT1rhzlC71CcrC+Xv+M4yvmWjIDCu9iVubFw/lKWoIlxZDoL/kkGcTTue6ue56Cp39oK1laMp823ztkLLjGjkj+NrBBlOygkvKlPitF71bOg8d5NS3asbQ5BexnGs1BwAuyGrwA3OfPjskPz7Kqi06pi8bWtiPWYlpe1WxzOJTy4jkPPzhxg8YsqTtRTxd/no3gc7KweVwdWV/yhzJdZof4YhAuAZAP4aGhmIXZTXMOAEP6gSge0aqGyr4/DqtUxKsU4lWvpV8if8cROZ9+daJGghRGgsmdpSduOvdKagLIxXVQfFp6TV1BdF4A9OeD34pR0zHRUbOcZMb0ngcis8YzKthL8c95220AA",
       "githubStars": 92,
       "apk": {
-        "name": "Workbuddy-Agent-3.16.0.apk",
-        "size": 122620219,
-        "download": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.16.0/Workbuddy-Agent-3.16.0.apk",
+        "name": "Workbuddy-Agent-3.18.0.apk",
+        "size": 123443620,
+        "download": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.18.0/Workbuddy-Agent-3.18.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -44228,7 +44228,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 35,
-        "downloadCount": 0,
+        "downloadCount": 148,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "d5a91d1e0ebba91f1ed32a0e9dc83c5b347cf9403f1c9c00cbf17b3579e978ce"
@@ -49273,24 +49273,24 @@
       "name": "LocalAdb",
       "shortDescription": "LocalAdb is an on-device Android ADB client and native Shizuku-compatible",
       "longDescription": "LocalAdb is an on-device Android ADB client and native Shizuku-compatible\n\nmanager. It uses the N2K02 theme and updater, the canonical mRadio single\n\nheader and VRec-style Home status cards.\n\nShizuku manager, and LocalAdb's verified Android permissions. Only Home has\n\nthe Shizuku **Stop / Restart** actions, automatic recovery details, and\n\nselectable startup diagnostics. The permissions card names the **actual\n\nAndroid read-back grants** (Nearby Wi-Fi, Local network, Secure settings\n\nwhen eligible); no placeholder/mock permissions are shown. Counts of\n\nShizuku clients and eligible Android grants are populated from a live scan.\n\nShizuku authorization badges, compact app statistics, search and\n\nUser/System/Disabled/Hidden and Android grant filters. Shizuku API access\n\nand Android development permissions retain separate confirmation and",
-      "changelog": "## LocalAdb 4.3\nVersion code: 100415\n\n### What's new\n- Light vibration feedback on buttons, switches and menus (shared theme 0.1.20) (#41)\n\n### Install\nDownload the APK below and install it on your phone.\n\n_Built from `a116aac` · changes since `v4.2`_",
+      "changelog": "## LocalAdb 4.4\nVersion code: 100420\n\n### What's new\n- Start on boot: bring Shizuku back after a restart by itself (#42)\n\n### Install\nDownload the APK below and install it on your phone.\n\n_Built from `6ab5211` · changes since `v4.3`_",
       "package": "dev.n2k02.localadb",
       "repository": "N2K02/LocalAdb",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v4.3",
-      "version": "4.3",
-      "versionName": "4.3",
-      "publishedAt": "2026-12-28T07:32:15Z",
-      "versionCode": "100415",
-      "releaseUrl": "https://github.com/N2K02/LocalAdb/releases/tag/v4.3",
+      "releaseTag": "v4.4",
+      "version": "4.4",
+      "versionName": "4.4",
+      "publishedAt": "2026-12-29T15:36:42Z",
+      "versionCode": "100420",
+      "releaseUrl": "https://github.com/N2K02/LocalAdb/releases/tag/v4.4",
       "embeddedIcon": "data:image/webp;base64,UklGRnYCAABXRUJQVlA4IGoCAACwEgCdASqwALAAPj0ejUUiIaEQJQAgA8Szt3C5SIAxPc/+pdEwDhBlAqXfi4+oek59V4rUo1jkRc4ciLnDkRc4ciLnBXQezR1NYQfyd5JU31U4mkWLlhM7Gsv1iHll4BrFjI4tiWbNcwTxwViNS49G13CMKtmSDRtlVMgebcYvCAFKWyW+MoMdTN4JM6RrHIi5w5EXOHIi5w5EXOHHIAD+/3qxPbKBPW//43+rXyZDgAABN6dz/2oV//mn/53B+ddgV/UEESyQgfID5aU+gSLcAzOBL1AqY5v0i5ijdzpMfnAI/m/9vIWhmKjdn/8xjMyugLPb+ZAHGAJ9ZQ6NArHEpKd8M/5FWbtaZ0nOLEfW1RGfyqXH1g7Wmy1VYoZA32KUWINPB5ySmNS3t2r2QjJeUTXJ5AXtNjEYFkDb1m/hMAJG8Zf7+FoSaKTij2wCO2FvqQKnCZQr5y1IGUJNAnZm2+e4bPW50dxgTDjxgW/f7NhVYJG48A4i0C7YSxqJxHzQDFhHfAtoDPMh03+oRUYwy2z4Hpp2sw5A3JthNc9ZFa/ckA0CRtsiu9QVv8OguVwB0nsyfqey/zAyuUatb6Lpz0epa+vPeiUNFT+bz+tbwSkFWWgFukkdR5qzRID2hWZFQY+m4PatSWhXGkypkd76biNxWnxv7k3IP42f2FaAOWf6VDHMzDG1Ty1OMN6siS7I5+BwW2MUY6F/Qc0CjVpo0oiHcqbg0//dVnHqfx+KjncfdF0EVNy/h0IyIIl34RyKfRO//y9P87g+gyAJrfa/hVfdqKlPqtp9ZWpzb+o6b0OATK4CAAAAAAA=",
       "githubStars": 0,
       "apk": {
-        "name": "LocalAdb-4.3.apk",
-        "size": 17622782,
-        "download": "https://github.com/N2K02/LocalAdb/releases/download/v4.3/LocalAdb-4.3.apk",
+        "name": "LocalAdb-4.4.apk",
+        "size": 17639166,
+        "download": "https://github.com/N2K02/LocalAdb/releases/download/v4.4/LocalAdb-4.4.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -49355,7 +49355,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 2,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "efd54002a33191e0c4206e2cd68575f2e175a0b4b4dd82c9a778c757aa13e56c"
