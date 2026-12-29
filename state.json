@@ -297440,7 +297440,7 @@
           "name": "Mi Tool (Tool Xiaomi)",
           "shortDescription": "Tiện ích Android dành cho Xiaomi, Redmi và POCO chạy MIUI/HyperOS. Một số thao tác cần Shizuku, quyền hệ thống hoặc hỗ trợ của ROM.",
           "longDescription": "Tiện ích Android dành cho Xiaomi, Redmi và POCO chạy MIUI/HyperOS. Một số thao tác cần Shizuku, quyền hệ thống hoặc hỗ trợ của ROM.\n\nDNS riêng tư dùng tên miền DoT; thay đổi tự động cần quyền phù hợp, nếu thiếu quyền sẽ hướng dẫn thao tác hệ thống. Khắc phục trễ thông báo áp dụng cho các ứng dụng được người dùng chọn, kiểm tra từng kết quả; không đảm bảo thay thế mọi giới hạn của HyperOS.\n\nTần số quét kiểm tra mức màn hình hỗ trợ và lưu cấu hình để khôi phục. Đồng hồ, lớp phủ, thông báo pin và sạc, cảnh báo pin là các lựa chọn riêng. Mỗi sự kiện cắm/rút sạc, đạt ngưỡng, đầy pin hoặc quá nhiệt chỉ có một lựa chọn âm báo: Tắt, Chuông, Giọng nói, hoặc cả hai. Có thử chuông/giọng nói, báo âm lượng báo thức bằng 0 và chuông dự phòng khi giọng Việt không hoạt động. Bật **Thông báo pin và sạc** trong Tiện ích → Cảnh báo pin và sạc; mục này kiểm tra quyền Android/kênh thông báo và có nút mở cài đặt. Thông báo tiếp tục hiển thị trạng thái pin sau khi rút sạc. Màn hình RAM cho xem số đo và chọn ứng dụng đang chạy để buộc dừng qua Shizuku, có xác nhận trước khi thực hiện. Người dùng có thể giữ lại app; app được miễn Doze, bàn phím, launcher, ứng dụng hệ thống và UID dùng chung được bảo vệ. Không chạy dọn tự động.\n\nCác thao tác Joyose, xóa dữ liệu PowerKeeper và đóng băng ứng dụng cần đọc kỹ xác nhận. FPS thực tế phụ thuộc trò chơi, ROM và phần cứng. Bật lại Joyose không hoàn tác dữ liệu đã xóa. Ứng dụng không tự tắt bảo vệ nhiệt để xử lý nóng máy.\n\nSố đo sạc phản ánh phía pin khi cảm biến hỗ trợ; không xác nhận chuẩn sạc, công suất củ sạc hoặc chất lượng cáp. Dung lượng thiết kế/SOH chưa đọc được sẽ hiển thị chưa có dữ liệu.\n\nTải APK từ Releases, mở bằng trình cài đặt Android. Chỉ bật quyền thông báo, lớp phủ hoặc truy cập sử dụng khi cần tính năng tương ứng. Có thể cài [Shizuku](https://shizuku.rikka.app) và cấp quyền từ phần Cài đặt của Mi Tool.\n\nCấp quyền ghi cài đặt bảo mật bằng ADB nếu cần:\n\nadb shell pm grant app.cd.mitool android.permission.WRITE_SECURE_SETTINGS\n\nQuyền này không mở mọi hoạt động đặc thù ROM. App đọc lại trạng thái và báo kết quả khi có thể.\n\nJava 17, Android SDK 35, minSdk 24. Khai báo SDK trong `local.properties` hoặc `ANDROID_HOME`.\n\n./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease\n\nKiểm tra giao diện trên máy giả lập riêng sau khi cài APK:",
-          "changelog": "# Mi Tool v1.0.72 — Thông báo và giao diện cập nhật\n\n- Hiện thông báo bản mới ngay khi mở Mi Tool, kể cả khi thông báo Android đang tắt. Dùng lại kết quả kiểm tra nền và gộp các lượt kiểm tra trùng nhau.\n- Làm lại mục cập nhật trong Cài đặt và bảng chi tiết, có phiên bản đang dùng, phiên bản mới và ghi chú phát hành.\n- Hiển thị dung lượng APK, trạng thái tải và nút cài đặt khi tệp đã sẵn sàng.\n\nTệp phát hành **Mi-Tool-v1.0.72-Release.apk**.",
+          "changelog": "# Mi Tool v1.0.73 — Chọn kênh âm lượng thông báo sạc (Media / Nhạc chuông / Báo thức)\n\n- Thêm tùy chọn **Kênh âm lượng** trong bảng **Cảnh báo pin và sạc** (mục *Âm báo theo sự kiện*), cho phép chọn:\n  - **Phương tiện (Media)** (`STREAM_MUSIC` / `USAGE_MEDIA`, mặc định)\n  - **Nhạc chuông** (`STREAM_RING` / `USAGE_NOTIFICATION_RINGTONE`)\n  - **Báo thức** (`STREAM_ALARM` / `USAGE_ALARM`)\n- Áp dụng đồng bộ và tức thì cho cả **thông báo giọng nói (TTS)** lẫn **chuông báo sạc** mà không cần khởi động lại ứng dụng.\n- Kiểm tra và cảnh báo âm lượng bằng 0 đúng theo kênh đang chọn.\n- Giữ nguyên toàn bộ thiết kế giao diện mới và các cải tiến từ **v1.0.66–v1.0.72** (tìm kiếm nhanh, bộ lọc nhóm tiện ích, màn hình Tổng quan / Pin / Tiện ích / Cập nhật mới).\n- Bổ sung unit test cho ánh xạ kênh âm lượng (`AudioModePolicy`); kiểm tra unit test, lint và build Release APK tự động qua GitHub Actions.\n\nTải **Mi-Tool-v1.0.73-Release.apk** sau khi quy trình Build and Release APK trên GitHub Actions hoàn tất.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -297474,23 +297474,22 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.0.72",
-          "version": "1.0.72",
-          "versionName": "1.0.72",
-          "versionCode": "72",
-          "releaseUrl": "https://github.com/congdu28/Tool-Xiaomi/releases/tag/v1.0.72",
-          "publishedAt": "2026-12-05T17:54:57Z",
+          "releaseTag": "v1.0.73",
+          "version": "1.0.73",
+          "versionName": "1.0.73",
+          "versionCode": "73",
+          "releaseUrl": "https://github.com/congdu28/Tool-Xiaomi/releases/tag/v1.0.73",
+          "publishedAt": "2026-12-29T06:23:49Z",
           "apk": {
-            "name": "Mi-Tool-v1.0.72-Release.apk",
-            "id": 837652057,
-            "download": "https://github.com/congdu28/Tool-Xiaomi/releases/download/v1.0.72/Mi-Tool-v1.0.72-Release.apk",
-            "size": 2419518,
-            "sha256": "b6da229768458902dfc2a7959360d16678eb02c440acd208ad7a4f93ea65c629",
+            "name": "Mi-Tool-v1.0.73-Release.apk",
+            "id": 963264981,
+            "download": "https://github.com/congdu28/Tool-Xiaomi/releases/download/v1.0.73/Mi-Tool-v1.0.73-Release.apk",
+            "size": 2420954,
+            "sha256": "41532eb754c8301c20ca171f02b837ad42ffa277b1b41094a985d8508eed01f7",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "bb29d20b0b68a293e091945b1251a837aa4a5aa1d870d0eca43906ee0a3625e9"
             ],
-            "downloadCount": 29,
             "manifestPermissions": [
               {
                 "name": "android.permission.FOREGROUND_SERVICE"
@@ -297542,7 +297541,8 @@
               }
             ],
             "minSdkVersion": 24,
-            "targetSdkVersion": 35
+            "targetSdkVersion": 35,
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -641415,6 +641415,94 @@
         "updated": 1,
         "unchanged": 2,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2583,
+      "totalApps": 932,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 528,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 756,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 890,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 705,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-29T09:16:38.364446+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
