@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T21:31:26.746241+00:00",
+  "generatedAt": "2026-12-29T21:46:28.215367+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -25919,25 +25919,25 @@
       "name": "mcarplay",
       "shortDescription": "QQ feedback group: **1128172672**",
       "longDescription": "QQ feedback group: **1128172672**\n\nmcarplay is an experimental Android app that turns a phone into a wireless CarPlay\n\nsender. Xiaomi CarWith is the primary content source today: mcarplay receives CarWith's\n\nnative video and audio over local CarLife channels, sends them to a wireless CarPlay\n\nreceiver, and routes receiver touch events and night-mode changes back to CarWith while\n\nhandling receiver media keys. The head unit displays the CarWith interface, not the\n\nThe long-term objective is broader: build a **highly compatible, adaptive and sustainable\n\nuniversal wireless CarPlay sender for Android**, not merely a CarWith-to-CarPlay adapter.\n\nCarWith remains the current content source, but the sender protocol, session lifecycle,\n\ncompatibility and display-geometry layers are intended to outlive that source.\n\nThe project is guided by three principles: **Stability**, **Universality** and\n\n1. Move sender protocol behavior closer to a real iPhone without shipping Apple's private assets.",
-      "changelog": "# mcarplay v0.1.8\n\n> Stable release collecting changes since `v0.1.7` from the current `dev` line and the\n> `main`-only AirPlay hardening. It includes a remote-flavor wired CarPlay bench experiment;\n> the standard flavor excludes its experimental entry and root USB gadget implementation.\n> Existing DiPlay evidence is from an earlier smoke candidate, not this release artifact.\n> One Chery Arrizo 8 pairing-reset run is recorded below; it does not establish broader vehicle,\n> display, audio-output or touch compatibility. On 2026-12-05, the owner reported that the\n> standard signed candidate passed real-vehicle acceptance and, after a dashboard audio review\n> fix, explicitly confirmed that the exact `signed-37` candidate passed again. No per-item\n> results, device model, head-unit model or firmware were supplied with either overall result.\n\n### English\n- **Session and reconnection lifecycle:** made connection attempts, event wiring, media startup and teardown ownership more explicit; hardened lock-screen auto-connect, delayed iAP2 endpoint delivery, explicit-start screen claims and reconnect recovery.\n- **Reconnect troubleshooting:** when the existing automatic-reconnect circuit breaker pauses after repeated pre-video failures, the main connection screen now gives bilingual steps to remove and restore the pairing on both ends and check for a competing mcarplay, CarPlay or Bluetooth connection. The breaker and RFCOMM outbound/inbound arbitration are unchanged.\n- **Cross-package Bluetooth listener lease:** the `standard` flavor has priority for a loopback mutual-exclusion lease; while it owns the lease, `remote-debug` stops its Bluetooth listener/SDP and active dialing so two installed packages cannot race for iAP2 reconnects. Acquire retries a transient busy response from a closing prior owner within the bounded handoff window.\n- **Remote USBMUX shutdown:** a combined DATA+FIN segment now acknowledges the FIN at the sequence after its payload, including 32-bit sequence wrap, so macOS lockdown shutdown does not retransmit FIN.\n- **iAP2 and AirPlay protocol handling:** bounded and correlated iAP2 fragment/recovery acknowledgements, delayed replies and receiver notifications; added virtual-link fault replay. Merged the AirPlay RTSP framing and H.264-only negotiation fix: control, event and `/info` parsing now use 16 KiB header and 1 MiB body limits and reject malformed or oversized `Content-Length` values.\n- **Receiver and media behavior:** gated tunnel Wi-Fi requests on receiver capabilities, restored mid-session audio autoplay, separated app display density from projection geometry, relayed day/night mode, and added observe-only AirPlay liveness and display-geometry diagnostics. The dashboard music base-volume setting now remains active when dedicated map capture is unavailable or falls back to generic playback capture. Added replay and fault-injection coverage for iAP2, screen ownership and display geometry.\n- **Experimental paths and documentation:** added a custom dashboard and virtual-display lifecycle work, plus the wired CarPlay bench in the `remote` flavor. The standard APK does not contain the remote-only wired activity, bridge activities or root gadget classes. Updated the iPhone iAP2 sender reference, compatibility guidance and bilingual architecture diagrams.\n- **Validation:** on JDK 21, the post-rebase local gate passed: `spotlessCheck`; standard JVM tests **2,328/2,328**; `lintStandardDebug`; `assembleStandardDebug`; and filtered remote JVM tests **114/114** (25 bridge + 89 USB).\n- **Device evidence and limits:** On 2026-12-05, the owner reported that the standard signed candidate passed real-vehicle acceptance. After the dashboard music-base-volume P2 fix at `8ba9931`, the owner explicitly confirmed that `signed-37` (`SHA-256 8f1a575c1188afefa69213ed2e87fd95425d33b2bd6fed95441b03028e187cfc`) passed. This release records those overall results; it does not supply per-item results or the phone, head-unit and firmware identities. PR [#199](https://github.com/wangxso/mcarplay/pull/199) records an earlier DiPlay 0.2.22 bench smoke at `f1d62a3` on a Xiaomi 17 Pro Max with a vivo Pad Air receiver: iAP2 identification/authentication, Wi-Fi join, AirPlay SETUP/RECORD, video, HID touch, teardown and reconnect. That run did not trigger the abnormal iAP2 recovery branches, and receiver-owned screen recovery still needs head-unit evidence. On 2026-12-04, a Xiaomi 17 Pro Max (`HyperOS OS4.0.4.0.XPBCNXM`, Android 17) running `0.1.8-rd-debug (1080000)` with CarWith `4.0.23-20261016 (104000023)` and Xiaomi CarLife `8.8.5 (274)` connected to a Chery Arrizo 8 receiver (`CHERY / Tiggo`, sourceVersion `320.17.7`, receiver-reported display `1920x720@30`) after an owner-confirmed remove-and-re-pair recovery. The recorded timings were 17.8 s Bluetooth, 5.8 s Wi-Fi, 7.9 s discovery, 33.6 s to first video and 34.8 s to first audio. The Wi-Fi join recorded a 5 s `WifiNetworkSpecifier` no-callback suspend; after retry, the system Wi-Fi selection dialog appeared and the network joined. That run is limited to the owner-confirmed re-pair recovery and application connection/stream-transport milestones; it is separate from the standard signed real-vehicle acceptance and is not independent confirmation of receiver decode, display quality, audible playback or touch. No broader vehicle compatibility is claimed. Issues [#149](https://github.com/wangxso/mcarplay/issues/149), [#218](https://github.com/wangxso/mcarplay/issues/218) and [#223](https://github.com/wangxso/mcarplay/issues/223) remain open.\n\n### 简体中文\n- **会话与重连生命周期：** 明确连接尝试、事件接线、媒体启动和清理的所有权；加固锁屏自动连接、迟到的 iAP2 端点、显式启动主屏接管及重连恢复。\n- **重连排障提示：** 现有自动重连熔断因反复出画前失败而暂停时，主连接页会用中英双语提示在手机和车机两端删除并恢复配对，并确认没有其它 mcarplay、CarPlay 或蓝牙连接占用接收端；熔断和 RFCOMM 入站/出站仲裁逻辑均未改动。\n- **跨包蓝牙监听租约：** `standard` flavor 优先持有 IPv4 回环互斥租约；其持有期间，`remote-debug` 会停止蓝牙监听/SDP 注册与主动拨号，避免两个同时安装的包争抢 iAP2 回连。获取租约时会在有界交接窗口内重试旧持有者关闭期间的瞬时 busy 应答。\n- **Remote USBMUX 关闭：** 同一 TCP 段携带 DATA+FIN 时，FIN|ACK 现在会在负载之后（含",
+      "changelog": "# mcarplay v0.1.10\n\n### English\n\n- **Reconnecting to car Wi-Fi.** When Android is already on the verified car hotspot, phone-data mode can request a separate local connection immediately. This also applies when Auto chooses phone data. The app keeps your saved hotspot and gives a clearer hint if it cannot bind the local connection.\n- **Network loss during discovery.** Losing Wi-Fi ends the current attempt. If you start manually with “Always car Wi-Fi”, you can enable **Experimental · Retry discovery when car Wi-Fi returns** in Display settings. Android has up to four seconds to reconnect to the same verified access point. The app can then retry discovery once. This option is off by default.\n- **Connection and playback.** Includes stale pairing recovery, CarWith startup and command handling fixes, cleaner audio after gaps, and more reliable handling of temporary Wi-Fi entries, navigation updates and screen dimming.\n- **Validation.** 3,840 standard JVM tests, 121 filtered remote tests and 140 Python tests passed, along with Spotless, Android lint and the standard debug build. Full bench testing and real-vehicle verification of the two reconnection changes are pending.\n\n### 简体中文\n\n- **预连车机热点后重连。** 手机已连到核验过的车机热点时，手机流量优先可直接申请应用专属连接。自动模式选中手机流量时也适用。保留原有热点记录，专属连接绑定失败时给出更准确的提示。\n- **发现车机时掉线。** 旧连接仍会结束。选择「始终系统 WLAN」并手动连接时，可在显示设置中开启「实验 · 车机热点恢复后重新发现」。若系统在 4 秒内重新连到同一接入点并通过核验，应用可重新发现一次。默认关闭。\n- **连接与播放。** 改进过期配对恢复、CarWith 启动和命令处理，减少音频间断后的杂音，修正临时网络清理、导航刷新和屏幕调暗状态恢复。\n- **验证。** 标准版 JVM 3,840 项、远程版筛选测试 121 项、Python 工具测试 140 项通过。Spotless、Android lint 和标准调试包构建通过。本版全量台架测试及两项重连实车复测待完成。\n\n[v0.1.8...v0.1.10](https://github.com/wangxso/mcarplay/compare/v0.1.8...v0.1.10)",
       "package": "com.mcarplay.app",
       "repository": "wangxso/mcarplay",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.1.8",
-      "version": "0.1.8",
-      "versionName": "0.1.8",
-      "publishedAt": "2026-12-05T04:35:59Z",
-      "versionCode": "1080000",
+      "releaseTag": "v0.1.10",
+      "version": "0.1.10",
+      "versionName": "0.1.10",
+      "publishedAt": "2026-12-29T18:42:47Z",
+      "versionCode": "1100000",
       "icon": "https://raw.githubusercontent.com/wangxso/mcarplay/c197ecbbc551ab7f6c25a91d988a52fd409b4086/docs/branding/mcarplay-icon.png",
-      "releaseUrl": "https://github.com/wangxso/mcarplay/releases/tag/v0.1.8",
+      "releaseUrl": "https://github.com/wangxso/mcarplay/releases/tag/v0.1.10",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 130,
       "apk": {
-        "name": "mcarplay-0.1.8.apk",
-        "size": 15834684,
-        "download": "https://github.com/wangxso/mcarplay/releases/download/v0.1.8/mcarplay-0.1.8.apk",
+        "name": "mcarplay-0.1.10.apk",
+        "size": 18201559,
+        "download": "https://github.com/wangxso/mcarplay/releases/download/v0.1.10/mcarplay-0.1.10.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -25973,6 +25973,9 @@
             "name": "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
           },
           {
+            "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+          },
+          {
             "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
           },
           {
@@ -26000,6 +26003,9 @@
             "name": "android.permission.REQUEST_INSTALL_PACKAGES"
           },
           {
+            "name": "android.permission.REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE"
+          },
+          {
             "name": "android.permission.SYSTEM_ALERT_WINDOW"
           },
           {
@@ -26014,7 +26020,7 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 34,
-        "downloadCount": 760,
+        "downloadCount": 10,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ea628c8bc85e72bb56405a9be7367bee74b5bccf4f85c911f75003a9eb0940e1"
@@ -90668,19 +90674,19 @@
       "name": "PrivateForge",
       "shortDescription": "Rootless Android app that flips Private DNS based on the connected Wi-Fi with minimal battery usage.",
       "longDescription": "Rootless Android app that flips Private DNS based on the connected Wi-Fi with minimal battery usage.\n\nI wanted Private DNS active everywhere except on a few Wi-Fi networks where it breaks things. Switching it by hand was annoying. This app watches the current Wi-Fi and flips the `private_dns_mode` and `private_dns_specifier` global settings automatically. It uses Shizuku to get the required `WRITE_SECURE_SETTINGS` permission without a computer. Release builds use R8 to keep the APK small.\n\ngradlew assembleDebug || ./gradlew assembleDebug\n\nThe compiled `.apk` ends up in `app/build/outputs/apk/debug/`.\n\n1. Install Shizuku from [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api). Shizuku is only needed once to grant the permission, after that you can remove it.\n\n3. Download and install the latest `PrivateForge.apk` from [Releases](https://github.com/mk-forge/private-forge/releases).\n\n4. Open PrivateForge and allow Shizuku to grant the permission.\n\n5. Enter the DNS hostname, for example `dns.adguard-dns.com`.\n\n6. Connect to a Wi-Fi where DNS has to stay off and tap **Add current Wi-Fi**.\n\nIcons are provided by [Lucide](https://lucide.dev/icons/) and [Simple Icons](https://simpleicons.org/), which are licensed under the ISC License and CC0 1.0 Universal, respectively.",
-      "changelog": "First stable release of PrivateForge.",
+      "changelog": "Add battery optimization, background restriction checks and improve reliability.",
       "package": "com.mkforge.privateforge",
       "repository": "mk-forge/private-forge",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.0",
-      "version": "1.0.0",
-      "versionName": "1.0.0",
-      "publishedAt": "2026-12-23T21:45:41Z",
-      "versionCode": "1",
+      "releaseTag": "v1.0.1",
+      "version": "1.0.1",
+      "versionName": "1.0.1",
+      "publishedAt": "2026-12-29T18:36:21Z",
+      "versionCode": "2",
       "icon": "https://raw.githubusercontent.com/mk-forge/private-forge/348e90915bd7eb1813e5b002d59990bcfb475100/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
-      "releaseUrl": "https://github.com/mk-forge/private-forge/releases/tag/v1.0.0",
+      "releaseUrl": "https://github.com/mk-forge/private-forge/releases/tag/v1.0.1",
       "embeddedIcon": "data:image/webp;base64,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",
       "topics": [
         "android",
@@ -90699,8 +90705,8 @@
       "githubStars": 0,
       "apk": {
         "name": "PrivateForge.apk",
-        "size": 1669307,
-        "download": "https://github.com/mk-forge/private-forge/releases/download/v1.0.0/PrivateForge.apk",
+        "size": 1671575,
+        "download": "https://github.com/mk-forge/private-forge/releases/download/v1.0.1/PrivateForge.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -90727,6 +90733,9 @@
             "name": "android.permission.RECEIVE_BOOT_COMPLETED"
           },
           {
+            "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+          },
+          {
             "name": "android.permission.WRITE_SECURE_SETTINGS"
           },
           {
@@ -90738,7 +90747,7 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 37,
-        "downloadCount": 4,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "5728464517fead676c33e996527c314334008f199b498c264c5fc6001e7cecc1"
