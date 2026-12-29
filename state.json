@@ -249010,7 +249010,7 @@
           "name": "kiosk-satellite",
           "shortDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.",
           "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
-          "changelog": "## What's new in Kiosk Satellite 2026.12.43\r\n\r\nThis update adds Fleet Management to Ground Control, so your kiosks keep syncing while the leader is offline and their settings are backed up automatically. You can also pick each lens on devices with several cameras and plugins can now show links in their setup results. Proximity detection on the Sonoff NSPanel Pro Gen2 is fixed, along with Shizuku access on devices without a screen.\r\n\r\n### New Feature: Fleet Management with Ground Control\r\n\r\nTurn on **Enable Fleet Management** under **Settings > Ground Control > Fleet Management**. It needs Ground Control 2026.12.19 or later and is off by default.\r\n\r\n- **Settings Sync.** Ground Control stores the fleet's settings, profiles, plugins, custom wake word models and Native Dashboards. Followers keep syncing and can save Native Dashboard changes while the leader is offline.\r\n- **Automatic Backups.** Save the full configuration of each kiosk in Ground Control on a schedule or on demand. This works for leaders, followers and standalone kiosks. Backups include credentials and Native Dashboards.\r\n- **Multiple fleets.** Run separate fleets on the same Ground Control server, such as one for wall tablets and another for headless speakers.\r\n- **Change the leader.** Pick another connected kiosk as the leader in the Ground Control app. You don't have to invite the followers again. If the previous leader reconnects later, **Lead this fleet** turns off on it automatically.\r\n- **Sync and backup status.** **Settings > Fleet Management** now has a **Ground Control Fleet Sync** section with the status of both features and the time of the last backup.\r\n\r\nFleets that do not use Ground Control work the same as before. See [Fleet Management with Ground Control](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/fleet.md#fleet-management-with-ground-control) for details.\r\n\r\n### New Feature: Lens selection on devices with several cameras (#2204)\r\n\r\n- **Pick the exact lens.** **Settings > Camera > Camera** now lists each usable lens when a device has more than one on the same side, such as **Front (Wide)**, **Front (Ultrawide)** or **Back (Telephoto)**. The remote admin and the **Camera facing** entity in Home Assistant list the same options.\r\n- **One choice for every camera feature.** The selected lens is used for motion, face and hand detection, snapshots, RTSP and ONVIF streaming, intercom calls and the barcode scanner.\r\n- **Existing setups keep working.** Saved settings and automations that use **Front** or **Back** still select the main lens on that side.\r\n\r\nSee [Device Camera](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/camera.md#settings) for details.\r\n\r\n### Improvements\r\n\r\n- **Links in plugin setup results (#2207).** Plugins can now add a link to the result of a setup button, such as a download, pairing or export page. It shows a button to open the link and a **Copy link** button on the kiosk and in the remote admin. Plugin developers can read [Returning a link](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/setup-controls.md#returning-a-link) for details.\r\n- **Updated Ground Control guides.** The Ground Control, Voice Match, Vision Match and Fleet Management guides now match the redesigned Ground Control web app.\r\n\r\n### Fixes\r\n\r\n- **Inverted proximity sensor on the Sonoff NSPanel Pro Gen2 (#2205).** The panel read an empty room as someone standing close. This kept the screensaver from starting with **Postpone screensaver on proximity** and made **Dismiss on proximity** wake the screen when you walked away. The screen now wakes when you come within about 60 cm. Changes in room light and people passing by about 1 m away are ignored.\r\n- **Shizuku access on devices without a screen.** The remote admin asked you to approve Shizuku access on the kiosk, which is not possible on an Echo Dot. It now shows the adb command that grants the access, ready to copy. Start Shizuku again after you run it. See [Devices without a screen](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/shizuku.md#devices-without-a-screen) for details.\r\n- **Missing separators in the Ground Control settings.** The lines between the rows of the connection card under **Settings > Ground Control** are back.\r\n\r\n### Thank you for your support\r\n\r\nPlease consider supporting my work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea). I test everything on real hardware, which means buying devices to reproduce issues and check changes across different manufacturers and Android flavors. Your contributions help cover those purchases and make that testing possible.",
+          "changelog": "## What's new in Kiosk Satellite 2026.12.44\r\n\r\nThis update fixes a crash loop after setup on some devices with Android 9 or older. It also fixes the setup wizard in the remote admin, which could lose focus while you were typing.\r\n\r\n### Fixes\r\n\r\n- **Crash loop after setup on some older devices (#2212).** On some devices with Android 9 or older, such as the Samsung Galaxy Tab 3 Lite, the app crashed on every launch as soon as the dashboard appeared. The graphics driver on these devices can't handle the default way of drawing web pages. The app now checks for this at startup and turns on **Legacy WebView renderer** when it is needed. The check runs once after you update, so existing installs are covered too.\r\n- **Legacy WebView renderer now covers more web pages.** The setting now also applies to web pages shown by the screensaver, Assist and plugin screensavers.\r\n- **Setup wizard losing focus in the remote admin (#2213).** The field you were typing in could lose focus every 5 seconds during setup. This happened when the live screenshot had been left on in the same browser during an earlier install at the same address. The live screenshot and other Overview updates now wait until setup is done and you are logged in.\r\n\r\n### Thank you for your support\r\n\r\nPlease consider supporting my work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea). I test everything on real hardware, which means buying devices to reproduce issues and check changes across different manufacturers and Android flavors. Your contributions help cover those purchases and make that testing possible.",
           "icon": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/remote-ui/static/ks_banner_dark.svg",
           "declaredRequiresShizuku": null,
@@ -249047,18 +249047,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "2026.12.43",
-          "version": "2026.12.43",
-          "versionName": "2026.12.43",
-          "versionCode": "424",
-          "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.43",
-          "publishedAt": "2026-12-28T23:57:07Z",
+          "releaseTag": "2026.12.44",
+          "version": "2026.12.44",
+          "versionName": "2026.12.44",
+          "versionCode": "425",
+          "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.44",
+          "publishedAt": "2026-12-29T03:58:27Z",
           "apk": {
-            "name": "kiosk-satellite-2026.12.43.apk",
-            "id": 961714956,
-            "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.43/kiosk-satellite-2026.12.43.apk",
-            "size": 272627746,
-            "sha256": "725715aace04ded07283c542d817b3c672261f1bd94fb0fd93e51af60a5bbc6f",
+            "name": "kiosk-satellite-2026.12.44.apk",
+            "id": 962742607,
+            "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.44/kiosk-satellite-2026.12.44.apk",
+            "size": 272627794,
+            "sha256": "d0be7ce973878834fd91abb14e3b17e63564242c622c6e4b286fcb4281810ea7",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -249193,17 +249193,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 63
+            "downloadCount": 141
           },
           "variants": [
             {
-              "name": "kiosk-satellite-2026.12.43.arm64-v8a.apk",
-              "id": 961718003,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.43/kiosk-satellite-2026.12.43.arm64-v8a.apk",
-              "size": 116818246,
-              "sha256": "47cd470fa075b0e3e9fdbcf91dd3b3f14a3006853691270a40c02540228d1da1",
-              "versionCode": "424",
-              "versionName": "2026.12.43",
+              "name": "kiosk-satellite-2026.12.44.arm64-v8a.apk",
+              "id": 962744090,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.44/kiosk-satellite-2026.12.44.arm64-v8a.apk",
+              "size": 116818294,
+              "sha256": "bf7d77f781fac3c48bff1a282112569cd15624824dbc4add5ddc54c3b2331f30",
+              "versionCode": "425",
+              "versionName": "2026.12.44",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -249338,16 +249338,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 534
+              "downloadCount": 2229
             },
             {
-              "name": "kiosk-satellite-2026.12.43.armeabi-v7a.apk",
-              "id": 961716480,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.43/kiosk-satellite-2026.12.43.armeabi-v7a.apk",
-              "size": 98273100,
-              "sha256": "8a8c816eca995ae0c0387a99b0a8f3ca1389677e3d38f06dd734725e7c64e0d4",
-              "versionCode": "424",
-              "versionName": "2026.12.43",
+              "name": "kiosk-satellite-2026.12.44.armeabi-v7a.apk",
+              "id": 962743751,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.44/kiosk-satellite-2026.12.44.armeabi-v7a.apk",
+              "size": 98273148,
+              "sha256": "80e69518c3d70da339324d701e117ebbc33fd9bafdb52ef0dfa2bb7acf53ab5e",
+              "versionCode": "425",
+              "versionName": "2026.12.44",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -249482,16 +249482,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 482
+              "downloadCount": 1476
             },
             {
-              "name": "kiosk-satellite-2026.12.43.x86_64.apk",
-              "id": 961720541,
-              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.43/kiosk-satellite-2026.12.43.x86_64.apk",
+              "name": "kiosk-satellite-2026.12.44.x86_64.apk",
+              "id": 962744379,
+              "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.44/kiosk-satellite-2026.12.44.x86_64.apk",
               "size": 107225510,
-              "sha256": "841aa7f3872a549cd04b12feae691857bea520c470114df1aa3d10220a8eb567",
-              "versionCode": "424",
-              "versionName": "2026.12.43",
+              "sha256": "26b226840ae4d1ecb9b2e7c91a8109c8b369170db990bc61ec2425136bd0461c",
+              "versionCode": "425",
+              "versionName": "2026.12.44",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -249626,7 +249626,7 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 15
+              "downloadCount": 53
             }
           ],
           "publisherMetadataMatched": false
@@ -253192,7 +253192,7 @@
           "name": "深渊工具 · Abyss Tools",
           "shortDescription": "液态玻璃 M3 · 大内置化（只剩三个引擎级插件）· 隐私与管控四面板 · 组件银河四桌面组件 · 补丁热更新 · Android 15 / 16 适配",
           "longDescription": "液态玻璃 M3 · 大内置化（只剩三个引擎级插件）· 隐私与管控四面板 · 组件银河四桌面组件 · 补丁热更新 · Android 15 / 16 适配\n\n深渊工具是一个 **「主壳轻、能力重」** 的 Android 超级工具箱框架：把系统级的执行、伪装、隔离、审计能力做成**可断言、可回滚的真实功能页**，而不是一堆入口卡片。\n\n50 个工具 · 10 个分类（`ToolCatalog` 是导航页唯一数据底座）：\n\n┌────────────────────────────────────────────┐\n\n│  首启新手引导（M3 Expressive 八步）           │  免责声明勾选 → 认识 Shizuku → 启动授权 →\n\n│  完成前不进主界面 · 波浪进度 / 转场            │  安装未知应用 → 可选权限 → 权限档位 → 导览 → 就绪\n\n├────────────────────────────────────────────┤\n\n│  仪表盘 Dashboard                           │  状态总览 · 补丁更新卡（液态玻璃）\n\n│  ────────────────────────────────────────  │\n\n│  功能 Features（工具分类目录）                │  引擎级插件由「插件」独立 tab 承载\n\n│    ┌ 系统工具 / 终端与脚本 / 沙箱与多开       │\n\n│    ├ 伪装与隐私（四件套已内置） / 媒体 / 自动化│",
-          "changelog": "- docs(project): P2-B 完成收尾——验收/测试/安全报告归档与交接档案终态\n- 本版随主干合并自动发布：变更要点由提交历史抽取（tools/gen_release_note.py）\n- 通道 stable · 清单 detached 签名（N-SEC-001）· APK 发布者指纹门禁（fail-closed）",
+          "changelog": "- docs(project): P5 终态归档——PR #416 CI 4/4 绿 + 三处审查修复闭环记录\n- fix(app): 档案装配吞没族行尾理由补齐（CI 复现 sensitive_api_gate 5 处）\n- ci: stacked PR 触发面放开到 feat/**（P5 批次——检查集零变化）\n- docs(project): P5 验收归档 + 整体集成验收 + DL-015 与规格修订\n- fix(common): A1 冻结合规——档案渠道常量迁出 AbyssChannels（冻结期挂载点）\n- feat(device): P5 远程签名设备档案链——信任核/链状态机/Android 装配/组合层集成\n- docs(reviews): P4 独立审查报告补终态 SHA\n- fix(privilege): P4 独立最终审查修复——F1 会话恢复语义 + F2 授权事实口径\n- docs(project): NEXT_STEPS 补 P4 PR #415 编号\n- docs(project): P4 报告补 PR #415 编号\n- docs(project): P4 实施定稿与验收归档——N-RTB-001 0.5 + DL-014 + 四报告 + 交接更新\n- test(core:privilege): P4 全 Mock 测试矩阵 + 地标登记",
           "icon": "https://raw.githubusercontent.com/abyss-tool/Abyss-Tools/eaf0929787d2f08501d42669eecb2cc3ec1472a2/core/designsystem/src/main/res/drawable/ic_launcher_foreground.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -253231,18 +253231,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.12.170",
-          "version": "0.12.170",
-          "versionName": "0.12.170",
-          "versionCode": "339",
-          "releaseUrl": "https://github.com/abyss-tool/Abyss-Tools/releases/tag/v0.12.170",
-          "publishedAt": "2026-12-29T04:49:51Z",
+          "releaseTag": "v0.12.171",
+          "version": "0.12.171",
+          "versionName": "0.12.171",
+          "versionCode": "340",
+          "releaseUrl": "https://github.com/abyss-tool/Abyss-Tools/releases/tag/v0.12.171",
+          "publishedAt": "2026-12-29T09:03:49Z",
           "apk": {
-            "name": "abyss-tools-v0.12.170.apk",
-            "id": 962869623,
-            "download": "https://github.com/abyss-tool/Abyss-Tools/releases/download/v0.12.170/abyss-tools-v0.12.170.apk",
-            "size": 27020049,
-            "sha256": "56587d9db68f5e71678f4339a86e5a9c2fc435b5b29b952841c1cb9bbed9feec",
+            "name": "abyss-tools-v0.12.171.apk",
+            "id": 963996021,
+            "download": "https://github.com/abyss-tool/Abyss-Tools/releases/download/v0.12.171/abyss-tools-v0.12.171.apk",
+            "size": 27085825,
+            "sha256": "25f864ba53a72cc0dcf25b62b306a87bbe7d91aeade66ffc04c7c1d54934c4e5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "760378214488d6207978ba1e37e6dc82abc2de72c9f6c67d9b4495158a99b769"
@@ -642365,6 +642365,95 @@
       "results": {
         "unchanged": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2584,
+      "totalApps": 933,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 529,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 757,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 891,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 706,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-29T12:46:25.357597+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
