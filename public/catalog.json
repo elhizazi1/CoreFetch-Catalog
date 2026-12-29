@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T00:46:27.410268+00:00",
+  "generatedAt": "2026-12-29T01:01:51.949066+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -48164,25 +48164,25 @@
       "name": "iCode",
       "shortDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.",
       "longDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.\n\niCode is a phone-first Kotlin and Jetpack Compose development environment for ARM64 Android devices. Supported tablets currently use the same single-surface phone shell at every width; adaptive tablet and landscape layouts remain [roadmap work](docs/roadmap.md#adaptive-tablet-landscape-foldable-and-multi-window-shell). iCode keeps workspaces in the app's private storage, exposes them through Android's system document provider, and gives the editor, Git, search, terminal, language servers, and assistant one consistent view of those files.\n\niCode is local-first: workspace editing, local Git operations, search, and terminal execution do not require an iCode account or hosted workspace. Features that inherently use a network do send data outside the device. These include configured Git remotes, AI and speech providers, remote MCP servers, runtime and tool downloads, updates, reports, and opt-in device facts. See [Privacy](PRIVACY.md) for the exact boundaries.\n\nCapabilities in the current source tree may not yet be in the latest public APK, and some device/provider combinations still need acceptance testing. Check the [changelog](CHANGELOG.md), [documentation status](docs/README.md), and [roadmap](docs/roadmap.md) before relying on a capability for production work.\n\nDownload an APK and its checksum from [GitHub Releases](https://github.com/itzmejanak/iCode/releases), verify the published SHA-256, and install the APK through Android.\n\nThe Linux runtime is a separate, checksum-verified download. iCode requests it when a runtime-backed feature needs it, and you decide whether to begin the download. The APK does not silently download the runtime on first launch. Optional developer tools are installed only when you request or approve them.\n\nPermissions are requested in context and are not all required for ordinary editing:\n\nStable, beta, preview, staging, and debug builds use separate application IDs and data. Published beta and preview builds update only within their own channels. See [Build and release](docs/build-and-release.md#build-types-package-ids-and-channels).\n\nSee [Build and release](docs/build-and-release.md#prerequisites) for the complete prerequisite, variant, signing, CI, and release contract. For a local debug build, install these host prerequisites:\n\nSet `ANDROID_HOME` or provide the SDK path in `local.properties`, then build:\n\ngit clone --recurse-submodules https://github.com/itzmejanak/iCode.git\n\ngit submodule update --init --recursive",
-      "changelog": "### Fixed\n\n- Fixed an immediate startup crash (`NoSuchMethodException: androidx.work.impl.WorkDatabase_Impl.<init>`) in R8-minified release builds introduced by AGP 9.5.3 full-mode shrinking by explicitly keeping reflective constructors for `RoomDatabase`, WorkManager `ListenableWorker`/`InputMerger` implementations, and Ktor `HttpClientEngineContainer` providers.",
+      "changelog": "### Added\n\n- Added accuracy-first on-device speech recognition with automatic language routing across Parakeet, SenseVoice, and Qwen3-ASR, backed by resumable, SHA-256-verified model downloads (#80).\n- Added offline streaming speech with Kokoro and Piper, full-duplex voice input, and a redesigned Voice settings flow for provider, model, and microphone testing (#80).\n\n### Fixed\n\n- Kept installed speech-recognition models available when switching languages, surfaced local TTS synthesis failures after partial playback, and removed voice choices unsupported by single-speaker Piper (#80).",
       "package": "dev.icode.mobile",
       "repository": "itzmejanak/iCode",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.2.1",
-      "version": "1.2.1",
-      "versionName": "1.2.1",
-      "publishedAt": "2026-12-28T13:11:48Z",
-      "versionCode": "10201900",
+      "releaseTag": "v1.3.0",
+      "version": "1.3.0",
+      "versionName": "1.3.0",
+      "publishedAt": "2026-12-28T22:06:11Z",
+      "versionCode": "10300900",
       "icon": "https://raw.githubusercontent.com/itzmejanak/iCode/08ae73751de9600c4e1b793e0e2ae4fe7498821c/app/src/beta/res/drawable-hdpi/icode_launcher_art.png",
-      "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.2.1",
+      "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.3.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
-        "name": "iCode-1.2.1-arm64-v8a.apk",
-        "size": 23331160,
-        "download": "https://github.com/itzmejanak/iCode/releases/download/v1.2.1/iCode-1.2.1-arm64-v8a.apk",
+        "name": "iCode-1.3.0-arm64-v8a.apk",
+        "size": 33960601,
+        "download": "https://github.com/itzmejanak/iCode/releases/download/v1.3.0/iCode-1.3.0-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -48201,6 +48201,9 @@
           },
           {
             "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+          },
+          {
+            "name": "android.permission.MODIFY_AUDIO_SETTINGS"
           },
           {
             "name": "android.permission.POST_NOTIFICATIONS"
@@ -48248,7 +48251,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 36,
-        "downloadCount": 22,
+        "downloadCount": 18,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "9540af0ae1228a4be023bd4b92a2b18ccc898c2f0acc5aa01e63b14b62472f67"
@@ -74421,26 +74424,26 @@
       "name": "A11yMCP",
       "shortDescription": "`Main (Display 0)` · `Virtual (Device Resolution PiP)` · `Desktop (1920×1080 PiP)` automatically toggles focus isolation, with 4-way VD window modes (**`ON (PiP) / Pill / Neon Bubb",
       "longDescription": "`Main (Display 0)` · `Virtual (Device Resolution PiP)` · `Desktop (1920×1080 PiP)` automatically toggles focus isolation, with 4-way VD window modes (**`ON (PiP) / Pill / Neon Bubble / OFF (Headless)`**) and a clean floating **Return to PiP** pill (tap to return, drag to move, long-press to hide).\n\nCollapse PiP into a top-center pill or command-reactive circular neon bubble, and run background VD automation without unlocking Display 0.\n\nRotating Gemini 5-color border on Display 0 (with 1-tap `[■ Stop]`), AMOLED black overlay, and 3 synthesized stereo completion chimes (**Glass / Velvet / Pulse**) with matched haptics.\n\nWorks across Main, Virtual, and Desktop displays with a 26-tool ultra-slim schema, `1005:C \"Store | Free delivery\"` compact lines (auto-aggregating non-clickable card text), piggybacked `ui_diff`, and autonomous Fast↔Full mode switching via `a11y_set_tool_mode`.\n\nIn-place overlay choice/confirm/input dialogs without switching apps, non-blocking CAPTCHA/OTP handover banner, and touch-passthrough pointer with multiline guide banner (`watch_gone`/`watch_text` auto-finish).\n\nVolume-Down triple-press killswitch, **3 MCP Security Guards** (`RiskGuard`, sensitive action confirmation sheet, and app screenshot block) with an **Apply to routines** toggle (default: bypass for local/scheduled routines), 26 Korean finance/auth app block preset, **Screen Lease (`Lock` / `Allow`)** toggle under `Control/Status → Display`, and Full-only **Shizuku ON/OFF glass widgets (2×1 & 1×1)**.\n\nBlocks new pairing requests with `HTTP 403`; opens permanently via switch or for 5 minutes when issuing an OTP.\n\nSupports PKCE S256, Device Flow, and 5-minute single-use OTPs with brute-force exponential backoff.\n\nSwitch between public `https://..ts.net` Funnel and private Tailnet mode directly inside the app.\n\nRun saved JS routines with zero AI latency and inspect full-screen scripts/logs.\n\nExtract 5-script text (Korean/Latin/Japanese/Chinese/Devanagari) and exact screen tap coordinates via `a11y_ocr(from_screen=true)` without spending vision tokens. Download from 9 curated GGUF presets (Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B, or custom `.gguf`) in **`Settings → Local LLM`** with **Vulkan → OpenCL → CPU** staged fallback, native GPU/PSS/RSS memory dashboard, non-blocking async model switch/unload, instant-cancel downloads, an autonomous on-device agent controlling all registered `a11y_*` MCP tools (`a11y_local_llm(action=\"agent\")` with a 2-tier tool catalog, on-demand screen capture, `a11y_find_tools`, 1–30 max steps, and log clear), plus **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, and `Last-Event-ID` SSE replay)**.\n\nDaily/weekly/interval/one-shot schedules with **Go to target** jumps (Back returns to origin tab), last-tab persistence, and long-press vertical drag-and-drop card reordering across Favorites, Routines, Schedules, and Triggers.",
-      "changelog": "## A11yMCP v2026.12.28-31\n\n### 주요 변경사항\nAdd SpeechRecognizer generation guard, 3.5s onReadyForSpeech watchdog, listener detachment on destroy, and automatic fallback to standard SpeechRecognizer if on-device engine hangs\n\n### 커밋 내역 (v2026.12.28-30..v2026.12.28-31)\n- Fix SpeechRecognizer silently stalling after repeated calls with watchdog and fallback (`aba3d31`)",
+      "changelog": "## A11yMCP v2026.12.29-03\n\n### 주요 변경사항\nRelease v2026.12.29-03: fix home command self-UI tap, prevent phantom fullscreen stop-pill triggers, instant voice listen on Vision pill tap\n\n### 커밋 내역 (v2026.12.29-02..v2026.12.29-03)\n- Fix self-UI tap on home command, prevent phantom fullscreen stop-pill triggers, and make Vision voice pill tap start listening immediately (`fb92d16`)",
       "package": "com.djjproject.a11ymcp",
       "repository": "djjproject/a11ymcp",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2026.12.28-31",
-      "version": "2026.12.28-31",
-      "versionName": "2026.12.28-31",
-      "publishedAt": "2026-12-28T13:38:31Z",
-      "versionCode": "875",
+      "releaseTag": "v2026.12.29-03",
+      "version": "2026.12.29-03",
+      "versionName": "2026.12.29-03",
+      "publishedAt": "2026-12-28T22:10:39Z",
+      "versionCode": "878",
       "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
       "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
-      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.28-31",
+      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.29-03",
       "embeddedIcon": "data:image/webp;base64,UklGRtQIAABXRUJQVlA4IMgIAACQKACdASqAAIAAPj0ci0QiIaESiZ44IAPEsQCQAL0nqlIfynNX84eF+Y9PH13/xPuZ7VHmDfq50vv2b9SH8c/tX+19pL/PeqH/UeoB/Of8l1l/oAfqr6Z37M/Cd+2n7Z/Af+xH/qvRP9TXof6/hf+HWJbe7wAdVZqNRSHgfUAPyx6Df/V5jPpb2Ef1p/5/rAewP9lPZL/ZY4rW0pBdK7z9BtaZIivSsKIwcP/HTakTfW3Dz2cMQgaeKJ6u8BqYqbA48H1WfFWCUmH9y13niQi+gNadiisL6036uKMxUZ1yc8VYkhiFXOeUGWK656XRCfbOt06YnyLBTkQQaPBDcnIUSVLWjYi1fWNZq5Ssbgn/0/Z7uQFnOctyriigye4AEgSiD6zrqQg2Fgiaw2+nq3ARYx8oIe2igQJ92Iiod3DLb72cAgzVjz1ZWKKcTwAA/v1S0rf/lfvmr7k9z/4LgARurQWfY0lVt7TzChAuHPsR6eNlRxxquxe2+TrQcrnJPJxbfPxseV70UEqDlpBO+06J+59jTi+R90DTgR72i+G8L3heYcFdD0WEk5A9rsLV9Pj+u/stB3bCpscPhK75gN3eSOf90qGntptDdI88F+FZLTlN91zzH9PfiEOHy3zYq4mUqJQs175n/zP2inIZqatGrxnv1sAG/Z+nfPUQT8D6xZFDBwEUgVP/hHSLyYfNEZQbF6K9z0yjr7aKIH8RRFN1MckmsvCKvsR1EBEnLP3dGR96Nxo18svN+q+jjHxTO32Q3NN5QMJEFmCngECCACyyOcUXQ+r5EQyC5PuIv6RKdkmnyNkk+k7vSX1Xu9g3TeTQAy/A79oA0WX0OxOrRiOlleN8y6WXFUtTMDw3LEl0xUbuGgbtvgB9BW25nbOb44U6VbbtipKT2L2gZWo7cCCYMwjjodlPC62j5G+fRID3VvScbfLvlP+FWreEHvB+10Png0YV2887IrFf+64z75E53vogn2hfS62thWs9zEeKaVz+DTL9CI6WtGC/Ijqq5MBdv1uevu4mPlX2+uogc1+dTXnO5Q6+b4hueJ1X3OsKOEmairUCGbF5pHUzyaBJc11z+3Rhk8inTkB16sfesNTVY1WihyMlKhd2ZfIJD+jLb+Kr+JrWoUNWNjn82/zmq/CQfZg7N74wGBHw+Ghc0fcgfHnM8YU1Z3/+VajCm1/+gryDkhZJfs7ekdUXDdm6PM7bjCM/pjTsLzFwEgjUpCrkFA5/q1MQ6MgxZlgWHzqFjmbzL7Qe9hx6vZlvHmDM2+pApHZE10Uc7+Ikjh84Jd1vQMbv0HRS+OoMIoPdK5e7N5tBfDapwtZUEDhum9Iqh/n8hyHLflTp+KsM3GMPZDuftivAbK0uCd7jo+PxBkf6ZDq4rd4XE8ipxNz+yJ/sVQC84vbrwJXxaaHR2+9z0PdsuouSjeBRIGwuGx308xcokAlTn3RpyUMSXvGRKdGLLHbMmY5yPcbWKjpJqc0ho7/OssXmJwbq4HNfk5GwWENXKaM2+BEmO6Qp4h8tMmrk4iKr2Kzo4xSi+JmZtgIybuTE0/mvoyuLUEw7pDB9XI3YpwmI5Ieff0rzp/1tqyzBwVRkTAneDLB48tnbXmaM8V9MIO9S6lj2mRRXwyqxn2aTGyX4fkP/6PcU5FIFqlohPnBu5L7kySdamyG6TjV2VA89FIlUzPTxKr8t1ogzQa6wsN5a6trZvlZHS2Uh4o0P+ol0F2Z2ukOnFbWOGxSYHGcv9RnkIiFQ+7vA4iygweutzeSAmzBwg5Xi6L6PNwIEDT6sIGz8eDc1IGXRt2znvljGnxaTHllhCWEMFPcuDv6COPPU4m/6ydxh9EO8j/PfwAPIJMFD7Apop+knAVtVVsHffPx/XphY6BD26KUVrhbsu/fG3X/fFOtMOXvVQ0vVms3MrJHCO5Y8GYAc2DSuCAYxJ3TX3y2RxzWMCCSeLQNYZZZm++Qsn8lUL9m26gieqEOGEuILiDtmLSn7D7IkY2ppZMBxEKHQ3SKt6GXf2YQ3PlWAxrjm3Xp0GPX6U9H/XxBAdA9xr7OZWubYoJROfrFkHirDcVUk9VZXENIfbtyEupIJWYIZUVnRRckLUWIBEQNRjkeW7mWQOoG+i4lBaoD0hovDawrZfbeWCBscwBs6i3ldgXCsD7AkxTv6Q0fALwe7clCTEfk0Gl2liDuOK9RT2jT8Eyw7/g3z6ltFFxahtBj56y4oEn7tGDenvnWN7qkKQv8HGeW3e78fykTGfUJFBK/ZEjVeiYosS4ZPknKwPJkdbwSSdn5Khh1e9UkfKdpbDCR1zrbLHOFXSdbFqDPEbqvsRelE58TTy2+0lKAbUy+C7AL25vHMCf6rY7jH4v2/YL7M8Oj8HGAvbpDrsMY2rW8pZupHzvi7uTEMbVC678VbqIaSeLv12dxvd+r9U0onYXi/lfPtOBQfoF9rcNJxqyfP+rnhWrjn1BHkGCQ4/SRXFy1udeFBUcpYdPoPTf0M2BwoqcwyxP1TJjoCKhgnuWDCD6zWieapnY7XcCgGtf+G5ofQlTp+82jOLx8vJtmTYCIGy8e/R0LaExt3atqI4pOpgZI59o7PjmZZZ2l/oiihc+zk753KVEr19dP7pw6PTBuuQhDyjoqxLQQoJD705RsBsAy66FnzOmyvZqLMDQcgbR8+m5kHhKlHG1NgmKOPTSWHXl6OGzY1lbui/DBejXvZVxKB7QxcESw5Lb2FWy8mGYXlizZ+zuAdqYyvlhwLl1KmsU7Wvds528NKSjgwzWR17X7bIrN8ZSfn3uTEOOPvYlBCYLVPD+i2BNO6SwAVO48N+FZj/8XXTQjVG4VtLz8Hrq6Qej2vKKZHLA/LNOeG1DoLT8Lxj6KfifhcLy//u6bebf26etJ0x/vvcs0hA881fJ8kyxVs3XFovWTVYYCMY63YpvWiRQzSbiUms+xAzUzcUdQeWOFaWLPpKhcpG/CyUjs6qPvqIkr30rVO/e3VES2YjsAA",
       "githubStars": 20,
       "apk": {
         "name": "a11ymcp-full.apk",
-        "size": 27409735,
-        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.28-31/a11ymcp-full.apk",
+        "size": 27413831,
+        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.29-03/a11ymcp-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -74574,7 +74577,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 13,
+        "downloadCount": 15,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
