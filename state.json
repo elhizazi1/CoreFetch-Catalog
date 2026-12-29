@@ -468837,9 +468837,9 @@
       "apps": [
         {
           "name": "TaDuwa (ph.taduwa.app — v1.0.2)",
-          "shortDescription": "TaDuwa is a native Android companion app (Java 17 and Android Framework XML Views) for launching installed games, checking device readiness, recording gameplay, and applying option",
-          "longDescription": "TaDuwa is a native Android companion app (Java 17 and Android Framework XML Views) for launching installed games, checking device readiness, recording gameplay, and applying optional Game Boost presets.\n\nTo avoid any confusion about how TaDuwa works:\n\nPowered by [Shizuku](https://shizuku.rikka.app/) (`UID 2000` shell via Android Wireless Debugging — no root required) through an isolated AIDL `UserService`:\n\nDeclared in [`app/src/main/AndroidManifest.xml`](app/src/main/AndroidManifest.xml):\n\n.\\gradlew.bat assembleDebug testDebugUnitTest lintDebug --no-daemon\n\n.\\gradlew.bat assembleRelease testDebugUnitTest lintRelease --no-daemon\n\nTo investigate gameplay lag or recording overhead, use the [MLBB performance benchmark](docs/mlbb-performance-benchmark.md) and its results template. The checklist below is for functional smoke testing, not an FPS comparison.\n\nSelect **Mobile Legends: Bang Bang** in Play Hub. You don't need to add or install another game. This pass covers the Mobile Legends preset; switching between games and keeping their presets separate are outside its scope.\n\n1. **Play Hub and recording:** Change a recording or audio preference, leave and reopen TaDuwa, and confirm the Mobile Legends preset kept your choice. Use **Play only** to launch without starting a recording. Then try **Record & Play** with the Floating Pop Icon enabled and allow Android's screen-capture prompt. Pause, resume, and stop a short recording from the icon, then play the saved clip from `Movies/TaDuwa`.\n\n2. **Keep Alive and live verification:** With Shizuku connected, open **Game Boost** for Mobile Legends. Note your original Data Saver setting. With **Network stability** on, pick an installed companion app in **Keep Alive Apps** if you have one, then tap **Apply Boost Now**. Use **Verify Active Boost** to check the active settings and Data Saver exemptions. Keep Alive tells TaDuwa not to stop selected apps and gives them a Data Saver exemption during Network Stability; it doesn't prevent Android itself from closing them.\n\n3. **Quick Restore:** Confirm no routine Boost notification appears during a boosted run. Try **Restore** from the Floating Pop Icon during a recording, then try **Restore Tweaks** in Game Boost on a separate run. Both should end the boost and return the settings it changed to their pre-boost values.\n\n4. **Auto-restore:** Turn on **Auto-restore after match** and **Auto-apply when tapping Play in Play Hub**, then launch Mobile Legends from TaDuwa. Briefly switch out and return before a minute is up; boost should stay active. Leave the game in the background for about a minute, then check that Game Boost shows no active session and Data Saver is back to its original setting. This uses foreground detection, not the end-of-match screen. If restore is pending, reconnect Shizuku and reopen TaDuwa.",
-          "changelog": "### What changed\n- Game-audio recording now retains pending PCM during brief encoder stalls, submits complete audio frames, and bounds retries and shutdown waits.\n- Removed the two manual TCP tests. Wired connections now show as Connected; Boost network controls and restore remain in place.\n\n### Install\nAndroid 10 or newer. TaDuwa-v1.0.2.apk and TaDuwa.apk are identical, signed with the same certificate as v1.0.1. Verify either file against the attached SHA-256 checksum.\n\n### Verification\n58 unit tests passed and debug and release builds succeeded. Real-device FPS and audio-sync validation are pending; this release does not claim zero gameplay impact.",
+          "shortDescription": "TaDuwa is a native Android companion app (Java 17 and Android Framework XML Views) for launching installed games, recording gameplay, and applying optional Game Boost presets.",
+          "longDescription": "TaDuwa is a native Android companion app (Java 17 and Android Framework XML Views) for launching installed games, recording gameplay, and applying optional Game Boost presets.\n\nTo avoid any confusion about how TaDuwa works:\n\nPowered by [Shizuku](https://shizuku.rikka.app/) (`UID 2000` shell via Android Wireless Debugging — no root required) through an isolated AIDL `UserService`:\n\nDeclared in [`app/src/main/AndroidManifest.xml`](app/src/main/AndroidManifest.xml):\n\n.\\gradlew.bat assembleDebug testDebugUnitTest lintDebug --no-daemon\n\n.\\gradlew.bat assembleRelease testDebugUnitTest lintRelease --no-daemon\n\nSelect **Mobile Legends: Bang Bang** in Play Hub. You don't need to add or install another game. This pass covers the Mobile Legends preset; switching between games and keeping their presets separate are outside its scope.\n\n1. **Play Hub and recording:** Change a recording or audio preference, leave and reopen TaDuwa, and confirm the Mobile Legends preset kept your choice. Use **Play only** to launch without starting a recording. Then try **Record & Play** with the Floating Pop Icon enabled and allow Android's screen-capture prompt. Pause, resume, and stop a short recording from the icon, then play the saved clip from `Movies/TaDuwa`.\n\n2. **Keep Alive and verification:** Select a companion app to exclude from background quieting, apply a boost and verify the active session. Confirm Data Saver and Private DNS remain unchanged.\n\n3. **Quick Restore:** While boost is active, open the Floating Pop Icon during a recording and tap **Restore**. On a separate boosted run, try **Restore Tweaks** in the Game Boost notification (allow notifications if needed). Either action should end the boost and return the settings it changed to their pre-boost values. If a shortcut isn't available, use **Restore Tweaks** in Game Boost.\n\n4. **Auto-restore:** Select a non-Off Boost profile again. Turn on **Restore after leaving game** and **Auto-apply when tapping Play in Play Hub**, then launch Mobile Legends from TaDuwa. Briefly switch out and return before a minute is up; boost should stay active. Leave the game in the background for about a minute, then check that the boost notification cleared and the original Game Mode and DND settings are restored. This uses foreground detection, not the end-of-match screen. If restore is pending, reconnect Shizuku and reopen TaDuwa.\n\nConnect a physical Android device with **USB Debugging** enabled and accept the RSA prompt:",
+          "changelog": "### What changed\n- Play Hub coordinates Boost and recording with a four-second budget for optional setup. If a settings change is in progress, launch waits for completion or a rollback attempt.\n- Boost closes only supported apps you select for each game. Quick Restore is available from the Boost notification. Recovery checks Game Mode and Do Not Disturb settings and preserves newer DND choices.\n- Recording moves setup and finalization off the main thread, uses more conservative capture targets, and can suggest a lighter preset after sustained heat.\n- Removed Device Check and new network tweaks. Recovery remains available for saved changes from older versions.\n\n### Install\nAndroid 10 or newer. TaDuwa-v1.0.3.apk and TaDuwa.apk are identical, signed with the same Android Debug certificate as v1.0.2. Verify either file against the attached SHA-256 checksum.\n\n### Verification\nAll 81 unit tests passed in both debug and release builds. Both builds and Android lint checks passed. Real-device FPS, audio sync, and background recovery still need validation. No FPS or latency improvement is guaranteed.",
           "icon": "https://raw.githubusercontent.com/samananias/ta-duwa/10b0bd5a5012cd5caa5ee83571a98f12262dd425/design/fiesta-icons-evidence/02-launcher-variants.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -468875,26 +468875,23 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.0.2",
-          "version": "1.0.2",
-          "versionName": "1.0.2",
-          "versionCode": "10",
-          "releaseUrl": "https://github.com/samananias/ta-duwa/releases/tag/v1.0.2",
-          "publishedAt": "2026-12-01T03:53:59Z",
+          "releaseTag": "v1.0.3",
+          "version": "1.0.3",
+          "versionName": "1.0.3",
+          "versionCode": "11",
+          "releaseUrl": "https://github.com/samananias/ta-duwa/releases/tag/v1.0.3",
+          "publishedAt": "2026-12-29T12:51:04Z",
           "apk": {
-            "name": "TaDuwa-v1.0.2.apk",
-            "id": 815669950,
-            "download": "https://github.com/samananias/ta-duwa/releases/download/v1.0.2/TaDuwa-v1.0.2.apk",
-            "size": 235295,
-            "sha256": "86b8aa0f032290a1917410a335cfd12d950211904339a779e4ca91516c37ff96",
+            "name": "TaDuwa-v1.0.3.apk",
+            "id": 965080169,
+            "download": "https://github.com/samananias/ta-duwa/releases/download/v1.0.3/TaDuwa-v1.0.3.apk",
+            "size": 235239,
+            "sha256": "70b2d891c4db05fde9fe6a335cd97d1e4a734c1d362b5b126b5a78df063115fc",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1d043592ff3cd58890adb3cc2f087e54098b30cc0f809decc59fdc4f690330b0"
             ],
             "manifestPermissions": [
-              {
-                "name": "android.permission.ACCESS_NETWORK_STATE"
-              },
               {
                 "name": "android.permission.ACCESS_WIFI_STATE"
               },
@@ -468925,25 +468922,22 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 36,
-            "downloadCount": 25
+            "downloadCount": 4
           },
           "variants": [
             {
               "name": "TaDuwa.apk",
-              "id": 815669953,
-              "download": "https://github.com/samananias/ta-duwa/releases/download/v1.0.2/TaDuwa.apk",
-              "size": 235295,
-              "sha256": "86b8aa0f032290a1917410a335cfd12d950211904339a779e4ca91516c37ff96",
-              "versionCode": "10",
-              "versionName": "1.0.2",
+              "id": 965080173,
+              "download": "https://github.com/samananias/ta-duwa/releases/download/v1.0.3/TaDuwa.apk",
+              "size": 235239,
+              "sha256": "70b2d891c4db05fde9fe6a335cd97d1e4a734c1d362b5b126b5a78df063115fc",
+              "versionCode": "11",
+              "versionName": "1.0.3",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1d043592ff3cd58890adb3cc2f087e54098b30cc0f809decc59fdc4f690330b0"
               ],
               "manifestPermissions": [
-                {
-                  "name": "android.permission.ACCESS_NETWORK_STATE"
-                },
                 {
                   "name": "android.permission.ACCESS_WIFI_STATE"
                 },
@@ -468974,7 +468968,7 @@
               ],
               "minSdkVersion": 29,
               "targetSdkVersion": 36,
-              "downloadCount": 7
+              "downloadCount": 5
             }
           ],
           "publisherMetadataMatched": false
@@ -643307,6 +643301,94 @@
       "publisherClassified": 1,
       "reviewEntries": 563,
       "verifiedGitHubAPKs": 706,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-29T16:01:44.673827+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2584,
+      "totalApps": 933,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 529,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 757,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 891,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 707,
       "pendingVerifiedDownloads": 211,
       "betaVerifiedBuilds": 125,
       "separateSignedSources": 0,
