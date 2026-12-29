@@ -151107,7 +151107,7 @@
           "name": "FramePulse",
           "shortDescription": "It relies strictly on real Android system APIs and reports device capability status transparently rather than using placebo RAM cleaners or `am kill-all`.",
           "longDescription": "It relies strictly on real Android system APIs and reports device capability status transparently rather than using placebo RAM cleaners or `am kill-all`.\n\nA[FramePulse AppKotlin + Compose] -->|Tier 1 Standard| B[Android APIsChoreographer · Battery · RAM]\n\nA -->|Tier 2 Shizuku UID 2000| C[System ServicesSurfaceFlinger · GameManager · PowerHAL]\n\nA -->|Overlay & Widget| D[Floating HUD & Home Widget]\n\nA -->|HTTPS / SHA-256 Proof| E[Cloudflare WorkersVerified Leaderboard]\n\n1. Download the latest APK from [**GitHub Releases**](https://github.com/hinaaaq/FramePulse/releases).\n\n2. Install the APK and grant **Display over other apps** in the **Setup** tab.\n\n3. *(Optional)* Start [**Shizuku**](https://shizuku.rikka.app/) and authorize FramePulse in **Setup** to enable Tier 2 telemetry (`SurfaceFlinger`, Game Mode, and Power HAL).\n\nAll official builds are signed with a persistent release keystore, so updates install directly over previous versions without losing settings or benchmark history.\n\nFramePulse is free and open source without ads or paywalls. Optional support: [Tako](https://tako.id/Lazyperson).\n\nCopyright © 2026 **Shin ([@hinaaaq](https://github.com/hinaaaq))**. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md).",
-          "changelog": "## FramePulse v1.4.0\n\n### Added\n- **Resizable Home Screen Widget (`1×1` to `4×2`) & 3 Live Styles:** Adaptive 5-tier widget layouts (`mini`, `tall`, `bar`, `medium`, `full`) responding to `onAppWidgetOptionsChanged`, with selectable **Liquid Glass**, **Slate Dark**, and **Frosted Light** styles, ripple feedback, live status indicator, RAM progress bar, and 1-tap HUD toggle.\n- **Custom Gallery App Icon with Interactive Cropper:** Choose any photo from gallery with automatic EXIF orientation correction, frame with pan/pinch/zoom slider (`512×512` OOM-safe PNG), customize the label, and pin an adaptive Home Screen shortcut while updating the in-app header logo.\n- **Sub-Tab Navigation:** Organized Monitor, Apps/Games, and Setup into focused segmented sub-tabs with smooth color transitions to reduce scroll density.\n- **Dedicated Beta CI Pipeline & Repo Templates:** Added `beta.yml` pre-release workflow, redesigned Slate Clean `docs/banner.svg`, and added GitHub Issue & PR templates.\n\n### Changed\n- **Slate Clean Default UI:** Overhauled default palette (`#0C0F14` / `#141820` / `#3B82F6`), balanced two-column card heights (`IntrinsicSize.Min`), harmonized header/support accents, and refined vector iconography for general-purpose clarity.\n- **Full 5-Language Localization:** Completed end-to-end localization across English, Indonesian, Japanese, Spanish, and Portuguese (including Setup badges, What's New dialog, widgets, and custom icon tools).\n\n### Fixed\n- **One UI Widget Pin Preview & Text Overlap:** Replaced theme-dependent `?android:attr/progressBarStyleHorizontal` with `@android:style/Widget.ProgressBar.Horizontal`, added `previewLayout` + `EXTRA_APPWIDGET_PREVIEW`, introduced `widget_framepulse_mini`, calibrated breakpoints, and enabled `includeFontPadding=\"false\"`.\n- **Widget & Overlay State Synchronization:** Fixed HUD toggle race condition via optimistic state + `applicationContext` sticky broadcast, synced widgets on `OverlayService` start/destroy and Quick Settings tile clicks, and added throttled 15s updates while active.\n- **Launcher Icon Alias Cache Cleanup:** Removed legacy `<activity-alias>` entries that prevented launcher icon refreshes on One UI and restored the clean adaptive Slate icon directly on `MainActivity`.\n- **Rotation State & Core Hardening:** Preserved active tab/sub-tab selection across screen rotations (`rememberSaveable`), hardened `ShizukuShell`, `PingProbe`, `NetworkStabilizer` restore paths, Android 8–9 PNG export fallback, SemVer beta-to-stable update checks, and Cloudflare Worker leaderboard validation/rate limiting.\n\n### Installation & Upgrade\n1. Download **`FramePulse-v1.4.0-signed.apk`** below and install directly (no root required).\n2. Signed with the permanent release keystore — updates install directly over previous releases without losing settings or benchmark history.\n\n### Integrity & Verification\n- **SHA-256:** `e4209b9b8a459720b858ea4b1e0c21d7b515c910f2ca856f320209431cba604c`\n- **VirusTotal:** [Check file hash](https://www.virustotal.com/gui/file/e4209b9b8a459720b858ea4b1e0c21d7b515c910f2ca856f320209431cba604c)\n- *APK was submitted automatically to VirusTotal during the build.*",
+          "changelog": "## FramePulse v1.4.1\n\n### Added\n- Documented the visual design system, palette roles, type scale, and accessibility invariants in [`DESIGN.md`](DESIGN.md).\n- Added explicit loading labels, network error recovery with Retry, and actionable empty states to the global leaderboard dialog.\n- Exposed live device capability indicators directly on Monitor Overview without navigating to Setup.\n\n### Changed\n- Recalibrated `TextSecondary` (`#B0BEC5`), `TextMuted` (`#94A3B8`), semantic threshold colors, and theme accents so every text pairing reaches at least `4.5:1` WCAG AA contrast across all 9 themes and the Frosted Light widget.\n- Switched button label contrast selection to WCAG 2.x relative luminance (`contrastOn`) instead of static dark or light foregrounds.\n- Reduced visual noise to one theme accent per screen, reserving status colors strictly for live FPS, thermal, charging, and ping thresholds.\n- Cleaned UI copy across all 5 languages to remove em dashes, decorative arrows, decorative checkmarks, stacked exclamation marks, and all-caps emphasis.\n\n### Fixed\n- Raised every interactive button, chip, tab, and link to a minimum `44dp` touch target height.\n- Added TalkBack `Role` and `selected` semantics on tabs, chips, and theme cards, visible keyboard/D-Pad focus indication, `contentDescription` labels on icon actions, and support for Android's `Remove animations` setting.\n- Replaced low-contrast white text over amber gradients on `DEV` and `OWNER` badges.\n\n### Installation & Upgrade\n1. Download **`FramePulse-v1.4.1-signed.apk`** below and install directly (no root required).\n2. Signed with the persistent release keystore, so updates install directly over previous releases without losing settings or benchmark history.\n\n### Integrity & Verification\n- SHA-256: `184df83932c76a082ac1f7d17ac2e1d2bdde56b0e6844285ed32070ff4a9d9ed`\n- VirusTotal: [Check file hash](https://www.virustotal.com/gui/file/184df83932c76a082ac1f7d17ac2e1d2bdde56b0e6844285ed32070ff4a9d9ed)\n- *APK was submitted automatically to VirusTotal during the build.*",
           "icon": null,
           "banner": "https://raw.githubusercontent.com/hinaaaq/FramePulse/e9bebd2c00e011d1b494f455ec887aaa7b38433d/docs/banner.svg",
           "declaredRequiresShizuku": null,
@@ -151140,18 +151140,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v1.4.0",
-          "version": "1.4.0",
-          "versionName": "1.4.0",
-          "versionCode": "113",
-          "releaseUrl": "https://github.com/hinaaaq/FramePulse/releases/tag/v1.4.0",
-          "publishedAt": "2026-12-12T04:34:12Z",
+          "releaseTag": "v1.4.1",
+          "version": "1.4.1",
+          "versionName": "1.4.1",
+          "versionCode": "114",
+          "releaseUrl": "https://github.com/hinaaaq/FramePulse/releases/tag/v1.4.1",
+          "publishedAt": "2026-12-28T22:07:01Z",
           "apk": {
-            "name": "FramePulse-v1.4.0-signed.apk",
-            "id": 868590910,
-            "download": "https://github.com/hinaaaq/FramePulse/releases/download/v1.4.0/FramePulse-v1.4.0-signed.apk",
-            "size": 6356533,
-            "sha256": "e4209b9b8a459720b858ea4b1e0c21d7b515c910f2ca856f320209431cba604c",
+            "name": "FramePulse-v1.4.1-signed.apk",
+            "id": 961146952,
+            "download": "https://github.com/hinaaaq/FramePulse/releases/download/v1.4.1/FramePulse-v1.4.1-signed.apk",
+            "size": 6361761,
+            "sha256": "184df83932c76a082ac1f7d17ac2e1d2bdde56b0e6844285ed32070ff4a9d9ed",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "58221dc919e70bbd25cfa522c94c341c10680f1ecdbfe23129e12238f3a41248"
@@ -151190,7 +151190,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 185
+            "downloadCount": 8
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -640605,6 +640605,95 @@
     },
     {
       "at": "2026-12-29T00:31:28.183657+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2583,
+      "totalApps": 932,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 528,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 756,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 890,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 705,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-29T00:46:27.410268+00:00",
       "checked": 2,
       "apiRequests": 4,
       "newRepositories": 0,
