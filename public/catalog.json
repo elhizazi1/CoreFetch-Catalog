@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T15:46:27.327490+00:00",
+  "generatedAt": "2026-12-29T15:54:28.138830+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -34006,34 +34006,35 @@
     },
     {
       "name": "Service Keeper",
-      "shortDescription": "Keeps background services, accessibility & notification listeners alive via Shizuku.",
-      "longDescription": "Service Keeper monitors background services, accessibility services, and notification listeners killed or disabled by the system, and automatically restarts or re-enables them using Shizuku for privileged shell access (no root required).\n\n**Key Features:**\n- Monitors background services and restarts them the moment they're killed.\n- Monitors accessibility services and re-enables them if Android revokes access.\n- Monitors notification listeners and re-enables them if disabled by the system.\n- Configurable per-service check interval (5 minutes to 4+ hours).\n- Full timestamped audit log of every detected stop, restart attempt, and outcome.\n- Reschedules all monitors automatically after device reboot.\n- Per-app toggle for restart notifications.\n- App relaunch that restores whatever app you were using afterward, with configurable timing (always, only when idle, only when locked, etc.).\n\nDoes not require or request any network permissions and does not collect or transmit any data.",
-      "changelog": "Switched to bundled Inter font (no more Google Fonts network fetch) and added GPLv3 license and F-Droid/Obtainium metadata. See CHANGELOG.md for full details.",
+      "shortDescription": "Restarts the background services Android kills, using Shizuku. No root.",
+      "longDescription": "Android stops background apps to save battery. Service Keeper notices and starts them again, using Shizuku for the permission to do so. No root needed.\n\nWhat it does:\n\n- Restarts background services the moment Android kills them\n- Puts accessibility and notification access back when it is taken away\n- Shows the last 24 hours on one dial: what stopped, when and for how long\n- Finds the hour an app keeps stopping at, in the week view of History\n- Home screen widget with a Restart button\n- Add apps with one tap, or pick their services one by one\n- Scheduled checks as a safety net, and everything resumes after a reboot\n- Relaunches an app only when you allow it, after a countdown you can snooze, then returns you to what you were doing\n- Automatic backups to folders you choose\n\nMake it yours:\n\n- Six styles: Material 3 Expressive, Material, iOS, Frosted, Android 8 Oreo and Android 4.4 KitKat\n- Liquid glass, wallpaper colours, your own colours, pure black\n- English and Simplified Chinese\n\nRequirements:\n\n- Android 8.0 (API 26) or newer\n- Shizuku, installed and running (started through Wireless debugging, ADB or root)\n\nNo analytics, no ads, and your data stays on your device. The internet permission is only used to check GitHub for a new version, which is off by default.",
+      "changelog": "- Add apps can list every service, with a button to watch an app's running ones\n- Pull down on Add apps to refresh\n- The notification shows when the last check ran",
       "category": "System Tools",
-      "package": "com.shaunkleyn.service_keeper",
+      "package": "me.skln.servicekeeper",
       "repository": "sklndev/Service-Keeper",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.5",
-      "version": "1.0.5",
-      "versionName": "1.0.5",
-      "publishedAt": "2026-09-09T14:38:00Z",
-      "versionCode": "4",
+      "releaseTag": "v2.2.1",
+      "version": "2.2.1",
+      "versionName": "2.2.1",
+      "publishedAt": "2026-12-28T20:18:11Z",
+      "versionCode": "16",
       "icon": "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/android/app/src/main/res/playstore-icon.png",
       "banner": "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/sklndev/Service-Keeper/releases/tag/v1.0.5",
+      "releaseUrl": "https://github.com/sklndev/Service-Keeper/releases/tag/v2.2.1",
+      "embeddedIcon": "data:image/webp;base64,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",
       "screenshots": [
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/1.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/2.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/3.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/4.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/5.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/6.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/7.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/8.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/9.jpg",
-        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/10.jpg"
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/7.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/8.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/9.jpg",
+        "https://raw.githubusercontent.com/sklndev/Service-Keeper/main/fastlane/metadata/android/en-US/images/phoneScreenshots/10.jpg"
       ],
       "publisherMetadataMatched": true,
       "developerProfile": {
@@ -34049,11 +34050,21 @@
           "developer_message": "Built to stop Android from silently killing the background services I actually need running. Open source, feedback and issues welcome."
         }
       },
-      "githubStars": 54,
+      "topics": [
+        "accessibility",
+        "android",
+        "background-service",
+        "flutter",
+        "notification-listener",
+        "service-monitor",
+        "shizuku",
+        "watchdog"
+      ],
+      "githubStars": 55,
       "apk": {
         "name": "app-arm64-v8a-release.apk",
-        "size": 20793164,
-        "download": "https://github.com/sklndev/Service-Keeper/releases/download/v1.0.5/app-arm64-v8a-release.apk",
+        "size": 23159721,
+        "download": "https://github.com/sklndev/Service-Keeper/releases/download/v2.2.1/app-arm64-v8a-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -34065,6 +34076,9 @@
             "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
           },
           {
+            "name": "android.permission.INTERNET"
+          },
+          {
             "name": "android.permission.POST_NOTIFICATIONS"
           },
           {
@@ -34072,6 +34086,9 @@
           },
           {
             "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.REQUEST_DELETE_PACKAGES"
           },
           {
             "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
@@ -34086,7 +34103,7 @@
             "name": "android.permission.WAKE_LOCK"
           },
           {
-            "name": "com.shaunkleyn.service_keeper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            "name": "me.skln.servicekeeper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
           },
           {
             "name": "moe.shizuku.manager.permission.API_V23"
@@ -34094,15 +34111,19 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 1149
+        "downloadCount": 93,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "f9de634863b8c8b59d653908e964f187d35e13fdc26d8c90efc3e2462165debc"
+        ]
       },
       "variants": [
         {
           "name": "app-armeabi-v7a-release.apk",
-          "size": 18166314,
-          "versionCode": "4",
-          "versionName": "1.0.5",
-          "download": "https://github.com/sklndev/Service-Keeper/releases/download/v1.0.5/app-armeabi-v7a-release.apk",
+          "size": 21254883,
+          "versionCode": "16",
+          "versionName": "2.2.1",
+          "download": "https://github.com/sklndev/Service-Keeper/releases/download/v2.2.1/app-armeabi-v7a-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -34114,6 +34135,9 @@
               "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
             },
             {
+              "name": "android.permission.INTERNET"
+            },
+            {
               "name": "android.permission.POST_NOTIFICATIONS"
             },
             {
@@ -34121,6 +34145,9 @@
             },
             {
               "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.REQUEST_DELETE_PACKAGES"
             },
             {
               "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
@@ -34135,7 +34162,7 @@
               "name": "android.permission.WAKE_LOCK"
             },
             {
-              "name": "com.shaunkleyn.service_keeper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              "name": "me.skln.servicekeeper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
             },
             {
               "name": "moe.shizuku.manager.permission.API_V23"
@@ -34143,14 +34170,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 35,
-          "downloadCount": 93
+          "downloadCount": 16,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f9de634863b8c8b59d653908e964f187d35e13fdc26d8c90efc3e2462165debc"
+          ]
         },
         {
           "name": "app-release.apk",
-          "size": 54438229,
-          "versionCode": "4",
-          "versionName": "1.0.5",
-          "download": "https://github.com/sklndev/Service-Keeper/releases/download/v1.0.5/app-release.apk",
+          "size": 62455974,
+          "versionCode": "16",
+          "versionName": "2.2.1",
+          "download": "https://github.com/sklndev/Service-Keeper/releases/download/v2.2.1/app-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -34162,6 +34193,9 @@
               "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
             },
             {
+              "name": "android.permission.INTERNET"
+            },
+            {
               "name": "android.permission.POST_NOTIFICATIONS"
             },
             {
@@ -34169,6 +34203,9 @@
             },
             {
               "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.REQUEST_DELETE_PACKAGES"
             },
             {
               "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
@@ -34183,7 +34220,7 @@
               "name": "android.permission.WAKE_LOCK"
             },
             {
-              "name": "com.shaunkleyn.service_keeper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              "name": "me.skln.servicekeeper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
             },
             {
               "name": "moe.shizuku.manager.permission.API_V23"
@@ -34191,14 +34228,18 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 35,
-          "downloadCount": 1684
+          "downloadCount": 39,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f9de634863b8c8b59d653908e964f187d35e13fdc26d8c90efc3e2462165debc"
+          ]
         },
         {
           "name": "app-x86_64-release.apk",
-          "size": 21964587,
-          "versionCode": "4",
-          "versionName": "1.0.5",
-          "download": "https://github.com/sklndev/Service-Keeper/releases/download/v1.0.5/app-x86_64-release.apk",
+          "size": 24542928,
+          "versionCode": "16",
+          "versionName": "2.2.1",
+          "download": "https://github.com/sklndev/Service-Keeper/releases/download/v2.2.1/app-x86_64-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -34210,6 +34251,9 @@
               "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
             },
             {
+              "name": "android.permission.INTERNET"
+            },
+            {
               "name": "android.permission.POST_NOTIFICATIONS"
             },
             {
@@ -34217,6 +34261,9 @@
             },
             {
               "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.REQUEST_DELETE_PACKAGES"
             },
             {
               "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
@@ -34231,7 +34278,7 @@
               "name": "android.permission.WAKE_LOCK"
             },
             {
-              "name": "com.shaunkleyn.service_keeper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              "name": "me.skln.servicekeeper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
             },
             {
               "name": "moe.shizuku.manager.permission.API_V23"
@@ -34239,18 +34286,12 @@
           ],
           "minSdkVersion": 26,
           "targetSdkVersion": 35,
-          "downloadCount": 40
+          "downloadCount": 6,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f9de634863b8c8b59d653908e964f187d35e13fdc26d8c90efc3e2462165debc"
+          ]
         }
-      ],
-      "topics": [
-        "accessibility",
-        "android",
-        "background-service",
-        "flutter",
-        "notification-listener",
-        "service-monitor",
-        "shizuku",
-        "watchdog"
       ]
     },
     {
