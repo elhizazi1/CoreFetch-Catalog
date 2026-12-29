@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:32:41.116419+00:00",
+  "generatedAt": "2026-12-29T01:46:40.401023+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -79154,23 +79154,23 @@
     {
       "name": "ScrollIt (Internal Samsung Auto-Scroll Tool)",
       "shortDescription": "ScrollIt is a Kotlin Android app for internal use on Samsung phones. It provides:",
-      "longDescription": "ScrollIt is a Kotlin Android app for internal use on Samsung phones. It provides:\n\n1. **Main app screen** for permission setup and advanced tuning.\n\n2. **Floating overlay** for runtime control of downward auto-scroll in other apps.\n\nAndroid cannot install it over the earlier debug builds. Uninstalling clears\n\nlocal settings. If you choose to switch, note your speed, mode and motion\n\nsettings first. After a fresh install, restore those settings and grant the\n\npermissions for your chosen mode again.\n\nare linked from the main screen. Version 1.0.1 asks for explicit Accessibility\n\ngesture consent and removes unused screen-content retrieval capability.\n\n1. **Draw over other apps** (`SYSTEM_ALERT_WINDOW`)\n\n3. **Foreground service** (overlay runs as foreground service)\n\nTouch mode needs no Shizuku. Use the steps below only for AutoScroll. AutoScroll uses a continuous touch stream because many Android apps ignore mouse-wheel events, including Ultimate Guitar Tabs.",
-      "changelog": "**Install ScrollIt with `scrollit-v1.0.1.apk` under Assets.** The source code archives are for inspection.\n\n### Moving from 1.0.0 or a beta\n\nThis is the first ScrollIt release signed with the permanent release key. Android cannot install it over the previous debug builds. You can keep your current version. If you choose to switch, note your speed, mode and motion settings first. **Uninstalling deletes local settings.** Install 1.0.1 fresh, restore those settings and grant the permissions for your chosen mode again.\n\n### What changed\n\n* Scrolling stays stopped after interruptions and mode changes. Reopening the minimized overlay restores the controls.\n* AutoScroll now cancels a rejected touch release before starting another gesture.\n* Touch mode asks for consent and no longer requests access to screen contents. You can open the [privacy and data deletion instructions](https://majkey25.github.io/scrollit/) from the app.\n\n### Verify the download\n\n* Android package `cz.teply.scrollit`, version 1.0.1, build 8\n* APK SHA-256 `71473bc8efea49fa0947ad47511ffee609889c5c0e13547d3798812f8b40307c`\n* Signing certificate SHA-256 `13625792bdfff51eb3d376c517cda925933dc157eb6f242e1dbb49f4864c9563`\n\nThe release APK passed signature and alignment checks. All 47 unit tests passed. The Shizuku touch recovery tests used simulated input. Live Shizuku scrolling remains unverified for this build.",
+      "longDescription": "ScrollIt is a Kotlin Android app for internal use on Samsung phones. It provides:\n\n1. **Main app screen** for permission setup and advanced tuning.\n\n2. **Floating overlay** for runtime control of downward auto-scroll in other apps.\n\nAndroid cannot install it over the earlier debug builds. Uninstalling clears\n\nlocal settings. If you choose to switch, note your speed, mode and motion\n\nsettings first. After a fresh install, restore those settings and grant the\n\npermissions for your chosen mode again.\n\nStart with **Touch** for ordinary swipes. If the floating controls appear but the page stays still, check the service for the selected mode.\n\nOverlay[\"Allow drawing over other apps\"] --> Mode{\"Scroll mode\"}\n\nMode -->|Touch| A[\"Enable ScrollIt Accessibility\"]\n\nMode -->|AutoScroll| B[\"Start Shizuku and authorize ScrollIt\"]\n\nA --> Swipe[\"Repeated gestures\"]",
+      "changelog": "**Install ScrollIt with `scrollit-v1.0.2.apk` under Assets.** If you use version 1.0.1, install the update over it to keep your settings.\n\n### What changed\n\nAutoScroll now reuses the data for each touch and calculates its speed profile when scrolling starts or the speed changes. The 16 ms interval and all 30 speed levels stay the same. See [#21](https://github.com/Majkey25/scrollit/pull/21).\n\n### Moving from 1.0.0 or a beta\n\nAndroid requires a fresh install because ScrollIt has used a different signing key since 1.0.1. **Uninstalling deletes local settings.** Record your speed, mode and motion settings first. After installation, restore them and grant the permissions for your mode.\n\n### Verification\n\nThe [release build](https://github.com/Majkey25/scrollit/actions/runs/52403056833) ran unit tests, lint and APK builds. The signed APK passed signature and alignment checks. Simulated input covered pointer reuse and cancellation. Live Shizuku scrolling was outside this verification.\n\n* Android package `cz.teply.scrollit`, version 1.0.2, build 9\n* APK SHA-256 `4986421abeae8feddc252bf12c7e5d88e48321e9eaef702a2e985e1a6757ac54`\n* Signing certificate SHA-256 `13625792bdfff51eb3d376c517cda925933dc157eb6f242e1dbb49f4864c9563`",
       "package": "cz.teply.scrollit",
       "repository": "Majkey25/scrollit",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.1",
-      "version": "1.0.1",
-      "versionName": "1.0.1",
-      "publishedAt": "2026-12-12T20:32:50Z",
-      "versionCode": "8",
-      "releaseUrl": "https://github.com/Majkey25/scrollit/releases/tag/v1.0.1",
+      "releaseTag": "v1.0.2",
+      "version": "1.0.2",
+      "versionName": "1.0.2",
+      "publishedAt": "2026-12-28T22:57:47Z",
+      "versionCode": "9",
+      "releaseUrl": "https://github.com/Majkey25/scrollit/releases/tag/v1.0.2",
       "apk": {
-        "name": "scrollit-v1.0.1.apk",
-        "size": 5909447,
-        "download": "https://github.com/Majkey25/scrollit/releases/download/v1.0.1/scrollit-v1.0.1.apk",
+        "name": "scrollit-v1.0.2.apk",
+        "size": 5909524,
+        "download": "https://github.com/Majkey25/scrollit/releases/download/v1.0.2/scrollit-v1.0.2.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -79190,7 +79190,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 12,
+        "downloadCount": 7,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "13625792bdfff51eb3d376c517cda925933dc157eb6f242e1dbb49f4864c9563"

@@ -246854,8 +246854,8 @@
         {
           "name": "ScrollIt (Internal Samsung Auto-Scroll Tool)",
           "shortDescription": "ScrollIt is a Kotlin Android app for internal use on Samsung phones. It provides:",
-          "longDescription": "ScrollIt is a Kotlin Android app for internal use on Samsung phones. It provides:\n\n1. **Main app screen** for permission setup and advanced tuning.\n\n2. **Floating overlay** for runtime control of downward auto-scroll in other apps.\n\nAndroid cannot install it over the earlier debug builds. Uninstalling clears\n\nlocal settings. If you choose to switch, note your speed, mode and motion\n\nsettings first. After a fresh install, restore those settings and grant the\n\npermissions for your chosen mode again.\n\nare linked from the main screen. Version 1.0.1 asks for explicit Accessibility\n\ngesture consent and removes unused screen-content retrieval capability.\n\n1. **Draw over other apps** (`SYSTEM_ALERT_WINDOW`)\n\n3. **Foreground service** (overlay runs as foreground service)\n\nTouch mode needs no Shizuku. Use the steps below only for AutoScroll. AutoScroll uses a continuous touch stream because many Android apps ignore mouse-wheel events, including Ultimate Guitar Tabs.",
-          "changelog": "**Install ScrollIt with `scrollit-v1.0.1.apk` under Assets.** The source code archives are for inspection.\n\n### Moving from 1.0.0 or a beta\n\nThis is the first ScrollIt release signed with the permanent release key. Android cannot install it over the previous debug builds. You can keep your current version. If you choose to switch, note your speed, mode and motion settings first. **Uninstalling deletes local settings.** Install 1.0.1 fresh, restore those settings and grant the permissions for your chosen mode again.\n\n### What changed\n\n* Scrolling stays stopped after interruptions and mode changes. Reopening the minimized overlay restores the controls.\n* AutoScroll now cancels a rejected touch release before starting another gesture.\n* Touch mode asks for consent and no longer requests access to screen contents. You can open the [privacy and data deletion instructions](https://majkey25.github.io/scrollit/) from the app.\n\n### Verify the download\n\n* Android package `cz.teply.scrollit`, version 1.0.1, build 8\n* APK SHA-256 `71473bc8efea49fa0947ad47511ffee609889c5c0e13547d3798812f8b40307c`\n* Signing certificate SHA-256 `13625792bdfff51eb3d376c517cda925933dc157eb6f242e1dbb49f4864c9563`\n\nThe release APK passed signature and alignment checks. All 47 unit tests passed. The Shizuku touch recovery tests used simulated input. Live Shizuku scrolling remains unverified for this build.",
+          "longDescription": "ScrollIt is a Kotlin Android app for internal use on Samsung phones. It provides:\n\n1. **Main app screen** for permission setup and advanced tuning.\n\n2. **Floating overlay** for runtime control of downward auto-scroll in other apps.\n\nAndroid cannot install it over the earlier debug builds. Uninstalling clears\n\nlocal settings. If you choose to switch, note your speed, mode and motion\n\nsettings first. After a fresh install, restore those settings and grant the\n\npermissions for your chosen mode again.\n\nStart with **Touch** for ordinary swipes. If the floating controls appear but the page stays still, check the service for the selected mode.\n\nOverlay[\"Allow drawing over other apps\"] --> Mode{\"Scroll mode\"}\n\nMode -->|Touch| A[\"Enable ScrollIt Accessibility\"]\n\nMode -->|AutoScroll| B[\"Start Shizuku and authorize ScrollIt\"]\n\nA --> Swipe[\"Repeated gestures\"]",
+          "changelog": "**Install ScrollIt with `scrollit-v1.0.2.apk` under Assets.** If you use version 1.0.1, install the update over it to keep your settings.\n\n### What changed\n\nAutoScroll now reuses the data for each touch and calculates its speed profile when scrolling starts or the speed changes. The 16 ms interval and all 30 speed levels stay the same. See [#21](https://github.com/Majkey25/scrollit/pull/21).\n\n### Moving from 1.0.0 or a beta\n\nAndroid requires a fresh install because ScrollIt has used a different signing key since 1.0.1. **Uninstalling deletes local settings.** Record your speed, mode and motion settings first. After installation, restore them and grant the permissions for your mode.\n\n### Verification\n\nThe [release build](https://github.com/Majkey25/scrollit/actions/runs/52403056833) ran unit tests, lint and APK builds. The signed APK passed signature and alignment checks. Simulated input covered pointer reuse and cancellation. Live Shizuku scrolling was outside this verification.\n\n* Android package `cz.teply.scrollit`, version 1.0.2, build 9\n* APK SHA-256 `4986421abeae8feddc252bf12c7e5d88e48321e9eaef702a2e985e1a6757ac54`\n* Signing certificate SHA-256 `13625792bdfff51eb3d376c517cda925933dc157eb6f242e1dbb49f4864c9563`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -246889,18 +246889,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v1.0.1",
-          "version": "1.0.1",
-          "versionName": "1.0.1",
-          "versionCode": "8",
-          "releaseUrl": "https://github.com/Majkey25/scrollit/releases/tag/v1.0.1",
-          "publishedAt": "2026-12-12T20:32:50Z",
+          "releaseTag": "v1.0.2",
+          "version": "1.0.2",
+          "versionName": "1.0.2",
+          "versionCode": "9",
+          "releaseUrl": "https://github.com/Majkey25/scrollit/releases/tag/v1.0.2",
+          "publishedAt": "2026-12-28T22:57:47Z",
           "apk": {
-            "name": "scrollit-v1.0.1.apk",
-            "id": 871672650,
-            "download": "https://github.com/Majkey25/scrollit/releases/download/v1.0.1/scrollit-v1.0.1.apk",
-            "size": 5909447,
-            "sha256": "71473bc8efea49fa0947ad47511ffee609889c5c0e13547d3798812f8b40307c",
+            "name": "scrollit-v1.0.2.apk",
+            "id": 961368438,
+            "download": "https://github.com/Majkey25/scrollit/releases/download/v1.0.2/scrollit-v1.0.2.apk",
+            "size": 5909524,
+            "sha256": "4986421abeae8feddc252bf12c7e5d88e48321e9eaef702a2e985e1a6757ac54",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "13625792bdfff51eb3d376c517cda925933dc157eb6f242e1dbb49f4864c9563"
@@ -246924,7 +246924,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 12
+            "downloadCount": 7
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -640881,6 +640881,95 @@
       "results": {
         "updated": 1,
         "unchanged": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2583,
+      "totalApps": 932,
+      "sourceTypes": {
+        "open_source": 358,
+        "source_available": 528,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 756,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 890,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 705,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-29T01:46:40.401023+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
