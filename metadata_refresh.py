@@ -5,6 +5,7 @@ import tempfile
 
 from bot import add_display_fallbacks, fastlane_archive_text, inspect, metadata
 from fast_release import DISPLAY_FIELDS, DISPLAY_PRIORITY, display_patch
+from publisher_display import merge_publisher_details, project_publisher_details
 
 COMMIT = re.compile(r'[a-f0-9]{40}\Z')
 
@@ -32,6 +33,7 @@ def refresh_metadata(api, state, slug, sha):
             return 'deferred_metadata'
         src['fastlane_text'] = texts
     updated = []
+    localized_proof = {}
     pinned_repo = {**row['repo'], 'branch': sha, 'description': row['repo'].get('description', '')}
     for app in row['apps']:
         if app.get('repository', '').casefold() != slug.casefold():
@@ -42,9 +44,22 @@ def refresh_metadata(api, state, slug, sha):
         labels = docs.get('sources', {})
         safe = {k: docs[k] for k in DISPLAY_FIELDS if labels.get(k) in DISPLAY_PRIORITY and k in docs}
         changes = display_patch(app, {**safe, 'sources': labels})
-        updated.append({**app, **changes, **({'sources': {
+        revised = {**app, **changes, **({'sources': {
             **(app.get('sources') or {}), **{k: labels[k] for k in changes}
-        }} if changes else {})})
+        }} if changes else {})}
+        # metadata() accepts only a shizu_store.json entry with the exact
+        # released package. Never promote an unverified publisher here.
+        if app.get('publisherMetadataMatched') is True:
+            observed = project_publisher_details(docs.get('publisherDetails'))
+            if observed:
+                localized_proof[app['package']] = observed
+                revised['publisherDetails'] = merge_publisher_details(app.get('publisherDetails'), observed)
+        updated.append(revised)
     row['apps'] = updated
-    state.setdefault('metadataChecked', {})[slug.casefold()] = sha
+    key = slug.casefold()
+    state.setdefault('metadataChecked', {})[key] = sha
+    # Staging-only proof. The writer consumes it, but does not persist it
+    # to the live state. It also allows recovery when private data already
+    # contains the new description while the public projection is stale.
+    state.setdefault('metadataPublisherProof', {})[key] = {'sha': sha, 'packages': localized_proof}
     return 'metadata_checked'

@@ -15,6 +15,7 @@ from distribution_metadata import add_google_play, providers_for
 from apk_signatures import verified_signers, signer_relation, approved_transition_target
 from developer_metadata import developer_profile
 from manifest_permissions import copy_manifest_fields
+from publisher_display import project_publisher_details
 
 PUBLIC_TEXT = {
     "package", "name", "repository", "releaseTag", "version", "versionName",
@@ -123,19 +124,8 @@ def build(source, dest):
             app["publisherMetadataMatched"]=True
             if profile:=developer_profile(row.get("developerProfile")):
                 app["developerProfile"]=profile
-            if isinstance(details:=row.get('publisherDetails'),dict):
-                localized={}
-                for k,item in list(details.items())[:23]:
-                    if not isinstance(k,str) or not re.fullmatch(r'(?:[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8}){0,3}|default)',k) or not isinstance(item,dict):
-                        continue
-                    clean={key:item[key][:limit] for key,limit in (
-                        ('detailed_description',6000),('developer_message',1000),('developer_name',100),('category',100)
-                    ) if isinstance(item.get(key),str) and item[key].strip()}
-                    for key in ('banner_url','icon_url','app_website'):
-                        if url:=secure_url(item.get(key)):clean[key]=url
-                    if item.get('price') in ('free','iap','paid'):clean['price']=item['price']
-                    if clean:localized[k]=clean
-                if localized:app['publisherDetails']=localized
+            if localized := project_publisher_details(row.get('publisherDetails')):
+                app['publisherDetails'] = localized
         if row.get("publisherMetadataMatched") is True and isinstance(row.get("reproducibleDeclared"),dict):
             proof=secure_url(row["reproducibleDeclared"].get("url"))
             app["reproducible"]={"status":"declared","source":"developer",**({"url":proof} if proof else {})}

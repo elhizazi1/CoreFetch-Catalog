@@ -14,6 +14,7 @@ from apk_signatures import verified_signers
 from discovery_batch import merge_public, names
 from fast_release import batch_targets, DISPLAY_FIELDS, display_patch, merge_release, target_repositories
 from publish_details import release_index
+from publisher_display import merge_publisher_details, project_publisher_details
 from verify_release_delta import app_map, verify
 
 def slug(row):
@@ -61,9 +62,15 @@ def targeted_metadata_patch(before, candidate, old, staged, targets):
                 {a['package'] for a in prior['apps']} != {a['package'] for a in fresh['apps']}):
             raise ValueError('Metadata target changed repository or membership')
         by_package = {a['package']: a for a in fresh['apps']}
+        evidence = (staged.get('metadataPublisherProof') or {}).get(repo, {})
+        if evidence and (not isinstance(evidence, dict) or evidence.get('sha') != acknowledged[repo] or
+                         not isinstance(evidence.get('packages'), dict) or
+                         not set(evidence['packages']).issubset(by_package)):
+            raise ValueError('Localized metadata proof does not match the dispatched commit')
+        observations = evidence.get('packages', {})
         for index, base in enumerate(prior['apps']):
             new = by_package[base['package']]
-            not_display = (base.keys() | new.keys()) - DISPLAY_FIELDS - {'sources'}
+            not_display = (base.keys() | new.keys()) - DISPLAY_FIELDS - {'sources', 'publisherDetails'}
             if any(base.get(k) != new.get(k) for k in not_display):
                 raise ValueError('Metadata target altered verified release fields')
             for field in DISPLAY_FIELDS:
@@ -71,8 +78,20 @@ def targeted_metadata_patch(before, candidate, old, staged, targets):
                     {k:v for k,v in base.items() if k != 'sources'},
                     {k:v for k,v in new.items() if k != 'sources'}):
                     raise ValueError('Metadata target attempted to erase or publish invalid fields')
+            observed = observations.get(base['package'], {})
+            prior_details = base.get('publisherDetails')
+            if observed:
+                if (base.get('publisherMetadataMatched') is not True or
+                        not isinstance(observed, dict) or observed != project_publisher_details(observed)):
+                    raise ValueError('Unverified or invalid publisher display metadata')
+                expected = merge_publisher_details(prior_details, observed)
+                if new.get('publisherDetails') != expected:
+                    raise ValueError('Localized metadata altered unobserved fields')
+            elif new.get('publisherDetails') != prior_details:
+                raise ValueError('Localized metadata changed without exact-commit proof')
             fields = {k for k in DISPLAY_FIELDS if base.get(k) != new.get(k)}
-            proven[(base['package'], repo)] = fields
+            proven[(base['package'], repo)] = (fields, observed, project_publisher_details(new.get('publisherDetails')))
+
             updated_state['repos'][rid]['apps'][index] = copy.deepcopy(new)
     updated_state.setdefault('metadataChecked', {}).update(acknowledged)
     rows=[]
@@ -81,11 +100,21 @@ def targeted_metadata_patch(before, candidate, old, staged, targets):
         k=(orig['package'],orig.get('distribution') or 'github')
         new=incoming.get(k,{})
         repo=slug(orig)
-        fields=proven.get((orig['package'],repo),set())
-        if k[1] != 'github' or not fields or slug(new)!=repo:
+        fields, observed, expected_projection = proven.get((orig['package'], repo), (set(), {}, {}))
+        if k[1] != 'github' or not (fields or observed) or slug(new)!=repo:
             rows.append(orig)
             continue
         patch=display_patch(orig,{k:v for k,v in new.items() if k in fields})
+        if observed and orig.get('publisherMetadataMatched') is True:
+            if (new.get('publisherMetadataMatched') is not True or
+                    (new.get('publisherDetails') or {}) != expected_projection):
+                raise ValueError('Private and projected localized metadata disagree')
+            public_observed = {lang: {k: v for k, v in values.items()
+                                             if expected_projection.get(lang, {}).get(k) == v}
+                               for lang, values in observed.items()}
+            public_details = merge_publisher_details(orig.get('publisherDetails'), public_observed)
+            if public_details != (orig.get('publisherDetails') or {}):
+                patch['publisherDetails'] = public_details
         rows.append({**orig,**patch})
         total+=bool(patch)
     return {**before,'apps':rows},updated_state,total,acknowledged
