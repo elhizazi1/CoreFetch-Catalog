@@ -496835,8 +496835,8 @@
         {
           "name": "AppOpsNext",
           "shortDescription": "AppOpsNext helps protect your privacy with finer control over app permissions,",
-          "longDescription": "AppOpsNext helps protect your privacy with finer control over app permissions,\n\naccess history, and live monitoring. It runs through\n\nOfficial APKs are published **ONLY** on GitHub Releases. No guarantee is made for APKs from any third-party source.\n\nper app, then read back each change to verify it. On MIUI and HyperOS, manage\n\nthe private operations of the system.\n\nWhen something else changes one of them, find it in the in-app notifications\n\nright after they are installed. Restore the earlier settings of an app when it\n\nindividual records on the device beyond Android's seven-day retention period.\n\nof allowed and denied accesses, and review them in a log.\n\nregistered to watch for permission-setting changes.\n\npolicy, or another app changes a guarded setting, and optionally restore it,\n\nat once, after a delay, or after you leave the app.",
-          "changelog": "## 简体中文\r\n\r\nAppOpsNext 1.8.1 旨在应对 Google 计划于 2027 年起在全球推行的应用安装限制。**建议所有用户尽早更新至此版本。**\r\n\r\nGoogle 将要求 Android 开发者完成身份验证。限制生效后，未经验证的开发者所提供的应用将无法通过常规方式安装或更新，AppOpsNext 也在此列。目前，Google 尚未公布全球推行的具体日期。\r\n\r\n### 改进\r\n\r\n- 应用内更新优先使用 Shizuku 或 Root 安装。此方式等同于 ADB 安装，目前不受上述限制。安装过程无需在系统安装程序中确认，更新完成后将自动重新打开应用。\r\n- 当 Shizuku 和 Root 均不可用，或安装失败时，自动改用系统安装程序。\r\n\r\n### 升级提示\r\n\r\n从旧版本升级至 1.8.1 仍需使用系统安装程序，建议在限制生效前完成更新。\r\n\r\n限制生效后，仍可通过 ADB 安装应用，也可在系统设置中允许安装未经验证的开发者所提供的应用。启用该设置需要等待 24 小时。\r\n\r\n---\r\n\r\n## English\r\n\r\nAppOpsNext 1.8.1 prepares for the app installation restrictions Google plans to roll out globally starting in 2027. **All users are encouraged to update as soon as possible.**\r\n\r\nGoogle will require Android developers to verify their identity. Once the restrictions take effect, apps from unverified developers, including AppOpsNext, will no longer be installable or updatable through conventional methods. Google has yet to announce a specific date for the global rollout.\r\n\r\n### Improvements\r\n\r\n- In-app updates now prioritize installation through Shizuku or root access. This method is equivalent to installation via ADB and is currently exempt from the restrictions. No confirmation through the system installer is required, and the app automatically reopens once the update is complete.\r\n- If neither Shizuku nor root access is available, or if installation fails, the app automatically falls back to the system installer.\r\n\r\n### Upgrade Notes\r\n\r\nUpgrading from an earlier version to 1.8.1 still requires the system installer. Updating before the restrictions take effect is therefore recommended.\r\n\r\nOnce the restrictions are in effect, apps can still be installed via ADB or by enabling installation from unverified developers in system settings. Enabling this option requires a 24-hour waiting period.\r\n\r\n---\r\n\r\n**SHA-256 (AppOpsNext-v1.8.1.apk):**\r\n\r\n`42c88fc9f833e5e3fbe1ee3732c8467c95d84dfc5dfcfcda9cc48e62022d216e`",
+          "longDescription": "AppOpsNext helps protect your privacy with finer control over app permissions,\n\naccess history, and live monitoring. It runs through\n\nOfficial APKs are published **ONLY** on GitHub Releases. No guarantee is made for APKs from any third-party source.\n\nwith temporary allowances and support for the private operations of MIUI and\n\nunwanted redirects from shake-triggered ads.\n\nelsewhere, and restore earlier settings.\n\nto newly installed apps, and restore settings after an app is reinstalled.\n\nheatmap, with long-term storage and CSV export.\n\napps, then log and report the outcomes.\n\nwatching for permission-setting changes.\n\nrestore them automatically by rule.\n\nconfiguration, and guard rules.",
+          "changelog": "## 简体中文\n\nAppOpsNext 1.9.0 新增针对单个应用的传感器屏蔽功能，并修复权限修改、访问监测及特权连接中的多项问题。\n\n**1.8.1 及更早版本中，将权限恢复为 “系统默认” 后，部分权限可能反而被拒绝。建议更新至此版本。**\n\n### 新增\n\n- **屏蔽传感器（#43）**：支持在应用详情中限制指定应用获取运动等传感器数据，减少摇一摇广告造成的误跳转。此功能不会隐藏广告，也可能影响游戏、计步等依赖传感器的功能。仅适用于主用户下拥有独立 UID 的非系统应用。感谢 @ImVictorCheng 的贡献。\n- **繁体中文文档**：新增繁体中文 README，并将各语言 README 中的详细操作说明移至独立的使用指南。\n\n### 改进\n\n- 修改权限后，仅在确认设置已生效时显示成功。\n- 修改受其他权限控制的项目时，注明实际修改的权限。例如，`WIFI_SCAN` 由 “大致位置” 控制。\n- 在 Android 16 及以上版本中，限制 “大致位置” 时会同时限制 “精确位置”，并在确认界面注明。\n- 对于应用尚未获得、无法提前限制的权限，执行结果中将标为 “未授权”。\n- 特权连接中断后自动重连，并在连接恢复后继续访问监测。\n\n### 问题修复\n\n- 修复恢复 “系统默认” 后，读取剪贴板、后台运行等权限可能被拒绝的问题。\n- 修复通过 “隐藏” 方式冻结的应用在解冻后被误判为新装应用，导致原有设置被模板覆盖的问题。\n- 修复同一应用在主用户和分身中均有修改记录时，执行 “全部恢复” 后闪退的问题。\n- 修复在应用详情中旋转屏幕会中断正在执行的权限修改的问题。\n\n### 升级提示\n\n旧版本遗留的 “系统默认” 记录不会自动清除。AppOpsNext 会在应用详情中标出此类记录，将对应权限设为 “允许” 即可手动清除。\n\n---\n\n## English\n\nAppOpsNext 1.9.0 introduces per-app sensor blocking and resolves several issues with permission management, access monitoring, and privileged connections.\n\n**In version 1.8.1 and earlier, resetting certain permissions to System default could cause access to be denied instead. Updating to this version is recommended.**\n\n### Added\n\n- **Sensor blocking (#43)**: Restrict an individual app's access to motion and other sensor data from its details page, reducing unwanted redirects from shake-triggered ads. This feature does not hide ads and may affect sensor-dependent features such as games and step tracking. It is available only for non-system apps with an exclusive UID under the primary user. Thanks to @ImVictorCheng for the contribution.\n- **Traditional Chinese documentation**: Added a Traditional Chinese README and moved detailed instructions from each localized README into separate user guides.\n\n### Improvements\n\n- Permission changes are now reported as successful only after their results have been verified.\n- When a permission is controlled by another permission, AppOpsNext now identifies which permission is actually being modified. For example, `WIFI_SCAN` is controlled by approximate location.\n- On Android 16 and later, restricting approximate location also restricts precise location, as indicated in the confirmation dialog.\n- Permissions that have not yet been granted and cannot be restricted in advance are now marked as **Not granted** in the operation results.\n- Privileged connections are automatically re-established after an interruption, and access monitoring resumes once the connection is restored.\n\n### Fixes\n\n- Fixed an issue where permissions such as clipboard access and background execution could be denied after being reset to **System default**.\n- Fixed an issue where apps frozen using the hide method were incorrectly treated as newly installed after being unfrozen, causing their existing settings to be overwritten by a template.\n- Fixed a crash when using **Restore all** for an app with recorded changes in both the primary user and a cloned profile.\n- Fixed an issue where screen rotation on the app details page interrupted a permission change in progress.\n\n### Upgrade Notes\n\nExisting **System default** records from earlier versions are not cleared automatically. AppOpsNext flags these records on the app details page. Set the affected permission to **Allow** to clear its record manually.\n\n---\n\n**SHA-256 (AppOpsNext-v1.9.0.apk):**\n\n`29f5bb6416849aab0cf390021ad20a8e1e4514625a888b49088a98a0765bd4b4`",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -496877,18 +496877,18 @@
             "roleBasis": "reviewed submission: Upstream README documents AppOpsNext operation through Shizuku, Sui, or root."
           },
           "embeddedIcon": "data:image/webp;base64,UklGRoAFAABXRUJQVlA4IHQFAADQIACdASqAAIAAPj0ejEOiIaGTjAVwIAPEsYBrNPevzz8/Ycgx13FoRr8gHqAe6j8gehv/jN0B+wH7M+9J0gH6idbz6AHlw+xx+5Po8arn4Y/hvaJ/gP5fzCB8T9p/Jv8ducHad/ye9AXP8anbF/jpzA0bP9a9k/+Z/4f+F84P5d/kf+F7hf6sf8/1mfWh+03sW/teY+QILh/pQ/01ZA+3+T1+UgwAqkEad7jJbzMvaX74NF/uAcxaN1cDx+iDghjQuiHgx6qa7BatOPI/YpUh+LVU4D3eAdbGb/3EmIWcHhFPBJ7Mj/lGSVboSzryR4vHy8Jr/OctvvQ3CUfrlOPP7p71wLCKIJVISn41mhsAAP79KNL9XRDBXG32XSn5F7gAEogWNvehpt8jBvdhZad3Fm51bdlrWtxdBy7Fy83yZSH/8pFk5vRQvNW5GjfaUuM/rtAVlK4Jsr2B8UU+1vb7eTFTdj72440LcV/7/pi8bEsJV8mXH7472WX/3BljhuPN+qZziUE8YktkQWgSCVmTEKM37JluTwYE/+tL5I0cueRv7ucrot4W9U/4lI8+/VDOLvXej96vUDHa9sqm7fQCF5iS2NOcmSvm1mIcUJ/twQCLZM6TRTlpECs/1Ktrrs0Do2LbttNvgrSkO64Lv5pecpYWs0CC3VvP3/+MZP6oVqBstOuwElCKf/54g4xozveYIhLyUJLH0Eo4MXRKgzzcVD8bNcDPCdpa+G2cGSCu8BNEkKio9PBgM/FvQkfTxg2F2/bPFcaS8HBuzJiJ/2UhUC4lGnILC/qX1XVF84W8P6uRUCz5jdx6pzVp0X06Xkyj7QvjgDza80ukaPJ8dw8SpaCPc671TnBCsAjEVpL0EV9ckVe7t/F6Q9Kw/lf/PEHGNGd7zBEJeSkZBqMlGqZfq/tUsrkbyjpk6rIp0Cady3oVRpvSI4z5ijoOybOcW7ukrM+m7vDRnWl7z8nw6jJcH7K86qkiJQkQRUPs1gDKDWjucUvsGIO+lTGMfw1x8iIRL95FT75lIhlOabXcfMzB9GtV8m5+6L4wyivbvqd7TSvHXiKJftmzKgUjD/f1ilQc98PqGEvtT+LrrverIfI4f5znnh/25j9J7JG5xvl+F5gTt+gFCbJtFVvrKMijL0ZW51TkxY5KvUim68tAtOCuQAZ5B7j9r3K5/ue+dxbmhrIDgP9x+z6xAQhNKAj93pix/qj/uqfhSxZ4sIziqtOiDGtgV9ujzqy/ysrJuoLU/APpRHOYR/n7U/2V0aTcE7WqaZ1y+ZKgmicjXmnhUy2fveGGUxqc/paIBAD3v/Tp6pGJIecsmXrdIju7a9FynZX+KDxm4iwg8XwgXYj4aNpURPpIErQGKD9FMW5UShRW07hzfU1g8KWg41mNnvM2piLQ8Z33sxTlpzzH2fqflN8oZSSdAfyEl769qoNu+o7guVoQ0Eck87qqFiI+gLa1tqg0QwnK5gxHS+xf4jxJQKDg45SgMUffllehVOicsiLu9G8zxX06DgaPzo1EZFTCA9ZG+9T+sQX0e9Sbk1mRn6cAwvEk+5rQdBthZD5vaTX6/Ht5xzsvIV2jwLQKlijG5B6Kfw/a9zr66Ct+L1ZjvJRd/LY9c7xgiojb/ifvKAjGsCc2SVqb6PRTHOd+Jft9bPkxnzPx3F869pmMH3H6VfIFtpAWAtqSbfz6h86+rgNl9CKGxK31YWvk98Gu/GfTQE/gJB8dffvqr3Tza+jW8W9p5w0LfUlmZNjmHj811Hy6n4A6llTJiQ1GrB2WsaDtQY0yHT6k3/XbU6Uf/xao5YEVh1DEQhrL0/gcDrB1OqiFFeCEDtXfh5tiR0u9AFObhQAAAAAA",
-          "releaseTag": "v1.8.1",
-          "version": "1.8.1",
-          "versionName": "1.8.1",
-          "versionCode": "56",
-          "releaseUrl": "https://github.com/1zumiii/AppOpsNext/releases/tag/v1.8.1",
-          "publishedAt": "2026-12-24T10:08:06Z",
+          "releaseTag": "v1.9.0",
+          "version": "1.9.0",
+          "versionName": "1.9.0",
+          "versionCode": "57",
+          "releaseUrl": "https://github.com/1zumiii/AppOpsNext/releases/tag/v1.9.0",
+          "publishedAt": "2026-12-29T19:51:22Z",
           "apk": {
-            "name": "AppOpsNext-v1.8.1.apk",
-            "id": 933741296,
-            "download": "https://github.com/1zumiii/AppOpsNext/releases/download/v1.8.1/AppOpsNext-v1.8.1.apk",
-            "size": 29228669,
-            "sha256": "42c88fc9f833e5e3fbe1ee3732c8467c95d84dfc5dfcfcda9cc48e62022d216e",
+            "name": "AppOpsNext-v1.9.0.apk",
+            "id": 967134767,
+            "download": "https://github.com/1zumiii/AppOpsNext/releases/download/v1.9.0/AppOpsNext-v1.9.0.apk",
+            "size": 29392053,
+            "sha256": "29f5bb6416849aab0cf390021ad20a8e1e4514625a888b49088a98a0765bd4b4",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "7816703c5a94356af9124d96e581db4d9e2c007bffd5e5fe259f27e16757a178"
@@ -496930,7 +496930,7 @@
             ],
             "minSdkVersion": 33,
             "targetSdkVersion": 35,
-            "downloadCount": 58
+            "downloadCount": 104
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -647214,6 +647214,95 @@
         "deferred_incomplete_scan": 1,
         "unchanged": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2589,
+      "totalApps": 938,
+      "sourceTypes": {
+        "open_source": 360,
+        "source_available": 532,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 762,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 896,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 712,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-29T23:01:32.197351+00:00",
+      "checked": 1,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_budget": 3
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
