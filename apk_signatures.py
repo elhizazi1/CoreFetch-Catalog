@@ -72,6 +72,55 @@ def signer_relation(first,other):
         return "unknown"
     return "same_current_signers" if a==b else "different_signers"
 
+# One reviewed publisher key migration: the official ShizuCoreFetch v2.5.4
+# release changed from the historical shared certificate to its dedicated key.
+# Pin the exact package, publisher, previous release, new release, signing
+# certificates, asset URL, size and binary digest. Do not generalize this
+# exception to another APK, version, publisher or signer.
+_MIGRATION_REPO = "elhizazi1/shizucorefetch"
+_MIGRATION_PACKAGE = "xyz.siwane.shizucorefetch"
+_MIGRATION_OLD = "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc"
+_MIGRATION_NEW = "e2c3218f11a99520da349eb1b561befba7485f9033d4157976ce88e8624ea767"
+_MIGRATION_APK_SHA = "f1aaa70bba5d22ece78d98a148ccf6a34f9156a109d35f6134b78b115902746e"
+_MIGRATION_ASSET = "app-release-sign.apk"
+_MIGRATION_URL = "https://github.com/elhizazi1/ShizuCoreFetch/releases/download/"
+
+
+def _migration_identity(row, version, code, signer):
+    if not isinstance(row, dict):
+        return False
+    apk = row.get("apk")
+    if not isinstance(apk, dict):
+        return False
+    return (
+        str(row.get("repository", "")).casefold() == _MIGRATION_REPO
+        and row.get("package") == _MIGRATION_PACKAGE
+        and (row.get("distribution") or "github") == "github"
+        and row.get("releaseTag") == "v" + version
+        and str(row.get("versionCode")) == str(code)
+        and row.get("versionName") == version
+        and verified_signers(apk) == (signer,)
+        and apk.get("name") == _MIGRATION_ASSET
+        and apk.get("download") == _MIGRATION_URL + "v" + version + "/" + _MIGRATION_ASSET
+    )
+
+
+def approved_transition_source(row):
+    return _migration_identity(row, "2.5.3", 14, _MIGRATION_OLD)
+
+
+def approved_transition_target(row):
+    if not _migration_identity(row, "2.5.4", 15, _MIGRATION_NEW):
+        return False
+    apk = row["apk"]
+    return (apk.get("sha256") == _MIGRATION_APK_SHA and
+            str(apk.get("size")) == "5669006" and not row.get("variants"))
+
+
+def approved_signer_transition(old, new):
+    return approved_transition_source(old) and approved_transition_target(new)
+
+
 def keep_unchanged_binary(row,marker):
     existing={str(m[2]):m for m in row.get("workMarker",[]) if isinstance(m,list) and len(m)>=3}
     return {str(m[2]):row["binaryCache"][str(m[2])] for m in marker

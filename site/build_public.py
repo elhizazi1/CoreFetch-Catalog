@@ -12,7 +12,7 @@ from usage_scope import ENGINES
 from pending_roles import add_pending_section, pending_rows
 from publish_details import publish_ui
 from distribution_metadata import add_google_play, providers_for
-from apk_signatures import verified_signers, signer_relation
+from apk_signatures import verified_signers, signer_relation, approved_transition_target
 from developer_metadata import developer_profile
 from manifest_permissions import copy_manifest_fields
 
@@ -164,6 +164,10 @@ def build(source, dest):
         if isinstance(repo,str) and re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+",repo) and not external:
             copy_count(app,"githubStars",row.get("githubStars"))
         app["apk"]=asset(row.get("apk"),pkg,distribution,repo,tag)
+        # Preserve the pinned digest through the public merge gate for this
+        # exact certificate transition. No other GitHub asset changes format.
+        if approved_transition_target(row) and app["apk"].get("download"):
+            app["apk"]["sha256"]=row["apk"]["sha256"]
         if isinstance(row.get("variants"),list):
             app["variants"]=[a for v in row["variants"][:40] if (a:=asset(v,pkg,distribution,repo,tag)).get("download")]
         alts=[]

@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from collections import Counter
 from pathlib import Path
 
-from apk_signatures import command as signer_command, verified_signers
+from apk_signatures import command as signer_command, verified_signers, approved_signer_transition
 from bot import Github, REPO, Stop, check_repo, emit, obj, save
 
 RELEASE_FIELDS = (
@@ -94,8 +94,13 @@ def merge_release(old, new):
     if version_code(new) <= previous_code or instant(new['publishedAt']) <= instant(old['publishedAt']):
         raise ValueError('Not a forward update')
     expected = verified_signers(old.get('apk'))
-    if not expected or verified_signers(new.get('apk')) != expected:
+    current = verified_signers(new.get('apk'))
+    if not expected or not current:
         raise ValueError('Unknown or changed APK signature')
+    if current != expected:
+        if not approved_signer_transition(old,new):
+            raise ValueError('Unknown or changed APK signature')
+        expected = current
     for variant in new.get('variants', []):
         if verified_signers(variant) != expected or version_code(variant) <= previous_code:
             raise ValueError('Variant does not pass the update guard')

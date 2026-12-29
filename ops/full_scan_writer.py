@@ -11,6 +11,7 @@ sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/'site'))
 
 from fast_release import DISPLAY_FIELDS, display_patch
+from apk_signatures import approved_signer_transition
 from publish_details import release_index
 from pending_lists import augment_files
 
@@ -34,7 +35,8 @@ def merge_row(old,new):
     if str(old.get('repository','')).casefold()!=str(new.get('repository','')).casefold():
         return old
     signers=(old.get('apk') or {}).get('signerSha256Set')
-    if signers and sorted(signers)!=sorted((new.get('apk') or {}).get('signerSha256Set') or []):
+    if (signers and sorted(signers)!=sorted((new.get('apk') or {}).get('signerSha256Set') or [])
+            and not approved_signer_transition(old,new)):
         return old
     before,after=number(old.get('versionCode')),number(new.get('versionCode'))
     if before is not None and (after is None or after<before):

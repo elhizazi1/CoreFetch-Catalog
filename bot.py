@@ -24,6 +24,7 @@ import catalog_metrics as cm
 from developer_metadata import developer_profile, https_url
 from manifest_permissions import copy_manifest_fields, sdk_levels, sanitize as clean_permissions
 from experimental_releases import BETA as EXPERIMENTAL_TAG, stage_beta, beta_priority, stable_review_file
+from apk_signatures import (approved_signer_transition, approved_transition_source)
 from apk_signatures import verify_signers, verified_signers, signing_fields, signer_relation, keep_unchanged_binary, distribution_choices, without_unsafe_downloads, command as signer_command
 
 ROOT = Path(__file__).resolve().parent
@@ -723,6 +724,7 @@ def check_repo(api,row,max_assets,stamp,refresh_source=True,refresh_dex=True,ref
                refresh_pending=False,refresh_beta=False,beta_budget=None):
     repo=row['repo']
     name=repo['name']
+    migration_pending=any(approved_transition_source(app) for app in row.get('apps',[]))
     source_refresh=refresh_source and needs_source_refresh(row)
     dex_refresh=obsolete_dex_keys(row) if refresh_dex else set()
     if refresh_pending and (pending_key:=unsigned_pending_key(row)) is not None:
@@ -732,11 +734,11 @@ def check_repo(api,row,max_assets,stamp,refresh_source=True,refresh_dex=True,ref
     publisher_roles=saved_roles.get('profiles',{}) if saved_roles.get('key')==role_metadata_key(row) else {}
     if not refresh_publisher and needs_role_metadata(row) and any(a.get('roleSource') in _CONTEXT_ROLE_SOURCES for a in row.get('apps',[])):
         return 'role_metadata_pending'
-    if (refresh_publisher and not publisher_refresh and not (source_refresh or dex_refresh)
+    if (refresh_publisher and not publisher_refresh and not (source_refresh or dex_refresh or migration_pending)
             and stamp-row.get('last',0)<5400):
         return 'role_metadata_checked'
     availability_refresh=row.get('state')=='no_release_apk' and 'releaseAvailability' not in row
-    rels,etag=api.get('/repos/'+name+'/releases?per_page=20',None if source_refresh or dex_refresh or publisher_refresh or availability_refresh or refresh_beta else row.get('etag'))
+    rels,etag=api.get('/repos/'+name+'/releases?per_page=20',None if source_refresh or dex_refresh or publisher_refresh or availability_refresh or refresh_beta or migration_pending else row.get('etag'))
     if rels is None and etag and etag==row.get('etag'):
         return 'unchanged'
     rels=rels or []
@@ -761,7 +763,7 @@ def check_repo(api,row,max_assets,stamp,refresh_source=True,refresh_dex=True,ref
     row.pop('releaseAvailability',None)
     marker=[fingerprint(rel,a) for a in assets]
     context=[repo['pushed'],repo['license'],row.get('submission')]
-    if marker==row.get('marker') and context==row.get('context') and not row.get('retry') and not (source_refresh or dex_refresh or publisher_refresh):
+    if marker==row.get('marker') and context==row.get('context') and not row.get('retry') and not (source_refresh or dex_refresh or publisher_refresh or migration_pending):
         row['etag']=etag
         return 'unchanged'
     if row.get('workMarker')!=marker:
@@ -890,7 +892,14 @@ def check_repo(api,row,max_assets,stamp,refresh_source=True,refresh_dex=True,ref
             continue
         current_signer={k:b[k] for k in ('signatureStatus','signerSha256Set') if k in b}
         prior=previous.get(pack)
-        if prior and signer_relation(prior.get('apk'),current_signer)=='different_signers':
+        migration_candidate={
+            'repository':name,'package':pack,'releaseTag':ref,'versionCode':b['versionCode'],
+            'versionName':b['versionName'],'variants':[],
+            'apk':{'name':a['name'],'download':a['browser_download_url'],'size':a['size'],
+                   'sha256':b.get('sha256'),**current_signer}
+        }
+        if (prior and signer_relation(prior.get('apk'),current_signer)=='different_signers'
+                and not approved_signer_transition(prior,migration_candidate)):
             withheld.add(pack)
             if (prior.get('apk') or {}).get('download')==a['browser_download_url']:
                 unsafe_links.add(a['browser_download_url'])
