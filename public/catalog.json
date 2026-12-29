@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:02:16.566105+00:00",
+  "generatedAt": "2026-12-29T17:06:20.024337+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -42140,44 +42140,42 @@
       "variants": []
     },
     {
+      "package": "com.valhalla.thor",
       "name": "Thor: App Manager & Freezer",
+      "repository": "",
+      "sourceType": "open_source",
+      "license": "GPL-3.0-or-later",
+      "shizukuRole": "optional",
       "shortDescription": "Freeze Android apps with Shizuku, Dhizuku, or root. Browse apps and export APKs.",
       "longDescription": "Want to pause an Android app and use it again later? Freeze it in Thor and keep it on your Freezer watchlist. Open the list to bring it back when you need it. You can browse installed apps and export readable APKs as soon as you open Thor. To freeze or unfreeze an app, connect Shizuku, set up Dhizuku with Device Owner access, or grant root access.\n\nPause one app or a whole group\nCreate a Freeze Profile for apps you use together, such as games or work tools. Select apps in the Apps list or Freezer and add them to the profile. To reach your watchlist from the notification shade, add Thor’s Quick Settings tile. If any apps on the watchlist are frozen, the tile offers to unfreeze those first. Otherwise it offers to freeze eligible apps.\n\nReview preinstalled apps before freezing\nOpen a system app’s details to read its Universal Android Debloater (UAD) guidance. Thor blocks freezing packages rated Unsafe and warns you about Expert packages. Root and Shizuku normally disable the app in place. Dhizuku hides it. Both methods keep the app’s data.\n\nIf Android refuses to disable a system app, Shizuku can fall back to removing it for the current user. The system APK stays on the device. The fallback retains data files but can affect accounts managed by that app. Unfreeze reinstalls the package for that user if it is still on the device. You can turn this fallback off in the Freezer settings.\n\nFind out what’s installed\nSearch by app name or package ID. Filter user or system apps by state or declared permissions. Choose a list or a grid, check which apps are frozen or suspended, and export your filtered list to CSV. In App Info, tap the icon to launch an app or hold it to open Android’s settings for that app.\n\nInstall, share and export APKs\nOpen an APK, APKM, APKS or XAPK file to install it, including supported split bundles. On a phone without root, Android’s installer asks you to confirm before installing the app. To keep an installable copy, export an app as an APK or split bundle. Select several apps to export their installer bundles or prepare them for sharing.\n\nBack up an app and restore its data\nThe Backup & Restore Hub brings together installable packages and encrypted .thorbak archives. Export an APK to reinstall the app. Choose an encrypted backup with root when you also need its private data. Without root, Shizuku can back up APKs and accessible shared storage.\n\nChoose Backup an app, review the contents and keep your passphrase somewhere safe. Thor cannot recover a lost passphrase. To restore, choose a saved archive or select Restore from file. Thor checks the archive before applying it. In Guardians you can see which tasks are running or queued, follow their progress and read the result for each app.\n\nChoose access for the task\nShizuku works on supported devices without root once you start its service and authorize Thor. Dhizuku uses Android’s Device Owner access to hide or unhide eligible apps. Root offers the widest range of actions, including backing up and restoring private app data. On Home, open Privilege Check to see your available providers.\n\nWith root or Shizuku, open App Ops to see which operations you’ve changed or return one to its Android default. You can also review the permissions an app declares and grant or revoke supported runtime permissions. The actions you can take depend on your device and access mode.\n\nMake Thor fit your screen\nOn a tablet or unfolded phone, turn to landscape to browse the app list alongside the details of the app you select. In App Info, put the actions you use most at the top and hide the ones you rarely need. Turn on biometric lock if you share your device. Thor hides its preview in the recent apps screen while locked.\n\nThor is open source and has no ads or trackers. Core app management works offline. The optional Extension Manager connects to its catalog when you use it. All tools are available without a subscription. Google Play subscriptions are an optional way to support development.",
-      "changelog": "• 🧊 Restored the Shizuku freezer fallback only when policy refuses to disable a system app. Fallback is on by default; saved opt-outs stay off.\n\n• ⚠️ Fallback removes the app for your Android user, keeps data files and reinstalls on Unfreeze. Accounts may be lost. Control it in Settings → Freezer.\n\n• 📜 Extensions confirmation now scrolls on small screens and in landscape.\n\n• 🛡️ App Ops, draggable app scrollbars, Japanese support and clearer errors.",
+      "versionName": "1.99.2",
+      "publishedAt": "2026-12-29T15:20:33.060Z",
+      "releaseTag": "v1.99.2",
       "category": "Tools",
-      "package": "com.valhalla.thor",
-      "repository": "trinadhthatakula/Thor",
-      "sourceType": "source_available",
-      "license": "GPL-3.0",
-      "shizukuRole": "optional",
-      "releaseTag": "v1.98.0",
-      "version": "1.98.0",
-      "versionName": "1.98.0",
-      "publishedAt": "2026-11-18T18:30:27Z",
-      "versionCode": "1980",
-      "icon": "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/icon.png",
-      "banner": "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/trinadhthatakula/Thor/releases/tag/v1.98.0",
+      "changelog": "# Thor v1.99.2 — Recycle Bin Bug-Fix Update\n\nVersion **1.99.2 (1992)** is a focused bug-fix update on `dev` following **v1.99.1 (`v1.99.1-dev-37`)**.\nIt fixes Recycle Bin status display and restore feedback across the app list and App Info, adds a\nRoot-only opt-in for uninstalling system apps for all users, and brings Shizuku's `pm uninstall -k`\nsystem-app freeze fallback to Wanda (WADB).\n\nSource comparison:\n[`v1.99.1-dev-37...94d7e44a`](https://gitlab.com/thor-app/Thor/-/compare/v1.99.1-dev-37...94d7e44a)\n(plus this release-prep commit).\n\n## ✨ Highlights\n\n- ♻️ **Accurate Recycle Bin status & quick Restore:** Uninstalled system apps (not tracked in\n  Freezer) now show the red **skull** badge in lists/grids, the **UNINSTALLED** / **Uninstalled**\n  chip in App Info, and a top-right **Restore** icon button (`restore_from_trash`).\n- ✅ **Correct restore snackbar:** Restoring an uninstalled system app from App Info now reports\n  **Restored** (`recycle_bin_restored_one`) instead of **Unfrozen**.\n- 🪄 **Wanda freeze fallback parity:** Wanda (WADB) now shares Shizuku's policy-refusal\n  `pm uninstall -k --user N` fallback when disabling a system app is refused, gated by the same\n  device-local `allowSystemAppRemovalFallback` setting.\n- 👤 **Root all-users system-app uninstall (default off):** Optional device-local toggle under\n  **Settings → Freezer** to omit `--user` when Root uninstalls a `FLAG_SYSTEM` package.\n\n## What's Changed\n\n### ♻️ Recycle Bin & App Info fixes\n\nMerged in [MR !418](https://gitlab.com/thor-app/Thor/-/merge_requests/418) (`a337ce98`, `6ce9dbf7`,\n`e9738dc7`):\n\n- Thread `freezerPackageNames` through `AppList`, `AppListContent`, `AppItemList`, `AppItemGrid`,\n  and `AppStatusBadge` (with `isInFreezer = true` on `FreezerScreen`). Show the skull badge\n  (`R.drawable.danger`, `cd_uninstalled`) when `app.isSystem && !app.isInstalled && !isInFreezer`,\n  keeping `R.drawable.frozen` for disabled and Freezer-tracked apps.\n- Update `AppInfoSheet` (`status_uninstalled`: `UNINSTALLED`) and `AppInfoDetailsScreen`\n  (`cd_uninstalled`: `Uninstalled`) to label uninstalled system apps accurately instead of\n  `FROZEN`, and add a top-right **Restore** `IconButton` (`R.drawable.restore_from_trash`) when\n  privileged (`UnFreeze` / `onFreeze(false)`).\n- Update `MainViewModel` and `AppInfoDetailsViewModel` to show `R.string.recycle_bin_restored_one`\n  (`Restored %1$s`) instead of `Unfrozen %1$s` when restoring an uninstalled system app not in\n  Freezer, while preserving `restorationFeedback` if suspension remains.\n\n### 🪄 Wanda (WADB) freeze fallback\n\nMerged in [MR !418](https://gitlab.com/thor-app/Thor/-/merge_requests/418) (`a40f115c`):\n\n- Allow `PrivilegeMode.WANDA` alongside `PrivilegeMode.SHIZUKU` in\n  `uninstallFreezeFallbackAllowed` (still gated on `isSystem && disableRefusedByPolicy &&\n  removalFallbackEnabled`).\n- Update `WandaPackageActions.disable` to detect `isPolicyRefusal`, honor\n  `allowSystemAppRemovalFallback` via `SystemRepositoryImpl`, run `pm uninstall -k --user N`,\n  verify `FLAG_INSTALLED == 0`, clean up `wanda_disabled_apps` with `.apply()` when untouched, and\n  emit the same localized `SystemAppFreezeFailure` / `freeze_system_app_*` messages as\n  `ShizukuSystemGateway`.\n- Extend `UninstallFreezeFallbackTest` and update `system_app_removal_fallback_desc` across all 10\n  locales to mention **Shizuku or Wanda**.\n\n### 👤 Root setting: Uninstall system apps for all users\n\nMerged in [MR !418](https://gitlab.com/thor-app/Thor/-/merge_requests/418) (`a337ce98`):\n\n- Add `uninstallSystemAppsForAllUsers` (default `false`) to `UserPreferences`,\n  `PreferenceRepository`, and device-local `localState` in `PreferenceRepositoryImpl` (fails closed\n  to `false` on corruption/read errors).\n- In `RootSystemGateway.uninstallApp`, omit `--user` only when the target is a `FLAG_SYSTEM`\n  package and the opt-in setting is enabled. User apps, Shizuku, Dhizuku, Wanda, and\n  `PerUserCommands.uninstallCommand` remain strictly per-user.\n- Add `SettingsRowId.UNINSTALL_SYSTEM_APPS_FOR_ALL_USERS` under **Settings → Freezer** with an\n  enable confirmation dialog (requires Root to turn on; can always be turned off).\n\n## 🔧 Project: localization, dependencies and release prep\n\n- **Localization:** Added `cd_uninstalled`, `status_uninstalled`, `setting_requires_root`,\n  `uninstall_system_apps_all_users`, and `uninstall_system_apps_all_users_desc`, and updated\n  `system_app_removal_fallback_desc` across all 10 locales (`values`, `ar`, `es`, `fr`, `ja`, `pl`,\n  `pt`, `pt-rBR`, `ru`, `zh-rCN`).\n- **Dependencies:** Evaluated `io.github.iamr0s:Dhizuku-API:2.9.0` (published 2026-12-26) and\n  intentionally deferred it — it raises `minSdk` 23 → 24 (Thor is already 28) and adds only unused\n  `CompletableFuture`, bugreport, and security-log APIs with no client bug fixes.\n- **Release preparation:** Bump `versionCode` to `1992` (deriving `1.99.2`), propagate Fastlane\n  changelogs to all locales (`en-US`, `en-GB`, `hi-IN`), update the draft F-Droid recipe to\n  `v1.99.2`, and prune `release-notes/v1.95.0` to retain the latest 20 release directories. Shizu\n  manifest sync runs separately after production promotion per `release-notes/README.md`.\n\n## 🛠 Commits Log\n\nAll non-merge commits since `v1.99.1-dev-37` through `94d7e44a`, in chronological order:\n\n- `a337ce98` fix(apps): restore skull badge for uninstalled system apps and add root all-users uninstall setting\n- `a40f115c` feat(wanda): add pm uninstall -k freeze fallback matching Shizuku\n- `6ce9dbf7` fix(app-info): show UNINSTALLED chip and restore button for uninstalled system apps\n- `e9738dc7` fix(app-info): show Restored snackbar when restoring uninstalled system apps\n",
+      "versionCode": "1992",
+      "icon": "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/icon.png",
+      "banner": "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/featureGraphic.png",
+      "distribution": "gitlab",
+      "releaseUrl": "https://gitlab.com/thor-app/Thor/-/releases/v1.99.2",
       "screenshots": [
-        "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/phoneScreenshots/0.png",
-        "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-        "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-        "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-        "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-        "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-        "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-        "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png"
+        "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/phoneScreenshots/0.png",
+        "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+        "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+        "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+        "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png"
       ],
       "publisherMetadataMatched": true,
       "developerProfile": {
         "name": "Trinadh Thatakula",
-        "banner_url": "https://raw.githubusercontent.com/trinadhthatakula/Thor/master/.github/assets/shizu-developer-banner.png",
-        "account_url": "https://github.com/trinadhthatakula",
+        "banner_url": "https://gitlab.com/thor-app/Thor/-/raw/798def9ef51b9ad9dc9bb7daebbd48d627c84f49/.github/assets/shizu-developer-banner.png",
         "website": "https://thor.trinadhthatakula.com",
         "portfolio": "https://trinadhthatakula.com",
         "email": "trinadh.thatakula@gmail.com",
         "socials": {
-          "github": "https://github.com/trinadhthatakula",
           "telegram": "https://t.me/thorAppDev"
         }
       },
@@ -42211,12 +42209,15 @@
           "developer_message": "Thor 由一位开发者公开开发和维护，并将始终免费。如果它为你节省了时间，在 GitHub 点个星或在下方留言，都会有实实在在的帮助。"
         }
       },
-      "githubStars": 724,
       "apk": {
         "name": "foss-release.apk",
-        "size": 5134978,
-        "download": "https://github.com/trinadhthatakula/Thor/releases/download/v1.98.0/foss-release.apk",
+        "size": 5580137,
+        "versionCode": "1992",
+        "download": "https://gitlab.com/api/v4/projects/85475293/packages/generic/thor/v1.99.2/foss-release.apk",
         "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_LOCAL_NETWORK"
+          },
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
           },
@@ -42281,16 +42282,23 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 37,
-        "downloadCount": 2430
+        "sha256": "e2cb709f83b1174d66408ab257742de8e9b9904879617c618237f209e4068d4c",
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "2ce30e23b8cddb24dd5d70023fcc324215706c51a9c4c6bdf1decb34b1c9ca3f"
+        ]
       },
       "variants": [
         {
           "name": "store-release.apk",
-          "size": 5354283,
-          "versionCode": "1980",
-          "versionName": "1.98.0",
-          "download": "https://github.com/trinadhthatakula/Thor/releases/download/v1.98.0/store-release.apk",
+          "size": 5801682,
+          "versionCode": "1992",
+          "versionName": "1.99.2",
+          "download": "https://gitlab.com/api/v4/projects/85475293/packages/generic/thor/v1.99.2/store-release.apk",
           "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
+            },
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
             },
@@ -42358,7 +42366,11 @@
           ],
           "minSdkVersion": 28,
           "targetSdkVersion": 37,
-          "downloadCount": 1859
+          "sha256": "2b3a9c976360a5e3cc2193c9df69dfff732be4b6e919c9c9ded81fc9b2e0c938",
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "2ce30e23b8cddb24dd5d70023fcc324215706c51a9c4c6bdf1decb34b1c9ca3f"
+          ]
         }
       ]
     },
