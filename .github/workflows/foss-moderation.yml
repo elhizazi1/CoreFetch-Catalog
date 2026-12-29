@@ -1,0 +1,58 @@
+name: Publish FOSS moderation policy
+
+on:
+  workflow_dispatch:
+    inputs:
+      blocked_app_ids:
+        description: Complete active blocked listing IDs as a JSON array (explicit [] if none)
+        required: true
+        type: string
+      confirmed:
+        description: Confirm that the array is the complete current moderation list
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corefetch-public-catalog
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    if: github.ref == 'refs/heads/main' && vars.COREFETCH_WRITES == 'true' && inputs.confirmed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: shizuku-catalog-data
+          path: policy-data
+          persist-credentials: false
+          sparse-checkout: |
+            public/catalog.json
+          sparse-checkout-cone-mode: false
+      - name: Validate and update only the moderation projection
+        env:
+          COREFETCH_BLOCKED_IDS: ${{ inputs.blocked_app_ids }}
+        run: |
+          set -euo pipefail
+          python3 ops/publish_foss_moderation.py --catalog policy-data/public/catalog.json --confirm true
+      - name: Publish policy without altering scan state
+        env:
+          STATE_WRITE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd policy-data
+          git add -- public/catalog.json
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Publish approved FOSS moderation policy'
+          auth="$(printf 'x-access-token:%s' "$STATE_WRITE_TOKEN" | base64 -w0)"
+          printf '::add-mask::%s\n' "$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/shizuku-catalog-data
