@@ -11,6 +11,7 @@ from pathlib import Path
 from apk_signatures import command as signer_command, verified_signers, approved_signer_transition
 from bot import Github, REPO, Stop, check_repo, emit, obj, save
 from publisher_display import merge_new_release_notes
+from stable_auxiliary import approved_auxiliary
 
 RELEASE_FIELDS = (
     'releaseTag', 'version', 'versionName', 'versionCode', 'releaseUrl',
@@ -160,9 +161,15 @@ def refresh(api, state, slug, stamp, scan=check_repo):
     try:
         before = packages(old_row['apps'])
         after = packages(working['apps'])
-        if before.keys() != after.keys():
+        if before.keys()-after.keys():
+            raise ValueError('Package coverage changed')
+        extra=after.keys()-before.keys()
+        retained=[after[p] for p in before]
+        if any(not approved_auxiliary(after[p],old_row['repo']['name'],retained) for p in extra):
             raise ValueError('Package coverage changed')
         for package, candidate in after.items():
+            if package in extra:
+                continue
             tag = candidate.get('releaseTag')
             provenance = candidate.get('sources')
             for field in DISPLAY_FIELDS:
@@ -178,7 +185,7 @@ def refresh(api, state, slug, stamp, scan=check_repo):
                 candidate['changelog'] = notes.strip()[:6000]
             else:
                 candidate.pop('changelog', None)
-        merged = [merge_release(app, after[app['package']]) for app in old_row['apps']]
+        merged = [merge_release(app, after[app['package']]) for app in old_row['apps']] + [after[p] for p in sorted(extra)]
     except (KeyError, ValueError) as exc:
         print(f'{slug}: {exc}')
         return 'deferred_update_guard'

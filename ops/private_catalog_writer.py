@@ -16,6 +16,8 @@ from fast_release import batch_targets, DISPLAY_FIELDS, display_patch, merge_rel
 from publish_details import release_index
 from publisher_display import known_publisher, merge_publisher_details, project_publisher_details, matching_release_notes, NOTE_KEYS
 from verify_release_delta import app_map, verify
+from stable_auxiliary import approved_auxiliary, supersedes_preview
+from pending_lists import PAYLOAD
 
 def slug(row):
     return str(row.get('repository','')).casefold()
@@ -39,6 +41,12 @@ def targeted_release_patch(before,candidate,allowed):
             continue
         rows.append(patch)
         count+=int(patch!=row)
+    known=app_map(before)
+    retained=list(rows)
+    for key,new in incoming.items():
+        if key not in known and key[1]=='github' and slug(new) in allowed and approved_auxiliary(new,slug(new),retained):
+            rows.append(new)
+            count+=1
     updated={**before,'apps':rows}
     if count:
         updated['generatedAt']=candidate.get('generatedAt') or before.get('generatedAt')
@@ -158,6 +166,18 @@ def verified_state(old,new,allowed,after,prior,kind):
                         raise ValueError('internal/public release mismatch')
                     existing['apps'][i]=merge_release(previous,newer)
                     applied.add((previous['package'],'github'))
+            retained=list(existing.get('apps',[]))
+            known={p['package'] for p in retained}
+            for package,newer in selected.items():
+                if package in known:
+                    continue
+                expected=changes[(package,'github')]
+                if (not approved_auxiliary(newer,n,retained) or
+                        newer.get('releaseTag')!=expected.get('releaseTag') or
+                        newer.get('apk')!=expected.get('apk')):
+                    raise ValueError('unverified auxiliary stable addition')
+                existing['apps'].append(copy.deepcopy(newer))
+                applied.add((package,'github'))
         else:
             if existing and existing.get('apps'):
                 raise ValueError('discovery would replace an existing repository')
@@ -175,6 +195,46 @@ def verified_state(old,new,allowed,after,prior,kind):
             raise ValueError('history and catalog timestamps disagree')
         result['history']=[*previous_history,event]
     return result
+
+
+def stable_preview_retirement(private, before, after, allowed):
+    """Stage narrow edits to the existing preview payload; never regenerate it."""
+    stable=[a for a in after['apps'] if slug(a) in allowed and
+            a.get('distribution','github') in ('github',None,'')]
+    prior=app_map(before)
+    stable=[a for a in stable if prior.get((a['package'],a.get('distribution') or 'github'))!=a]
+    if not stable:
+        return {}
+    def retired(rows):
+        if not isinstance(rows,list):
+            raise ValueError('malformed preview records')
+        return [b for b in rows if not any(supersedes_preview(a,b) for a in stable)]
+    updates={}
+    review=private/'output'/'review.json'
+    if review.is_file():
+        doc=json.loads(review.read_text())
+        original=doc.get('betaBuilds',[])
+        remaining=retired(original)
+        if remaining!=original:
+            doc['betaBuilds']=remaining
+            updates[review]=json.dumps(doc,ensure_ascii=False,indent=2)+'\n'
+    for name in ('index.html','details.html'):
+        path=private/'public'/name
+        if not path.is_file():
+            continue
+        html=path.read_text()
+        match=PAYLOAD.search(html)
+        if not match or not match[2].strip():
+            continue
+        doc=json.loads(match[2])
+        original=doc.get('betaApps',[])
+        remaining=retired(original)
+        if remaining==original:
+            continue
+        doc['betaApps']=remaining
+        safe=json.dumps(doc,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
+        updates[path]=html[:match.start(2)]+safe+html[match.end(2):]
+    return updates
 
 
 def main():
@@ -213,7 +273,9 @@ def main():
     if not count and not acknowledgements:
         print('No eligible catalog changes; live catalog left unchanged.')
         return
+    preview_updates=stable_preview_retirement(o.private,before,merged,allowed) if count and o.kind=='release' else {}
     (o.private/'state.json').write_text(json.dumps(internal,ensure_ascii=False,indent=2)+'\n')
+    for path,content in preview_updates.items():path.write_text(content)
     if count:
         (public/'catalog.json').write_text(json.dumps(merged,ensure_ascii=False,indent=2)+'\n')
     index=release_index(merged)

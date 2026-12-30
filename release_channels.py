@@ -56,6 +56,14 @@ def preview_registry():
                     or not isinstance(name,str) or not 1<=len(name)<=100
                     or not isinstance(cert,str) or not re.fullmatch('[a-f0-9]{64}',cert)):
                 raise ValueError('Invalid approved auxiliary preview identity')
+            stable = channel.get('allowStable', False)
+            metadata = channel.get('metadataPrefix')
+            if type(stable) is not bool or (metadata is not None and (
+                    not isinstance(metadata,str) or not re.fullmatch(
+                        r'src/[A-Za-z0-9_-]+/fastlane/metadata/android/',metadata))):
+                raise ValueError('Invalid auxiliary stable distribution configuration')
+            if stable and not metadata:
+                raise ValueError('Stable auxiliary distribution requires its own metadata path')
             by_prefix[prefix]=dict(channel)
         if len({c['package'] for c in by_prefix.values()})!=len(by_prefix):
             raise ValueError('Duplicate auxiliary preview package')
@@ -71,3 +79,9 @@ def preview_limit():
     # Reserve bounded extra slots for explicitly configured auxiliary publishers
     # without crowding out the pre-existing 100 ordinary beta entries.
     return 100 + min(20, sum(1+len(rules) for rules in preview_registry().values()))
+
+
+def stable_channel(repo, package):
+    """An explicitly approved, independently identified auxiliary APK."""
+    return next((rule for rule in preview_channels(repo).values()
+                 if rule.get('allowStable') is True and rule['package']==package),None)

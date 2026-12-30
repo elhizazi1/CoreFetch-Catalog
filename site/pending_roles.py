@@ -4,6 +4,7 @@ import re
 from urllib.parse import unquote, urlsplit
 from catalog_metrics import copy_count
 from release_channels import preview_limit
+from stable_auxiliary import supersedes_preview
 from artwork import web_art, embedded_icon
 from experimental_releases import exact_github, signed_release_asset, safe_tag
 
@@ -247,7 +248,7 @@ def add_pending_section(page, review_path, public, generated_at=None):
         return page
     published={x['package'] for x in public}
     pending=pending_payload(review,published)
-    beta=beta_payload(review)
+    beta=[b for b in beta_payload(review) if not any(supersedes_preview(a,b) for a in public)]
     safe=json.dumps({'generatedAt':generated_at,'apps':pending,'betaApps':beta,
                      'statusApps':publisher_status_payload(review,published,pending,beta)},
                     ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')

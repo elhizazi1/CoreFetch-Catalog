@@ -24,7 +24,7 @@ import catalog_metrics as cm
 from developer_metadata import developer_profile, https_url
 from manifest_permissions import copy_manifest_fields, sdk_levels, sanitize as clean_permissions
 from experimental_releases import BETA as EXPERIMENTAL_TAG, stage_beta, beta_priority, stable_review_file, preview_records
-from release_channels import catalog_releases, preview_channels, preview_limit
+from release_channels import catalog_releases, preview_channels, preview_limit, stable_channel
 from apk_signatures import (approved_signer_transition, approved_transition_source)
 from apk_signatures import verify_signers, verified_signers, signing_fields, signer_relation, keep_unchanged_binary, distribution_choices, without_unsafe_downloads, command as signer_command
 
@@ -505,9 +505,16 @@ def metadata(api,repo,ref,pack,src,version_name=None,version_code=None):
     if isinstance(custom.get('open_source'),bool):
         out['declaredOpenSource']=custom['open_source']
     paths=src.get('metadata_paths',[])
+    listing_modules=src.get('modules',{})
+    if auxiliary:=stable_channel(name,pack):
+        # A registered auxiliary distribution has its own Fastlane tree; root
+        # screenshots/descriptions belong to the standard package.
+        prefix=auxiliary['metadataPrefix']
+        paths=[p for p in paths if p.startswith(prefix)]
+        listing_modules={prefix.removesuffix('/fastlane/metadata/android/'): {'ids':[pack]}}
     candidates=[p for p in paths if re.search(r'(?:fastlane/metadata/android|metadata/'+re.escape(pack)+r')/',p) or re.match(r'^metadata/[a-z]{2,3}(?:-[A-Z]{2})?/',p)]
     locale=lambda p: (not bool(re.search(r'/en(?:-US|-GB)?/',p)),p)
-    description_paths=fastlane_description_paths(paths,pack,src.get('modules',{}))
+    description_paths=fastlane_description_paths(paths,pack,listing_modules)
     for k,f in [('name','title.txt'),('shortDescription','short_description.txt'),('longDescription','full_description.txt')]:
         opts=sorted([p for p in candidates if p.endswith('/'+f)],key=locale) if k=='name' else [
             path for _,_,path in sorted((loc not in ('en','en-us','en-gb'),priority,path)
@@ -517,7 +524,7 @@ def metadata(api,repo,ref,pack,src,version_name=None,version_code=None):
             if k in got:break
             add(k,at(path),'Fastlane')
     owned={k for k in ('shortDescription','longDescription') if out['sources'].get(k)=='shizu_store.json'}
-    if localized:=fastlane_descriptions(paths,pack,src.get('modules',{}),owned,at):
+    if localized:=fastlane_descriptions(paths,pack,listing_modules,owned,at):
         out['fastlaneDescriptions']=localized
     for k,pattern in [('icon',r'/images/icon\.'),('banner',r'/images/featureGraphic\.')]:
         opts=sorted([p for p in candidates if re.search(pattern,p,re.I)],key=locale)
@@ -527,7 +534,7 @@ def metadata(api,repo,ref,pack,src,version_name=None,version_code=None):
     if not out.get('screenshots'):
         # Do not mix screenshots from several locales into one gallery.
         groups={}
-        known_packages={pkg for mod in src.get('modules',{}).values() for pkg in mod.get('ids',[])}
+        known_packages={pkg for mod in listing_modules.values() for pkg in mod.get('ids',[])}
         for path in sorted(candidates,key=locale):
             if len(known_packages)>1 and f'metadata/{pack}/' not in path:
                 continue
@@ -922,7 +929,8 @@ def check_repo(api,row,max_assets,stamp,refresh_source=True,refresh_dex=True,ref
         log=next((p for p in sorted(logs,key=lambda s:('/en-US/' not in s,s)) if p.endswith('/'+str(ver)+'.txt')),None)
         if log and 'changelog' not in got:
             add('changelog',at(log),'Fastlane')
-        add_display_fallbacks(api,repo,row.get('sourceSha') or ref,src,add,at,got)
+        if not stable_channel(name,pack):
+            add_display_fallbacks(api,repo,row.get('sourceSha') or ref,src,add,at,got)
         add('changelog',rel.get('body'),'GitHub Release')
         tagged=ref[1:] if re.match(r'^[vV]\d',ref) else ref
         candidates[pack]={
@@ -1748,10 +1756,13 @@ def emit(st,out,run,repo_renames=None):
     save(out/'runs.json',st['history'])
     for source,data in source_data.items():
         save(out/(source+'-review.json'),{'snapshot':data.get('timestamp'),'stats':source_stats[source],'candidates':data.get('review',[])})
+    from stable_auxiliary import supersedes_preview
     beta_records=[]
+    stable_by_identity={(a["package"],str(a.get("repository","")).casefold()):a for a in apps if not a.get("distribution") or a.get("distribution")=="github"}
     stable_signers={(a['package'],a.get('repository')):verified_signers(a.get('apk')) for a in apps}
     for row in st['repos'].values():
         for v in preview_records(row):
+            if supersedes_preview(stable_by_identity.get((v['package'],v['repository'].casefold())),v):continue
             known=stable_signers.get((v['package'],v['repository']))
             if known and known!=verified_signers(v.get('apk')):continue
             publisher=publisher_cache(row)

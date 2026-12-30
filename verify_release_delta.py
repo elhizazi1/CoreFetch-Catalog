@@ -5,6 +5,7 @@ from pathlib import Path
 
 from fast_release import DISPLAY_FIELDS, display_patch, instant, version_code
 from publisher_display import merge_new_release_notes
+from stable_auxiliary import approved_auxiliary
 
 # catalog build derives some release-specific fields from the new APK.
 RELEASE_FIELDS = frozenset({
@@ -24,9 +25,15 @@ def app_map(catalog):
 
 def verify(old, new, allowed_repos):
     before, after = app_map(old), app_map(new)
-    if before.keys() != after.keys():
+    if before.keys()-after.keys():
         raise ValueError("Targeted publish changed catalog membership")
-    changed = 0
+    retained=[after[k] for k in before]
+    extra=after.keys()-before.keys()
+    if any(key[1]!='github' or str(after[key].get('repository','')).casefold() not in allowed_repos
+           or not approved_auxiliary(after[key],after[key]['repository'],retained)
+           for key in extra):
+        raise ValueError("Targeted publish changed catalog membership")
+    changed = len(extra)
     for key, original in before.items():
         candidate = after[key]
         if original == candidate:
