@@ -24,6 +24,7 @@ import catalog_metrics as cm
 from developer_metadata import developer_profile, https_url
 from manifest_permissions import copy_manifest_fields, sdk_levels, sanitize as clean_permissions
 from experimental_releases import BETA as EXPERIMENTAL_TAG, stage_beta, beta_priority, stable_review_file
+from release_channels import catalog_releases
 from apk_signatures import (approved_signer_transition, approved_transition_source)
 from apk_signatures import verify_signers, verified_signers, signing_fields, signer_relation, keep_unchanged_binary, distribution_choices, without_unsafe_downloads, command as signer_command
 
@@ -750,7 +751,7 @@ def check_repo(api,row,max_assets,stamp,refresh_source=True,refresh_dex=True,ref
     rels,etag=api.get('/repos/'+name+'/releases?per_page=20',None if source_refresh or dex_refresh or publisher_refresh or availability_refresh or refresh_beta or migration_pending else row.get('etag'))
     if rels is None and etag and etag==row.get('etag'):
         return 'unchanged'
-    rels=rels or []
+    rels=catalog_releases(name,rels)
     cm.update_downloads(row,rels)
     if beta_budget is not None:
         row['betaProbe']=stamp

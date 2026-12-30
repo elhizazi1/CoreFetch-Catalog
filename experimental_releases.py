@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 
+from release_channels import catalog_releases
 from catalog_metrics import copy_count
 from manifest_permissions import copy_manifest_fields
 from apk_signatures import verify_signers,signing_fields,verified_signers
@@ -29,7 +30,7 @@ def safe_tag(t):
     return isinstance(t,str) and TAG.fullmatch(t) and all(x not in ('','.','..') for x in t.split('/'))
 
 def release_assets(releases,repo):
-    for r in releases if isinstance(releases,list) else []:
+    for r in catalog_releases(repo, releases):
         if not isinstance(r,dict):continue
         t=r.get('tag_name')
         if not safe_tag(t) or r.get('draft') or not (r.get('prerelease') is True or BETA.search(t)):
