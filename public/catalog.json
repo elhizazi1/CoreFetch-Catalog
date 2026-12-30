@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T05:16:37.999366+00:00",
+  "generatedAt": "2026-12-30T05:31:36.596393+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -77874,24 +77874,24 @@
       "name": "Restoid - Backup Tool",
       "shortDescription": "All-in-one encrypted, deduplicated Android data backup powered by [`restic`](https://github.com/restic/restic/).",
       "longDescription": "All-in-one encrypted, deduplicated Android data backup powered by [`restic`](https://github.com/restic/restic/).\n\nRestoid is a free, open-source backup app for Android built on restic. Backups are encrypted, deduplicated, and stored in a standard restic repository that you can open on any computer with the `restic` CLI.\n\nOfficial F-Droid updates may be delayed. For instant updates directly from CI, add the custom repository\n\nIf you find a bug, have a feature request, or want to help clean up the code, please:\n\n1.  **Open an issue** to discuss the change.\n\n2.  Fork the repository and submit a pull request.\n\nTranslations are managed on [Crowdin](https://crowdin.com/project/restoid) and synced to this repository automatically.\n\nRestoid is free and open-source with no ads or tracking. If you find it useful and want to support its development, you can donate via:\n\nThis project is licensed under the **GNU General Public License v3.0**. See the `LICENSE` file for details.",
-      "changelog": "## Highlights\n\n* Discard incomplete snapshots and skip Forget Snapshots when a backup fails\n* Fixed errors when restoring large custom directories with many files\n* Faster custom directory restores by overwriting regular files in place\n* Fixed bottom sheet sizing, scrolling, and extra bottom padding\n\n\n## Full Changelog\n\n### Bug Fixes\n\n- **Protected snapshots on backup failure** – Failed or cancelled backups now discard incomplete snapshots and skip running **Forget Snapshots**, preventing existing good snapshots from being pruned when a backup fails.\n- **Fixed large custom directory restores** – Batched file cleanup and SELinux relabeling during custom directory restores to avoid argument-list-too-long (`E2BIG`) errors on directories with many files.\n- **Fixed bottom sheet layout and scrolling** – Modal bottom sheets now size to their content smoothly without mid-fling top-inset jumps and no longer add doubled bottom padding.\n\n### Improvements\n\n- **Faster custom directory restores** – Regular files are now overwritten in place during custom directory restores instead of being deleted and recreated.\n\n\n<details>\n<summary>What's Changed</summary>\n\n* feat(scripts): add XDA BBCode changelog generator by @hddq in https://github.com/hddq/restoid/pull/567\n* fix(ui): use adaptive wrap-content bottom sheets without mid-fling top inset resize by @hddq in https://github.com/hddq/restoid/pull/566\n* fix(restore): batch custom directory cleanup and relabeling to avoid E2BIG by @hddq in https://github.com/hddq/restoid/pull/570\n* perf(restore): overwrite regular files in place during custom directory restore by @hddq in https://github.com/hddq/restoid/pull/571\n* fix(ui): avoid doubled bottom padding in modal bottom sheets by @hddq in https://github.com/hddq/restoid/pull/574\n* fix(backup): discard incomplete snapshots and skip forget on backup failure by @hddq in https://github.com/hddq/restoid/pull/572\n* chore(release): prepare version 1.4.2 by @hddq in https://github.com/hddq/restoid/pull/575\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/576\n\n\n**Full Changelog**: https://github.com/hddq/restoid/compare/v1.4.1...v1.4.2\n\n</details>\n\n---\n\n### Which APK should I download?\n\n- **`standalone` (`app-standalone-*.apk`)**: Includes a built-in in-app updater. Recommended if you install APKs directly from GitHub.\n- **`standard` (`app-standard-*.apk`)**: No built-in updater. Recommended for **F-Droid** and **Obtainium** users (Obtainium APK filter regex: `app-standard-.*\\.apk`).\n- **Architecture**: Choose `arm64-v8a` for most modern phones, `x86_64` for emulators/x86 devices, or `universal` if unsure.",
+      "changelog": "## Highlights\n\n* Export and import your configuration, with optional passphrase encryption\n* Back up archived apps on Android 15+ and restore missing apps as archived\n* Pick which metadata snapshot to restore schedules and presets from\n* Restore custom files and folders directly without temporary copies\n* Faster backups and restores, especially device data on large datasets\n* Snapshot details show the Restoid version, new app icon, and bug fixes\n\n\n## Full Changelog\n\n### New Features\n\n- **Configuration import & export** – Export your repositories, rclone remotes, and app options to a file from **Settings**, and import it later from **Settings** or the welcome screen. Passwords and keys are optional, and exports can be encrypted with a passphrase. Importing can also restore presets and schedules from the imported repositories' metadata snapshots.\n- **Archived apps backup & restore (Android 15+)** – Restoid can now back up archived user apps on Android 15 and newer. When restoring without APK files, missing apps can be installed directly as archived apps so their data is still restored cleanly, and the APK toggle is automatically disabled when a snapshot has no APK backup.\n- **Metadata snapshot picker** – Choose which metadata snapshot to restore your schedules and presets from in **Settings**, instead of always restoring the latest one.\n- **Restoid version in snapshot details** – New snapshots record the Restoid version that created them, shown in snapshot details.\n- **Direct custom folder restores** – Custom files and folders now restore straight to their destination without creating temporary staging copies first, saving both time and storage space.\n- **New app icon** – Updated the app icon with a teal gradient and a reversed restore arrow.\n\n### Performance Improvements\n\n- **Faster device data backups & restores** – Batched Contacts, Calendar, Call Logs, Messages (SMS/MMS), and Health Connect operations for faster backups, restores, and duplicate skipping, especially on large datasets and older devices.\n- **Lower overhead on app backups & restores** – App data is moved in place when on the same storage instead of copied twice, and per-app backup/restore shell work is batched to reduce overhead.\n- **Faster snapshot browsing & SFTP connections** – Reduced memory usage when reading large snapshots, faster repository switching using cached snapshots, smoother scrolling on large app lists and long shell logs, and removed a ~2-second delay when closing SFTP/SSH connections.\n\n### Bug Fixes & Translations\n\n- **Fixed temporary folder errors without root** – Restic and rclone now use Restoid's app cache directory for temporary files in non-root mode, preventing errors on devices where the default temp directory isn't writable.\n- **Fixed OBB storage access check on Android 10** – Corrected the storage permission check used when backing up or restoring app OBB data on Android 10.\n- **UI fixes** – Fixed doubled bottom margins on screens with bottom buttons, and the SoftKeystore identity option is now disabled on restore when the snapshot doesn't contain it.\n- **Changelog formatting** – Links and tables in changelogs are now displayed properly.\n- **Updated translations** – Updated German, Polish, Russian, and Ukrainian translations from Crowdin.\n\n\n<details>\n<summary>What's Changed</summary>\n\n* feat(settings): add metadata snapshot picker sheet by @hddq in https://github.com/hddq/restoid/pull/573\n* feat(backup): include archived user apps on Android 15+ by @hddq in https://github.com/hddq/restoid/pull/577\n* feat(restore): install missing apps as archived when APK restore is disabled on Android 15+ by @hddq in https://github.com/hddq/restoid/pull/578\n* fix(restic): default TMPDIR to app cache dir for non-root shells by @hddq in https://github.com/hddq/restoid/pull/582\n* fix(permissions): use legacy storage check for OBB access on Android 10 by @hddq in https://github.com/hddq/restoid/pull/583\n* chore(release): bump version to 1.5.0-beta.1 by @hddq in https://github.com/hddq/restoid/pull/584\n* i18n: translations update from Crowdin by @github-actions[bot] in https://github.com/hddq/restoid/pull/579\n* refactor(restore): restore custom files and folders directly without staging by @hddq in https://github.com/hddq/restoid/pull/581\n* docs(agents): add traps section guidance by @hddq in https://github.com/hddq/restoid/pull/586\n* perf(backup): batch Stage 1 path probes, AppOps preload, and permission lookups by @hddq in https://github.com/hddq/restoid/pull/585\n* refactor(ui): split schedules, presets, and repository form screens by @hddq in https://github.com/hddq/restoid/pull/587\n* refactor(ui): deduplicate dialogs, menus, sheets, settings, and move licenses to raw resources by @hddq in https://github.com/hddq/restoid/pull/589\n* refactor(work,updater): consolidate work contract, split progress UI and updater modules by @hddq in https://github.com/hddq/restoid/pull/593\n* refactor(data): unify dual-mode bridge clients and deduplicate device backup repos by @hddq in https://github.com/hddq/restoid/pull/588\n* perf(restore): use same-FS mv, index snapshot/staging paths, and batch per-app restore shell calls by @hddq in https://github.com/hddq/restoid/pull/595\n* refactor(core): split monitors/storage helpers and clean up core utilities by @hddq in https://github.com/hddq/restoid/pull/594\n* perf(restic): stream ls/size scans, cut shell and checkpoint I/O, and fix ssh-bridge shutdown stall by @hddq in https://github.com/hddq/restoid/pull/592\n* perf(data): batch AppInfo, privileged bridge, SSAID, network policy, and crypto lookups by @hddq in https://github.com/hddq/restoid/pull/590\n* perf(ui): eliminate Compose recomposition storms, O(N^2) state updates, and main-thread I/O by @hddq in https://github.com/hddq/restoid/pull/591\n* perf(device-data): batch calendar/contacts imports, preload children, optimize MMS/SMS/CallLogs and HC zip staging by @hddq in https://github.com/hddq/restoid/pull/598\n* test(perf): add opt-in",
       "package": "io.github.hddq.restoid",
       "repository": "hddq/restoid",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.4.2",
-      "version": "1.4.2",
-      "versionName": "1.4.2",
-      "publishedAt": "2026-12-24T19:17:17Z",
-      "versionCode": "501",
+      "releaseTag": "v1.5.0",
+      "version": "1.5.0",
+      "versionName": "1.5.0",
+      "publishedAt": "2026-12-30T02:38:18Z",
+      "versionCode": "531",
       "icon": "https://raw.githubusercontent.com/hddq/restoid/b0aff280f954747c4bc8352a036a01c6d9b6755c/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/hddq/restoid/releases/tag/v1.4.2",
+      "releaseUrl": "https://github.com/hddq/restoid/releases/tag/v1.5.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "apk": {
         "name": "app-standalone-arm64-v8a-release.apk",
-        "size": 50827139,
-        "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standalone-arm64-v8a-release.apk",
+        "size": 51064755,
+        "download": "https://github.com/hddq/restoid/releases/download/v1.5.0/app-standalone-arm64-v8a-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -77985,7 +77985,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 37,
-        "downloadCount": 8,
+        "downloadCount": 26,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -77994,10 +77994,10 @@
       "variants": [
         {
           "name": "app-standalone-universal-release.apk",
-          "size": 105602736,
-          "versionCode": "500",
-          "versionName": "1.4.2",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standalone-universal-release.apk",
+          "size": 105840968,
+          "versionCode": "530",
+          "versionName": "1.5.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.5.0/app-standalone-universal-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -78091,7 +78091,7 @@
           ],
           "minSdkVersion": 29,
           "targetSdkVersion": 37,
-          "downloadCount": 3,
+          "downloadCount": 6,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -78099,325 +78099,10 @@
         },
         {
           "name": "app-standalone-x86_64-release.apk",
-          "size": 63187827,
-          "versionCode": "502",
-          "versionName": "1.4.2",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standalone-x86_64-release.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_LOCAL_NETWORK"
-            },
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.ACCESS_WIFI_STATE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-            },
-            {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.QUERY_ALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.READ_CALENDAR"
-            },
-            {
-              "name": "android.permission.READ_CALL_LOG"
-            },
-            {
-              "name": "android.permission.READ_CONTACTS"
-            },
-            {
-              "name": "android.permission.READ_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "android.permission.READ_SMS"
-            },
-            {
-              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-            },
-            {
-              "name": "android.permission.RECEIVE_SMS"
-            },
-            {
-              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-            },
-            {
-              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.SET_WALLPAPER"
-            },
-            {
-              "name": "android.permission.USE_BIOMETRIC"
-            },
-            {
-              "name": "android.permission.USE_FINGERPRINT"
-            },
-            {
-              "name": "android.permission.WAKE_LOCK"
-            },
-            {
-              "name": "android.permission.WRITE_CALENDAR"
-            },
-            {
-              "name": "android.permission.WRITE_CALL_LOG"
-            },
-            {
-              "name": "android.permission.WRITE_CONTACTS"
-            },
-            {
-              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            }
-          ],
-          "minSdkVersion": 29,
-          "targetSdkVersion": 37,
-          "downloadCount": 3,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-          ]
-        },
-        {
-          "name": "app-standard-arm64-v8a-release.apk",
-          "size": 50785499,
-          "versionCode": "501",
-          "versionName": "1.4.2",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standard-arm64-v8a-release.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_LOCAL_NETWORK"
-            },
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.ACCESS_WIFI_STATE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-            },
-            {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.QUERY_ALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.READ_CALENDAR"
-            },
-            {
-              "name": "android.permission.READ_CALL_LOG"
-            },
-            {
-              "name": "android.permission.READ_CONTACTS"
-            },
-            {
-              "name": "android.permission.READ_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "android.permission.READ_SMS"
-            },
-            {
-              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-            },
-            {
-              "name": "android.permission.RECEIVE_SMS"
-            },
-            {
-              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-            },
-            {
-              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.SET_WALLPAPER"
-            },
-            {
-              "name": "android.permission.USE_BIOMETRIC"
-            },
-            {
-              "name": "android.permission.USE_FINGERPRINT"
-            },
-            {
-              "name": "android.permission.WAKE_LOCK"
-            },
-            {
-              "name": "android.permission.WRITE_CALENDAR"
-            },
-            {
-              "name": "android.permission.WRITE_CALL_LOG"
-            },
-            {
-              "name": "android.permission.WRITE_CONTACTS"
-            },
-            {
-              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            }
-          ],
-          "minSdkVersion": 29,
-          "targetSdkVersion": 37,
-          "downloadCount": 9,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-          ]
-        },
-        {
-          "name": "app-standard-universal-release.apk",
-          "size": 105561092,
-          "versionCode": "500",
-          "versionName": "1.4.2",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standard-universal-release.apk",
-          "manifestPermissions": [
-            {
-              "name": "android.permission.ACCESS_LOCAL_NETWORK"
-            },
-            {
-              "name": "android.permission.ACCESS_NETWORK_STATE"
-            },
-            {
-              "name": "android.permission.ACCESS_WIFI_STATE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE"
-            },
-            {
-              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
-            },
-            {
-              "name": "android.permission.INTERNET"
-            },
-            {
-              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
-            },
-            {
-              "name": "android.permission.POST_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
-            },
-            {
-              "name": "android.permission.QUERY_ALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.READ_CALENDAR"
-            },
-            {
-              "name": "android.permission.READ_CALL_LOG"
-            },
-            {
-              "name": "android.permission.READ_CONTACTS"
-            },
-            {
-              "name": "android.permission.READ_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "android.permission.READ_SMS"
-            },
-            {
-              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-            },
-            {
-              "name": "android.permission.RECEIVE_SMS"
-            },
-            {
-              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-            },
-            {
-              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-            },
-            {
-              "name": "android.permission.SET_WALLPAPER"
-            },
-            {
-              "name": "android.permission.USE_BIOMETRIC"
-            },
-            {
-              "name": "android.permission.USE_FINGERPRINT"
-            },
-            {
-              "name": "android.permission.WAKE_LOCK"
-            },
-            {
-              "name": "android.permission.WRITE_CALENDAR"
-            },
-            {
-              "name": "android.permission.WRITE_CALL_LOG"
-            },
-            {
-              "name": "android.permission.WRITE_CONTACTS"
-            },
-            {
-              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
-              "maxSdk": 29
-            },
-            {
-              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-            },
-            {
-              "name": "moe.shizuku.manager.permission.API_V23"
-            }
-          ],
-          "minSdkVersion": 29,
-          "targetSdkVersion": 37,
-          "downloadCount": 3,
-          "signatureStatus": "verified",
-          "signerSha256Set": [
-            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
-          ]
-        },
-        {
-          "name": "app-standard-x86_64-release.apk",
-          "size": 63146183,
-          "versionCode": "502",
-          "versionName": "1.4.2",
-          "download": "https://github.com/hddq/restoid/releases/download/v1.4.2/app-standard-x86_64-release.apk",
+          "size": 63425359,
+          "versionCode": "532",
+          "versionName": "1.5.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.5.0/app-standalone-x86_64-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -78512,6 +78197,321 @@
           "minSdkVersion": 29,
           "targetSdkVersion": 37,
           "downloadCount": 4,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+          ]
+        },
+        {
+          "name": "app-standard-arm64-v8a-release.apk",
+          "size": 51019219,
+          "versionCode": "531",
+          "versionName": "1.5.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.5.0/app-standard-arm64-v8a-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
+            },
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_CALENDAR"
+            },
+            {
+              "name": "android.permission.READ_CALL_LOG"
+            },
+            {
+              "name": "android.permission.READ_CONTACTS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "android.permission.READ_SMS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECEIVE_SMS"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.SET_WALLPAPER"
+            },
+            {
+              "name": "android.permission.USE_BIOMETRIC"
+            },
+            {
+              "name": "android.permission.USE_FINGERPRINT"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_CALENDAR"
+            },
+            {
+              "name": "android.permission.WRITE_CALL_LOG"
+            },
+            {
+              "name": "android.permission.WRITE_CONTACTS"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 37,
+          "downloadCount": 31,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+          ]
+        },
+        {
+          "name": "app-standard-universal-release.apk",
+          "size": 105795432,
+          "versionCode": "530",
+          "versionName": "1.5.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.5.0/app-standard-universal-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
+            },
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_CALENDAR"
+            },
+            {
+              "name": "android.permission.READ_CALL_LOG"
+            },
+            {
+              "name": "android.permission.READ_CONTACTS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "android.permission.READ_SMS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECEIVE_SMS"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.SET_WALLPAPER"
+            },
+            {
+              "name": "android.permission.USE_BIOMETRIC"
+            },
+            {
+              "name": "android.permission.USE_FINGERPRINT"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_CALENDAR"
+            },
+            {
+              "name": "android.permission.WRITE_CALL_LOG"
+            },
+            {
+              "name": "android.permission.WRITE_CONTACTS"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 37,
+          "downloadCount": 10,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
+          ]
+        },
+        {
+          "name": "app-standard-x86_64-release.apk",
+          "size": 63379823,
+          "versionCode": "532",
+          "versionName": "1.5.0",
+          "download": "https://github.com/hddq/restoid/releases/download/v1.5.0/app-standard-x86_64-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_LOCAL_NETWORK"
+            },
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_CALENDAR"
+            },
+            {
+              "name": "android.permission.READ_CALL_LOG"
+            },
+            {
+              "name": "android.permission.READ_CONTACTS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "android.permission.READ_SMS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECEIVE_SMS"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.SET_WALLPAPER"
+            },
+            {
+              "name": "android.permission.USE_BIOMETRIC"
+            },
+            {
+              "name": "android.permission.USE_FINGERPRINT"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_CALENDAR"
+            },
+            {
+              "name": "android.permission.WRITE_CALL_LOG"
+            },
+            {
+              "name": "android.permission.WRITE_CONTACTS"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "io.github.hddq.restoid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 37,
+          "downloadCount": 5,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f15f66103ee8daaf23c3913025500f08ef360849a69c427bed7db7016c3b14d3"
@@ -92953,21 +92953,21 @@
     },
     {
       "name": "Lynk & Co Shizuku Auto（领克自动签到）",
-      "shortDescription": "轻云签支持领克 App 每日签到、文章分享与车联管理。Android 支持单机直连、Shizuku 控屏和扫码联动。Windows 桌面端及自部署 Web 服务器可统一执行定时任务。仓库还提供 iOS、Python 和 Termux 方案。各平台的正式版本和下载入口见下方清单。",
-      "longDescription": "轻云签支持领克 App 每日签到、文章分享与车联管理。Android 支持单机直连、Shizuku 控屏和扫码联动。Windows 桌面端及自部署 Web 服务器可统一执行定时任务。仓库还提供 iOS、Python 和 Termux 方案。各平台的正式版本和下载入口见下方清单。\n\n先了解领克「单账号单设备互斥登录」规则，再按主力机 / 备用机对号入座：\n\n1. **本地零服务器客户端（Android / iOS / Python）**：不设任何作者中转或遥测服务器，仅直连领克官方网关与您主动填写的推送渠道；Android 敏感凭据由 `Android Keystore (AES-256-GCM)` 加密，iOS 由系统 `Keychain` 加密。\n\n2. **开源自部署 Web 服务端（Docker 私有实例）**：完全由用户在自有服务器/NAS 独立部署，绝无作者云端托管或遥测回传；SQLite 仅保存不可逆 HMAC 盲索引（**不存完整明文手机号**），高敏字段使用绑定 AAD 的 `AES-256-GCM` 加密，站内密码采用 `scrypt` 单向哈希，支持二级验密导出与一键物理销毁（详见 [`docs/SERVER_DEPLOY.md`](docs/SERVER_DEPLOY.md)）。个人车联网快照、行程轨迹与控车记录进一步存放于**每用户独立的 `X25519 + AES-256-GCM` 零知识加密保险库**（管理员即使持有数据库与主密钥也无法查看或解密）；远程车控内置**默认关闭的管理员总开关、50 秒强制免责阅读倒计时、二次确认与频次限流**四重安全护栏。\n\n3. **防回退与熔断护栏**：`RefreshToken` 自动滚动轮换防旧值覆盖；Shizuku 自动 PIN 解锁内置**单次尝试硬限与跨日熔断**防锁机；直连协议与 Web 服务端检测到被官方 App 顶下线立即安全中止并告警，Web 服务端额外内置网关异常/群体失活全局自动熔断。\n\n4. **全链路脱敏**：日志、系统通知、第三方推送与导出的诊断报告均自动剔除密钥、Token、PIN 与 Webhook。\n\nWindows 10 / 11 64 位系统需安装 Edge WebView2。此版本早于下方服务器的分享修复。\n\n本项目**绝不硬编码、不附带、也不通过作者服务器中转**任何厂商私有密钥（`gricSecret`）。提取全程基于 **`X25519 + HKDF-SHA256 + AES-256-GCM` 一次性内存密文信封（`CCSEAL1.`，30 分钟有效、用完即毁）**，GitHub 公开日志与 Artifact 全程零明文，且自动校验双接口签名（`get/token` + `favorite-vehicles` `00A06` 判定）：\n\n1. **Fork 本仓库**到你的个人 GitHub 账号（GitHub Actions 免费账号每月 2,000 分钟，单次无头提取约 2–4 分钟）。\n\n2. 在 **Web / Win `/admin#gric`**（或 Android 单机端 **「设置 → GRIC 实时车联密钥提取」**）点击 **「免 Token 模式 · 生成一次性公钥」**，分别复制 **`sealed_pub_key`** 与纯十六进制 **`job_nonce`**（私钥仅驻留本机内存 30 分钟，绝不落盘）。\n\n3. 打开自己 Fork 仓库的 **`Actions → Extract GRIC Telematics Secret (Sealed X25519) → Run workflow`**，系统镜像 API 默认保持 `31`（兼容可选 `30 / 33 / 34`），填入上述两个值并点击运行。\n\n4. 工作流完成后，复制运行页 Summary 中的 **`CCSEAL1.…`** 完整密文，回到 `/admin#gric` 或 Android 提取弹窗粘贴，点击解密入库——内存私钥即时销毁，完成验收！",
-      "changelog": "Android 2.0.11｜爱车首页通知铃铛、历史通知与自动清理缓存\n\n• 点击「爱车」右上角的铃铛或进入「服务 → 通知」查看历史。有未读消息时铃铛显示红点。浏览过的消息会在本机标为已读，也可以点「全部已读」，不影响领克侧状态。\n• 每辆车在本机加密保留最近 1,000 条已同步消息，未开启系统推送也能查看。首次同步只能获取领克当前提供的记录。\n• 「设置 → 在线更新、合规声明与维护 → 自动清理缓存」默认开启。清理超过 24 小时的导入和下载临时文件，以及超过 7 天的诊断导出包和旧安装包，保留通知历史和登录信息。\n\n端云联动查看原车通知仍需服务端 2.0.5 或更高版本。",
+      "shortDescription": "领克车主的个人自动化工具。用手机完成每日签到和文章分享，或让常开的电脑、自建服务器负责定时任务。车况与原车通知按需使用。",
+      "longDescription": "领克车主的个人自动化工具。用手机完成每日签到和文章分享，或让常开的电脑、自建服务器负责定时任务。车况与原车通知按需使用。\n\n1. **只选一处定时。** 先关闭其他设备上的同类任务，确认由哪台设备执行。\n\n2. **先查状态。** 如果只想签到，先关掉分享。签到看能量与当日记录，分享看任务进度与 Co 积分。\n\n3. **再开定时。** 到点后查执行记录。遇到「待核对」先看结果，避免连续重跑。\n\n端云原车通知需要服务器 **2.0.5**。Windows 2.0.1 缺少这项接口，详见[跨端兼容与车联说明](docs/guide/Vehicle.md)。\n\n仅限个人学习和自用，禁止收费代签、商业托管或未经授权使用他人车辆。项目说明、完整条款及组件致谢见[使用须知与项目声明](docs/TERMS.md)。如愿支持维护，可点 Star 或查看[自愿赞赏](docs/assets/sponsor-qr.jpg)。",
+      "changelog": "Android 2.0.12｜新增远程启动发动机与熄火（测试状态）\n\n• 本机直连模式新增「远程启动发动机」与「远程熄火」入口（当前标注为测试中，尚未在燃油/混动实车上完成验证，纯电车及未声明支持的车辆自动隐藏）。\n• 进入「车控 → 座舱安防」刷新车况后，支持车型会在车窗控制下方显示带「测试中」标识的卡片；执行前需核对目标车辆、完成安全勾选及生物识别/车控 PIN 验证。\n• 严格安全护栏：启动前按服务端时钟实时复核两分钟内车况（熄火、P 挡、零车速、拉起电子手刹、全车落锁及四门与前后舱盖关闭）；熄火仅限本机本次远程启动回执 10 分钟内、15 秒内新鲜车况且无人接管时开放。\n\n请仅在室外通风处谨慎测试并核对原车状态，欢迎在 Issues 反馈车型适配情况。",
       "package": "io.github.lkyauto.lynkco",
       "repository": "zimiaonei/lynkco-shizuku-auto",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.0.11",
-      "version": "2.0.11",
-      "versionName": "2.0.11",
-      "publishedAt": "2026-12-28T15:53:09Z",
-      "versionCode": "21",
+      "releaseTag": "v2.0.12",
+      "version": "2.0.12",
+      "versionName": "2.0.12",
+      "publishedAt": "2026-12-30T02:32:21Z",
+      "versionCode": "22",
       "icon": "https://raw.githubusercontent.com/zimiaonei/lynkco-shizuku-auto/abf9ba77cdde1ff2399aca182590be81306e5159/server/static/favicon.svg",
-      "releaseUrl": "https://github.com/zimiaonei/lynkco-shizuku-auto/releases/tag/v2.0.11",
+      "releaseUrl": "https://github.com/zimiaonei/lynkco-shizuku-auto/releases/tag/v2.0.12",
       "embeddedIcon": "data:image/webp;base64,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",
       "topics": [
         "android",
@@ -92983,9 +92983,9 @@
       ],
       "githubStars": 29,
       "apk": {
-        "name": "lynkco-shizuku-auto-v2.0.11-arm64.apk",
-        "size": 20461206,
-        "download": "https://github.com/zimiaonei/lynkco-shizuku-auto/releases/download/v2.0.11/lynkco-shizuku-auto-v2.0.11-arm64.apk",
+        "name": "lynkco-shizuku-auto-v2.0.12-arm64.apk",
+        "size": 20493974,
+        "download": "https://github.com/zimiaonei/lynkco-shizuku-auto/releases/download/v2.0.12/lynkco-shizuku-auto-v2.0.12-arm64.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -93038,7 +93038,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 35,
-        "downloadCount": 96,
+        "downloadCount": 10,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "9770133efb966225605ee1e4f6f17b8c6a1ca9cfac6b2a2f0bf444d71cc17da1"
