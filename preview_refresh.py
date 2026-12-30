@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import time
 
-from apk_signatures import signer_command, verified_signers
+from apk_signatures import command as signer_command, verified_signers
 from bot import Github, REPO, emit, inspect, obj, proven_usage, role, save
 from experimental_releases import preview_records, stage_beta
 from release_channels import preview_channels
