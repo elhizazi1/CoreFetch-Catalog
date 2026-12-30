@@ -506123,7 +506123,7 @@
           "name": "pocket-bolts",
           "shortDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.",
           "longDescription": "RetroArch and standalone emulators, set up for your handheld in a few presses.\n\nPocket Bolts sets up RetroArch and the standalone emulators on AYANEO and Konkr Android handhelds,\n\nand you drive the whole thing with the built-in controller. It installs the emulators from their\n\nofficial sources, creates the folders, picks a core for every system, tunes the settings for your\n\nchip, maps your controller once for every system and signs you in to RetroAchievements. It never\n\nincludes games, BIOS files or any copyrighted material.\n\nFree homebrew games in RetroArch on a Pocket S, with the filters Pocket Bolts sets for it.\n\nThe screenshots of CC BY-SA games are shared under CC BY-SA 4.0. Pocket Bolts does not include or\n\nRecognized models get picks made for each. Any other Android handheld works too: Pocket Bolts picks by\n\nthe chip's power. Treat untested devices as unverified and please tell us how it goes\n\n([Report a problem](#report-a-problem)).\n\nroot (AYANEO's built-in helper, Magisk or KernelSU), AYANEO's own system service, or",
-          "changelog": "**This version fixes the setup of ARMSX2 3.0.6 (PlayStation 2) without root.**\n\n### Fixed\n- **Set it up for me stopped on ARMSX2 3.0.6.** ARMSX2 3.0.6, out on December 24, only takes a settings backup in its full form and asks before restoring it. Without root, Pocket Bolts hands its settings over that way, so the setup stopped with \"the restore failed\", and the recommended settings, your controller and your hotkeys were not applied. Pocket Bolts now sends what ARMSX2 asks for and answers its question.\n- **ARMSX2's offer of a newer GPU driver stopped the setup too.** After an update, ARMSX2 can show \"A newer GPU driver is out\" over its main screen. Pocket Bolts now answers \"Not now\" and goes on: the driver you use stays, and you can change it in ARMSX2's settings.\n- If ARMSX2 or ARMSX1 says the restore failed, or stays open without finishing it, the setup now stops and says so.\n- **Joey64: its \"Update available\" question stopped the setup.** Pocket Bolts now answers \"Later\" and goes on. You can update Joey64 from Emulators.\n- Dolphin 2612 has its own hotkeys on Android, and Pocket Bolts said it had none. The Hotkeys page now says where to set them; Pocket Bolts doesn't set them for you.\n\n### Checked with new versions\n- Joey64 0.2.19 and Dolphin 2612: installing, updating and Set it up for me.\n\n### If your setup stopped\nUpdate Pocket Bolts, then use Set it up for me on ARMSX2 again. ARMSX2 changed nothing when it refused the settings, so your games, memory cards and folders are as they were.\n\nFull list: [CHANGELOG](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md) · How to use it: [Guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md)\n\n### Install\n- From 0.9.0 to 0.9.10: About › Check for updates, or Obtainium.\n- New install: download `PocketBolts-0.9.11.apk` below (Android 11 or newer).\n- Updating from 0.9.8 or older? Read the [0.9.9 notes](https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.9) too: one fix there needs a choice from you.\n\n### Verify\n- APK SHA-256: `3303e62bc812ccd9ae5f00d4ee4af49f34e9125580080c69ee4933cfdc216d74`\n- Signing certificate SHA-256: `6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd` (same as before)",
+          "changelog": "**Pocket Bolts 0.9.12**: games that leave empty space can have a frame around them, setting up again asks before it replaces settings you changed in RetroArch, and small screens show whole names and buttons.\n\n### Looks\n- **Frames around games that leave empty space.** Pick a pattern, the console itself, a wood or black TV, or a black lens for Game Boy, Game Boy Color and Game Boy Advance. They are off by default, are drawn for your screen, never cover or stretch the picture, and leave your own overlays alone.\n- **Turning the overscan crop off now works in bsnes too.** It kept the edges hidden before.\n- **Looks shows the menu RetroArch has now** as the picked one, instead of an older choice of its own.\n\n### Setup\n- **Setting up again asks before it replaces settings you chose in RetroArch.** It lists them, and you choose **Keep these** or **Use Bolts'**.\n- **RetroArch keeps player 1 for the handheld's own controls.** A button set to Back no longer takes their place and stops the hotkeys.\n- **Without Shizuku or root,** the pages that write RetroArch's files offer a button that opens Android's page for file access.\n- **What an action did, or why it stopped, shows by the button you pressed,** on every page that runs something.\n\n### Emulators\n- **Joey64 0.3.0:** Set it up for me gets past its \"New controller\" window. If an earlier setup stopped at the reports question, run Set it up for me again.\n- **ARMSX2 and PPSSPP:** the setup no longer asks for a PS2 BIOS that is already there, and PPSSPP's works again when the folder it used before was deleted.\n- **ARMSX1 without root:** Set it up for me could stop with \"the restore did not finish\" after a restore that had worked. That is fixed. ARMSX2 goes through the same step and got the same fix.\n- **ES-DE opens the standalone emulator you pick in Systems or set up,** unless you chose another one in ES-DE or your saves could go out of sight. Its game lists are copied before Pocket Bolts changes them.\n- **Set it up for me never presses Pocket Bolts' own page** when the emulator closes in the middle.\n\n### Backup and folders\n- **Importing a backup says how many saves RetroArch would no longer find on this device,** before you confirm. Undo also takes back the import's looks and frames.\n- **Move my library:** Stop says right away that it will finish the file it is copying first. The delete question names every old folder, and a place that is too small says how much room is missing.\n- **Files made by Pocket Bolts that you edited by hand** are copied before Looks or Restore my config removes them.\n\n### Screens and controls\n- **Small screens and large text:** file, system and emulator names show whole, long button labels wrap, and the selected button is whole on the pages we checked.\n- **A quick second press no longer confirms an action.** After a touch, the D-pad goes on from where it was.\n- **B closes the side menu** instead of leaving the page or the app.\n- **GameCube, Wii and PS2 can be turned on and off with the D-pad.**\n\n### More\n- **AYANEO Pocket S2** (not the Pro) is recognized by name, from a device report.\n- **Leaving Emulators with the side menu** could close the app when the first button had scrolled away. It no longer does.\n- **Hotkeys without mapped buttons** has a button that leads to the mapping.\n- **Clearer words:** \"Apply recommended\" on an emulator's page, \"Map buttons\" in Controls.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-bolts/blob/master/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-bolts/blob/master/docs/GUIDE.md).\n\n### Known issues\n- **Move my library with a very large library:** Android may close Pocket Bolts while it copies, to free memory. Open it again and press Continue to finish the copy. Your original files are not touched while it copies.\n- **Move my library, after Stop:** the page can count one file less than it copied. Only the number is wrong.\n- **ARMSX1 without root:** it can close at the end of Set it up for me and not open again by itself. Open it by hand; the setup is done.\n- **Importing a backup without internet:** if it needs to download a controller profile, it stops with \"No internet connection\" and imports nothing. Connect to Wi-Fi and import it again.\n- **Setup after an update:** when it shows more than one notice, the page can open with nothing selected in view. Press Down and check what is selected before you press A.\n- **Setup:** if you keep your own RetroArch menu, the card with our picks can still name Pocket Bolts' menu. Yours stays.\n- **Konkr Pocket Advance:** if the buttons do nothing in Joey64 games, open Joey64 > Controls > Player 1 > Controller and pick AYANEO Controller.\n- **ES-DE:** when Pocket Bolts leaves your ES-DE choice as it was, the Systems page doesn't say so.\n- **Folders without system access:** on most screens nothing looks selected when the page opens. Press Down once.\n- **BIOS files:** while it looks for your files, the D-pad does nothing on that page. L1, R1 and B work, and the selection comes back when the search ends.\n- **Large text on small screens:** some first-run pages can open with their heading out of view.\n- **Pocket DMG:** after a restart, touch the screen once before you set up PPSSPP. Until then the presses Pocket Bolts makes for you don't arrive.\n\n### Not tested yet\n- **AYANEO Pocket S2:** nothing was run on a unit.\n- **ES-DE:** the switch to a standalone emulator was seen with PlayStation and DuckStation on a Pocket DMG with root. Other systems, and devices without root, were not checked.\n- **Player 1:** not tried with a second, external controller connected.\n- **Backups from a device that keeps saves in one folder per core:** importing one on a device that sorts them another way was not tried. RetroArch may look for those saves in another folder.\n- **RetroArch cores:** we checked the options Pocket Bolts writes, but did not run every core.\n\n### Install\nOn 0.9.0 or newer, **About › Check for updates** inst",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-bolts/3ca4e2511c82175dbd3669173844e68a46609d07/docs/icon-512.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -506155,18 +506155,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRqYEAABXRUJQVlA4IJoEAADwHgCdASqAAIAAPj0ai0MiIaEYuv08IAPEsQBo2mso899/IfiVe4HTJ01+QPyA9gDpAP0g/t38A3gH6AejN+gHuA9AD/Mf3TrSfRP8tf2Q/uA9kD///v/sNnjL+xdovMCsHfGHhP11fyA4JnG+53xAaSmdK/qP1x86H0H7AX60+iT7APQlTt9ThJnMmt+cHs/Qg9VHHGSRpdvZ5+hlaI01fSzoMNUWteV7q6dbgwil5LU+hBjT1tTh3eVjUiN+OLobSSGHl/IZMbNqLo8xS2fy01GM7tQGU1HXJwBoStoO6Cyu+uhtJfQnfTQrPkc3e//hj/gVGYet/urDU/h+XSIAAP7+P0UCtnCPuKNJUkTVNZ2zmIUwZe5HtCfVo1QFXWrVtbLa3WaQP/aIAry/ta70ljZCBGyvdnqb8m+JJUXRvXhsvRaGcMUXcsdFOS62Y9HFdBBHm4TDcNduKBrJ9vmf9o17cOMcVebKkm/32WQwGbs9jTCoZBZdftWmKmKV2S9ROySJh+hO/5VqqXSz0legLbxic3BoZaA4mF5nW89wZWOIveYQNq2ZXdiGSsDmx6HHAx+w2Oe3+uzmqvslYfFkeWdGHFiM14OC3xP7J1f9wrjxHNPXBJY7zY6LP97QQXJGYpbevO1a2DOwCg2yIzsOiofxs7hXM9TJEd2XJjlZ55aSRxDWzN4kLTXU0uBvSAd7IopYo/ihTr5zpkdf/eyGAarsJG1UTd9xbA2tLQ+gDi+Mcfd9qGmC8j/tdU32LqEpcunz4SUhrlmUNPGzPY10BvrJMeZ/Tf/jvX/m3coexkZG5XDIzgdY2uafQr6gYdBf/1Id/6XTr/NBghBdBbcdQEMu5vdQVaejCUHAXOAocNclN8UVIQwYAIxgJYwWF6+APRi2ZM9Phaf/+r08dLdgCYvjE0VJquKquTfXtqDv1BKSAzhX7jovHKnYg06712lZwHgyeejyuumqvuhK5X+YGvVC0NuPcHoeLH3piUCn//1TPYq1RnjquKkyYTipMmA4pUeOU5sLL6faB2j4rmQGVRCJO44GDWeg9dsM8TKJ2fHSwsTAG7n3lH8Ni6QmoCnWT4AveKQKnO0dKu2kap06UvFkJATpUbYSD2VrF6NXOMDYAIhApSSpC3Sql+WcqDqCXQlkMyLZGTV+l1hJkU91t9iFT30QWPAkCpCj8ar5C/8b8AZKVaqYNtsMawWbmOr8nNVMrQPW0o9L5G37CcJxKOIVXLJOweVLspKhd6Vui2aHRscZ0lRF8J43Lhq3vt9/KKd5XmGf6Lrbv/RqKiuDZXpoWkSbwT86arp/g6Pd80RCCbmzwzyIzjzgqycaaHu634f0Lc45N7x/je2KpPBwh5TVXA56Jl8v2KR2j71FDC9j5Vd0bYt1rAmEcV0xLEEp1dWERjH8PJYt3gFqPVpZe3mNWAdAE5eLAAD/MUKaV9lLmKaHP7kp8yLErnakMvAN9KMAMQTah35NZdw1xPQAaWUcqGZXONSTi8tzR9uTim4V+Z9DxkAlHR5j/4I0vC4bf+LE6Hn4XEMAHfFfANfnO563onwdcAAAAA==",
-          "releaseTag": "v0.9.11",
-          "version": "0.9.11",
-          "versionName": "0.9.11",
-          "versionCode": "12",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.11",
-          "publishedAt": "2026-12-25T19:59:22Z",
+          "releaseTag": "v0.9.12",
+          "version": "0.9.12",
+          "versionName": "0.9.12",
+          "versionCode": "13",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-bolts/releases/tag/v0.9.12",
+          "publishedAt": "2026-12-30T08:43:14Z",
           "apk": {
-            "name": "PocketBolts-0.9.11.apk",
-            "id": 942493875,
-            "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.11/PocketBolts-0.9.11.apk",
-            "size": 6130586,
-            "sha256": "3303e62bc812ccd9ae5f00d4ee4af49f34e9125580080c69ee4933cfdc216d74",
+            "name": "PocketBolts-0.9.12.apk",
+            "id": 970367012,
+            "download": "https://github.com/BruhMeh/pocket-bolts/releases/download/v0.9.12/PocketBolts-0.9.12.apk",
+            "size": 6406814,
+            "sha256": "92cea380b9cfcf32bed1fd83355a832b8d6198cfa46e4682206220c58afdaac8",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "6db265a693796ad595dfa4799fad4e5216dcdd53d7f6921941948a53df6d04cd"
@@ -506205,7 +506205,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 6
+            "downloadCount": 12
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -539193,7 +539193,7 @@
           "name": "Freefall",
           "shortDescription": "Use OpenAI Skydive by voice with Shizuku and on-screen annotations",
           "longDescription": "Ask Skydive to point out a control, set a timer or draw an explanation over the app you’re using. Freefall runs directly on your Android device. Tap through the drawings and use the floating controls to mute the microphone, hide annotations or stop the session.\n\nFreefall is an unofficial open-source client. You need a ChatGPT account with Skydive access, Shizuku for screen capture and control (with local Portal as an optional fallback), and permission to display over other apps.\n\nLive sessions share your screen and enabled microphone with OpenAI, can interact with signed-in apps and use account quota. Close sensitive apps before connecting.",
-          "changelog": "## What's Changed\n* feat(tray): outline the tray icon while listening for the wake word by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/156\n\n\n**Full Changelog**: https://github.com/colonelpanic8/freefall/compare/v0.25.0...v0.26.0",
+          "changelog": "## What's Changed\n* feat(android): Wear OS app with a quick-ask complication, release 0.27.0 by @colonelpanic8 in https://github.com/colonelpanic8/freefall/pull/157\n\n\n**Full Changelog**: https://github.com/colonelpanic8/freefall/compare/v0.26.0...v0.27.0",
           "icon": "https://raw.githubusercontent.com/colonelpanic8/freefall/b3fd82fb309a49c66202992eadacea4a610fe633/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -539212,7 +539212,7 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/colonelpanic8/freefall/b4b51af4a69184589523f3410c91343373d05d01/fastlane/metadata/android/en-US/images/phoneScreenshots/01-ink.png"
+            "https://raw.githubusercontent.com/colonelpanic8/freefall/59fddf69cab75d13418d34fae347e0b5cc537115/fastlane/metadata/android/en-US/images/phoneScreenshots/01-ink.png"
           ],
           "package": "io.github.colonelpanic8.freefall",
           "repository": "colonelpanic8/freefall",
@@ -539239,47 +539239,23 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.26.0",
-          "version": "0.26.0",
-          "versionName": "0.26.0",
-          "versionCode": "26000",
-          "releaseUrl": "https://github.com/colonelpanic8/freefall/releases/tag/v0.26.0",
-          "publishedAt": "2026-12-30T01:09:18Z",
+          "releaseTag": "v0.27.0",
+          "version": "0.27.0",
+          "versionName": "0.27.0",
+          "versionCode": "27000",
+          "releaseUrl": "https://github.com/colonelpanic8/freefall/releases/tag/v0.27.0",
+          "publishedAt": "2026-12-30T09:02:21Z",
           "apk": {
-            "name": "freefall.apk",
-            "id": 968553085,
-            "download": "https://github.com/colonelpanic8/freefall/releases/download/v0.26.0/freefall.apk",
-            "size": 59127504,
-            "sha256": "6ff35fe3a05bd29e94311dff07c7af6a03d425043d345aca79e49030dc12dec4",
+            "name": "freefall-wear.apk",
+            "id": 970582469,
+            "download": "https://github.com/colonelpanic8/freefall/releases/download/v0.27.0/freefall-wear.apk",
+            "size": 2821048,
+            "sha256": "d652f85b7ed56c347b2b5b30fcbc1c8a09227f328882cf75fba8d947dab72a24",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "d14f3a7305168a939fd0a110cbb334fe56953cfb188920738f60f01ea73866ec"
             ],
             "manifestPermissions": [
-              {
-                "name": "android.permission.ACCESS_LOCAL_NETWORK"
-              },
-              {
-                "name": "android.permission.ACCESS_NETWORK_STATE"
-              },
-              {
-                "name": "android.permission.BLUETOOTH_CONNECT"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
-              },
-              {
-                "name": "android.permission.INTERNET"
-              },
-              {
-                "name": "android.permission.MODIFY_AUDIO_SETTINGS"
-              },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
               },
@@ -539287,23 +539263,75 @@
                 "name": "android.permission.RECORD_AUDIO"
               },
               {
-                "name": "android.permission.SYSTEM_ALERT_WINDOW"
-              },
-              {
-                "name": "android.permission.WAKE_LOCK"
-              },
-              {
                 "name": "io.github.colonelpanic8.freefall.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-              },
-              {
-                "name": "moe.shizuku.manager.permission.API_V23"
               }
             ],
-            "minSdkVersion": 24,
+            "minSdkVersion": 30,
             "targetSdkVersion": 37,
-            "downloadCount": 51
+            "downloadCount": 15
           },
-          "variants": [],
+          "variants": [
+            {
+              "name": "freefall.apk",
+              "id": 970582455,
+              "download": "https://github.com/colonelpanic8/freefall/releases/download/v0.27.0/freefall.apk",
+              "size": 59921561,
+              "sha256": "a958dea09625d276c6c5d31727ab350e1a2f9c9c8a1262f2b85a1ddac5c51880",
+              "versionCode": "27000",
+              "versionName": "0.27.0",
+              "signatureStatus": "verified",
+              "signerSha256Set": [
+                "d14f3a7305168a939fd0a110cbb334fe56953cfb188920738f60f01ea73866ec"
+              ],
+              "manifestPermissions": [
+                {
+                  "name": "android.permission.ACCESS_LOCAL_NETWORK"
+                },
+                {
+                  "name": "android.permission.ACCESS_NETWORK_STATE"
+                },
+                {
+                  "name": "android.permission.BLUETOOTH_CONNECT"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+                },
+                {
+                  "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+                },
+                {
+                  "name": "android.permission.INTERNET"
+                },
+                {
+                  "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+                },
+                {
+                  "name": "android.permission.POST_NOTIFICATIONS"
+                },
+                {
+                  "name": "android.permission.RECORD_AUDIO"
+                },
+                {
+                  "name": "android.permission.SYSTEM_ALERT_WINDOW"
+                },
+                {
+                  "name": "android.permission.WAKE_LOCK"
+                },
+                {
+                  "name": "io.github.colonelpanic8.freefall.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+                },
+                {
+                  "name": "moe.shizuku.manager.permission.API_V23"
+                }
+              ],
+              "minSdkVersion": 24,
+              "targetSdkVersion": 37,
+              "downloadCount": 57
+            }
+          ],
           "publisherMetadataMatched": false
         }
       ],
@@ -651413,6 +651441,95 @@
       "publisherClassified": 1,
       "reviewEntries": 562,
       "verifiedGitHubAPKs": 717,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-30T12:31:28.126994+00:00",
+      "checked": 3,
+      "apiRequests": 5,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "unchanged": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2592,
+      "totalApps": 942,
+      "sourceTypes": {
+        "open_source": 363,
+        "source_available": 533,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 765,
+        "optional": 173,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 900,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 562,
+      "verifiedGitHubAPKs": 716,
       "pendingVerifiedDownloads": 211,
       "betaVerifiedBuilds": 127,
       "separateSignedSources": 0,
