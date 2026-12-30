@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T09:01:32.036017+00:00",
+  "generatedAt": "2026-12-30T09:16:29.620405+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -85120,25 +85120,25 @@
       "name": "Luna Explorer",
       "shortDescription": "An Android file manager for local storage, document providers, SMB shares, FTP/SFTP servers and Backblaze B2 buckets, built with Kotlin and Jetpack Compose.",
       "longDescription": "An Android file manager for local storage, document providers, SMB shares, FTP/SFTP servers and Backblaze B2 buckets, built with Kotlin and Jetpack Compose.\n\nSupports Android 8.0 (API 26) and later. Luna is in active development.\n\nI've enjoyed Android file managers since the ES File Explorer days back in the 2010s, before switching to Solid Explorer and eventually MiXplorer. As privacy and open source software are important to me, however, I wanted an open source option with similar power and breadth of features as some of these more established options. I also wanted to be able to invest more into the features that I use most often and otherwise shape it around my workflows. Luna grew out of that need, and I hope others find it useful too.\n\nThanks to the developers of MiXplorer, Solid Explorer, Cx Explorer, the Fossify team, and developers of a huge number of other excellent file explorers for Android for their work and inspiration.\n\nI'm primarily a Python and Rust developer. I'm very new to Kotlin. I'm learning, but in the interim, Codex and Claude Code have contributed significantly to making this project possible.\n\nLuna does not send analytics or crash reports. **Settings → Local logging** lets you record a local log and choose whether to copy or save it. Recording is off by default.\n\nLuna uses native renderers for the terminal, document previews and subtitles on all supported Android versions. On Android 9 and later, Luna also blocks Android System WebView from starting in its process, including through a library. This prevents WebView’s own crash reporter from starting. [Android WebView reporting](https://developer.android.com/develop/ui/views/layout/webapps/webview-privacy)\n\nWhen an EPUB chapter references external content, the reader shows the addresses and asks which to load. **Keep offline** reads the packaged content. Approval lasts until you close the book.\n\nThe Gradle wrapper is included. Set the SDK location through Android Studio, `ANDROID_HOME`, or an untracked `local.properties` file:\n\nThe APK is written to `app/build/outputs/apk/debug/app-debug.apk`. On Windows, use `gradlew.bat`. No API keys, server setup or application account is required to build or use local storage.\n\nFor an optimized APK signed with your machine's debug key:\n\n./gradlew :app:assembleRelease -PsignReleaseWithDebugKey=true",
-      "changelog": "Luna can now perform multiple file operations at once! For example, if you’re uploading a large folder to a server, you can still copy files between two unrelated folders without having to wait for the upload to finish.\r\n\r\nEven within a single operation, Luna can now transfer or delete multiple files simultaneously where supported. Backblaze B2 can also upload multiple parts of a single large file at once.\r\n\r\nBy default, Luna allows up to three simultaneous operations, three simultaneous transfers per server, and two per local storage volume or encrypted vault. You can change all of these under Settings → Advanced → Operation performance.\r\n\r\nCancelling operations should also be much more responsive, particularly when working with network storage. If Luna needs to clean up temporary files after cancelling an operation, you can now see the cleanup progress and optionally stop it. Keep in mind that stopping cleanup can leave incomplete files behind.\r\n\r\nDeleting multiple files from a LunaCrypt vault should be considerably faster as well, thanks to a new bulk deletion feature in [LunaCrypt](https://github.com/LunaFOSS/lunacrypt).\r\n\r\nThere are also performance improvements to folder comparisons, content searches, folder size calculations, and checksums, along with several improvements to vault privacy.\r\n\r\nFinally, I’ve fixed several layout issues in landscape mode, including unnecessary empty space and Settings and other pages not properly filling the screen.\r\n\r\n**Full Changelog**: https://github.com/LunaFOSS/lunaexplorer/compare/v1.21.0...v1.22.0",
+      "changelog": "Luna Explorer now supports a new encrypted vault format, [LunaLockbox](https://github.com/LunaFOSS/lunalockbox)! You can create and open LunaLockbox vaults on local storage, WebDAV, and SMB. Write support over SMB is currently experimental.\r\n\r\nOne of the more interesting features of LunaLockbox is its support for encrypted file tags. You can search the entire vault using combinations of tags, exclusions, filenames, file sizes, dates, and more.\r\n\r\nFor example, if you have a large collection of tagged images spread across hundreds of folders, you can search for a particular combination of tags, browse the matching images in a gallery, and then select all of them to move them into a single folder, edit their tags, or perform other file operations.\r\n\r\nYou can also import existing tag collections using JSON, JSONL, CSV, TSV, or plain text manifests, as well as export your tags for use elsewhere.\r\n\r\nOutside of LunaLockbox, opening local folders containing tens of thousands of files should be considerably faster, as should calculating their sizes in Properties.\r\n\r\nI’ve also reorganized several of the increasingly long menus into collapsible sections. You can create your own sections, move actions between them, and choose which sections are expanded by default under Settings → Explorer actions.\r\n\r\nThumbnail quality is now configurable under Settings → Appearance → Thumbnail quality. You can adjust it independently for different views, including lists, grids, galleries, network folders, encrypted vaults, and search results.\r\n\r\nFinally, there are several improvements to the consistency of file operations across different views and storage providers, along with additional vault privacy safeguards and other bug fixes.\r\n\r\n**Full Changelog**: https://github.com/LunaFOSS/lunaexplorer/compare/v1.22.0...v1.23.0",
       "package": "com.lunaexplorer.app",
       "repository": "LunaFOSS/lunaexplorer",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.22.0",
-      "version": "1.22.0",
-      "versionName": "1.22.0",
-      "publishedAt": "2026-12-26T06:51:28Z",
-      "versionCode": "34",
-      "releaseUrl": "https://github.com/LunaFOSS/lunaexplorer/releases/tag/v1.22.0",
+      "releaseTag": "v1.23.0",
+      "version": "1.23.0",
+      "versionName": "1.23.0",
+      "publishedAt": "2026-12-30T06:06:50Z",
+      "versionCode": "35",
+      "releaseUrl": "https://github.com/LunaFOSS/lunaexplorer/releases/tag/v1.23.0",
       "embeddedIcon": "data:image/webp;base64,UklGRlADAABXRUJQVlA4IEQDAADQFgCdASqAAIAAPj0cjEOiIaGXCkw4IAPEoA1E47tS/yV4ZuXgikx1/27RieYD9lv0l98z0AbwB6AHle+yR+4uEgdgVdnvgygjEfEBpApkHjZ+lfRj9FX1vfqr6QByGZiAw+8Pb8g/rsrsINAZwpvpRZVTuWMe25J1CCw6BnQ4pb8HUSzS7wKy+hEneZSPKhmDxyJz/bGfQTsVTNSvyZyMrPzYUQXhE7R2E5pMmTKRPxQYtLYetxl/3S5ZZZPIAAD+/USf5GMwml4VA2NfYABY7ePv7T1h/VStfSzfZ5u/7BDnJY0y9wePhYe2+5yoSq0254kh7muhnz9GaeehXO59vCOchuiXCiJx5ljwvhX0ThDOX/kRZ9cbMf7kcaXG1HlvwAObJKEgs/o7MuDIBYGVPTfYvfYYkgjxaqjWC204jqv95PzT88vvmVETlfodfQAR2lO7wicLedJ+YpnxH/FQa1atbmRMT/hJWHkVj0dpu0iUlLGM3pn1vEOCtfDQmPtbIjaV8uCr+/r2F/y56zIMqcE3NGXdL6O4w8ch0NJaWP84PkyRaIAH7vlxlQ2YJ7QUHE0JBLPrTdV/rJe8HIwqu3clVP3jujA3huuGiIbz4F8m01ygISXaxqIWwhNP1H2pRAt/bC7+9ZWf8VduQgBp//8HN+TfY1RdUk3JcO4eOSO02i3dBm5tyK7i0GkDZkWQ0QMt8S7fu0F+4GVmSTS9R+2zG7L8PoKhpWf2nWRA2TBL8dea8rt1M6D5RDAyF43ThRRxwRTX8+Rx/PyYZogtF9FtaB1ylHpWZJr0xZUo+kZLL+RMoKKrtsBjYEF7jHmB6AazumjFO/Eds9s3RJ5K588tmsowajfrON/nv0xU71e9PQvTMyGyBjIZiE7ZD4+Qz1rr/5t8B5HR65z8zbPBBNZqEn9jyU0fsCyjYS9Zc45IvQYqolsjEtjfOg2zuVkiYeFUGNPIT+04cjOiGyj3QZRYn41l680XEAcygVPCVmnxmNwMsr4WhwDg1KmKHs47MfeSUDIOhSgwlWytJoWCqQ/EtbPvqqZA5SIEw0oBKrBCm5GPAGO3IUEv9b0l2YB5/k3ZkglNrJ6e7kQ2+wAAAAAAAA==",
       "detectedPrice": "free",
       "githubStars": 0,
       "apk": {
-        "name": "LunaExplorer-1.22.0.apk",
-        "size": 122393243,
-        "download": "https://github.com/LunaFOSS/lunaexplorer/releases/download/v1.22.0/LunaExplorer-1.22.0.apk",
+        "name": "LunaExplorer-1.23.0.apk",
+        "size": 125641371,
+        "download": "https://github.com/LunaFOSS/lunaexplorer/releases/download/v1.23.0/LunaExplorer-1.23.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_MEDIA_LOCATION"
@@ -85220,7 +85220,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 1,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "398fea81e722d302b0b6993f61afc4f6b43ed0df21fde039b96915c3c5a60cf7"
