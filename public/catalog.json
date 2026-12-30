@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T16:16:22.448324+00:00",
+  "generatedAt": "2026-12-30T16:46:32.872267+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -61831,27 +61831,27 @@
     {
       "name": "kiosk-satellite",
       "shortDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.",
-      "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
-      "changelog": "## What's new in Kiosk Satellite 2026.12.44\r\n\r\nThis update fixes a crash loop after setup on some devices with Android 9 or older. It also fixes the setup wizard in the remote admin, which could lose focus while you were typing.\r\n\r\n### Fixes\r\n\r\n- **Crash loop after setup on some older devices (#2212).** On some devices with Android 9 or older, such as the Samsung Galaxy Tab 3 Lite, the app crashed on every launch as soon as the dashboard appeared. The graphics driver on these devices can't handle the default way of drawing web pages. The app now checks for this at startup and turns on **Legacy WebView renderer** when it is needed. The check runs once after you update, so existing installs are covered too.\r\n- **Legacy WebView renderer now covers more web pages.** The setting now also applies to web pages shown by the screensaver, Assist and plugin screensavers.\r\n- **Setup wizard losing focus in the remote admin (#2213).** The field you were typing in could lose focus every 5 seconds during setup. This happened when the live screenshot had been left on in the same browser during an earlier install at the same address. The live screenshot and other Overview updates now wait until setup is done and you are logged in.\r\n\r\n### Thank you for your support\r\n\r\nPlease consider supporting my work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea). I test everything on real hardware, which means buying devices to reproduce issues and check changes across different manufacturers and Android flavors. Your contributions help cover those purchases and make that testing possible.",
+      "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local, source available and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
+      "changelog": "## What's new in Kiosk Satellite 2026.12.45\r\n\r\nThis update introduces **KS-Wake**, a new wake word engine built from scratch for Kiosk Satellite. It picks up your wake word far more often over a TV, from across the room or when you say it casually, with very few false wakes. This release also adds music visualizers to Now Playing, flashing alerts to Native Dashboards and a built-in iBeacon transmitter.\r\n\r\n### Introducing KS-Wake, a new wake word engine\r\n\r\nWake word engines have to balance two goals that work against each other: hearing you every time and staying quiet the rest of the time. microWakeWord and openWakeWord often wake up to TV dialogue and similar words. vsWakeWord mostly solved that, but it misses valid wake words when a TV is on or when you speak softly.\r\n\r\nKS-Wake splits the job into two stages. The first one listens continuously and keeps likely matches alive through noise and room echo. The second one checks that exact piece of audio in under a millisecond and confirms that every syllable is there before the kiosk wakes up.\r\n\r\nThis is how the engines compare on \"Alexa\" with the same audio at default sensitivity. Amazon Pryon is the engine Amazon uses, measured on real Echo hardware:\r\n\r\n| \"Alexa\" benchmark | microWakeWord | openWakeWord | vsWakeWord | **KS-Wake** | Amazon Pryon |\r\n|---|---|---|---|---|---|\r\n| Detected over a TV, quiet or casual speech | 20.3% | 24.4% | 36.8% | **69.2%** | 69.4% |\r\n| Detected in Echo room microphone recordings | 57.4% | 79.9% | 90.8% | **91.0%** | 99.1% |\r\n| Detected with non-US accents and children's voices | 71.8% | 98.9% | 97.8% | **98.3%** | 100.0% |\r\n| Detected while the device is playing audio | 65.7% | 84.3% | 94.4% | **95.4%** | 99.1% |\r\n| False wakes on similar words such as \"Alex\" | 23.6% | 48.6% | 16.7% | **4.2%** | 41.7% |\r\n| False wakes per hour of continuous audio | 0.25 | 2.56 | 0.00 | **0.06** | 0.37 |\r\n\r\n- **Five wake words.** KS-Wake includes **Okay Nabu**, **Hey Jarvis**, **Alexa**, **Hey Luna** and **Ok Nova**. It also includes **Stop word interruption**, which lets you say \"Okay Stop\" to interrupt a response.\r\n- **Lower CPU usage.** All wake words share one compact model. Running two of them uses less CPU than vsWakeWord and over 3 times less than openWakeWord.\r\n- **Cleaner commands.** KS-Wake finds exactly where the wake word ends, so commands spoken in one breath are trimmed cleanly.\r\n- **Works on every supported architecture.** This includes older 32-bit devices.\r\n- **The new default engine.** If you use vsWakeWord and all your active wake words are available in KS-Wake, the update switches you once and keeps your wake words. Setups with other wake words or custom vsWakeWord models stay on vsWakeWord. Setups on microWakeWord, openWakeWord or Amazon's engine do not change.\r\n\r\nYou can change the engine at any time under **Settings > Voice Satellite > Wake Word > Wake word engine**.\r\n\r\nThis is the first release of KS-Wake and your feedback will decide what comes next, including which wake words are added. Read [Introducing KS-Wake](https://github.com/jxlarrea/kiosk-satellite/discussions/2238) for the full benchmarks and tell me there how it compares to what you were using before.\r\n\r\n### New Feature: Music visualizers on Now Playing (#2231)\r\n\r\n- **Two built-in visualizers.** **Halo** draws moving lines around the album art. **Ridge** draws a landscape of lines with a small cover next to the title. Both work in every layout, with the lyrics or the queue open and alongside a screensaver.\r\n- **Your colors and intensity.** Use the colors of the album art or pick your own. **Intensity** sets how much the picture moves.\r\n- **Quick access.** **Show visualizer button** adds a button to Now Playing. Tap it to turn the visualizer on or off and hold it to pick another one. Home Assistant gets a **Visualizer** switch.\r\n- **Music on other speakers.** The visualizer follows music played by the kiosk through Sendspin, AirPlay and plugin players. Turn on **Listen with the microphone** to follow music playing on another speaker in the room.\r\n- **Visualizer plugins.** Plugins can add their own visualizers. Plugin developers can read [Music visualizers](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/visualizers.md) for details.\r\n\r\nVisualizers are off by default. Turn them on under **Settings > Media Player > Visualizer**. See [The visualizer](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/sendspin.md#the-visualizer) for details.\r\n\r\n### New Feature: Flashing icons and cards in Native Dashboards (#2236)\r\n\r\n- **Make important states stand out.** Color rules now have a **Flash** option with **Pulse** and **Blink**. Use it to flash an icon or a whole card when a door is open or an alarm goes off.\r\n- **Three speeds.** **Flash speed** can be **Slow**, **Normal** or **Fast**. Cards that flash at the same speed stay in sync.\r\n\r\nSee [Colors and icons by state](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#colors-and-icons-by-state) for details.\r\n\r\n### New Feature: iBeacon transmitter (#2230)\r\n\r\n- **Use the kiosk as a Bluetooth beacon.** The kiosk can broadcast an iBeacon signal for Home Assistant integrations such as Bermuda, BPS and Sextant. You can set the UUID, major, minor, interval and transmit power.\r\n- **Works without ESPHome.** The beacon does not need **Enable ESPHome**. **Battery Saver Mode** can pause it while the screen is off.\r\n\r\nIt is off by default and needs a device that supports Bluetooth LE advertising. Find it under **Settings > ESPHome > iBeacon**. See [iBeacon](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/esphome.md#ibeacon) for details.\r\n\r\n### Improvements\r\n\r\n- **Reload page in Quick Controls (#2241).** Reload the current Home Assistant dashboard without clearing its cache. This button and **Clear web cache** only appear when your Compass layout has a Home Assistant dashboard.\r\n- **Look at the kiosk to use a gesture (#2216).** **Show fingers** ges",
       "package": "me.jxl.kiosk_satellite",
       "repository": "jxlarrea/kiosk-satellite",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "2026.12.44",
-      "version": "2026.12.44",
-      "versionName": "2026.12.44",
-      "publishedAt": "2026-12-29T03:58:27Z",
-      "versionCode": "425",
+      "releaseTag": "2026.12.45",
+      "version": "2026.12.45",
+      "versionName": "2026.12.45",
+      "publishedAt": "2026-12-30T12:40:39Z",
+      "versionCode": "426",
       "icon": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
       "banner": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/remote-ui/static/ks_banner_dark.svg",
-      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.44",
+      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2026.12.45",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 3286,
       "apk": {
-        "name": "kiosk-satellite-2026.12.44.apk",
-        "size": 272627794,
-        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.44/kiosk-satellite-2026.12.44.apk",
+        "name": "kiosk-satellite-2026.12.45.apk",
+        "size": 276393966,
+        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.45/kiosk-satellite-2026.12.45.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -61872,6 +61872,9 @@
           {
             "name": "android.permission.BLUETOOTH_ADMIN",
             "maxSdk": 30
+          },
+          {
+            "name": "android.permission.BLUETOOTH_ADVERTISE"
           },
           {
             "name": "android.permission.BLUETOOTH_CONNECT"
@@ -61982,7 +61985,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 141,
+        "downloadCount": 100,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -61990,11 +61993,11 @@
       },
       "variants": [
         {
-          "name": "kiosk-satellite-2026.12.44.arm64-v8a.apk",
-          "size": 116818294,
-          "versionCode": "425",
-          "versionName": "2026.12.44",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.44/kiosk-satellite-2026.12.44.arm64-v8a.apk",
+          "name": "kiosk-satellite-2026.12.45.arm64-v8a.apk",
+          "size": 119142529,
+          "versionCode": "426",
+          "versionName": "2026.12.45",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.45/kiosk-satellite-2026.12.45.arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -62015,6 +62018,9 @@
             {
               "name": "android.permission.BLUETOOTH_ADMIN",
               "maxSdk": 30
+            },
+            {
+              "name": "android.permission.BLUETOOTH_ADVERTISE"
             },
             {
               "name": "android.permission.BLUETOOTH_CONNECT"
@@ -62125,18 +62131,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 2229,
+          "downloadCount": 943,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2026.12.44.armeabi-v7a.apk",
-          "size": 98273148,
-          "versionCode": "425",
-          "versionName": "2026.12.44",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.44/kiosk-satellite-2026.12.44.armeabi-v7a.apk",
+          "name": "kiosk-satellite-2026.12.45.armeabi-v7a.apk",
+          "size": 100466313,
+          "versionCode": "426",
+          "versionName": "2026.12.45",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.45/kiosk-satellite-2026.12.45.armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -62157,6 +62163,9 @@
             {
               "name": "android.permission.BLUETOOTH_ADMIN",
               "maxSdk": 30
+            },
+            {
+              "name": "android.permission.BLUETOOTH_ADVERTISE"
             },
             {
               "name": "android.permission.BLUETOOTH_CONNECT"
@@ -62267,18 +62276,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1476,
+          "downloadCount": 811,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2026.12.44.x86_64.apk",
-          "size": 107225510,
-          "versionCode": "425",
-          "versionName": "2026.12.44",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.44/kiosk-satellite-2026.12.44.x86_64.apk",
+          "name": "kiosk-satellite-2026.12.45.x86_64.apk",
+          "size": 109585870,
+          "versionCode": "426",
+          "versionName": "2026.12.45",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2026.12.45/kiosk-satellite-2026.12.45.x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -62299,6 +62308,9 @@
             {
               "name": "android.permission.BLUETOOTH_ADMIN",
               "maxSdk": 30
+            },
+            {
+              "name": "android.permission.BLUETOOTH_ADVERTISE"
             },
             {
               "name": "android.permission.BLUETOOTH_CONNECT"
@@ -62409,7 +62421,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 53,
+          "downloadCount": 24,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -87011,26 +87023,26 @@
       "name": "filex",
       "shortDescription": "The first root file manager with Telegram cloud built in.",
       "longDescription": "The first root file manager with Telegram cloud built in.\n\nFuzzy search: finds any file, in every folder, even with typos.\n\nI made filex because I wanted a file manager that does the things I need, and skips the things I don't use, like the APK tools MT Manager comes with.\n\nI didn't want to install several apps for several tasks: installing APK, APKM and XAPK files, or turning a split APK into a single APK (which MT Manager keeps behind a paywall). I didn't want a separate library of apps for my everyday tasks either.\n\nfilex is something to have in place of MT Manager, which is closed source and uses Alibaba services. In a nutshell, it's made for me and for every other tech enthusiast who loves the Android community and open-source apps.\n\nfilex is a file manager for people who want their whole phone within reach. With root or Shizuku it opens every folder Android hides; without them it is still a fast, modern single- or dual-pane file manager.\n\nIt is the first root file manager with **Telegram cloud built in**: TeleDrive turns your own Telegram account into an unlimited private drive, with real folders, right next to your local files. No new account, no monthly plan.\n\nAround that core it brings the tools you would normally install separately: an encrypted vault, a cloud drive built on your own Telegram account, a document reader, PDF and media studios, FTP and SFTP servers, a multi-connection downloader, LocalSend sharing, a storage cleaner and an app manager that can switch off the trackers inside your apps. Everything runs on your phone; nothing is uploaded anywhere unless you send it.\n\nBuilt with Kotlin, Jetpack Compose and Material 3 Expressive, with colours taken from your wallpaper.\n\nYour wallpaper behind your files\n\nDual pane, two folders side by side\n\nSide menu: storage, TeleDrive and every tool",
-      "changelog": "**New**\n- Black & white covers every page, covers without photos too\n- Live editing: a calmer screen, with fewer buttons and clearer panels\n- Compare PDFs that have a password\n\n**Safer redaction**\n- Marks always stay on the page you drew them on\n- Redacted words no longer slip through in added text, watermarks, headers or document info\n- filex checks the saved file and won't keep one it can't check\n\n**Fixed**\n- PDF viewer: steadier text selection, search jumps to the match, sharp pages after turning the phone\n- PDF to ZIP gets the right name\n- Limits like \"no printing\" on protected PDFs now count\n- Bigger buttons and clearer messages in the PDF tools\n\nInstall over your current version; your data and settings are kept.",
+      "changelog": "**More reliable**\n- Moving files from an SD card or USB drive: files of 1 MB and more are safely stored before the originals go\n- LocalSend keeps finding devices when Wi-Fi or the hotspot comes on later\n- TeleDrive checks for free space before a download\n- Folder item counts stay right after a refresh\n\n**Faster**\n- LocalSend: many files in a row go out quicker\n- Big folders fill in their item counts with less work\n- The cleaner's duplicate scan stops at once when you cancel it\n\n**Browser**\n- Upload buttons on websites work\n- Videos can fill the screen\n- Says when a site's certificate isn't valid, instead of a blank page\n\nInstall over your current version; your data and settings are kept.",
       "package": "com.filex.app",
       "repository": "abdulw2840/filex",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v0.1.248",
-      "version": "0.1.248",
-      "versionName": "0.1.248",
-      "publishedAt": "2026-12-30T08:01:21Z",
-      "versionCode": "248",
+      "releaseTag": "v0.1.250",
+      "version": "0.1.250",
+      "versionName": "0.1.250",
+      "publishedAt": "2026-12-30T13:09:31Z",
+      "versionCode": "250",
       "icon": "https://raw.githubusercontent.com/abdulw2840/filex/96605c878217e52754ca19153c06e62243f2291b/app/src/main/res/mipmap-hdpi/ic_launcher.png",
       "banner": "https://raw.githubusercontent.com/abdulw2840/filex/96605c878217e52754ca19153c06e62243f2291b/docs/screenshots/github-banner.png",
-      "releaseUrl": "https://github.com/abdulw2840/filex/releases/tag/v0.1.248",
+      "releaseUrl": "https://github.com/abdulw2840/filex/releases/tag/v0.1.250",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 4,
       "apk": {
-        "name": "filex-v0.1.248.apk",
-        "size": 70485752,
-        "download": "https://github.com/abdulw2840/filex/releases/download/v0.1.248/filex-v0.1.248.apk",
+        "name": "filex-v0.1.250.apk",
+        "size": 70485824,
+        "download": "https://github.com/abdulw2840/filex/releases/download/v0.1.250/filex-v0.1.250.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -87112,7 +87124,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 9,
+        "downloadCount": 6,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "66c4e3f33e75fce14bb1ea9e2ae861570d8b67c6e7e0ff13877ce80523713b6c"
