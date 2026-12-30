@@ -65,6 +65,56 @@ class StableAuxiliary(unittest.TestCase):
         self.assertEqual(updated['repos']['99'],prior['repos']['99'])
         self.assertEqual(prior,state())
 
+    def test_real_public_projection_and_same_tag_recovery(self):
+        from build_public import build
+        from fast_release import refresh
+        raw_primary=copy.deepcopy(NEW)
+        raw_aux=copy.deepcopy(AUX)
+        raw_primary['apk'].update(id=123, downloadCount=20)
+        raw_aux['apk'].update(id=124, downloadCount=5)
+        previous=state()
+        previous['repos']['42']['apps']=[copy.deepcopy(raw_primary)]
+        fresh=copy.deepcopy(raw_primary)
+        fresh['apk']['downloadCount']=21
+        def scan(api,work,cap,stamp,**kwargs):
+            work['apps']=[fresh,raw_aux]
+            return 'indexed'
+        work=copy.deepcopy(previous)
+        self.assertEqual(refresh(None,work,REPO,1,scan=scan),'updated')
+        self.assertEqual(work['repos']['42']['apps'][0],raw_primary)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            def project(rows,name):
+                f=root/(name+'.json')
+                f.write_text(json.dumps({'apps':rows,'generatedAt':name}))
+                build(f,root/name)
+                return json.loads((root/name/'catalog.json').read_text())
+            before=project([raw_primary,OTHER],'before')
+            candidate=project([raw_primary,raw_aux,OTHER],'after')
+            merged,n=targeted_release_patch(before,candidate,{REPO.casefold()})
+            self.assertEqual(n,1)
+            self.assertEqual(len(merged['apps']),len(before['apps'])+1)
+            projected=next(a for a in merged['apps'] if a['package']==FOSS)
+            self.assertEqual(projected['apk']['sha256'],raw_aux['apk']['sha256'])
+            self.assertNotIn('id',projected['apk'])
+            self.assertNotIn('sha256',next(a for a in merged['apps'] if a['package']==STD)['apk'])
+            committed=verified_state(previous,work,{REPO.casefold()},merged,before,'release')
+            self.assertEqual(committed['repos']['42']['apps'],[raw_primary,raw_aux])
+            # Neither a different binary at the same tag nor a forged public
+            # digest may pass while adding the auxiliary edition.
+            changed=copy.deepcopy(raw_primary)
+            changed['apk']['sha256']='b'*64
+            def tampered(api,row,cap,stamp,**kwargs):
+                row['apps']=[changed,raw_aux]
+                return 'indexed'
+            held=copy.deepcopy(previous)
+            self.assertEqual(refresh(None,held,REPO,1,scan=tampered),'deferred_update_guard')
+            self.assertEqual(held,previous)
+            forged=copy.deepcopy(merged)
+            next(a for a in forged['apps'] if a['package']==FOSS)['apk']['sha256']='b'*64
+            with self.assertRaises(ValueError):
+                verified_state(previous,work,{REPO.casefold()},forged,before,'release')
+
     def test_bad_addition_fails_closed(self):
         for extra in (dict(AUX,package='xyz.siwane.unapproved'),
                       dict(AUX,apk={**AUX['apk'],'signerSha256Set':['b'*64]}),

@@ -16,6 +16,7 @@ from apk_signatures import verified_signers, signer_relation, approved_transitio
 from developer_metadata import developer_profile
 from manifest_permissions import copy_manifest_fields
 from publisher_display import project_publisher_details
+from stable_auxiliary import approved_auxiliary
 
 PUBLIC_TEXT = {
     "package", "name", "repository", "releaseTag", "version", "versionName",
@@ -92,6 +93,20 @@ def asset(raw,package=None,source='fdroid',repo=None,tag=None):
             a["signerSha256Set"]=list(certs)
     return a
 
+
+def public_apk(row, peers):
+    """Project the primary asset, retaining proof only for explicitly approved editions."""
+    distribution = row.get("distribution")
+    package = row["package"] if distribution in ("fdroid", "izzy", "gitlab") else None
+    repo, tag = row.get("repository"), row.get("releaseTag")
+    result = asset(row.get("apk"), package, distribution, repo, tag)
+    if result.get("download") and (
+            approved_transition_target(row) or
+            (isinstance(repo, str) and approved_auxiliary(row, repo, peers))):
+        result["sha256"] = row["apk"]["sha256"]
+    return result
+
+
 def build(source, dest):
     data=json.loads(source.read_text(encoding="utf-8"))
     if not isinstance(data,dict) or not isinstance(data.get("apps"),list):
@@ -153,11 +168,7 @@ def build(source, dest):
         repo,tag=app.get("repository"),app.get("releaseTag")
         if isinstance(repo,str) and re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+",repo) and not external:
             copy_count(app,"githubStars",row.get("githubStars"))
-        app["apk"]=asset(row.get("apk"),pkg,distribution,repo,tag)
-        # Preserve the pinned digest through the public merge gate for this
-        # exact certificate transition. No other GitHub asset changes format.
-        if approved_transition_target(row) and app["apk"].get("download"):
-            app["apk"]["sha256"]=row["apk"]["sha256"]
+        app["apk"]=public_apk(row,data["apps"])
         if isinstance(row.get("variants"),list):
             app["variants"]=[a for v in row["variants"][:40] if (a:=asset(v,pkg,distribution,repo,tag)).get("download")]
         alts=[]

@@ -18,6 +18,7 @@ from publisher_display import known_publisher, merge_publisher_details, project_
 from verify_release_delta import app_map, verify
 from stable_auxiliary import approved_auxiliary, supersedes_preview
 from pending_lists import PAYLOAD
+from build_public import public_apk
 
 def slug(row):
     return str(row.get('repository','')).casefold()
@@ -174,7 +175,7 @@ def verified_state(old,new,allowed,after,prior,kind):
                 expected=changes[(package,'github')]
                 if (not approved_auxiliary(newer,n,retained) or
                         newer.get('releaseTag')!=expected.get('releaseTag') or
-                        newer.get('apk')!=expected.get('apk')):
+                        public_apk(newer,retained)!=expected.get('apk')):
                     raise ValueError('unverified auxiliary stable addition')
                 existing['apps'].append(copy.deepcopy(newer))
                 applied.add((package,'github'))

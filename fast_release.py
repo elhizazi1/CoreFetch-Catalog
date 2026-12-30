@@ -185,7 +185,26 @@ def refresh(api, state, slug, stamp, scan=check_repo):
                 candidate['changelog'] = notes.strip()[:6000]
             else:
                 candidate.pop('changelog', None)
-        merged = [merge_release(app, after[app['package']]) for app in old_row['apps']] + [after[p] for p in sorted(extra)]
+        merged=[]
+        for app in old_row['apps']:
+            candidate=after[app['package']]
+            if extra and candidate.get('releaseTag')==app.get('releaseTag'):
+                # An auxiliary edition can be added after the primary was already
+                # published. Ignore only live download counters; all immutable
+                # identity, APK bytes/signers and variants must still match.
+                def immutable_asset(asset):
+                    return {k:v for k,v in asset.items() if k!='downloadCount'}
+                if (verified_signers(app.get('apk')) and
+                        app['apk'].get('sha256') and
+                        all(candidate.get(k)==app.get(k) for k in
+                            ('versionCode','versionName','releaseTag','releaseUrl','publishedAt','shizukuRole')) and
+                        immutable_asset(candidate['apk'])==immutable_asset(app['apk']) and
+                        [immutable_asset(a) for a in candidate.get('variants',[])]==
+                        [immutable_asset(a) for a in app.get('variants',[])]):
+                    merged.append(app)
+                    continue
+            merged.append(merge_release(app,candidate))
+        merged += [after[p] for p in sorted(extra)]
     except (KeyError, ValueError) as exc:
         print(f'{slug}: {exc}')
         return 'deferred_update_guard'
