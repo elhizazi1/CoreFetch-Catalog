@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T17:46:29.151813+00:00",
+  "generatedAt": "2026-12-30T18:01:33.498065+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -93756,6 +93756,827 @@
           "e2c3218f11a99520da349eb1b561befba7485f9033d4157976ce88e8624ea767"
         ],
         "sha256": "b6aa726388f7caa843de7a813f6627a2683fdb579dc0528226dfbde418782719"
+      },
+      "variants": []
+    },
+    {
+      "name": "Mireu",
+      "shortDescription": "Share what you watch, read and play on Discord from your Android phone or tablet.",
+      "longDescription": "Share what you watch, read and play on Discord from your Android phone or tablet.\n\nBrowse in Nuvio, start an episode, then pause. Your Discord card changes with you. Friends can use **👀 FindIt** to look up the title.\n\nPhone screenshots from testing. The beta removes the idle “Ready to share” line.\n\n1. Install [Mireu.apk](https://github.com/emsshere/Mireu/releases/latest/download/Mireu.apk). Android displays version **1.0.0** for this beta.\n\n2. Follow setup, connect Discord and enable activity sharing in Discord. Grant the access Mireu requests for your chosen app.\n\n3. Pick one app under **Apps**. For Nuvio, choose **Standard** or **Enhanced**. Disable any other Discord integration that publishes the same activity.\n\n4. Tap **Start sharing** and open the selected app. Use **Activity → Customize presence** to edit the text, artwork and buttons. Check links from another Discord account if they are hidden on your own profile.\n\nTap your avatar to manage the linked account. **Stop sharing** clears your activity. **Settings → Check for updates** shows the next release and its changes before Android asks you to install it.\n\nInstall and start [Shizuku](https://shizuku.rikka.app/guide/setup/), then authorize Mireu when prompted. Shizuku is required for automatic experience detection only. You may need to start it again after restarting Android.\n\nJoin a game to see its public experience link. Leaving returns to **On mobile** with browsing enabled. A brief switch to another app pauses sharing and can preserve the timer on return. Detection depends on the events Roblox exposes.\n\nUse JDK 17, Gradle 8.11.1, Android SDK 35 and Build Tools 35.0.0. Run `gradle assembleDebug` for the preview without Discord connectivity.\n\nFor Discord, obtain the official Android Discord Social SDK separately and put `discord_partner_sdk.aar` in the project root. Install NDK 28.2.13676358 and CMake 3.22.1, then run `gradle assembleRelease -Pdiscord`. Sign your own build separately. A differently signed build cannot update the official installation.",
+      "changelog": "Mireu B-1.0.0 is the first public beta for Android phones and tablets.\n\n## What's included\n- Share movies and series from Nuvio Standard, Nuvio Enhanced and Stremio, with movie genres and clearer pause details.\n- Show YouTube videos, Mihon reading progress and Roblox experiences. Automatic Roblox game detection needs Shizuku.\n- Customize text, artwork and links, then preview your Discord activity.\n\n## Fixes\n- Leaving a Roblox game now returns to On mobile when browsing is enabled. Switching apps briefly can preserve the active game.\n- Removed the idle Ready to share message and improved wide-screen layouts.\n\n## Before installing\nDownload Mireu.apk for Android 9+ ARM64. Existing testers can use Settings → Check for updates. Android reports version 1.0.0.\n\nThis is beta software. Some activity, artwork or game details may be missing or incorrect. Please report issues with your Android version, device and steps to reproduce.",
+      "package": "app.presence",
+      "repository": "emsshere/Mireu",
+      "sourceType": "source_available",
+      "license": null,
+      "shizukuRole": "mandatory",
+      "releaseTag": "1.0.0",
+      "version": "1.0.0",
+      "versionName": "1.0.0",
+      "publishedAt": "2026-12-30T16:53:50Z",
+      "versionCode": "81",
+      "releaseUrl": "https://github.com/emsshere/Mireu/releases/tag/1.0.0",
+      "topics": [
+        "android",
+        "android-tablet",
+        "discord",
+        "discord-rich-presence",
+        "discord-rpc",
+        "mihon",
+        "nuvio",
+        "rich-presence",
+        "roblox",
+        "shizuku",
+        "stremio",
+        "youtube"
+      ],
+      "githubStars": 1,
+      "apk": {
+        "name": "Mireu.apk",
+        "size": 16355607,
+        "download": "https://github.com/emsshere/Mireu/releases/download/1.0.0/Mireu.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.PACKAGE_USAGE_STATS"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+          },
+          {
+            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+          },
+          {
+            "name": "app.presence.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 28,
+        "targetSdkVersion": 35,
+        "downloadCount": 5,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "c12d54e7d2852126b70f2c574ad0071e3fda23c15dfab32fbd663ecce71009a4"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "TimeGuard v2.0.0",
+      "shortDescription": "Android 8.0 以上的离线应用使用提醒工具。包名 `app.timeguard.android`，版本号 200，目标 API 35。运行不需要网络、Root、账号或服务器。",
+      "longDescription": "Android 8.0 以上的离线应用使用提醒工具。包名 `app.timeguard.android`，版本号 200，目标 API 35。运行不需要网络、Root、账号或服务器。\n\n打开应用前写下理由、选好时长。到点后回看最初的打算，自行决定结束或加时。\n\n以上为虚构数据的界面预览。安装包请从 [Releases](https://github.com/weiguang2345/TimeGuard/releases) 下载，在附件中找到 APK 和 SHA256SUMS。\n\n直接点开 `TimeGuard-v2.0.0.apk`，选择系统安装界面的更新。旧版必须是同签名的 v1.1.0。不要先卸载或清除数据。自行编译的调试包和更早的独立包名版本不在此次覆盖范围内。\n\n1. 点「设置 → 服务与权限」，推荐自动双通道。先手动开启「TimeGuard · 应用切换提醒」无障碍服务。仅无障碍模式不需要额外悬浮窗授权。\n\n2. 如使用 Shizuku，请先启动它，点「Shizuku 增强」并授权。连接成功后显示「任务监听已连接」。需要在无障碍断开时使用独立 Shizuku 拦截的用户，还需允许悬浮窗。仅 Shizuku 模式自动启用常驻通知。\n\n3. 在「应用」搜索并打开管理开关。建议先选择普通娱乐软件，避免限制紧急通信、支付、输入法或导航工具。应用仅列出系统可见且有启动入口的候选项。\n\n4. 在「设置」选定全局确认方式。直接确认、口算和冷静期都需要填写用途和时长。自己输入标签后点 ＋ 可收藏。选择口算时，输对答案后按回车直接放行，多题逐次回车。冷静期仅在对应模式显示，倒计时结束仍需确认。\n\n5. 若需要停用，可关闭「启用守护」，也可在常驻通知里暂停。从暂停恢复后，若仅使用无障碍且当前应用没有窗口切换事件，切出再返回可触发识别。\n\n完整应用源码和测试在 app/src 下。采用 Java 与 Android 原生 View 实现 Material 风格界面，避免将 Compose 运行库加载到拦截路径中。原应用的心算题库规则经改写保留，窗口检测和界面独立实现。没有申请 INTERNET、QUERY_ALL_PACKAGES、使用情况访问、截图或存储权限。\n\n交付的 APK 使用 Linux 本地构建脚本。手机运行时无需联网。以下首次同步涉及的下载仅用于开发电脑。\n\n1. 解压到本机目录，打开包含 settings.gradle 的 TimeGuard 文件夹。使用 JDK 17 或 21，在 SDK Manager 中安装 Android SDK Platform 35 和 Build Tools 35.0.0。",
+      "changelog": "# TimeGuard v2.0.0\n\n这次更新修正了切到后台时倒计时被拉长的问题。计划倒计时持续运行，使用记录只累计目标应用在前台的时间。\n\n例如，计划用 5 分钟，先用 2 分钟，切出去 20 秒后在宽限内返回，还剩 2 分 40 秒。用到截止时，实际前台时长为 4 分 40 秒。\n\n## 变化\n\n- 首页改为记录页，支持今日时间轴、近 7 天条纹图、近 30 天热力图、理由墙、排行和记录筛选。\n- 每个应用只保留管理开关。直接确认、口算、冷静期、返回宽限和禁用时段改为全局设置。禁用时段可以单次跳过，仍要填写用途和时长。\n- 支持重复理由提醒、主动放弃统计和多次加时。常驻通知可显示剩余时间，支持暂停与恢复。\n- 删除每日额度、次数限制、提前提醒和运行诊断。加入本机 SQLite 明细及含历史的 JSON 备份恢复。\n\n## 安装与升级\n\n下载下方的 **TimeGuard-v2.0.0.apk**。Android 8.0 及以上，无需 Root，应用未申请联网权限。Shizuku 可选。仅更新同包名、同签名的旧版本，先保留原应用及数据。安装器提示签名不匹配时请停止安装并核对来源。\n\n首次升级会迁移 v1.1.0 尚存的明细。旧版缺少离开时间，历史时间轴按已有数据估算。旧版单应用限制不再生效，请检查全局确认方式与服务授权。备份为明文，包含使用理由，仅建议保存到可信的本地目录。\n\n## 验证\n\n本地同签名 v1.1.0 至 v2.0.0 已在 Android 8.0 模拟器验证覆盖升级和启动。API 26、30、35 共 78 项框架测试通过。尚无 OriginOS 真机耗电或拦截时延实测，不保证每台设备都能持续驻留后台。\n\nAPK SHA-256 为 `a16a422d7f79e6a45fec7697936955454470847239aaac5cfc899d1c70339bc2`。",
+      "package": "app.timeguard.android",
+      "repository": "weiguang2345/TimeGuard",
+      "sourceType": "source_available",
+      "license": "GPL-3.0",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v2.0.0",
+      "version": "2.0.0",
+      "versionName": "2.0.0",
+      "publishedAt": "2026-12-30T13:41:33Z",
+      "versionCode": "200",
+      "releaseUrl": "https://github.com/weiguang2345/TimeGuard/releases/tag/v2.0.0",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "topics": [
+        "android",
+        "digital-detox",
+        "digital-wellbeing",
+        "focus-app",
+        "java",
+        "offline-first",
+        "productivity",
+        "shizuku"
+      ],
+      "githubStars": 0,
+      "apk": {
+        "name": "TimeGuard-v2.0.0.apk",
+        "size": 107266,
+        "download": "https://github.com/weiguang2345/TimeGuard/releases/download/v2.0.0/TimeGuard-v2.0.0.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.SYSTEM_ALERT_WINDOW"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 26,
+        "targetSdkVersion": 35,
+        "downloadCount": 6,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "8058d6acf55a6fcbb15085a6a6cd1f7c6896138109274d848c58937ebfe32168"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "Kora",
+      "shortDescription": "git clone https://github.com/arif19-lab/Kora.git",
+      "longDescription": "git clone https://github.com/arif19-lab/Kora.git\n\n2. Open in **Android Studio** (Gradle `9.6.0`, AGP `9.5.3`, Java `11`).\n\n3. Sync Gradle and run the `app` configuration on your device or emulator.\n\n4. Release APK builds use ABI splits (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `universal`) and automatically produce versioned filenames:\n\nNo license file has been added yet. All rights reserved by the repository owner (`arif19-lab`).",
+      "changelog": "**Kora v0.0.1** is the first public release of Kora — an autonomous Android AI voice and phone-control agent built with Kotlin and Jetpack Compose.\n\n### Which APK should I download?\n| File | Size | Best for |\n| --- | --- | --- |\n| `Kora-0.0.1-arm64-v8a-release.apk` | 49.8 MB | **Recommended** — almost all modern Android phones |\n| `Kora-0.0.1-armeabi-v7a-release.apk` | 39.7 MB | Older 32-bit Android phones |\n| `Kora-0.0.1-x86_64-release.apk` | 58.0 MB | Emulators / x86_64 devices |\n| `Kora-0.0.1-universal-release.apk` | 158.9 MB | All architectures combined in one APK |\n\n### Key Capabilities\n- **Two-Brain Architecture:** Real-time **Gemini Live** voice mode paired with a multi-provider **Executor** tool-calling loop, real-time SSE streaming replies & reasoning (`<think>`, `reasoning_content`, `reasoning`, `thinking`, `thought`), and seamless cross-provider fallback.\n- **PC-Free Wireless Debugging (ADB TLS/SPAKE2/mDNS):** Pairs directly on-device via mDNS + SPAKE2 + Keystore-wrapped TLS 1.3 and reads the pairing code from Settings — no computer required.\n- **Shizuku Privileged UserService & Auto-Recovery:** Elevated shell control, automatic Accessibility recovery (`EnabledNotRunning`), reboot restoration, UIAutomator fallback, and smart loading-screen waits.\n- **On-Device Neural Wake Word & Silero VAD:** Streaming openWakeWord ONNX detector with parallel mic pre-roll ring buffer and fast reopen (disabled by default — enable in Settings).\n- **Full MCP Ecosystem (Client + Server + OAuth 2.1):** Built-in MCP catalog with brand logos, self-healing refresh, Parallel Search MCP, OAuth 2.1 + PKCE auth, and an **inbound HTTP JSON-RPC MCP server** from your phone.\n- **Native Personal Memory:** Automatic fact extraction with secret filtering, prompt injection across all brains, and reinstall-safe backup at `/sdcard/Documents/Kora/kora_personal_memory.json`.\n- **Built-in Toolset (Lock/Unlock & Full Control):** `device_lock_state`, `unlock_device` (with `auto_relock`), `lock_device`, `open_app`, `close_app`, `list_apps`, `app_details`, `screen_look`, `press`, `press_sequence`, `tap_at`, `type_text`, `scroll`, `swipe`, `wait_for_element`, `system_action`, `device_control` (volume/brightness/Wi-Fi/Bluetooth/DND/settings), `device_status`, and `read_notifications`.\n- **Per-App Guardrails & Proactive Alerts:** Per-app permission policies plus a 48-hour rolling notification inbox with urgent alert filtering powered by `gemini-decision-2`.\n- **Clean Chat & Composer UX:** Collapsible `Worked >>` panel with monospace tool cards (`OK` / `FAIL` badges), `+` sheet with **Camera**, **Photos** (recent thumbnails & All/Limited access), **Files**, **Clipboard**, **Switch model** (live in-sheet list with search & Free filter), **Thinking level** (`Off` / `Low` / `Medium` / `High`), **Device files**, and bordered horizontal attachment preview strip (up to 80% screen width).\n\n### Install Note\n- **Android 13–15:** If Accessibility is blocked by **Restricted settings**, install the APK via your File Manager (not `adb`), tap **Kora** once in Accessibility settings, then open **App info → ⋮ → Allow restricted settings**.\n- Configure your Gemini or OpenAI-compatible provider API key inside the app after installing.",
+      "package": "com.example.kora",
+      "repository": "arif19-lab/Kora",
+      "sourceType": "no_source_found",
+      "license": null,
+      "shizukuRole": "optional",
+      "releaseTag": "v0.0.1",
+      "version": "0.0.1",
+      "versionName": "0.0.1",
+      "publishedAt": "2026-12-29T21:34:00Z",
+      "versionCode": "1",
+      "icon": "https://raw.githubusercontent.com/arif19-lab/Kora/5f2327c5b3736c55636311a6892a751264248dc8/app/src/main/ic_launcher-playstore.png",
+      "releaseUrl": "https://github.com/arif19-lab/Kora/releases/tag/v0.0.1",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "topics": [
+        "ai-assistant",
+        "android",
+        "gemini",
+        "jetpack-compose",
+        "kotlin",
+        "mcp",
+        "shizuku",
+        "voice-assistant"
+      ],
+      "githubStars": 0,
+      "apk": {
+        "name": "Kora-0.0.1-arm64-v8a-release.apk",
+        "size": 52281950,
+        "download": "https://github.com/arif19-lab/Kora/releases/download/v0.0.1/Kora-0.0.1-arm64-v8a-release.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.ACCESS_WIFI_STATE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.QUERY_ALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.READ_EXTERNAL_STORAGE",
+            "maxSdk": 32
+          },
+          {
+            "name": "android.permission.READ_MEDIA_IMAGES"
+          },
+          {
+            "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.RECORD_AUDIO"
+          },
+          {
+            "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+          },
+          {
+            "name": "android.permission.SYSTEM_ALERT_WINDOW"
+          },
+          {
+            "name": "android.permission.WRITE_SECURE_SETTINGS"
+          },
+          {
+            "name": "com.example.kora.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 26,
+        "targetSdkVersion": 35,
+        "downloadCount": 3,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "442dbba7011d4c6f93ca8736971514b5fe9e5c5152121666a0b1d389a5a25a93"
+        ]
+      },
+      "variants": [
+        {
+          "name": "Kora-0.0.1-armeabi-v7a-release.apk",
+          "size": 41732400,
+          "versionCode": "1",
+          "versionName": "0.0.1",
+          "download": "https://github.com/arif19-lab/Kora/releases/download/v0.0.1/Kora-0.0.1-armeabi-v7a-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 32
+            },
+            {
+              "name": "android.permission.READ_MEDIA_IMAGES"
+            },
+            {
+              "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECORD_AUDIO"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "android.permission.WRITE_SECURE_SETTINGS"
+            },
+            {
+              "name": "com.example.kora.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 35,
+          "downloadCount": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "442dbba7011d4c6f93ca8736971514b5fe9e5c5152121666a0b1d389a5a25a93"
+          ]
+        },
+        {
+          "name": "Kora-0.0.1-universal-release.apk",
+          "size": 166704969,
+          "versionCode": "1",
+          "versionName": "0.0.1",
+          "download": "https://github.com/arif19-lab/Kora/releases/download/v0.0.1/Kora-0.0.1-universal-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 32
+            },
+            {
+              "name": "android.permission.READ_MEDIA_IMAGES"
+            },
+            {
+              "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECORD_AUDIO"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "android.permission.WRITE_SECURE_SETTINGS"
+            },
+            {
+              "name": "com.example.kora.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 35,
+          "downloadCount": 0,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "442dbba7011d4c6f93ca8736971514b5fe9e5c5152121666a0b1d389a5a25a93"
+          ]
+        },
+        {
+          "name": "Kora-0.0.1-x86_64-release.apk",
+          "size": 60929133,
+          "versionCode": "1",
+          "versionName": "0.0.1",
+          "download": "https://github.com/arif19-lab/Kora/releases/download/v0.0.1/Kora-0.0.1-x86_64-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.ACCESS_WIFI_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 32
+            },
+            {
+              "name": "android.permission.READ_MEDIA_IMAGES"
+            },
+            {
+              "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECORD_AUDIO"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "android.permission.WRITE_SECURE_SETTINGS"
+            },
+            {
+              "name": "com.example.kora.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 35,
+          "downloadCount": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "442dbba7011d4c6f93ca8736971514b5fe9e5c5152121666a0b1d389a5a25a93"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "风险广告终结者 · hw-android42-risk-ad-killer",
+      "shortDescription": "关掉华为设备上**界面上根本没有关闭入口**的系统级广告 / 骚扰弹窗。无需 root。",
+      "longDescription": "关掉华为设备上**界面上根本没有关闭入口**的系统级广告 / 骚扰弹窗。无需 root。\n\n打开 App 先检测系统状态，然后一键拦截；没有 Shizuku 时会给出等效的 ADB 命令。\n\n反编译 `com.huawei.systemmanager` 的 `base.apk` 后，弹窗来源完全确定：\n\n那个对话框带「不再提醒」复选框；**多个风险应用走 Multi 分支，压根没有这个复选框**。\n\n之前只找到一条，实际有三条，这也是\"明明关过了还是会弹\"的原因：\n\n1. **前台应用切换** —— `onForegroundActivitiesChanged`，延迟 1 秒触发\n\n2. **解锁亮屏** —— 监听 `USER_PRESENT` 后跑空闲扫描\n\n3. **24 小时定时器** —— `HsmMoniterService`，`repeatInterval=86400000`，20:00±60 分随机\n\n对系统管家关掉 `SYSTEM_ALERT_WINDOW` 后，窗口管理器会强制隐藏弹窗：\n\nsetAppOpVisibilityLw false Window{e394363} mAppOp=24 uid=1000\n\n在 MatePad Pro 13.2 2023（PCE-W30，HarmonyOS 4.2）上逐条实测得出，**不是照抄文档**：\n\n`POST_NOTIFICATION`（注意是单数，不是 `POST_NOTIFICATIONS`）**无法按包拒绝**：",
+      "changelog": "首个公开版本。\n\n- 已实证：系统管家多风险应用弹窗（`com.huawei.systemmanager`）拦截，实测持续生效。\n- 仅验证机制：其余 21 项只验证 appops 可拦截对应包悬浮窗，未验证具体广告效果，App 内默认折叠且不开启。\n- 适用：HarmonyOS 4.2（兼容安卓）设备，已在 MatePad Pro 13.2 2023（PCE-W30）验证；不适用于 HarmonyOS NEXT。\n- 使用：安装后需运行中的 Shizuku 并授权；非 root 重启后 Shizuku 需重新激活。",
+      "package": "com.hwadguard",
+      "repository": "Tebio/hw-android42-risk-ad-killer",
+      "sourceType": "open_source",
+      "license": "MIT",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v0.1.0",
+      "version": "0.1.0",
+      "versionName": "0.1.0",
+      "publishedAt": "2026-12-30T14:23:44Z",
+      "versionCode": "1",
+      "releaseUrl": "https://github.com/Tebio/hw-android42-risk-ad-killer/releases/tag/v0.1.0",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "topics": [
+        "adblock",
+        "android",
+        "appops",
+        "harmonyos",
+        "huawei",
+        "shizuku"
+      ],
+      "githubStars": 0,
+      "apk": {
+        "name": "hw-android42-risk-ad-killer-0.1.0-release.apk",
+        "size": 1761978,
+        "download": "https://github.com/Tebio/hw-android42-risk-ad-killer/releases/download/v0.1.0/hw-android42-risk-ad-killer-0.1.0-release.apk",
+        "manifestPermissions": [
+          {
+            "name": "com.hwadguard.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 26,
+        "targetSdkVersion": 34,
+        "downloadCount": 2,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "c11c6174faecbeea0ef5b907adf79ad1cb9eb9192b84e92cab8feac037e1c7be"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "FCM 守护 (FcmGuard)",
+      "shortDescription": "面向小米 **HyperOS**（含国行 **HyperOS 4 / Android 17**）的 **Root + Shizuku 双模式 FCM 推送守护工具**，采用 **Jetpack Compose Liquid Glass** 设计（瓷白浅色 / 曜石深色双主题）。",
+      "longDescription": "面向小米 **HyperOS**（含国行 **HyperOS 4 / Android 17**）的 **Root + Shizuku 双模式 FCM 推送守护工具**，采用 **Jetpack Compose Liquid Glass** 设计（瓷白浅色 / 曜石深色双主题）。\n\n./gradlew testDebugUnitTest assembleRelease",
+      "changelog": "首个开源版本：Root (KernelSU/Magisk/APatch) + Shizuku 双模式 HyperOS FCM 推送守护、实时 GcmService 通道看板、小米省电策略与内核冻结检测、全选批量控制、Jetpack Compose 液态玻璃界面。基于 dingwen07/hyperos-fcm-fix (GPL-3.0)。",
+      "package": "com.hyperos.fcmguard",
+      "repository": "Felix-Jung/FcmGuard",
+      "sourceType": "source_available",
+      "license": "GPL-3.0",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v1.0.0",
+      "version": "1.0.0",
+      "versionName": "1.0.0",
+      "publishedAt": "2026-12-30T16:14:36Z",
+      "versionCode": "1",
+      "releaseUrl": "https://github.com/Felix-Jung/FcmGuard/releases/tag/v1.0.0",
+      "embeddedIcon": "data:image/webp;base64,UklGRsoFAABXRUJQVlA4IL4FAACQHwCdASqAAIAAPj0ejUOiIaGVzIRkIAPEoIcAGLPR6vKWZb38Ny+Vz/7zpl/cB6pXS4+gD4Hebx6SPQA/qX+W6yT0APLZ/bz4Tv2n/bn2u3kkH4cHNNtM98mLht2Bb2TeqDttGy9lQVAe/66fcKL0lYN6HVgSGKO233CTAZuQItGoYb9vlQX5feIcALVaov2/VG7DZNoU5DU4NdooWpRps7eS9IplC888rWECQtOIjGExTnG/YrxhkFByjYXtREFoccvfylyXFuDXh7cAstVmi2tZE37XfoD1AvzEiim/jDB95C1WbSmCnn+B/9qEf9ovdpRtMgon8FKNmzHqw11IJpSZjAAA/uAiLCIupVlpE5GIczOOxyf2fHtlTMwlL4StX4/tld5DMupqJP3qOWW9BkhoYocwLaCJUYeZAufKNb53Og41b/26BQz7sic647q8e2mTrNVmBhJa8eMP0/7gzESW4IseQSh5Goh/Joud4C2r5GmPiQGCWM49HztlFP98Ge+TXHsTK4qCoyxS3e/AqLbs+ggBldtAu4g/kwu6x96Qza3DSVuYLMA/zo/36rd67r1k192ltvFhftFIZSVrDkcXma6PFEg/XX5ckbwA5hHYZ5moh9gUseFyYj7l7+aP657FBgq/F+nT80XN0P5u/g2YOt7622RAEdHCClBkR9AascI/ShWkSu9pokILARB8wfQ+jxc9CMoZKoHTD4YAYg/eoDd9bNGt9qlnXgRsRAEJgeltaPR7otQM9hM2szhcoFVoEMPKRkPyxX5bfCL4pGds5P+bZJsQIqc0+WXO86Dd5nLxrLV0fekyrAyNvEtg8/P/odmUH1/KmQOq5y95U6lm/GovRg+fhz58cvO9zqCVV8Aa9Y0ofCADiKDUk/iRXbFkuqqyDH0RiIaMhQTXmYygNvt7ufma3iSupAX7Kiu0O6W+3dNG6g8+oS3kxiWad1Y7+M6P37dSxN+E2GbAPUeb7T8INLug6ubMjgHtP1ux9nWSBv4lYuzNFtD/G/wSfRmZpIPrtEzSPW9i+6Wel+vEd1qkXlnmkuBfCaba5wo0qXWbsnuva6ufwHQHPOTPChH/dk5aTohlIedxw967zhRwmpNOBvrlOQFGvXlPiGHgMTzoC7rj4vm/NoZ7rQBozpKy5EVKbvEhaL3eQMeeYdQ42z5EqswyZmSLbzLBdTYi/aM1DNmo47Je6bwFdQfxgUiY0dc5XhsC+b21mrBXHAxe2PQMIPtkTfUV+D5sSafuTbeS18bzqgK4TRqacAsaCtX0kVCOButB9S+8BMs/mW9eqyhD/toO+JiV7RO4dtSHPqLiV5EkiCleBHcHAQmj7mk/ENIcYacuwiNAU5lmp3t1pM6lTeMmD0ofLny91nXEsCp9LYsxSEZWdbMjWED3QOtSTGaHvFg6ZAgAPi6bD4fv5uDnsl0wt37GIzugr0csK4zv1q9ljhJhowUxT+Tbp8rKrFDVPMDuzSG5LTddCUk4BGiQPauj5ayKqscIEaB2F9mvBQSkisPAd0XKRWr0jwpYbexIWgiNGo6z+8niuup+Q9KhsQcn1o3FEtanloP1IRROGkJzDygt76FOVnkvflv+UrwSE038n7cpbzoRauJ98Wj54g64p40eF6ZlMWvmfzU06Mg/3767t7BheJmxVb1SQqlvmHqGry+HKJ+1paz+T/kknM1ipbreT/wy8LNkvtjJq460gUeIgEacQ1re/SfAMxRGFMa8j3rI3ChzjQTclpGQqjgbhHfvcfzb8gaWqtNH5ss9qVqYYP/2LRaDAMWJak33yyxivszdrsZuYjEeOY3RKTPqs21gmN9AlLljI5VlL1tV5WeyfjsfYSZ6CMhaBO6T0Eiv2y0oQ7kkqgTUUZbQEs811VkjHn+KolprfFsjAP206h4KWjoNZplMO0REBBivoLl/pniYSOjMHi3j/zH3vB5d6AAAAAA=",
+      "topics": [
+        "android",
+        "fcm",
+        "hyperos",
+        "jetpack-compose",
+        "kernelsu",
+        "kotlin",
+        "liquid-glass",
+        "root",
+        "shizuku",
+        "xiaomi"
+      ],
+      "githubStars": 0,
+      "apk": {
+        "name": "FcmGuard-v1.0.0-release.apk",
+        "size": 3009438,
+        "download": "https://github.com/Felix-Jung/FcmGuard/releases/download/v1.0.0/FcmGuard-v1.0.0-release.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.QUERY_ALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.WAKE_LOCK"
+          },
+          {
+            "name": "com.hyperos.fcmguard.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 30,
+        "targetSdkVersion": 35,
+        "downloadCount": 1,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "88ab53bbcdebe97c30945d12336542d97490f4dc94be7700a8a4b66051048953"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "Dejima（出島）",
+      "shortDescription": "Dejima 讓陸版 Android 手機在海外能正常作為主力機使用。陸版系統常見的問題包括 FCM 推播通知延遲或遺失、無法使用畫圈搜尋（Circle to Search），以及長按電源鍵只能啟動品牌內建的助理。Dejima 會檢查這些限制，並逐項提供解決方法，已在 HyperOS、MagicOS、ColorOS 與 realme UI 上測試。",
+      "longDescription": "Dejima 讓陸版 Android 手機在海外能正常作為主力機使用。陸版系統常見的問題包括 FCM 推播通知延遲或遺失、無法使用畫圈搜尋（Circle to Search），以及長按電源鍵只能啟動品牌內建的助理。Dejima 會檢查這些限制，並逐項提供解決方法，已在 HyperOS、MagicOS、ColorOS 與 realme UI 上測試。\n\n1. 從 [Releases](https://github.com/kizaki-R/Dejima/releases) 下載 `Dejima-版本.apk` 並安裝。\n\n2. 開啟 Dejima，依照嚮導選擇模式並完成準備步驟。HyperOS 與 ColorOS 需要額外開啟一項開發者選項，請參閱[各系統的專屬做法](docs/zh-TW/systems.md)。\n\n✓ 可用　△ 僅部分系統或部分內容　✕ 不可用。實測結果與各系統的差異請參閱[功能比較](docs/zh-TW/features.md)。\n\n各系統的手動步驟與已知問題請參閱[各系統的專屬做法](docs/zh-TW/systems.md)。\n\n修改系統必然存在風險。使用 Root 模式前，請先確認已了解如何在停用模組的狀態下開機。\n\n3. 選擇測試結果後以郵件傳送，或儲存報告並附於 [Issue](https://github.com/kizaki-R/Dejima/issues)。\n\n報告會預先移除帳號、號碼、IP 位址與所選的 App。傳送前仍請自行檢查內容。\n\nDejima 不收集任何資料。每天連線至 GitHub 查詢一次最新版本，不會傳送使用者或手機的資訊，但 GitHub 會得知連線的 IP 位址；可在「設定」關閉「自動檢查更新」。問題報告為文字檔，由使用者自行檢查與傳送。以郵件回報時，開發者會收到寄件地址與報告內容。\n\nCopyright (C) 2026 KizakiWorks (kizaki-R)\n\n以 [GPL-3.0](LICENSE) 授權，並附加署名條款：再散布時須保留作者署名，修改版須標明並非原版，且不得沿用 Dejima 的名稱與標誌。完整內容請參閱 [NOTICE](NOTICE)。\n\nDejima 以多個專案的研究成果為基礎，完整名單請參閱 [NOTICE](NOTICE)。本專案與 Google 及各手機廠商無關。",
+      "changelog": "這一版可自訂長按電源鍵開啟的項目，並修正部分手機停在「檢查中」、長按導覽列失效等問題。\n\n## 新增\n- **自訂長按電源鍵**：可選擇開啟 Google／Gemini、畫圈搜尋、ChatGPT、Claude、Copilot 或 Perplexity。畫圈搜尋需先將 Google 設為助理。（感謝 REDMI K80 Ultra・HyperOS 3 機主建議）\n- **語言選單**：可在「設定」中選擇跟隨手機、繁體中文、簡體中文或英文，僅變更 Dejima 的顯示語言。\n- **自動檢查更新**：每天在背景查詢一次，有新版本時發出通知，並顯示在體檢頁。可略過該版本，或在「設定」中關閉。查詢時僅連線至 GitHub，不會傳送使用者或手機的資訊。\n- **由 Google 自動填入密碼（陸版 HyperOS）**：併入原本的「使用 Google 密碼金鑰」，並改名為「使用 Google 密碼與密碼金鑰」。若已選用其他密碼管理 App，則維持不變。\n- **震動回饋**：長按導覽列或電源鍵成功時會震動。系統已關閉觸覺回饋時不會震動。（感謝 OPPO Find X9 Ultra 機主回報）\n- **小米的省電設定頁**：可直接開啟所選 App 的省電策略頁面。\n\n## 修正\n- **一直停在「檢查中」**：部分手機的 Shizuku 已就緒，Dejima 仍停在「檢查中」，所有功能都無法使用。現在會改用備援方式執行，背景程式也改由 Dejima 自行啟動。（感謝 REDMI K80 Ultra・HyperOS 3 機主回報）\n- **檢查或套用時無法返回**：功能視窗會鎖住，返回與關閉都沒有反應。現在隨時可以關閉，套用作業會在背景完成。（感謝 REDMI K80 Ultra・HyperOS 3 機主回報）\n- **Shizuku 模式提示需要 Root 的項目**：「移除陸版標記」只能在 Root 模式使用，Shizuku 模式仍在體檢中列為待處理。現在不再提示，也不計入分頁上的數字。（感謝機主回報）\n- **隱藏導覽列後長按無效（HyperOS）**：現在長按導覽列原本的位置，即可啟動畫圈搜尋。（感謝 REDMI K80 Ultra・HyperOS 3 機主回報）\n- **長按導覽列變回小愛（HyperOS）**：開啟系統的「系統導航方式」頁面後，Dejima 的設定會被改掉。現在設定會保留，先前受影響的手機在更新後自動修正。（感謝 Xiaomi 14・HyperOS 4 機主提供報告）\n- **小布與畫圈搜尋同時出現（ColorOS）**：長按導覽列會叫出小布的另一個入口，現在會一併關閉。（感謝 OPPO Find X9 Ultra 機主回報）\n- **畫圈搜尋開啟後消失**：放開手指時會點到下方的 App，蓋過畫圈搜尋。現在不會再觸發下方的 App。\n- **ChatGPT 沒有開啟**：在「取代內建助理」選擇 ChatGPT 時，畫面可能沒有出現。現在會改為開啟 ChatGPT 的主畫面。\n\n## 測試狀況\n- 已在 REDMI K90 Ultra（HyperOS 4）、realme GT6（ColorOS 16）與榮耀 WIN RT2（MagicOS 11）上實測長按電源鍵；長按導覽列的修正在前兩台上實測。\n- 停在「檢查中」的問題，已由 REDMI K80 Ultra 機主確認解決。\n- **尚未由機主確認**：REDMI K80 Ultra 的背景程式與隱藏導覽列、Xiaomi 14 的長按設定、OPPO Find X9 Ultra 的震動與小布。\n- **尚未測試**：Copilot、Perplexity，以及在「取代內建助理」使用 ChatGPT。更新通知僅在模擬器上確認。\n\n若仍有問題，請以郵件回報，或到 [Issues](https://github.com/kizaki-R/Dejima/issues) 回報。\n\n## 更新方式\n下載下方的 `Dejima-0.4.8.apk`，直接安裝覆蓋舊版即可，不需要先移除，已套用的設定會保留。更新後請開啟一次 Dejima，讓背景程式換成新版。若有功能顯示「需要注意」，請按「重新套用」。\n\n使用 LSPosed 模組者，請在更新約一分鐘後重新啟動手機，模組才會換成新版。\n\n首次安裝，請先閱讀 [README](https://github.com/kizaki-R/Dejima#readme)。解除安裝前，請先到「設定」按「全部還原」。\n\n---\n\n<details>\n<summary><b>简体中文</b></summary>\n\n这一版可自定义长按电源键打开的项目，并修复部分手机停在“检查中”、长按导航条失效等问题。\n\n## 新增\n- **自定义长按电源键**：可选择打开 Google／Gemini、圈定即搜、ChatGPT、Claude、Copilot 或 Perplexity。圈定即搜需先将 Google 设为助理。（感谢 REDMI K80 Ultra・HyperOS 3 机主建议）\n- **语言菜单**：可在“设置”中选择跟随手机、繁体中文、简体中文或英文，仅更改 Dejima 的显示语言。\n- **自动检查更新**：每天在后台查询一次，有新版本时发出通知，并显示在体检页。可跳过该版本，或在“设置”中关闭。查询时仅连接 GitHub，不会发送用户或手机的信息。\n- **由 Google 自动填充密码（国行 HyperOS）**：并入原有的“使用 Google 通行密钥”，并改名为“使用 Google 密码与通行密钥”。如果已选用其他密码管理 App，则保持不变。\n- **振动反馈**：长按导航条或电源键成功时会振动。系统已关闭触感反馈时不会振动。（感谢 OPPO Find X9 Ultra 机主反馈）\n- **小米的省电设置页**：可直接打开所选 App 的省电策略页面。\n\n## 修复\n- **一直停在“检查中”**：部分手机的 Shizuku 已就绪，Dejima 仍停在“检查中”，所有功能都无法使用。现在会改用备用方式执行，后台程序也改由 Dejima 自行启动。（感谢 REDMI K80 Ultra・HyperOS 3 机主反馈）\n- **检查或应用时无法返回**：功能窗口会锁住，返回与关闭都没有反应。现在随时可以关闭，应用操作会在后台完成。（感谢 REDMI K80 Ultra・HyperOS 3 机主反馈）\n- **Shizuku 模式提示需要 Root 的项目**：“移除国行标记”只能在 Root 模式使用，Shizuku 模式仍在体检中列为待处理。现在不再提示，也不计入标签页上的数字。（感谢机主反馈）\n- **隐藏导航条后长按无效（HyperOS）**：现在长按导航条原本的位置，即可启动圈定即搜。（感谢 REDMI K80 Ultra・HyperOS 3 机主反馈）\n- **长按导航条变回小爱（HyperOS）**：打开系统的“系统导航方式”页面后，Dejima 的设置会被改掉。现在设置会保留，先前受影响的手机在更新后自动修复。（感谢 Xiaomi 14・HyperOS 4 机主提供报告）\n- **小布与圈定即搜同时出现（ColorOS）**：长按导航条会唤出小布的另一个入口，现在会一并关闭。（感谢 OPPO Find X9 Ultra 机主反馈）\n- **圈定即搜打开后消失**：松开手指时会点到下方的 App，盖过圈定即搜。现在不会再触发下方的 App。\n- **ChatGPT 没有打开**：在“取代内置助理”中选择 ChatGPT 时，画面可能没有出现。现在会改为打开 ChatGPT 的主界面。\n\n## 测试情况\n- 已在 REDMI K90 Ultra（HyperOS 4）、realme GT6（ColorOS 16）与荣耀 WIN RT2（MagicOS 11）上实测长按电源键；长按导航条的修复在前两台上实测。\n- 停在“检查中”的问题，已由 REDMI K80 Ultra 机主确认解决。\n- **尚未由机主确认**：REDMI K80 Ultra 的后台程序与隐藏导航条、Xiaomi 14 的长按设置、OPPO Find X9 Ultra 的振动与小布。\n- **尚未测试**：Copilot、Perplexity，以及在“取代内置助理”中使用 ChatGPT。更新通知仅在模拟器上确认。\n\n如仍有问题，请通过邮件反馈，或到 [Issues](https://github.com/kizaki-R/Dejima/issues) 反馈。\n\n## 更新方式\n下载下方的 `Dejima-0.4.8.apk`，直接安装覆盖旧版即可，不需要先卸载，已应用的设置会保留。更新后请打开一次 Dejima，让后台程序换成新版。若有功能显示需要注意，重新应用即可。\n\n使用 LSPosed 模块者，请在更新约一分钟后重启手机，模块才会换成新版。\n\n首次安装，请先阅读 [README](https://github.com/kizaki-R/Dejima/blob/main/README.zh-CN.md)。卸载前，请先到“设置”中点按“全部还原”。\n\n</details>\n\n<details>\n<summary><b>English</b></summary>\n\nThis version lets you choose what holding the power button opens, and fixes phones that stay at “Checking…” and long presses on the navigation bar that stop working.\n\n**New**\n- **Choose what the power button opens:** Google or Gemini, Circle to Search, ChatGPT, Claude, Copilot or Perplexity. Circle to Search needs Google as the assistant. (Suggested by the owner of a REDMI K80 Ultra, HyperOS 3)\n- **Language menu:** in Settings, choose the language of the phone, Traditional Chinese, Simplified Chinese or English. Only Dejima changes.\n- **Automatic update check:** once a day in the background. A new version is announced in a notification and on the check-up page. You can skip a version, or turn the check off in Settings. It only connects to GitHub and sends nothing about you or the phone.\n- **Autofill with Google passwords (mainland HyperOS):** added to the feature for Google passkeys, which is now called “Use Google passwords and passkeys”. If you use another password manager, that stays as it is.\n- **Vibration** when a long press on the navigation bar or the power button is recognised, unless touch feedback is off in the system. (Thanks to the owner of an OPPO Find X9 Ultra)\n- **Battery page on Xiaomi phones:** opens the battery saver page of the app you choose.\n\n**Fixed**\n- **Stuck at “Checking…”:** on some phones Shizuku was ready, but Dejima stayed at “Checking…” and no feature could be used. Dejima now falls back to another way of running commands and starts its background process by itself. (Thanks to the owner of a REDMI K80 Ultra, HyperOS 3)\n- **No way back while checking or applying:** the panel was locked, and neither Back nor Close did anything. It can now be closed at any time, and changes are finished in the background. (Thanks to the owner of a REDMI K80 Ultra, HyperOS 3)\n- **Shizuku mode asking for something that needs root:** “Remove the mainland marker” only works in Root mode, but the check-up kept listing it as a problem in Shizuku mode. It is no longer listed or counted there. (Thanks to the owner who reported it)\n- **Long press with the navigation bar hidd",
+      "package": "com.kizakiworks.dejima",
+      "repository": "kizaki-R/Dejima",
+      "sourceType": "source_available",
+      "license": "GPL-3.0",
+      "shizukuRole": "optional",
+      "releaseTag": "v0.4.8",
+      "version": "0.4.8",
+      "versionName": "0.4.8",
+      "publishedAt": "2026-12-30T16:28:35Z",
+      "versionCode": "408",
+      "icon": "https://raw.githubusercontent.com/kizaki-R/Dejima/1f0d4853571108c0acab78ecbfb32683291bfeb1/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.webp",
+      "releaseUrl": "https://github.com/kizaki-R/Dejima/releases/tag/v0.4.8",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "topics": [
+        "android",
+        "circle-to-search",
+        "coloros",
+        "fcm",
+        "gemini",
+        "google-assistant",
+        "honor",
+        "hyperos",
+        "jetpack-compose",
+        "kotlin",
+        "lsposed",
+        "magicos"
+      ],
+      "githubStars": 7,
+      "apk": {
+        "name": "Dejima-0.4.8.apk",
+        "size": 3684442,
+        "download": "https://github.com/kizaki-R/Dejima/releases/download/v0.4.8/Dejima-0.4.8.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.QUERY_ALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.USE_BIOMETRIC"
+          },
+          {
+            "name": "android.permission.USE_FINGERPRINT"
+          },
+          {
+            "name": "android.permission.WRITE_SECURE_SETTINGS"
+          },
+          {
+            "name": "com.android.permission.GET_INSTALLED_APPS"
+          },
+          {
+            "name": "com.kizakiworks.dejima.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 29,
+        "targetSdkVersion": 37,
+        "downloadCount": 9,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "80adce851e69d8d29c6c163a97f5bc7cb9fa7405dddc21e5dcc0e8556ba56cd3"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "ClipRelay",
+      "shortDescription": "手机（Android，无 root）、macOS、Windows、Linux、安卓平板之间复制即同步，",
+      "longDescription": "手机（Android，无 root）、macOS、Windows、Linux、安卓平板之间复制即同步，\n\n不在同一局域网也能用。服务端只有一个 WebSocket 中转，全部内容在客户端加密，\n\n┌──────────┐   sealed blob    ┌────────────────────┐   sealed blob   ┌──────────┐\n\n│ vivo 手机 │ ───────────────► │  relay (你的 VPS)  │ ──────────────► │ macOS    │\n\n│ (无 root) │ ◄─────────────── │  仅做扇出，不落盘  │ ◄────────────── │ Windows  │\n\n└──────────┘                  └────────────────────┘                 └──────────┘\n\n加密/解密只发生在两端：Argon2id + XChaCha20-Poly1305\n\n在 [软件下载站](https://apps.lioez.top/?app=cliprelay) 或 [GitHub Releases](https://github.com/lioez/cliprelay/releases) 下载当前版本。Android（「设置 → 关于 → 检查更新」）和 macOS（「设置 → 关于与更新 → 检查更新」）均支持同时检查下载站与 GitHub 的最新版本，并可任选任一渠道查看或下载。\n\nmacOS 菜单栏包为 Apple Silicon 构建、ad-hoc 签名。按本机策略在「隐私与安全性」中完成首次打开。Windows、Intel Mac 和 Linux 桌面 CLI 可按下文从源码构建。\n\ngit clone https://github.com/lioez/cliprelay.git\n\ncp .env.example .env && $EDITOR .env     # 填域名和邮箱\n\ncurl https://clip.example.com/healthz    # ok",
+      "changelog": "- 全新设计安卓与 macOS 界面，支持多套主题配色及深浅色跟随系统\n- 新增 Shizuku 增强通道，更新应用后可自动恢复后台同步免重授权\n- 新增「跳过系统敏感内容」统一开关，默认过滤密码与部分验证码\n- 新增选中文字直发剪贴桥及插件管理页，支持网络诊断等扩展功能\n- 修复 macOS 窗口无法拖动、顶栏菜单缺失及菜单栏图标异常消失问题",
+      "package": "com.loez.cliprelay",
+      "repository": "lioez/cliprelay",
+      "sourceType": "source_available",
+      "license": "AGPL-3.0",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v0.3.0",
+      "version": "0.3.0",
+      "versionName": "0.3.0",
+      "publishedAt": "2026-12-30T16:58:29Z",
+      "versionCode": "30",
+      "releaseUrl": "https://github.com/lioez/cliprelay/releases/tag/v0.3.0",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "topics": [
+        "android",
+        "clipboard",
+        "clipboard-sync",
+        "cross-platform",
+        "docker",
+        "e2ee",
+        "end-to-end-encryption",
+        "macos",
+        "privacy",
+        "rust",
+        "self-hosted",
+        "shizuku"
+      ],
+      "githubStars": 1,
+      "apk": {
+        "name": "ClipRelay-android-release.apk",
+        "size": 11651086,
+        "download": "https://github.com/lioez/cliprelay/releases/download/v0.3.0/ClipRelay-android-release.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.CAMERA"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.READ_LOGS"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+          },
+          {
+            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.SYSTEM_ALERT_WINDOW"
+          },
+          {
+            "name": "android.permission.WAKE_LOCK"
+          },
+          {
+            "name": "android.permission.WRITE_SECURE_SETTINGS"
+          },
+          {
+            "name": "com.loez.cliprelay.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 26,
+        "targetSdkVersion": 36,
+        "downloadCount": 2,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "1eeb99832990ffd296f0a17c6fce0ba502a808c05c917d59999ec33830c3abbf"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "PermGuard 轻权限",
+      "shortDescription": "轻量级 Android 权限与隐私管控工具，面向希望替代重型系统套件、专注于**权限控制、隐私防护与活动审计**的用户。",
+      "longDescription": "轻量级 Android 权限与隐私管控工具，面向希望替代重型系统套件、专注于**权限控制、隐私防护与活动审计**的用户。\n\n支持 **Root + Xposed（LSPosed / Vector）完整模式**，也兼容 **Shizuku 免 Root 增强模式**（无 Root 时自动按能力降级）。\n\n产物位于：`app/build/outputs/apk/release/app-release.apk`\n\n在项目根目录创建 `keystore.properties`（已被 `.gitignore` 忽略，**切勿提交到仓库**）：\n\nstoreFile=path/to/your-release.jks\n\nstorePassword=YOUR_STORE_PASSWORD\n\n或通过环境变量传入：`PERMGUARD_STORE_FILE`、`PERMGUARD_STORE_PASSWORD`、`PERMGUARD_KEY_ALIAS`、`PERMGUARD_KEY_PASSWORD`。\n\n仓库已内置 [build.yml](.github/workflows/build.yml)：\n\n本项目基于 [GNU General Public License v3.0 (GPL-3.0)](LICENSE) 开源。",
+      "changelog": "**Full Changelog**: https://github.com/Felix-Jung/PermGuard/commits/v1.0.0",
+      "package": "com.permguard.app",
+      "repository": "Felix-Jung/PermGuard",
+      "sourceType": "source_available",
+      "license": "GPL-3.0",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v1.0.0",
+      "version": "1.0.0",
+      "versionName": "1.0.0",
+      "publishedAt": "2026-12-30T16:40:18Z",
+      "versionCode": "1",
+      "releaseUrl": "https://github.com/Felix-Jung/PermGuard/releases/tag/v1.0.0",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "topics": [
+        "android",
+        "jetpack-compose",
+        "kotlin",
+        "liquid-glass",
+        "lsposed",
+        "permission-manager",
+        "privacy",
+        "shizuku",
+        "xposed"
+      ],
+      "githubStars": 0,
+      "apk": {
+        "name": "PermGuard-v1.0.0-release.apk",
+        "size": 3656896,
+        "download": "https://github.com/Felix-Jung/PermGuard/releases/download/v1.0.0/PermGuard-v1.0.0-release.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.QUERY_ALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+          },
+          {
+            "name": "com.android.permission.GET_INSTALLED_APPS"
+          },
+          {
+            "name": "com.permguard.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 29,
+        "targetSdkVersion": 35,
+        "downloadCount": 1,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "bc465849dbc49e837aac1a0ad63f4588caff31d900b518018e99b49bd4b626b5"
+        ]
       },
       "variants": []
     }
