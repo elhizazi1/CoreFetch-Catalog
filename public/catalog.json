@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T06:01:28.232856+00:00",
+  "generatedAt": "2026-12-30T06:16:28.857717+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -37947,27 +37947,27 @@
     {
       "name": "Twig",
       "shortDescription": "Dual-pane file manager: SFTP, SMB, WebDAV, S3, NFS, restic, Jellyfin",
-      "longDescription": "<b>One tree, every source</b>\n\nBrowse local storage, archives, FTP, SFTP, SMB, WebDAV, S3, NFSv3/v4, restic and Jellyfin/Emby. Copy or compress across sources. Archives expand in place.\n\n<b>Small and resource-conscious</b>\n\nThe 1.19.0 libre APK is 11.09 MiB for arm64-v8a + x86_64, including terminal and media player.\n\n<b>Features</b>\n\n<ul>\n<li>Single/dual panes; flexible selection; pinned branches; reorder roots and actions; OLED theme, folder counts, Unix permissions and per-folder views</li>\n<li>Same-connection server-side copy/move for SFTP, SMB, WebDAV and S3, and server-side moves for FTP, where supported</li>\n<li>Opposite-pane transfers, optional directory structure, retry and resume; local trash with batch restore and purge</li>\n<li>Dual-pane file picking and shared file/text saving; cache remote picks and shares</li>\n<li>Batch rename with text/regex replacement, numbering and previews</li>\n<li>Encrypted ZIP/7z, create tar/tar.gz, Extract to… dialog, faster ZIP/7z batch copies, stream tar.gz/tar.xz/tar.bz2/tar.zst</li>\n<li>File comparison and cross-source folder comparison/sync</li>\n<li>SQLite tables and views, search, CSV export, local row editing and confirmed SQL changes</li>\n<li>File indexes for offline browsing, instant search and space analysis; pinch-zoom treemap and tree usage bars; configurable toolbar</li>\n<li>Private space excluded from backups and configuration exports; files are deleted when Twig is uninstalled</li>\n<li>Open as… and default apps; large-file text editor with highlighting, regex replacement, undo/redo, line jumps and encoding selection; Hex editing and search; text and Hex editors save changed ranges where supported; external editing for writable local/SAF files; PDF, SVG, image and media viewers; animated GIF/WebP on Android 9+; subtitle styling and configurable video auto-loop</li>\n<li>Music playlists, M3U imports, lyrics and background playback</li>\n<li>Git status, history, side-by-side diff, worktrees and submodules for local and remote repositories</li>\n<li>Local, SSH and privileged terminals with sessions, idle dimming and shell-directory navigation</li>\n<li>File, folder, website and terminal shortcuts; path buttons and automatic tree indentation; long-press actions for browsing, music and terminals</li>\n<li>Wi-Fi sharing: Twig becomes an HTTP and WebDAV server, so a desktop can mount it; active shares are also available in Android’s file picker with optional write access</li>\n<li>Website bookmarks, home-screen shortcuts, per-site settings, JS/CSS, element hiding, resource blocking and debugging; configurable web search and shared domain settings</li>\n<li>Website downloads and background sessions</li>\n<li>Root/Shizuku access within the local tree; Android/data access through saved SAF grants where Android permits it</li>\n<li>Encrypted saved credentials, master-password app lock, fingerprint unlock and configuration backups</li>\n</ul>\n\n<b>Less usual things</b>\n\n<ul>\n<li>Read-only restic backups decrypted on-device, with snapshots as dated folders and recent snapshot locations.</li>\n<li>Videos recognized as a series share remembered opening/ending skip marks; Continue Watching retains the next episode.</li>\n<li>Network MP4/MKV thumbnails fetch keyframes through container indexes.</li>\n<li>Blu-ray M2TS, DTS-HD Master Audio, TrueHD AC-3 cores and PGS subtitles.</li>\n<li>Jellyfin/Emby playback progress syncs to the server; posters, tags, lyrics and external subtitles come from its API.</li>\n</ul>\n\n<b>About this build</b>\n\nF-Droid’s <i>libre</i> reads single-volume RAR4/RAR5 via unrar5j. The developer’s <i>full</i> uses junrar for broader read-only RAR support.\n\nTwig has no ads, analytics or telemetry. Network access follows your actions. Opened websites may load ads or trackers.\n\nOptional microphone, camera and location permissions require your consent for each website and are configured separately. Saved bookmarks can remember decisions; temporary pages always ask.\n\nLicensed under GPL-3.0.",
-      "changelog": "## What changed\n\n### Large-file text editing\n\n- A new native editor handles large text files with windowed editing and background indexing. It supports syntax highlighting, multiple encodings, selection, undo and redo, line jumps and a shortcut bar.\n- Search supports regular expressions, case sensitivity, match counts, navigation and replacement, including replacement across lines. Search preferences are remembered.\n- Text and Hex editors can save changed ranges on supported sources; the save strategy depends on the source and the edits. External documents can be edited and saved back when access permits.\n\n### Hex editing\n\n- Select and edit byte ranges, search and replace, and jump to an offset in hexadecimal, decimal or octal. Copy bytes with or without spaces and use the column ruler to navigate.\n- Editing preserves malformed UTF-8 bytes, and save and conflict handling have been strengthened.\n\n### Sharing and other changes\n\n- Browse active Twig shares from Android’s file picker and optionally allow writes. Existing HTTP and WebDAV sharing remains available.\n- Android 16 support, new theme palettes, improved Markdown and HTML preview search, and smoother SFTP sign-in when credentials are missing.\n- Improved pane refresh and destination browsing, video seek handling, terminal shortcuts, and recognition of common text formats. Updated third-party libraries and the libre RAR reader.\n\n### Contributors\n\n- Thanks to @Mitchell-Faas for the [video seek bar fix](https://github.com/dev2ex/twig/pull/146).\n- Thanks to @Allureglorious, @smed79 and @GFDGIT for large-file editing and search suggestions and testing ([#58](https://github.com/dev2ex/twig/issues/58), [#126](https://github.com/dev2ex/twig/issues/126), [#134](https://github.com/dev2ex/twig/issues/134)).\n- Thanks to @blackeangel for the Hex editing request and feedback ([#12](https://github.com/dev2ex/twig/issues/12)), and @AskIssues for the SAF sharing request ([#130](https://github.com/dev2ex/twig/issues/130)).\n- Thanks to @danpeig for SFTP sign-in and terminal function key suggestions ([#148](https://github.com/dev2ex/twig/issues/148), [#149](https://github.com/dev2ex/twig/issues/149)); @Hartmut-gh for transfer dialog and pane refresh reports ([#144](https://github.com/dev2ex/twig/issues/144), [#145](https://github.com/dev2ex/twig/issues/145)); and @Makeboluobao8 for image viewer feedback ([#143](https://github.com/dev2ex/twig/issues/143)).\n- Thanks to @VadosG for scrollbar and icon feedback ([#138](https://github.com/dev2ex/twig/issues/138)) and @Rain-Man73 for the action panel color suggestion ([#57](https://github.com/dev2ex/twig/issues/57)).\n\n---\n\n## 本次更新\n\n### 大文件文本编辑\n\n- 全新原生编辑器支持大文件的窗口化编辑和后台索引，提供语法着色、多种编码、文本选择、撤销重做、行号跳转和快捷键栏。\n- 搜索支持正则表达式、区分大小写、匹配数量、逐项跳转和替换，包括跨行替换；搜索选项会记住上次选择。\n- 文本与 Hex 编辑器在支持的来源上可按改动范围保存；具体保存方式取决于来源和编辑内容。权限允许时，外部文档也可编辑并保存回原位置。\n\n### Hex 编辑\n\n- 支持选择和编辑字节范围、搜索替换，以及按十六进制、十进制或八进制跳转偏移。复制字节时可选择是否带空格，并可使用列标尺定位。\n- 编辑时保留无效 UTF-8 字节，并增强保存与冲突处理。\n\n### 共享及其他改进\n\n- 可在 Android 文件选择器中浏览 Twig 正在共享的文件，并按需允许写入；继续支持 HTTP 和 WebDAV 共享。\n- 适配 Android 16，新增主题配色，改进 Markdown 与 HTML 预览搜索，以及缺少凭据时的 SFTP 登录流程。\n- 改进面板刷新、目标位置选择、视频进度拖动、终端快捷键及常见文本格式识别；更新第三方库和 libre RAR 读取器。\n\n### 贡献者与致谢\n\n- 感谢 @Mitchell-Faas 修复[视频进度条拖动](https://github.com/dev2ex/twig/pull/146)。\n- 感谢 @Allureglorious、@smed79 和 @GFDGIT 对大文件编辑和搜索提出建议并参与测试（[#58](https://github.com/dev2ex/twig/issues/58)、[#126](https://github.com/dev2ex/twig/issues/126)、[#134](https://github.com/dev2ex/twig/issues/134)）。\n- 感谢 @blackeangel 提出 Hex 编辑需求并提供反馈（[#12](https://github.com/dev2ex/twig/issues/12)），感谢 @AskIssues 提出 SAF 共享需求（[#130](https://github.com/dev2ex/twig/issues/130)）。\n- 感谢 @danpeig 提出 SFTP 登录和终端功能键建议（[#148](https://github.com/dev2ex/twig/issues/148)、[#149](https://github.com/dev2ex/twig/issues/149)）；感谢 @Hartmut-gh 反馈传输弹窗和面板刷新（[#144](https://github.com/dev2ex/twig/issues/144)、[#145](https://github.com/dev2ex/twig/issues/145)）；感谢 @Makeboluobao8 反馈图片浏览器问题（[#143](https://github.com/dev2ex/twig/issues/143)）。\n- 感谢 @VadosG 对滚动条和图标的反馈（[#138](https://github.com/dev2ex/twig/issues/138)），以及 @Rain-Man73 提出操作面板配色建议（[#57](https://github.com/dev2ex/twig/issues/57)）。\n\n---\n\n### Which download\n\n| File | For | Size |\n|---|---|---|\n| **`Twig-1.20.0-full.apk`** | **Most people** — 64-bit ARM and x86_64 | 10.70 MB |\n| `Twig-1.20.0-libre.apk` | Free software throughout, with unrar5j for RAR. What F-Droid builds | 10.71 MB |\n| `Twig-1.20.0-full-arm64-v8a.apk` | 64-bit ARM only, smaller download | 8.64 MB |\n| `Twig-1.20.0-full-x86_64.apk` | x86_64 only | 8.78 MB |\n| `Twig-1.20.0-full-armeabi-v7a.apk` | 32-bit ARM only | 8.43 MB |\n\n\nThe `full` builds add read-only RAR through `junrar`, which is under the UnRAR licence and is not free software — see [LICENSE-EXCEPTIONS.md](LICENSE-EXCEPTIONS.md).\n\n\n\nAll APKs are signed with the same key, so any one installs over any other. For automatic updates without a store, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium) and set *Filter APKs by Regular Expression* to `-full\\.apk$` (or `-libre\\.apk$`).\n\n### Verifying the download\n\n```\nTwig-1.20.0-libre.apk                0986cd7ffe5b8155528fdd76ac5b730c4d56a1f829c0dc833c23e4739ccfb479\nTwig-1.20.0-full.apk                 369b9d2e4c693254de29dd0417c4d6faeb46d4de574f268ac5da7c128fb6a4aa\nTwig-1.20.0-full-arm64-v8a.apk       1ef60ac30997ab690626d224298c6f11727f4ca754ab39a184cf287c2d78227e\nTwig-1.20.0-full-x86_64.apk          46f7900c9caf28da7e6a8715385016124d7419bff02050fd18a97a87df37c653\nTwig-1.20.0-full-armeabi-v7a.apk     e6a6a0529a55ec738d39592bcffed913c32da104e44b13e1532cee91135e2493\n\nSigning cert   CN=Twig, O=Twig\nCert SHA-256   196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62\n```",
+      "longDescription": "<b>One tree, every source</b>\n\nBrowse local storage, archives, FTP, SFTP, SMB, WebDAV, S3, NFSv3/v4, restic and Jellyfin/Emby. Copy or compress across sources. Archives expand in place.\n\n<b>Small and resource-conscious</b>\n\nThe 1.19.0 libre APK is 11.09 MiB for arm64-v8a + x86_64, with terminal and player.\n\n<b>Features</b>\n\n<ul>\n<li>Single/dual panes; flexible selection; pinned branches; reorder roots and actions; OLED theme, folder counts, Unix permissions and per-folder views</li>\n<li>Same-connection server-side copy/move for SFTP, SMB, WebDAV and S3, and server-side moves for FTP, where supported</li>\n<li>Opposite-pane transfers, optional directory structure, retry and resume; local trash with batch restore and purge</li>\n<li>Dual-pane file picking and shared file/text saving; cache remote picks and shares</li>\n<li>Batch rename with text/regex replacement, numbering and previews</li>\n<li>Encrypted ZIP/7z, create tar/tar.gz, Extract to… dialog, faster ZIP/7z batch copies, stream tar.gz/tar.xz/tar.bz2/tar.zst</li>\n<li>File comparison and cross-source folder comparison/sync</li>\n<li>SQLite tables and views, search, CSV export, local row editing and confirmed SQL changes</li>\n<li>File indexes for offline browsing, instant search and space analysis; pinch-zoom treemap and tree usage bars; configurable toolbar</li>\n<li>Private space excluded from backups and configuration exports; files are deleted when Twig is uninstalled</li>\n<li>Open as… and default apps; large-file text editor with highlighting, regex replacement, undo/redo, line jumps and encoding selection; Hex editing and search; text and Hex editors save changed ranges where supported; external editing for writable local/SAF files; EPUB, PDF, SVG, image and media viewers; animated GIF/WebP on Android 9+; subtitle styling and configurable video auto-loop</li>\n<li>Music playlists, M3U imports, lyrics and background playback</li>\n<li>Git status, history, side-by-side diff, worktrees and submodules for local and remote repositories</li>\n<li>Local, SSH and privileged terminals with sessions, idle dimming and shell-directory navigation</li>\n<li>File, folder, website and terminal shortcuts; path buttons and automatic tree indentation; long-press actions for browsing, music and terminals</li>\n<li>Wi-Fi sharing: Twig becomes an HTTP and WebDAV server, so a desktop can mount it; active shares are also available in Android’s file picker with optional write access</li>\n<li>Website bookmarks, home-screen shortcuts, per-site settings, JS/CSS, element hiding, resource blocking and debugging; configurable web search and shared domain settings</li>\n<li>Website downloads and background sessions</li>\n<li>Root/Shizuku access within the local tree; Android/data access through saved SAF grants where Android permits it</li>\n<li>Encrypted saved credentials, master-password app lock, fingerprint unlock and configuration backups</li>\n</ul>\n\n<b>Less usual things</b>\n\n<ul>\n<li>Read-only restic backups decrypted on-device, with snapshots as dated folders and recent snapshot locations.</li>\n<li>Videos recognized as a series share remembered opening/ending skip marks; Continue Watching retains the next episode.</li>\n<li>Network MP4/MKV thumbnails fetch keyframes through container indexes.</li>\n<li>Blu-ray M2TS, DTS-HD Master Audio, TrueHD AC-3 cores and PGS subtitles.</li>\n<li>Jellyfin/Emby playback progress syncs to the server; posters, tags, lyrics and external subtitles come from its API.</li>\n</ul>\n\n<b>About this build</b>\n\nF-Droid’s <i>libre</i> reads single-volume RAR4/RAR5 via unrar5j. The developer’s <i>full</i> uses junrar for broader read-only RAR support.\n\nTwig has no ads, analytics or telemetry. Network access follows your actions. Opened websites may load ads or trackers.\n\nOptional microphone, camera and location permissions require your consent for each website and are configured separately. Saved bookmarks can remember decisions; temporary pages always ask.\n\nLicensed under GPL-3.0.",
+      "changelog": "## What changed\n\n- Read reflowable EPUBs, jump between chapters and browse cover thumbnails.\n- Invite someone to WiFi sharing with a QR code or a link that skips login for the current session.\n- Edit file and folder modification times, copy hashes and remove JPEG EXIF while preserving orientation.\n- Choose a random colour palette at launch, turn off thumbnail grouping in List and All files, or disable same-folder autoplay.\n- The terminal shares the editor’s quick keys and keeps Shift locked across pages. PDF toolbars slide away while scrolling, and music playlists load faster.\n- Fixed password retries for encrypted PDF attachments and transfers to destinations that reject filenames starting with a dot.\n\n### Contributors\n\n- @Neo-Q1x contributed the hash copy buttons (#157).\n- @danpeig suggested WiFi sharing by QR code (#150) and copying hashes (#153), and reported issues with single-track playback (#152) and thumbnail sorting (#154).\n- @JakeSFR requested editing modification times (#155).\n- @smed79 requested EXIF removal (#156).\n- @Allureglorious suggested improvements to file icons (#158).\n- @wangnan789 suggested more terminal keys and symbols (#160).\n- @rvs2000 reported trouble opening encrypted PDFs (#161).\n- @friedrichmeichsner reported failed transfers to some FTP servers (#163).\n\n---\n\n## 本次更新\n\n- 支持 EPUB 流式阅读、章节跳转和封面缩略图。\n- WiFi 共享可通过二维码或链接邀请他人访问，当前会话内免登录。\n- 可修改文件和目录的修改时间、复制哈希值、移除 JPEG 的 EXIF 信息并保留图片方向。\n- 可在启动时随机配色，关闭列表和全部文件视图中的缩略图分组，或关闭同目录音乐自动连播。\n- 终端与编辑器共用快捷键，翻页时保持 Shift 锁定。滚动阅读 PDF 时工具栏会滑动收起，音乐播放列表加载更快。\n- 修复加密 PDF 附件重试密码失败，以及目标端拒绝以点开头的文件名时传输失败的问题。\n\n### 贡献者与致谢\n\n- @Neo-Q1x 贡献了哈希复制按钮（#157）。\n- @danpeig 建议加入 WiFi 共享二维码（#150）和哈希复制功能（#153），并反馈了单曲播放（#152）和缩略图排序问题（#154）。\n- @JakeSFR 建议支持修改文件和目录的修改时间（#155）。\n- @smed79 建议加入 EXIF 清除功能（#156）。\n- @Allureglorious 提出了文件图标改进建议（#158）。\n- @wangnan789 建议在终端底栏增加按键和符号（#160）。\n- @rvs2000 报告了加密 PDF 打开失败的问题（#161）。\n- @friedrichmeichsner 报告了向部分 FTP 服务器传输文件失败的问题（#163）。\n\n---\n\n### Which download\n\n| File | For | Size |\n|---|---|---|\n| **`Twig-1.20.1-full.apk`** | **Most people** — 64-bit ARM and x86_64 | 10.74 MiB |\n| `Twig-1.20.1-libre.apk` | Free software throughout, with unrar5j for RAR. What F-Droid builds | 10.73 MiB |\n| `Twig-1.20.1-full-arm64-v8a.apk` | 64-bit ARM only, smaller download | 8.69 MiB |\n| `Twig-1.20.1-full-x86_64.apk` | x86_64 only | 8.82 MiB |\n| `Twig-1.20.1-full-armeabi-v7a.apk` | 32-bit ARM only | 8.47 MiB |\n\n\nThe `full` builds add read-only RAR through `junrar`, which is under the UnRAR licence and is not free software — see [LICENSE-EXCEPTIONS.md](LICENSE-EXCEPTIONS.md).\n\n\n\nAll APKs are signed with the same key, so any one installs over any other. For automatic updates without a store, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium) and set *Filter APKs by Regular Expression* to `-full\\.apk$` (or `-libre\\.apk$`).\n\n### Verifying the download\n\n```\nTwig-1.20.1-libre.apk                4ce5861c3b1870b8f7cd0b23598ebf4802062d6638fe3cb1df54ddb112b9d756\nTwig-1.20.1-full.apk                 6c86ffe14efc294ecbdee00062989bb48cf2ebe2f432019b575adde1936489a9\nTwig-1.20.1-full-arm64-v8a.apk       e03da21d05f9dec00f293add31b7cb36ccf2700c57ca0bd39db3983678485a78\nTwig-1.20.1-full-x86_64.apk          31fcd7ac4d32c255f870733a7c11b805bbfbfe059bf9c44cd449f966339b539e\nTwig-1.20.1-full-armeabi-v7a.apk     0885cbd5f5a6398405eaadc280ec397658969ac032df779c6bc6a4a512eac943\n\nSigning cert   CN=Twig, O=Twig\nCert SHA-256   196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62\n```",
       "package": "com.twig.app",
       "repository": "dev2ex/twig",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.20.0",
-      "version": "1.20.0",
-      "versionName": "1.20.0",
-      "publishedAt": "2026-12-27T07:09:06Z",
-      "versionCode": "342",
+      "releaseTag": "v1.20.1",
+      "version": "1.20.1",
+      "versionName": "1.20.1",
+      "publishedAt": "2026-12-30T02:56:25Z",
+      "versionCode": "343",
       "icon": "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/dev2ex/twig/e9460227ceffe67475a6fec38fde834ac314f3ee/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/dev2ex/twig/releases/tag/v1.20.0",
+      "releaseUrl": "https://github.com/dev2ex/twig/releases/tag/v1.20.1",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 209,
       "apk": {
-        "name": "Twig-1.20.0-full-arm64-v8a.apk",
-        "size": 9064295,
-        "download": "https://github.com/dev2ex/twig/releases/download/v1.20.0/Twig-1.20.0-full-arm64-v8a.apk",
+        "name": "Twig-1.20.1-full-arm64-v8a.apk",
+        "size": 9110392,
+        "download": "https://github.com/dev2ex/twig/releases/download/v1.20.1/Twig-1.20.1-full-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -38052,7 +38052,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 44,
+        "downloadCount": 91,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
@@ -38060,11 +38060,11 @@
       },
       "variants": [
         {
-          "name": "Twig-1.20.0-full-armeabi-v7a.apk",
-          "size": 8837587,
-          "versionCode": "342",
-          "versionName": "1.20.0",
-          "download": "https://github.com/dev2ex/twig/releases/download/v1.20.0/Twig-1.20.0-full-armeabi-v7a.apk",
+          "name": "Twig-1.20.1-full-armeabi-v7a.apk",
+          "size": 8883684,
+          "versionCode": "343",
+          "versionName": "1.20.1",
+          "download": "https://github.com/dev2ex/twig/releases/download/v1.20.1/Twig-1.20.1-full-armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -38149,18 +38149,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 4,
+          "downloadCount": 6,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
           ]
         },
         {
-          "name": "Twig-1.20.0-full-x86_64.apk",
-          "size": 9203797,
-          "versionCode": "342",
-          "versionName": "1.20.0",
-          "download": "https://github.com/dev2ex/twig/releases/download/v1.20.0/Twig-1.20.0-full-x86_64.apk",
+          "name": "Twig-1.20.1-full-x86_64.apk",
+          "size": 9249894,
+          "versionCode": "343",
+          "versionName": "1.20.1",
+          "download": "https://github.com/dev2ex/twig/releases/download/v1.20.1/Twig-1.20.1-full-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -38245,18 +38245,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 4,
+          "downloadCount": 6,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
           ]
         },
         {
-          "name": "Twig-1.20.0-full.apk",
-          "size": 11219472,
-          "versionCode": "342",
-          "versionName": "1.20.0",
-          "download": "https://github.com/dev2ex/twig/releases/download/v1.20.0/Twig-1.20.0-full.apk",
+          "name": "Twig-1.20.1-full.apk",
+          "size": 11265569,
+          "versionCode": "343",
+          "versionName": "1.20.1",
+          "download": "https://github.com/dev2ex/twig/releases/download/v1.20.1/Twig-1.20.1-full.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -38341,18 +38341,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 10,
+          "downloadCount": 23,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
           ]
         },
         {
-          "name": "Twig-1.20.0-libre.apk",
-          "size": 11225275,
-          "versionCode": "342",
-          "versionName": "1.20.0",
-          "download": "https://github.com/dev2ex/twig/releases/download/v1.20.0/Twig-1.20.0-libre.apk",
+          "name": "Twig-1.20.1-libre.apk",
+          "size": 11254988,
+          "versionCode": "343",
+          "versionName": "1.20.1",
+          "download": "https://github.com/dev2ex/twig/releases/download/v1.20.1/Twig-1.20.1-libre.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -38437,7 +38437,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 8,
+          "downloadCount": 19,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "196f633e942bf4f32f875b98c8ff181138256ba329a63364e3a39f154c1a5e62"
@@ -38546,14 +38546,14 @@
         }
       ],
       "screenshots": [
-        "https://raw.githubusercontent.com/dev2ex/twig/8307930db48faf15122b653e4ddaa14d9d516178/fastlane/metadata/android/en-US/images/phoneScreenshots/01-one-tree.png",
-        "https://raw.githubusercontent.com/dev2ex/twig/8307930db48faf15122b653e4ddaa14d9d516178/fastlane/metadata/android/en-US/images/phoneScreenshots/02-dual-pane.png",
-        "https://raw.githubusercontent.com/dev2ex/twig/8307930db48faf15122b653e4ddaa14d9d516178/fastlane/metadata/android/en-US/images/phoneScreenshots/03-restic-repository.png",
-        "https://raw.githubusercontent.com/dev2ex/twig/8307930db48faf15122b653e4ddaa14d9d516178/fastlane/metadata/android/en-US/images/phoneScreenshots/04-media-server.png",
-        "https://raw.githubusercontent.com/dev2ex/twig/8307930db48faf15122b653e4ddaa14d9d516178/fastlane/metadata/android/en-US/images/phoneScreenshots/05-directory-compare.png",
-        "https://raw.githubusercontent.com/dev2ex/twig/8307930db48faf15122b653e4ddaa14d9d516178/fastlane/metadata/android/en-US/images/phoneScreenshots/06-space-map.png",
-        "https://raw.githubusercontent.com/dev2ex/twig/8307930db48faf15122b653e4ddaa14d9d516178/fastlane/metadata/android/en-US/images/phoneScreenshots/07-wifi-sharing.png",
-        "https://raw.githubusercontent.com/dev2ex/twig/8307930db48faf15122b653e4ddaa14d9d516178/fastlane/metadata/android/en-US/images/phoneScreenshots/08-terminal.png"
+        "https://raw.githubusercontent.com/dev2ex/twig/b5dd3dc132fea266a83dc356a61d8144c6c0fecd/fastlane/metadata/android/en-US/images/phoneScreenshots/01-one-tree.png",
+        "https://raw.githubusercontent.com/dev2ex/twig/b5dd3dc132fea266a83dc356a61d8144c6c0fecd/fastlane/metadata/android/en-US/images/phoneScreenshots/02-dual-pane.png",
+        "https://raw.githubusercontent.com/dev2ex/twig/b5dd3dc132fea266a83dc356a61d8144c6c0fecd/fastlane/metadata/android/en-US/images/phoneScreenshots/03-restic-repository.png",
+        "https://raw.githubusercontent.com/dev2ex/twig/b5dd3dc132fea266a83dc356a61d8144c6c0fecd/fastlane/metadata/android/en-US/images/phoneScreenshots/04-media-server.png",
+        "https://raw.githubusercontent.com/dev2ex/twig/b5dd3dc132fea266a83dc356a61d8144c6c0fecd/fastlane/metadata/android/en-US/images/phoneScreenshots/05-directory-compare.png",
+        "https://raw.githubusercontent.com/dev2ex/twig/b5dd3dc132fea266a83dc356a61d8144c6c0fecd/fastlane/metadata/android/en-US/images/phoneScreenshots/06-space-map.png",
+        "https://raw.githubusercontent.com/dev2ex/twig/b5dd3dc132fea266a83dc356a61d8144c6c0fecd/fastlane/metadata/android/en-US/images/phoneScreenshots/07-wifi-sharing.png",
+        "https://raw.githubusercontent.com/dev2ex/twig/b5dd3dc132fea266a83dc356a61d8144c6c0fecd/fastlane/metadata/android/en-US/images/phoneScreenshots/08-terminal.png"
       ],
       "detectedPrice": "free"
     },
