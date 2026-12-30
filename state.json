@@ -130017,8 +130017,8 @@
         {
           "name": "pocket-nuts",
           "shortDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.",
-          "longDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.\n\nPocket Nuts debloats and tunes AYANEO and Konkr Android handhelds. It recognizes your model, loads\n\na debloat preset made for it, applies system optimizations for gaming and emulation, sets CPU and\n\nGPU limits per game with an optional AutoTDP, and ships fixes for specific models. Every change can\n\nthe ones with side effects are their own list, each saying what stops working; plus search and\n\nper-app restore. Packages are removed with `pm uninstall --user 0` and can be restored at any\n\ntime. Packages the system needs are protected.\n\nPlus, in Tweaks: **Warm tone** (Android's Night Light where it has one, or Pocket Nuts' own tint\n\nwith a Quick Settings tile on the Pocket DMG and Pocket S), and color saturation, black level and\n\ncontrast sliders (root) for IPS screens.\n\nItems that Android resets on reboot are re-applied: after the device is unlocked with xsu or\n\nroot, or the first time you open the app after starting Shizuku.",
-          "changelog": "**Pocket Nuts 0.9.14**: the whole app is easier to use with the controller, a game no longer runs on another app's profile, and Pocket Nuts offers to reboot when a change needs it.\n\n### Controller\n- **A quick second A no longer presses something you haven't seen yet.** Right after a section, a confirmation or a choice opened, it could turn on Limit charging, run Apply all or share the device report.\n- **An open confirmation keeps the focus** until you choose or press B. Before, Right from Cancel could land on the Clock control switch.\n- **Start** no longer presses the focused button.\n- **B** from a section opened on Home returns to the tile that opened it.\n- After a touch, the first D-pad, A or Start press only shows where the focus is.\n- The info button of each optimization can now be reached with Right.\n- Focus starts in the right place in more screens, and Home opens at its top.\n\n### Profiles\n- **A game without a profile now runs on Default.** On the Pocket DS it could take the profile of AYANEO Home, a launcher or Pocket Hinge on the other screen, so a style or fan you changed had no effect and the FPS could be missing.\n- A game in picture-in-picture keeps its profile while a launcher is in front.\n- On the Pocket DS, a Windows game keeps its own profile while the other screen has focus.\n\n### More\n- **Reboot button**: after you change an optimization that needs a reboot, the page says so and offers one. It asks first.\n- **AutoTDP and FPS** no longer stop when the screen's refresh rate changes during a game.\n- **Pocket DS**: the overlay starts at the bottom right of the top screen, so it no longer covers page titles. If you moved it, it stays where you put it.\n- **Konkr Pocket Advance**: the wheel's small volume steps are no longer mixed with the whole steps of AYANEO's own service. A click moves one or two small steps. AYANEO's volume bar still shows next to ours.\n- **Konkr Pocket Advance**: volume steps come back when you open Pocket Nuts after a force-stop, unless you turned the service off yourself.\n- Moving the overlay from the quick panel shows the level the game uses, not always Compact.\n- The device report says which Pocket Nuts made it, how long the device has been on, and whether AYANEO's side panel button has what it needs.\n- Texts that were cut, wrong or missing in Portuguese and Spanish are fixed.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-nuts/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-nuts/blob/main/docs/GUIDE.md).\n\n### Known issues\n- Spanish is not checked yet on the smallest screens (Pocket Micro Classic, Pocket Vert).\n- Connectivity engine with root: tested on a Pocket S only, and the time to a first GPS position is not measured.\n- Konkr Pocket FIT and FIT Elite: the charge limit and the button option are not confirmed on a unit yet. If one fails or is missing, please send a report (Home › Help).\n- Keep the controller on in short sleeps: in a few sleeps the controller can still drop for about half a second.\n- Pocket Micro: the equalizer fix is not tested on a unit yet.\n- The overlay panel is slightly see-through on Android 12 and newer: Android only lets taps pass through a window that is not fully opaque.\n- Pocket MICRO 2: without Shizuku running, FPS, session recording and full device reports still do not work.\n- Pocket AIR: CPU limits and AutoTDP are untested, there is no GPU limit (Mali) and fan control is unknown there.\n- Konkr Pocket Advance: if you turn the volume steps service off in Android's settings, Tweaks still shows the number of steps as chosen. Choose it again to turn the service back on.\n- Konkr Pocket Block: the charge limit is not available yet.\n- From the side menu, Right can land on another item than the one you left.\n- Pocket DMG: in Debloat's app list, an app with side effects cannot be removed: the question's buttons do not fit on the screen. B or the back gesture closes it. With the search open, Restore and Remove do not fit either; close it with B.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on the Home screen installs it in place. Otherwise download `PocketNuts-0.9.14-release.apk` below: it updates earlier versions in place. Requires Android 11 or newer.\n\n### Verify\n- APK SHA-256: `eb6594cb03d97d785c96dc8fc9745f5e2cbe54516e45b6eaa346a63ca2838cba`\n- Signing certificate SHA-256: `f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110` (same as before)",
+          "longDescription": "Native Utility &amp; Tuning Suite · Pocket these nuts.\n\nPocket Nuts debloats and tunes AYANEO and Konkr Android handhelds. It recognizes your model, loads\n\na debloat preset made for it, applies system optimizations for gaming and emulation, sets CPU and\n\nGPU limits per game with an optional AutoTDP, and ships fixes for specific models. Every change can\n\nthe ones with side effects are their own list, each saying what stops working; plus search and\n\nper-app restore. Packages are removed with `pm uninstall --user 0` and can be restored at any\n\ntime. Packages the system or AYANEO's home needs are protected.\n\nPlus, in Tweaks: **Warm tone** (Android's Night Light where it has one, or Pocket Nuts' own tint\n\nwith a Quick Settings tile on the Pocket DMG, Pocket S and Pocket ACE), and color saturation,\n\nblack level and contrast sliders (root) for IPS screens. On the Pocket DS they change both screens.\n\nItems that Android resets on reboot are re-applied: after the device is unlocked with xsu or\n\nroot, or the first time you open the app after starting Shizuku.",
+          "changelog": "**Pocket Nuts 0.9.15**: AYANEO's home no longer closes after a Debloat, the display controls work on four more models, and Debloat warns you about contacts and events saved only on the device.\n\n### Before you update\n- **Back up contacts and events saved only on the device before you remove contacts or calendar storage in Debloat.** Earlier versions said removed apps keep their data. We found that this is only true until the next reboot: Android 13 then deletes the data of every app you removed. For most of them you won't notice, but contacts storage and calendar storage hold your contacts and events. Restoring those apps after a reboot doesn't bring the data back.\n\n### Debloat\n- **AYANEO's home no longer closes after a Debloat.** The three packages it asks for (carrier settings, cell broadcasts and Digital Wellbeing) now stay installed. If you removed them with an older version, it can still close after a restart: pick them in Debloat's app list and press Restore.\n- **Debloat no longer says that removed apps keep their data.** Its info button and its questions now say what is deleted and when, also for contacts and calendar.\n- **More of the app list fits on small screens**, and Restore and Remove no longer disappear while you search. The side effects question shows the picked apps that have one.\n\n### Display\n- **Warm tone, black level, contrast and saturation now change the screen on Pocket DMG, Pocket S, Pocket DS and Pocket ACE.** If you had already moved them, the saved values start to show.\n- **Black level and contrast come back by themselves** after you turn colour inversion or colour correction off.\n\n### Clocks and AutoTDP\n- **AutoTDP says when it can't save anything.** When a game runs at the screen's rate, far above its target, AutoTDP waits. The game's profile now says so and offers two ways out: a lower screen rate or a higher target.\n- **Pocket DMG and Pocket VERT: the fastest core goes back to the limit of AYANEO's mode** when you turn clock control off or lift a limit, also if you changed the mode in AYANEO's app. On the DMG in Max mode it stayed above it (3.36 instead of 2.96 GHz).\n- **Old values no longer come back after Pocket Nuts closes or is updated.** An older helper of its own could put them back while it held clocks, fan, refresh rate or charging. Only the newest one runs now.\n- **No more \"0 MHz\".** Where the clock limit cannot be read, Live and the overlay show the clock alone.\n\n### Controller\n- **Right from the side menu goes back to the control you left.** In Performance, B goes back to the profile you opened.\n- **A no longer presses a control that has scrolled off the screen**, such as Limit charging on Battery. The first A brings it back into view and the next one presses it.\n- **Confirmations come into view with both buttons whole.**\n\n### More\n- **AYANEO Pocket S2** (not the Pro) gets its own profile, made from a device report.\n- **Settings backup:** Import asks before it replaces your settings. A file from another model no longer removes this device's clock limits.\n- **Konkr Pocket Advance:** Tweaks says when the volume steps service is off in Android's accessibility settings. Picking the same number turns it back on.\n- **Konkr Pocket Block and Pocket Micro Classic** no longer offer the root script, which they do not need.\n- **Disable phone and SMS services** no longer says \"Failed\" when one of its apps was already removed.\n- **The device report** includes the GPU clock on MediaTek models, or says it cannot be read.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-nuts/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-nuts/blob/main/docs/GUIDE.md).\n\n### Known issues\n- **Apps picked one by one in Debloat:** if none of them has a side effect, they are removed without a question.\n- **After a Restore in Debloat:** calendar storage, contacts storage and the proxy handler only get their battery exemption back at the next reboot. Reboot once after restoring them.\n- **Short sleeps:** with Keep the controller on in short sleeps, the controller can still drop for about half a second in a few of them.\n- **Overlay:** the panel is slightly see-through on Android 12 and newer, because Android only lets taps pass through a window that is not fully opaque.\n- **Pocket MICRO 2 without Shizuku running:** FPS, session recording and full device reports do not work.\n- **Pocket AIR:** there is no GPU limit (Mali).\n- **Konkr Pocket Block:** the charge limit is not available yet.\n\n### Not tested yet\n- **AYANEO Pocket S2:** the new profile, on a unit.\n- **Konkr Pocket FIT and FIT Elite:** the charge limit and the button option. If one fails or is missing, please send a report (Home › Help).\n- **Pocket Micro:** the equalizer fix.\n- **Pocket AIR:** CPU limits, AutoTDP and fan control.\n- **Connectivity engine with root:** tested on a Pocket S only, and the time to a first GPS position is not measured.\n- **Spanish on the smallest screens** (Pocket Micro Classic, Pocket VERT): not fully checked.\n- **Removed apps' data on Android versions other than 13.**\n\n### Install\nOn 0.9.0 or newer, the **Update** card on the Home screen installs it in place. Otherwise download `PocketNuts-0.9.15-release.apk` below: it updates earlier versions in place. It needs Android 11 or newer.\n\n### Verify\n- APK SHA-256: `a6685f979b50f92b19de9515e3a63e1a9139cef3ea1afaf4965da341c53692cd`\n- Signing certificate SHA-256: `f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110` (same as before)",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-nuts/c8523e65f93968710636f67aebe2b48daff534cf/docs/icon-512.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -130050,18 +130050,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.9.14",
-          "version": "0.9.14",
-          "versionName": "0.9.14",
-          "versionCode": "27",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-nuts/releases/tag/v0.9.14",
-          "publishedAt": "2026-12-24T14:28:15Z",
+          "releaseTag": "v0.9.15",
+          "version": "0.9.15",
+          "versionName": "0.9.15",
+          "versionCode": "28",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-nuts/releases/tag/v0.9.15",
+          "publishedAt": "2026-12-30T08:43:19Z",
           "apk": {
-            "name": "PocketNuts-0.9.14-release.apk",
-            "id": 934967584,
-            "download": "https://github.com/BruhMeh/pocket-nuts/releases/download/v0.9.14/PocketNuts-0.9.14-release.apk",
-            "size": 4048130,
-            "sha256": "eb6594cb03d97d785c96dc8fc9745f5e2cbe54516e45b6eaa346a63ca2838cba",
+            "name": "PocketNuts-0.9.15-release.apk",
+            "id": 970495965,
+            "download": "https://github.com/BruhMeh/pocket-nuts/releases/download/v0.9.15/PocketNuts-0.9.15-release.apk",
+            "size": 4123714,
+            "sha256": "a6685f979b50f92b19de9515e3a63e1a9139cef3ea1afaf4965da341c53692cd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f7bfd4bd8f93b27e577c7b20c170eaac3b6160e8e23ba59898bf4a1735203110"
@@ -130106,7 +130106,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 35,
-            "downloadCount": 7
+            "downloadCount": 25
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -567000,7 +567000,7 @@
           "name": "Pocket Hinge",
           "shortDescription": "Pocket Hinge makes the **AYANEO Pocket DS**'s two screens and its controls work as one device, then adds tools for",
           "longDescription": "Pocket Hinge makes the **AYANEO Pocket DS**'s two screens and its controls work as one device, then adds tools for\n\nthe bottom screen while you play. It runs only on the Pocket DS.\n\nGame in the screenshots: Raposa do Sol by tibonev (MIT licence).\n\nscreen off with a way back always shown.\n\nscreenshot of both screens, swap, controller, brightness, touchpad and keyboard.\n\nmap and read it on the bottom screen, offline, while you play.\n\nmouse (games with their own cursor get real mouse movement) or as a pointer that taps the top screen.\n\nBottom off, with the way back always shown:\n\nType into the top app with keys on the bottom screen:\n\nThe bottom screen as a mouse for the top one:\n\nA saved guide on the bottom screen, with Find:\n\nThe full guide: [docs/GUIDE.md](docs/GUIDE.md).",
-          "changelog": "**Pocket Hinge 0.9.9 (beta)**: a small release with two fixes for what happens after you restart the Pocket DS. If you use the bottom panel, please update.\n\n### Fixes\n- **The panel comes up by itself after a restart.** Hinge could ask for root a moment before the DS allowed it, and then left the panel off until you turned its switch off and on. It now keeps looking for root or Shizuku for about two minutes and starts the panel when it finds one. If you turned the panel off, it stays off.\n- **No more \"AYAHome isn't responding\" after leaving a game.** After a restart, if you had not touched a screen yet, going from a game to the home screen could freeze AYANEO's home on both screens. Hinge gave the controller back to the top screen with a simulated touch, which the DS did not handle until the first real one. It no longer uses a touch.\n\nIf you see that message on 0.9.8, touch **Wait**. Touching a screen once after each restart avoids it until you update.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-hinge/blob/main/CHANGELOG.md).\n\n### Known issues\n- **AYANEO's page takes about a second longer** to return to the bottom screen after you press Home. The wait is what keeps a frontend from jumping over your game.\n- **While Hinge is open over a game**, the bottom screen shows AYANEO's wallpaper without its page. The page comes back when you press Home, and the panel when you go back to the game.\n- **A frontend can still come back once over a game** if it opens at the exact moment Hinge calls AYANEO's page, a window of about 0.04 seconds. We only saw it with a script aimed at that moment, never in 20 normal tries. The game keeps running and comes back with picture, sound and controller when you return to it.\n- **The crash file can't record everything:** a crash before Hinge's own code starts, or Android closing the app, leaves no file.\n- **Without root**, turning a screen off still switches AYANEO's screen mode, so a running game can lose the controller.\n- **Sleep and wake:** the bottom screen takes about 5 seconds to light up after the top one, and the controller comes back a few seconds after a wake. Both are the Pocket DS's own, with or without Hinge.\n- **Jump's game switcher** opens on the bottom screen, under Hinge's panel. Tap Hide on the panel to see it.\n- **A game in picture-in-picture over another game:** the panel shows the small game, and Mode and Fan changes go to that game's profile.\n- **Gboard and B.** B on the controller doesn't close Gboard; Android's Back does.\n- **Turning Hinge's keyboard off** can open Gboard over Hinge's page. Android's Back closes it.\n- **Black bottom screen without root.** On AYANEO's 20261226 firmware, if the DS sleeps while the bottom screen is off, the bottom can stay black after you turn both screens on. Opening an app on the top screen and closing it brings the page back. AYANEO's own top-only mode does the same.\n- **Without root, start Shizuku soon after a restart.** If Shizuku starts more than about two minutes after Hinge, the panel stays off. Turn the panel switch off and on in Hinge and it comes up. 0.9.8 does the same.\n- **Not tested yet:** updating from inside Hinge (we installed the APK over 0.9.8 and the settings and saved guides stayed), games started from ZNeko or Jump on this version, a frontend set as the default home, a long sleep, and AYANEO firmware older than 20261226.\n\n### Install\nOn 0.9.0 or newer, the **Update** card on Hinge's Home installs it in place. Without Shizuku or root, Android asks for a few steps: see [Updating](https://github.com/BruhMeh/pocket-hinge/blob/main/docs/GUIDE.md#updating). Otherwise, download `PocketHinge-0.9.9-release.apk` below. It needs the AYANEO Pocket DS (Android 13).\n\n### Verify\n- APK SHA-256: `0d4147ed74c5354a6a498d85aacfb395d20603d455ba87f17a4c95d260694f16`\n- Signing certificate SHA-256: `76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e` (same as before)",
+          "changelog": "**Pocket Hinge 0.9.10**: a better way to track down ghost touches on the bottom screen, a fix for the reversed motion sensor on older firmware, and fewer places where the panel gets in the way.\n\n### Ghost touches\n- **The recorder says who reported the touch.** With root, each round of the Ghost recorder now says how many touches came from the bottom touchscreen itself. If only Android saw them, an app with special access may be adding them; the recorder can then compare with those apps' services off.\n- **Send report… makes one text file and one picture of the touch maps.** You can read all of it first. Share it with Android's share menu, or open the GitHub form. GitHub issues are public.\n- **What is never in the report:** serial number, accounts, your app list, which game was open, Wi-Fi names, location, files or anything typed. Names of apps with an accessibility service are off unless you turn them on.\n\n### Motion sensor\n- **Up and down swapped, left and right too? Hinge can fix it.** AYANEO firmware older than 20261226 has the sensor turned around. With root, **Input › Motion sensor** fixes it, and Undo puts the old setting back.\n- **On 20261226 you don't need it** and the card doesn't show. If you fixed it with Hinge before updating the firmware, there is nothing to undo.\n- **A game or emulator that already corrects this by itself comes out reversed after the fix.** Turn its own correction off.\n\n### Bottom panel\n- **Peanuts Native, PokeDaisy and 3comp** keep the bottom screen for their own page.\n- **Jump's game switcher** is no longer under the panel.\n- **With a game in picture-in-picture over another**, the panel now follows the full-screen game.\n\n### Controller\n- **B closes Gboard** in Hinge's text fields.\n- **A no longer presses a control you can't see.** It brings the control back into view first.\n\nFull list in the [changelog](https://github.com/BruhMeh/pocket-hinge/blob/main/CHANGELOG.md); how to use everything in the [user guide](https://github.com/BruhMeh/pocket-hinge/blob/main/docs/GUIDE.md).\n\n### Known issues\n- **60 FPS after sleep:** on firmware 20261226, the DS sometimes wakes with apps on the top at about 60 FPS while the screen is at 120 Hz. It happens with Hinge disabled too. Sleep and wake it again.\n- **Sleep and wake on firmware older than 20261226:** the bottom screen lights up about 5 seconds after the top one, and the controller comes back a few seconds after a wake. Both are the Pocket DS's own, with or without Hinge. In the one long sleep we timed on 20261226, both were back within about 2 seconds.\n- **After you press Home:** AYANEO's page takes about a second longer to return to the bottom screen.\n- **While Hinge is open over a game:** the bottom shows AYANEO's wallpaper without its page. It comes back when you press Home.\n- **Frontends over a game:** one can still come back once if it opens at the exact moment Hinge calls AYANEO's page. We only saw it with a script aimed at that moment.\n- **A frontend left open on the bottom** can hide a game's own bottom window on firmware 20261226. Close the frontend.\n- **ES-DE:** the controller can stay on the bottom after it opens a game on the other screen.\n- **A two-screen emulator opened on the bottom** can cover Hinge's page on the top.\n- **A larger font size with Hinge open** reaches the panel only after Hinge restarts.\n- **The crash file can't record everything:** a crash before Hinge's own code starts, or Android closing the app, leaves no file.\n- **Without root, turning a screen off** still switches AYANEO's screen mode, so a running game can lose the controller. If the DS sleeps like that on 20261226, the bottom can stay black; opening and closing an app on the top brings it back.\n- **Without root, start Shizuku soon after a restart.** More than about two minutes after Hinge, the panel stays off until you turn its switch off and on.\n- **Without root, on the Touch page:** Down past a control that has scrolled away goes to Refresh.\n\n### Not tested yet\n- **The motion sensor fix from Hinge on the older firmware:** the same change was measured there by hand.\n- **This version on firmware older than 20261226.**\n- **Updating from the Update card** to this version.\n- **A screen reader's speech.**\n\n### Install\nOn 0.9.0 or newer, the **Update** card on Hinge's Home installs it in place. Without Shizuku or root, Android asks for a few steps: see [Updating](https://github.com/BruhMeh/pocket-hinge/blob/main/docs/GUIDE.md#updating). Otherwise download `PocketHinge-0.9.10-release.apk` below: it updates earlier versions in place. It needs the AYANEO Pocket DS (Android 13).\n\n### Verify\n- APK SHA-256: `c46d26bf290378620f1628ac363b77646f9bfe1b81f60bd333b3869ec8b0f161`\n- Signing certificate SHA-256: `76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e` (same as before)",
           "icon": "https://raw.githubusercontent.com/BruhMeh/pocket-hinge/6f9948c4abf6f324ce2582ac92a93fbd2252c5d6/docs/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -567033,18 +567033,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.9.9",
-          "version": "0.9.9",
-          "versionName": "0.9.9",
-          "versionCode": "18",
-          "releaseUrl": "https://github.com/BruhMeh/pocket-hinge/releases/tag/v0.9.9",
-          "publishedAt": "2026-12-27T18:09:34Z",
+          "releaseTag": "v0.9.10",
+          "version": "0.9.10",
+          "versionName": "0.9.10",
+          "versionCode": "19",
+          "releaseUrl": "https://github.com/BruhMeh/pocket-hinge/releases/tag/v0.9.10",
+          "publishedAt": "2026-12-30T08:43:12Z",
           "apk": {
-            "name": "PocketHinge-0.9.9-release.apk",
-            "id": 953684131,
-            "download": "https://github.com/BruhMeh/pocket-hinge/releases/download/v0.9.9/PocketHinge-0.9.9-release.apk",
-            "size": 4126477,
-            "sha256": "0d4147ed74c5354a6a498d85aacfb395d20603d455ba87f17a4c95d260694f16",
+            "name": "PocketHinge-0.9.10-release.apk",
+            "id": 970494929,
+            "download": "https://github.com/BruhMeh/pocket-hinge/releases/download/v0.9.10/PocketHinge-0.9.10-release.apk",
+            "size": 4278581,
+            "sha256": "c46d26bf290378620f1628ac363b77646f9bfe1b81f60bd333b3869ec8b0f161",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "76127e81c98308874bbe9adb4529fec01dc3339a1fe80e22dd30f475b154180e"
@@ -651211,6 +651211,95 @@
         "updated": 2,
         "deferred_update_guard": 1,
         "deferred_incomplete_scan": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2592,
+      "totalApps": 942,
+      "sourceTypes": {
+        "open_source": 363,
+        "source_available": 533,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 765,
+        "optional": 173,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 900,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 562,
+      "verifiedGitHubAPKs": 716,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-30T12:16:34.599155+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
