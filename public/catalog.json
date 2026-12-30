@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T04:46:30.227858+00:00",
+  "generatedAt": "2026-12-30T05:01:33.406148+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -48121,25 +48121,25 @@
       "name": "iCode",
       "shortDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.",
       "longDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.\n\niCode is a phone-first Kotlin and Jetpack Compose development environment for ARM64 Android devices. Supported tablets currently use the same single-surface phone shell at every width; adaptive tablet and landscape layouts remain [roadmap work](docs/roadmap.md#adaptive-tablet-landscape-foldable-and-multi-window-shell). iCode keeps workspaces in the app's private storage, exposes them through Android's system document provider, and gives the editor, Git, search, terminal, language servers, and assistant one consistent view of those files.\n\niCode is local-first: workspace editing, local Git operations, search, and terminal execution do not require an iCode account or hosted workspace. Features that inherently use a network do send data outside the device. These include configured Git remotes, AI and speech providers, remote MCP servers, runtime and tool downloads, updates, reports, and opt-in device facts. See [Privacy](PRIVACY.md) for the exact boundaries.\n\nCapabilities in the current source tree may not yet be in the latest public APK, and some device/provider combinations still need acceptance testing. Check the [changelog](CHANGELOG.md), [documentation status](docs/README.md), and [roadmap](docs/roadmap.md) before relying on a capability for production work.\n\nDownload an APK and its checksum from [GitHub Releases](https://github.com/itzmejanak/iCode/releases), verify the published SHA-256, and install the APK through Android.\n\nThe Linux runtime is a separate, checksum-verified download. iCode requests it when a runtime-backed feature needs it, and you decide whether to begin the download. The APK does not silently download the runtime on first launch. Optional developer tools are installed only when you request or approve them.\n\nPermissions are requested in context and are not all required for ordinary editing:\n\nStable, beta, preview, staging, and debug builds use separate application IDs and data. Published beta and preview builds update only within their own channels. See [Build and release](docs/build-and-release.md#build-types-package-ids-and-channels).\n\nSee [Build and release](docs/build-and-release.md#prerequisites) for the complete prerequisite, variant, signing, CI, and release contract. For a local debug build, install these host prerequisites:\n\nSet `ANDROID_HOME` or provide the SDK path in `local.properties`, then build:\n\ngit clone --recurse-submodules https://github.com/itzmejanak/iCode.git\n\ngit submodule update --init --recursive",
-      "changelog": "### Added\n\n- Added accuracy-first on-device speech recognition with automatic language routing across Parakeet, SenseVoice, and Qwen3-ASR, backed by resumable, SHA-256-verified model downloads (#80).\n- Added offline streaming speech with Kokoro and Piper, full-duplex voice input, and a redesigned Voice settings flow for provider, model, and microphone testing (#80).\n\n### Fixed\n\n- Kept installed speech-recognition models available when switching languages, surfaced local TTS synthesis failures after partial playback, and removed voice choices unsupported by single-speaker Piper (#80).",
+      "changelog": "### Added\n\n- The assistant sees the fields, choices and buttons further down a page, and brings each into view when it needs it, so a long form takes fewer steps (#92).\n- With phone control on, the assistant can read the clipboard while another app is in front. It asks first, as before.\n\n### Changed\n\n- In a live conversation, noise no longer touches the assistant's work. A sound pauses the voice at most, and only words such as \"stop\" end the work.\n- The Voice settings are redesigned: Save is in the bottom bar when something changed, a problem is shown under its own field, and a voice model has its own download card.\n- The assistant sets up models, speech, MCP servers, language servers, runtime tools and rules through one tool instead of 18, which makes the tool descriptions sent with each request about a quarter shorter. Every change is still asked about.\n- After a phone action fails, the assistant no longer carries out the ones that were to follow it, and gets the current screen with the refusal instead of having to ask for it (#92, #93).\n- Long phone tasks send Claude, OpenAI, Google and DeepSeek mostly what is new at each step. With Claude, the instructions and tools are also kept between steps.\n- Claude models picked from the provider's own list now come with their real limits, pictures and efforts.\n\n### Fixed\n\n- Text and taps on the phone reach the control that was named, or nothing at all (#92).\n- A tap is called done only when the phone shows that it was (#93).\n- A phone action is no longer refused because the screen changed while its control is still there (#93).\n- Pages in Chrome that have finished loading are no longer waited for, which makes phone tasks on web pages much faster.\n- A batch of phone steps that stopped early is no longer reported as done.\n- Opening a link on the phone can no longer skip its question.\n- A message queued for a coding agent in another chat is sent when the agent is free, instead of waiting forever.\n- A coding agent's open chat gets the right tools after a switch from Plan to Code.\n- Undoing a clipboard change no longer brings back an older text.\n- Choosing an effort no longer fails on Claude 4.7 and newer.",
       "package": "dev.icode.mobile",
       "repository": "itzmejanak/iCode",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.3.0",
-      "version": "1.3.0",
-      "versionName": "1.3.0",
-      "publishedAt": "2026-12-28T22:06:11Z",
-      "versionCode": "10300900",
+      "releaseTag": "v1.4.0",
+      "version": "1.4.0",
+      "versionName": "1.4.0",
+      "publishedAt": "2026-12-30T02:03:41Z",
+      "versionCode": "10400900",
       "icon": "https://raw.githubusercontent.com/itzmejanak/iCode/08ae73751de9600c4e1b793e0e2ae4fe7498821c/app/src/beta/res/drawable-hdpi/icode_launcher_art.png",
-      "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.3.0",
+      "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.4.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 0,
       "apk": {
-        "name": "iCode-1.3.0-arm64-v8a.apk",
-        "size": 33960601,
-        "download": "https://github.com/itzmejanak/iCode/releases/download/v1.3.0/iCode-1.3.0-arm64-v8a.apk",
+        "name": "iCode-1.4.0-arm64-v8a.apk",
+        "size": 35955505,
+        "download": "https://github.com/itzmejanak/iCode/releases/download/v1.4.0/iCode-1.4.0-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -48208,7 +48208,7 @@
         ],
         "minSdkVersion": 30,
         "targetSdkVersion": 36,
-        "downloadCount": 18,
+        "downloadCount": 75,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "9540af0ae1228a4be023bd4b92a2b18ccc898c2f0acc5aa01e63b14b62472f67"
