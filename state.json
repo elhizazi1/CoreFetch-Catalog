@@ -313703,7 +313703,7 @@
           "name": "Proxy Platform",
           "shortDescription": "Proxy Platform is a production-oriented MVP foundation for a proxy marketplace. It contains a TypeScript/Express API, Supabase schema, and an Android Compose client with real authe",
           "longDescription": "Proxy Platform is a production-oriented MVP foundation for a proxy marketplace. It contains a TypeScript/Express API, Supabase schema, and an Android Compose client with real authentication and API networking. Payment fulfillment, provider allocation, and device-wide VPN transport remain explicitly gated until their providers and security requirements are configured.\n\nThe Android client now includes registration, login, persisted session state, logout, a provider-driven marketplace, active saved proxies, profile, email verification status, and subscription reads. The marketplace intentionally shows only **بروكسياتي** and **شراء بروكسي**; it does not display the legacy `proxy_products` database catalog. It never receives the Supabase service-role key. It uses `BuildConfig.API_BASE_URL` and sends the user access token to the backend.\n\nCreate a Railway service from this repository and set the service **Root Directory** to `/backend`. Railway will then use `backend/Dockerfile`. Add these variables to the Railway service:\n\nSUPABASE_URL=https://your-project.supabase.co\n\nSUPABASE_ANON_KEY=your-anon-key\n\nSUPABASE_SERVICE_ROLE_KEY=your-service-role-key\n\nJWT_REFRESH_SECRET=different-long-random-secret\n\nENCRYPTION_KEY=long-random-secret\n\nCORS_ORIGINS=https://your-allowed-web-origin.example\n\nDo not put `SUPABASE_SERVICE_ROLE_KEY`, JWT secrets, or `ENCRYPTION_KEY` into Android or GitHub source. The current verified Render API URL is `https://uyguhj.onrender.com`. Verify it with:\n\ncurl -fsS https://uyguhj.onrender.com/livez\n\ncurl -fsS https://uyguhj.onrender.com/readyz",
-          "changelog": "APK files produced by GitHub Actions run 49592612127.",
+          "changelog": "APK files produced by GitHub Actions run 52785586594.",
           "icon": "https://raw.githubusercontent.com/charleprawn-debug/kproxyx/fdeb08aa18f7543e2ecc6383e0c1e3a959bf95d2/android/app/src/main/res/drawable-nodpi/ic_kun_launcher_foreground.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -313745,18 +313745,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "ci-build-49592612127",
-          "version": "ci-build-49592612127",
-          "versionName": "2.3.5",
-          "versionCode": "29",
-          "releaseUrl": "https://github.com/charleprawn-debug/kproxyx/releases/tag/ci-build-49592612127",
-          "publishedAt": "2026-12-15T16:53:03Z",
+          "releaseTag": "ci-build-52785586594",
+          "version": "ci-build-52785586594",
+          "versionName": "2.3.6",
+          "versionCode": "30",
+          "releaseUrl": "https://github.com/charleprawn-debug/kproxyx/releases/tag/ci-build-52785586594",
+          "publishedAt": "2026-12-30T16:02:20Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 886144041,
-            "download": "https://github.com/charleprawn-debug/kproxyx/releases/download/ci-build-49592612127/app-release.apk",
+            "id": 972625397,
+            "download": "https://github.com/charleprawn-debug/kproxyx/releases/download/ci-build-52785586594/app-release.apk",
             "size": 102049724,
-            "sha256": "9f2f3d1cb8d97adcff6165566122f4ed8a00597a0f138712a44460f40093d8ca",
+            "sha256": "14e148e99dbb772e9208a086a05a1173114722ce19dae8f6757491215bca72b6",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1adceee1c9dabd59858fe28100222a809d1faa3642c10e38a889e5f89eaa6b64"
@@ -313813,7 +313813,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 10
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -656374,6 +656374,94 @@
     },
     {
       "at": "2026-12-30T19:16:29.461825+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2600,
+      "totalApps": 951,
+      "sourceTypes": {
+        "open_source": 364,
+        "source_available": 540,
+        "source_unverified": 37,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 772,
+        "optional": 175,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 908,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 562,
+      "verifiedGitHubAPKs": 725,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-30T19:46:24.142437+00:00",
       "checked": 1,
       "apiRequests": 2,
       "newRepositories": 0,
