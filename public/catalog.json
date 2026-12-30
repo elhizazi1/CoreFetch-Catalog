@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T09:16:29.620405+00:00",
+  "generatedAt": "2026-12-30T09:46:29.053751+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -90295,28 +90295,28 @@
     {
       "name": "handset-store",
       "shortDescription": "Free, open-source Android app store, subscription savings scanner, non-root debloater, and community hub built in Kotlin and Jetpack Compose.",
-      "longDescription": "Free, open-source Android app store, subscription savings scanner, non-root debloater, and community hub built in Kotlin and Jetpack Compose.\n\nSorry for the frequent updates right now, just getting device-specific install bugs fixed as they come in.\n\nApp downloads resolve directly from upstream GitHub, GitLab, Codeberg, F-Droid, and community build releases without modifying or rehosting third-party binaries.\n\n./gradlew :app:testDebugUnitTest\n\npython3 catalog-pipeline/build_catalog.py --self-test\n\nHandset Store is licensed under **GPL-3.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for third-party data and library notices.",
-      "changelog": "Sorry for the frequent updates right now. I am pushing quick fixes as bug reports come in so installs work properly across more devices.\r\n\r\n## What changed\r\n\r\n- **Fixed HyperOS/MIUI installs hanging at 98%.** On Xiaomi, Redmi, and POCO devices (when Shizuku is off), single APKs now open Android's native installer directly after download instead of waiting on a stalled install session.\r\n- **Faster fallback on all devices.** Shortened the unprompted stall timeout to 8 seconds (with a 7-second double-prompt guard) and added automatic fallback to the standard installer even on silent updates that stall.\r\n- **Install APK, XAPK, APKM, APKS, and split ZIP files.** You can open package files straight from file managers or Telegram, share them to Handset Store, or pick them from Upgrade -> System -> Local package installer. Split bundles now detect their package name and hyphenated ABI splits automatically.\r\n- **Clearer permission and batch prompts.** Checks \"Install unknown apps\" permission upfront with a Settings shortcut, hides incompatible prompts on split bundles, warns when batch updates are ready to tap, and prioritizes fresh mirrors for update checks.\r\n- **Credits and licenses in Settings.** Added Credits and licenses list under Help and about, plus UAD-ng credit inside Debloater.\r\n\r\n## APK details\r\n\r\n- **File:** `handset-store-v2.0.3.apk`\r\n- **SHA-256:** `b59142b8dcbf8558ff999c7528097b3a7372946e36cf94badae20f5a33364047`",
+      "longDescription": "Free, open-source Android app store, subscription savings scanner, non-root debloater, and community hub built in Kotlin and Jetpack Compose.\n\nApp downloads resolve directly from upstream GitHub, GitLab, Codeberg, F-Droid, and community build releases without modifying or rehosting third-party binaries.\n\n./gradlew :app:testDebugUnitTest\n\npython3 catalog-pipeline/build_catalog.py --self-test\n\nHandset Store is licensed under **GPL-3.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for full notices and third-party license text.",
+      "changelog": "If you are on `v2.0.0` to `v2.0.3`, please update to `v2.0.4`. Older builds poll the server every 15 minutes and have been hitting the daily request limit; `v2.0.4` reads a static alert feed and cuts those server checks down to background runs every two hours.\n\n## What changed\n\n- Tapping links to GitHub, GitLab, Codeberg, F-Droid, IzzyOnDroid, or `fdroidrepo://` pages opens a card over the current app so you can pick the APK for your phone's CPU, install it, save it for Wi-Fi, or follow it in Radar.\n- Sharing a Google Play app page (`play.google.com` or `market://details`), a web article, a Reddit thread, or highlighted text checks what ads, trackers, or subscription costs an app carries and lists open-source or Morphe alternatives to install instead.\n- Free apps published only on Google Play can now be downloaded and followed in Radar through `gplayapi`, including tablet builds, without signing into a Google account.\n- Announcements and messages read a signed static feed on `handset-news` and check in the background every two hours.\n- The backend moved to Turso, and the catalog now builds independently under `shelf/` from `catalog-pipeline/` (`old/` stays on `handset-data` for `v2.0.3` and earlier).\n- You can skip updates for individual apps (`This version` or `All updates`) from the Updates menu and unhide them later under Skipped.\n- Upgrade Plan checks if the original unpatched app is still installed before marking a Morphe entry as done, and offers to uninstall the stock copy when signatures do not match.\n- CPU matching reads `aarch64`, `armv7`, and `arm_`, skips Linux and router `.apk` packages, handles Android background download limits, and stops in-flight downloads when you cancel.\n- Savings cards, offline APK checks, and `GPL-3.0` / `NullForge` / `Reseam` credits in Settings were updated.\n\n## APK details\n\n- File: `handset-store-v2.0.4.apk`\n- SHA-256: `1554d020074831d3741f114224a6b10b7cbfb8b51db74ab2540c89c971c4a728`\n\nLicensed under GPL-3.0. See `LICENSE` and `NOTICE` for third-party credits.",
       "package": "app.handset.store",
       "repository": "sunraku-dev7/handset-store",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2.0.3",
-      "version": "2.0.3",
-      "versionName": "2.0.3",
-      "publishedAt": "2026-12-26T08:23:47Z",
-      "versionCode": "12",
+      "releaseTag": "v2.0.4",
+      "version": "2.0.4",
+      "versionName": "2.0.4",
+      "publishedAt": "2026-12-30T06:34:37Z",
+      "versionCode": "13",
       "icon": "https://raw.githubusercontent.com/sunraku-dev7/handset-store/911400413b59d7188818f054bc0c0bf093fd5a82/fastlane/metadata/android/en-US/images/icon.png",
-      "releaseUrl": "https://github.com/sunraku-dev7/handset-store/releases/tag/v2.0.3",
+      "releaseUrl": "https://github.com/sunraku-dev7/handset-store/releases/tag/v2.0.4",
       "embeddedIcon": "data:image/webp;base64,UklGRnwDAABXRUJQVlA4IHADAAAwHgCdASqwALAAPj0ejEUiIaEQJRAgA8Szt3AX+O+IgDQAPxm3wGTL8onxj8mf5XvAH8A/KP+AcID9AP8l/QOcA9wDgAP2Z6x79m/129lXViE5sb/1iiBHtGjPl65p/+5ExPLs3crHqlrZHFbOlBLaAT3DCoPAfXmRfkQVemTNQsG04IAawpIUsIQDCw7CXl0yCKk1E5YyYhQ4H8fEPcMlNB43S6OLmmU/C7i7LCTI1jdh4jSbE0MaaFjWiz8GgBvIQaleeMv40zmdHZGDrJhey3L8Ay8eculdZgpRn7KLasb1SVDqLDClP9bt0e9Re7a8qu3qQPbuVnwAAP7+J6UmAAKqCk0kJy5436qm78S3b7cAHUYAMAAAZhuT06aJndC7yR52K7ILVdR0J0rRBUOihJ80ewEJXp4D8Ow/iF0NZgWIGf63d/32kp8/vhinzWYDPOycHUng17cJBkDuTXQPXkbzWbBgCYOgCzU4hKRQbWdOSlMAkYbgAi1ZD+TQW7X76EL9z0UFShnR3R7hb94D7Xjv0BIM6/wYl8Wsh5fn5ICWu9+07l33fMRviOCRE980/tSRJ+CwliCiW5ylbvRYWF6+k8z6qEf/yn/3bSHPIZf57/4x69pJWUX/b90/zj/8FVW367rdCTMHjRu2eGMGDdec3/8n//Fw0YGSv/Wwxd9aWuNAtyka9qrTX2SBBX0no3Yl/ibze7f2VF2iZP6+pECONVKVnySVmB/x8f3/ke/0Gf/RBXGfj+JJJ8h0/yYr/4wOo1/zShnvrLSec0wzz1ZegJ85/f/unGCb/Ixh8pkk3bmOr+Twgr6T2WzyD1ZCMrkZnv8on/MXl7sSSfy+yyUIAxW+UUOrsJX5FCNT8TMlWrdrQyaAiGDxcxmdBa5uJM30Givl7b/9RBaC7pLCkqcOaYXz9BU+LuJ8O+eV6xtLNhl8eUFslwFYhDDYX/Hc0T4rf+9keBlc7770LW0skGgx8edvUwiZf4ooxgI2eqFA98ZZce+F3/c1T/KWgpPw/jP+Si221Y/1xJLR32qAlHP4WjD78aoXr0HkJfw98tj+W3woU1/pAyVRaqoLnmCVEGmyDTguNCAAEN3xk3gZvBkYTo8Q6DGWzP0xwHNmmWSlwSyyP2QQ5Rz4YYruZeDmag5hBMnNxBT5Q74AAAAA",
       "screenshots": [
-        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/911400413b59d7188818f054bc0c0bf093fd5a82/fastlane/metadata/android/en-US/images/phoneScreenshots/01_youtube_morphe.png",
-        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/911400413b59d7188818f054bc0c0bf093fd5a82/fastlane/metadata/android/en-US/images/phoneScreenshots/02_upgrade_receipt.png",
-        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/911400413b59d7188818f054bc0c0bf093fd5a82/fastlane/metadata/android/en-US/images/phoneScreenshots/03_stores_morphe.png",
-        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/911400413b59d7188818f054bc0c0bf093fd5a82/fastlane/metadata/android/en-US/images/phoneScreenshots/04_community_blogs.png",
-        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/911400413b59d7188818f054bc0c0bf093fd5a82/fastlane/metadata/android/en-US/images/phoneScreenshots/05_shizuku_apps.png",
-        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/911400413b59d7188818f054bc0c0bf093fd5a82/fastlane/metadata/android/en-US/images/phoneScreenshots/06_upgrade_debloat.png"
+        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/6400fa5dadfb1a0a02c88c0babcc361bb4318680/fastlane/metadata/android/en-US/images/phoneScreenshots/01_youtube_morphe.png",
+        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/6400fa5dadfb1a0a02c88c0babcc361bb4318680/fastlane/metadata/android/en-US/images/phoneScreenshots/02_upgrade_receipt.png",
+        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/6400fa5dadfb1a0a02c88c0babcc361bb4318680/fastlane/metadata/android/en-US/images/phoneScreenshots/03_stores_morphe.png",
+        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/6400fa5dadfb1a0a02c88c0babcc361bb4318680/fastlane/metadata/android/en-US/images/phoneScreenshots/04_community_blogs.png",
+        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/6400fa5dadfb1a0a02c88c0babcc361bb4318680/fastlane/metadata/android/en-US/images/phoneScreenshots/05_shizuku_apps.png",
+        "https://raw.githubusercontent.com/sunraku-dev7/handset-store/6400fa5dadfb1a0a02c88c0babcc361bb4318680/fastlane/metadata/android/en-US/images/phoneScreenshots/06_upgrade_debloat.png"
       ],
       "topics": [
         "android",
@@ -90331,9 +90331,9 @@
       ],
       "githubStars": 179,
       "apk": {
-        "name": "handset-store-v2.0.3.apk",
-        "size": 3655644,
-        "download": "https://github.com/sunraku-dev7/handset-store/releases/download/v2.0.3/handset-store-v2.0.3.apk",
+        "name": "handset-store-v2.0.4.apk",
+        "size": 5052944,
+        "download": "https://github.com/sunraku-dev7/handset-store/releases/download/v2.0.4/handset-store-v2.0.4.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -90380,7 +90380,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 0,
+        "downloadCount": 267,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "4c6dc2e32e2dc30366f2d90e2ed4974be2a6ab6ece90e43bb71b7b7906eca0ed"
