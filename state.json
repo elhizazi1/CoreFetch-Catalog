@@ -453522,8 +453522,8 @@
         {
           "name": "workbuddy-agent-apk",
           "shortDescription": "把 WorkBuddy 账号反代成 OpenAI 兼容 API，给其他 Agent 用。",
-          "longDescription": "把 WorkBuddy 账号反代成 OpenAI 兼容 API，给其他 Agent 用。\n\nWorkBuddy 的账号和额度平时只能在官方客户端里用。这个 App 把账号池放在手机本地，再通过内置的 Go 网关反代成 OpenAI 兼容接口：\n\n1. 在 App 里登录或导入 WorkBuddy 账号，组成账号池。\n\n2. 网关提供 `/v1/models` 和 `/v1/chat/completions`，支持 SSE 流式输出。\n\n3. 其他支持 OpenAI 兼容接口的 Agent 或客户端，填上本机 Base URL 和 API Key 就能用。\n\n不需要电脑、Docker 或自己的服务器。账号、配置、日志和请求记录都留在手机上，网关默认只监听 `127.0.0.1`。\n\nApp 里还带了一个原生助手和一个 DSH 内核控制台，方便直接测试账号池和接口，也能用来做手机自动化。只想拿来做反代的话，可以不用它们。\n\n原生端除 WorkBuddy 外，还可直接添加**蚂蚁数科 MaaS、豆包、Trae（Work / Code）、Qoder、商汤小浣熊**账号，\n\n从 [Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest) 下载 `Workbuddy-Agent-*.apk`，同页有 `SHA256SUMS`。也可以直接：\n\nadb install -r Workbuddy-Agent-*.apk\n\n需要 Android 7.0+（API 24）。debug 包多用于看日志和调试。\n\n打开 App，进入「账号」页，点右下角「添加账号」，先选择「产品与地区」：",
-          "changelog": "# Workbuddy Agent 3.18.0\n\n发布日期：2026-12-29\n\n## 核心更新\n\n- **原生端直接添加其他平台账号与渠道**：不再必须跳转网页面板。进入「账号」页，可在「WorkBuddy / 其他平台」之间切换；点右下角「添加账号」先选择产品与地区（共 9 项）：\n  - **蚂蚁数科 MaaS**：粘贴 API Key（`sk-...`，支持每行一个批量导入），可选填控制台 Cookie 与备注名。\n  - **豆包**：粘贴 Cookie（`sessionid=...; sid_tt=...; uid_tt=...`）或会话 JSON。Android 内置网关不依赖桌面客户端与 Chrome CDP，本机一键导入/扫码登录仅桌面网关可用。\n  - **TraeWork / Trae Code / Qoder / 商汤小浣熊**：支持浏览器授权（可粘贴完整回调地址；Qoder 自动轮询）以及凭证 JSON / Qoder PAT 导入；Trae 可选填设备 ID（did）。\n- **原生平台账号管理**：新增「其他平台」列表与详情弹层，可查看状态、额度快照/套餐、模型目录、控制台 Cookie 配置与签到摘要，并支持刷新额度、刷新模型目录、签到（Trae 国内 / 豆包只读查询）和删除账号。\n- **设置页瘦身**：原先铺在设置首页的「扩展能力」（AI 通知、Shizuku、Termux 系统工具链、社区插件、CLI 工具）与「DSH 工具」（插件开关、安全模式、备份/还原、我的补丁）整体迁入「**设置 → 扩展与工具**」二级页面；设置首页只保留一个入口卡片。\n- 内置网关版本保持 `workbuddy2api-panel 1.17.0-beta.1`（上游基线 v1.16.2 + 本地 fork 修改：蚂蚁数科 MaaS、豆包接入与跨渠道模型映射中继）。\n\n## 使用提示\n\n- 在「账号 → 其他平台」点「添加账号」默认进入蚂蚁数科 MaaS 表单；左右滑动「产品与地区」可切换豆包、Trae、Qoder、商汤小浣熊与 WorkBuddy。\n- 豆包签到只做只读状态查询，不代发签到写接口，请到豆包客户端手动签到领取。\n- 连接旧版远程网关（不支持 `/panel/api/providers`）时，「其他平台」会提示升级网关，不影响 WorkBuddy 账号。\n- 旧版遗留的 `Workbuddy-Agent-3.17.0*.apk` 仍保留在本目录，3.18.0 为本次最新构建。\n\n## 验证\n\n- Android JVM 单测：**17 个测试类 / 114 项全绿**（新增平台 API 契约、MaaS/豆包/Qoder/Trae/小浣熊凭证解析与归一化测试）；`lintDebug` **0 error / 20 warning**。\n- `assembleRelease` / `assembleDebug` 成功；APK v2 签名验证通过（证书与 3.16.0/3.17.0 相同，可直接覆盖安装）；`zipalign -c -P 16 4` 两个包均通过。\n- 无线调试真机（Xiaomi M332BF / Android 17 / arm64-v8a）：从 3.17.0 覆盖安装 3.18.0 release 成功；应用版本 3.18.0、内置网关 1.17.0-beta.1；验证了「其他平台」空态、添加账号产品列表、MaaS API Key 表单、豆包 Cookie 表单、小浣熊浏览器授权/导入凭证表单；用测试用假 Key 走通 MaaS 原生导入 → 列表 → 详情 → 删除（测试账号已清理）；设置首页已无工具链/插件长列表，「扩展与工具」二级页面正常打开。\n- 未使用真实 MaaS / 豆包 / Trae / Qoder / 小浣熊凭证做上游推理回归；平台适配由网关定向测试覆盖，原生端验证了接口契约与添加/管理链路。\n\n## 许可与署名\n\n本项目自研部分仍为 MIT；内置网关基于 [yreidev/workbuddy2api-panel](https://github.com/yreidev/workbuddy2api-panel) v1.16.2 并含本地修改（1.17.0-beta.1），该部分按 **AGPL-3.0-only** 提供。许可见 `third_party/workbuddy2api-panel/` 与 APK 内 `assets/third_party/workbuddy2api-panel/`；豆包协议参考 [XDTrees/dsh-xdpool](https://github.com/XDTrees/dsh-xdpool)（MIT），致谢见 `PROVIDERS-NOTICE`。对应修改后源码已推送到 [Hy-ou/workbuddy2api-panel · sync/yreidev-v1.16.0](https://github.com/Hy-ou/workbuddy2api-panel/tree/sync/yreidev-v1.16.0)（提交 `8f72370`）。\n\n## 校验值\n\n```\n173D43A05A7C6D32E6DDE131D584CF9E71C9600EE294FFEDDEACC017EDD1EB7B  Workbuddy-Agent-3.18.0.apk\n4C6634E8229F6E6B8C1339F21490EAFE7D2F00BC6E3A02FEB8C5F17FC3C5D51A  Workbuddy-Agent-3.18.0-debug.apk\n```\n\n- `Workbuddy-Agent-3.18.0.apk`：123,443,620 字节（117.7 MiB）\n- `Workbuddy-Agent-3.18.0-debug.apk`：137,045,945 字节（130.7 MiB）",
+          "longDescription": "把 WorkBuddy 账号反代成 OpenAI 兼容 API，给其他 Agent 用。\n\nWorkBuddy 的账号和额度平时只能在官方客户端里用。这个 App 把账号池放在手机本地，再通过内置的 Go 网关反代成 OpenAI 兼容接口：\n\n1. 在 App 里登录或导入 WorkBuddy 账号，组成账号池。\n\n2. 网关提供 `/v1/models` 和 `/v1/chat/completions`，支持 SSE 流式输出。\n\n3. 其他支持 OpenAI 兼容接口的 Agent 或客户端，填上本机 Base URL 和 API Key 就能用。\n\n不需要电脑、Docker 或自己的服务器。账号、配置、日志和请求记录都留在手机上，网关默认只监听 `127.0.0.1`。\n\nApp 里还带了一个原生助手和一个 DSH 内核控制台，方便直接测试账号池和接口，也能用来做手机自动化。只想拿来做反代的话，可以不用它们。\n\n原生端除 WorkBuddy 外，还可直接添加**蚂蚁数科 MaaS、豆包、Trae（Work / Code）、Qoder、商汤小浣熊**账号，\n\n面向 AI 开发者和跨境用户，IPWO 提供动态住宅代理、静态住宅代理及不限量住宅代理，覆盖 195+地区住宅代理资源，支持 HTTP(S) 和 SOCKS5，适用于海外 AI 服务访问、API 连接和多地区网络测试。动态代理支持2GB免费测试，静态代理低至9.9元/月/条。折扣码：0202\n\n从 [Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest) 下载 `Workbuddy-Agent-*.apk`，同页有 `SHA256SUMS`。也可以直接：\n\nadb install -r Workbuddy-Agent-*.apk\n\n需要 Android 7.0+（API 24）。debug 包多用于看日志和调试。",
+          "changelog": "# Workbuddy Agent 3.19.0\n\n发布日期：2026-12-30\n\n## 核心更新\n\n### 1. 上游 401 / 登录态失效即时识别并引导重新登录\n- **问题根因**：内置网关和原生端此前把大量「非 12153 的 HTTP 401」当成普通客户端错误（APISIX HTML 401、`list tasks: upstream client (http 401)`、刷新后仍 401），账号在号池里仍是 `healthy` / `cooling=false`，账号列表看起来一切正常；同时原生任务中心的 401 HTML 只在展开任务时报错，助手遇到上游 401（网关回 503）还会按「可重试 503」静默重试两次，继续拉坏号撞 401。\n- **网关侧修复**（内置网关基于 `workbuddy2api-panel 1.17.0-beta.1` 增量修改）：\n  - 对话、联网搜索、模型目录（含启动目录预热与企业号目录）、计费/余额、签到、网页会话任务（`doWebJSON`）、小程序口径任务、会话心跳/吊销探测等路径：上游返回 401 时先走单飞按需刷新并重发；**刷新令牌被拒（HTTP 401）、12153、刷新后新令牌仍 401、无 refreshToken** 等不可自愈的情况，立即标记 `auth_invalid=true`、`auth_error` 并进入 `cool_kind=auth` 的短时冷却退出选号（不再显示「可用」，也不再向该号派单；连续 3 次 12153 仍按原逻辑禁用，人工禁用不被误改）。\n  - 新增启动即时鉴权巡检：网关启动 3 秒后对所有未禁用账号做一次错峰只读鉴权体检（不受余额刷新间隔与开关影响），同时新增 `POST /panel/api/auth_check` 手动触发后台巡检接口。\n  - 原账号重登收敛：`POST /panel/api/accounts/{uid}/relogin` 换入新凭证时清理旧的 `auth_invalid` / `auth_error` / 12153 计数与 auth 冷却（人工禁用仍保留并回传 `still_disabled`），重登成功后沿用原代理绑定。\n  - 对客户端的 HTTP 状态保持 503（不误报成网关 API Key 401），但鉴权不可恢复时 `error.code` 为 `account_auth_invalid` 并附明确 `gateway_hint`。\n- **原生端同步展示与交互**：\n  - `Account` 模型新增 `auth_invalid`、`auth_error`、`session_dead_fails`、`disabled_reason`、`session_revoked`、`proxy_blocked`、`last_liveness` 字段，兼容新版字段与旧远程网关 `reason`/测活 401 文本。\n  - 账号卡片与详情页醒目标红「需重新登录」，明确说明「仅点解冻不会换发失效的 refreshToken」，提供一键「重新登录」弹层（调 `accounts/{uid}/relogin`、自动打开浏览器、轮询 `login/poll`、成功后提示代理与余额，若仍被人工禁用则提示 `disabled_reason`）。\n  - 账号筛选栏新增「需重登」标签；总览首屏新增鉴权失效红色提醒卡、底部「账号」Tab 显示未重登数量角标；任务页鉴权错误可一键直达对应账号的重登弹窗。\n  - App 启动、回前台与连接远程服务器时自动触发后台鉴权巡检，并在数秒内自动重拉账号/总览列表；菜单新增「立即鉴权巡检」「全部测活」「批量绑定代理」。\n  - 助手客户端与原生对话：区分网关自身 `invalid_api_key`（提示检查 API Key）与上游账号 `account_auth_invalid` / 12153（提示去「账号」页重新登录），且上游账号 401 **禁止静默重试**，错误气泡下直接给「前往账号页重新登录」按钮。\n\n### 2. 参考本机 workbuddy2api-panel 的原生代理池与按号指定出口 IP\n- **原生「代理池」管理页**：入口位于「账号」页右上角地球图标，以及「设置 → 代理池与 IP 分配」。支持：\n  - 代理池增删改（名称、每个代理最多绑几个号、设为国内/国际新号默认池、同时纳入现有未绑号）、池内重新均分、查看等代理提醒；\n  - 批量粘贴导入 `http://`、`socks5://`、`socks5h://`、`IP:端口:用户:密码`、`用户:密码@IP:端口`，先预览识别/重复行再导入，支持设整批到期时间；一键测试单个 / 全部代理、批量切换 `socks5`/`socks5h`、删除所选或清理不可用代理、导出（带密码）；\n  - 展示每个代理的连通状态、延迟、实测出口 IP 与地区、重复出口 / 与服务器同 IP / 24h IP 变化提醒、绑定的账号名；\n  - 代理池设置（只许走号的代理、健康检查间隔、出口 IP 查询间隔、故障自动改绑间隔、到期提醒天数、自定义查出口 IP 地址）。\n- **按账号 / 批量绑定代理**：\n  - 账号详情与账号页「多选 → 绑定代理 IP」支持三种方式：绑到代理池自动分配（固定不变）、单独指定某个具体代理 IP、解绑；\n  - 账号卡片实时显示当前代理与出口 IP（如 `127.0.0.1:18888 · 203.0.113.99`），被代理暂停的账号单独提示原因。\n- **登录与导入走指定池 IP**：WorkBuddy 浏览器登录与 JSON 导入可选「默认池 / 指定池 / 不绑代理」，授权请求本身即走分到的代理；Trae / Qoder / 小浣熊 / MaaS / 豆包添加与详情页均支持显式选择出站代理。\n- **网关代理直连泄露修复**：上游网关的 `proxyTransport` 对 localhost / `NO_PROXY` 目标会绕过账号已绑定的代理直连本机。本次改为号级显式代理一律经代理隧道拨号（不做 `NO_PROXY` / localhost 回落），只有环境变量全局代理保留官方 `NO_PROXY` 语义，避免出口 IP 意外暴露。\n\n### 3. 取消每次拉取上游项目的公告提示\n- 内置网关 `panel.announcements` 与 `panel.update_check` 默认值改为 `false`；新生成的本地 `config.json` 显式写入 `false`，已安装用户的旧本地配置启动时自动迁移为 `false`，App 连接内置网关时也会兜底确保关闭（不再向 GitHub / jsDelivr 定时拉取上游公告与上游更新日志）。\n- Web 内嵌管理面板（`/panel/`）：不再后台轮询公告、不再自动弹「本次更新 / 更新日志 / 官方公告」弹窗（版本与更新信息仍可手动在侧栏「版本信息」查看）。\n- 原生 App 不提供上游公告弹窗（首次安装/更新时的「认准官方下载渠道」防骗页仍保留，属本 APK 自有防倒卖提示，只在本版本首次启动出现一次）。\n\n## 验证\n\n- **Android JVM 单测**：**19 个测试类 / 133 项全部通过**（新增 `AccountAuthTest` 9 项鉴权判定与筛选测试、`ProxiesApiTest` 9 项代理池/重登/巡检 API 契约测试、`OpenAiClientTest` 上游 401 与 API Key 错误区分测试）；`:app:lintRelease` **0 error**。\n- **Go 网关测试与交叉编译**：\n  - `internal/pool`、`internal/server`、`internal/scheduler`、`internal/upstream/upstreamtest` 整包 `go test` 通过；`cmd/server` 配置默认值测试（`TestPanelAnnouncements`、`TestPanelUpdateCheck`、`TestAppVersionMatchesChangelog` 等）通过；`upstream` / `panel` 本次新增与定向鉴权用例全部 PASS（其余未改动的 Windows 只读权限位 / 文件占用 / 时序类旧失败与本次无关）。\n  - `build_gateway.ps1` 交叉编译 `arm64-v8a` / `x86_64` 两个 `libwb2api.so`（NDK 27.3 + Go 1.26 + cgo），已核对 APK 内打包二进制与 `jniLibs` 的 SHA-256 完全一致。\n- **Web 内嵌面板**：`tsc -b`、`eslint --max-warnings 0`、`vitest run`（31 个文件 / 274 项全绿）与 `vite build` 全部通过，产物已 `go:embed` 进网关。\n- **签名与对齐**：`Workbuddy-Agent-3.19.0.apk` 与 `Workbuddy-Agent-3.19.0-debug.apk` 均通过 APK v2 签名校验，签名证书与 3.16.0–3.18.0 完全一致（可直接覆盖安装保留账号数据）；`zipalign -c -P 16 4` 16KB 页对齐校验均通过。\n- **真机验证**（Android 16 / arm64-v8a 设备）：\n  - 全新安装并启动内置网关（`libwb2api.so`）正常监听；本地生成的 `config.json` 中 `announcements=false`、`update_check=false` 生效。\n  - 通过本地模拟上游注入 1 个健康号、1 个 APISIX HTML 401 号、1 个 12153 吊销号，打开 App 后无需手动点刷新，总览顶部出现「2 个账号登录态已失效（上游 401），需重新登录」红卡、底部「账号」Tab 出现角标 2、账号列表两个坏号红标「需重新登录」并显示独立「重新登录」按钮，好号保持绿标「可用」，网关侧两坏号 `auth_invalid=true`、`cool_kind=auth` 并冷却退出选号（可用 1/3）。\n  - 点「重新登录」→「开始浏览器授权」走通 `POST /panel/api/accounts/{uid}/relogin`（网关日志 `发起 OAuth 重新登录 uid=... realm=global`）并拉起浏览器、进入授权轮询。\n  - 原生界面新建代理池 `PoolA`、预览导入 HTTP 代理、绑定账号后卡片显示代理与出口 IP；发真实对话请求经代理 CONNECT 隧道发出（验证修复前会绕过代理直连，修复后 100% 经绑定代理出口）。\n\n## 兼容与说明\n\n- 连接远程服务器时，若远端旧网关不支持 `POST /panel/api/auth_check`、`GET /panel/api/proxies` 或 `accounts/{uid}/relogin`，App 会自动降级（巡检静默跳过、代理选择器提示未启用、重登回落 `login/start`），不影响既有账号浏览功能；**完整体验建议使用本 APK 内置网关或同步升级远程服务端**。\n- 本次只修改代码与构建本地产物，未做 git commit / push；电脑本机正在后台运行的 `D:\\Projects\\workbuddy2api-panel\\wb2api.exe` 进程未被重启或替换。\n\n## 许可与署名\n\n本项目自研部分仍为 MIT；内置网关基于 [yreidev/workbuddy2api-panel](https://github.com/yreidev/workbuddy2api-panel) v1.16.2 并含本地 fork 修改（版本号 `1.17.0-beta.1`），该衍生部分按 **AGPL-3.0-only** 提供。许可全文与 NOTICE 见仓库 `third_party/workbuddy2api-panel/` 与 APK 内 `assets/third_party/workbuddy2api-panel/`；豆包协议参考 [XDTrees/dsh-xdpool](https://github.com/XDTrees/dsh-xdpool)（MIT），致谢见 `PROVIDERS-NOTICE`。\n\n## 校验值\n\n```\nFF16DBF5DFABE6D6D4A1E11A613B26052951A87681137221C0D87C7B6C455129  Workbuddy-Agent-3.19.0.apk\nAC1F14AAE810E13D94F271FFC49BA6F0172F889F9CA197BBBA2F42E875AA6861  Workbuddy-Agent-3.19.0-debug.apk\n```\n\n- `Workbuddy-Agent-3.19.0.apk`：123,665,276 字节（117.9 MiB）\n- `Workbuddy-Agent-3.19.0-debug.apk`：137,556,373 字节（131.2 MiB）",
           "icon": "https://raw.githubusercontent.com/Hy-ou/workbuddy-agent-apk/07db7064d055dc68b46cced10886a6e6bd54e688/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -453558,18 +453558,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.18.0",
-          "version": "3.18.0",
-          "versionName": "3.18.0",
-          "versionCode": "43",
-          "releaseUrl": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/tag/v3.18.0",
-          "publishedAt": "2026-12-29T15:29:32Z",
+          "releaseTag": "v3.19.0",
+          "version": "3.19.0",
+          "versionName": "3.19.0",
+          "versionCode": "44",
+          "releaseUrl": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/tag/v3.19.0",
+          "publishedAt": "2026-12-30T15:20:02Z",
           "apk": {
-            "name": "Workbuddy-Agent-3.18.0.apk",
-            "id": 965878141,
-            "download": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.18.0/Workbuddy-Agent-3.18.0.apk",
-            "size": 123443620,
-            "sha256": "173d43a05a7c6d32e6dde131d584cf9e71c9600ee294ffeddeacc017edd1eb7b",
+            "name": "Workbuddy-Agent-3.19.0.apk",
+            "id": 972417689,
+            "download": "https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.19.0/Workbuddy-Agent-3.19.0.apk",
+            "size": 123665276,
+            "sha256": "ff16dbf5dfabe6d6d4a1e11a613b26052951a87681137221c0d87c7b6c455129",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "d5a91d1e0ebba91f1ed32a0e9dc83c5b347cf9403f1c9c00cbf17b3579e978ce"
@@ -453616,7 +453616,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 35,
-            "downloadCount": 148
+            "downloadCount": 165
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -656292,6 +656292,94 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2600,
+      "totalApps": 951,
+      "sourceTypes": {
+        "open_source": 364,
+        "source_available": 540,
+        "source_unverified": 37,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 772,
+        "optional": 175,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 908,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 562,
+      "verifiedGitHubAPKs": 725,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-30T19:16:29.461825+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
