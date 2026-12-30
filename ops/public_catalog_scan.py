@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from discovery_batch import names
 from fast_release import batch_targets
+from release_channels import preview_channels
 
 
 def main():
@@ -27,6 +28,13 @@ def main():
         kind='release'
         repos=tuple(slug+('@'+sha if sha else '') for slug,sha in batch_targets(raw_releases))
         args=['fast_release.py','--workspace',stage,'--repo',','.join(repos)]
+    elif source=='preview-release' and raw_releases and not raw_discovery:
+        kind='preview'
+        targets=batch_targets(raw_releases)
+        if len(targets)!=1 or targets[0][1] or not preview_channels(targets[0][0]):
+            return 1
+        repos=(targets[0][0],)
+        args=['preview_refresh.py','--workspace',stage,'--repo',repos[0]]
     elif source=='cloudflare-discovery' and raw_discovery and not raw_releases:
         kind='discovery'
         repos=names(raw_discovery)

@@ -23,8 +23,8 @@ import review_context as rc
 import catalog_metrics as cm
 from developer_metadata import developer_profile, https_url
 from manifest_permissions import copy_manifest_fields, sdk_levels, sanitize as clean_permissions
-from experimental_releases import BETA as EXPERIMENTAL_TAG, stage_beta, beta_priority, stable_review_file
-from release_channels import catalog_releases
+from experimental_releases import BETA as EXPERIMENTAL_TAG, stage_beta, beta_priority, stable_review_file, preview_records
+from release_channels import catalog_releases, preview_channels, preview_limit
 from apk_signatures import (approved_signer_transition, approved_transition_source)
 from apk_signatures import verify_signers, verified_signers, signing_fields, signer_relation, keep_unchanged_binary, distribution_choices, without_unsafe_downloads, command as signer_command
 
@@ -751,11 +751,12 @@ def check_repo(api,row,max_assets,stamp,refresh_source=True,refresh_dex=True,ref
     rels,etag=api.get('/repos/'+name+'/releases?per_page=20',None if source_refresh or dex_refresh or publisher_refresh or availability_refresh or refresh_beta or migration_pending else row.get('etag'))
     if rels is None and etag and etag==row.get('etag'):
         return 'unchanged'
-    rels=catalog_releases(name,rels)
+    raw_rels=rels or []
+    rels=catalog_releases(name,raw_rels)
     cm.update_downloads(row,rels)
     if beta_budget is not None:
         row['betaProbe']=stamp
-        stage_beta(api,row,rels,beta_budget,inspect,role,proven_usage)
+        stage_beta(api,row,raw_rels,beta_budget,inspect,role,proven_usage)
         cm.update_downloads(row,rels)
     eligible=[(rel,apk_assets(rel)) for rel in rels if apk_assets(rel)]
     if not eligible:
@@ -1731,7 +1732,7 @@ def emit(st,out,run,repo_renames=None):
            'verifiedGitHubAPKs':sum(a.get('apk',{}).get('signatureStatus')=='verified' for a in apps if not a.get('distribution')),
            'pendingVerifiedDownloads':len({e.get('package') for r in st['repos'].values() for e in r.get('reviews',[])
                 if e.get('package') not in known and e.get('verifiedApk')}),
-           'betaVerifiedBuilds':sum((r.get('betaReleaseRecord') or {}).get('status')=='verified' for r in st['repos'].values()),
+           'betaVerifiedBuilds':sum(1 for r in st['repos'].values() for _ in preview_records(r)),
            'separateSignedSources':sum(bool(a.get('otherDistributions')) for a in apps),
            'coverageWarnings':st['coverageWarnings'],'coverage':coverage_checkpoint(st,run),'fdroid':fdroid_stats,'izzy':izzy_stats}
     st['history']=(st['history']+[stats])[-150:]
@@ -1750,23 +1751,22 @@ def emit(st,out,run,repo_renames=None):
     beta_records=[]
     stable_signers={(a['package'],a.get('repository')):verified_signers(a.get('apk')) for a in apps}
     for row in st['repos'].values():
-        beta=row.get('betaReleaseRecord') or {}
-        v=beta.get('lastGood')
-        if beta.get('status')!='verified' or not isinstance(v,dict):continue
-        known=stable_signers.get((v['package'],v['repository']))
-        if known and known!=verified_signers(v.get('apk')):continue
-        publisher=publisher_cache(row)
-        matched=v['package'] in publisher.get('packages',[])
-        card=publisher.get('cards',{}).get(v['package'],{}) if matched else {}
-        v=dict(v)
-        cm.copy_count(v,'githubStars',row['repo'].get('githubStars'))
-        beta_records.append({**v,**card,
-                            'publisherMetadataMatched':matched,
-                            'awaitingStable':row.get('releaseAvailability')=='prerelease_only'})
+        for v in preview_records(row):
+            known=stable_signers.get((v['package'],v['repository']))
+            if known and known!=verified_signers(v.get('apk')):continue
+            publisher=publisher_cache(row)
+            matched=v['package'] in publisher.get('packages',[])
+            card=publisher.get('cards',{}).get(v['package'],{}) if matched else {}
+            v=dict(v)
+            cm.copy_count(v,'githubStars',row['repo'].get('githubStars'))
+            beta_records.append({**v,**card,
+                                'publisherMetadataMatched':matched,
+                                'awaitingStable':row.get('releaseAvailability')=='prerelease_only'})
+    beta_records.sort(key=lambda a: not bool(preview_channels(a['repository'])))
     save(out/'review.json',{'repositories':[review_report_row(r) for r in st['repos'].values()
                          if r.get('reviews') or r.get('error') or r.get('releaseAvailability')=='prerelease_only'],
                          'duplicates':duplicates,'providerLeads':list((st.get('providerScan') or {}).get('forkLeads',{}).values()),
-                         'betaBuilds':beta_records[:100]})
+                         'betaBuilds':beta_records[:preview_limit()]})
     summary=(
         f"# Shizuku catalog\n\n- Run: {run['at']}\n- Known repositories: {stats['knownRepositories']}\n"
         f"- New repositories: {stats['newRepositories']} · New apps: {stats['newApps']} · Checked: {stats['checked']}\n"

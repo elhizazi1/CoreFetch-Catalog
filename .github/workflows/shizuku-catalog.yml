@@ -1,5 +1,5 @@
 name: CoreFetch catalog batches
-run-name: ${{ (github.event_name == 'schedule' || inputs.trigger_source == 'full-scan') && 'CoreFetch | Full scan' || inputs.trigger_source == 'cloudflare-discovery' && 'CoreFetch | Discovery batch' || 'CoreFetch | Fast release batch' }}
+run-name: ${{ (github.event_name == 'schedule' || inputs.trigger_source == 'full-scan') && 'CoreFetch | Full scan' || inputs.trigger_source == 'cloudflare-discovery' && 'CoreFetch | Discovery batch' || inputs.trigger_source == 'preview-release' && 'CoreFetch | Verified previews' || 'CoreFetch | Fast release batch' }}
 on:
   schedule:
     - cron: '17 4 * * *'
@@ -7,7 +7,7 @@ on:
     inputs:
       trigger_source:
         type: choice
-        options: [cloudflare-fast-release, cloudflare-discovery, full-scan]
+        options: [cloudflare-fast-release, cloudflare-discovery, full-scan, preview-release]
         required: true
       discovery_repo:
         description: Public repositories queued for new-app verification
@@ -33,7 +33,7 @@ jobs:
       github.ref == 'refs/heads/main' && vars.COREFETCH_WRITES == 'true' &&
       ((github.event_name == 'schedule' && vars.COREFETCH_FULL_SCAN_SCHEDULE == 'true') ||
        (inputs.trigger_source == 'full-scan' && inputs.fast_release_repo == '' && inputs.discovery_repo == '') ||
-       (inputs.trigger_source == 'cloudflare-fast-release' && inputs.fast_release_repo != '' &&
+       ((inputs.trigger_source == 'cloudflare-fast-release' || inputs.trigger_source == 'preview-release') && inputs.fast_release_repo != '' &&
         inputs.discovery_repo == '' && inputs.publish_fast_release) ||
        (inputs.trigger_source == 'cloudflare-discovery' && inputs.discovery_repo != '' &&
         inputs.fast_release_repo == ''))
@@ -178,6 +178,14 @@ jobs:
               exit 1
             fi
             grep -E '^Full scan: [0-9]+ apps before' "$RUNNER_TEMP/corefetch-persist.log"
+            exit 0
+          fi
+          if [ "$CF_SOURCE" = 'preview-release' ]; then
+            if ! python ops/preview_writer.py --private private-data --incoming "$incoming" --base "$base" --repo "$CF_RELEASES" > "$RUNNER_TEMP/corefetch-persist.log" 2>&1; then
+              echo 'Preview validation failed; existing catalog was not changed.'
+              exit 1
+            fi
+            grep -E '^Verified previews: ' "$RUNNER_TEMP/corefetch-persist.log"
             exit 0
           fi
           kind='release'; repos="$CF_RELEASES"

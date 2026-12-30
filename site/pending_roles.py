@@ -3,6 +3,7 @@ import json
 import re
 from urllib.parse import unquote, urlsplit
 from catalog_metrics import copy_count
+from release_channels import preview_limit
 from artwork import web_art, embedded_icon
 from experimental_releases import exact_github, signed_release_asset, safe_tag
 
@@ -201,7 +202,7 @@ def beta_payload(review):
         for k in ('publisherMetadataMatched','awaitingStable'):
             if a.get(k) is True:x[k]=True
         out.setdefault((repo.casefold(),pkg),x)
-    return list(out.values())[:100]
+    return list(out.values())[:preview_limit()]
 
 
 def publisher_status_payload(review, published, pending, beta):

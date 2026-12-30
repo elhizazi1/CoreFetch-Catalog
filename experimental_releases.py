@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 
-from release_channels import catalog_releases
+from release_channels import catalog_releases, preview_channels
 from catalog_metrics import copy_count
 from manifest_permissions import copy_manifest_fields
 from apk_signatures import verify_signers,signing_fields,verified_signers
@@ -29,8 +29,11 @@ def exact_github(url,repo,path):
 def safe_tag(t):
     return isinstance(t,str) and TAG.fullmatch(t) and all(x not in ('','.','..') for x in t.split('/'))
 
-def release_assets(releases,repo):
-    for r in catalog_releases(repo, releases):
+def release_assets(releases,repo,channel=None):
+    candidates = catalog_releases(repo,releases) if channel is None else [
+        r for r in releases if isinstance(r,dict) and isinstance(r.get('tag_name'),str)
+        and r['tag_name'].startswith(channel['tagPrefix'])]
+    for r in candidates:
         if not isinstance(r,dict):continue
         t=r.get('tag_name')
         if not safe_tag(t) or r.get('draft') or not (r.get('prerelease') is True or BETA.search(t)):
@@ -40,7 +43,7 @@ def release_assets(releases,repo):
         options=[]
         for a in r.get('assets',[]):
             n=a.get('name','')
-            if (not isinstance(n,str) or not ASSET.fullmatch(n) or REJECT.search(n) or a.get('state')!='uploaded'
+            if (channel is not None and n!=channel['asset'] or not isinstance(n,str) or not ASSET.fullmatch(n) or REJECT.search(n) or a.get('state')!='uploaded'
                 or type(a.get('size')) is not int or not 0<a['size']<=APK_LIMIT
                 or not exact_github(a.get('browser_download_url'),repo,'releases/download/'+t+'/'+n)):
                 continue
@@ -80,7 +83,7 @@ def stable_review_file(repo,tag,a,b):
     return out
 
 
-def inspect_beta(api,repo,r,a,inspect,role,proven_usage,stable_rows,previous):
+def inspect_beta(api,repo,r,a,inspect,role,proven_usage,stable_rows,previous,channel=None):
     with tempfile.TemporaryDirectory(prefix='corefetch-beta-') as d:
         p=Path(d)/'candidate.apk'
         h=api.download(a['browser_download_url'],p,APK_LIMIT)
@@ -95,6 +98,8 @@ def inspect_beta(api,repo,r,a,inspect,role,proven_usage,stable_rows,previous):
         return 'wrong_build',None
     package=b.get('package')
     if not package:return 'no_package',None
+    if channel is not None and (package!=channel['package'] or tuple(sig['signerSha256Set'])!=(channel['signerSha256'],)):
+        return 'wrong_identity',None
     classification,evidence=role({},b,{})
     if classification=='no_signal' or not proven_usage(evidence):
         return 'usage_not_confirmed',None
@@ -106,33 +111,29 @@ def inspect_beta(api,repo,r,a,inspect,role,proven_usage,stable_rows,previous):
     apk=signed_release_asset(repo['name'],r['tag_name'],{'name':a['name'],'download':a['browser_download_url'],
                             'size':a['size'],'sha256':h,**signing_fields(sig)},beta=True)
     copy_manifest_fields(apk,b)
-    return 'verified',{'name':next((v['name'] for v in stable_rows if v.get('package')==package and v.get('name')),repo['name'].split('/')[-1]),
+    return 'verified',{'name':channel['name'] if channel else next((v['name'] for v in stable_rows if v.get('package')==package and v.get('name')),repo['name'].split('/')[-1]),
         'package':package,'repository':repo['name'],'sourceType':'source_unverified',
         'betaRelease':True,'shizukuRole':'unclassified','releaseTag':r['tag_name'],
         'releaseUrl':r['html_url'],'versionName':b.get('versionName'),'versionCode':b.get('versionCode'),
-        'publishedAt':r.get('published_at'),'shortDescription':repo.get('description','')[:280],
+        'publishedAt':r.get('published_at'),'shortDescription':(channel.get('shortDescription','') if channel else repo.get('description',''))[:280],
         'embeddedIcon':b.get('embeddedIcon'),'apk':apk}
 
 
-def stage_beta(api,row,releases,budget,inspect,role,proven_usage):
-    repo=row['repo']
-    rel,a=release_assets(releases,repo['name'])
+def _stage_candidate(api,row,rel,a,st,budget,inspect,role,proven_usage,channel=None):
     if not a:
-        if isinstance(existing:=row.get('betaReleaseRecord'),dict):
-            existing['status']='no_candidate'
+        st['status']='no_candidate'
         return
-    st=row.setdefault('betaReleaseRecord',{})
     marker=[rel.get('id'),rel['tag_name'],a.get('id'),a.get('updated_at'),a.get('digest'),a['size'],a['browser_download_url']]
-    if st.get('marker')==marker and st.get('status') in ('verified','invalid_signature','signer_changed','usage_not_confirmed','wrong_build','no_package'):
+    if st.get('marker')==marker and st.get('status') in ('verified','invalid_signature','signer_changed','usage_not_confirmed','wrong_build','no_package','wrong_identity'):
         return
-    previous=st.get('lastGood')
     if budget['downloads']>=budget['maxDownloads']:
         st.update(status='queued')
         return
     budget['downloads']+=1
+    previous=st.get('lastGood')
     st.update(marker=marker,status='pending')
     try:
-        status,rec=inspect_beta(api,repo,rel,a,inspect,role,proven_usage,row.get('apps',[]),previous)
+        status,rec=inspect_beta(api,row['repo'],rel,a,inspect,role,proven_usage,row.get('apps',[]),previous,channel)
     except (OSError,ValueError,TimeoutError,subprocess.TimeoutExpired):
         budget['errors']+=1
         return
@@ -142,14 +143,46 @@ def stage_beta(api,row,releases,budget,inspect,role,proven_usage):
         budget['newVerified']+=1
 
 
+def stage_beta(api,row,releases,budget,inspect,role,proven_usage):
+    repo=row['repo']
+    rel,a=release_assets(releases,repo['name'])
+    if a or isinstance(row.get('betaReleaseRecord'),dict):
+        _stage_candidate(api,row,rel,a,row.setdefault('betaReleaseRecord',{}),budget,inspect,role,proven_usage)
+    channels=preview_channels(repo['name'])
+    if channels:
+        records=row.setdefault('auxiliaryPreviewRecords',{})
+        for prefix,channel in channels.items():
+            rel,a=release_assets(releases,repo['name'],channel)
+            if a or prefix in records:
+                _stage_candidate(api,row,rel,a,records.setdefault(prefix,{}),budget,inspect,role,proven_usage,channel)
+
+
+def preview_records(row):
+    """Yield verified standard and approved auxiliary previews separately."""
+    primary=row.get('betaReleaseRecord') or {}
+    v=primary.get('lastGood')
+    if primary.get('status')=='verified' and isinstance(v,dict):
+        yield v
+    channels=preview_channels(row['repo']['name'])
+    for prefix,entry in (row.get('auxiliaryPreviewRecords') or {}).items():
+        rule=channels.get(prefix)
+        v=entry.get('lastGood') if isinstance(entry,dict) else None
+        if (rule and isinstance(v,dict) and entry.get('status')=='verified'
+                and v.get('package')==rule['package'] and v.get('repository','').casefold()==row['repo']['name'].casefold()
+                and str(v.get('releaseTag','')).startswith(prefix)
+                and (v.get('apk') or {}).get('name')==rule['asset']
+                and tuple(verified_signers(v.get('apk')))==(rule['signerSha256'],)):
+            yield v
+
+
 def beta_priority(rows,stamp,limit=8):
     def eligible(r):
         st=r.get('betaReleaseRecord') or {}
-        return (st.get('status') in ('queued','pending','pending_signature','asset_mismatch') or
+        return (bool(preview_channels(r['repo']['name'])) or st.get('status') in ('queued','pending','pending_signature','asset_mismatch') or
                 (st.get('status')=='verified' and stamp-r.get('betaProbe',0)>=86400) or
                 (r.get('releaseAvailability')=='prerelease_only' and not st) or
                 (r.get('state')=='no_release_apk' and 'releaseAvailability' not in r))
     batch=[r for r in rows if eligible(r) and stamp-r.get('betaProbe',0)>=1800]
-    batch.sort(key=lambda r:(r.get('betaProbe',0),r.get('releaseAvailability')!='prerelease_only',
+    batch.sort(key=lambda r:(not bool(preview_channels(r['repo']['name'])),r.get('betaProbe',0),r.get('releaseAvailability')!='prerelease_only',
                            not bool((r.get('publisherMetadata') or {}).get('packages')),r['repo']['name']))
     return batch[:limit]
