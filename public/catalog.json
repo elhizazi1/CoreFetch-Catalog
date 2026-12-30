@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T17:16:28.072387+00:00",
+  "generatedAt": "2026-12-30T17:31:33.996879+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -7576,29 +7576,36 @@
     },
     {
       "name": "AIDE",
-      "shortDescription": "在 Android 上跨目录处理文件、核对助手的每次修改，或从克隆仓库一路做到签名安装。在 iPhone 上编辑本机文件，或连接自己的开发主机运行项目。",
-      "longDescription": "在 Android 上跨目录处理文件、核对助手的每次修改，或从克隆仓库一路做到签名安装。在 iPhone 上编辑本机文件，或连接自己的开发主机运行项目。\n\n在 Android 底栏打开「[工作流](#android-工作流)」，把常用提示词排成卡片，加入条件分支和嵌套循环。也可以点「AI 生成」，描述你想完成的任务，检查预览后保存。每个工作流有自己的对话，点已执行的卡片就能回到对应消息。\n\n想让它定时运行，先手动跑一次，确认工具和权限符合预期，再启用计划。在「设置 → 后台运行」中管理通知、任务悬浮窗和后台续发队列。定时任务遵循现有审批策略，遇到需要确认的操作会等待你处理。Android 可能延迟投递任务。[查看双引擎验收记录](docs/workflow-live-e2e.md)\n\nAndroid 的 Native 和 Codex 助手可以维护[技能与持久记忆](#skills-memory)，也可以在当前项目中创建并测试可复用的 [Python 工具](#python-tools)。在「设置 → Python 沙箱 → 扩展管理」按需安装 [CPython 3.13 组件](https://github.com/ALKYH/AIDE/releases/tag/python-3.13.16-2)，或继续使用内置 MicroPython。iOS 为同步版本的开发预览，以上能力目前仅在 Android 提供。\n\n点 Android 顶栏右侧图标切换「项目 / 全局」，切换时会短暂显示模式名称。维护一个仓库时选**项目**，通过 Git 管理代码，在对话里预览和构建。资料散在多个目录时选**全局**，把常用文件放进[监控文件](#global)，每次只选需要的内容加入对话。第一次打开也可以用[离线清单示例](#hello)试试助手。\n\n使用 Android SDK Build Tools 中的 `apksigner` 查看证书。\n\napksigner verify --print-certs AIDE-v3.4.1-release.apk\n\n发布证书 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。这个值用于比对签名身份。校验 APK 文件本身时，请对照发布页里的 `SHA256SUMS.txt`。\n\n在「项目」模式点顶栏中央的项目名打开项目列表。可以切换最近项目、新建项目、克隆 Git 仓库，或从 APK 开始分析。\n\nAndroid 首次启动时，可以依次设置个性化、模型服务、助手偏好、工作区权限和运行工具。主题和开关即时生效，在线连接需点「保存并使用」。中途关闭会保留当前步骤，选择「稍后设置」可直接进入 Hello World。升级用户继续使用原项目，示例不会覆盖已有文件。\n\n默认使用本地助手。接入在线模型、开启持久记忆、安装扩展和授予系统权限均为可选。新项目的默认存储位置不改变已有项目。可在「设置 → 开发环境 → 设置引导」重新调整。\n\n1. 首次打开选择「稍后设置」，保留本地助手和执行模式。打开「对话」，点「统计 tasks.md 的进度，生成并核对 report.md」再发送，也可以输入 `/hello`。",
-      "changelog": "### Android 更新\n\n- **在项目对话中构建、测试和预览**　输入 `/build` 构建项目、`/test` 运行测试，或用 `/preview index.html` 查看静态页面。底栏「工作流」直接进入编排列表，移除旧构建与预览面板。运行 Gradle 前请先[配置开发环境](https://github.com/ALKYH/AIDE/blob/v3.4.1/docs/github-gradle.md)。\n- **精简工具回执**　合并连续读取，顶栏同步显示调用数。可合并的工具调用超过 5 项自动折叠，可展开逐项检查。\n- **改善设备目录访问**　优化 Root 和 Shizuku 文件读取连接的复用与断线恢复。\n- **项目与全局切换**　分帧加载编辑器和长对话，复用消息排版高度，保留液态玻璃和滑动过渡。\n\n### 性能与已知问题\n\nAndroid 17 隔离模拟器使用软件渲染，每个场景交替切换 12 次。交接窗口整帧 P95 在 6,000 条消息下由 118.9 降至 73.1 ms，在 12,000 个 Kotlin 文件下由 114.4 降至 52.1 ms。普通空会话追加反序复测后，交接 P95 由 66.4 变为 66.7 ms，全程 P95 从 38.6 升至 51.1 ms，仍需优化。数据仅供参考，实际表现取决于设备。\n\n### 下载与升级\n\n- **Android 10 及以上**　AIDE-v3.4.1-release.apk（构建号 19），沿用 3.4.0 的本机发布证书。\n- **可选 ARM64 Codex 引擎**　aide-codex-arm64-v8a.zip 支持原生目标。在「设置 → 模型服务」选择 Codex 后导入，无需解压。使用 Native 或现有引擎时无需下载。\n- **iOS 16 及以上开发预览**　AIDE-v3.4.1-ios-arm64-resign.ipa（构建号 11），保留本机编辑、模型对话和远程开发。以上功能更新仅适用于 Android。**安装前须使用自己的 Apple 开发签名和匹配的描述文件重签。** [iOS 安装指南](https://github.com/ALKYH/AIDE/blob/ios-v3.4.1/iosApp/README.md)\n- **校验**　SHA256SUMS.txt 覆盖 APK、重签前的 IPA、Codex 离线引擎和 Termux Bash 5.3.20 对应源码。Android 发布证书 SHA-256 为 f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f。\n\n[使用说明](https://github.com/ALKYH/AIDE/blob/v3.4.1/README.md) · [Android 版本差异](https://github.com/ALKYH/AIDE/compare/v3.4.0...v3.4.1) · [iOS 源码](https://github.com/ALKYH/AIDE/tree/ios-v3.4.1)",
+      "shortDescription": "Android 提供两个通用 APK。两版使用相同的包名、版本号、代码和发布签名，可以相互覆盖安装，无需先卸载。切换到精简版不会自动清除已部署的扩展。",
+      "longDescription": "Android 提供两个通用 APK。两版使用相同的包名、版本号、代码和发布签名，可以相互覆盖安装，无需先卸载。切换到精简版不会自动清除已部署的扩展。\n\n两个 APK 均适配 ARM64、ARMv7、x86_64 和 x86。Codex 运行库仅支持 ARM64，CPython 支持 ARM64 和 x86_64，安装组件时需要系统确认。离线语音支持全部四种架构。模型对话仍需配置可用的模型服务。外部 Termux、Android SDK 和 Gradle 依赖按项目另行准备。\n\n在 Android 上，可以从相册、浏览器或文件管理器分享材料给 AIDE，在对话里生成一份报告，再把整理步骤保存为工作流。想知道哪一步写入了报告，打开「任务记录」搜索报告路径即可。\n\nNative、Codex 和后台工作流共用工具定义与审批规则。执行前检查工具、运行环境和文件授权，保存前核对原件版本。每个工作流、对话轮次和工具调用都有对应记录，可以从一次写入追溯到发起它的对话。\n\n上述更新适用于 Android。iOS 3.5.2 仍是开发预览，提供本机编辑、模型对话和远程工作区。[查看 iPhone 的使用条件](#iphone)\n\n使用 Android SDK Build Tools 中的 `apksigner` 查看证书。\n\napksigner verify --print-certs AIDE-v3.5.4-lite.apk\n\n发布证书 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。这个值用于比对签名身份。校验 APK 文件本身时，请对照发布页里的 `SHA256SUMS.txt`。\n\n首次启动选「稍后设置」，保留本地助手。Hello World 自带 `tasks.md`，无需模型密钥、Root 或外部工具链。升级时沿用已有项目。\n\n1. 在「对话」发送 `/hello`。助手会读取清单，写入并回读 `report.md`。如出现审批，先核对路径和内容。\n\n2. 在「工作区」修改 `tasks.md` 的勾选状态并保存。再次发送 `/hello`，新报告会另存为 `report-2.md`，首份报告保留。\n\n3. 打开「设置 → 任务记录」，搜索 `report.md`，查看对应的执行步骤和文件变更。",
+      "changelog": "## Android 3.5.4 · 构建号 24\n\n两个 APK 都是通用安装包，选一个即可。沿用上版签名，可以直接覆盖升级。\n\n- [精简版 · Lite · 8.40 MiB](https://github.com/ALKYH/AIDE/releases/download/v3.5.4/AIDE-v3.5.4-lite.apk)　扩展按需下载。\n- [全扩展版 · Full · 167.82 MiB](https://github.com/ALKYH/AIDE/releases/download/v3.5.4/AIDE-v3.5.4-full.apk)　随包提供 Codex r2、CPython 3.13.16-3、Vosk 0.3.75 与普通话模型。首次启用时从本地部署。CPython 仍需确认系统安装。\n\n两个版本均支持 Android 10 及以上，覆盖 ARM64、ARMv7、x86_64 和 x86。Codex 仅支持 ARM64，CPython 支持 ARM64 和 x86_64。模型服务需要自行配置。外部 Termux 和项目构建依赖需另行准备。\n\n### 本次更新\n\n- 点击对话左上角 **AIDE** 进入 Zen 模式，收起导航、项目切换和时间线。再次点击或使用系统返回退出。Token 流默认开启，保留已保存的开关，Zen 模式下暂停显示。\n- 一轮回复下方的 **⋯** 可以复制原始 Markdown，查看含工具调用和等待时间的本轮用时。历史列表显示距上次互动的时间，新建、分支和压缩收进当前线程菜单。\n- 全局工作区左上角支持点按或横拖切换文件与变更监控。点已选中的文件图标或向下拖动可以打开目录。\n- 引导页提供组件入口。默认执行权限在设置中修改，对话内的临时选择随线程切换重置。完全访问仍需单独确认。\n- 允许助手维护技能后，Native 和 Codex 能从已验证的重复任务中提炼方法。长期偏好由「设置 → 上下文 → 记忆」控制，持久记忆默认关闭。\n- 「设置 → 关于 → 应用更新」可手动检查 GitHub 正式版，或在应用使用期间每天、每周自动检查。可关闭或限制为非计费网络。下载由用户发起，校验摘要和签名后交给系统安装。\n\n### 安装与核验\n\n首次引导可直接进入组件页。精简版可按需下载，完整组件包在全扩展版中可本地部署。下载后请对照 SHA256SUMS.txt 检查文件。随附的 Termux Bash 合规源码包无需安装。此次仅更新 Android。",
       "package": "com.alky.aide",
       "repository": "ALKYH/AIDE",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v3.4.1",
-      "version": "3.4.1",
-      "versionName": "3.4.1",
-      "publishedAt": "2026-12-29T14:14:40Z",
-      "versionCode": "19",
-      "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v3.4.1",
+      "releaseTag": "v3.5.4",
+      "version": "3.5.4",
+      "versionName": "3.5.4",
+      "publishedAt": "2026-12-30T13:40:56Z",
+      "versionCode": "24",
+      "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v3.5.4",
       "embeddedIcon": "data:image/webp;base64,UklGRmYRAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSJsEAAABoKRtkyK5+SOyqtqMYuYDMB/AbIu1ZfWstcLRyuyWGcXMzHQIM4pZ/TwzkmGgKiMWI1VV93SH2Y6ICcDfloldEIZRVKi5URSGgWOqLRyEEaPGcxQGXBuInQOAcNiEycXG0gerNu7YV0N3bFz1QamxOHnCsBAAXMDU2YgAYNSc0vHPz15tatEa3dJ09eznx0tzRgEAU+cCnpj66bflFr23eJ/ENTTxXvTeLeUfts7thc5LAIKnDt1u047eexERrckiIt577RjfOTOjAICqjwD0W3JJO4qI1kUR0Y6XlvQngKrMAX0WlbVu/7qiL8DVRIxHi5dVpF6J18vFLmCqGgKG71RJtI4nokdHA1QlDCy4qm2idV3a9GYD4KrCofC6aqx1P1F98wG4KnDovk6TRA3oE902AEHFmHrs00TUhBLroR7MFWJ6YKPGokaUdt38MHFFCHhDYlEzSqwrGVQJxkLxooaURBaCK+Aw8rp6NaXXW2PgciM8ul9jNWas+x4B5cYNGqs5Y22gvIj6nE/EHpKc60OUD7BYEzVorEuRd/+yV4uKv9WfclqqYhIVXYJ8w4uiRvWXojwIz6lhnwVlYxw2jBwGZyJ0bTaM3u4CysKY1W6Z9lngLA7r1bTr4DKF36vYRfSHKAtjZNk2t0aC0znMbbFNyxy4dAFWippWSgjSRTihYhnRE4hSEd//uXrLeP3ifqY0jKFnrXN2CDiNw6RrKpYRvToJLk2AKU3WaZqMIE2IhlbrtBYRpluh1tHGdBFKat4SonQfqNhG9P0sq9TbxuuqdAVstM9GFNLt1MQ2ie7Isldj28S6L8u+//33v//+99+fAXvNtVMT2yS6I8tG9bbxujFdhFX2WYUo3QcqthF9P0tJzVtKF6JRVSwjqo0I0xVbrdO6MF2AyU3WaXoJQRqHSVetc3UCXBrGkLPqLeP1p8HgNMT3f26dz+9nSoMIx1UsI3oMEVIHKImaVt5CkM5hTouKXURbZsOlY4ws2+bWCHA6uOh72/wQOWTBejXtOmRizGq3TPsscBZC12bL3O4CygLGYcPIYTAyE54zjD4LygaEF8Uq/lKEfJeq2ER0CXLuX/YmEX+rP+WExZpYJNalyJmoz/lE7CHJuT5E+YC4QWN7xNpAhLzwyD6NrRHr3keQGxxGXldvC6+3xsAhf8YC8WIJ8bIQjAoS8LLEYgeJ5XWAKgHmwmqNxQoS6/oHiFFZ5i67NREbSKz7ezCj0g7d12mSWMAnurk3HCrvUHhdNa5/ieqbD8ChGhlYcFXbpL5Jm95sABjVScDwnSpJPUtEj44GCNVKjEeLl1WkXonXy8UuYEIVO6DPorLW7V9X9AUY1U0A+i25dBcRqQ8icpdLS/oTQKh6AhA8tae5TTt670VEapOIiPdeO8Z3zswoACB03iemfvptuUXvLd4ncQ1NvBe9d0v5h61ze6GTEwHAqDml45+fvdrUojW6penq2c+Pl+aMAgCmzgUQOwcA4bAJk4uNpQ9Wbdyxr4bu2Ljqg1JjcfKEYSEAuIAJNZGDMGLUeI7CgFFTiV0QhlFUqLlRFIaBY8LflgEAVlA4IKQMAACwOACdASqwALAAPj0ci0QiIaETWU2AIAPEocAA6cjn/pu5e9r3j8m+kg6Xk88VefTzJ/s/y7/0fwh/wH5AfJvzAP1H6UfmA/ZH1o/8P/gPYZ/m/UA/p//Q6xT0AP079Nf/u+5x/a/9/6ZGqheQ+xL/C/k/2F/qz2b5TzMLPh2D8AL8a/mv+l/KPgTAAfnn9Y4hvEA4BugB+gPP9/7v81/lfRf+Z/4T/1f6v4Cv5n/WvS09en7U///3K/2Z//5e33ztAG7Gdo5geDtn0qhbeFScUqOaZOgqebBZPRK+FTZl9GbytTUkyZ4ESDGjchZwRueJ/+4UE51DOthkZ8pKuX2jmVaQLkrJA+e7lvv5Xegzml/c04T1p2W2sT2u2N6y1JXcE3Kc8J77N3OVVPoTRLTPzxdomwV/qrrWbk3yLtCJ+JbGrVRol9RjxH44L2pLaO3eGGK8dkLJmTWFdxVWR/da3smHjfg4uw09T2uQm/rqB9gdNp2vLLhAuDV7h+EwP7vbfWLyK5Om/+Njhd/RuG6zyNWSkx5LXP6uTUCrxxkJqpF7OQAtWI9s2esY2TOgXwdXcLjKfGd5uzJcznX++KNQNl7Vm+VNne9auf366sAA/v6lPDeeR32/Cp/z0fOiEW8DVYlxbV5rzSl6x1E7HqHSoQzyRWp3Gojis9PbX8vNGC9RseYJqPJl/Tlfq2s96+DvwcIZBZOgBpSHPH1tAIKkGnbHfPjtLHpp01VIo5ribNmTV4xsyFcTHkFuLInAwBqMYBB4l5q5tSWglWruYWSkW1aL04cAD4bvDo/Mh4rP8R1/m901SS7lTL4FyUgjj+rpseCxqLs3w9oxzTb9wZLo/u8qkebdIeTv5Qc4HFSSKORBUndQvIKZnJwfLFpZEkAGeeXlwKVNHstCxNdxfmn1jjQiFCAcG3wUKkvVfDMD+Oe1Xp1THqn1JIjhzO+8H99xDBnMFKeC43MHnnlXpYbK4BKIDId9rNv/DrlERN5NRyYwvopTiP8nQahhMA041ntZ3yYclMfjvP+Msf5rpsQiO1WdIAAAAdVMngJoZnjqxxcWTUQj/drtnEvfWr3m/WcBr+Ybu++uFDJepTCAkeXdJyy51ERJOh5l/d+5tXYl31BiA9Z+vynjemL44HCVXOkZLjfCrXhOXAR6uNmRP/gw4YmpzP4+ELcTGQUTauYdvXh3Fx8lFk80YLYUhacnG7nKJHLFJdDo/3PtVBkBiKQX0w8cA6QSkN+MYV0zTsP4F+AtUU2eh37tm4LkeFDcW9SbQgSqCAQWxGiZXQOL+1RWe+1scjj+zVKCH0HaqMZ+3iw/6CUGU/+hpIEDip3f8Rrv6ApC4ds2jdHLlGHCznO21XGfbhK3IIllTFw5eRFBwSelgi4/XErQz4o9gWBKX+dnmvuuyLh9V0vrmeGlS3Fif/f3H+XZbQC05+CgMShrF9Vxywg8n8oLTtnYJjsRAe+PvNfYUFYgFET6dFgE4mgclUDYxfd/HAAAtNNv47GBW3X+mOzFP+t3+o/Jgv+rw0/zkLB49cdsJjEOp8rqKIuqT63mq5Ylw54ONsaUznyylwt09cEx1Vwf1HrzBsg4IHsxW8rxX5H/73yInViDbPQvwyv9+XBN4hNiUSXzTsi7gX16H3RN9Kov/MtgrTwR83otBTH7CeypeXBnllKkrVyNhiD/bPexRadx13ksSP4AADRMNf7W2utMlr3lTE5q0t9n6snr8vCTORzKUJ81J5bH9P5IPhrqQwp/xCkUlL8+R/ipMwmffvUtjYFqHDtyjrwCyfb+oOkAjab6LJF+OvK1cPXWopuv6f2/0jZa7/9evJBWULStHltIUBnzYSl9512deDz7/hNidzYbB78faFXRZI4H5zeYDlziTXVmPdFI8aArU+JEml6RsaD9AMGZ69hdUjc6VhGnQfPjGByIjY1ERIMcaU3dqP1uOnxrokyc86zqQqfaYvb8SQLVcG71mMLibCiWtqHYYrLX4M8m+useQULVQ1popHTRYfgIrHRPGSH922OAJDGLrrZGnqij6UnbnTG+/wM9rHDLYI8C+K4PhM/31JGowN7wH/bRrvxIG5Bt0qu6OPwzAGM5wmFSDxyHsM1X67RKz2jMrafwrUy4jNWD9CAsn+XYMDkH2PmZ2BkMt1GuKqB904KMNNyG/878t1Sg+/L0BEmiS7S/xv++b/6c9rXngrn5M5AGmGrrXZFzie62qcJR7L0PZzqQ/yGP+7KyDQ6c0XmwM1yY5AaCliGb9Izl0h2VhoOJ4WpXJQa9ShquNmzZuqUvU9g0NVKQmVp5RCeIvD8rV0fJUukNjp0nZn76pZegDGG4Ju8y1Drs7TWU8nVIvf4n8Le4G1RXAnvC9BfgRwl93LmpWwvlqMDuWZ4C7w9gSEtDdsJRGrHOqjofuMpAZ5bdzH+kHls5phaTricqPJQRIxqQuAeVU2hO9j53TlfGHlGuYgIqaewT7ol0zkZ6Iv+NWGbOfD3bNTL19Goby6/7KJ+IBu0GO0Ahys97izNWPdlpO0C/uqaOAXhvuHAmBiGbKZXq6oq5pVjbBw3GqcoUJ8bXG1gDbR1Gktmc9lygQb/9denD7ctNP1mZliFgyOb+cdSuXndNWFrbEtNXTmgnv5ytiVg1X5RBgEwCAV5c08lLA8TcD69bUmlvB4jpVNPs7fuoLNO46mZFc951otV3CveDWRkdmabwYuHxkA0HtgHcz9iI9YY+FuWBJ75XogBPTWHsdr/L2r1T/FzX2gLN6wb2u2S1FHPjZw7GOqECUCEptSEeUTuyjrACgADz5Y9EM16/b4opZb1dYZYJKXTC55nZdpycjyDCiTqVs7zzlpHV18QrML2I3VTUl5jsxJ3J4kA0r/iln98RlFLaxvxMIgnwx9gTVyMBf0emA5jmvARbGAGaFTxIcfnKiIXfAa+6dBSC+Z9URZvJ8ox5Sd9UliSC3S2iYkoDj1+WXiZANCY/MJGgsYhS/ZC5ljd5RhkQGMamlMqi8/MBk3Q68mmH5nEJLy4V2z7Zi6BTE4/HSwwRS8jth88TWjsxTpxVTAGYnjZFqQjijw1oKMePkoNXXjyscygNzmKeegBtoNAoPvJFzrIp9ZN+WDteOgs6Bykt51sM2G15ampGoKElSSu3dEAs1OGtq3GjnNPreFbIE2+vtIl8oH5efiNr8ID59fBpq7ugO5jhkf5fr8/bAwgJOU2R84i64+r5Glii4s2cD2RviP7lVMiP9m3vLQ55khVqtf6juXJ+1A+1CPFAdaOZMgUuA5YS8FH4ZgX0GS0TB+zPeyf91FIagTqccfgFO2uKiqCvjjPzifDyCiPd78gt3iA09fFbSLV5QiXKszziWcL/LCrPfnzDkFXS3FkaSn0hXjO6TJahmfvMs08fUhbafx6OZak46Whk+tzIgg/TX43tCrdtPo4M73b349X771g4D4ujy4d1v8N4epX2UYqmq9b1tb1uwm7Abb+aCWwnzhblifH61Bw5OHExFO+gZLWVvasbVCHZv+S4nO2Gwl1Fk/Of8jPEjDLmunCs3hPYcgCWiw5vGGwIYF1Sp9NmyiRPO4CxYV4DyvNtXo199y5OqlbdVBCkQWrLMkLnf/QbJF9zlqV88+5lMDPXpTG+ej72/BCebcxAGl2Qv/UoFODSDQW3/L4kDyRXI+fvgqdvKzjEil9/swhcMvP88tkoMBsmGD2QIstmJFHJdQHn2UA+EzD+jJbVjXjNWc0T3BmwFAIjA5MP/w2AT0RgCc/oKRXV4/0m+kdOmilLCEWxzGS8wAhFuFCOlujJQlW/MagQ8IwQoMSYOtgGiRofPrEfX9XJJo3zNmC81SDGP1VLxtXTd0cJMwsFowBWtyuQzm5zuBYhTZYWl0RdcgAARq3F4LuZaWJfktqroWSIUi4HR8khDH5oE452v5yxK3QFE0WCTl+QEfQfBcVOSWHg4PvnukFef1o+ffKVQ//aULsdFLvOOvDLnT5FKYmEBvGsrF7OJxKrwxKViGlYbsAumOnkUOVaildhJ7z6ebjiaEpT5VcNgpLoKRJenWVeHiIOkZ/T2AdsPNbWl3u473Utb+xndsxR3KxWbj0amxNZgQj9KYwQ2+nn6Vs/4xsymuG3fbc47FMfBXa9oisqUvZ3vOyrHoMUUjogUOOHLN6cVpBdtpiniC9GHeWDSyh8OnCSyUiBaqCyAp3P7yAl36V5ZuObdI4gd9NMzbs7WE99Dykufhg3zbF/t+VL8c3Iu8ZhCCa2aRIibM2PaMbdwU/ommFIWP9C6HH1cGbUevunY2T7a4Ml052Zf8B7/gAAAA==",
       "githubStars": 2,
       "apk": {
-        "name": "AIDE-v3.4.1-release.apk",
-        "size": 63375830,
-        "download": "https://github.com/ALKYH/AIDE/releases/download/v3.4.1/AIDE-v3.4.1-release.apk",
+        "name": "AIDE-v3.5.4-full.apk",
+        "size": 175975371,
+        "download": "https://github.com/ALKYH/AIDE/releases/download/v3.5.4/AIDE-v3.5.4-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.BLUETOOTH",
+            "maxSdk": 30
+          },
+          {
+            "name": "android.permission.BLUETOOTH_CONNECT"
           },
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -7664,13 +7671,101 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 37,
-        "downloadCount": 1,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f"
         ]
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "AIDE-v3.5.4-lite.apk",
+          "size": 8804633,
+          "versionCode": "24",
+          "versionName": "3.5.4",
+          "download": "https://github.com/ALKYH/AIDE/releases/download/v3.5.4/AIDE-v3.5.4-lite.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.BLUETOOTH",
+              "maxSdk": 30
+            },
+            {
+              "name": "android.permission.BLUETOOTH_CONNECT"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.RECORD_AUDIO"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "android.permission.VIBRATE"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 29
+            },
+            {
+              "name": "com.alky.aide.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "com.alky.aide.permission.DEBUG_PROJECT"
+            },
+            {
+              "name": "com.alky.aide.python.RUN"
+            },
+            {
+              "name": "com.termux.permission.RUN_COMMAND"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 37,
+          "downloadCount": 2,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f"
+          ]
+        }
+      ]
     },
     {
       "name": "TVPilot",
@@ -36661,24 +36756,24 @@
       "name": "王者骑行助手（tailg-cast）",
       "shortDescription": "面向支持无线投屏 / BLE 互联的电动车 TFT 仪表开发板与车机的 Android 客户端，基于 **Kotlin + Jetpack Compose + Material 3** 构建。",
       "longDescription": "面向支持无线投屏 / BLE 互联的电动车 TFT 仪表开发板与车机的 Android 客户端，基于 **Kotlin + Jetpack Compose + Material 3** 构建。\n\n./gradlew :protocol:test :app:testDebugUnitTest :app:assembleDebug\n\nadb install -r app/build/outputs/apk/debug/app-debug.apk\n\n构建环境要求：**JDK 17**、**Android SDK 36**（首次运行由 Gradle Wrapper 自动配置）。\n\n仓库配置了 GitHub Actions 工作流（[.github/workflows/ci-release.yml](.github/workflows/ci-release.yml)）：",
-      "changelog": "### 新增\n- **导航中每分钟自动检查是否到达终点**：`NavAccessibilityService` 在投屏地图运行时每 `60s` 采样虚拟屏可见文本，由 `NavArrivalDetector` 识别高德/百度到达总结页（如「终点附近停车场」「找到目的地了吗」「用时XX分钟 + 最高XXkm/h」等），避开路线规划页与导航中界面；检测到到达后自动执行停止投屏、强退地图（`am force-stop`）、停止 `ProbeService` 后台服务（保留无障碍服务开启），并发送「已到达终点」提醒通知（同一次投屏去重）。\n- **桌面图标长按快捷方式**：新增 `start_nav`（「开始导航」）与 `stop_nav`（「停止导航」）静态快捷方式及无界面透明中转 `ShortcutActionActivity`，支持长按图标（或拖到桌面）一键启动投屏导航，或一键停止投屏、退出地图并停后台服务。\n- **通知栏点击进入 App**：为 `ProbeService` 的常驻前台通知与 `NavAccessibilityService` 的到达提醒通知补齐跳转 `MainActivity` 的 `PendingIntent`（`NEW_TASK | SINGLE_TOP | CLEAR_TOP`）。",
+      "changelog": "### 新增\n- **关于页添加 GitHub 入口**：在「设置 → 关于与免责声明」弹窗中新增 `GitHub`（`moonheart/tailg-cast`）信息行及「开源仓库」「问题反馈」两个按钮，点击可直接跳转浏览器打开仓库或 Issues 页面。",
       "package": "com.tailg.cast",
       "repository": "moonheart/tailg-cast",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.7.0",
-      "version": "0.7.0",
-      "versionName": "0.7.0",
-      "publishedAt": "2026-12-29T14:29:02Z",
-      "versionCode": "700",
-      "releaseUrl": "https://github.com/moonheart/tailg-cast/releases/tag/v0.7.0",
+      "releaseTag": "v0.7.1",
+      "version": "0.7.1",
+      "versionName": "0.7.1",
+      "publishedAt": "2026-12-30T13:48:29Z",
+      "versionCode": "701",
+      "releaseUrl": "https://github.com/moonheart/tailg-cast/releases/tag/v0.7.1",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 2,
       "apk": {
-        "name": "tailg-cast-v0.7.0-release.apk",
-        "size": 29456360,
-        "download": "https://github.com/moonheart/tailg-cast/releases/download/v0.7.0/tailg-cast-v0.7.0-release.apk",
+        "name": "tailg-cast-v0.7.1-release.apk",
+        "size": 29472740,
+        "download": "https://github.com/moonheart/tailg-cast/releases/download/v0.7.1/tailg-cast-v0.7.1-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_FINE_LOCATION",
@@ -36773,7 +36868,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 36,
-        "downloadCount": 1,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "e961fa37226871742183cbf469f5466ef1d45d2eed28918396c09fbdb8e011cb"
