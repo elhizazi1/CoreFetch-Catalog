@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T06:16:28.857717+00:00",
+  "generatedAt": "2026-12-30T06:46:32.748101+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -16633,23 +16633,23 @@
       "name": "UniRoot Next",
       "shortDescription": "One-tap KernelSU-Next &amp; KernelSU root for Samsung Galaxy &amp; Android GKI 2.0 devices",
       "longDescription": "One-tap KernelSU-Next &amp; KernelSU root for Samsung Galaxy &amp; Android GKI 2.0 devices\n\nNo PC • No unlocked bootloader • Samsung Knox stays 0x0\n\nMaintained by MahanYTT — continuation of UniRoot by kuuky\n\nIt ships a dual-flavor **DirtyFrag (`CVE-2026-43284`)** native engine with **8 pre-patched Samsung KDP / RKP / DEFEX kernel modules** for both **KernelSU-Next (`v3.4.2`)** and **KernelSU Classic (`v3.3.0`)**, alongside legacy `CVE-2026-43499` device profiles for older/specific targets.\n\nRoots directly from the app via CVE-2026-43284 using public IpSecManager APIs — no PC, no ADB, and no Shizuku required.\n\nSwitch seamlessly between KernelSU-Next (default, v3.4.2) and KernelSU Classic (v3.3.0) in-session with isolated JNI classloaders and 8 bundled Samsung KDP+DEFEX GKI modules.\n\n🔄 Hardened Start on Boot &amp; Safe Soft Reboot\n\nRe-roots automatically after first unlock via foreground shortService (with JobScheduler fallback on Android 15+), guarded by kernel boot_id. KernelSU-Next runs post-root page-cache/atrace cleanup and clean zygote restart so Zygisk &amp; LSPosed initialize reliably.\n\n📦 In-App App &amp; Smart ksud Updaters\n\nChecks GitHub Releases automatically with SHA-256 and APK signature verification. The ksud updater fetches newer upstream KernelSU-Next / Classic releases and patches the 8 bundled Samsung modules in-place on-device.\n\n📊 Live Device Telemetry &amp; Diagnostics\n\nAuto-detects marketing model, SoC, One UI version, GKI KMI, Knox bit, bootloader state, SELinux mode, installed managers, and method compatibility — with one-tap diagnostics copy and shareable run logs.",
-      "changelog": "## What's New in v5.4.4\n\n### KernelSU Next, Native Engine & Android 15–17 Boot Fixes (PR #6 by @henryliu443 + hardening)\n- **`libexpnext.so` fixes**: Switched `insmod` path to `/vendor/bin/insmod` for `vendor_modprobe` SELinux entrypoint compatibility, and dropped the unrecognized `--ro-partitions` flag for `ksud` Next 3.3.0 / 3.4.0 / 3.4.2.\n- **Safe KernelSU Next post-root cleanup & soft reboot**: Keeps `ksud`'s built-in `emulated_soft_reboot` disabled during `late-load` to prevent recursive `/system/bin/atrace` bind-mount storms (`ENOSPC`) and `surfaceflinger`/`apexservice` deadlocks on Android 17 / One UI 9. After root succeeds, `DfEngine.finishNextPostRoot()` drops page cache to restore `/system/bin/logcat`, drains any stacked `/system/bin/atrace` mounts in PID 1 and current namespaces, and performs a safe `setprop ctl.restart zygote` when **Auto soft reboot** is enabled.\n- **Android 15/16/17 Start on boot**: Migrated `DfBootService` to `shortService` (handling `BOOT_COMPLETED` post-unlock) with a `DfBootJobService` (`JobScheduler`) fallback, single-flight execution, `boot_id` + `BOOT_COUNT` duplicate-run guard (persisted immediately on engine success so Classic `emulated_soft_reboot` cannot loop), and coalesced service/job lifecycle handling.\n\n### Interface & Responsiveness Improvements\n- **Adaptive layouts across phones, foldables, landscape, and tablets**: Two-pane Home layout at `>=600dp` (with shared top-bar scroll behavior across both columns), split-pane Live Session + Run History workbench on Logs at `>=760dp`, compact `12dp` horizontal padding on narrow (`<360dp`) displays, centered bottom navigation (`max 560dp`), horizontal `safeDrawing` insets for landscape cutouts/nav bars, and proper `WindowCompat` edge-to-edge updates on configuration changes.\n- **Font-scale & overflow resilience**: Wrapping `FlowRow` headers and action chips across Home, Settings, and the App Update sheet; font-scale-aware segmented control and bottom bar heights; larger tap targets on compact actions; and window-height-proportional bottom sheets and dialogs via `LocalWindowInfo` (accurate in split-screen, foldables, and DeX).\n- **Smoother UI & log ergonomics**: Stable remembered `UniActions` and compatibility verdict, async saved-log loading off the main thread, idle-paused animations, keyed/memoized console lines, smart log auto-scroll that pauses when dragging upward (plus one-tap filter reset), clearer failure state detection in the DirtyFrag execution sheet, directional tab transitions, and Back navigation to Home.\n\n### Verification\n- Built and verified `app-release.apk` (`v5.4.4`, versionCode `309`, R8 minified).\n- **SHA-256 (`app-release.apk`)**: `f7387b72898407f7627c7108643ba3301f71c009874af4e2e9c364672d51eea2`",
+      "changelog": "## What's New in v5.5.5\n\n### KernelSU Next Full Soft-Reboot Pipeline (PR #7 by @henryliu443 + Review Fixes)\n- **Full `ksud soft-reboot` after verified cleanup**: Drops page cache to restore `/system/bin/logcat`, unmounts residual `/system/bin/atrace` mounts, verifies `/proc/1/mountinfo` cleanly (fail-closed on unreadable `mountinfo` or `grep` errors), and runs `/data/adb/ksud soft-reboot` when available — falling back to `setprop ctl.restart zygote` otherwise.\n- **Dropped legacy binary soft-reboot patch**: Removed `patchNextLateLoadSoftReboot` from `DfKsudUpdater` and replaced `applyNextSoftRebootMode` with a one-way sanitizer (`disableLegacyNextLateLoadSoftReboot`) covering bundled, dynamic, and custom Next binaries.\n- **Improved SU grant & boot UX**: Added `PostRootStatus` (`OK`, `SU_DENIED`, `CANCELLED`, `FAILED`), clear SU-grant prompts and non-100% status reporting when SU is denied, post-root log persistence to saved run logs, and an actionable boot notification with Direct Boot / `MainActivity` `PendingIntent` fallback and `POST_NOTIFICATIONS` request on API 33+.\n\n### Experimental Backends — Beta (Untested)\n- **Wacom HID (`CVE-2026-99491`)** and **POSIX CPU Timer (`CVE-2026-98260`)** backends added via Shizuku (shell UID 2000), manual-only, with normalized LF text asset staging, S23 AGZIF Wacom profile/symbol table, beta/experimental notices, and direct GitHub Issues links.\n\n### Security & Reliability Hardening\n- **Shizuku IPC & process supervision**: Fixed `ShizukuShell.start()` to bind `IShizukuService` directly (removing erroneous `ShizukuBinderWrapper`), added live Shizuku binder connect/death listeners, cached `stderr` and drained staging streams, added timeouts and cooperative coroutine cancellation across `WacomEngine`, `TimerEngine`, `RootEngine`, and `ShizukuShell`, and fixed `RootEngine.runDiagnosticCommand()` exit codes and `/proc/modules` pipe draining.\n- **Android 15–17 boot & lifecycle fixes**: Migrated `AutoRootService` from `dataSync` to `shortService` with `AutoRootJobService` fallback, `onTimeout`, overlay cleanup in `onDestroy()`, and `boot_id` deduplication; fixed `DFBridge` IPsec resource cleanup in `finally`; moved startup initialization and APK cleanup off the main thread.\n- **Download, parser & UI fixes**: Hardened `AppUpdater`, `GitHubSupport`, `DfKsudUpdater`, and `KsudNextProfiles` with HTTPS GitHub host allowlists, size bounds, path-traversal checks, and SHA-256 verification; shell-quoted profile paths and validated KASLR offsets; fixed `ProfileRules` numeric validation, `.gitattributes` binary preservation for `assets/df/ksud-next/*`, Wacom/Timer manager launching, dead Timer controls, log status badges (`Parked`, `Reboot-required`), Settings scroll target, safe URI opening, and accessibility touch targets/semantics.\n\n### Verification\n- Built and verified `:app:assembleDebug` and `:app:assembleRelease` (`v5.5.5`, `versionCode 315`, R8 minified, 50.1 MB).",
       "package": "com.example.universalsystemporter",
       "repository": "MahanYTT/UniRoot-Next",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v5.4.4",
-      "version": "5.4.4",
-      "versionName": "5.4.4",
-      "publishedAt": "2026-12-27T18:17:21Z",
-      "versionCode": "309",
-      "releaseUrl": "https://github.com/MahanYTT/UniRoot-Next/releases/tag/v5.4.4",
+      "releaseTag": "v5.5.5",
+      "version": "5.5.5",
+      "versionName": "5.5.5",
+      "publishedAt": "2026-12-30T03:36:17Z",
+      "versionCode": "315",
+      "releaseUrl": "https://github.com/MahanYTT/UniRoot-Next/releases/tag/v5.5.5",
       "githubStars": 7,
       "apk": {
         "name": "app-release.apk",
-        "size": 45527661,
-        "download": "https://github.com/MahanYTT/UniRoot-Next/releases/download/v5.4.4/app-release.apk",
+        "size": 52558893,
+        "download": "https://github.com/MahanYTT/UniRoot-Next/releases/download/v5.5.5/app-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.FOREGROUND_SERVICE"
@@ -16687,7 +16687,7 @@
         ],
         "minSdkVersion": 31,
         "targetSdkVersion": 37,
-        "downloadCount": 7,
+        "downloadCount": 29,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "cc22ee221cf1e5f0d88bafd6b638cac7cf671281341e0a04e0a3095d59b439e6"
