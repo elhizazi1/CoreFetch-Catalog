@@ -235191,7 +235191,7 @@
           "name": "MCP ADB Android Logger",
           "shortDescription": "Android Logcat monitoring and a read-only AI MCP bridge, using the **same shared N2K02 template** as mRadio and AAYouTube.",
           "longDescription": "Android Logcat monitoring and a read-only AI MCP bridge, using the **same shared N2K02 template** as mRadio and AAYouTube.\n\nThe release layout is **one Stable release** and **one Experimental release**, each published directly to GitHub Releases with **one Shizuku APK** (no grouped download releases). The canonical branches are `main` (stable) and `experimental` (experimental). Existing signed Shizuku APKs and their signing lineage must remain update-compatible.\n\nSee [Release channels and cleanup policy](docs/RELEASE_CHANNELS.md) for the rollout and deletion gates.\n\n1. Deploy **Worker** (not Cloudflare Pages/static site) from GitHub `main`: root directory `stable-relay`, build command **None**, deploy command `npx wrangler deploy`, Worker name `mcpadbandroidlogger` as defined in `stable-relay/wrangler.toml`.\n\n2. Add **runtime Secret** `DEVICE_TOKEN` with your own private 32–256 character secret and deploy it. The phone **Worker registration secret** must be exactly the same value.\n\n3. In Cloudflare **Domains**, copy the actual `https://..workers.dev` hostname. Append `/mcp`. Do not use GitHub Pages or the hidden Quick Tunnel URL.\n\n4. Android **Settings → MCP connection → Public MCP**: enter the complete Worker `/mcp` URL and **Worker registration secret**, tap **Save and connect → Start server → Reconnect tunnel**.\n\n5. When Android reports **Online**, add the single `/mcp` URL to a compatible remote MCP client using **OAuth + Dynamic Client Registration (DCR)**. Your separate existing **MCP client access key** remains unchanged and is entered only on the OAuth approval page.\n\nRequires JDK 17, Android SDK platform 37 and `N2K02_PACKAGES_TOKEN` with read:packages access to `N2K02/n2k02theme` and `N2K02/n2k02updater`:\n\nexport N2K02_PACKAGES_TOKEN='your_read_only_package_token'\n\n./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug\n\nThis repository's Actions secrets must be configured; secrets from other repositories are **not inherited**. CI uses its GitHub token as a fallback if both packages grant this repository access.",
-          "changelog": "## McpAdbAndroidLogger 5.4\nVersion code: 100787\n\n### What's new\n- Find crashes that Android still holds, and one app's older rows (#74)\n- Use less battery for the always-on connection (#73)\n- Read each app's battery estimate from the right columns (#72)\n- Light vibration feedback on buttons, switches and menus (#71)\n- More reliable in-app updates (shared theme 0.1.19, updater 0.1.46) (#70)\n- Add an offline smart log summary and steadier MCP reads (#68)\n- Experimental: recover Cloudflare relay and make Quit reliable (#69)\n- Experimental: LocalAdb connection and resilience parity (#66)\n- Experimental: select ADB or Shizuku using LocalADB connection controls (#65)\n- Migrate Logger OAuth to Cloudflare and harden multi-device diagnostics\n- ci: expire transient verification artifacts after seven days (#63)\n- CI: automatically prune obsolete Actions storage (#62)\n- Bump the \"all-dependencies\" group with 1 update across multiple ecosystems (#55)\n- test(releases): guard against both grouped and index release workflows\n- ci(releases): publish Shizuku stable/experimental directly without download-index releases\n- test(releases): enforce direct Shizuku stable and experimental publishing and updater track\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- docs(releases): document direct Shizuku Stable/Experimental publishing without grouped releases\n- fix(updater): select Shizuku-only stable baseline for experimental release naming\n- ci: stop running obsolete grouped-download contract test\n\n### Install\nInstall the signed APK from this release. Android will verify its signer.",
+          "changelog": "## McpAdbAndroidLogger 5.5\nVersion code: 100792\n\n### What's new\n- Emulator test: write log rows until they are stored and buried (#77)\n- Update AGENTS.md, shared rules for AI assistants [skip ci] (#78)\n- Use shared updater 0.1.49 (#75)\n- Add AGENTS.md, shared rules for AI assistants [skip ci] (#76)\n- Find crashes that Android still holds, and one app's older rows (#74)\n- Use less battery for the always-on connection (#73)\n- Read each app's battery estimate from the right columns (#72)\n- Light vibration feedback on buttons, switches and menus (#71)\n- More reliable in-app updates (shared theme 0.1.19, updater 0.1.46) (#70)\n- Add an offline smart log summary and steadier MCP reads (#68)\n- Experimental: recover Cloudflare relay and make Quit reliable (#69)\n- Experimental: LocalAdb connection and resilience parity (#66)\n- Experimental: select ADB or Shizuku using LocalADB connection controls (#65)\n- Migrate Logger OAuth to Cloudflare and harden multi-device diagnostics\n- ci: expire transient verification artifacts after seven days (#63)\n- CI: automatically prune obsolete Actions storage (#62)\n- Bump the \"all-dependencies\" group with 1 update across multiple ecosystems (#55)\n- test(releases): guard against both grouped and index release workflows\n- ci(releases): publish Shizuku stable/experimental directly without download-index releases\n- test(releases): enforce direct Shizuku stable and experimental publishing and updater track\n\n### Install\nInstall the signed APK from this release. Android will verify its signer.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -235225,18 +235225,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRkoFAABXRUJQVlA4ID4FAACwHwCdASqAAIAAPj0cjEOiIaGTTE4wIAPEswBoRxf/dNh86x+L35AdnhvT3v/GLpwjQ9eX738o/6T9EPQB90fuAfox/iuqL5gP1q/XP3a/RN6AH9d/snXC+gB5ZX7hfCn+2/7F/AB+wWaq9kmMzGkWgyzdKszhu6Djl08ExtO3ZQsuepPIMs7kAq4wxznZJWeYu9F07iUYfyfyMdO9TwGx7xszSEWu/YW+auofCZ4TNXd3BVMTIAOACAmrH0jgeHnUJxka9hZFMGm1k00Gjq5/rwRyA/FWkTfACIKO3PjCP0S7IusPyVjmlAvyt+2ne/tf7jUOACnSxRxNxKdFFEIYeNLdyqAAAP79RJl0im/JQSNBQAAIXi9RSVz+v59+STitXXsqaT9ZwGw/sOWB4k0mobHnnGBV5m0pgwOn75YznkiNPpTzF5x93xxcbbYpDTuspqCOPNtjU4V74AcANpW9ShhEpokbbVnwC8/Je76tJcr4kmMyzPwHOBenYpv7Zl0gLghpD0niXfdF2wF29qtP/kgpoOLlcjQiPDFO48F+Xljw1crWew8HiuC5TmUmkkLxLTiuN/zmKOGH5Y7h1CYieNK0yT+m+cHmQb+1TsSHFaQzUkeSuhs8Yi0waA7BXqOB2JgYkhIxpz9cnJPxnBnvSRo5rTmjvm5VfwFcFMs5xrrz1atSZjfyJ3t/G3cz1antmIcLbR/MailtyCTXAEpGEPJpqm87T+DxoGYpNicOq9NA/WJ/MRUpTilsjQkfbCMRX0gBdBGRmOCOYcldtQ/Io7+PissAEQ8JLcFWc24bMlC8xGfNwOKttSA8bBnM7G0LCsPPJu2Ggh0+NAy0mNoaCQgUQXNwdg1OD8yxFOC1Z75ybVVS07KBjjd4aQhul+nE7kwth0/Jk90sp+ohncugAuUIOYwVspv8RsccWW7Y3Jlilx4BXYmvx9wcavMZaZmEPo4cJS5YRN+MncPnhL2dAqq7LdNk3WvxnpxXgATa0tmZKQXWvcFbfhgYb9UQQYRDfkqblnrr5HKcnd3h64HHJkqcgCJp48lsRuDpgPEBoHDzaVoJmrt6An8c1iUhW4szYfwoVwQB7of6X4a8bQSDcYgnlX/cNwsEWZckQtvz+LYoC2oDEzF9iAEncmHh+TZCtVYMhbg4I0+9RznSsnlUtdx/MLTKyCLt/dXzCrKjGrZdEHP42Q5bagAG8mXHfQkrFfmH4PnKVZsA6wbVCFGKWG2MNDXDScn3LOKAv9NlKDgLOr4yLH07ajnyEiEBE/v+vzoLiWf4rMTHnZTfuFRlGcCYTA3fDj2smTYaO8ubbopl/oFKJY/NZq5waCSluK+ujJE8KS0GNiK94Rw/Vr6Zk+/oz/TjNx8P0O7tQ5gJ7ZplE+tW7+0os1xEiKA41KBqUCFuM/0Txo8s4Pg7hZr4jH+rfs9ACdqpcEynN4XI6Qet2R+X+nXr3/97Yuv/QPfBakgfIw6PrmFk5pzN/DLp8jCezCY8E3a0f05GY0Oe4tNWEyapVrQus8oWATaXc/dY3WBkEVHlxLb/BsD6ioSk4Vub3u1Mt6IA1I5gp7FtWp2465/2kjxfawqcHgi95yVwpXZe81uQB4xc26ics9A+hlM/Hogj5iPzwp0zt21hpYQ/lEvWd+hFqrDlZfURSB2mD/YOIUQLLSt11e1Fk4dmYALz/73Q9TeF4/esQR7nPiX8OmZQV9YMx6su2F5dIoTrpH145spkv6xSDuWSwT/w8w/0Djd8HRxFITusQ5/RerhN6TuIbosgAAAAAAAA",
-          "releaseTag": "shizuku-v5.4",
-          "version": "shizuku-v5.4",
-          "versionName": "5.4",
-          "versionCode": "100787",
-          "releaseUrl": "https://github.com/N2K02/McpAdbAndroidLogger/releases/tag/shizuku-v5.4",
-          "publishedAt": "2026-12-29T05:39:34Z",
+          "releaseTag": "shizuku-v5.5",
+          "version": "shizuku-v5.5",
+          "versionName": "5.5",
+          "versionCode": "100792",
+          "releaseUrl": "https://github.com/N2K02/McpAdbAndroidLogger/releases/tag/shizuku-v5.5",
+          "publishedAt": "2026-12-29T20:31:47Z",
           "apk": {
-            "name": "McpAdbAndroidLogger-SHIZUKU-5.4.apk",
-            "id": 963077921,
-            "download": "https://github.com/N2K02/McpAdbAndroidLogger/releases/download/shizuku-v5.4/McpAdbAndroidLogger-SHIZUKU-5.4.apk",
+            "name": "McpAdbAndroidLogger-SHIZUKU-5.5.apk",
+            "id": 967327173,
+            "download": "https://github.com/N2K02/McpAdbAndroidLogger/releases/download/shizuku-v5.5/McpAdbAndroidLogger-SHIZUKU-5.5.apk",
             "size": 29739048,
-            "sha256": "de8d48f01117e424f250a312f30d69a080ec0224ef3cc90b94e847836a0a78c7",
+            "sha256": "ca959d2495c93f4b7fa8cf814716affebcb97ed746c80e615d88c7d1e149397b",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "efd54002a33191e0c4206e2cd68575f2e175a0b4b4dd82c9a778c757aa13e56c"
@@ -235296,7 +235296,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 1
+            "downloadCount": 4
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -344913,7 +344913,7 @@
           "name": "DriveSanity",
           "shortDescription": "Live driving data on your phone and on your car's Android Auto screen: speed, braking,",
           "longDescription": "Live driving data on your phone and on your car's Android Auto screen: speed, braking,\n\ng-force, RPM, gear, fuel economy and engine temperatures.\n\n(open this link on your phone), open it, tap **Install** and allow location. That's all for the phone.\n\nFor the car screen too, start **Shizuku** once (a helper app), then tap **Enable for Android Auto**\n\non Home. DriveSanity installs itself so Android Auto lists it. [Steps and fixes](docs/guide/install.md)\n\nDrag the dots and click through on the [interactive map](docs/map.html), or pick a page below.\n\nNothing here has been verified in a real car unless a page says so.",
-          "changelog": "New Trips and map, any car, and fixes before launch (#92)\n\n**New look for Trips and Home**\n- Each drive is a card with its numbers and the shape of the road it took. The newest 15 come first; Show Older Drives loads more.\n- A drive opens on a real map, with the road you took green where you were slow and red where you were fast.\n- The tabs are in a rounded bar, Record is a button in the middle of Home, and each tab has a faint tint of your chosen colour at the top.\n\n**A new map**\n- The app draws the roads, water, parks and names itself, in its own dark colours. Names stay upright while the map turns.\n- The map comes from OpenFreeMap, which has no limit on use.\n\n**Easier for a new person, whatever they drive**\n- Getting started asks what you drive. If your car isn't listed, pick \"Another petrol car\" or \"Another diesel car\" and the app learns its gears.\n- A new install starts in miles or km/h to match your phone's region. If you're updating, your car and units stay as they were.\n- The location button opens the right settings page when location is switched off or was refused.\n\n**Fixed**\n- Directions measure distance by road, so the distance to a turn is right around bends, and a turn passed at speed is no longer missed.\n- The drive being recorded no longer shows up in Trips half finished.\n- The map failed to load on phones set to languages with their own digits, such as Arabic.\n- When a free service is busy or there's no internet, the app says so in plain words and waits before trying again.\n- Weather is fetched every half hour, and speed limits are kept on the phone for a month.\n- The Mazda-only readings are no longer offered for other cars.\n\n**Privacy**\n- A new page lists what leaves your phone and where it goes. It's in Settings → About.\n\nAddress search, directions, speed limits and weather still come from small free services shared with other apps, so they can be slow or unavailable at busy times. This version was tested on a computer, not on a phone or in a car.\n\nInstall DriveSanity.apk on your phone. Installing over an older version keeps your settings and recordings.",
+          "changelog": "1.7.0: car screens that fit every display, a plainer Gauges, and an experimental Cluster (#94)\n\n**Car screens that fit the space they get**\n- Every screen now has a layout for each shape of display: ultra-wide, ordinary, upright, and the narrow space beside Android Auto's own cards. In a narrow space, screens show fewer readings in larger type. Before, Music and 0–60 turned into the gauges there, and the OBD2 rows printed on top of each other.\n- When there isn't room for every reading, one that's out of range always gets a place.\n- While a song plays, Gauges, Cluster and Map show it. The next turn comes first if you're navigating. You can turn this off in Settings → Car screens → Song on the driving screens.\n- The map turns light by day, following Android Auto's day and night setting. Turn it off with Light map by day.\n- If your car can't list every screen at once, the rest are behind a More button.\n\n**Gauges**\n- Redrawn to be plainer: one flat rev bar, a larger speed with the gear beside it, and readings in columns split by thin lines.\n\n**Cluster (experimental)**\n- A new screen, listed after Gauges. The revs climb both sides of the speed and meet over the top at the redline. The side panel shows the next turn or the song, and otherwise your last 20 seconds of throttle and speed.\n\n**Fixes**\n- Retro's bars no longer cover the speed on smaller displays.\n- Map's revs no longer run into the gear, and long OBD2 values are no longer cut off.\n\nMidnight and 80s Digital haven't changed. These layouts haven't been tried in a car yet.\n\nInstall DriveSanity.apk on your phone. Installing over an older version keeps your settings and recordings.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -344949,18 +344949,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.6.0",
-          "version": "1.6.0",
-          "versionName": "1.6.0",
-          "versionCode": "10600",
-          "releaseUrl": "https://github.com/byjoelsamuel/DriveSanity/releases/tag/v1.6.0",
-          "publishedAt": "2026-12-28T08:22:20Z",
+          "releaseTag": "v1.7.0",
+          "version": "1.7.0",
+          "versionName": "1.7.0",
+          "versionCode": "10700",
+          "releaseUrl": "https://github.com/byjoelsamuel/DriveSanity/releases/tag/v1.7.0",
+          "publishedAt": "2026-12-29T20:34:44Z",
           "apk": {
             "name": "DriveSanity.apk",
-            "id": 957164089,
-            "download": "https://github.com/byjoelsamuel/DriveSanity/releases/download/v1.6.0/DriveSanity.apk",
-            "size": 14200025,
-            "sha256": "1a0c880de5072147882a7ffa168f5ed87c670ab1d0f4a80d744288883b818446",
+            "id": 967343472,
+            "download": "https://github.com/byjoelsamuel/DriveSanity/releases/download/v1.7.0/DriveSanity.apk",
+            "size": 14216409,
+            "sha256": "dca4db13caef98032ee3f701fb55b936e5be4de4476869cda1175b85115ee0d5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "2b246be763f753a2dc47848e54f6967fc4cea98af06909b27ade39b77faaeffa"
@@ -345019,7 +345019,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 4
+            "downloadCount": 5
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -647480,6 +647480,95 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2589,
+      "totalApps": 938,
+      "sourceTypes": {
+        "open_source": 360,
+        "source_available": 532,
+        "source_unverified": 37,
+        "no_source_found": 9
+      },
+      "roles": {
+        "mandatory": 762,
+        "optional": 172,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 896,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 712,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 125,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-30T00:02:21.521211+00:00",
+      "checked": 3,
+      "apiRequests": 6,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
