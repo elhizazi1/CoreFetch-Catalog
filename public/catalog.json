@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T15:01:47.292469+00:00",
+  "generatedAt": "2026-12-31T15:31:25.020458+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -86505,25 +86505,25 @@
       "name": "Arknights Mower Android",
       "shortDescription": "在安卓本机运行 Mower Python 后端，共用原版 Mower WebUI，通过 Shizuku 创建后台明日方舟显示器，并调用 **MAA 官方 Android ARM64 核心**。无需电脑持续连接。",
       "longDescription": "在安卓本机运行 Mower Python 后端，共用原版 Mower WebUI，通过 Shizuku 创建后台明日方舟显示器，并调用 **MAA 官方 Android ARM64 核心**。无需电脑持续连接。\n\n安卓应用 UID 下的 Python + 原版 Mower（PRoot / Linux 用户态）\n\nShizuku 后台服务：官方 Android MaaCore + 显示器、截图、触控\n\nAndroid `.so` 使用 Bionic，不能由 Linux 用户态 Python 直接通过 ctypes 加载。因此 Python 适配器保留 Mower 使用的 Asst 调用方式，由 Android 原生服务加载官方库并转发回调。它实现的是当前 Mower 所需接口，并非官方 Python API 的完整替代。\n\n`MAAComponent-v6.21.4-android-arm64.tar.gz` 包含核心、原生控制器和 NCNN OCR 资源，但没有 Python 绑定。构建和更新直接使用官方包中的 NCNN 模型，不再提供旧 ONNX OCR 模型的本地转换。MaaCore 使用所选版本的官方二进制，Android 原生控制库固定采用 MaaFramework v5.15.0，详见[运行时组件说明](docs/third-party-runtime.md)。版本、来源和 SHA-256 见 [UPSTREAM.json](UPSTREAM.json) 与 [组件锁定文件](scripts/maa-android.lock.json)。\n\n后台游戏能力参考 [MAA-Meow](https://github.com/Aliothmoon/MAA-Meow)，基于其中的后台显示、截图、预览与输入代码适配；本项目独立运行，并保留相关来源与许可证。\n\n1. 安装 ARM64 APK，建议预留至少 4 GB 空间。安装并启动 Shizuku，可通过无线调试或 Root 启动。\n\n2. 点击顶部「启动服务」并授予 Shizuku 权限。首次启动需要解压 Python 和 MAA 环境。\n\n3. 点击「游戏画面」进入后台显示器，登录明日方舟。默认仅查看画面，不影响调度。点屏幕边缘的「菜单」，再点「手动操作」暂停 Mower 和 MAA。结束后按需恢复调度。\n\n4. 在原版 WebUI 中导入或编辑排班与任务。安卓自动管理 ADB、模拟器、截图方式和 MAA 路径；导入桌面配置会保留任务并覆盖设备连接参数。\n\n5. 使用「停止服务」或常驻通知停止运行；「软件设置 → 诊断日志」显示启动错误。\n\n服务就绪后，首页「假熄屏挂机」替代原「一键息屏」：确保系统唤醒，临时暂停自动熄屏，再关闭物理面板，不调用系统锁屏，也不需要悬浮窗权限。调度进入等待时继续保持假熄屏，并暂时阻止任务结束后的自动锁屏。重新进入应用、点击通知「恢复屏幕」、系统真正休眠或停止服务时会请求恢复面板和原自动熄屏时间。实体电源键仍按系统原行为处理；部分手机需要先短按一次，未亮屏时稍等再按一次，恢复后可能出现锁屏页面。旧版一键关屏已在三星 SM-G9880 / Android 13 上验证系统保持 Awake 及两次电源键恢复；本次新增的自动熄屏设置恢复和长期任务运行尚待实机验证，不能据此保证厂商系统不会冻结或限制游戏渲染。详见[假熄屏挂机说明](docs/meow-system-feature-review.md#假熄屏挂机)。",
-      "changelog": "Arknights Mower Android 0.2.32（versionCode 52）。\n\n正式版 APK 内置主仓 [Mower alpha v4.1.6-alpha.17.ga8009782](https://github.com/ArkMowers/arknights-mower/commit/a8009782dc66abde2eecd366a8afe34ed4cf2851) 和 MAA **v6.24.0-beta.1**。\n\n> 跑单设置提示：Android 推荐保持「跑单前置延时」5 分钟、「葛朗台缓冲时间」15 秒；前者为导航选人留余量，后者为确认入驻留余量。两项均可自行修改；设备较慢时可适当增加。\n\n本期包含宿主功能或运行环境更新，可更新 APK。\n\n<!-- maa-python-compatibility -->\nMAA Python **1.0.0**：从 Android v0.2.0 起，沿用至下一次 Python 兼容接口变更。\n\n适用起点：Mower v4.1.6-alpha.5 / MAA v6.17.5；本期构建兼容检查：Mower v4.1.6-alpha.17.ga8009782 / MAA v6.24.0-beta.1。\n相同接口内容不提示更新；仅提高 APK、Mower 或 MAA 版本不会制造新的 Python 接口版本。\n<!-- /maa-python-compatibility -->\n\n## 宿主更新\n\n- 游戏退出且虚拟屏已空时清理识别残影。系统拒绝游戏静音时尝试单独调整游戏播放器音量。诊断日志增加系统可提供的后台进程和 MAA 原生崩溃堆栈。\n- 「后台游戏」新增实验性 MAA 独立进程，默认关闭，重启服务后生效。核心退出或调用超时时尝试保留游戏画面并重载核心，中断的任务不会自动重放。\n- 华为、荣耀手机遇到防误触遮罩时，可在「屏幕与唤醒」开启临时关闭防误触，唤醒或解锁结束后尝试恢复原设置。改善部分系统过滤后台日志时的诊断信息。\n\n- 修复最新截图读取失败时可能退回较早画面的问题。Android 诊断日志增加 MAA 核心版本、截图帧龄、回退次数和触控时间。\n- MAA 连接期间会检查服务停止和手动接管状态。后台进程断开时取消核心切换。\n- 自动解锁会等待主屏亮起，输入前若再次黑屏会补亮一次。手机重启后清理旧的定时唤醒预约。系统文件选择器不可用时显示提示。\n\n- 游戏画面的顶部工具栏改为可拖动的悬浮球，展开菜单也不会缩小画面。点「菜单」再选「手动操作」即可接管游戏。点绿色「手动」可输入文字、返回游戏上一级或结束手动操作。\n\n- 缩小 APK 体积，移除内置 Python 运行包中不再使用的模型转换工具。首次启动仍可离线安装。\n\n- 参考 MAA-Meow 适配 Android 14 及以上版本的触控状态恢复，修复虚拟屏休眠后重连和后台进程异常退出后的屏幕、静音恢复问题。\n- 游戏画面按需转换，画中画预览上限为 20 FPS。手动操作时可向有独立焦点的虚拟屏输入文字。\n- 修复启动 MAA 期间停止服务或手动接管后仍可能启动任务的问题。MAA 运行期间保留当前游戏连接，优化 ARM64 截图转换。\n- 增加游戏退出原因提示和厂商后台设置入口。「定时唤醒保护」和「小米主屏防变暗」默认关闭。\n\n- 补齐卫戍协议在 Android 后台显示器上拖放干员和大型任务停止时关闭游戏的设备接口。\n\n- MAA 核心更新后自动重建空闲的后台进程并加载新核心，Mower 服务和 WebUI 保持运行；后台游戏显示器会重建，正在运行的游戏重新连接。失败时保留安装结果并提示恢复操作。\n\n- 修复新版 MAA 任务目录下活动导航热加载不生效的问题；导航在任务启动前加载，无需重启服务，加载失败时恢复原导航文件并报告错误。\n\n- 首次安装或升级 APK 后，打开主页显示当前版本的更新日志，离线可读；点击「知道了」后不再自动弹出，可从「软件设置 → 关于软件 → 更新日志」重看。\n\n- 支持主仓格式 2 的完整 Mower 更新包：Python 解释器与依赖随 Mower 热更新，解压显示进度，启动成功后清理旧版本，失败下次启动回退。首次使用需 versionCode ≥ 29 的 APK，用户配置与 MAA 不受覆盖。\n- 仅 Android 的「检查 MAA 更新」同时检查 MAA Python 兼容接口；检查并行且错误独立，仅接口内容变化时提示更新，保留手动导入。\n\n- 修复首次启动 Python 超时：MAA 校验和解压归入原生资源准备，显示进度条，完成后再启动 Python；保留配置及回退事务，中断后可重新准备。\n- 启动日志记录具体初始化阶段及停滞堆栈；持续推进的初始化不会再被固定一分钟限时中止。\n- 发行 APK 文件名包含版本号与 ARM64 架构；修复 CI 尝试安装已下架 SDK tools 包的问题。\n- 修正游戏声音恢复：区分系统默认允许与显式 default，清理旧版残留记录，避免强退时再次写回 default 静音；独立后台进程在收到主进程死亡通知后执行恢复，恢复失败显示错误。真实强退后的声音效果仍需实机确认。\n- 诊断日志完整导出已有日志文件，保留访问令牌脱敏，时间范围仅筛选附带截图；支持预览大小与清理，不再等待额外的系统日志采集。原生 MCP 诊断入口需用户手动启用。\n- 关闭 MCP 诊断接口时等待监听线程退出，避免关闭返回后端口仍短暂接受连接。\n- 原生主页与设置支持竖屏，旋转时保留 WebUI 与表单；记录网络状态变化以便排查更新连接。\n- 覆盖安装后首次启动服务应用 APK 内置的 Mower 与 MAA，保留排班、配置及局域网设置；普通重启保留后续热更新。\n- 自动发行使用 main 上的宿主修复。Mower 有官方 Android 更新 ZIP 时优先使用官方归档；实际组件版本与构建来源见本页上方及 distribution.json。\n- APK 沿用原签名。需要 Android 8.1+、ARM64，以及可用的 Shizuku / Root 授权；首次启动需解压运行资源。\n\n历史版本说明保留在仓库 docs/android-release-history.md。版本、组件及 Python 接口适用范围由本次构建元数据生成，不沿用旧版固定版本文字。\n\n\n附件包含 APK、Python 兼容 ZIP、android-release.json 和 distribution.json。后两者记录版本、兼容范围与构建来源。GitHub 提供文件摘要，不另附 SHA256 文件。\n\nAPK 更新需系统安装确认；Mower、MAA 和 Python 接口可分别更新。内置资源随发行更新；需要较低组件版本时请自行使用对应更新包回退。",
+      "changelog": "Arknights Mower Android 0.2.33（versionCode 53）。\n\n正式版 APK 内置 Mower 主仓发行版 **v4.1.6-alpha.18** 和 MAA 公测渠道组件 **v6.24.0-beta.2**。\n\n> 跑单设置提示：Android 推荐保持「跑单前置延时」5 分钟、「葛朗台缓冲时间」15 秒；前者为导航选人留余量，后者为确认入驻留余量。两项均可自行修改；设备较慢时可适当增加。\n\n本期仅刷新内置组件，已安装相同宿主的用户无需更新 APK，可在 WebUI 分别更新组件。\n\n<!-- maa-python-compatibility -->\nMAA Python **1.0.0**：从 Android v0.2.0 起，沿用至下一次 Python 兼容接口变更。\n\n适用起点：Mower v4.1.6-alpha.5 / MAA v6.17.5；本期构建兼容检查：Mower v4.1.6-alpha.18 / MAA v6.24.0-beta.2。\n相同接口内容不提示更新；仅提高 APK、Mower 或 MAA 版本不会制造新的 Python 接口版本。\n<!-- /maa-python-compatibility -->\n\n沿用现有宿主功能；本期更新内容为上述内置组件版本。\n\n附件包含 APK、Python 兼容 ZIP、android-release.json 和 distribution.json。后两者记录版本、兼容范围与构建来源。GitHub 提供文件摘要，不另附 SHA256 文件。\n\nAPK 更新需系统安装确认；Mower、MAA 和 Python 接口可分别更新。内置资源随发行更新；需要较低组件版本时请自行使用对应更新包回退。",
       "package": "io.github.alexsun0.mower.android",
       "repository": "ALEXsun0/arknights-mower-android",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.2.32",
-      "version": "0.2.32",
-      "versionName": "0.2.32",
-      "publishedAt": "2026-12-29T15:47:59Z",
-      "versionCode": "52",
+      "releaseTag": "v0.2.33",
+      "version": "0.2.33",
+      "versionName": "0.2.33",
+      "publishedAt": "2026-12-31T11:20:02Z",
+      "versionCode": "53",
       "icon": "https://raw.githubusercontent.com/ALEXsun0/arknights-mower-android/db8b4588dada6556305cd580fd7735cea0213c43/android/app/src/main/res/drawable-nodpi/mower_logo.png",
       "banner": "https://raw.githubusercontent.com/ALEXsun0/arknights-mower-android/db8b4588dada6556305cd580fd7735cea0213c43/runtime/arknights_mower/resources/navigation/biography/OF_banner.png",
-      "releaseUrl": "https://github.com/ALEXsun0/arknights-mower-android/releases/tag/v0.2.32",
+      "releaseUrl": "https://github.com/ALEXsun0/arknights-mower-android/releases/tag/v0.2.33",
       "githubStars": 9,
       "apk": {
-        "name": "arknights-mower-android-v0.2.32-arm64.apk",
-        "size": 354856859,
-        "download": "https://github.com/ALEXsun0/arknights-mower-android/releases/download/v0.2.32/arknights-mower-android-v0.2.32-arm64.apk",
+        "name": "arknights-mower-android-v0.2.33-arm64.apk",
+        "size": 356447543,
+        "download": "https://github.com/ALEXsun0/arknights-mower-android/releases/download/v0.2.33/arknights-mower-android-v0.2.33-arm64.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -86564,7 +86564,7 @@
         ],
         "minSdkVersion": 27,
         "targetSdkVersion": 28,
-        "downloadCount": 12,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ef5cdb073be86dc57c7e0a40aff7aef3d6cbdde2b69d63365b83d7f486205cd7"
