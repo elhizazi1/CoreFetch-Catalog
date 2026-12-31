@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T16:01:28.000406+00:00",
+  "generatedAt": "2026-12-31T16:16:28.713624+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -93913,19 +93913,19 @@
     {
       "name": "Mireu",
       "shortDescription": "Share what you watch, read and play on Discord from your Android phone or tablet.",
-      "longDescription": "Share what you watch, read and play on Discord from your Android phone or tablet.\n\nBrowse in Nuvio, start an episode, then pause. Your Discord card changes with you. Friends can use **👀 FindIt** to look up the title.\n\nPhone screenshots from testing. The beta removes the idle “Ready to share” line.\n\n1. Install [Mireu.apk](https://github.com/emsshere/Mireu/releases/latest/download/Mireu.apk). Android displays version **1.0.0** for this beta.\n\n2. Follow setup, connect Discord and enable activity sharing in Discord. Grant the access Mireu requests for your chosen app.\n\n3. Pick one app under **Apps**. For Nuvio, choose **Standard** or **Enhanced**. Disable any other Discord integration that publishes the same activity.\n\n4. Tap **Start sharing** and open the selected app. Use **Activity → Customize presence** to edit the text, artwork and buttons. Check links from another Discord account if they are hidden on your own profile.\n\nTap your avatar to manage the linked account. **Stop sharing** clears your activity. **Settings → Check for updates** shows the next release and its changes before Android asks you to install it.\n\nInstall and start [Shizuku](https://shizuku.rikka.app/guide/setup/), then authorize Mireu when prompted. Shizuku is required for automatic experience detection only. You may need to start it again after restarting Android.\n\nJoin a game to see its public experience link. Leaving returns to **On mobile** with browsing enabled. A brief switch to another app pauses sharing and can preserve the timer on return. Detection depends on the events Roblox exposes.\n\nUse JDK 17, Gradle 8.11.1, Android SDK 35 and Build Tools 35.0.0. Run `gradle assembleDebug` for the preview without Discord connectivity.\n\nFor Discord, obtain the official Android Discord Social SDK separately and put `discord_partner_sdk.aar` in the project root. Install NDK 28.2.13676358 and CMake 3.22.1, then run `gradle assembleRelease -Pdiscord`. Sign your own build separately. A differently signed build cannot update the official installation.",
-      "changelog": "Mireu B-1.0.0 is the first public beta for Android phones and tablets.\n\n## What's included\n- Share movies and series from Nuvio Standard, Nuvio Enhanced and Stremio, with movie genres and clearer pause details.\n- Show YouTube videos, Mihon reading progress and Roblox experiences. Automatic Roblox game detection needs Shizuku.\n- Customize text, artwork and links, then preview your Discord activity.\n\n## Fixes\n- Leaving a Roblox game now returns to On mobile when browsing is enabled. Switching apps briefly can preserve the active game.\n- Removed the idle Ready to share message and improved wide-screen layouts.\n\n## Before installing\nDownload Mireu.apk for Android 9+ ARM64. Existing testers can use Settings → Check for updates. Android reports version 1.0.0.\n\nThis is beta software. Some activity, artwork or game details may be missing or incorrect. Please report issues with your Android version, device and steps to reproduce.",
+      "longDescription": "Share what you watch, read and play on Discord from your Android phone or tablet.\n\nSee [release notes](RELEASE.md) for all changes.\n\nBrowse in Nuvio, start an episode, then pause. Your Discord card changes with you. Friends can use **👀 FindIt** to look up the title.\n\nPhone screenshots from testing. Mireu removes the idle “Ready to share” line.\n\n1. Download [Mireu.apk](https://github.com/emsshere/Mireu/releases/latest/download/Mireu.apk). Android reports **1.0.8 (89)** and package `app.presence`. Existing official installations can update in place.\n\n2. Follow setup, connect Discord and enable activity sharing in Discord. Grant the access Mireu requests for your chosen app.\n\n3. Pick one app under **Apps**. For Nuvio, choose **Standard** or **Enhanced**. Disable any other Discord integration that publishes the same activity.\n\n4. Tap **Start sharing** and open the selected app. Use **Activity → Customize presence** to edit the text, artwork and buttons. Check links from another Discord account if they are hidden on your own profile.\n\nTap your avatar to manage the linked account. **Stop sharing** clears your activity. **Settings → Check for updates** shows the next release and its changes before Android asks you to install it.\n\nFor the best Mihon detection and automatic Roblox experience detection, install and start [Shizuku](https://shizuku.rikka.app/guide/setup/), then grant Mireu access. Select **Mihon detection** before sharing to enable enhanced detection. Mihon's standard accessibility-based detection can still work without Shizuku. The Hide NSFW setting disables the enhanced browsing fallback when screen details are unavailable.\n\nInstall and start [Shizuku](https://shizuku.rikka.app/guide/setup/), then authorize Mireu when prompted. Shizuku is required for automatic experience detection only. You may need to start it again after restarting Android.\n\nJoin a game to see its public experience link. Leaving returns to **On mobile** with browsing enabled. A brief switch to another app pauses sharing and can preserve the timer on return. Detection depends on the events Roblox exposes.",
+      "changelog": "# Mireu B-1.0.8 — Stability & Customization Update\n\nAndroid version 1.0.8 (89). This public release includes the improvements from private builds through 1.0.7 (88), plus a version increment for testing in-app updates.\n\n## New features and interface\n\n- Customizable small Discord activity badges for Nuvio, Stremio, Mihon, YouTube and Roblox. YouTube badges appear during confirmed playback.\n- Tap artwork, the small badge or custom buttons directly in the Presence editor to edit them.\n- Compact activity-type selector and improved presence editor spacing.\n- Choose Nuvio Standard or Enhanced by tapping Nuvio in the Apps tab while sharing is off.\n\n## Mihon\n\n- Improved browsing, manga detail and reader detection, including optional Shizuku-assisted browsing detection.\n- Improved manga title recognition so synopsis text is not mistaken for a title.\n- More responsive page updates and recovery during temporary accessibility gaps.\n- Improved cover matching, retries and chapter-list artwork and badges, including GieGie publisher covers.\n- Existing Hide NSFW controls remain in place.\n\n## YouTube\n\n- Faster thumbnail matching when switching videos, with lookup starting during playback confirmation.\n- Reduced missing-ID cache time from four seconds to 300 milliseconds.\n- Improved background autoplay scheduling and reuse of verified video matches.\n- Added thumbnail timing diagnostics in the activity view. Discord controls final image display time.\n\n## Roblox\n\n- Fixed the missing default small badge during detected gameplay.\n- Shizuku-assisted automatic experience detection continues to support game names, artwork and links.\n\n## Installation and permissions\n\n- Android 9+ on ARM64. Download **Mireu.apk** from this release.\n- Existing official installations can update in place using the same signing certificate. Open Settings → Check for updates.\n- Start [Shizuku](https://shizuku.rikka.app/guide/setup/) and authorize Mireu for automatic Roblox experience detection and improved Mihon detection. Standard Mihon detection can operate without Shizuku.\n- Grant notification, usage and accessibility access as requested by the selected app.\n\nMireu remains beta software. Some activity or artwork may be unavailable depending on the supported app and network. Report issues with your device, Android version and reproduction steps.",
       "package": "app.presence",
       "repository": "emsshere/Mireu",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "1.0.0",
-      "version": "1.0.0",
-      "versionName": "1.0.0",
-      "publishedAt": "2026-12-30T16:53:50Z",
-      "versionCode": "81",
-      "releaseUrl": "https://github.com/emsshere/Mireu/releases/tag/1.0.0",
+      "releaseTag": "1.0.8",
+      "version": "1.0.8",
+      "versionName": "1.0.8",
+      "publishedAt": "2026-12-31T12:06:45Z",
+      "versionCode": "89",
+      "releaseUrl": "https://github.com/emsshere/Mireu/releases/tag/1.0.8",
       "topics": [
         "android",
         "android-tablet",
@@ -93943,8 +93943,8 @@
       "githubStars": 1,
       "apk": {
         "name": "Mireu.apk",
-        "size": 16355607,
-        "download": "https://github.com/emsshere/Mireu/releases/download/1.0.0/Mireu.apk",
+        "size": 16371991,
+        "download": "https://github.com/emsshere/Mireu/releases/download/1.0.8/Mireu.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -93979,7 +93979,7 @@
         ],
         "minSdkVersion": 28,
         "targetSdkVersion": 35,
-        "downloadCount": 5,
+        "downloadCount": 2,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "c12d54e7d2852126b70f2c574ad0071e3fda23c15dfab32fbd663ecce71009a4"
