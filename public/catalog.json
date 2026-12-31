@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T07:46:21.430286+00:00",
+  "generatedAt": "2026-12-31T08:01:29.347542+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -7576,26 +7576,26 @@
     },
     {
       "name": "AIDE",
-      "shortDescription": "Android 提供两个通用 APK。两版使用相同的包名、版本号、代码和发布签名，可以相互覆盖安装，无需先卸载。切换到精简版不会自动清除已部署的扩展。",
-      "longDescription": "Android 提供两个通用 APK。两版使用相同的包名、版本号、代码和发布签名，可以相互覆盖安装，无需先卸载。切换到精简版不会自动清除已部署的扩展。\n\n两个 APK 均适配 ARM64、ARMv7、x86_64 和 x86。Codex 运行库仅支持 ARM64，CPython 支持 ARM64 和 x86_64，安装组件时需要系统确认。离线语音支持全部四种架构。模型对话仍需配置可用的模型服务。外部 Termux、Android SDK 和 Gradle 依赖按项目另行准备。\n\n在 Android 上，可以从相册、浏览器或文件管理器分享材料给 AIDE，在对话里生成一份报告，再把整理步骤保存为工作流。想知道哪一步写入了报告，打开「任务记录」搜索报告路径即可。\n\nNative、Codex 和后台工作流共用工具定义与审批规则。执行前检查工具、运行环境和文件授权，保存前核对原件版本。每个工作流、对话轮次和工具调用都有对应记录，可以从一次写入追溯到发起它的对话。\n\n上述更新适用于 Android。iOS 3.5.2 仍是开发预览，提供本机编辑、模型对话和远程工作区。[查看 iPhone 的使用条件](#iphone)\n\n使用 Android SDK Build Tools 中的 `apksigner` 查看证书。\n\napksigner verify --print-certs AIDE-v3.5.4-lite.apk\n\n发布证书 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。这个值用于比对签名身份。校验 APK 文件本身时，请对照发布页里的 `SHA256SUMS.txt`。\n\n首次启动选「稍后设置」，保留本地助手。Hello World 自带 `tasks.md`，无需模型密钥、Root 或外部工具链。升级时沿用已有项目。\n\n1. 在「对话」发送 `/hello`。助手会读取清单，写入并回读 `report.md`。如出现审批，先核对路径和内容。\n\n2. 在「工作区」修改 `tasks.md` 的勾选状态并保存。再次发送 `/hello`，新报告会另存为 `report-2.md`，首份报告保留。\n\n3. 打开「设置 → 任务记录」，搜索 `report.md`，查看对应的执行步骤和文件变更。",
-      "changelog": "## Android 3.5.4 · 构建号 24\n\n两个 APK 都是通用安装包，选一个即可。沿用上版签名，可以直接覆盖升级。\n\n- [精简版 · Lite · 8.40 MiB](https://github.com/ALKYH/AIDE/releases/download/v3.5.4/AIDE-v3.5.4-lite.apk)　扩展按需下载。\n- [全扩展版 · Full · 167.82 MiB](https://github.com/ALKYH/AIDE/releases/download/v3.5.4/AIDE-v3.5.4-full.apk)　随包提供 Codex r2、CPython 3.13.16-3、Vosk 0.3.75 与普通话模型。首次启用时从本地部署。CPython 仍需确认系统安装。\n\n两个版本均支持 Android 10 及以上，覆盖 ARM64、ARMv7、x86_64 和 x86。Codex 仅支持 ARM64，CPython 支持 ARM64 和 x86_64。模型服务需要自行配置。外部 Termux 和项目构建依赖需另行准备。\n\n### 本次更新\n\n- 点击对话左上角 **AIDE** 进入 Zen 模式，收起导航、项目切换和时间线。再次点击或使用系统返回退出。Token 流默认开启，保留已保存的开关，Zen 模式下暂停显示。\n- 一轮回复下方的 **⋯** 可以复制原始 Markdown，查看含工具调用和等待时间的本轮用时。历史列表显示距上次互动的时间，新建、分支和压缩收进当前线程菜单。\n- 全局工作区左上角支持点按或横拖切换文件与变更监控。点已选中的文件图标或向下拖动可以打开目录。\n- 引导页提供组件入口。默认执行权限在设置中修改，对话内的临时选择随线程切换重置。完全访问仍需单独确认。\n- 允许助手维护技能后，Native 和 Codex 能从已验证的重复任务中提炼方法。长期偏好由「设置 → 上下文 → 记忆」控制，持久记忆默认关闭。\n- 「设置 → 关于 → 应用更新」可手动检查 GitHub 正式版，或在应用使用期间每天、每周自动检查。可关闭或限制为非计费网络。下载由用户发起，校验摘要和签名后交给系统安装。\n\n### 安装与核验\n\n首次引导可直接进入组件页。精简版可按需下载，完整组件包在全扩展版中可本地部署。下载后请对照 SHA256SUMS.txt 检查文件。随附的 Termux Bash 合规源码包无需安装。此次仅更新 Android。",
+      "shortDescription": "在 Android 文件管理器里把记录分享给 AIDE，选「添加到当前对话」。连接模型后，发送上面这段话。",
+      "longDescription": "在 Android 文件管理器里把记录分享给 AIDE，选「添加到当前对话」。连接模型后，发送上面这段话。\n\n助手处理资料时，你可以展开工具卡片看进度。完成后，点回复末尾的文件名检查写入的内容。每周都要做这件事？把这段对话[变成工作流](#automation)。\n\n两版可相互覆盖安装，切回精简版会保留已部署的扩展。**全扩展版不含大语言模型**，使用 Native 或 Codex 仍需连接模型服务。只想试试文件处理，可以先离线体验。\n\n使用 Android SDK Build Tools 检查发布证书。\n\napksigner verify --print-certs AIDE-v3.5.5-lite.apk\n\n发布证书 SHA-256 为 `f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f`。核对安装包文件本身时，请使用发布页的 `SHA256SUMS.txt`。\n\n首次引导选「稍后设置」，保留**本地助手**。新安装的 Android 版会打开 Hello World 示例项目，里面有一份周末出行清单。这个例子无需模型密钥、Root 或额外工具。\n\n1. 在「对话」发送 `/hello`。助手读取 `tasks.md`，统计进度，写入并回读 `report.md`。出现审批时先核对文件名和内容。\n\n2. 点回复中的 `report.md`，核对完成比例和待办事项。\n\n3. 到「工作区」打开 `tasks.md`，把「整理路线」前的 `[ ]` 改为 `[x]`，保存后再发一次 `/hello`。\n\n第一份报告仍在。想看它是怎么生成的，去「设置 → 任务记录」搜索 `report.md`。升级用户会保留原项目，也可以在项目根目录新建带有 Markdown 勾选项的 `tasks.md` 再试。\n\n在「设置 → 模型服务」选在线引擎，填写服务地址、模型 ID 和密钥，测试连接后保存。需要助手读写文件、运行脚本时，请确认模型和服务都支持工具调用。",
+      "changelog": "## AIDE 3.5.5 · Android\n\n这次更新修复了部分设备无法启动 CPython 的问题，并为 Native 和 Codex 增加了模型请求的指数退避重试。\n\n### 下载与升级\n\n| 安装包 | 如何选择 |\n| --- | --- |\n| [精简版](https://github.com/ALKYH/AIDE/releases/download/v3.5.5/AIDE-v3.5.5-lite.apk) · 8.41 MiB | Codex、CPython 和离线语音按需下载。 |\n| [全扩展版](https://github.com/ALKYH/AIDE/releases/download/v3.5.5/AIDE-v3.5.5-full.apk) · 167.83 MiB | 随包提供 Codex、CPython、Vosk 和普通话模型，首次使用时本地部署。 |\n\n两个通用 APK 均支持 Android 10 及以上，沿用原发布签名，可直接覆盖升级。Codex 需要 ARM64，CPython 支持 ARM64 和 x86_64，安装 CPython 组件时需在系统安装器确认。\n\n### 本次修复与改进\n\n- **CPython** 在应用自己的隔离进程中加载已校验的 v3 组件，减少系统限制跨应用连接造成的失败。分开计算解释器启动时间和脚本运行时间，脚本交付后不会自动重跑。\n- **模型服务** 在网络暂时中断、限流或服务暂时不可用时，默认最多重试 5 次，间隔为 0.5、1、2、4、8 秒。可在「设置 → 模型服务」调整至 0–8 次。取消、鉴权失败或已开始输出后不会自动重发。\n- **Codex** 修正启动配置校验，避免引擎与应用重复重试。\n- **对话** 新建入口回到历史面板右上角的「＋」。顶栏和悬浮面板沿用同一套主题色与渐变。\n- **变更监控** 监控文件和工具活动集中展示，文件行单独显示修改状态和时间。\n\n### 验证\n\n在小米 15（Android 17）上用本次修复的候选包分别通过 Native、Codex 在线对话调用 CPython 3.13.16，两者均得到正确结果。另用真机本地故障注入验证了 5 次退避和 HTTP 401 不重试。\n\n[SHA-256 校验文件](https://github.com/ALKYH/AIDE/releases/download/v3.5.5/SHA256SUMS.txt) · [Bash 对应源码](https://github.com/ALKYH/AIDE/releases/download/v3.5.5/AIDE-Termux-Bash-5.3.20-sources.zip) · [全部变更](https://github.com/ALKYH/AIDE/compare/v3.5.4...v3.5.5)",
       "package": "com.alky.aide",
       "repository": "ALKYH/AIDE",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v3.5.4",
-      "version": "3.5.4",
-      "versionName": "3.5.4",
-      "publishedAt": "2026-12-30T13:40:56Z",
-      "versionCode": "24",
-      "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v3.5.4",
+      "releaseTag": "v3.5.5",
+      "version": "3.5.5",
+      "versionName": "3.5.5",
+      "publishedAt": "2026-12-31T04:05:23Z",
+      "versionCode": "25",
+      "releaseUrl": "https://github.com/ALKYH/AIDE/releases/tag/v3.5.5",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 2,
       "apk": {
-        "name": "AIDE-v3.5.4-full.apk",
-        "size": 175975371,
-        "download": "https://github.com/ALKYH/AIDE/releases/download/v3.5.4/AIDE-v3.5.4-full.apk",
+        "name": "AIDE-v3.5.5-full.apk",
+        "size": 175987659,
+        "download": "https://github.com/ALKYH/AIDE/releases/download/v3.5.5/AIDE-v3.5.5-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -7671,7 +7671,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 37,
-        "downloadCount": 2,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f"
@@ -7679,11 +7679,11 @@
       },
       "variants": [
         {
-          "name": "AIDE-v3.5.4-lite.apk",
-          "size": 8804633,
-          "versionCode": "24",
-          "versionName": "3.5.4",
-          "download": "https://github.com/ALKYH/AIDE/releases/download/v3.5.4/AIDE-v3.5.4-lite.apk",
+          "name": "AIDE-v3.5.5-lite.apk",
+          "size": 8816921,
+          "versionCode": "25",
+          "versionName": "3.5.5",
+          "download": "https://github.com/ALKYH/AIDE/releases/download/v3.5.5/AIDE-v3.5.5-lite.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -7759,7 +7759,7 @@
           ],
           "minSdkVersion": 29,
           "targetSdkVersion": 37,
-          "downloadCount": 2,
+          "downloadCount": 3,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f1a61ee8bab571e1e9d4c60dd77e181d21fd9f2a00d42ae52a9aaaed941cba0f"
