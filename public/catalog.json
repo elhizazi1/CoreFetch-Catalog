@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T12:31:36.263303+00:00",
+  "generatedAt": "2026-12-31T12:46:21.302497+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -94548,20 +94548,20 @@
     },
     {
       "name": "ClipRelay",
-      "shortDescription": "手机（Android，无 root）、macOS、Windows、Linux、安卓平板之间复制即同步，",
-      "longDescription": "手机（Android，无 root）、macOS、Windows、Linux、安卓平板之间复制即同步，\n\n不在同一局域网也能用。服务端只有一个 WebSocket 中转，全部内容在客户端加密，\n\n┌──────────┐   sealed blob    ┌────────────────────┐   sealed blob   ┌──────────┐\n\n│ vivo 手机 │ ───────────────► │  relay (你的 VPS)  │ ──────────────► │ macOS    │\n\n│ (无 root) │ ◄─────────────── │  仅做扇出，不落盘  │ ◄────────────── │ Windows  │\n\n└──────────┘                  └────────────────────┘                 └──────────┘\n\n加密/解密只发生在两端：Argon2id + XChaCha20-Poly1305\n\n在 [软件下载站](https://apps.lioez.top/?app=cliprelay) 或 [GitHub Releases](https://github.com/lioez/cliprelay/releases) 下载当前版本。Android（「设置 → 关于 → 检查更新」）和 macOS（「设置 → 关于与更新 → 检查更新」）均支持同时检查下载站与 GitHub 的最新版本，并可任选任一渠道查看或下载。\n\nmacOS 菜单栏包为 Apple Silicon 构建、ad-hoc 签名。按本机策略在「隐私与安全性」中完成首次打开。Windows、Intel Mac 和 Linux 桌面 CLI 可按下文从源码构建。\n\ngit clone https://github.com/lioez/cliprelay.git\n\ncp .env.example .env && $EDITOR .env     # 填域名和邮箱\n\ncurl https://clip.example.com/healthz    # ok",
-      "changelog": "- 全新设计安卓与 macOS 界面，支持多套主题配色及深浅色跟随系统\n- 新增 Shizuku 增强通道，更新应用后可自动恢复后台同步免重授权\n- 新增「跳过系统敏感内容」统一开关，默认过滤密码与部分验证码\n- 新增选中文字直发剪贴桥及插件管理页，支持网络诊断等扩展功能\n- 修复 macOS 窗口无法拖动、顶栏菜单缺失及菜单栏图标异常消失问题",
+      "shortDescription": "Android 与 macOS 之间同步文字和图片，免 Root，不用换输入法。",
+      "longDescription": "Android 与 macOS 之间同步文字和图片，免 Root，不用换输入法。\n\n左侧是 Mac，右侧是 Android 模拟器。两端在网页上互相复制文字，最后可以看到各自的同步记录。动图以 1.5 倍速播放。\n\n普通模式也能在后台自动同步。演示中开启了可选的 **USB 文字增强**，直接监听系统剪贴板变化，减少应用静默复制文字时的漏同步。用 Mac 激活后即可拔线，手机重启后需重新激活。\n\n使用前需要自建中转或加入已有房间。只在同一 Wi-Fi 下用，可以在电脑上运行中转，见[部署指南的方式 C](docs/AI_DEPLOY.md)。\n\n如果你的电脑上有 **Codex / Claude Code / Antigravity / Cursor** 等 AI Agent，直接复制下面这段话发给它即可：\n\n前往 [软件下载站](https://apps.lioez.top/?app=cliprelay) 或 [GitHub Releases](https://github.com/lioez/cliprelay/releases) 下载（Android 和 macOS 均支持软件内检查更新）。\n\ngit clone https://github.com/lioez/cliprelay.git\n\ncp .env.example .env && $EDITOR .env   # 填写 CLIPRELAY_DOMAIN 与 ACME_EMAIL\n\ncurl https://你的域名/healthz           # ok\n\n更多文档：[部署说明](docs/deploy.md) · [AI 部署指南](docs/AI_DEPLOY.md) · [协议规范](docs/protocol.md) · [设计决策](docs/decisions.md) · [Android 说明](android/README.md) · [发布指南](docs/release-playbook.md)\n\nmake verify   # Rust (fmt/clippy/test) + macOS Swift test + Android unit test",
+      "changelog": "- 修复 macOS 用 PixPin、微信、Safari 等复制图片时手机收不到的问题\n- 修复安卓收内容后 3 秒内传图丢失、重复复制旧图被忽略及部分图片漏传\n- 优化安卓收图兼容性（WebP 自动转 PNG、独立缓存）与 Shizuku 断线重连\n- 优化 macOS 图片监听省电与防回声，同时继续避免文件引用被当文字同步",
       "package": "com.loez.cliprelay",
       "repository": "lioez/cliprelay",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.3.0",
-      "version": "0.3.0",
-      "versionName": "0.3.0",
-      "publishedAt": "2026-12-30T16:58:29Z",
-      "versionCode": "30",
-      "releaseUrl": "https://github.com/lioez/cliprelay/releases/tag/v0.3.0",
+      "releaseTag": "v0.3.1",
+      "version": "0.3.1",
+      "versionName": "0.3.1",
+      "publishedAt": "2026-12-31T08:34:31Z",
+      "versionCode": "32",
+      "releaseUrl": "https://github.com/lioez/cliprelay/releases/tag/v0.3.1",
       "embeddedIcon": "data:image/webp;base64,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",
       "topics": [
         "android",
@@ -94580,8 +94580,8 @@
       "githubStars": 1,
       "apk": {
         "name": "ClipRelay-android-release.apk",
-        "size": 11651086,
-        "download": "https://github.com/lioez/cliprelay/releases/download/v0.3.0/ClipRelay-android-release.apk",
+        "size": 11667470,
+        "download": "https://github.com/lioez/cliprelay/releases/download/v0.3.1/ClipRelay-android-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -94631,7 +94631,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 36,
-        "downloadCount": 2,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1eeb99832990ffd296f0a17c6fce0ba502a808c05c917d59999ec33830c3abbf"
