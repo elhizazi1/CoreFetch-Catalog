@@ -123541,15 +123541,15 @@
       "catalogStatsChecked": 1796754725
     },
     "1320836627": {
-      "last": 1797484891,
+      "last": 1798711281,
       "repo": {
         "name": "YaKtoTo/LLDroid",
         "description": "Autonomous AI agent for Android: Accessibility API, Kotlin/Compose UI, Python core, and a secure WSS connector for external agents",
         "branch": "master",
         "license": "Apache-2.0",
-        "pushed": "2026-12-19T18:28:00Z",
+        "pushed": "2026-12-31T09:28:53Z",
         "created": "2026-08-02T22:10:15Z",
-        "githubStars": 4,
+        "githubStars": 5,
         "topics": [
           "shizuku"
         ],
@@ -123566,12 +123566,330 @@
           "shizuku"
         ]
       },
-      "etag": "\"f327c1905e9d4973e6d1bf85397a87400091d7197bc2300485ffd1e6738c251d\"",
-      "apps": [],
+      "apps": [
+        {
+          "name": "LLDroid",
+          "shortDescription": "Autonomous AI agent for Android: sees the screen, taps, runs commands",
+          "longDescription": "LLDroid is an autonomous AI agent for Android 10+ that runs entirely on the phone, without a PC.\n\nThe agent sees the screen through the Accessibility API, plans steps, calls tools and verifies the result against a fresh screen. Type a task in the chat and watch every step: thoughts, tool calls and actions.\n\nFeatures:\n• Chat with the agent, conversation history, message queue, attachments (images and files), drafts, chat search and export.\n• Providers: Gemini, Claude, OpenAI, DeepSeek, NVIDIA NIM, OpenCode Zen and any OpenAI-compatible API. Model IDs are loaded from the provider API; keys are stored only on the device, encrypted with Android Keystore.\n• Device control: taps, swipes, drag, long press, text input, system keys, app launches, waits and screen change checks.\n• Observation: compact accessibility tree, full XML tree, screenshots, on-device OCR (Tesseract, Russian and English), regional OCR and vision model analysis.\n• Files: read, write, grep, tail, copy and move inside app storage and /sdcard.\n• Web search and webfetch through the configured provider (DeepSeek Search, SearXNG, Exa, Tavily, Brave, Serper, DuckDuckGo/Bing); localhost and private hosts are blocked by default.\n• Shell: plain, root (su) or Shizuku (shell UID) — only when enabled by the user. Background jobs, persistent sessions and terminal history.\n• Debian 13 (trixie) via PRoot without root for arm64, armv7, x86 and x86_64; apt and sudo work out of the box. On 16 KB page-size devices a bundled qemu-user is used.\n• Floating status badge with stop button and a connector for external agents over WSS/JSON-RPC (off by default).\n• Long-term memory between chats, context compaction, reasoning levels and model picker in the chat header.\n• Russian and English UI, Material Expressive 3, smooth transitions.\n\nPrivacy:\n• No ads, analytics, crash reporting or developer servers.\n• API keys, chat history, memory, attachments and logs stay local; Android backup is disabled.\n• Data is sent only to the AI provider you choose or the host you specify when you use the corresponding features.\n\nImportant:\n• Requires the accessibility service to be enabled and your own API key for the chosen provider (or a compatible local endpoint).\n• The app relies on proprietary cloud AI services (NonFreeNet anti-feature) and may request file and screen access to perform your tasks.\n• LLDroid is an experimental tool: verify important actions and keep backups of your data.\n\nLicense: Apache-2.0. Source code: https://github.com/YaKtoTo/LLDroid\nPrivacy policy: https://github.com/YaKtoTo/LLDroid/blob/master/docs/legal/PRIVACY_POLICY.ru.md",
+          "changelog": "LLDroid 1.0.0 — first stable release.\n\n- Audit stabilization; HMAC connector authentication.\n- UI v4: Liquid Glass, New chat, configured-provider model picker, Markdown/code.\n- Debian 13 (PRoot on 4 KB, qemu-user on 16 KB), apt/gcc/git/Python, /workspace.\n- Reliable model JSON, reasoning levels, OpenCode Zen, MCP client + MCP/Skills screens, local skills, diagnostics.\n- llama.cpp meta.n_ctx fix (#20).\n- 1.0.x: voice UI, WorkManager, SMS/calls, extra languages.",
+          "icon": "https://raw.githubusercontent.com/YaKtoTo/LLDroid/722380c66bcdec3390428a9f52bc4f59c0e64473/fastlane/metadata/android/en-US/images/icon.png",
+          "banner": null,
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "name": "Fastlane",
+            "shortDescription": "Fastlane",
+            "longDescription": "Fastlane",
+            "icon": "Fastlane",
+            "screenshots": "Fastlane",
+            "changelog": "Fastlane"
+          },
+          "fastlaneDescriptions": {
+            "en-us": {
+              "shortDescription": "Autonomous AI agent for Android: sees the screen, taps, runs commands",
+              "longDescription": "LLDroid is an autonomous AI agent for Android 10+ that runs entirely on the phone, without a PC.\n\nThe agent sees the screen through the Accessibility API, plans steps, calls tools and verifies the result against a fresh screen. Type a task in the chat and watch every step: thoughts, tool calls and actions.\n\nFeatures:\n• Chat with the agent, conversation history, message queue, attachments (images and files), drafts, chat search and export.\n• Providers: Gemini, Claude, OpenAI, DeepSeek, NVIDIA NIM, OpenCode Zen and any OpenAI-compatible API. Model IDs are loaded from the provider API; keys are stored only on the device, encrypted with Android Keystore.\n• Device control: taps, swipes, drag, long press, text input, system keys, app launches, waits and screen change checks.\n• Observation: compact accessibility tree, full XML tree, screenshots, on-device OCR (Tesseract, Russian and English), regional OCR and vision model analysis.\n• Files: read, write, grep, tail, copy and move inside app storage and /sdcard.\n• Web search and webfetch through the configured provider (DeepSeek Search, SearXNG, Exa, Tavily, Brave, Serper, DuckDuckGo/Bing); localhost and private hosts are blocked by default.\n• Shell: plain, root (su) or Shizuku (shell UID) — only when enabled by the user. Background jobs, persistent sessions and terminal history.\n• Debian 13 (trixie) via PRoot without root for arm64, armv7, x86 and x86_64; apt and sudo work out of the box. On 16 KB page-size devices a bundled qemu-user is used.\n• Floating status badge with stop button and a connector for external agents over WSS/JSON-RPC (off by default).\n• Long-term memory between chats, context compaction, reasoning levels and model picker in the chat header.\n• Russian and English UI, Material Expressive 3, smooth transitions.\n\nPrivacy:\n• No ads, analytics, crash reporting or developer servers.\n• API keys, chat history, memory, attachments and logs stay local; Android backup is disabled.\n• Data is sent only to the AI provider you choose or the host you specify when you use the corresponding features.\n\nImportant:\n• Requires the accessibility service to be enabled and your own API key for the chosen provider (or a compatible local endpoint).\n• The app relies on proprietary cloud AI services (NonFreeNet anti-feature) and may request file and screen access to perform your tasks.\n• LLDroid is an experimental tool: verify important actions and keep backups of your data.\n\nLicense: Apache-2.0. Source code: https://github.com/YaKtoTo/LLDroid\nPrivacy policy: https://github.com/YaKtoTo/LLDroid/blob/master/docs/legal/PRIVACY_POLICY.ru.md"
+            },
+            "ru-ru": {
+              "shortDescription": "Автономный ИИ-агент для Android: экран, тапы, команды",
+              "longDescription": "LLDroid — автономный ИИ-агент для Android 10+, который работает прямо на телефоне, без ПК.\n\nАгент видит экран через Accessibility API, планирует шаги, вызывает инструменты и проверяет результат по свежему экрану. Вы ставите задачу в чате и наблюдаете каждый шаг: мысли, вызовы инструментов и действия.\n\nВозможности:\n• Чат с агентом, история разговоров, очередь сообщений, вложения (изображения и файлы), черновики, поиск по чату и экспорт.\n• Провайдеры: Gemini, Claude, OpenAI, DeepSeek, NVIDIA NIM, OpenCode Zen и любой OpenAI-совместимый API. Модели загружаются из API провайдера; ключи хранятся только на устройстве в зашифрованном виде (Android Keystore).\n• Управление устройством: тапы, свайпы, drag, long press, ввод текста, системные клавиши, запуск приложений, ожидания и проверка изменений экрана.\n• Наблюдение: компактное дерево интерфейса, полное XML-дерево, скриншоты, локальный OCR (Tesseract, русский и английский), региональный OCR и анализ изображений моделью со зрением.\n• Файлы: чтение, запись, поиск, копирование и перемещение в приватном хранилище и /sdcard.\n• Веб-поиск и webfetch через выбранного провайдера (DeepSeek Search, SearXNG, Exa, Tavily, Brave, Serper, DuckDuckGo/Bing); запросы к localhost и приватным сетям по умолчанию заблокированы.\n• Shell: обычный, root (su) или Shizuku (UID shell) — только по включению пользователем. Фоновые задачи, сессии и терминал с историей.\n• Debian 13 (trixie) через PRoot без root для arm64, armv7, x86 и x86_64; apt и sudo работают из коробки. На устройствах с 16 KB страницами используется встроенный qemu-user.\n• Плавающий индикатор статуса с кнопкой остановки и коннектор для внешних агентов по WSS/JSON-RPC (выключен по умолчанию).\n• Долговременная память между чатами, сжатие контекста, уровни рассуждений и выбор модели в шапке чата.\n• Интерфейс на русском и английском, Material Expressive 3, плавные переходы.\n\nПриватность:\n• Нет рекламы, аналитики, crash-репортинга и собственных серверов.\n• API-ключи, история чатов, память, вложения и логи хранятся локально; резервное копирование Android отключено.\n• Данные передаются только выбранному вами провайдеру ИИ или указанному вами хосту при использовании соответствующих функций.\n\nВажно:\n• Для работы нужны включённая служба доступности и собственный API-ключ выбранного провайдера (либо совместимый локальный эндпоинт).\n• Приложение использует несвободные облачные ИИ-сервисы (anti-feature NonFreeNet) и может запрашивать доступ к файлам и экрану для выполнения ваших задач.\n• LLDroid — экспериментальный инструмент: проверяйте важные действия и храните резервные копии данных.\n\nЛицензия: Apache-2.0. Исходный код: https://github.com/YaKtoTo/LLDroid\nПолитика конфиденциальности: https://github.com/YaKtoTo/LLDroid/blob/master/docs/legal/PRIVACY_POLICY.ru.md"
+            }
+          },
+          "screenshots": [
+            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/722380c66bcdec3390428a9f52bc4f59c0e64473/fastlane/metadata/android/en-US/images/phoneScreenshots/01-chat-v4.png",
+            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/722380c66bcdec3390428a9f52bc4f59c0e64473/fastlane/metadata/android/en-US/images/phoneScreenshots/02-model-picker.png",
+            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/722380c66bcdec3390428a9f52bc4f59c0e64473/fastlane/metadata/android/en-US/images/phoneScreenshots/03-settings-v4.png"
+          ],
+          "package": "com.lldroid.agent",
+          "repository": "YaKtoTo/LLDroid",
+          "sourceType": "open_source",
+          "license": "Apache-2.0",
+          "shizukuRole": "mandatory",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/main/java/com/lldroid/agent/ShizukuBridge.kt"
+            ],
+            "sourceManifest": [
+              "ShizukuProvider"
+            ],
+            "apkManifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/lldroid/agent/V4;->d",
+              "Lcom/lldroid/agent/V4;->a"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
+          },
+          "embeddedIcon": "data:image/webp;base64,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",
+          "releaseTag": "v1.0.0",
+          "version": "1.0.0",
+          "versionName": "1.0.0",
+          "versionCode": "10000000",
+          "releaseUrl": "https://github.com/YaKtoTo/LLDroid/releases/tag/v1.0.0",
+          "publishedAt": "2026-12-31T08:41:54Z",
+          "apk": {
+            "name": "app-release.apk",
+            "id": 976931128,
+            "download": "https://github.com/YaKtoTo/LLDroid/releases/download/v1.0.0/app-release.apk",
+            "size": 35584932,
+            "sha256": "33eda5cb9002297cdff05536e23ce84fffd6371245003c2442f4943c2c72f65e",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "62732426f64d5a0601f02618d618d45fe40be02490fd37e85cd9d0210ac17205"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdk": 32
+              },
+              {
+                "name": "android.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "com.lldroid.agent.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 29,
+            "targetSdkVersion": 35,
+            "downloadCount": 10
+          },
+          "variants": []
+        }
+      ],
       "reviews": [],
-      "state": "no_release_apk",
+      "state": "indexed",
       "betaProbe": 1797484891,
-      "releaseAvailability": "no_stable_apk"
+      "assetDownloads": {
+        "v0.1.0/lldroid-0.1.0-debug.apk": 1,
+        "v0.2.0/lldroid-0.2.0-debug.apk": 8,
+        "v0.3.0/lldroid-0.3.0-debug.apk": 3,
+        "v0.4.0/lldroid-0.4.0-debug.apk": 3,
+        "v0.5.0/lldroid-0.5.0-debug.apk": 5,
+        "v0.5.1/lldroid-0.5.1-debug.apk": 1,
+        "v0.5.2/lldroid-0.5.2-debug.apk": 14,
+        "v0.6.0/lldroid-0.6.0-debug.apk": 7,
+        "v0.7.1/lldroid-0.7.1-debug.apk": 6,
+        "v0.8.1/lldroid-0.8.1-debug.apk": 2,
+        "v0.8.2/lldroid-0.8.2-debug.apk": 3,
+        "v0.8.3/lldroid-0.8.3-debug.apk": 19,
+        "v0.8.5/lldroid-0.8.5-debug.apk": 55,
+        "v0.9.0/app-debug.apk": 56,
+        "v0.9.0/app-debug.apk.sha256": 5,
+        "v1.0.0/app-release.apk": 10,
+        "v1.0.0/app-release.apk.sha256": 2
+      },
+      "binaryCache": {
+        "976931128": {
+          "package": "com.lldroid.agent",
+          "versionCode": "10000000",
+          "versionName": "1.0.0",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/lldroid/agent/V4;->d",
+            "Lcom/lldroid/agent/V4;->a"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.VIBRATE"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 32
+            },
+            {
+              "name": "android.permission.WRITE_SETTINGS"
+            },
+            {
+              "name": "com.lldroid.agent.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 29,
+          "targetSdkVersion": 35,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,UklGRl4KAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSMwDAAABCjoSKClypazqbrH1mRkm5OuDpRt8Pgazh2eYCyyjqfh3YDSXJ+SNlklT3VO5KIqYXF69zIyICcBSh6gElOMHztx570Hnq8QDMH3VeeCwA+MlAVEDrehQKGF058n2kx944BravnOUEIuwgsyAbSde7bJq7tcNMgYD0HdDVtXuqye2EQpbKbEiTF59zJpTr848cGG9lFn96iShiiuiIrRuf8CatM8DG0lZ/XaLUC1fHMHEhWes84kHfHJWuzCBkbhMRYnpGdZerQI0qM5MkxfL4iHemOUmZRYhkvPsjRjKZXCsfaPhlFmMSOy2lsolK3DwvvYbFaVD7x8kWyLD1GfqWYUJ18+myJakxJEu1ypQ0+4R+BJUNKVcq0hNu6BqURXt63CtQjXt7EO1iMI2PeRGxepqKGxBccTeYlfBusIsLmQIV2rLkoHZFRpawDCOfpEbFq3ji6M0/DtFueYe1ypcU3hZ/Eao6Gzq9aWDXjKqwq88tF5yYvEmRis4AaGgmzyvAna9CQsEw+SHnCSUGE6GYPESz2cJwdViEZS2PsuJRZxgWykqjnHKMkLiYxTDyCu5x0JGtpFAu+dyIyXH3G7CSU4s5sSOsp17ckJu+9hTbuTk+hT7f8yQE+D7z2hfBQ21u1pLyhTvayMpVzzUvqSg1uEsKWjna2lZrcI2SAu66v9V/6/6f9X/fwuEtGDSsq8VkoJaR1qdh9yXFNTeV5eUK+5qLSlTnNG+pKC2/8cMOQG+f+wpN3JyfYqynXtyQm47ndQkp8QO7J7LjZQcc7spjLySe1JCtpEQ6RinLCMkPkZRsfVZTjJKsK0UQ6GXeD5LCK4Wi0CGyQ85SSgxnAwIRjd5XkKuN2GBgDK0XnKST2K0ghOAUNHZ1OtLB71kVIVfofA197iWjim8LOi3h3H0i9zIxvHFURrG7w/hSm1ZMjC7QkNYYByxt7iRjCvM4kJQ2KaH7HJxNRRGC69oX4drqZh29qGixVY01eVaJqZdUEWLL3FEuZaIafcIHEtZYOozbrI04PrZFBmW1nDwvvZdFg69f5AMS11i7RuNpiwHJHZbSyWW3kO8MctNyjJAcp69EUNJy1k4pmdYe7UEDKoz0+QFljeOYOLCM9b5NOiSs9qFCYxELHtFaN3+gDVpf3AhKavfbhEqWomxIkxefcyaU6/OgwfWS5nVr04SqkgrtDBg24lXu6ya+3WDjMEA9N2QVbX76olthMKwcoNFwujOk+0nP/DANbR95yghFoFWdFAloBw/cObOew86X6VBkL7qPHDYgfGSgKiBlhpWUDggbAYAABAqAJ0BKrAAsAA+PRyMRCIhpJM6BYRIA8Syt26vRAJbHy3f7LhWTGQ/8LV6P/qL96HrUdaI4r5onCjSBM/fmh6sH+q4Br9cir8xmQvsbAJ5LxKDZxNqcWROAr6B8hf0Vm9zYc5Hc5ZmURZUyv6Zp9wCMuqDc7/Py0O5bYz4dVF/JpEoc+q2Ujx5+pn671Y+I4eoxNpRtTeBYTBDNE09izBG6uVq3I1zq+qoTR0vhzXCli6I8gkoNHOoxffrb11mk98aWo1UMQN115iYcDwraz3wroFi6Ej2+NFU9m39EWyTXv+ZtV/BHTIFVTSxR8H9TvSWZ2E7tjLToJMXGRu1+mllknMhXln0u1yyt4UqATZZIIErslOwJ+0OxHr8wP60ITvWG03mMPZ1No+PTu7301I2Oi/njGkyDA4tt7OVLLEJuro32IkGJdFRz34eIK5Z5YvhHR+CA8eJAAD+/9iAWy8lTUQIwuPPE7yU6KVQQAxH5y0hRk/35CPmapFekxCupYhQSGuWlzOCUNwBuIJUWxwXfGFMzZOZi4rOAGWUgBywCQQscGimLBB8suovYs+EuQGElvY+7FHlc8nnnUWIA+LPrYw9mnfGeyNLnIaMgd6uoxwvYIOWRpkfE7NDlF6Pcc7fg5v/60e9Eym+S8+RrJ5hL0K/UHdxwDn74U+2zVjdtTCC1bB3/6BjREFOXmSMPmYpUdzFjgTUlWz/7d/d7e8KfUIxzGK7LMj69sXffzlWII/z6jyQEaafvM2m2+WFOM5OOwuHV/LQ465WRH7d4YnzQpa/kEzoB4sS3ccD6Piy5YSe2+nPJ9H1eUWSTQprA/8Ki+cN8Ck3DJaWyiCZ97JfzlqossauJU7e7eyN4Obg3y831iWs9+8ztGHoOvL7eP/lVH8D5ZZFKfGbUk4YigExqcbaYa7sffOAXBsHZxLxjrYXuerwHZRN+R4rNy0jfYQM7cQTXF12KuHhrqEy7KeWyrljnT57XZpmthKNwD5sqaFjN9b76xn9UZjWZVdXi9TQNnGub0N0fhNufx4mqemwZhXT4/M/Tt6/dxaJPNFrEcA00GGOpjCU1OtkEZEiRP8BJuva5XchFLJqINvLsywobXsK5VjWiAx7nLlUXTzmM8RZ1aU9RBvjdJrEKHedX3vp2EEm/LhrK5EQLFqCXhtg99ErtrqSGtXPd12zRMmzrFEfmX7/bs33N2eEjFVRefGwBhz7ebYveyQ+aw/YqyiD+Y+mYdc779MgO7RfzpTW6Ao9NPvsT6BWWVonndS58dnC5ab4LZjnOe0S84aZ+OC4kjt8HDNpE7Ws9R3h4RUC+gJO5sdW8YrmCzjQhEB0MHKrniY4L63eTy1fqXqFDveU26RkkmQh7X83BD+ke6fvXAYJPU0Pvm1NendajDnthFtJg0fn19pKSPYSA+lsBrftNPdZw2DxlBTxcRoTal7gjmLSWPJU3w0Aue+qKdnJEHRY9JTcyTDmfJPzcZVGG8Xqz497Il3M+hcMOcblm0/K965AX6WAkmo4cwY3TlT6QXFfCpHJrMEdV+OVaGVjHwGwCC3yIG3iqcJwDh09X+3VqqKCUh/tjZ21dklVCq5qd2CP1ctpfEug4lCm2CUDEA3Q9fW2SzoP5AclTD+dfl6y58xRrjCaFyRMrE/zcteuTps71rW3X8jPvI5/a0rQG7nnzCaYIUP7IKWD4Zjy2b2Dt2h94vxQkQyaVzpjI+vNzt3pBCEu9/wd7KSBo0OLckxNbcSh4z86tExXpeocS0BWKoo09DCYknSUM0LPESYUI6S4RD/xMFy6iNhCxJbN7M4lF2aZWHgv8dsoqdtJDJMmIAAEIXzMhUaBU5U3L+qnmQwTepyi+9XOyHK/FQdiAe7CZHvRcX62Lc24YAtNZf7VZYjURN/iEQ9GBvCzWn76dfusRc3SoBUXHZP5RoxX1CDayeRf/Jr754ckw8gr/YJ88xlvA+wY6TDhS1cEvjmVZxRLNOj1/bDsJJsHw1MranfASKxdV9mutjPUQz53UwydfzCn28wIfVpA0aPVoF1mgRKU+bqbmUXj506rYE374U7rGIGk6agh1jKkTV0pBdJIQq/RBM9mM70TNo/nPg2GY/E1A+C2zE9gA8PgANKD2YjLDzgDcXPUg0oUQH6aiPFYATm/l6npPOI2X54HMghqSylNZHwl7w5DC4AAAA==",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "62732426f64d5a0601f02618d618d45fe40be02490fd37e85cd9d0210ac17205"
+          ],
+          "sha256": "33eda5cb9002297cdff05536e23ce84fffd6371245003c2442f4943c2c72f65e"
+        }
+      },
+      "workMarker": [
+        [
+          505111691,
+          "v1.0.0",
+          976931128,
+          "sha256:33eda5cb9002297cdff05536e23ce84fffd6371245003c2442f4943c2c72f65e",
+          "2026-12-31T08:41:53Z",
+          35584932,
+          "app-release.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v1.0.0",
+      "sourcePushed": "2026-12-31T09:28:53Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "com.lldroid.agent"
+            ],
+            "code": [
+              "app/src/main/java/com/lldroid/agent/ActionExecutor.kt",
+              "app/src/main/java/com/lldroid/agent/ActionGeometry.kt",
+              "app/src/main/java/com/lldroid/agent/AdaptiveObserver.kt",
+              "app/src/main/java/com/lldroid/agent/AgentCore.kt"
+            ],
+            "manifest": [
+              "ShizukuProvider"
+            ],
+            "calls": [
+              "app/src/main/java/com/lldroid/agent/ShizukuBridge.kt"
+            ],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [],
+            "android": true
+          },
+          ".": {
+            "ids": [],
+            "code": [],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          }
+        },
+        "metadata_paths": [
+          "fastlane/metadata/android/en-US/changelogs/10000000.txt",
+          "fastlane/metadata/android/en-US/changelogs/16.txt",
+          "fastlane/metadata/android/en-US/full_description.txt",
+          "fastlane/metadata/android/en-US/images/icon.png",
+          "fastlane/metadata/android/en-US/images/phoneScreenshots/01-chat-v4.png",
+          "fastlane/metadata/android/en-US/images/phoneScreenshots/02-model-picker.png",
+          "fastlane/metadata/android/en-US/images/phoneScreenshots/03-settings-v4.png",
+          "fastlane/metadata/android/en-US/short_description.txt",
+          "fastlane/metadata/android/en-US/title.txt",
+          "fastlane/metadata/android/ru-RU/changelogs/10000000.txt",
+          "fastlane/metadata/android/ru-RU/changelogs/16.txt",
+          "fastlane/metadata/android/ru-RU/full_description.txt",
+          "fastlane/metadata/android/ru-RU/images/icon.png",
+          "fastlane/metadata/android/ru-RU/images/phoneScreenshots/01-chat-v4.png",
+          "fastlane/metadata/android/ru-RU/images/phoneScreenshots/02-model-picker.png",
+          "fastlane/metadata/android/ru-RU/images/phoneScreenshots/03-settings-v4.png",
+          "fastlane/metadata/android/ru-RU/short_description.txt",
+          "fastlane/metadata/android/ru-RU/title.txt"
+        ],
+        "icon_paths": [
+          "app/src/main/res/drawable-nodpi/logo.png",
+          "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "docs/assets/branding/final-2d/lldroid-icon.svg",
+          "docs/assets/branding/final-2d/png/lldroid-icon-2d-1024.png",
+          "docs/assets/branding/final-2d/png/lldroid-icon-2d-144.png",
+          "docs/assets/branding/final-2d/png/lldroid-icon-2d-192.png",
+          "docs/assets/branding/final-2d/png/lldroid-icon-2d-32.png",
+          "docs/assets/branding/final-2d/png/lldroid-icon-2d-48.png",
+          "docs/assets/branding/final-2d/png/lldroid-icon-2d-512.png",
+          "docs/assets/branding/final-2d/png/lldroid-icon-2d-72.png",
+          "docs/assets/branding/final-2d/png/lldroid-icon-2d-96.png",
+          "docs/assets/logo.png",
+          "fastlane/metadata/android/en-US/images/icon.png",
+          "fastlane/metadata/android/ru-RU/images/icon.png"
+        ],
+        "fastlane_text": {
+          "fastlane/metadata/android/en-US/full_description.txt": "LLDroid is an autonomous AI agent for Android 10+ that runs entirely on the phone, without a PC.\n\nThe agent sees the screen through the Accessibility API, plans steps, calls tools and verifies the result against a fresh screen. Type a task in the chat and watch every step: thoughts, tool calls and actions.\n\nFeatures:\n• Chat with the agent, conversation history, message queue, attachments (images and files), drafts, chat search and export.\n• Providers: Gemini, Claude, OpenAI, DeepSeek, NVIDIA NIM, OpenCode Zen and any OpenAI-compatible API. Model IDs are loaded from the provider API; keys are stored only on the device, encrypted with Android Keystore.\n• Device control: taps, swipes, drag, long press, text input, system keys, app launches, waits and screen change checks.\n• Observation: compact accessibility tree, full XML tree, screenshots, on-device OCR (Tesseract, Russian and English), regional OCR and vision model analysis.\n• Files: read, write, grep, tail, copy and move inside app storage and /sdcard.\n• Web search and webfetch through the configured provider (DeepSeek Search, SearXNG, Exa, Tavily, Brave, Serper, DuckDuckGo/Bing); localhost and private hosts are blocked by default.\n• Shell: plain, root (su) or Shizuku (shell UID) — only when enabled by the user. Background jobs, persistent sessions and terminal history.\n• Debian 13 (trixie) via PRoot without root for arm64, armv7, x86 and x86_64; apt and sudo work out of the box. On 16 KB page-size devices a bundled qemu-user is used.\n• Floating status badge with stop button and a connector for external agents over WSS/JSON-RPC (off by default).\n• Long-term memory between chats, context compaction, reasoning levels and model picker in the chat header.\n• Russian and English UI, Material Expressive 3, smooth transitions.\n\nPrivacy:\n• No ads, analytics, crash reporting or developer servers.\n• API keys, chat history, memory, attachments and logs stay local; Android backup is disabled.\n• Data is sent only to the AI provider you choose or the host you specify when you use the corresponding features.\n\nImportant:\n• Requires the accessibility service to be enabled and your own API key for the chosen provider (or a compatible local endpoint).\n• The app relies on proprietary cloud AI services (NonFreeNet anti-feature) and may request file and screen access to perform your tasks.\n• LLDroid is an experimental tool: verify important actions and keep backups of your data.\n\nLicense: Apache-2.0. Source code: https://github.com/YaKtoTo/LLDroid\nPrivacy policy: https://github.com/YaKtoTo/LLDroid/blob/master/docs/legal/PRIVACY_POLICY.ru.md\n",
+          "fastlane/metadata/android/en-US/short_description.txt": "Autonomous AI agent for Android: sees the screen, taps, runs commands\n",
+          "fastlane/metadata/android/ru-RU/full_description.txt": "LLDroid — автономный ИИ-агент для Android 10+, который работает прямо на телефоне, без ПК.\n\nАгент видит экран через Accessibility API, планирует шаги, вызывает инструменты и проверяет результат по свежему экрану. Вы ставите задачу в чате и наблюдаете каждый шаг: мысли, вызовы инструментов и действия.\n\nВозможности:\n• Чат с агентом, история разговоров, очередь сообщений, вложения (изображения и файлы), черновики, поиск по чату и экспорт.\n• Провайдеры: Gemini, Claude, OpenAI, DeepSeek, NVIDIA NIM, OpenCode Zen и любой OpenAI-совместимый API. Модели загружаются из API провайдера; ключи хранятся только на устройстве в зашифрованном виде (Android Keystore).\n• Управление устройством: тапы, свайпы, drag, long press, ввод текста, системные клавиши, запуск приложений, ожидания и проверка изменений экрана.\n• Наблюдение: компактное дерево интерфейса, полное XML-дерево, скриншоты, локальный OCR (Tesseract, русский и английский), региональный OCR и анализ изображений моделью со зрением.\n• Файлы: чтение, запись, поиск, копирование и перемещение в приватном хранилище и /sdcard.\n• Веб-поиск и webfetch через выбранного провайдера (DeepSeek Search, SearXNG, Exa, Tavily, Brave, Serper, DuckDuckGo/Bing); запросы к localhost и приватным сетям по умолчанию заблокированы.\n• Shell: обычный, root (su) или Shizuku (UID shell) — только по включению пользователем. Фоновые задачи, сессии и терминал с историей.\n• Debian 13 (trixie) через PRoot без root для arm64, armv7, x86 и x86_64; apt и sudo работают из коробки. На устройствах с 16 KB страницами используется встроенный qemu-user.\n• Плавающий индикатор статуса с кнопкой остановки и коннектор для внешних агентов по WSS/JSON-RPC (выключен по умолчанию).\n• Долговременная память между чатами, сжатие контекста, уровни рассуждений и выбор модели в шапке чата.\n• Интерфейс на русском и английском, Material Expressive 3, плавные переходы.\n\nПриватность:\n• Нет рекламы, аналитики, crash-репортинга и собственных серверов.\n• API-ключи, история чатов, память, вложения и логи хранятся локально; резервное копирование Android отключено.\n• Данные передаются только выбранному вами провайдеру ИИ или указанному вами хосту при использовании соответствующих функций.\n\nВажно:\n• Для работы нужны включённая служба доступности и собственный API-ключ выбранного провайдера (либо совместимый локальный эндпоинт).\n• Приложение использует несвободные облачные ИИ-сервисы (anti-feature NonFreeNet) и может запрашивать доступ к файлам и экрану для выполнения ваших задач.\n• LLDroid — экспериментальный инструмент: проверяйте важные действия и храните резервные копии данных.\n\nЛицензия: Apache-2.0. Исходный код: https://github.com/YaKtoTo/LLDroid\nПолитика конфиденциальности: https://github.com/YaKtoTo/LLDroid/blob/master/docs/legal/PRIVACY_POLICY.ru.md\n",
+          "fastlane/metadata/android/ru-RU/short_description.txt": "Автономный ИИ-агент для Android: экран, тапы, команды\n"
+        }
+      },
+      "sourceSha": "722380c66bcdec3390428a9f52bc4f59c0e64473",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          505111691,
+          "v1.0.0",
+          976931128,
+          "sha256:33eda5cb9002297cdff05536e23ce84fffd6371245003c2442f4943c2c72f65e",
+          "2026-12-31T08:41:53Z",
+          35584932,
+          "app-release.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-31T09:28:53Z",
+        "Apache-2.0",
+        null
+      ],
+      "etag": "\"c4d43a7dc83a0324c8e4a4fbed9e2119702ab568c8b3e03c6613df137620aec1\"",
+      "retry": false
     },
     "1276853525": {
       "last": 1797491186,
@@ -617842,6 +618160,1043 @@
       "reviews": [],
       "state": "indexed",
       "retry": false
+    },
+    "1517959892": {
+      "last": 1798711281,
+      "repo": {
+        "name": "Y8765/ShizuShot",
+        "description": "Bypass FLAG_SECURE on Android to take screenshots and record your screen in apps that block capture, such as WhatsApp, Telegram, and Incognito browsers, powered by Shizuku with no root required.",
+        "branch": "main",
+        "license": "MIT",
+        "pushed": "2026-12-31T09:58:57Z",
+        "created": "2026-12-30T10:54:19Z",
+        "githubStars": 6,
+        "topics": [
+          "shizuku"
+        ],
+        "allTopics": [
+          "android",
+          "flag-secure",
+          "no-root",
+          "privacy",
+          "screen-recorder",
+          "screenshot",
+          "shizuku"
+        ]
+      },
+      "assetDownloads": {
+        "v3.6.10/ShizuShot-v3.6.10.apk": 0,
+        "v3.6.10/ShizuShot-v3.6.10.apk.sha256": 0,
+        "v3.6.11/ShizuShot-v3.6.11.apk": 0,
+        "v3.6.11/ShizuShot-v3.6.11.apk.sha256": 0,
+        "v3.6.3/ShizuShot-v3.6.3.apk": 3,
+        "v3.6.3/ShizuShot-v3.6.3.apk.sha256": 1,
+        "v3.6.4/ShizuShot-v3.6.4.apk": 11,
+        "v3.6.4/ShizuShot-v3.6.4.apk.sha256": 1,
+        "v3.6.5/ShizuShot-v3.6.5.apk": 7,
+        "v3.6.5/ShizuShot-v3.6.5.apk.sha256": 1,
+        "v3.6.6/ShizuShot-v3.6.6.apk": 4,
+        "v3.6.6/ShizuShot-v3.6.6.apk.sha256": 1,
+        "v3.6.8/ShizuShot-v3.6.8.apk": 4,
+        "v3.6.8/ShizuShot-v3.6.8.apk.sha256": 0,
+        "v3.6.9/ShizuShot-v3.6.9.apk": 13,
+        "v3.6.9/ShizuShot-v3.6.9.apk.sha256": 0
+      },
+      "binaryCache": {
+        "977263809": {
+          "package": "com.shizushot.app",
+          "versionCode": "25",
+          "versionName": "3.6.11",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/secureshot/shizuku/CaptureController;->ensureBound",
+            "Lcom/secureshot/shizuku/MainActivity;->checkReady",
+            "Lcom/secureshot/shizuku/SetupActivity;->lambda$onCreate$2"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.READ_EXTERNAL_STORAGE",
+              "maxSdk": 32
+            },
+            {
+              "name": "android.permission.READ_MEDIA_IMAGES"
+            },
+            {
+              "name": "android.permission.READ_MEDIA_VIDEO"
+            },
+            {
+              "name": "android.permission.RECORD_AUDIO"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "android.permission.VIBRATE"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 28
+            },
+            {
+              "name": "com.shizushot.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 28,
+          "targetSdkVersion": 36,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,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",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "bc32f9e582a419a7facbdd8b7735faf5be8432420a36d48ad3f48cb86a6c6464"
+          ],
+          "sha256": "ed540f4ae0173ad679488a89ebe4bdeab823486a834708413e10e2c62b5617cd"
+        }
+      },
+      "workMarker": [
+        [
+          505186434,
+          "v3.6.11",
+          977263809,
+          "sha256:ed540f4ae0173ad679488a89ebe4bdeab823486a834708413e10e2c62b5617cd",
+          "2026-12-31T09:58:55Z",
+          10593660,
+          "ShizuShot-v3.6.11.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v3.6.11",
+      "sourcePushed": "2026-12-31T09:58:57Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "com.shizushot.app"
+            ],
+            "code": [
+              "app/src/main/java/com/secureshot/shizuku/AppUpdater.java",
+              "app/src/main/java/com/secureshot/shizuku/AreaRecordTileService.java",
+              "app/src/main/java/com/secureshot/shizuku/AudioPipeStreamer.java",
+              "app/src/main/java/com/secureshot/shizuku/CaptureController.java"
+            ],
+            "manifest": [
+              "ShizukuProvider"
+            ],
+            "calls": [
+              "app/src/main/java/com/secureshot/shizuku/CaptureController.java",
+              "app/src/main/java/com/secureshot/shizuku/MainActivity.java",
+              "app/src/main/java/com/secureshot/shizuku/SetupActivity.java"
+            ],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [],
+            "android": true
+          },
+          ".": {
+            "ids": [],
+            "code": [],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          }
+        },
+        "metadata_paths": [
+          "fastlane/metadata/android/en-US/changelogs/18.txt",
+          "fastlane/metadata/android/en-US/changelogs/19.txt",
+          "fastlane/metadata/android/en-US/changelogs/20.txt",
+          "fastlane/metadata/android/en-US/changelogs/21.txt",
+          "fastlane/metadata/android/en-US/changelogs/22.txt",
+          "fastlane/metadata/android/en-US/changelogs/23.txt",
+          "fastlane/metadata/android/en-US/changelogs/24.txt",
+          "fastlane/metadata/android/en-US/changelogs/25.txt",
+          "fastlane/metadata/android/en-US/full_description.txt",
+          "fastlane/metadata/android/en-US/images/featureGraphic.png",
+          "fastlane/metadata/android/en-US/images/icon.png",
+          "fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+          "fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+          "fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+          "fastlane/metadata/android/en-US/short_description.txt",
+          "fastlane/metadata/android/en-US/title.txt"
+        ],
+        "icon_paths": [
+          "fastlane/metadata/android/en-US/images/featureGraphic.png",
+          "fastlane/metadata/android/en-US/images/icon.png"
+        ],
+        "fastlane_text": {
+          "fastlane/metadata/android/en-US/full_description.txt": "ShizuShot lets you bypass FLAG_SECURE to take screenshots and record your screen in apps that normally block capture, including WhatsApp, Telegram, Incognito browsers, and ticket or QR screens, powered by Shizuku or Shizuku+ with no root required.\n\nEven for regular apps, ShizuShot is designed to be a fast, clean everyday screenshot and screen recording tool:\n\n* Full and partial screenshots: save lossless PNG or JPG in 5 shapes (rectangle, circle, ellipse, rounded, or freehand).\n* Screen recording with real audio: full screen or custom area (Free, 1:1, 9:16, 16:9) with system audio, optional microphone, pause and resume, and touch indicators.\n* Custom gestures and floating bar: multi finger swipes, long press, or draw your own custom shape with 1 to 4 fingers, plus a freely draggable and rotatable floating quick bar, Quick Settings tiles, and a home widget.\n* Built in gallery and 20 languages: view, filter, multi select, share, or delete captures inside the app, pick any save folder, and switch languages anytime.\n* Private and offline by design: core features work completely offline with zero tracking, zero ads, and zero data collection.\n\nAndroid compatibility:\n* Android 14, 15, 16, 17+: full FLAG_SECURE bypass without root.\n* Android 9, 10, 11: full FLAG_SECURE bypass without root.\n* Android 12, 13: regular apps capture normally without root, while FLAG_SECURE bypass requires Shizuku in root mode due to an AOSP SurfaceFlinger restriction.\n",
+          "fastlane/metadata/android/en-US/short_description.txt": "Bypass FLAG_SECURE for screenshots and screen recording via Shizuku, no root\n"
+        }
+      },
+      "sourceSha": "af6268550406db79de1749918fef9bf2eb255d62",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          505186434,
+          "v3.6.11",
+          977263809,
+          "sha256:ed540f4ae0173ad679488a89ebe4bdeab823486a834708413e10e2c62b5617cd",
+          "2026-12-31T09:58:55Z",
+          10593660,
+          "ShizuShot-v3.6.11.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-31T09:58:57Z",
+        "MIT",
+        null
+      ],
+      "etag": "\"8f4347e9988de18d41f47dcf46d3c9ea0a4d666ef84103da96f11f73ba2783eb\"",
+      "apps": [
+        {
+          "name": "ShizuShot",
+          "shortDescription": "Bypass FLAG_SECURE for screenshots and screen recording via Shizuku, no root",
+          "longDescription": "ShizuShot lets you bypass FLAG_SECURE to take screenshots and record your screen in apps that normally block capture, including WhatsApp, Telegram, Incognito browsers, and ticket or QR screens, powered by Shizuku or Shizuku+ with no root required.\n\nEven for regular apps, ShizuShot is designed to be a fast, clean everyday screenshot and screen recording tool:\n\n* Full and partial screenshots: save lossless PNG or JPG in 5 shapes (rectangle, circle, ellipse, rounded, or freehand).\n* Screen recording with real audio: full screen or custom area (Free, 1:1, 9:16, 16:9) with system audio, optional microphone, pause and resume, and touch indicators.\n* Custom gestures and floating bar: multi finger swipes, long press, or draw your own custom shape with 1 to 4 fingers, plus a freely draggable and rotatable floating quick bar, Quick Settings tiles, and a home widget.\n* Built in gallery and 20 languages: view, filter, multi select, share, or delete captures inside the app, pick any save folder, and switch languages anytime.\n* Private and offline by design: core features work completely offline with zero tracking, zero ads, and zero data collection.\n\nAndroid compatibility:\n* Android 14, 15, 16, 17+: full FLAG_SECURE bypass without root.\n* Android 9, 10, 11: full FLAG_SECURE bypass without root.\n* Android 12, 13: regular apps capture normally without root, while FLAG_SECURE bypass requires Shizuku in root mode due to an AOSP SurfaceFlinger restriction.",
+          "changelog": "What's new in ShizuShot v3.6.11:\n- Fixed Choose Gesture dialog buttons (Draw Gesture, Cancel, Save) with a clean pinned footer layout so they never scroll or wrap on any screen size or language.",
+          "icon": "https://raw.githubusercontent.com/Y8765/ShizuShot/af6268550406db79de1749918fef9bf2eb255d62/fastlane/metadata/android/en-US/images/icon.png",
+          "banner": "https://raw.githubusercontent.com/Y8765/ShizuShot/af6268550406db79de1749918fef9bf2eb255d62/fastlane/metadata/android/en-US/images/featureGraphic.png",
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "name": "Fastlane",
+            "shortDescription": "Fastlane",
+            "longDescription": "Fastlane",
+            "icon": "Fastlane",
+            "banner": "Fastlane",
+            "screenshots": "Fastlane",
+            "changelog": "Fastlane"
+          },
+          "fastlaneDescriptions": {
+            "en-us": {
+              "shortDescription": "Bypass FLAG_SECURE for screenshots and screen recording via Shizuku, no root",
+              "longDescription": "ShizuShot lets you bypass FLAG_SECURE to take screenshots and record your screen in apps that normally block capture, including WhatsApp, Telegram, Incognito browsers, and ticket or QR screens, powered by Shizuku or Shizuku+ with no root required.\n\nEven for regular apps, ShizuShot is designed to be a fast, clean everyday screenshot and screen recording tool:\n\n* Full and partial screenshots: save lossless PNG or JPG in 5 shapes (rectangle, circle, ellipse, rounded, or freehand).\n* Screen recording with real audio: full screen or custom area (Free, 1:1, 9:16, 16:9) with system audio, optional microphone, pause and resume, and touch indicators.\n* Custom gestures and floating bar: multi finger swipes, long press, or draw your own custom shape with 1 to 4 fingers, plus a freely draggable and rotatable floating quick bar, Quick Settings tiles, and a home widget.\n* Built in gallery and 20 languages: view, filter, multi select, share, or delete captures inside the app, pick any save folder, and switch languages anytime.\n* Private and offline by design: core features work completely offline with zero tracking, zero ads, and zero data collection.\n\nAndroid compatibility:\n* Android 14, 15, 16, 17+: full FLAG_SECURE bypass without root.\n* Android 9, 10, 11: full FLAG_SECURE bypass without root.\n* Android 12, 13: regular apps capture normally without root, while FLAG_SECURE bypass requires Shizuku in root mode due to an AOSP SurfaceFlinger restriction."
+            }
+          },
+          "screenshots": [
+            "https://raw.githubusercontent.com/Y8765/ShizuShot/af6268550406db79de1749918fef9bf2eb255d62/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/Y8765/ShizuShot/af6268550406db79de1749918fef9bf2eb255d62/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/Y8765/ShizuShot/af6268550406db79de1749918fef9bf2eb255d62/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"
+          ],
+          "package": "com.shizushot.app",
+          "repository": "Y8765/ShizuShot",
+          "sourceType": "open_source",
+          "license": "MIT",
+          "shizukuRole": "mandatory",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/main/java/com/secureshot/shizuku/CaptureController.java",
+              "app/src/main/java/com/secureshot/shizuku/MainActivity.java",
+              "app/src/main/java/com/secureshot/shizuku/SetupActivity.java"
+            ],
+            "sourceManifest": [
+              "ShizukuProvider"
+            ],
+            "apkManifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/secureshot/shizuku/CaptureController;->ensureBound",
+              "Lcom/secureshot/shizuku/MainActivity;->checkReady",
+              "Lcom/secureshot/shizuku/SetupActivity;->lambda$onCreate$2"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
+          },
+          "embeddedIcon": "data:image/webp;base64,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",
+          "releaseTag": "v3.6.11",
+          "version": "3.6.11",
+          "versionName": "3.6.11",
+          "versionCode": "25",
+          "releaseUrl": "https://github.com/Y8765/ShizuShot/releases/tag/v3.6.11",
+          "publishedAt": "2026-12-31T09:58:55Z",
+          "apk": {
+            "name": "ShizuShot-v3.6.11.apk",
+            "id": 977263809,
+            "download": "https://github.com/Y8765/ShizuShot/releases/download/v3.6.11/ShizuShot-v3.6.11.apk",
+            "size": 10593660,
+            "sha256": "ed540f4ae0173ad679488a89ebe4bdeab823486a834708413e10e2c62b5617cd",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "bc32f9e582a419a7facbdd8b7735faf5be8432420a36d48ad3f48cb86a6c6464"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.POST_PROMOTED_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdk": 32
+              },
+              {
+                "name": "android.permission.READ_MEDIA_IMAGES"
+              },
+              {
+                "name": "android.permission.READ_MEDIA_VIDEO"
+              },
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdk": 28
+              },
+              {
+                "name": "com.shizushot.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 28,
+            "targetSdkVersion": 36,
+            "downloadCount": 0
+          },
+          "variants": []
+        }
+      ],
+      "reviews": [],
+      "state": "indexed",
+      "retry": false
+    },
+    "1517952615": {
+      "last": 1798711281,
+      "repo": {
+        "name": "tyhjrtgyh-source/AnyDroid-AI",
+        "description": "Ultra-lightweight (~116 KB) pure-Java Android AI administrator terminal for Android 4.4-16 (Classic / Lite / Plus)",
+        "branch": "main",
+        "license": "MIT",
+        "pushed": "2026-12-31T09:30:12Z",
+        "created": "2026-12-30T10:47:32Z",
+        "githubStars": 1,
+        "topics": [
+          "shizuku"
+        ],
+        "allTopics": [
+          "ai-agent",
+          "android",
+          "android-kitkat",
+          "java",
+          "llm",
+          "minimal",
+          "root",
+          "shizuku"
+        ]
+      },
+      "assetDownloads": {
+        "v2.0.0/AnyDroidAI-v2.0.0-classic-android4.4+.apk": 4,
+        "v2.0.0/AnyDroidAI-v2.0.0-lite-android7.0+.apk": 3,
+        "v2.0.0/AnyDroidAI-v2.0.0-plus-android8.0+.apk": 4,
+        "v2.1.0/AnyDroidAI-v2.1.0-classic-android4.4+.apk": 1,
+        "v2.1.0/AnyDroidAI-v2.1.0-lite-android7.0+.apk": 1,
+        "v2.1.0/AnyDroidAI-v2.1.0-plus-android8.0+.apk": 1,
+        "v2.2.0/AnyDroidAI-v2.2.0-classic-android4.4+.apk": 4,
+        "v2.2.0/AnyDroidAI-v2.2.0-lite-android7.0+.apk": 3,
+        "v2.2.0/AnyDroidAI-v2.2.0-plus-android8.0+.apk": 3
+      },
+      "binaryCache": {
+        "976865880": {
+          "package": "com.anydroid.ai.classic",
+          "versionCode": "4",
+          "versionName": "2.2.0-classic",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [],
+          "calls": [],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            }
+          ],
+          "minSdkVersion": 19,
+          "targetSdkVersion": 34,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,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",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "8ed4bc60737308e5fc6bb45a89adf3c546644c35d7d353ef7b17ccb344f9c08c"
+          ],
+          "sha256": "95d1ad344ffd039b25016eb8e7f93f6d94eb7559b33e72250ed9e7aee2b68ee6"
+        },
+        "976865886": {
+          "package": "com.anydroid.ai",
+          "versionCode": "4",
+          "versionName": "2.2.0-lite",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/anydroid/ai/exec/ShizukuBridge;->requestPermissionIfNeeded"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 24,
+          "targetSdkVersion": 34,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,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",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "8ed4bc60737308e5fc6bb45a89adf3c546644c35d7d353ef7b17ccb344f9c08c"
+          ],
+          "sha256": "98d98933e122c7de3da3616154b46e7ede6aa3c38f64c514833ce69a8a1705fb"
+        },
+        "976865860": {
+          "package": "com.anydroid.ai.plus",
+          "versionCode": "4",
+          "versionName": "2.2.0-plus",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/anydroid/ai/exec/ShizukuBridge;->requestPermissionIfNeeded"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 34,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": "data:image/webp;base64,UklGRngMAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSE8CAAABkGttexo5nyTLE253q9ANLJTBmpMy2TYM9eJNhKFjqHZDNTMzM1XMZOn/Os94zvEfzkTEBODPYJv4tFLyqU9s3RjnoUTvTF1YCzTN6ly1fffA7tIe2L1zfdfMJsDaOrDwHftuvY4s/fjq1v4OD1uUgV144xNJSshKPQhJfrqx0MIUg/bjGSlRhKUvEoXMTrSj2HkfSBGqUYT8MK8I20sRKlOEfbZWFr0MVGjGPtiaGMxjoEoD58PUwKD1Q6BSw6dWmBr441TsiaQ6h/kUvQiXwlVjhlwXzcjtQaYKh7lfqdrvC+DyeeyjaCbyANJcFs23GXVzfwxsngSzXlM0Iwxd8Hk8OjPdMHITKnlSrKVQtYF7kOapYCejdo6k1uTqZ9DO1bGwuXYz003kvTY4XT0er62nk5Eoa1LDfw3/NfzX8F/Df+U0WVuPx8HlGmDQzt3WKnZpJ/DKaNgcKTYyaudwYk0Oj85AUc4AKsiZYOZr5QjXIM1j0XybUTPC17OR5IHHfopmIs/Bm1wOc75Ss5KthEd+M+S6iF5EXow0pgqH+dRMXAGHao0/Tr2G5yMsqkPrh6CVjFNgqoPBPAadBPbBoJYWfcw0knGlcaix7aOIOgJXpChw/idSRBFCstfBFID2E4GMUVQgkeSzqTAo0gDLb38lGbMQSz2EICSfrxoMg4It3KID9yI1+PrsmmZYg8KtBUZ3btpz9PLdp6X95M6lIwOrZwNwqEeTpABQGd06qbQntoxMACTeoF6tr1QMyt1U0gR1bqxzSVk7Zw1+WwcAVlA4IAIKAACwLgCdASqwALAAPj0cjEOiIaGTuyWAIAPEsTdvWobxE/sM9kvxXLpbqd9uenpjzheSf9H/U/zA+e3+W/wHsF8wD9NP83/Y+sj5hP2N/cz3tvyA7AD+jf77rGvQZ/V302v3U+EH9rP2a9oL/3ZqN26f4Xzx8jXq8+GiU2sd5m5J/TOInSd47vPu+lPPF9LewP+sP/U7Dnoy/soWzmUklgT5p+rqcNxv47hHnt4VDxtZeU1vsCka+IJmKxQn4gAXvV+QVTYCmOhqfmk84nR/lIRtjCkB5SzojgwayJAJpKtFyZL885PryYlM9n0mOxokr7Pt21J6rnhP+ijAHQp9BwEuSIfyFkTuAjGv5EBNf7+zN14KPq63Q3BdnCRj0IjZRYJncQd7I9/HVb4mwgVelTU5rg1l7Bpm81dZCee4WAtMeebdG1/JsT4WdwcYrTgiQfoBX/7MrIvp0udvf+mr2kkBunYMKFn5BvvytNPHuGf/gAWtwYN3VMcigYi8/70AAP7+sHL3otII3VWcmz9AxUP4fw4JZmYIqEkpres8T3vYTNCelxipCkbdZD59daizA/ZkSPRF8x18dptg9Zqa6ZgkBxHCFUpmfcreLegrUt7c+kF5jwFcvIUf+qUBs9XuCwgXbZfv2YpYfpgMAhTYukecBDhsWdqEAwPfYmsud8R+1JWA5LGPLc3CLrh+FUUk3BZH4kTeZbCkqHYtaUa7w/N1v4UpVq3nrEzgHdSYDffgQrGUXzR3tXmZFroCvtkfDxMCuTtGqVqiZbfb/BP2AiEHaV3YDWUfibOG5o6DlnY+/beYbWN7c9nooi4NkB7vnWLG7rlrrKGwRyh9fU8MAzmfBHxV0itmgbJQPTdknC0PZGG1JvHVYN1oWTtgKpO1JL47xf6E+ZQK7YYRhmEEOKK/OOBOoYzeom9pKqw4DqCvx5j4CcDSmBdAj2PnyZouy6bAvR1BAf/8vOf8MTDrnuPi/8Wk0MCbisWjHCk+Vxf+GjHhl0QfetJy18e8XsXpY3R4WZQOo+zim5CQ7J7vkCyXoVsy9IzB7MNHcJuYX0kIxpnHNxpLQjQInTMS40kxHLvEy0aBkPFUNTWkiAHhiKj7a5NwORMFUDR6n92PnYixmW8LZuOWnUR1KQ2zOIsAKsjB9i/hs83AzAb9M0UiSkfQgnSasNb75PMnpX02BFd1tafLg7GKPngsn+AwlP3rlPhpTZ1X7mlGUPlGjcWNfr3gy4OjsYRmJgG1dOhFwBHeYyDSLXstAzBtELFJa3uZElaHI0McXZcO4lNGr4czwUTc4TCzRY2+jK1NdBUEKYkCyeBTFa7xbfWaPrZ2epTg3jFKHq8+BvJuLU6VLNiQgvxMdKEi4i2yycUtG6wZ7lQXUWjv4qz85NxjKEUmUEPFSr6WXfvvGM3tvFSCDTXVw5ztL1Bkfkz6EHe5YueuEmNQgQS3Lx/yjTSHPPAaz5pOdoxIUiwZa3wZoMsh8VxNMlYwEO2QOHyj5Iid/c9ERkRVk26w9hAbyxE5AtzEKhgSaYemeAtRrh4eYVecPfE1f7yqz4fD0UAWkPMvyAxfdPazp3M7Kp6ZCO8AHnwQLpIBu9tiYAlGit2NPdVmqkFqKdhLFj87Z9xhSlS2Hcn2HtPAFdxF0riijSdkStmtx4g0IYUSUPK58TssboZ8NzeC02Q6tdDL6EqupxfgnrWV4Lx44BkYk2qMTX6oaW15DM7Ux2LVDda/Grj7RtPLEqcEvSG9sl0iNVNBJMdGn4rZCU2vKBen9bdwo4bJWbSo6L47EsOC9Tm35puYD6InkQ3Xp7Gk960Qy9Fw5QvK/9D1SxgnwRb89HD5Nno5NIilE8Ja/xKF+D6lrEca+bZO9rZLPiHi7CJOHGDu0F8T1JZx48YQjFlSxfOiMxlfTYt6gdA3nd/jHdDFKIN/vrdQ9rZeuneQi7W1AVQ6hH96G5mKkERH6l4VBcrX44aqim/8/LNdmAyKrr807p5/yJ09/yYAr+aEay8u3mpn13wdX/5ttVJv/i2fmhaVy4UaYCYpmq1PjZQwxe7Yhc3dvbDG/mMXD2RaPCsaoTD4kNHdJOjdPuF9vKE0BVBvbulwLzdyL7NwZGq9U+BE4l0uL6E84wISdTKgpbWnm6mevKn3lnt/OmHby0OT9qeVfis56kCh0x1n1Agm0iFwmGLuu00X6ow50yuIxb7BiulL86gpQ+FUO2vLwVw/lAUdaFqh1/8CZVa2da6XOgbnbfyqhOG94CtbYaaKntZMOOeBOaqWkqQk+VOFLfjBme3GArslvwRYcaQT3oF3zEwOBFbf0HRQvJeheHvpcNg49qSnnu2qGCqeFxteUkIwyhj8DdxhsuSbj8eSTB5j8Up8Zq/NencSivsernj9mX/6yxarxb5ucEjQ+PBln3orb/F90DzXcuh0B2YDEmeRRJluzBBVyZUXw0vTbvdaxIhVcaxbQ4PXblHMUNFYyQrPRZ7VPGrhP/tF3Az9FnRfPM/Erx23GqmYFxzKmkTccY5hVimyWXv00d9fNfMvs7hIsqFIzG226U5PAxuTFYwz+sevhyuriWK/M7LvyjpF8mqTws7qi8N2vRaZMlEnOrstmidshMH74zc1BJxhGY1fl6OSNFjsn1yEYu5wnoi8DS83Hw6oALXo99mtysI3cirg0cFQJrOymKC+vxg63pSMW+MEx1vRXm9yGOu8yS28Uamy3oJD4r9DeC02JfoCwa2IOgGH0LREucjh2fVBkUqHhsb+LBWpf8MKyM3bWAzKfDX6WvzA6UdapjUJfrI20l/8D0GGI0IugJl/8vDOtbl+bMB7jX/x1KQMmMs/k+9Dcub0UpFkFe1AEvNZj4HnJnkz/Bse/7as2Sm52/LULCvB8nNn8Gp1OOjXABv2ajGeGofrRx6mppa5tKNehSg1SJzUyG11m1BIk0uHJqPYtsuJ/eT+eVRu8z5JTLHUDOuDx+Nzmt9mC7mbMsrotgcTcye9UZzna1vZDYQ/ouqbvrmwgccvcnNQSIqYXdUDeVNVPXHohakABeQeBbSxKsSpDkDfztZx/n+CpzoE5/wf7yZeqSQvbURAUVhfz4CCcuSlceuh9Zlx2oRVFB37Hi9HipEoqak3dk937ffP9/i70HuDWcIc6BmwVKiB3k/A6I2zcjekx1lHlR/NusxMPosL2bC2JIOoyzJYYfldAAaznlAaoIUoeLSyYsFt4BBtyad8xvcBqYL9+Nz0C266Hvb7rtkPRD/QerGKNX9YQIJrpT2utFxoC6LonFIjyl3zfEfcv8Oiw/DdwgfCU/bjq06H3WeGpvqYo7gxtfu/ig1zAPBteF+R1JFRJ31eMB2NalHn+BWH/OdfxPKyJ9VWPXQvlo1J8tMy1+qk56bbZKQjlJJxcEuD5l9//1mSfqZ572AAAAA=",
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "8ed4bc60737308e5fc6bb45a89adf3c546644c35d7d353ef7b17ccb344f9c08c"
+          ],
+          "sha256": "fd46694544a835f86698ef3bc11c11679d1d44619e8d92821f925998810cc176"
+        }
+      },
+      "workMarker": [
+        [
+          505097309,
+          "v2.2.0",
+          976865880,
+          "sha256:95d1ad344ffd039b25016eb8e7f93f6d94eb7559b33e72250ed9e7aee2b68ee6",
+          "2026-12-31T08:26:22Z",
+          3585708,
+          "AnyDroidAI-v2.2.0-classic-android4.4+.apk"
+        ],
+        [
+          505097309,
+          "v2.2.0",
+          976865886,
+          "sha256:98d98933e122c7de3da3616154b46e7ede6aa3c38f64c514833ce69a8a1705fb",
+          "2026-12-31T08:26:15Z",
+          136487,
+          "AnyDroidAI-v2.2.0-lite-android7.0+.apk"
+        ],
+        [
+          505097309,
+          "v2.2.0",
+          976865860,
+          "sha256:fd46694544a835f86698ef3bc11c11679d1d44619e8d92821f925998810cc176",
+          "2026-12-31T08:26:14Z",
+          136543,
+          "AnyDroidAI-v2.2.0-plus-android8.0+.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v2.2.0",
+      "sourcePushed": "2026-12-31T09:30:12Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "com.anydroid.ai"
+            ],
+            "code": [
+              "app/src/classic/java/com/anydroid/ai/exec/PlatformBridge.java",
+              "app/src/classic/java/com/anydroid/ai/net/TlsProvider.java",
+              "app/src/lite/java/com/anydroid/ai/exec/PlatformBridge.java",
+              "app/src/main/java/com/anydroid/ai/App.java"
+            ],
+            "manifest": [],
+            "calls": [
+              "app/src/modern/java/com/anydroid/ai/exec/ShizukuBridge.java"
+            ],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [],
+            "android": true
+          },
+          ".": {
+            "ids": [],
+            "code": [],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          }
+        },
+        "metadata_paths": [],
+        "icon_paths": [
+          "app/src/main/res/drawable/ic_launcher.png"
+        ],
+        "fastlane_text": {}
+      },
+      "sourceSha": "bf7aa35fe2173ebf0fea66652d41000682acf525",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          505097309,
+          "v2.2.0",
+          976865880,
+          "sha256:95d1ad344ffd039b25016eb8e7f93f6d94eb7559b33e72250ed9e7aee2b68ee6",
+          "2026-12-31T08:26:22Z",
+          3585708,
+          "AnyDroidAI-v2.2.0-classic-android4.4+.apk"
+        ],
+        [
+          505097309,
+          "v2.2.0",
+          976865886,
+          "sha256:98d98933e122c7de3da3616154b46e7ede6aa3c38f64c514833ce69a8a1705fb",
+          "2026-12-31T08:26:15Z",
+          136487,
+          "AnyDroidAI-v2.2.0-lite-android7.0+.apk"
+        ],
+        [
+          505097309,
+          "v2.2.0",
+          976865860,
+          "sha256:fd46694544a835f86698ef3bc11c11679d1d44619e8d92821f925998810cc176",
+          "2026-12-31T08:26:14Z",
+          136543,
+          "AnyDroidAI-v2.2.0-plus-android8.0+.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-31T09:30:12Z",
+        "MIT",
+        null
+      ],
+      "etag": "\"d9178ec957187d3397892e6a74ddacc94a1ab29f42759f7b23ff4d8842c898cb\"",
+      "apps": [
+        {
+          "name": "AnyDroid AI · 万机 AI",
+          "shortDescription": "Single codebase, zero bloated frameworks, tailored for every generation of Android:",
+          "longDescription": "Single codebase, zero bloated frameworks, tailored for every generation of Android:\n\n./gradlew :app:testClassicDebugUnitTest :app:testLiteDebugUnitTest :app:testPlusDebugUnitTest\n\n./gradlew :app:assembleClassicDebug :app:assembleLiteDebug :app:assemblePlusDebug\n\n./gradlew :app:assembleClassicRelease :app:assembleLiteRelease :app:assemblePlusRelease",
+          "changelog": "# AnyDroid AI · 万机 AI v2.2.0 — Streaming, Smart Scroll, Usage Dashboard & 4-Tier Sandbox\n\n> **旗舰体验全量进化版**：依然只有 **133.3 KB**（零第三方 UI/网络库），带来实时流式打字、防抢屏智能滚动、专业额度仪表盘、四级沙箱安全分级与原生 Markdown 排版。\n\n## What's New in v2.2.0 / 本版核心升级\n\n### 1. Smart Non-Intrusive Scroll（智能防抢屏滚动）\n- **Never Yanks Your Viewport**：当 AI 调用工具、输出日志或实时吐字时，只要你向上翻看思考过程或历史结果，列表就会**牢牢锁在当前阅读位置**，绝不强行把你拽回底部。\n- **Floating ↓ Jump Button**：脱离底部后右下角浮现半透明 ↓ 按钮，一键平滑回底并重新开启自动跟随；展开/折叠思考气泡与工具卡片同样不跳屏。\n\n### 2. Professional Usage & Quota Dashboard（专业额度仪表盘 + 持久台账）\n- **Persistent SQLite Ledger (usage_logs)**：用量统计独立存储，清理聊天记录也不丢失账本。\n- **Today / 7d / All Metrics**：一目了然展示总 Token、输入/输出拆分、平均生成速度（\tok/s）、各模型消耗占比条。\n- **Daily Free Quota Bar**：渠道配置新增可选「每日免费额度」（如 100M / 10M / 100000000），仪表盘实时渲染今日进度条与剩余额度。\n\n### 3. 4-Tier Sandbox Security & Audit Log（四级沙箱安全分级 + 交互式审批）\n- **L0 Read-Only（只读侦察）**：仅放行安全只读查询命令，拦截一切写入与状态修改。\n- **L1 Sandbox（沙箱隔离）**：自动放行 /data/local/tmp/anydroid_sandbox 内写入，越界写入弹出交互式审批。\n- **L2 Admin（管理员确认 · 默认）**：日常运维丝滑直通；涉及卸载、清空数据、禁用组件、重启、防火墙或 /system 写入时弹窗拦截并等待放行/拒绝（60 秒超时默认安全拒绝）。\n- **L3 Unrestricted（自由极客）**：仅保留底层防变砖底线（拦截 \rm -rf /、dd 写分区等），其余全面直通。\n- **Sandbox Audit Log (\u0007udit_logs)**：记录每次命令级别、放行/审批/拦截决策与原因，可在仪表盘内随时查阅。\n\n### 4. Native Zero-Dependency SSE Streaming & Live Tool Card（原生流式吐字 + 实时执行卡）\n- **Zero-Dependency SSE Engine**：纯 HttpURLConnection 实现 stream: true 逐字渲染，支持 \reasoning_content 与正文实时流式输出，并自动兼容不支持 SSE 的非流式服务端回退。\n- **Live Running Tool Card**：执行命令时实时显示 ⏳ [执行中] 卡片，直观展示正在运行的命令。\n\n### 5. Lightweight Markdown & Long-Press Workbench（轻量 Markdown + 长按工作台）\n- **Pure-Java SimpleMarkdown**：零依赖支持加粗、斜体、标题、列表、行内代码与灰底代码块。\n- **Long-Press Message Menu**：长按任意消息支持「复制全文 / 自由选字复制 / 重新生成（AI）/ 编辑重发（用户）/ 导出整段对话为 Markdown」。\n\n> Same release signing key as v2.0.0 & v2.1.0 — install directly over existing versions without losing data.\n\n## SHA-256 Checksums\n\n```text\n95d1ad344ffd039b25016eb8e7f93f6d94eb7559b33e72250ed9e7aee2b68ee6  AnyDroidAI-v2.2.0-classic-android4.4+.apk\n98d98933e122c7de3da3616154b46e7ede6aa3c38f64c514833ce69a8a1705fb  AnyDroidAI-v2.2.0-lite-android7.0+.apk\nfd46694544a835f86698ef3bc11c11679d1d44619e8d92821f925998810cc176  AnyDroidAI-v2.2.0-plus-android8.0+.apk\n```",
+          "icon": "https://raw.githubusercontent.com/tyhjrtgyh-source/AnyDroid-AI/bf7aa35fe2173ebf0fea66652d41000682acf525/app/src/main/res/drawable/ic_launcher.png",
+          "banner": null,
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "name": "README",
+            "shortDescription": "README",
+            "longDescription": "README",
+            "icon": "repository asset",
+            "changelog": "GitHub Release"
+          },
+          "package": "com.anydroid.ai",
+          "repository": "tyhjrtgyh-source/AnyDroid-AI",
+          "sourceType": "open_source",
+          "license": "MIT",
+          "shizukuRole": "mandatory",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/modern/java/com/anydroid/ai/exec/ShizukuBridge.java"
+            ],
+            "sourceManifest": [],
+            "apkManifest": [
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/anydroid/ai/exec/ShizukuBridge;->requestPermissionIfNeeded"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
+          },
+          "embeddedIcon": "data:image/webp;base64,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",
+          "releaseTag": "v2.2.0",
+          "version": "2.2.0",
+          "versionName": "2.2.0-lite",
+          "versionCode": "4",
+          "releaseUrl": "https://github.com/tyhjrtgyh-source/AnyDroid-AI/releases/tag/v2.2.0",
+          "publishedAt": "2026-12-31T08:26:23Z",
+          "apk": {
+            "name": "AnyDroidAI-v2.2.0-lite-android7.0+.apk",
+            "id": 976865886,
+            "download": "https://github.com/tyhjrtgyh-source/AnyDroid-AI/releases/download/v2.2.0/AnyDroidAI-v2.2.0-lite-android7.0%2B.apk",
+            "size": 136487,
+            "sha256": "98d98933e122c7de3da3616154b46e7ede6aa3c38f64c514833ce69a8a1705fb",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "8ed4bc60737308e5fc6bb45a89adf3c546644c35d7d353ef7b17ccb344f9c08c"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 24,
+            "targetSdkVersion": 34,
+            "downloadCount": 3
+          },
+          "variants": []
+        }
+      ],
+      "reviews": [
+        {
+          "package": "com.anydroid.ai.plus",
+          "asset": "AnyDroidAI-v2.2.0-plus-android8.0+.apk",
+          "reason": "Static evidence or role needs review",
+          "evidence": {
+            "sourceCalls": [],
+            "sourceManifest": [],
+            "apkManifest": [
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/anydroid/ai/exec/ShizukuBridge;->requestPermissionIfNeeded"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "Shizuku integration verified; dependency role not established"
+          },
+          "releaseTag": "v2.2.0",
+          "releaseUrl": "https://github.com/tyhjrtgyh-source/AnyDroid-AI/releases/tag/v2.2.0",
+          "download": "https://github.com/tyhjrtgyh-source/AnyDroid-AI/releases/download/v2.2.0/AnyDroidAI-v2.2.0-plus-android8.0%2B.apk",
+          "verifiedApk": {
+            "name": "AnyDroidAI-v2.2.0-plus-android8.0+.apk",
+            "size": 136543,
+            "download": "https://github.com/tyhjrtgyh-source/AnyDroid-AI/releases/download/v2.2.0/AnyDroidAI-v2.2.0-plus-android8.0%2B.apk",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "8ed4bc60737308e5fc6bb45a89adf3c546644c35d7d353ef7b17ccb344f9c08c"
+            ],
+            "sha256": "fd46694544a835f86698ef3bc11c11679d1d44619e8d92821f925998810cc176",
+            "downloadCount": 3,
+            "manifestPermissions": [
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 26,
+            "targetSdkVersion": 34
+          }
+        }
+      ],
+      "state": "indexed",
+      "retry": false
+    },
+    "1518952612": {
+      "last": 1798711281,
+      "repo": {
+        "name": "Goldbachai/AppKept",
+        "description": "Android uninstall protection with Shizuku · 安卓应用防误删、防卸载 · No startup lock · English / 简体中文",
+        "branch": "main",
+        "license": "MIT",
+        "pushed": "2026-12-31T08:34:46Z",
+        "created": "2026-12-31T03:35:38Z",
+        "githubStars": 1,
+        "topics": [
+          "shizuku"
+        ],
+        "allTopics": [
+          "android",
+          "anti-uninstall",
+          "app-clone",
+          "coloros",
+          "oneplus",
+          "privacy",
+          "shizuku",
+          "uninstall-protection"
+        ]
+      },
+      "assetDownloads": {
+        "v0.50/AppKept-0.50-source.zip": 1,
+        "v0.50/AppKept-0.50.apk": 2,
+        "v0.50/SHA256SUMS.txt": 1
+      },
+      "binaryCache": {
+        "976900111": {
+          "package": "com.goldbach.appkept",
+          "versionCode": "50",
+          "versionName": "0.50",
+          "debuggable": false,
+          "split": false,
+          "testOnly": false,
+          "manifest": [
+            "ShizukuProvider",
+            "Shizuku legacy permission"
+          ],
+          "calls": [
+            "Lcom/goldbach/appkept/Guard;->aliasService",
+            "Lcom/goldbach/appkept/Guard;->call",
+            "Lcom/goldbach/appkept/Guard;->cloneUsers",
+            "Lcom/goldbach/appkept/Guard;->serial",
+            "Lcom/goldbach/appkept/MainActivity;->requestSetupPermission"
+          ],
+          "alts": {},
+          "dexComplete": true,
+          "manifestPermissions": [
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.USE_BIOMETRIC"
+            },
+            {
+              "name": "moe.shizuku.manager.permission.API_V23"
+            }
+          ],
+          "minSdkVersion": 26,
+          "targetSdkVersion": 34,
+          "dexEvidenceRev": 1,
+          "embeddedIcon": null,
+          "artworkRev": 3,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "2d836a17d6c03487e885f9310a5a2cbd5724a9e87ccb88559df6f17d6f57f906"
+          ],
+          "sha256": "921536acbb8e3679084a63155c1fe37459ab1022c3e322f8feba2542510fd9a0"
+        }
+      },
+      "workMarker": [
+        [
+          505104807,
+          "v0.50",
+          976900111,
+          "sha256:921536acbb8e3679084a63155c1fe37459ab1022c3e322f8feba2542510fd9a0",
+          "2026-12-31T08:34:15Z",
+          120463,
+          "AppKept-0.50.apk"
+        ]
+      ],
+      "assetFailures": {},
+      "sourceRef": "v0.50",
+      "sourcePushed": "2026-12-31T08:34:46Z",
+      "source": {
+        "modules": {
+          "app": {
+            "ids": [
+              "com.goldbach.appkept"
+            ],
+            "code": [
+              "app/src/main/java/com/goldbach/appkept/Guard.java",
+              "app/src/main/java/com/goldbach/appkept/LanguageMode.java",
+              "app/src/main/java/com/goldbach/appkept/MainActivity.java",
+              "app/src/main/java/com/goldbach/appkept/PackageTarget.java"
+            ],
+            "manifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "calls": [
+              "app/src/main/java/com/goldbach/appkept/Guard.java",
+              "app/src/main/java/com/goldbach/appkept/MainActivity.java"
+            ],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": [],
+            "android": true
+          },
+          ".": {
+            "ids": [],
+            "code": [],
+            "manifest": [],
+            "calls": [],
+            "alts": {},
+            "fallbackIds": [],
+            "deps": []
+          },
+          "fixtures/com/goldbach/appkept": {
+            "ids": [],
+            "code": [
+              "fixtures/com/goldbach/appkept/LanguageModeTest.java",
+              "fixtures/com/goldbach/appkept/PackageTargetTest.java",
+              "fixtures/com/goldbach/appkept/PinCredentialTest.java",
+              "fixtures/com/goldbach/appkept/ProfileIdentityTest.java"
+            ],
+            "manifest": [],
+            "calls": [],
+            "alts": {}
+          }
+        },
+        "metadata_paths": [],
+        "icon_paths": [
+          "docs/icon.svg"
+        ],
+        "fastlane_text": {}
+      },
+      "sourceSha": "f8f1015d4b33a46b26c3224e12d32cb36a61cd1d",
+      "sourceParserRev": 1,
+      "marker": [
+        [
+          505104807,
+          "v0.50",
+          976900111,
+          "sha256:921536acbb8e3679084a63155c1fe37459ab1022c3e322f8feba2542510fd9a0",
+          "2026-12-31T08:34:15Z",
+          120463,
+          "AppKept-0.50.apk"
+        ]
+      ],
+      "context": [
+        "2026-12-31T08:34:46Z",
+        "MIT",
+        null
+      ],
+      "etag": "\"af78d7b15823e06adb32a2de02122374829ca46ab7144478e3c356b913448d1d\"",
+      "apps": [
+        {
+          "name": "AppKept",
+          "shortDescription": "AppKept is an open-source Android app anti-uninstall tool using Shizuku in ADB mode for per-app uninstall protection. No root, Device Owner or Accessibility service required.",
+          "longDescription": "AppKept is an open-source Android app anti-uninstall tool using Shizuku in ADB mode for per-app uninstall protection. No root, Device Owner or Accessibility service required.\n\n1. Install [Shizuku](https://github.com/RikkaApps/Shizuku/releases) and start it in ADB mode using the [official guide](https://shizuku.rikka.app/guide/setup/).\n\n2. Install AppKept. Review the user agreement, then the separate app-list disclosure and Shizuku authorization. If you decline the agreement, you may exit or use unprotect-only mode for existing protections.\n\n3. Select an app and confirm **Protect**. Unprotect it before uninstalling.\n\nNot a substitute for backups or a tamper-proof security tool. Protection cannot prevent all data loss. Re-check compatibility and protection after OS updates. Keep your own backups; read the [user notice and terms](TERMS.md) for data-loss risks and limitations of liability.\n\nThanks to the independent Shizuku project and its contributors.",
+          "changelog": "## English\nAppKept 0.50 is an offline Android utility for preventing accidental app uninstallation.\n\n- Individual and batch protection; fixed search/filter, app counts, and main/cloned app support.\n- Bilingual interface with light/dark/system themes, protection health checks, and optional verification with independent PIN and offline recovery.\n- No ads, analytics, accounts, or internet permission. Shizuku in ADB mode is required.\n\n**Compatibility:** tested on the verified Android 16 ColorOS firmware of OnePlus Ace 5 Pro (PKR110); other firmware is read-only until verified. Do not test on valuable app data. Back up important data before changes.\n**Upgrade:** 0.50 uses com.goldbach.appkept. Older com.goldbach.appguard builds are a separate app; their local settings and PIN do not migrate automatically. Do not uninstall an older app until the replacement is verified.\nDownload the signed APK and verify it with SHA256SUMS.txt.\n\n## 简体中文\nAppKept 0.50 是一款离线安卓应用防误卸载工具。\n\n- 支持单独和批量保护、固定筛选、统计及主应用和分身独立保护。\n- 中英文界面、三种主题、保护体检、可选验证与独立 PIN 离线恢复。\n- 无广告、无遥测、无账号、无网络权限，需要 Shizuku 的 ADB 模式。\n\n**兼容性：** 已核验一加 Ace 5 Pro（PKR110）的 Android 16 ColorOS 固件，尚未核验的固件只读。请备份重要数据，不要用重要应用测试卸载。\n**升级：** 0.50 包名为 com.goldbach.appkept，旧 com.goldbach.appguard 属于不同应用，旧本地设置及 PIN 不会自动迁移。请先核实新版再考虑卸载旧版。\n下载签名 APK，可用 SHA256SUMS.txt 核验。\n\nMIT License · © 2026 Goldbach",
+          "icon": "https://raw.githubusercontent.com/Goldbachai/AppKept/f8f1015d4b33a46b26c3224e12d32cb36a61cd1d/docs/icon.svg",
+          "banner": null,
+          "declaredRequiresShizuku": null,
+          "sources": {
+            "name": "README",
+            "shortDescription": "README",
+            "longDescription": "README",
+            "icon": "repository asset",
+            "changelog": "GitHub Release"
+          },
+          "package": "com.goldbach.appkept",
+          "repository": "Goldbachai/AppKept",
+          "sourceType": "open_source",
+          "license": "MIT",
+          "shizukuRole": "mandatory",
+          "evidence": {
+            "sourceCalls": [
+              "app/src/main/java/com/goldbach/appkept/Guard.java",
+              "app/src/main/java/com/goldbach/appkept/MainActivity.java"
+            ],
+            "sourceManifest": [
+              "Shizuku legacy permission",
+              "ShizukuProvider"
+            ],
+            "apkManifest": [
+              "ShizukuProvider",
+              "Shizuku legacy permission"
+            ],
+            "dexCalls": [
+              "Lcom/goldbach/appkept/Guard;->aliasService",
+              "Lcom/goldbach/appkept/Guard;->call",
+              "Lcom/goldbach/appkept/Guard;->cloneUsers",
+              "Lcom/goldbach/appkept/Guard;->serial",
+              "Lcom/goldbach/appkept/MainActivity;->requestSetupPermission"
+            ],
+            "otherEngines": {},
+            "dexComplete": true,
+            "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
+          },
+          "releaseTag": "v0.50",
+          "version": "0.50",
+          "versionName": "0.50",
+          "versionCode": "50",
+          "releaseUrl": "https://github.com/Goldbachai/AppKept/releases/tag/v0.50",
+          "publishedAt": "2026-12-31T08:34:47Z",
+          "apk": {
+            "name": "AppKept-0.50.apk",
+            "id": 976900111,
+            "download": "https://github.com/Goldbachai/AppKept/releases/download/v0.50/AppKept-0.50.apk",
+            "size": 120463,
+            "sha256": "921536acbb8e3679084a63155c1fe37459ab1022c3e322f8feba2542510fd9a0",
+            "signatureStatus": "verified",
+            "signerSha256Set": [
+              "2d836a17d6c03487e885f9310a5a2cbd5724a9e87ccb88559df6f17d6f57f906"
+            ],
+            "manifestPermissions": [
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.USE_BIOMETRIC"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ],
+            "minSdkVersion": 26,
+            "targetSdkVersion": 34,
+            "downloadCount": 2
+          },
+          "variants": []
+        }
+      ],
+      "reviews": [],
+      "state": "indexed",
+      "retry": false
     }
   },
   "discovery": [],
@@ -658927,6 +660282,96 @@
       "reviewEntries": 562,
       "verifiedGitHubAPKs": 725,
       "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T10:01:21.379404+00:00",
+      "checked": 12,
+      "apiRequests": 32,
+      "newRepositories": 4,
+      "newApps": 4,
+      "results": {
+        "accepted": 4,
+        "no_release_apk": 4,
+        "review": 4
+      },
+      "status": "Targeted discovery verified",
+      "mode": "discovery_batch",
+      "knownRepositories": 2603,
+      "totalApps": 955,
+      "sourceTypes": {
+        "open_source": 368,
+        "source_available": 540,
+        "source_unverified": 37,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 776,
+        "optional": 175,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 912,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 729,
+      "pendingVerifiedDownloads": 212,
       "betaVerifiedBuilds": 127,
       "separateSignedSources": 0,
       "coverageWarnings": [],
