@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T22:46:20.822579+00:00",
+  "generatedAt": "2026-12-31T23:16:26.909428+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -12431,31 +12431,31 @@
       "name": "Shizako",
       "shortDescription": "Borrow privileged Android APIs without root — Shizuku-API compatible",
       "longDescription": "Shizako is a system-privilege assistant for Android. Root, wireless debugging, or a computer over ADB starts its small Shizuku-compatible service. Separately, Device Owner (Dhizuku) mode lets apps built with the Dhizuku API borrow Device Owner privileges.\n\nNo root required for the most common setup: on Android 11 and above you can activate everything on the phone itself through Wireless debugging — the pairing code is typed right in a notification, so you never have to switch between apps. If you have a computer, a single adb command does the same job. On rooted devices you can also start it with one tap and auto-start on boot.\n\nKEY POINTS\n\n• No ads, no analytics, no tracking, no account. Nothing is uploaded; the permission list stays on your device.\n• Free software: Apache-2.0 (a fork of Shizuku by RikkaApps; see NOTICE for attribution).\n• Works with the official Shizuku-API ecosystem: apps written against dev.rikka.shizuku:api connect without any modification.\n• Every app must ask you for permission on first use, and you can revoke it at any time.\n• Dhizuku (Device Owner) mode is for Dhizuku-API apps only. Device Owner privileges survive reboots and work without root or keeping wireless debugging on, but this mode does not start the main Shizuku-compatible service.\n• Toolbox: module management, a shell console with macros, accessibility manager, app management, automation hooks for tools such as Tasker.\n\nTHREE WAYS TO START THE MAIN SERVICE\n\n1. Wireless debugging (Android 11+): no computer needed. Start pairing in the app, enable Wireless debugging in Developer options, tap “Pair device with pairing code”, then type the 6-digit code into the Shizako notification.\n2. Computer + ADB: enable USB debugging, connect the cable, copy the command shown in the app and run it once in a terminal.\n3. Root (Magisk / KernelSU / APatch): tap Start and grant superuser access; optionally enable start-on-boot.\nOPTIONAL: DHIZUKU DEVICE OWNER MODE\n\n4. This is not a way to start the main Shizuku-compatible service. It is a separate Device Owner mode for apps built with the Dhizuku API. Run the one-time command on a computer; Device Owner privileges persist across reboots.\n\nNOTE\n\nThe app declares only its own provider authority, `com.churan.shizako.shizuku`, and does not claim any official Shizuku identity. It can therefore be installed alongside the official Shizuku app. Each manager grants permissions independently, and whichever server is running provides privileged access.",
-      "changelog": "**这一版新增官方 Miuix 玻璃界面风格与底栏文字显示开关，并修复首次引导中途退出后进度丢失、Miuix 底栏透色异常与自定义背景图透出的问题。**\n\n### 新功能\n\n- 新增 Miuix（HyperOS 观感）玻璃界面风格：可在「调教设置 → 界面外观 → 界面风格」或首次引导的外观步骤中选择。采用官方 Miuix 玻璃组件与玻璃材质（悬浮玻璃底栏、玻璃分段选择器以及玻璃材质卡片、按钮、开关），支持背景模糊与折射、主题色玻璃着色，跟随主题色、系统动态取色、浅深色与纯黑夜间模式；Android 13 及以上呈现完整玻璃模糊与折射效果，更低版本系统自动回退为半透明或纯色材质以保证流畅运行。\n- 新增「底栏显示文字」开关：在「调教设置 → 界面外观」中（选择 Miuix 风格时显示），默认开启；关闭后 Miuix 底部导航栏切换为纯图标模式、隐藏图标下方文字，入口名称仍保留给无障碍朗读；开关状态自动保存并即时生效，无需重启应用。\n\n### 修复\n\n- 修复首次引导中途退出后进度丢失的问题：已到达的步骤与免责声明同意状态会实时保存；从最近任务划掉应用或强行停止后重新打开时，会继续停留在上次所在的引导步骤，不再退回欢迎页。\n- 修复 Miuix 模式下底部导航栏透色异常、随滚动或下方内容变灰、变黑或泛白的问题：玻璃底栏采样现在以真实窗口底色与自定义背景图打底，呈现与下方壁纸和背景一致的磨砂玻璃着色。\n- 修复 Miuix 模式下设置等玻璃页面的自定义背景图被浅色底盖住、卡片与开关“白茫茫一片”不透背景的问题：页面恢复显示真实窗口背景，玻璃卡片、按钮与开关改为对真实壁纸和底色进行模糊采样（Android 13 及以上完整模糊，更低版本回退为半透明材质透出背景）。\n\n### English\n\n**This release adds an official Miuix glass interface style and a bottom-bar label visibility switch, and fixes first-run setup progress loss, Miuix bottom-bar transparency artifacts, and custom background images not showing through Miuix glass surfaces.**\n\n- Added a Miuix (HyperOS-style) glass interface style, available under Tuning Settings → Appearance → Interface Style and in the appearance step of first-run setup. Built with official Miuix glass components and materials (floating GlassNavigationBar, GlassTabRow segmented tabs, and glass-material cards, buttons, and switches), with background blur and refraction, theme-tinted glass layers, and support for custom accent colors, dynamic color, light/dark themes, and pure-black night mode. Full blur and refraction run on Android 13 and above; older versions automatically fall back to translucent or solid surfaces for smooth performance.\n- Added a “Show bottom bar labels” toggle under Tuning Settings → Appearance (shown in Miuix style, enabled by default). Turning it off switches the Miuix bottom navigation bar to icons only while keeping accessibility labels and persisting the choice immediately without restarting the app.\n- Fixed first-run setup progress loss: the current step and disclaimer agreement are now saved immediately, so swiping the app away from Recents or force-stopping it resumes at the last reached step instead of resetting to Welcome.\n- Fixed Miuix bottom navigation bar transparency artifacts where the bar turned grey, black, or washed-out white depending on scrolling content: the bar now samples an opaque window background and the real wallpaper so it renders consistent frosted glass over what is underneath.\n- Fixed custom background images being hidden behind an opaque light overlay on Miuix glass pages with white, foggy-looking cards: Miuix glass pages now show the window background and sample the real wallpaper and base color for glass cards, buttons, and switches (full blur on Android 13+, translucent fallback on older versions).\n\n### 相关 issue / Related issues\n\n- #37 — 首次引导中途退出后进度丢失 / Setup wizard resets to Welcome on app restart",
+      "changelog": "**这一版新增「转移设备所有者」与 MD3 Material 3 Expressive 官方组件升级，并集中修复存储代理、Dhizuku、自动化与三种界面风格在安全、对比度与交互上的多处问题。**\n\n### 新功能\n\n- 新增「转移设备所有者」：在 Dhizuku 页面可以把 Shizako 持有的设备所有者转移给另一个已声明支持所有权转移的 Device Admin 应用（Android 9 及以上）。选择目标并二次确认后完成转移；成功后 Shizako 自动关闭 Dhizuku 模式并清空本地授权白名单，失败时保持原状态并给出原因。\n- MD3 界面风格升级为官方 Material 3 Expressive 组件：采用官方 `MaterialExpressiveTheme`（Expressive 形状与动效）、`ShortNavigationBar` 底栏、`Card` / `Button` / `OutlinedButton`、`ButtonGroup` + `ToggleButton` 单选按钮组、`Surface` 标签与波浪进度指示器；底栏高度按官方规范调整为 64dp，同时将 Material 组件库升级到 1.14.0 最终版。\n\n### 修复\n\n- 修复存储代理的复制与删除可能跟随符号链接的问题：复制不再跟随源目录中的链接，也不会覆盖链接指向的目标；删除目录时只删除链接本身，不再误删链接指向的外部内容。\n- 修复存储代理复制目录到自身或其子目录时可能无限递归、以及文件复制到自身会被清空的问题，现在会明确报错拒绝。\n- 修复对 `content://` 地址以写模式打开时错误返回只读内容流的问题，现在会明确拒绝写请求。\n- 修复深层目录备份时路径过长（超出 ustar 长度上限）直接失败，以及恢复含长路径的 tar 包时文件缺失或写到错误位置的问题。\n- 修复应用进程重启并复用同一 PID 重新连接后，授权结果仍回调到旧连接、旧连接断开时可能误删新连接的问题。\n- 修复授权配置在服务重启时误删部分记录、以及新安装或共享 UID 的应用未补入记录导致从授权列表消失的问题。\n- 修复仅开启存储代理能力（没有普通授权位）的应用不出现在列表中、无法在界面里关闭的问题。\n- 修复自动化命令白名单按前缀放行同前缀其它可执行文件的问题，现在要求首个命令词与白名单项完全一致。\n- 修复服务启动时自动补回用户在系统设置中已撤销的运行时权限的问题。\n- 修复“撤销本批次”在快照缺失时按“原本无授权”处理、可能误删用户已有授权或清空已有 Dhizuku 委派的问题，现在缺少快照会跳过该项并说明原因。\n- 修复 Dhizuku 委派写回时可能清掉系统新增或目录未收录的已有 scope 的问题，现在会保留系统当前已有的委派。\n- 修复套用权限模板时，已有全部委派但没有 Dhizuku 白名单的应用被当成“已存在”跳过的问题；同时 Shizuku 部分中止不再连带跳过 Dhizuku 部分。\n- 修复 Dhizuku 授权白名单在授权弹窗、批量操作与列表清理并发时可能丢失授权或撤销记录的问题。\n- 修复关闭 Dhizuku 模式或不再是设备所有者后，仍持有旧连接的客户端被报告为“已授权”的问题。\n- 修复加载 Dhizuku 应用列表时顺带清理已卸载应用授权、可能误删有效授权或产生多次写盘的问题；清理改为独立、单次写回，且仅在确认无包时执行。\n- 修复 Dhizuku 远程进程连接关闭时的文件描述符与子进程泄漏、拒绝未授权转发时客户端拿不到明确错误、以及点击激活按钮在主线程执行跨进程查询造成卡顿的问题；所有权转移的授权回调现在会校验调用方来源。\n- 修复非中文语言下缺少深色主题与“跟随系统”默认文案导致设置、语言选择与首次引导页面崩溃的问题；“跟随系统”等文案已补齐默认资源。\n- 修复引导完成页在繁体中文等 50 个语言中不显示“设备所有者”一行的问题，所有语言都会显示完整的启动方式、服务状态与设备所有者状态。\n- 修复主题色选择器中的颜色名称在中文界面显示为英文的问题，以及格鲁吉亚语首页状态缺失服务名/版本号等占位符内容的问题。\n- 修复从底部栏进入安装信任列表、安装历史、批量安装、存储代理与无障碍管理等独立页面时底部多留出一截底栏空白的问题。\n- 清理界面文案中的表情符号与提示勾号，并修正简体中文首页 ADB 说明缺失的帮助链接占位符。\n- 修复在 MD3、Liquid Glass 与 Miuix 之间切换风格时底栏尺寸/边距可能没有及时对齐，以及 Miuix 底栏切换选中项时整组条目被重建导致指示器闪动的问题。\n- 修复深浅色模式存有异常值时设置页错误高亮第一项的问题；现在会按跟随系统处理，分段控件无匹配项时也不再误标选中项。\n- 修复 Miuix 风格玻璃开关在禁用状态下与可用状态难以区分的问题。\n- 修复非 Liquid Glass 风格下也可能挂载实时磨砂层的问题。\n- 修复自定义背景图明暗与主题相反时（浅色主题配深色照片、深色主题配浅色照片）卡片、文字、按钮和弹窗文字看不清的问题；现在会整体切换亮/暗文字与卡片罩层，系统状态栏图标也跟随实际明暗。\n- 修复浅色主题下顶部标题使用白色文字在浅色背景上看不清的问题；标题颜色现在跟随当前主题与背景明暗。\n- 修复部分标签、状态徽章、Miuix 底栏与分段选择器、玻璃开关等位置的文字或图标与底色对比度不足的问题。\n- 修复 MD3 风格下仍会透出自定义背景图导致文字撞色的问题。\n- 修复 Miuix 风格下错误/警告卡片在 Android 13 及以上不显示错误色、以及禁用状态的 Miuix 按钮与可用状态难以区分的问题；按钮按下反馈现在会裁成 16dp 圆角且叠加层更清晰，不再溢出方块遮罩。\n- 修复 Miuix 风格的弹窗仍使用 28dp 圆角与 Liquid Glass 底色、底栏选中指示器不跟随主题色、以及分段选择器在无模糊回退时底色不可读的问题；Android 13 以下回退的卡片与开关改用 Miuix 中性卡片色与实心主色，不再几乎看不见。\n- 修复首次引导页切换界面风格后主题没有立即生效、导致引导页与主界面外观不一致的问题。\n- 修复 MD3 风格下底部栏只显示第一个入口、其余入口消失导致无法切换页面的问题。\n- 修复深色主题搭配浅色自定义壁纸时，系统确认框等平台弹窗出现「浅色底 + 浅色文字」看不清的问题。\n- 修复无障碍管理页在服务未运行时错误提示卡缺少错误色底、与普通卡片难以区分的问题。\n- 修复 Miuix 风格部分开关滑块变成黑色、与白色滑块不一致，以及浅色主题下关闭态轨道太浅导致滑块看不清的问题；现在滑块统一为带细描边的浅色圆点，轨道按对比度自动调整。\n- 修复从授权弹窗返回应用列表后列表仍显示旧状态、需要切换分页才刷新的问题。\n- 修复简体中文授权弹窗标题重复出现「调教Shizako酱」的问题。\n- 修复在界面外观页切换界面风格的一瞬间短暂出现旧主题文字颜色残留（浅底浅字）的问题，切换过程配色保持一致。",
       "package": "com.churan.shizako",
       "repository": "cr1437/Shizako",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "optional",
-      "releaseTag": "zako4.50",
-      "version": "zako4.50",
-      "versionName": "zako4.50",
-      "publishedAt": "2026-12-27T08:53:38Z",
-      "versionCode": "450",
+      "releaseTag": "zako4.51元旦特供",
+      "version": "zako4.51元旦特供",
+      "versionName": "zako4.51元旦特供-f",
+      "publishedAt": "2026-12-31T18:03:38Z",
+      "versionCode": "451",
       "icon": "https://raw.githubusercontent.com/cr1437/Shizako/6020ef050e73a822560da56b6d3404d371d2a3d8/fastlane/metadata/android/en-US/images/icon.png",
       "banner": "https://raw.githubusercontent.com/cr1437/Shizako/6020ef050e73a822560da56b6d3404d371d2a3d8/fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "releaseUrl": "https://github.com/cr1437/Shizako/releases/tag/zako4.50",
+      "releaseUrl": "https://github.com/cr1437/Shizako/releases/tag/zako4.51%E5%85%83%E6%97%A6%E7%89%B9%E4%BE%9B",
       "embeddedIcon": "data:image/webp;base64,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",
       "screenshots": [
-        "https://raw.githubusercontent.com/cr1437/Shizako/37089a665cac90474b98e328ca470530d954ddef/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
-        "https://raw.githubusercontent.com/cr1437/Shizako/37089a665cac90474b98e328ca470530d954ddef/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
-        "https://raw.githubusercontent.com/cr1437/Shizako/37089a665cac90474b98e328ca470530d954ddef/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png"
+        "https://raw.githubusercontent.com/cr1437/Shizako/d9257dda3579a84d5f032f907f0acb81f41aebf9/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
+        "https://raw.githubusercontent.com/cr1437/Shizako/d9257dda3579a84d5f032f907f0acb81f41aebf9/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
+        "https://raw.githubusercontent.com/cr1437/Shizako/d9257dda3579a84d5f032f907f0acb81f41aebf9/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png"
       ],
       "githubStars": 362,
       "apk": {
-        "name": "shizako-zako4.50-release.apk",
-        "size": 7805206,
-        "download": "https://github.com/cr1437/Shizako/releases/download/zako4.50/shizako-zako4.50-release.apk",
+        "name": "shizako-fdroid-release.apk",
+        "size": 8017217,
+        "download": "https://github.com/cr1437/Shizako/releases/download/zako4.51%E5%85%83%E6%97%A6%E7%89%B9%E4%BE%9B/shizako-fdroid-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -12485,9 +12485,6 @@
             "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
           },
           {
-            "name": "android.permission.REQUEST_INSTALL_PACKAGES"
-          },
-          {
             "name": "android.permission.WRITE_EXTERNAL_STORAGE",
             "maxSdk": 28
           },
@@ -12503,13 +12500,73 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 31,
+        "downloadCount": 57,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "515baf0c727f2afbaba8a22379a05f8f2cc98682e5beb24fb166565acc9f9c8a"
         ]
       },
-      "variants": [],
+      "variants": [
+        {
+          "name": "shizako-zako4.51-release.apk",
+          "size": 8127937,
+          "versionCode": "451",
+          "versionName": "zako4.51元旦特供",
+          "download": "https://github.com/cr1437/Shizako/releases/download/zako4.51%E5%85%83%E6%97%A6%E7%89%B9%E4%BE%9B/shizako-zako4.51-release.apk",
+          "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+            },
+            {
+              "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+            },
+            {
+              "name": "android.permission.INTERNET"
+            },
+            {
+              "name": "android.permission.POST_NOTIFICATIONS"
+            },
+            {
+              "name": "android.permission.QUERY_ALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            },
+            {
+              "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+            },
+            {
+              "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+              "maxSdk": 28
+            },
+            {
+              "name": "android.permission.WRITE_SECURE_SETTINGS"
+            },
+            {
+              "name": "com.churan.shizako.permission.API_V23"
+            },
+            {
+              "name": "com.churan.shizako.permission.MANAGER"
+            }
+          ],
+          "minSdkVersion": 24,
+          "targetSdkVersion": 36,
+          "downloadCount": 69,
+          "signatureStatus": "verified",
+          "signerSha256Set": [
+            "515baf0c727f2afbaba8a22379a05f8f2cc98682e5beb24fb166565acc9f9c8a"
+          ]
+        }
+      ],
       "detectedPrice": "free",
       "topics": [
         "adb",
