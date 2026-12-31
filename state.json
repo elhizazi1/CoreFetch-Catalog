@@ -616998,9 +616998,9 @@
       "apps": [
         {
           "name": "TimeGuard v2.0.0",
-          "shortDescription": "Android 8.0 以上的离线应用使用提醒工具。包名 `app.timeguard.android`，版本号 200，目标 API 35。运行不需要网络、Root、账号或服务器。",
-          "longDescription": "Android 8.0 以上的离线应用使用提醒工具。包名 `app.timeguard.android`，版本号 200，目标 API 35。运行不需要网络、Root、账号或服务器。\n\n打开应用前写下理由、选好时长。到点后回看最初的打算，自行决定结束或加时。\n\n以上为虚构数据的界面预览。安装包请从 [Releases](https://github.com/weiguang2345/TimeGuard/releases) 下载，在附件中找到 APK 和 SHA256SUMS。\n\n直接点开 `TimeGuard-v2.0.0.apk`，选择系统安装界面的更新。旧版必须是同签名的 v1.1.0。不要先卸载或清除数据。自行编译的调试包和更早的独立包名版本不在此次覆盖范围内。\n\n1. 点「设置 → 服务与权限」，推荐自动双通道。先手动开启「TimeGuard · 应用切换提醒」无障碍服务。仅无障碍模式不需要额外悬浮窗授权。\n\n2. 如使用 Shizuku，请先启动它，点「Shizuku 增强」并授权。连接成功后显示「任务监听已连接」。需要在无障碍断开时使用独立 Shizuku 拦截的用户，还需允许悬浮窗。仅 Shizuku 模式自动启用常驻通知。\n\n3. 在「应用」搜索并打开管理开关。建议先选择普通娱乐软件，避免限制紧急通信、支付、输入法或导航工具。应用仅列出系统可见且有启动入口的候选项。\n\n4. 在「设置」选定全局确认方式。直接确认、口算和冷静期都需要填写用途和时长。自己输入标签后点 ＋ 可收藏。选择口算时，输对答案后按回车直接放行，多题逐次回车。冷静期仅在对应模式显示，倒计时结束仍需确认。\n\n5. 若需要停用，可关闭「启用守护」，也可在常驻通知里暂停。从暂停恢复后，若仅使用无障碍且当前应用没有窗口切换事件，切出再返回可触发识别。\n\n完整应用源码和测试在 app/src 下。采用 Java 与 Android 原生 View 实现 Material 风格界面，避免将 Compose 运行库加载到拦截路径中。原应用的心算题库规则经改写保留，窗口检测和界面独立实现。没有申请 INTERNET、QUERY_ALL_PACKAGES、使用情况访问、截图或存储权限。\n\n交付的 APK 使用 Linux 本地构建脚本。手机运行时无需联网。以下首次同步涉及的下载仅用于开发电脑。\n\n1. 解压到本机目录，打开包含 settings.gradle 的 TimeGuard 文件夹。使用 JDK 17 或 21，在 SDK Manager 中安装 Android SDK Platform 35 和 Build Tools 35.0.0。",
-          "changelog": "# TimeGuard v2.0.0\n\n这次更新修正了切到后台时倒计时被拉长的问题。计划倒计时持续运行，使用记录只累计目标应用在前台的时间。\n\n例如，计划用 5 分钟，先用 2 分钟，切出去 20 秒后在宽限内返回，还剩 2 分 40 秒。用到截止时，实际前台时长为 4 分 40 秒。\n\n## 变化\n\n- 首页改为记录页，支持今日时间轴、近 7 天条纹图、近 30 天热力图、理由墙、排行和记录筛选。\n- 每个应用只保留管理开关。直接确认、口算、冷静期、返回宽限和禁用时段改为全局设置。禁用时段可以单次跳过，仍要填写用途和时长。\n- 支持重复理由提醒、主动放弃统计和多次加时。常驻通知可显示剩余时间，支持暂停与恢复。\n- 删除每日额度、次数限制、提前提醒和运行诊断。加入本机 SQLite 明细及含历史的 JSON 备份恢复。\n\n## 安装与升级\n\n下载下方的 **TimeGuard-v2.0.0.apk**。Android 8.0 及以上，无需 Root，应用未申请联网权限。Shizuku 可选。仅更新同包名、同签名的旧版本，先保留原应用及数据。安装器提示签名不匹配时请停止安装并核对来源。\n\n首次升级会迁移 v1.1.0 尚存的明细。旧版缺少离开时间，历史时间轴按已有数据估算。旧版单应用限制不再生效，请检查全局确认方式与服务授权。备份为明文，包含使用理由，仅建议保存到可信的本地目录。\n\n## 验证\n\n本地同签名 v1.1.0 至 v2.0.0 已在 Android 8.0 模拟器验证覆盖升级和启动。API 26、30、35 共 78 项框架测试通过。尚无 OriginOS 真机耗电或拦截时延实测，不保证每台设备都能持续驻留后台。\n\nAPK SHA-256 为 `a16a422d7f79e6a45fec7697936955454470847239aaac5cfc899d1c70339bc2`。",
+          "shortDescription": "Android 8.0 以上的离线应用使用提醒工具。包名 `app.timeguard.android`，版本号 230，目标 API 35。运行不需要网络、Root、账号或服务器。",
+          "longDescription": "Android 8.0 以上的离线应用使用提醒工具。包名 `app.timeguard.android`，版本号 230，目标 API 35。运行不需要网络、Root、账号或服务器。\n\n各正式版使用同一把签名证书，可直接覆盖升级。升级前建议先在应用内导出备份；卸载会删除本地记录。\n\n1. 打开「设置 → 服务与权限」，按提示开启无障碍服务；如需主动结束应用，再启动 Shizuku 并授权。\n\n4. 如需系统用量，在「设置 → 使用统计」开启「使用 Android 系统统计」，并在系统「使用情况访问权限」中允许 TimeGuard。默认关闭，可随时关闭。\n\nvivo / iQOO 等系统的后台保活说明见 [docs/POWER.md](docs/POWER.md)。未在全部品牌真机上验证，不能保证所有机型都持续驻留后台。\n\n源码使用 Java 和 Android 原生 View，Gradle 8.11.1 + Android Gradle Plugin 8.9.3，JDK 21。\n\n推送标签即可发布新版本，签名密钥仅保存在 GitHub Actions Secrets 中，仓库不包含私钥或密码。首次本地构建可执行 `bash build-local.sh`，默认生成测试证书，不能替代正式签名。\n\n本项目以 [GNU General Public License v3.0](LICENSE) 发布。第三方组件、参考项目和 Gradle Wrapper 的许可声明见 [licenses/](licenses/)。",
+          "changelog": "## TimeGuard v2.3.0 正式版\n\n使用与历史正式版相同的证书签名，支持同签名旧版本直接覆盖安装。\n\n### 本次更新\n\n- **系统使用时长**：接入 Android 系统使用统计，支持今日、近 7 天、近 30 天；未授权或数据缺失时回退本地记录。\n- **区分打开与解锁次数**：有效计划内重新进入计入打开次数，无需重复解锁。\n- **动态提问**：根据使用时长、打开频率、重复理由、深夜使用等情况随机提问。\n- **上次使用时间**：显示距离上次使用过去了多久。\n- **今日自律**：统计主动放弃、随手打开、按计划结束和加时次数。\n\n### 性能与测试\n\n| 检查项目 | 结果 |\n| --- | --- |\n| Android 8、11、15 框架测试 | 180 项全部通过 |\n| 核心规则测试 | 150167 项断言通过 |\n| 正式签名验证 | 通过 |\n| 新增后台轮询 | 无 |\n| 新增联网权限 | 无 |\n| APK 大小 | 131,842 字节（约 129 KB） |\n\n统计数据在拦截界面显示后异步加载，避免阻塞拦截。尚未进行 OriginOS 真机耗电及拦截延迟实测。\n\n### 安装说明\n\n安装后进入「设置 → 使用统计 → 使用 Android 系统统计」并授权。默认关闭，未授权时自动使用本地记录。系统接口的统计结果可能与 vivo 健康使用设备页面略有差异。\n\n### 校验信息\n\n- APK：`TimeGuard-v2.3.0.apk`（131,842 字节）\n- SHA-256：`6bd98a72d11253e27c4c67ece2177c870fb71d898a406bd878506a5aeaa76410`\n- 签名证书 SHA-256：`8058d6acf55a6fcbb15085a6a6cd1f7c6896138109274d848c58937ebfe32168`\n- 云端构建与发布记录：[TimeGuard Release #52916980572](https://github.com/weiguang2345/TimeGuard/actions/runs/52916980572)\n\n完整更新见 [CHANGELOG.md](https://github.com/weiguang2345/TimeGuard/blob/main/CHANGELOG.md)，验证说明见 [docs/2.3.0-checks.md](https://github.com/weiguang2345/TimeGuard/blob/main/docs/2.3.0-checks.md)。",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -617036,18 +617036,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.0.0",
-          "version": "2.0.0",
-          "versionName": "2.0.0",
-          "versionCode": "200",
-          "releaseUrl": "https://github.com/weiguang2345/TimeGuard/releases/tag/v2.0.0",
-          "publishedAt": "2026-12-30T13:41:33Z",
+          "releaseTag": "v2.3.0",
+          "version": "2.3.0",
+          "versionName": "2.3.0",
+          "versionCode": "230",
+          "releaseUrl": "https://github.com/weiguang2345/TimeGuard/releases/tag/v2.3.0",
+          "publishedAt": "2026-12-31T06:38:27Z",
           "apk": {
-            "name": "TimeGuard-v2.0.0.apk",
-            "id": 971920761,
-            "download": "https://github.com/weiguang2345/TimeGuard/releases/download/v2.0.0/TimeGuard-v2.0.0.apk",
-            "size": 107266,
-            "sha256": "a16a422d7f79e6a45fec7697936955454470847239aaac5cfc899d1c70339bc2",
+            "name": "TimeGuard-v2.3.0.apk",
+            "id": 976436207,
+            "download": "https://github.com/weiguang2345/TimeGuard/releases/download/v2.3.0/TimeGuard-v2.3.0.apk",
+            "size": 131842,
+            "sha256": "6bd98a72d11253e27c4c67ece2177c870fb71d898a406bd878506a5aeaa76410",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "8058d6acf55a6fcbb15085a6a6cd1f7c6896138109274d848c58937ebfe32168"
@@ -617058,6 +617058,9 @@
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
               },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
@@ -660349,6 +660352,95 @@
       },
       "status": "Targeted discovery verified",
       "mode": "discovery_batch",
+      "knownRepositories": 2603,
+      "totalApps": 955,
+      "sourceTypes": {
+        "open_source": 368,
+        "source_available": 540,
+        "source_unverified": 37,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 776,
+        "optional": 175,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 912,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 729,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T10:46:26.956752+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
       "knownRepositories": 2603,
       "totalApps": 955,
       "sourceTypes": {
