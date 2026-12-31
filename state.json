@@ -615277,8 +615277,8 @@
         {
           "name": "wt-scrcpy",
           "shortDescription": "Control your Android phone from Safari or Chrome. A [modified capture server](capture/scrcpy-5.2.patch) based on [scrcpy 5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2",
-          "longDescription": "Control your Android phone from Safari or Chrome. A [modified capture server](capture/scrcpy-5.2.patch) based on [scrcpy 5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2) captures the screen and optional device audio. WebTransport carries media and input. **No public IP at home is required.** Have the phone connect to your relay on its own, or connect over USB to an always-on computer.\n\nEach relay handles one Android phone and one operator at a time. Automatic mode prefers hardware codecs. H.265, AV1 and H.264, capture limits up to 120 FPS, AAC playback, multi-touch and an immersive phone interface are supported.\n\nThe mobile preview uses a synthetic video stream. Its counters reflect the demo. [One hand](docs/reach.png) · [Local zoom](docs/zoom.png) · [Desktop view](docs/desktop.png) · [iPhone setup and gestures](#full-screen-on-iphone)\n\nThe iPhone needs only a browser. The [cloud guide](docs/relay.md) covers automatic TLS on a dedicated server, sharing TCP 443 with Nginx and Docker Compose. Only outbound UDP is needed at home during a relay session. Both encrypted connections end at the relay, so its administrator can access screen, audio and controls.\n\nDownload the ZIP matching the computer or server running wt-scrcpy. Compare the SHA-256 with [SHA256SUMS](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/SHA256SUMS). Windows builds are unsigned and macOS builds are unnotarized. You can [build from source](#build-from-source). Verify the [APK signer](SECURITY.md#android-release-identity) before granting access. The APK is optional for USB, where it provides touch, sound and motion tests.\n\n1. Extract the entire ZIP, keeping `wt-server-v5.2.jar` beside the executable. Enable [USB debugging](https://developer.android.com/tools/adb#Enabling) on your Android device and connect a data cable.\n\n2. Double-click the Windows or macOS launcher above, or run `./start.sh` in a Linux terminal. If prompted for ADB, review the [Android SDK license](https://developer.android.com/studio/terms). If you agree, type `INSTALL` and press Enter (Windows, macOS or Linux x64). Linux ARM64 users should install their distribution’s `adb` package.\n\n3. Unlock Android and authorize this computer. Choose the phone by number if asked. If `device.wt-device` is present, press Enter to keep access local. Choosing **2** shares via the displayed relay.\n\n4. Click **Connect** on the page that opens on this computer. Check the six digits against the launcher. Press Enter in the launcher only if they match, or type `N` and press Enter to decline. **Disconnect** ends control. Ctrl+C stops the gateway.\n\nThe launcher runs `./wt-scrcpy -open`. It listens only on `127.0.0.1` and can pick a free port if 8787 is busy. Open the exact URL in the terminal if needed. The HTTP page pins a temporary WebTransport certificate.\n\nFor a noninteractive start, run `./wt-scrcpy -check` and then `./wt-scrcpy`. On Windows use `.\\wt-scrcpy.exe`. For multiple devices add `-serial SERIAL` to both commands. The default manual URL is [http://127.0.0.1:8787](http://127.0.0.1:8787). Paste the temporary key printed in the terminal. It changes on restart.\n\nUse a browser that implements [WebTransport](https://www.w3.org/TR/webtransport/) over HTTP/3, [datagram writers](https://developer.mozilla.org/en-US/docs/Web/API/WebTransportDatagramDuplexStream/createWritable), WebCodecs and an OffscreenCanvas in a dedicated worker. Audio also needs AAC decoding and AudioWorklet. Start with [Safari 26.4 or later](https://webkit.org/blog/17862/webkit-features-for-safari-26-4/) or [Chrome 159 or later](https://chromestatus.com/release-notes/159). Capabilities vary with the OS and hardware.",
-          "changelog": "[中文图文指南](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/README.zh-CN.md) · [English guide](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/README.md) · [家宽中继](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/relay.zh-CN.md) · [Remote access](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/relay.md)\n\n**从 0.3 升级中继**　先备份，在新目录用 `-init-relay` 生成两份新配置。中继和设备端一起升级到 `/device/v5`。使用 `-relay DIR` 启动中继，USB 端改用 `-connect device.wt-device`。安卓可覆盖安装再导入设备配置。关闭旧网页或主屏幕窗口，重新打开并导入 `browser.wt-browser`。[升级步骤](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/relay.zh-CN.md#升级更换密钥和停用)\n\n**Upgrading a 0.3 relay**　Back up your old configuration. Generate a fresh pair with `-init-relay` in a new directory. Update the relay and device host together for `/device/v5`. Use `-relay DIR` and `-connect device.wt-device`, or import the device setup in the updated APK. Reopen the page or Home Screen app and import `browser.wt-browser`. [Upgrade guide](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/relay.md#upgrades-rotation-and-shutdown)\n\n### 下载 · Downloads\n\n| Platform | ARM64 | x64 | Start |\n| --- | --- | --- | --- |\n| macOS | [Apple silicon](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-darwin-arm64.zip) | [Intel](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-darwin-amd64.zip) | `Start.command` |\n| Windows | [Arm](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-windows-arm64.zip) | [Intel / AMD](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-windows-amd64.zip) | `Start.cmd` |\n| Linux | [ARM64](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-linux-arm64.zip) | [Intel / AMD](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-linux-amd64.zip) | `./start.sh` |\n\n[**Android 11+ APK**](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-android.apk) · [签名证书 / Signer](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/SECURITY.md#android-release-identity) · [源码 / Source](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-source.zip) · [SHA256SUMS](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/SHA256SUMS)\n\n### 开始使用\n\n- **本机 USB**　解压整个 ZIP，开启手机 USB 调试，运行上表的启动器。若提示缺少 ADB，阅读并同意 [Android SDK 许可协议](https://developer.android.com/studio/terms) 后可输入 `INSTALL` 安装。Linux ARM64 请用系统包管理器安装 `adb`。在手机上授权调试。点网页上的“连接设备”，确认六位数字一致后在终端按回车。USB 模式无需 APK。\n- **远程访问**　家里无需公网 IP。选择常开 USB 电脑，或在 64 位 Android 11+ 上用 APK 和 Shizuku。Linux 中继可独占 443 自动申请证书，也可让 Nginx 提供网页，单独开放 UDP 8443。只使用可信中继，中继能读取画面、声音和操作。分开保管两端配置。\n- **iPhone**　用 Safari 添加到主屏幕。若“最近项目”为空，点“浏览”选取配置。先选“流畅”和自动编解码、自动帧率，声音按需开启。竖屏长按侧边手柄拉近屏幕顶部，横屏长按进入局部放大。双指缩放仍发送到安卓。画面短暂卡住时可继续编辑草稿，过期的粘贴会提示你核对后重发。个人设备可按需启用加密保存。\n\n### What changed\n\n- **Setup**　Run the launcher from the extracted ZIP. If ADB is missing, you can review the [Android SDK terms](https://developer.android.com/studio/terms) and type `INSTALL` to accept and install verified Platform Tools from Google on Windows, macOS and Linux x64. Use your distribution’s `adb` package on Linux ARM64. Authorize debugging on the phone. Match the six digits before approving in the terminal. USB works without the APK.\n- **Remote access**　Use a USB computer or the Android APK with Shizuku. Both dial out to a relay you trust. The relay can read media and input. Keep the setup files separate. Linux now has a systemd installer with automatic TLS or a split Nginx and UDP deployment. The device host can try another IP family. Android can retry when the network changes.\n- **Control**　Launch from the iPhone Home Screen. Hold the side handle for one-handed reach in portrait or local zoom in landscape. Pan in the overview to keep two fingers available to Android. Check recent sound activity, locate the longest gap in a motion sample, or preview desktop text before sending it to Android. A brief video stall keeps your local zoom and draft. An expired paste keeps the text available for review.\n\n### 验证与限制 · Verification\n\n拥塞时优先保留请求帧率，按需调低码率和分辨率。自动模式优先硬件，支持 H.265、AV1、H.264 和可选 AAC。120 FPS 是请求上限。模拟器上的结果不能代表真机或公网。\n\nAuto prefers hardware for H.265, AV1 and H.264. Optional audio uses stereo AAC. Under pressure the host can reduce bitrate and size while retaining the FPS limit. **120 FPS is a ceiling.** Checks include browser, Android and iPhone simulator sessions. Physical devices, networks and displays vary. [Technical notes](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/design.md#validation-boundary)\n\nIndependent project with a modified scrcpy 5.2 server. The Android APK is signed locally for arm64-v8a and x86_64. This build has no GitHub provenance attestation, Apple notarization or Windows Authenticode signature. Verify downloads against `SHA256SUMS`.",
+          "longDescription": "Control your Android phone from Safari or Chrome. A [modified capture server](capture/scrcpy-5.2.patch) based on [scrcpy 5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2) captures the screen and optional device audio. WebTransport carries media and input. **No public IP at home is required.** Have the phone connect to your relay on its own, or connect over USB to an always-on computer.\n\nEach relay handles one Android phone and one operator at a time. Automatic mode prefers hardware codecs. H.265, AV1 and H.264, capture limits up to 120 FPS, AAC playback, multi-touch and an immersive phone interface are supported.\n\nThe mobile preview uses a synthetic video stream. Its counters reflect the demo. [One hand](docs/reach.png) · [Local zoom](docs/zoom.png) · [Desktop view](docs/desktop.png) · [iPhone setup and gestures](#full-screen-on-iphone)\n\nThe iPhone needs only a browser. **Keep your existing HTTPS site.** [Set up a relay](docs/relay.md) with a domain, IPv4 or IPv6. Your Nginx, Caddy or other web proxy manages the site and certificates. Remote control uses UDP 8443 separately. Only outbound UDP is needed at home during a relay session. Both encrypted connections end at the relay, so trust the site and relay operators with screen, audio and controls.\n\nDownload the ZIP matching the computer or server running wt-scrcpy. Compare the SHA-256 with [SHA256SUMS](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/SHA256SUMS). Windows builds are unsigned and macOS builds are unnotarized. You can [build from source](#build-from-source). Verify the [APK signer](SECURITY.md#android-release-identity) before granting access. The APK is optional for USB, where it provides touch, sound and motion tests.\n\n1. Extract the entire ZIP, keeping `wt-server-v5.2.jar` beside the executable. Enable [USB debugging](https://developer.android.com/tools/adb#Enabling) on your Android device and connect a data cable.\n\n2. Double-click the Windows or macOS launcher above, or run `./start.sh` in a Linux terminal. If prompted for ADB, review the [Android SDK license](https://developer.android.com/studio/terms). If you agree, type `INSTALL` and press Enter (Windows, macOS or Linux x64). Linux ARM64 users should install their distribution’s `adb` package.\n\n3. Unlock Android and authorize this computer. Choose the phone by number if asked. If `device.wt-device` is present, press Enter to keep access local. Choosing **2** shares via the displayed relay.\n\n4. Click **Connect** on the page that opens on this computer. Check the six digits against the launcher. Press Enter in the launcher only if they match, or type `N` and press Enter to decline. **Disconnect** ends control. Ctrl+C stops the gateway.\n\nThe launcher runs `./wt-scrcpy -open`. It listens only on `127.0.0.1` and can pick a free port if 8787 is busy. Open the exact URL in the terminal if needed. The HTTP page pins a temporary WebTransport certificate.\n\nFor a noninteractive start, run `./wt-scrcpy -check` and then `./wt-scrcpy`. On Windows use `.\\wt-scrcpy.exe`. For multiple devices add `-serial SERIAL` to both commands. The default manual URL is [http://127.0.0.1:8787](http://127.0.0.1:8787). Paste the temporary key printed in the terminal. It changes on restart.\n\nUse a browser that implements [WebTransport](https://www.w3.org/TR/webtransport/) over HTTP/3, [datagram writers](https://developer.mozilla.org/en-US/docs/Web/API/WebTransportDatagramDuplexStream/createWritable), WebCodecs and an OffscreenCanvas in a dedicated worker. Audio also needs AAC decoding and AudioWorklet. Start with [Safari 26.4 or later](https://webkit.org/blog/17862/webkit-features-for-safari-26-4/) or [Chrome 159 or later](https://chromestatus.com/release-notes/159). Capabilities vary with the OS and hardware.",
+          "changelog": "[中文图文指南](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/README.zh-CN.md) · [English guide](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/README.md) · [家宽中继](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/docs/relay.zh-CN.md) · [Remote access](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/docs/relay.md)\n\n**网站证书由你管理。** 可以用域名，也可用证书覆盖的 IPv4 或 IPv6 地址。保留 Nginx、Caddy 或其他 HTTPS 入口。整站转到 `http://127.0.0.1:8787`，保留原 Host。WebTransport 默认走独立的 UDP 8443，直接放行或单独做四层转发。家里的 Android 或 USB 电脑只需主动连出。\n\n**Keep your HTTPS site and certificate manager.** Use a domain or an IP address covered by your certificate. Forward the site to `http://127.0.0.1:8787` with the original Host. Route UDP 8443 to the relay separately. The Android phone or USB host connects out from home.\n\n**Android 11+**　APK 为 18.66 MB。两个架构的原生库都去掉了未使用的桌面启动器、网页和中继服务。签名证书保持不变。\n\nThe 18.66 MB Android APK uses the same signing identity. Both native libraries omit unused desktop and web server code.\n\n### 手机操作 · Mobile controls\n\n- **触控**　Safari 漏发点击或延迟抬手事件时，仍能轻点侧边手柄。拖动时用数据报发送位置，停住 32 毫秒仍按住时，通过可靠输入流确认一次最后坐标。画面更新也能触发延迟的确认。\n- **恢复**　刷新画面或自动重连时保留上一帧、「更多」和画质草稿，暂停设备操作。断开后清空画面。前台重连后自动恢复原先打开的控制栏。正在播放的视频也能触发到期的心跳。断开按钮移到右上角，避免误触。\n- **画面和声音**　设备确认画质上限后立即更新面板。网络恢复后，即使画面降到 10–24 FPS，码率也能逐步回升。连续出现音频抖动时，保留有效的播放缓冲。\n\nHandle taps work even if Safari delays pointer release or skips a click. Drag positions travel in datagrams. After a 32 ms pause, the reliable input stream confirms the last point. Video frames can trigger a delayed confirmation or heartbeat. The last frame and open settings stay in place during a refresh or reconnect. Disconnect clears the picture. Device commands and Apply wait for a new picture. An open toolbar returns after a foreground reconnect. Disconnect stays in the upper corner during recovery.\n\nThe quality panel shows the limit as soon as Android confirms it. Bitrate can recover after congestion even at 10–24 FPS. Audio keeps its working buffer across repeated delays. See the [changelog](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/CHANGELOG.md) for details.\n\n### 首次安装 · First installation\n\n在使用 systemd 的 Linux 服务器上解压对应的 ZIP，进入解压目录。把下方的示例地址换成自己的站点。\n\nReplace the example site and run from the extracted Linux ZIP on a systemd host.\n\n```sh\nsudo sh deploy/install-relay.sh phone.example.com\n```\n\n- 只安装中继。网站、证书和防火墙继续由你配置。[Nginx、Caddy 和其他反代](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/docs/relay.zh-CN.md#接入反代选一种即可) · [Proxy examples](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/docs/relay.md#choose-your-web-proxy)\n- 先在 iPhone 点 **使用指南 → 检查连接**，确认 UDP 地址、端口和握手。安卓或电脑导入完整的 `device.wt-device`。浏览器导入 `browser.wt-browser`。`transport.key` 仅留在服务器。中继能读取画面、音频和操作，请使用可信服务器。\n- In **Guide → Run test**, check the UDP destination and handshake before entering a key. Give the device and browser their own setup files. Keep `transport.key` on the relay. Use a trusted relay and web proxy. The relay can read media and controls.\n\n### 升级 · Upgrading\n\n**从 0.4 切换到反代模式前先备份。** 内置 ACME 和旧安装参数已经移除。用 `-init-relay … -proxy` 在新目录生成配置，更新服务定义、三份中继文件和设备端。反代上游改用私有 HTTP，重新导入两端配置。自备证书直连时显式使用 `-cert` 和 `-key`。本机 USB 启动方式不变。[升级指南](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/docs/relay.zh-CN.md#升级更换密钥和停用)\n\nBack up before migrating from 0.4. This release removes built-in ACME and the old installer options. For proxy mode, create a fresh directory, update the service and clients, switch the upstream to private HTTP and reimport both setups. Direct HTTPS takes explicit `-cert` and `-key` paths. Local USB startup is unchanged. [Migration guide](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/docs/relay.md#upgrades-rotation-and-shutdown)\n\n### 下载 · Downloads\n\n| Platform | ARM64 | x64 | Start |\n| --- | --- | --- | --- |\n| macOS | [Apple silicon](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-darwin-arm64.zip) | [Intel](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-darwin-amd64.zip) | `Start.command` |\n| Windows | [Arm](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-windows-arm64.zip) | [Intel / AMD](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-windows-amd64.zip) | `Start.cmd` |\n| Linux | [ARM64](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-linux-arm64.zip) | [Intel / AMD](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-linux-amd64.zip) | `./start.sh` |\n\n[**Android 11+ APK**](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-android.apk) · [签名证书 / Signer](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.5.0/SECURITY.md#android-release-identity) · [源码 / Source](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-source.zip) · [SHA256SUMS](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/SHA256SUMS)\n\n### 验证与限制 · Verification\n\n已验证 Nginx、Caddy、Chromium、WebKit 以及 iPhone 和 Android 模拟器之间的画面与触控。硬件编解码优先，120 FPS 是请求上限，真机帧率取决于设备、网络和浏览器。软件编码负载过高时，画面和系统声音可能停顿。建议 UDP 直达中继。与网站共用的 UDP 转发进程重载时，已有会话可能中断。\n\nTests covered Nginx, Caddy, Chrome, WebKit and touch input from iOS Simulator to an Android emulator. Overloaded software capture can interrupt picture and sound. Codec availability, hardware acceleration and sustained frame rate depend on the devices, network and browser. A shared UDP forwarder can interrupt active sessions during a proxy reload. Prefer direct UDP.\n\nIndependent project with a modified scrcpy 5.2 server. The Android APK is signed locally for arm64-v8a and x86_64. This build has no GitHub provenance attestation, Apple notarization or Windows Authenticode signature. Verify downloads against `SHA256SUMS`.",
           "icon": "https://raw.githubusercontent.com/LiuTangLei/wt-scrcpy/c6a7ca209c202b13c1a3d0e606d6720c7895e265/web/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -615315,18 +615315,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRmIQAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSLkEAAABoLVtu2m7eccYcyO2s9PToO5GzHY1bf+Ebdu2rUPbtjaq2LadXHOM73sPtlf2+k4TEROAznXeo3mo7DN29jm3vfhJw5zla7ftE3aRsm/b2mVzGj558dZzTh3Xt3uG5t47HLY+AECvERPOe/ybnezyDzW8et2MUX0BIPjDwoUAhKNqLvxwB5uLNu+atLkoScYfrq8bFYAQXLG5zAODT3lkDknGlIQlUCVFIfn/w4XhgM9cUYUAjL/qC5IxT8oSqimPJL+/pg4IoXhcOXDKc6vJlAtLsOSRXPXMLKDMFUkAjnttE5lHZYnWmJMb35gIF4oiQ68Hl5C5sKRLTq5+sAfKiiDgjCYyCUu+RLJhNkJnObg7d1OFJhRy170ZXKd4DP1AKUorKvneEPhO8DjmH6rSkKpsHAffYR7Vi5loTOHyOvgOCqhZS6E5hatrETrEYdxCJhpUuHQsXAc4DP6HQpMKG4fBtS8rf49Cowo/yLJ2BdzORLMm3o7QjoDT9wsNK/sKCG1yvt/ftA3r+3rXljI8qELTqt6HsjYE1K2mcYQrT0JoxWXuDSYaN/FVl7USMGuDinWE66YjtFL2LCPNG/lsWUsB1atU7CO6shqhpasYaeDIK1rwGPyd2ki/HgjfrHAw0sTxQAEezlU8ytxGOR+pcM5j1FyKjYT/VcF71EmkkWOqhQeuZG6lnJcB6PUZk5USP+4JVO1RtZLqrpHAFEaaOXIicKmtLkL2EpOdEp/Puv9JsZPw1+799tHUe/uOpVhKOPo0VUupnnoubcWz7rDWrS9a67nPrPVxPY395zxrzVlmrSXrrLV2m7W27rfWXrFW4hH/H/H/Ef8Xo1gr7bfW3m3W2rrOWmuWWWvJPGvNqbfWX59QLaX88AVrPXubtW4+x1pnzlZbaWEMxVLC0X320dR7+nT/nWIn4c/dsxeZ7JT4XMAljHaKvACYZKvxQNUeVSup7hwJ9PqUyUqJH/UEcAVzK+W8FPColWilmGrhParmUGwk/LcK3rmKR5jbKOcjFc7Bo3Awmkjj/gI84DHoO40WivrVgGYIuJw24mUIaOGkVSr2EV1xYksI5c8y2ifyqbKAljBzg4p1hGunohWXudeYrJP4ssvQakDNKopthCtOQGgNZbhfjaO8F2Voo/M96ymWEdb39q4tCG72PtvsO9kFtD3gVia7JN6KgPZm2bsUqwjf8hna7TCoiWITYf0g59oHh7ELmCwiXDwaDh0ZUL2GYg/h6hoEdKxH9SKKNYTLauHR0R5jG6hqCVX+NQYeHe8x+B2lqhVUqW8OhEdnOrjbd1HFBkLuvM3BoZMDCvVkktInifzzZAR0foYe9y8hcyltkpPL76tEhmIMDse9vIHMo5YqjTm57qVquIDidOXAzGdWkpJLCVLJI7ni6elAmUPRhgyou+g9IWOetJRoyiPJry+vBbKAYnZZAPrOevg/khpTEi0BKikqyX8fKgwDQuZQ5C5kQBhVe9nHe9hctHnXpM1FSXL3R5fWVnkgBIfD0QUA6DWy7rzHv9nJLv9g44uXTq3qBQDB47B13qN5qOwzpnDWzS981PD/0jVb90lXIfu2rl3yf8NHL9x8VmFM3+4Zmnvv0LkAVlA4IIILAAAQNwCdASqwALAAPj0cjEOiIaGWGkT0IAPEpu3V5tBp+u7ZjWHhvy754DmSDK925P/2/5X/5351f431K+YB+t/+l/o3mAe4TzAfsR+2/vHf5z9sPdT/ZPUA/ov959a3/oexx/Uv+X7B/8Q/vn//9cr9vfhT/br9uPZl/7msd+LP8f2m/3X7QbYp9m/039t4i/irqBfjf8i3kkAH1Y77LUmuwuN98N9gD8v+et/0f4r0GfS/sHfzH+udYf9uPYo/T7/6jqfwEpVOV6JRKJPp0j7ovZ9e98k1lcSZHKqdGVKAn6eC3kIrfgySpx3aiBhWG84AMkNvGAk9eKjR7qBsr2sMoUXxxTvYwtz6tBUTu5rQSi2cvM1kyxdgFM0VMV1PTfNEB3kx6LW8WsiM/RZDhAZoKwGmV4cjBoCns4eosx12VPXtNdm24RVEtn86evI5eXKt1KqwoHaL/jMz36sR380I+8KewrFxVeGE/6eI+H+3a3jv1ZXoAoEZVScCET9ebBqGmtc8SaKQHnZB9e/TpqhkCz2GIDEVkHNmudwC2ZaGE8f/WFXWAfmtIjexKUgFk5eBbBjxbv36IxkvIEj1gmAoAAD++skV6BSx74rGZmLfO8bz44H+fg1NThbL9V1VsJ0f0eCCiQWAaspTDEFpb9Hd6spLGTji5xEVJvqVnIlWkAbztjJMFRMbxa/KDMOHUGf/ehohwqvzM+Zb8fOgQfxiA+8D1RwoZN/K+TZdOUY2ubjTPDR4NpFMD7at14ayB7heyDwA22u0CeLxEGAbEocvJSJJzA2mZOqZ40OLzlYJA9zWlO/7v1qx1uVPq2iB6rUxT4fDIC+zgZjHdjTUc/IZJsGdN4TVx+Rdf+z52CuZmExS+HmxcRCfPjgfKBNU0vuI6Lc8tiub93KcooLHI7pEAFlHDzIgsLRx4ZwAWqaQdCbnuzT91odhl1HUYYg4TuzCodAJMIBVvLrrC2FMy6fOnN1kbGg7BA0iJ8MsDw6mRNG99vmTBq8k6BHsRhjgL2jW8cB3ALybcZ3/v4v/Air3KSql2LlDcJzs6rqFhV8r+txb015K6ywmPFXw1Es3bHnBHZe2KLOn2TUKuUv3wAlW+YXqtdCcqL4904c/HvFlyKtEvv98gIGSDgr037qDQP4aiJjT2ExVOiJurRMHV92dfg+ROVIkhEAVsRW6lvFV6XYm80w+f9UO4IquZ0VjPV+m+Jb9/BoNh1uj5Rya/UQrcBFrsweLAUtn8f8KjjfpAIRW8crtcEpnnsvDNBAC3/6ML2oA/bt9nwpcIp+MXhQ4qTcB1ElOXIv4uxaPn8Yr1oIHlB1IPlyfpAN0NkIODPwvH7/fB+bmaCjHVJQ7SqVNkp7xJBiu2wf8blKXZ+xvB4H/K3ysFwotK+MHi6b/4sNtyD/qM/EA0Bfj0L065u8X3IR9rypwhsWikzQASzHlXATD35HFiFtede8vRcJ6ihF6XYzork7ZlUem46KdBl7x9dtYmpSGjQs242XdpdTJ7SOMQxfPt7LzZwB/cE4EKgL/W6XgcDuEeIkJufj4EUgvq8LskMZTLSnZ5ZQ4VwO8QpP6V894U5ZgLxtBWgCfF3qLm9xQLLELyjtzkQwGPn+eo5QS1QDb+SbgS+3MpCjbtirkBPkNSa2IxQAl81KDqj/hlkewv0aHYlIsQwFd7/rzNJZdiiXX2UHXJBF+DjrfB+mF04ffkKJWU4lc4JIdVyE/PIB/E2cyT1nusHTrpTf3vQmmzagJEDZo3aUTMyJ921Gnss6dMTF/80H2B4DdlWN2++nVD4uY5ggoenaxCAA3dWlNDAmHesY4+lZplrXzGFTPCTsdZW3NV7REKYhw1tpbf2REnQa7AH3Za8esfPms3e2xOZSBz54D2AfRROANwCGBebxdqUuJVt0BLE220hp7CfPW3/zGHt6iAS7OOBNbUi+Yc9kfzo+4YGYiWH6WObtVONmWz0JmwQ14QrPX8C0aqNFZKEhSoMTdfKlsTAMR4EFtDdqyIwY1HaE7qCILo9S/oB/TZpYHYRkotJ/Kb8l2TF/F/4CNXoDoQOiMzmFIEEN4KTMhn6nuL/feQ1Uu+J9PEWyPnsJSdP4j9D39xCgNWmEuiAhNPK+eKQr+H0BxAm3DeBBvsst6bovGWMXg8jyVs62ZeXvPVeKxmQvrQRd4TP5qAO/tExdcfM9gNQoJTnqTWz2QbuUifIDPi1ygtIbbZYRu1Nw6lJ3OFh7/quO1hjJSrPCft34SzIb4N5TXEHQ/ZMFdRbITyliYAUVrxunwneG80SE6rp2RDBv/kwlii1eZmUdgXg/uI9Efg8LYvS7c/TJ7T5tRaUN3N/0fBKT+eFl9wJwWXY7bBT1hyjLiVyW5iKmE3+bgiajHzVfzUEMrHdz0pzrvueJGnqtRfYcMGqyu5zob/7F9KF74t89IYtOZOfAV7cca6vmKllvxUz8KCBw4uE+nSO7GlfC0uRmUTxbX8ZTNy+i9mZirOgcnPZ3+04UIad6FKMGcQ223lI0VOuK1NUo+G+5uVXtH5JDmc+PLj+orLLHmrFA5Gi2qDPwlUVR9o0+wXFUObywSP8Tp0GOzfmj0kI3gzQz+n6+QQrKs/djlmV7R7imE0p/yYcFMAItgxv8VjE7DP/5WJeMOXDtfvaBWuBG/wrQCUjMe2nrM8ItPFjff61VGRTEeUkLMokBEfF/HokDtwSouM+uvUMm/DzQ2m45i35Ze6F/5U6G5zlewCAW9CNp8mgDpjkVTKN19znen7ZrAFGsTh0j/jaH8JsL14/WskV0rsgaK/uqN/qVOw5pYP9uw2mcOhDo2+6LDXd8rfBlqCfHxEVCCu+8r9p/oHlIsye58/cPrgWeQaqg3TufCq2HUn7IvYERE/WzXMGsUebPK3NT1S457ZHQC/+8Y5rbEMa08+VpHhBF84Prs//9rNP4YvZ45y/TZEViinkAABXARH8bxU6LD9PuOPq35INXcfMzXYYQNMRgP1/3EA4S6rw05fd1S7xntgqx/JEr9004sZvrv6emLn3qqcRU/7j7ECwNuP/FQtmxE/SuLfWeVl6fUI+eui3GmX1pvWmzL8NrL2Bq0ZX6MFDoBUFtWScN96N1IJyi8A9OmUM09Am3PpBivf6ClWqqWWg48HxfjJhqlrpB9Vnm29o0c/QPd1CTrs36htCC5PbzwmnYwa63dbjKzg7JteXs0Cs6PVrCSFY6sykxR3v7ScvVlFQSiZIBCbuKJ6Ch/rV1ElsA98WTSLhnK0rrDifVwviNP11FuSf1gAzvnCNfFPtttcYUOZHwVL5yuq4AzhmjjOZZPN2l3x5DV9FfslJL47Vsr4u6ssSKybolVdfrGZ6QQwKek+TTOPA+Xq6AyCOawGm0slkSwzagmMVJ3fseBMeNNLABCxbct5KyDbrQck/kh1/d7bA0UT7+HHIO0Jx/4Y/90aTpYKnYZ0SDjaZAW926sbW3AyAiCBoHZ40J1RYop1yAACRr3X75A9s2hXNivlTW1S/3t4cg94THm6sh3euyBDi7GVy3NwXp/ILKo9eM+WyJHsF3g2ofzMDQJYLW62Bp6mrSVrVtHZ/9DhRbwjEh7tsVuAXI3LJSwDobz7f4LLMgVgnyjK6/DwQ6p6v668KYZ63/EftaR2at2CpEYdnS674QoWYnxWwOl7YtHsu+xG8GwQouccLGWV5dSz9/BQxMFFRXtKF2YXJfPYUi1mE/NRKKRtgRcb/DYRL76UcWgiJjjgLFTn6TmokIwn6XDHnJg/nlj0OIans7fFWa6YfU3luJ/SQNkR7Luj5qjimYx1hER5f3byl73eUm51X+HzhrHF2kCun5RbdMaig0+LHgzg7VaCubcrZ7YIQfSnKzPf8RhxBc0K5ziO631Sf9NwDfIL6oyAXzDJuN/++xJFGYTmnzNdkdvOYAAAAA=",
-          "releaseTag": "v0.4.0",
-          "version": "0.4.0",
-          "versionName": "0.4.0",
-          "versionCode": "5",
-          "releaseUrl": "https://github.com/LiuTangLei/wt-scrcpy/releases/tag/v0.4.0",
-          "publishedAt": "2026-12-31T10:38:39Z",
+          "releaseTag": "v0.5.0",
+          "version": "0.5.0",
+          "versionName": "0.5.0",
+          "versionCode": "6",
+          "releaseUrl": "https://github.com/LiuTangLei/wt-scrcpy/releases/tag/v0.5.0",
+          "publishedAt": "2026-12-31T15:28:36Z",
           "apk": {
-            "name": "wt-scrcpy-v0.4.0-android.apk",
-            "id": 977446201,
-            "download": "https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-android.apk",
-            "size": 24992694,
-            "sha256": "83fa92606bf720d39802127fd95860657a9947a276368f5148f9c0eefe0829c2",
+            "name": "wt-scrcpy-v0.5.0-android.apk",
+            "id": 978773978,
+            "download": "https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.5.0/wt-scrcpy-v0.5.0-android.apk",
+            "size": 18660278,
+            "sha256": "3fd34d4bec878b8827bd26fe24dd43cecf0fb1c95f770e676a0d8aa197139961",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "b10e79784e386f0bb6c03e8cd69799565a616bc6509eb7cb7eecb98da6db793b"
@@ -615362,7 +615362,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 37,
-            "downloadCount": 4
+            "downloadCount": 2
           },
           "variants": []
         }
@@ -665113,6 +665113,94 @@
       "results": {
         "deferred_update_guard": 1,
         "unchanged": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T20:01:26.397918+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
         "updated": 1
       },
       "status": "Targeted releases verified",
