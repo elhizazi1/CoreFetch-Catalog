@@ -285307,7 +285307,7 @@
           "name": "iCode",
           "shortDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.",
           "longDescription": "A phone-first native Android IDE with a Linux runtime, Git, a terminal, language services, and an AI assistant.\n\niCode is a phone-first Kotlin and Jetpack Compose development environment for ARM64 Android devices. Supported tablets currently use the same single-surface phone shell at every width; adaptive tablet and landscape layouts remain [roadmap work](docs/roadmap.md#adaptive-tablet-landscape-foldable-and-multi-window-shell). iCode keeps workspaces in the app's private storage, exposes them through Android's system document provider, and gives the editor, Git, search, terminal, language servers, and assistant one consistent view of those files.\n\niCode is local-first: workspace editing, local Git operations, search, and terminal execution do not require an iCode account or hosted workspace. Features that inherently use a network do send data outside the device. These include configured Git remotes, AI and speech providers, remote MCP servers, runtime and tool downloads, updates, reports, and opt-in device facts. See [Privacy](PRIVACY.md) for the exact boundaries.\n\nCapabilities in the current source tree may not yet be in the latest public APK, and some device/provider combinations still need acceptance testing. Check the [changelog](CHANGELOG.md), [documentation status](docs/README.md), and [roadmap](docs/roadmap.md) before relying on a capability for production work.\n\nDownload an APK and its checksum from [GitHub Releases](https://github.com/itzmejanak/iCode/releases), verify the published SHA-256, and install the APK through Android.\n\nThe Linux runtime is a separate, checksum-verified download. iCode requests it when a runtime-backed feature needs it, and you decide whether to begin the download. The APK does not silently download the runtime on first launch. Optional developer tools are installed only when you request or approve them.\n\nPermissions are requested in context and are not all required for ordinary editing:\n\nStable, beta, preview, staging, and debug builds use separate application IDs and data. Published beta and preview builds update only within their own channels. See [Build and release](docs/build-and-release.md#build-types-package-ids-and-channels).\n\nSee [Build and release](docs/build-and-release.md#prerequisites) for the complete prerequisite, variant, signing, CI, and release contract. For a local debug build, install these host prerequisites:\n\nSet `ANDROID_HOME` or provide the SDK path in `local.properties`, then build:\n\ngit clone --recurse-submodules https://github.com/itzmejanak/iCode.git\n\ngit submodule update --init --recursive",
-          "changelog": "### Changed\n\n- A chat is kept whole. Until now the oldest messages were deleted past 400 (#95).\n- Share gives the whole chat; a long one goes as a file. Until now it was cut at its end (#95).\n- Settings › Source Control › Commit Message Model opens the same list as the chat, with its search and the coding agents. An agent writes the message in a session of its own, which is deleted afterwards; some versions of Antigravity can only close it.\n- \"Same as chat\" for commit messages now follows the chat: when a coding agent answers there, it writes the commit messages too. A cheaper model can be chosen in the same list.\n\n### Fixed\n\n- Text the assistant types goes over what is selected in a field, as when a person types, instead of beside it (#94).\n- A chat goes on with any coding agent. A copied chat, another agent, and one you come back to are told what was said without them (#95).\n- When a coding agent has lost its own session, the chat goes on in a new one and a notice says so. Until now OpenCode, LarpCode and Codex stopped with an error each time, and the others forgot the chat without a word (#95).\n- Antigravity's last words are no longer lost when they arrive just after it says that it is finished.\n- In the floating panel, the warning about pictures names the model that will answer, and Send is sent to the coding agent in use whatever the built-in assistant's model can read (#95).\n- The model lists ask for the coding agents again after their service failed to start, instead of leaving them out until iCode is restarted.",
+          "changelog": "### Fixed\n\n- Linux installs on Android 11 and 12. Until now the setup always ended there with \"The runtime did not answer a health check\" (#100, #101, #103).\n- Where Linux does not start, the message says why.\n- An answer, an install or a clone goes on with the screen off. Until now the phone could fall asleep in the middle of it (#96).\n- Installing a coding agent tries again when the connection drops for a moment, and LarpCode's download goes on by itself where it was cut off (#99).\n- A photo or file picked for a message can still be sent after iCode was closed in between (#102).\n- Web search works in LarpCode and OpenCode. The first search waited one minute for a second yes, and failed without it (#98).\n- A coding agent that needs a phone folder now asks for All Files Access. Until now the folder just looked empty (#97).\n- \"Not now\" to a permission holds for the rest of the answer.",
           "icon": "https://raw.githubusercontent.com/itzmejanak/iCode/08ae73751de9600c4e1b793e0e2ae4fe7498821c/app/src/beta/res/drawable-hdpi/icode_launcher_art.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -285339,18 +285339,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.4.1",
-          "version": "1.4.1",
-          "versionName": "1.4.1",
-          "versionCode": "10401900",
-          "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.4.1",
-          "publishedAt": "2026-12-30T14:38:51Z",
+          "releaseTag": "v1.5.1",
+          "version": "1.5.1",
+          "versionName": "1.5.1",
+          "versionCode": "10501900",
+          "releaseUrl": "https://github.com/itzmejanak/iCode/releases/tag/v1.5.1",
+          "publishedAt": "2026-12-31T15:35:37Z",
           "apk": {
-            "name": "iCode-1.4.1-arm64-v8a.apk",
-            "id": 972208704,
-            "download": "https://github.com/itzmejanak/iCode/releases/download/v1.4.1/iCode-1.4.1-arm64-v8a.apk",
-            "size": 35980081,
-            "sha256": "8ffde653f6bf075451435a04a8d926dddf806575b424dd63c190210a4a4188d1",
+            "name": "iCode-1.5.1-arm64-v8a.apk",
+            "id": 978809416,
+            "download": "https://github.com/itzmejanak/iCode/releases/download/v1.5.1/iCode-1.5.1-arm64-v8a.apk",
+            "size": 36692926,
+            "sha256": "b5adb0701ff76237bd4284abcaabe39164f4831f2b77e2dd1e0c5d4db15a3dc5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "9540af0ae1228a4be023bd4b92a2b18ccc898c2f0acc5aa01e63b14b62472f67"
@@ -285423,7 +285423,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 36,
-            "downloadCount": 88
+            "downloadCount": 86
           },
           "variants": []
         }
@@ -313269,7 +313269,7 @@
           "name": "MeloX Android",
           "shortDescription": "Apple Music 风格的开源 Android 音乐播放器。用一个播放器听网易云音乐、管理已下载歌曲，也可以按需接入其他音源。支持逐字歌词、悬浮歌词和 AutoMix，不需要 Root。",
           "longDescription": "Apple Music 风格的开源 Android 音乐播放器。用一个播放器听网易云音乐、管理已下载歌曲，也可以按需接入其他音源。支持逐字歌词、悬浮歌词和 AutoMix，不需要 Root。\n\n支持 **Android 7.0 及以上**。大多数近年的手机选 `arm64-v8a`；只有 32 位 ARM 设备才选 `armeabi-v7a`。\n\n这是你能在安卓上用到的**像** iOS 的应用，**之一**；\n\n我们相信，**这个世界不会永远是强者恒强，后来者总有机会！**\n\n以上为 0.7.5 的实机截图。[查看更多截图](README.zh-Hans.md#实机截图) · [更新日志](CHANGELOG.md)\n\n先查 [帮助文档](https://md.lladlam.top/)。仍有问题，欢迎到 [GitHub Issues](https://github.com/MeloX-Third/MeloX-Android/issues) 反馈，附上 **弥乐版本、手机型号、系统版本和复现步骤**。也可以在 [QQ 群](https://qm.qq.com/q/wbhFQxj7mo) 或 [Telegram](https://t.me/+Eiy42NxIVNUwOWU1) 交流。无法使用 GitHub 时，可发邮件到 `lladlam@outlook.com`。\n\n必要时可在「设置 → 关于」底部导出日志。日志可能包含账号状态、曲目信息或请求地址，发出前请先检查并遮盖隐私。\n\n弥乐是 [MeloX](https://github.com/youshen2/MeloX) 的原生 Android 移植版，使用 Kotlin、Jetpack Compose 和 Media3。iOS / macOS 原版由 [youshen2](https://github.com/youshen2) 开发，和 Android 版由不同维护者维护。另有 [Windows](https://github.com/MeloX-Third/MeloX-Windows)、[Linux](https://github.com/MeloX-Third/MeloX-Linux) 和 [Wear OS](https://github.com/MeloX-Third/MeloX-Watch) 项目。\n\n弥乐是非官方项目，与 Apple、网易云音乐、小米等无隶属或授权关系。第三方音源和服务的可用性随接口、地区与设备变化；请遵守当地法律、版权和相关服务条款。\n\n开发环境、Gradle 步骤、APK 签名指纹和目录结构见 [开发与构建说明](README.zh-Hans.md#运行环境)。维护者欢迎与音乐播放或使用体验相关的修复和改进。请先 Fork，再向本仓库的 **`contributor`** 分支提交 PR；涉及界面或交互时，请附实机截图或录屏。详见 [贡献指南](README.zh-Hans.md#贡献指南)。\n\n项目按 [GPLv3](LICENSE) 发布。感谢上游 MeloX、Glasmio、MeiloX 及其他开源项目的贡献和参考，也感谢所有贡献者与赞助者。[完整依赖与鸣谢](README.zh-Hans.md#开源项目与特别鸣谢) · [赞助致谢](README.zh-Hans.md#赞助致谢)",
-          "changelog": "> **0.8.1** 支持跨平台复制歌单，重做了播放器开合与 AutoMix 转场。下一首从前奏开始混入，分析不再改变播放音质。另修复歌单「更多」闪退和后台恢复后队列错位。\n\n## MeloX Android 0.8.1 — 2026-12-19\n\n- 版本号：`0.8.1`，`versionCode 33`；发布标签：`0.8.1`。\n- 产物：`MeloX-Android-0.8.1-arm64-v8a.apk`、`MeloX-Android-0.8.1-armeabi-v7a.apk`。\n- 签名证书：CN=MeloX（SHA-256 `dfcca9865b87a402d341985a48eb132bd8679dfa6d9d502f365dd16210a5ebe9`），v2 + v3 校验通过，可直接覆盖安装同签名的 0.8.0 正式版。\n- 校验：arm64-v8a 29,714,453 字节（SHA-256 `093e25b995d361101794eddb8081ab1d4c5136f48f5439b05e320a121223a1bc`）；armeabi-v7a 28,128,333 字节（SHA-256 `5ff35fbf6b4463878ba7ad4e7f9a6d546a75b53058bd3e1b6543237aedbb1d7a`）。\n\n### 播放与 AutoMix\n\n- **保护前奏**：不再为了对拍从下一首十几秒后起播。开启「跳过开头静音」后，只有检测到连续近静音才会略过，最多 2 秒。接管时进度条显示的几秒通常已经在混音中播放过。\n- **自适应转场**：结合乐句边界、歌词和响度选择混入位置，分别调节低、中、高频，并根据两首歌的强弱改变淡入淡出的交叉点。两路混音增益与播放器音量分开控制。\n- 节拍不够可靠时，优先用原速声学转场，再按可用数据退到响度淡化或短淡化。识别连续静尾，保留仍有声音的尾奏。对拍最低置信度默认 23%，保留已保存的设置。\n- **分析与播放分开**：在线分析请求标准音质，播放和预取仍按用户选择协商。音质面板区分请求档位与实际结果，不再把上一首或预取请求的结果带到当前歌曲。\n- 修复缓存读取前未解析媒体地址、快速切歌时旧请求取消影响新请求的问题。暂停、拖动后保存进度，恢复时按队列条目还原顺序，改善重复歌曲与心动模式的恢复。\n\n### 播放器、玻璃与 MV\n\n- 播放器开合中途可反向拖动。封面、背景压暗与流光跟随手势，改善收回时的封面交接、弹窗首帧玻璃采样和后台返回后页面空白的问题。\n- 从标题菜单进入歌手或专辑时，先关闭菜单、收回播放器再打开目标页。调整迷你播放器对齐、播放控件选中态、冷启动状态栏高度和菜单单行布局。\n- **B 站视频封面（实验性，默认关闭）**：启用全屏封面和视频封面后，会向 B 站发送歌名和歌手来匹配视频。封面保留歌曲原声，可记住所选版本；从「更多」打开 MV 可听视频原声。\n- 视频只在前台播放。「MV 仅限非计费网络」独立控制视频封面和完整 MV，不再强制 Wi-Fi。关闭限制后移动数据也可能产生流量费用。\n\n### 歌单、资料库与音乐源\n\n- **设置 → 歌单迁移**：登录来源与目标服务后，可把选中的歌单复制到多个支持的服务。找不到匹配的歌曲会跳过，原歌单不变；中途停止不会删除已经复制的内容。\n- 修复歌单「更多」因图标库版本不匹配而闪退。改善搜索返回、资料库恢复、收藏同步和多音源扫码登录，补齐汽水音乐扫码确认流程。\n- 发现页按账号和栏目隔离缓存，合并重复请求，失败后延迟重试。列表优先请求缩略图，播放主封面、歌单和专辑大图保留原图。计费网络不再推测性预下载整首下一曲，在线分析仍可能读取整曲。\n\n### 歌词\n\n- 共享歌词支持逐字和逐行版本，优先逐字。可选择优先使用云端版本、查看投稿数、标记错版或撤回投稿。手动上传前确认当前屏幕上的版本，撤回前保留 5 秒确认时间。\n- 修复清空缓存后旧请求写回、隐藏面板覆盖可见歌词、伴唱提前点亮主行的问题。调整状态栏歌词、苹方紧凑排版与已唱字高亮，封面混色默认关闭。\n\n### 更新与分发\n\n- 自动和手动检查更新都识别同版本的重发序号，优先读取自建更新清单，再回退 GitHub；按设备支持的架构选择 APK。镜像同步前检查 MeloX 正式证书。\n- 0.8.0 标签后的部分提交已随 12 月 13 日重打包交付，包括精简 APK、共享逐字歌词、网络用量页、苹方镜像和 ColorOS 17 启动修复。本版保留这些改动。\n\n感谢 Otohachi、Oops、Deus 等贡献者。完整变更见 [CHANGELOG](https://github.com/MeloX-Third/MeloX-Android/blob/0.8.1/CHANGELOG.md) 和 [提交对比](https://github.com/MeloX-Third/MeloX-Android/compare/0.8.0...0.8.1)。\n\n---\n\n## MeloX Android 0.8.1 — 2026-12-19\n\n> Copy playlists across services, interrupt player gestures and hear the next song’s intro during AutoMix. This release also fixes the playlist menu crash and restores playback more reliably.\n\n- Version: `0.8.1`, `versionCode 33`; release tag: `0.8.1`.\n- Assets: `MeloX-Android-0.8.1-arm64-v8a.apk`, `MeloX-Android-0.8.1-armeabi-v7a.apk`.\n- Signing certificate: CN=MeloX (SHA-256 `dfcca9865b87a402d341985a48eb132bd8679dfa6d9d502f365dd16210a5ebe9`), verified with APK Signature Schemes v2 and v3. Installs over the official 0.8.0 release.\n- Checksums: arm64-v8a 29,714,453 bytes (SHA-256 `093e25b995d361101794eddb8081ab1d4c5136f48f5439b05e320a121223a1bc`); armeabi-v7a 28,128,333 bytes (SHA-256 `5ff35fbf6b4463878ba7ad4e7f9a6d546a75b53058bd3e1b6543237aedbb1d7a`).\n\n### Playback and AutoMix\n\n- **Keep the intro.** Beat matching no longer starts deep into the next song. With silence skipping enabled, only detected leading silence can be skipped, up to two seconds. The position at handoff includes audio already played during the overlap.\n- AutoMix uses phrase boundaries, lyric timing and loudness to choose a transition. It adjusts three frequency bands and moves the fade midpoint to suit the pair. Deck fades no longer change the player volume.\n- When beat confidence is low, AutoMix can blend at normal speed, use loudness alone or shorten the fade. It distinguishes continuous quiet tails from breaks before an audible coda. The new beat threshold is 23% unless you already set one.\n- Online analysis requests standard quality. Playback and prefetch negotiate your selected quality separately. The quality panel distinguishes requested and reported quality for the current queue entry.\n- Fixed unresolved media addresses and cancellation races. Pause and seek now save progress. Restoring a queue preserves duplicate entries and their order, with fixes for Heartbeat mode.\n\n### Player, glass and video\n\n- Reverse an opening or closing gesture without waiting. Artwork, dimming and lighting follow the drag. Fixed stale glass on opening, blank screens after resume and navigation from the title menu. Refined mini-player alignment, selected controls and cold-start insets.\n- **Bilibili video covers are experimental and off by default.** Enabling them with full-screen artwork sends the song and artist to Bilibili for matching. Covers keep the song audio; open the MV to hear the video soundtrack. MeloX remembers your selection.\n- Video is foreground-only. The separate unmetered-only switch covers both video modes. Wi-Fi is no longer mandatory; metered playback may incur charges.\n\n### Library and music services\n\n- **Settings → Playlist migration** copies playlists to supported services after sign-in. Unmatched songs are skipped. Originals stay intact and stopping keeps completed copies.\n- Fixed the playlist More menu crash, search navigation, library recovery and QR sign-in, including Qishui. Improved favorites sync and playback fallback across providers.\n- Explore shares requests and isolates caches by account and category. Browsing uses thumbnails while large covers retain full resolution. Metered connections avoid speculative full-track prefetch; analysis may still read an entire track.\n\n### Lyrics\n\n- Shared lyrics now accept line timing as well as word timing, with word timing ranked first. Prefer cloud lyrics, review contribution counts, flag wrong versions or withdraw contributions. Manual uploads confirm the visible document; withdrawal has a five-second countdown.\n- Fixed stale requests repopulating cleared caches, hidden panels replacing visible lyrics and backing vocals highlighting the lead too early. Refined status-bar lyrics and compact PingFang typography. Artwork tint is off by default.\n\n### Updates and distribution\n\n- Both update checks compare build revisions, try the hosted manifest before GitHub and select a c",
+          "changelog": "> **0.8.2** 可以在歌词页切换人声与伴奏，在插件市场添加音乐源。逐字歌词支持混排长音，AutoMix 会比较多种衔接方案，减少人声冲突与音量落差。\n\n## MeloX Android 0.8.2 — 2026-12-31\n\n- 版本号：`0.8.2`，`versionCode 34`；发布标签：`0.8.2`。\n- 产物：`MeloX-Android-0.8.2-arm64-v8a.apk`、`MeloX-Android-0.8.2-armeabi-v7a.apk`。\n- 校验：arm64-v8a 15,046,955 字节 (SHA-256 `9161a16a0ae0aea8b6299fe2d95331c29e2dbb1f69e5f44e60b4f7d3b2906f54`)；armeabi-v7a 14,600,507 字节 (SHA-256 `35534abde35704c31fa765e8e2684304dde0392623db3c26536afe9410973161`)。\n- 大多数手机请选择 `arm64-v8a`，32 位 ARM 设备请选择 `armeabi-v7a`。支持 Android 7.0 及以上，可覆盖安装 0.8.1 正式版。\n\n### 音乐源、插件市场与曲库\n\n- 插件市场支持搜索、筛选、刷新、查看项目说明和权限，下载后校验插件包。常规音乐源插件首次安装默认启用，升级保留停用选择；受限试用包仍需单独审核和授权。\n- 在「音乐服务 → 音乐源」管理账号。插件可按需提供短信验证码、多通道扫码和网页登录。首页、发现、每日推荐及曲库分类按来源支持的功能展示。\n- 改善网易云、QQ 音乐、酷狗、酷我、汽水、B 站、YouTube Music、Spotify、Jellyfin 和本地音乐的兼容路径。修复切换账号后旧分页结果混入、重复曲目丢失及部分收藏状态错位；保留旧记录的来源信息。\n\n### 歌词、人声与伴奏\n\n- 逐字扫亮按书写方向和换行位置连续推进，与流光背景加色混合。中英混排、数字和标点不再让整行失去长音效果；未唱的歌词和译文保持暗态，外光晕峰值降低 25%。默认使用高画质，保留已保存的选择。\n- 左侧按钮切换辅助歌词，长按分别选择翻译、音译。右侧麦克风长按选择原声、纯伴奏或纯人声，上下滑动调节强度。两个按钮随底栏显隐。QQ 括号歌词识别为伴唱可单独开关。\n- 默认使用立体声中心分离。可在「设置 → 歌词」下载约 11.6 MiB 的 URKTV Fast V2 模型，在本机异步处理并尝试 GPU 加速。效果和速度取决于设备及音源；持续跟不上时会提示并恢复原声。单声道和绕过 PCM 处理的输出不支持分离。\n- 合并重复的共享歌词查询，确认没有结果时缓存 24 小时；改善手动换词、音源匹配和取消请求的处理。\n\n### 播放、AutoMix 与投屏\n\n- AutoMix 根据节拍、主唱与伴唱区间、有效重叠和响度变化比较转场，分别控制两路增益。改善暂停、恢复与切歌交接，封面、进度及歌词跟随主导音轨。诊断中可单独导出近期决策记录。\n- 播放队列支持分区拖动、快速换位及读屏操作。修复随机播放时重复曲目的定位、移除歌单后的旧队列更新和冷启动恢复问题。改善迷你播放器玻璃过渡、音量区下滑收起及切歌反馈。\n- 修复 DLNA 定时暂停、上一曲控制、退出清理与部分设备错误响应识别。\n\n### 下载、界面与兼容性\n\n- 改善本地复制、断点重试和外部目录授权恢复，避免将暂时不可读的下载当作已删除。修复云盘分页、歌单排序偏好迁移与下载选择丢失。\n- 优化设置、消息、搜索和插件市场的玻璃控件、大字号布局及多语言文案。改善搜索返回和重试，发送私信时保留新编辑的内容。网易云发现页复用请求，遇到限流暂缓重试。\n- 同意云控后可提前下载节日开屏图，按日期在冷启动时居中铺满显示。修复部分旧版 Android 启动时的圆角和模糊兼容问题，替换 BeatNet 推理实现并精简安装资源。\n\n感谢 Deus、dot 及所有贡献者和测试用户。[完整日志](https://github.com/MeloX-Third/MeloX-Android/blob/0.8.2/CHANGELOG.md) · [提交对比](https://github.com/MeloX-Third/MeloX-Android/compare/0.8.1...0.8.2)。\n\n---\n\n## MeloX Android 0.8.2 — 2026-12-31\n\n> Switch between vocals and accompaniment from the lyrics screen, add music sources from the plugin market and hear smoother AutoMix transitions.\n\n- Version: `0.8.2`, `versionCode 34`; release tag: `0.8.2`.\n- Assets: `MeloX-Android-0.8.2-arm64-v8a.apk`, `MeloX-Android-0.8.2-armeabi-v7a.apk`.\n- Checksums: arm64-v8a 15,046,955 bytes (SHA-256 `9161a16a0ae0aea8b6299fe2d95331c29e2dbb1f69e5f44e60b4f7d3b2906f54`); armeabi-v7a 14,600,507 bytes (SHA-256 `35534abde35704c31fa765e8e2684304dde0392623db3c26536afe9410973161`).\n- Android 7.0 or later. Choose `arm64-v8a` for most phones or `armeabi-v7a` for 32-bit ARM. Updates the official 0.8.1 in place.\n\n### Music sources and plugins\n\n- Search and filter the plugin market, read project details, review permissions and download verified packages. Regular music-source plugins start enabled on first install and preserve disabled status on update. Restricted trials still require separate approval.\n- Manage accounts in Music Services → Music Sources. Plugins can offer SMS, multiple QR channels and web sign-in. Home, discovery, daily picks and library categories reflect source capabilities.\n- Improved compatibility across local music, Jellyfin, NetEase, QQ Music, KuGou, Kuwo, Qishui, Bilibili, Spotify and YouTube Music. Better account isolation keeps old pages out of new sessions and preserves duplicate tracks, favorites and legacy identities.\n\n### Lyrics and stem separation\n\n- Word highlighting follows writing direction and line wraps, blending additively with the moving background. Mixed scripts retain long-note effects. Upcoming lines and translations stay dim; peak halo intensity is 25% lower. High quality is the default without overriding saved settings.\n- Hold the caption button for translation and romanization. Hold the microphone to select original audio, accompaniment or vocals, then slide vertically to adjust strength. Both buttons fade with the transport controls. QQ bracketed backing vocals are optional.\n- Stereo center separation works by default. Settings → Lyrics offers the optional 11.6 MiB URKTV Fast V2 model. Processing runs locally and tries GPU acceleration. Performance varies; sustained delays restore original audio with a notice. Mono and PCM bypass are unsupported.\n- Shared lyric requests are coalesced and confirmed misses are cached for 24 hours. Improved replacement matching and cancellation.\n\n### Playback, AutoMix and casting\n\n- AutoMix evaluates transitions using beats, lead and backing vocals, overlap and loudness, with independent track gains. Artwork, progress and lyrics follow the dominant deck. Export recent decisions from diagnostics.\n- Improved pause and resume, queue drag and drop, accessibility, duplicate tracks in shuffle, cold starts and mini-player glass transitions. Swipe down over the volume area to collapse the player.\n- Fixed DLNA sleep timers, previous-track controls, shutdown and error handling.\n\n### Downloads, interface and compatibility\n\n- Improved local copying, retries and permission recovery without dropping temporarily inaccessible downloads. Fixed cloud pagination, playlist sort migration and lost download selections.\n- Updated settings, messaging, search, localization and large-text layouts. Improved search navigation and retries, retained edits while messages send and reduced repeated NetEase discovery requests.\n- With remote configuration enabled, seasonal artwork can download ahead of time and fill the splash screen on applicable dates. Fixed rounded-corner and blur crashes on older Android versions, replaced the BeatNet runtime and trimmed APK resources.\n\nThanks to Deus, dot, all contributors and testers. [Full changelog](https://github.com/MeloX-Third/MeloX-Android/blob/0.8.2/CHANGELOG.md) · [Compare commits](https://github.com/MeloX-Third/MeloX-Android/compare/0.8.1...0.8.2).",
           "icon": "https://raw.githubusercontent.com/MeloX-Third/MeloX-Android/e56f8af447402c0d5b37bcd00879576d781e6526/.adb_compare/settings_icon_fixed.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -313310,18 +313310,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "0.8.1",
-          "version": "0.8.1",
-          "versionName": "0.8.1",
-          "versionCode": "33",
-          "releaseUrl": "https://github.com/MeloX-Third/MeloX-Android/releases/tag/0.8.1",
-          "publishedAt": "2026-12-19T13:53:48Z",
+          "releaseTag": "0.8.2",
+          "version": "0.8.2",
+          "versionName": "0.8.2",
+          "versionCode": "34",
+          "releaseUrl": "https://github.com/MeloX-Third/MeloX-Android/releases/tag/0.8.2",
+          "publishedAt": "2026-12-31T15:34:21Z",
           "apk": {
-            "name": "MeloX-Android-0.8.1-arm64-v8a.apk",
-            "id": 906179097,
-            "download": "https://github.com/MeloX-Third/MeloX-Android/releases/download/0.8.1/MeloX-Android-0.8.1-arm64-v8a.apk",
-            "size": 29714453,
-            "sha256": "093e25b995d361101794eddb8081ab1d4c5136f48f5439b05e320a121223a1bc",
+            "name": "MeloX-Android-0.8.2-arm64-v8a.apk",
+            "id": 978792727,
+            "download": "https://github.com/MeloX-Third/MeloX-Android/releases/download/0.8.2/MeloX-Android-0.8.2-arm64-v8a.apk",
+            "size": 15046955,
+            "sha256": "9161a16a0ae0aea8b6299fe2d95331c29e2dbb1f69e5f44e60b4f7d3b2906f54",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "dfcca9865b87a402d341985a48eb132bd8679dfa6d9d502f365dd16210a5ebe9"
@@ -313368,6 +313368,9 @@
                 "name": "android.permission.READ_MEDIA_AUDIO"
               },
               {
+                "name": "android.permission.READ_PHONE_STATE"
+              },
+              {
                 "name": "android.permission.RECORD_AUDIO"
               },
               {
@@ -313395,17 +313398,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 37,
-            "downloadCount": 192
+            "downloadCount": 62
           },
           "variants": [
             {
-              "name": "MeloX-Android-0.8.1-armeabi-v7a.apk",
-              "id": 906179100,
-              "download": "https://github.com/MeloX-Third/MeloX-Android/releases/download/0.8.1/MeloX-Android-0.8.1-armeabi-v7a.apk",
-              "size": 28128333,
-              "sha256": "5ff35fbf6b4463878ba7ad4e7f9a6d546a75b53058bd3e1b6543237aedbb1d7a",
-              "versionCode": "33",
-              "versionName": "0.8.1",
+              "name": "MeloX-Android-0.8.2-armeabi-v7a.apk",
+              "id": 978803135,
+              "download": "https://github.com/MeloX-Third/MeloX-Android/releases/download/0.8.2/MeloX-Android-0.8.2-armeabi-v7a.apk",
+              "size": 14600507,
+              "sha256": "35534abde35704c31fa765e8e2684304dde0392623db3c26536afe9410973161",
+              "versionCode": "34",
+              "versionName": "0.8.2",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "dfcca9865b87a402d341985a48eb132bd8679dfa6d9d502f365dd16210a5ebe9"
@@ -313450,6 +313453,9 @@
                 },
                 {
                   "name": "android.permission.READ_MEDIA_AUDIO"
+                },
+                {
+                  "name": "android.permission.READ_PHONE_STATE"
                 },
                 {
                   "name": "android.permission.RECORD_AUDIO"
@@ -346703,7 +346709,7 @@
           "name": "Arknights Mower Android",
           "shortDescription": "在安卓本机运行 Mower Python 后端，共用原版 Mower WebUI，通过 Shizuku 创建后台明日方舟显示器，并调用 **MAA 官方 Android ARM64 核心**。无需电脑持续连接。",
           "longDescription": "在安卓本机运行 Mower Python 后端，共用原版 Mower WebUI，通过 Shizuku 创建后台明日方舟显示器，并调用 **MAA 官方 Android ARM64 核心**。无需电脑持续连接。\n\n安卓应用 UID 下的 Python + 原版 Mower（PRoot / Linux 用户态）\n\nShizuku 后台服务：官方 Android MaaCore + 显示器、截图、触控\n\nAndroid `.so` 使用 Bionic，不能由 Linux 用户态 Python 直接通过 ctypes 加载。因此 Python 适配器保留 Mower 使用的 Asst 调用方式，由 Android 原生服务加载官方库并转发回调。它实现的是当前 Mower 所需接口，并非官方 Python API 的完整替代。\n\n`MAAComponent-v6.21.4-android-arm64.tar.gz` 包含核心、原生控制器和 NCNN OCR 资源，但没有 Python 绑定。构建和更新直接使用官方包中的 NCNN 模型，不再提供旧 ONNX OCR 模型的本地转换。MaaCore 使用所选版本的官方二进制，Android 原生控制库固定采用 MaaFramework v5.15.0，详见[运行时组件说明](docs/third-party-runtime.md)。版本、来源和 SHA-256 见 [UPSTREAM.json](UPSTREAM.json) 与 [组件锁定文件](scripts/maa-android.lock.json)。\n\n后台游戏能力参考 [MAA-Meow](https://github.com/Aliothmoon/MAA-Meow)，基于其中的后台显示、截图、预览与输入代码适配；本项目独立运行，并保留相关来源与许可证。\n\n1. 安装 ARM64 APK，建议预留至少 4 GB 空间。安装并启动 Shizuku，可通过无线调试或 Root 启动。\n\n2. 点击顶部「启动服务」并授予 Shizuku 权限。首次启动需要解压 Python 和 MAA 环境。\n\n3. 点击「游戏画面」进入后台显示器，登录明日方舟。默认仅查看画面，不影响调度。点屏幕边缘的「菜单」，再点「手动操作」暂停 Mower 和 MAA。结束后按需恢复调度。\n\n4. 在原版 WebUI 中导入或编辑排班与任务。安卓自动管理 ADB、模拟器、截图方式和 MAA 路径；导入桌面配置会保留任务并覆盖设备连接参数。\n\n5. 使用「停止服务」或常驻通知停止运行；「软件设置 → 诊断日志」显示启动错误。\n\n服务就绪后，首页「假熄屏挂机」替代原「一键息屏」：确保系统唤醒，临时暂停自动熄屏，再关闭物理面板，不调用系统锁屏，也不需要悬浮窗权限。调度进入等待时继续保持假熄屏，并暂时阻止任务结束后的自动锁屏。重新进入应用、点击通知「恢复屏幕」、系统真正休眠或停止服务时会请求恢复面板和原自动熄屏时间。实体电源键仍按系统原行为处理；部分手机需要先短按一次，未亮屏时稍等再按一次，恢复后可能出现锁屏页面。旧版一键关屏已在三星 SM-G9880 / Android 13 上验证系统保持 Awake 及两次电源键恢复；本次新增的自动熄屏设置恢复和长期任务运行尚待实机验证，不能据此保证厂商系统不会冻结或限制游戏渲染。详见[假熄屏挂机说明](docs/meow-system-feature-review.md#假熄屏挂机)。",
-          "changelog": "Arknights Mower Android 0.2.33（versionCode 53）。\n\n正式版 APK 内置 Mower 主仓发行版 **v4.1.6-alpha.18** 和 MAA 公测渠道组件 **v6.24.0-beta.2**。\n\n> 跑单设置提示：Android 推荐保持「跑单前置延时」5 分钟、「葛朗台缓冲时间」15 秒；前者为导航选人留余量，后者为确认入驻留余量。两项均可自行修改；设备较慢时可适当增加。\n\n本期仅刷新内置组件，已安装相同宿主的用户无需更新 APK，可在 WebUI 分别更新组件。\n\n<!-- maa-python-compatibility -->\nMAA Python **1.0.0**：从 Android v0.2.0 起，沿用至下一次 Python 兼容接口变更。\n\n适用起点：Mower v4.1.6-alpha.5 / MAA v6.17.5；本期构建兼容检查：Mower v4.1.6-alpha.18 / MAA v6.24.0-beta.2。\n相同接口内容不提示更新；仅提高 APK、Mower 或 MAA 版本不会制造新的 Python 接口版本。\n<!-- /maa-python-compatibility -->\n\n沿用现有宿主功能；本期更新内容为上述内置组件版本。\n\n附件包含 APK、Python 兼容 ZIP、android-release.json 和 distribution.json。后两者记录版本、兼容范围与构建来源。GitHub 提供文件摘要，不另附 SHA256 文件。\n\nAPK 更新需系统安装确认；Mower、MAA 和 Python 接口可分别更新。内置资源随发行更新；需要较低组件版本时请自行使用对应更新包回退。",
+          "changelog": "Arknights Mower Android 0.2.34（versionCode 54）。\n\n正式版 APK 内置 Mower 主仓发行版 **v4.1.6-alpha.18** 和 MAA 公测渠道组件 **v6.24.0**。\n\n> 跑单设置提示：Android 推荐保持「跑单前置延时」5 分钟、「葛朗台缓冲时间」15 秒；前者为导航选人留余量，后者为确认入驻留余量。两项均可自行修改；设备较慢时可适当增加。\n\n本期仅刷新内置组件，已安装相同宿主的用户无需更新 APK，可在 WebUI 分别更新组件。\n\n<!-- maa-python-compatibility -->\nMAA Python **1.0.0**：从 Android v0.2.0 起，沿用至下一次 Python 兼容接口变更。\n\n适用起点：Mower v4.1.6-alpha.5 / MAA v6.17.5；本期构建兼容检查：Mower v4.1.6-alpha.18 / MAA v6.24.0。\n相同接口内容不提示更新；仅提高 APK、Mower 或 MAA 版本不会制造新的 Python 接口版本。\n<!-- /maa-python-compatibility -->\n\n沿用现有宿主功能；本期更新内容为上述内置组件版本。\n\n附件包含 APK、Python 兼容 ZIP、android-release.json 和 distribution.json。后两者记录版本、兼容范围与构建来源。GitHub 提供文件摘要，不另附 SHA256 文件。\n\nAPK 更新需系统安装确认；Mower、MAA 和 Python 接口可分别更新。内置资源随发行更新；需要较低组件版本时请自行使用对应更新包回退。",
           "icon": "https://raw.githubusercontent.com/ALEXsun0/arknights-mower-android/db8b4588dada6556305cd580fd7735cea0213c43/android/app/src/main/res/drawable-nodpi/mower_logo.png",
           "banner": "https://raw.githubusercontent.com/ALEXsun0/arknights-mower-android/db8b4588dada6556305cd580fd7735cea0213c43/runtime/arknights_mower/resources/navigation/biography/OF_banner.png",
           "declaredRequiresShizuku": null,
@@ -346739,18 +346745,18 @@
             "dexComplete": true,
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
-          "releaseTag": "v0.2.33",
-          "version": "0.2.33",
-          "versionName": "0.2.33",
-          "versionCode": "53",
-          "releaseUrl": "https://github.com/ALEXsun0/arknights-mower-android/releases/tag/v0.2.33",
-          "publishedAt": "2026-12-31T11:20:02Z",
+          "releaseTag": "v0.2.34",
+          "version": "0.2.34",
+          "versionName": "0.2.34",
+          "versionCode": "54",
+          "releaseUrl": "https://github.com/ALEXsun0/arknights-mower-android/releases/tag/v0.2.34",
+          "publishedAt": "2026-12-31T15:32:23Z",
           "apk": {
-            "name": "arknights-mower-android-v0.2.33-arm64.apk",
-            "id": 977629181,
-            "download": "https://github.com/ALEXsun0/arknights-mower-android/releases/download/v0.2.33/arknights-mower-android-v0.2.33-arm64.apk",
-            "size": 356447543,
-            "sha256": "3df60f509604ee70a9d4e78e8be0010d58bda670e5fffd6482d5e2d9cbc5e9e3",
+            "name": "arknights-mower-android-v0.2.34-arm64.apk",
+            "id": 978793788,
+            "download": "https://github.com/ALEXsun0/arknights-mower-android/releases/download/v0.2.34/arknights-mower-android-v0.2.34-arm64.apk",
+            "size": 356443699,
+            "sha256": "60c8da90a52960fbec96783b00d4370442c2aea21a871ecc023a992c95002381",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ef5cdb073be86dc57c7e0a40aff7aef3d6cbdde2b69d63365b83d7f486205cd7"
@@ -665202,6 +665208,95 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T20:16:31.875473+00:00",
+      "checked": 4,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 3,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
