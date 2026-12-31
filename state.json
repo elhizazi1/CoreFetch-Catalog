@@ -165714,7 +165714,7 @@
           "name": "OpenManager",
           "shortDescription": "Dual-panel file manager with APK, DEX/Smali, hex and archive tools",
           "longDescription": "<b>OpenManager</b> is a free and open source dual-panel file manager for Android with a reverse engineering toolkit built in. It works without root, and goes further with root (Magisk, KernelSU, APatch) or Shizuku.\n\n<b>Files</b>\n• Two panels side by side: copy, move and compare between them\n• Archives: browse, extract and create ZIP, 7z, RAR, TAR and more; edit inside a ZIP or APK like a folder (cut, copy, paste, delete, rename, create)\n• FTP, SFTP, SMB and WebDAV, bookmarks, recycle bin, search, checksums\n• Encrypted vault (.om4) for private files\n• Icon packs (Classic, 3D, Paper, Material, Duotone and more) and Material You themes\n\n<b>APK and reverse engineering</b>\n• APK info, install, extract, sign (v1–v3) and AntiSplit (APKS/XAPK/APKM to APK)\n• DEX/Smali editor, Java decompiler (JADX), Apktool round trip\n• ARSC and AXML editors, hex editor with data inspector, ELF viewer, SQLite browser\n\n<b>Tools</b>\n• Code editor with syntax highlighting for dozens of languages\n• Terminal with root or Shizuku, and a script auditor that warns before a script touches the system\n• App manager and debloater, running processes, RAM and CPU monitor\n• Image, video (including AV1), audio and PDF viewers\n\n<b>Privacy</b>\nNo ads, no trackers, no Google services. The app only goes online for the servers you add.\n\nSource code (GPL-3.0): https://github.com/uamo11/OpenManager",
-          "changelog": "# OpenManager v3.8.37: SMB con macOS 15 y 26, transferencias SMB/WebDAV más rápidas, nombres chinos en comprimidos y Android/data con Shizuku\n\n### 🌐 SMB y WebDAV (#44, #45)\n- **Inicio de sesión en carpetas compartidas de macOS (#44):** los Mac actuales rechazaban usuario y contraseña correctos con `STATUS_LOGON_FAILURE`. La autenticación NTLMv2 se ha rehecho según la especificación (MIC, datos del servidor y firma de los mecanismos).\n- **Transferencias SMB más rápidas (#45):** varias lecturas y escrituras a la vez en lugar de esperar la respuesta de cada bloque, envío sin retardo (`TCP_NODELAY`) y firma de paquetes con el cifrado del sistema.\n- **WebDAV (#45):** búfer de subida de 1 MB en lugar de 8 KB, que se nota sobre todo en redes rápidas, y descargas sin compresión intermedia.\n- Si el servidor falla al confirmar los últimos datos de una copia, ahora se avisa del error y no se deja un archivo incompleto.\n\n### 📦 Comprimidos (#50)\n- **Nombres en chino, ruso y otros idiomas:** la codificación de los nombres (GBK, Big5, Shift-JIS, EUC-KR, CP866…) se detecta sola al abrir y al extraer. Si eliges una codificación en Ajustes, se respeta.\n\n### 🔑 Android/data con Shizuku (#51)\n- **Carpetas vacías en Android/data:** cuando Shizuku tardaba en arrancar el lector de archivos de OpenManager, la carpeta se mostraba vacía. Ahora se espera el tiempo que Shizuku necesita, y las carpetas de otras aplicaciones se leen siempre a través de Shizuku o root.\n- Si Shizuku no consigue abrir la carpeta se muestra el motivo, y el diagnóstico de Shizuku comprueba también la lectura de archivos.\n---\n### SHA-256\n```\n774562593267a8ff0f2fce55cf14c4b62737297260c7a34ff2f7baa002bfbf45  OpenManager-v3.8.37-release.apk\n94a4ece0acf53b0c7a04b3896547ed9ed8fa857b6d19bcaec123a0b2839b10f0  OpenManager-v3.8.37-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
+          "changelog": "# OpenManager v3.8.38: análisis de disco, anotaciones y búsqueda en PDF, Markdown como página, reproductor de música nuevo, Dhizuku y formato .om\n\n### 📊 Archivos (#46)\n- **Análisis de disco:** en el menú lateral. Muestra cuánto ocupan imágenes, vídeo, audio, documentos, APK y comprimidos, y cuáles son las carpetas y los archivos más grandes; desde ahí se abren o se borran.\n- **Elementos y tamaño de cada carpeta** en la vista de lista. Está apagado: se activa en Ajustes. Solo mide las carpetas del teléfono que están en pantalla, nunca las de servidores.\n- **Deslizar a la derecha abre el menú lateral**, si lo activas en Ajustes. La selección por deslizamiento pasa entonces al icono del archivo.\n- **Exportar la lista de archivos con todos los niveles**, con progreso y cancelación.\n\n### 💬 Acceso desde el navegador (#46)\n- **Chat con el navegador:** envía texto y archivos en los dos sentidos.\n- **Punto de acceso propio** con código QR, para conectar otro dispositivo sin una red Wi-Fi cerca. El permiso que pide Android solo se solicita al crearlo.\n- La pantalla muestra un enlace por cada red a la que está conectado el teléfono.\n\n### 📄 PDF y Markdown (#48, #52)\n- **Buscar en un PDF**, con contador, anterior y siguiente, y las coincidencias marcadas en la página. No distingue mayúsculas ni acentos.\n- **Anotar un PDF:** resaltar, subrayar, dibujar y poner notas. Se guardan dentro del documento y se ven en otros lectores. Los PDF protegidos o dañados no se modifican.\n- **Los archivos Markdown se abren como una página** con tablas, listas, código e imágenes de su misma carpeta. Un toque cambia al editor, y se recuerda tu última elección. No usa internet ni ejecuta scripts.\n\n### 🎵 Galería y música (#47)\n- **Fotos y vídeos juntos:** al deslizar en el visor se pasa de unas a otros, en el orden de la carpeta.\n- **Reproductor de música a pantalla completa** con portada, letra (archivo `.lrc` junto a la canción), cola que se puede reordenar y temporizador de apagado.\n- **Imágenes de un comprimido con contraseña:** si te equivocabas al escribirla, podían abrirse dos diálogos y el segundo seguía delante aunque acertaras en el primero.\n- **Tocar la zona negra** alrededor de una imagen también muestra u oculta las barras.\n\n### 📲 Instalar APK (#49)\n- **Elige con qué se instalan los APK:** OpenManager, Dhizuku u otro instalador que tengas, como InstallerX. Está en Ajustes, y si no eliges nada todo sigue igual.\n- **Dhizuku** instala sin preguntar cuando es el propietario del dispositivo. Si no está instalada, activada o autorizada, se dice el motivo y sigue el instalador normal.\n\n### 🗜️ Comprimidos (#1302, #53)\n- **Los diálogos para crear y renombrar** quedan encima del teclado y centrados al cerrarlo; antes caían al borde inferior.\n- **Una sola fila de formatos** al crear un comprimido: los tres más usados y una flecha que abre los demás.\n- **Formato `.om`:** un 7z con la extensión de OpenManager, con niveles de compresión y división en partes. Como los demás 7z que crea la app, no lleva contraseña.\n- **APK y comprimidos dentro de Android/data (#53):** ya se puede entrar en sus carpetas y abrir sus archivos con Shizuku o root; antes decía que el comprimido ya no existía.\n\n### 🌐 WebDAV en conexiones lentas (#54)\n- Más tiempo de espera: 15 segundos para conectar y 60 para leer y escribir, y varios minutos para que el servidor confirme una subida grande, una copia o un borrado.\n\n### 📝 Editor\n- **Archivos grandes por partes:** la barra para cambiar de parte quedaba tapada por la barra de navegación del teléfono cuando la barra de símbolos estaba oculta (modo solo lectura o desactivada en Ajustes).\n\n### 🎨 Iconos\n- **Todos los iconos del menú lateral cambian con el estilo elegido**, también «Plugins y temas», la tarjeta microSD, los marcadores y los servidores, que se quedaban fijos.\n---\n### SHA-256\n```\n49672ca24e57a873c4b7d803c18d0a316cd68b4f23a3ba6b411159d501e3f11e  OpenManager-v3.8.38-release.apk\nfcdb24cf858c8fa73793ac989e2abd11fcc22cf1d39d23dbf1fe8c132bc76e17  OpenManager-v3.8.38-debug.apk\n```\nDescarga oficial solo desde esta página (y comprueba el SHA-256). Si Google Play Protect avisa: **Más detalles → Instalar de todas formas**. / Official downloads only from this page. If Play Protect warns: **More details → Install anyway**.",
           "icon": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/uamo11/OpenManager/72517e7f624704121125d3c73cc6065303067348/fastlane/metadata/android/en-US/images/featureGraphic.png",
           "declaredRequiresShizuku": null,
@@ -165742,14 +165742,14 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/uamo11/OpenManager/7258eff9a495ddfc403adfe6e8cebcdeb9689c83/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/7258eff9a495ddfc403adfe6e8cebcdeb9689c83/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/7258eff9a495ddfc403adfe6e8cebcdeb9689c83/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/7258eff9a495ddfc403adfe6e8cebcdeb9689c83/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/7258eff9a495ddfc403adfe6e8cebcdeb9689c83/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/7258eff9a495ddfc403adfe6e8cebcdeb9689c83/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/7258eff9a495ddfc403adfe6e8cebcdeb9689c83/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
-            "https://raw.githubusercontent.com/uamo11/OpenManager/7258eff9a495ddfc403adfe6e8cebcdeb9689c83/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
+            "https://raw.githubusercontent.com/uamo11/OpenManager/d63f8ffdfb7991dd5be9d2228187e5ea2aeedea7/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/d63f8ffdfb7991dd5be9d2228187e5ea2aeedea7/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/d63f8ffdfb7991dd5be9d2228187e5ea2aeedea7/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/d63f8ffdfb7991dd5be9d2228187e5ea2aeedea7/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/d63f8ffdfb7991dd5be9d2228187e5ea2aeedea7/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/d63f8ffdfb7991dd5be9d2228187e5ea2aeedea7/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/d63f8ffdfb7991dd5be9d2228187e5ea2aeedea7/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png",
+            "https://raw.githubusercontent.com/uamo11/OpenManager/d63f8ffdfb7991dd5be9d2228187e5ea2aeedea7/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
           ],
           "package": "com.y.om",
           "repository": "uamo11/OpenManager",
@@ -165782,28 +165782,39 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.8.37",
-          "version": "3.8.37",
-          "versionName": "3.8.37",
-          "versionCode": "276",
-          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.8.37",
-          "publishedAt": "2026-12-31T05:44:58Z",
+          "releaseTag": "v3.8.38",
+          "version": "3.8.38",
+          "versionName": "3.8.38",
+          "versionCode": "277",
+          "releaseUrl": "https://github.com/uamo11/OpenManager/releases/tag/v3.8.38",
+          "publishedAt": "2026-12-31T10:22:57Z",
           "apk": {
-            "name": "OpenManager-v3.8.37-release.apk",
-            "id": 976220394,
-            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.8.37/OpenManager-v3.8.37-release.apk",
-            "size": 31943954,
-            "sha256": "774562593267a8ff0f2fce55cf14c4b62737297260c7a34ff2f7baa002bfbf45",
+            "name": "OpenManager-v3.8.38-release.apk",
+            "id": 977376624,
+            "download": "https://github.com/uamo11/OpenManager/releases/download/v3.8.38/OpenManager-v3.8.38-release.apk",
+            "size": 32528276,
+            "sha256": "49672ca24e57a873c4b7d803c18d0a316cd68b4f23a3ba6b411159d501e3f11e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "31db402d37caaf085204e622271068c9a46471b9973270bba4605a259be6c428"
             ],
             "manifestPermissions": [
               {
+                "name": "android.permission.ACCESS_COARSE_LOCATION",
+                "maxSdk": 32
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION",
+                "maxSdk": 32
+              },
+              {
                 "name": "android.permission.ACCESS_NETWORK_STATE"
               },
               {
                 "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_STATE"
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE"
@@ -165822,6 +165833,9 @@
               },
               {
                 "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.NEARBY_WIFI_DEVICES"
               },
               {
                 "name": "android.permission.PACKAGE_USAGE_STATS"
@@ -165864,6 +165878,9 @@
                 "name": "com.android.launcher.permission.INSTALL_SHORTCUT"
               },
               {
+                "name": "com.rosan.dhizuku.permission.API"
+              },
+              {
                 "name": "com.y.om.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               },
               {
@@ -165872,7 +165889,7 @@
             ],
             "minSdkVersion": 23,
             "targetSdkVersion": 36,
-            "downloadCount": 948
+            "downloadCount": 1711
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -615148,8 +615165,8 @@
         {
           "name": "wt-scrcpy",
           "shortDescription": "Control your Android phone from Safari or Chrome. A [modified capture server](capture/scrcpy-5.2.patch) based on [scrcpy 5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2",
-          "longDescription": "Control your Android phone from Safari or Chrome. A [modified capture server](capture/scrcpy-5.2.patch) based on [scrcpy 5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2) captures the screen and optional device audio. WebTransport carries media and input. **No public IP at home is required.** Have the phone connect to your relay on its own, or connect over USB to an always-on computer.\n\nEach relay handles one Android phone and one operator at a time. Automatic mode prefers hardware codecs. H.265, AV1 and H.264, capture limits up to 120 FPS, AAC playback, multi-touch and an immersive phone interface are supported.\n\nThe mobile preview uses a synthetic video stream. Its counters reflect the demo. [One hand](docs/reach.png) · [Desktop view](docs/desktop.png) · [iPhone setup and gestures](#full-screen-on-iphone)\n\nThe browser needs no install. The APK is for the Android phone being controlled. With USB, the APK is optional and provides a touch response test. Windows builds have no Authenticode signature and macOS builds are not notarized. [Build from source](#build-from-source) if you prefer.\n\n1. Install [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) on the gateway computer. Enable USB debugging and [authorize this computer](https://developer.android.com/tools/adb#Enabling) on an Android device you own or administer.\n\n2. Choose the release ZIP for the **gateway** computer. Choose `darwin` for macOS, `linux` or `windows`. Choose `arm64` for Apple silicon and other ARM64 hosts, `amd64` for Intel or AMD x64. Compare its SHA-256 with `SHA256SUMS`. Extract the entire directory, keeping `wt-server-v5.2.jar` beside the executable.\n\n3. Open a terminal inside it and run the commands below. On Windows use `.\\wt-scrcpy.exe` in PowerShell. If more than one device is authorized, pass `-serial SERIAL` to both gateway commands.\n\n4. On **the same computer**, open [http://127.0.0.1:8787](http://127.0.0.1:8787), paste the temporary access key printed in the terminal and press **Connect**. Choose **Disconnect** to end control and Ctrl+C to stop the gateway. Each start generates a new key unless a key file is supplied.\n\nThe local page uses a loopback-only HTTP listener and pins a short-lived certificate for WebTransport. Keep the exact numeric address. For a phone, tablet or another computer follow the HTTPS instructions below.\n\nUse a browser that implements [WebTransport](https://www.w3.org/TR/webtransport/) over HTTP/3, [datagram writers](https://developer.mozilla.org/en-US/docs/Web/API/WebTransportDatagramDuplexStream/createWritable), WebCodecs and an OffscreenCanvas in a dedicated worker. Audio also needs AAC decoding and AudioWorklet. Start with [Safari 26.4 or later](https://webkit.org/blog/17862/webkit-features-for-safari-26-4/) or [Chrome 159 or later](https://chromestatus.com/release-notes/159). Capabilities vary with the OS and hardware.\n\nWith a [cloud relay](docs/relay.md), open its page, enter the **browser key** and proceed to the iPhone full-screen instructions.\n\nUse a hostname that resolves to the gateway and a TLS certificate trusted by the browser. The example below uses **TCP and UDP** on the same external port. A proxy that forwards only HTTP requests will serve the page but fail to carry the session. Keep ADB private.",
-          "changelog": "[English guide](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.3.0/README.md) · [中文指南](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.3.0/README.zh-CN.md) · [家宽与云端中继](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.3.0/docs/relay.zh-CN.md) · [Security](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.3.0/SECURITY.md)\n\n**Control Android from Safari or Chrome over WebTransport.** Add the page to your iPhone Home Screen for an immersive view. Start with Fast, Auto codec and Auto FPS. Use the side handle to navigate with one hand.\n\n**用 iPhone 操作 Android。** Safari 打开网页，添加到主屏幕。建议先选「流畅、自动编码、自动帧率」，需要系统声音时在连接前开启。家里没有公网 IP，手机或电脑都可以主动连接自己信任的中继。\n\n### Choose your download · 选择下载\n\n| Platform · 运行平台 | Download · 选择文件 |\n| --- | --- |\n| Mac | `darwin-arm64` for Apple silicon or `darwin-amd64` for Intel |\n| Linux host or relay | `linux-amd64` for x64 or `linux-arm64` for ARM64 |\n| Windows | `windows-amd64` for x64 or `windows-arm64` for ARM64 |\n| Android · 免电脑 | `wt-scrcpy-v0.3.0-android.apk` for Android 11+, arm64-v8a or x86_64. Requires [Shizuku](https://shizuku.rikka.app/guide/setup/). |\n| iPhone / Web | Open the gateway page. iPhone 直接打开网页，无需安装 APK。 |\n\nFor USB, install [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) on the host and keep the modified scrcpy 5.2 JAR in the extracted folder. The APK is optional for USB users who want the touch response test. Update the host or APK, relay and web page together if you ran an early test build.\n\n用 USB 接入时，在电脑安装 Android 平台工具，解压后保留同目录的 JAR。免电脑模式需要 Android 11 及以上、Shizuku 和自管中继，手机重启后通常要在本机重新启动 Shizuku。两种方式都能从没有公网 IP 的家宽向外连接。详见[部署步骤](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.3.0/docs/relay.zh-CN.md)。\n\n### What to try · 推荐体验\n\n- Hardware-aware H.265, AV1 and H.264 selection, with stereo AAC from Android. Network pressure lowers bitrate first and can reduce resolution while retaining the requested FPS limit.\n- Multi-touch input, side gestures, one-handed reach, rotation and keyboard entry. A delayed copy of a press or lift helps recover a missing event without duplicating a tap.\n- A 30-second motion test, touch-to-color timing, and separate relay-leg diagnostics. The browser exports measurements locally.\n\n### Requirements and limits · 使用边界\n\n- Start with Safari 26.4+ or Chrome 159+. Both sides need UDP. For remote access use trusted HTTPS and a dedicated origin. The relay can read media and control traffic. Keep ADB private. One phone and one operator per relay.\n- 120 FPS is a requested ceiling. Actual capture, decoding and visible refresh depend on the devices and link. Tests include browsers, emulators and an iOS simulator. Physical iPhone and Android performance over the public internet remains unverified.\n- 120 FPS 是请求上限。画布绘制次数和屏幕实际显示次数会有差别。尚无真实手机跨公网测量。云端中继能读取音视频和操作内容，请用可信服务器，切勿将 ADB 暴露到公网。\n\n### Verify the files · 校验文件\n\n| System | SHA-256 for one downloaded file |\n| --- | --- |\n| macOS | `shasum -a 256 FILE` |\n| Linux | `sha256sum FILE` |\n| Windows PowerShell | `Get-FileHash FILE -Algorithm SHA256` |\n\nReplace `FILE` with the local path. Match the result to the filename in [SHA256SUMS](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.3.0/SHA256SUMS). GitHub also generates two source archives separately. The signed Android APK uses package `dev.wt.scrcpy` and version code 4. Verify the certificate with `apksigner verify --verbose --print-certs FILE.apk` before granting control.\n\n```text\nb10e79784e386f0bb6c03e8cd69799565a616bc6509eb7cb7eecb98da6db793b\n```\n\n请用 `SHA256SUMS` 核对八份文件，安装 APK 前请确认上方签名证书指纹。macOS 版未办理 Apple 公证，Windows 版没有 Authenticode 签名。\n\nThese files were built locally. The macOS builds are not notarized, and the Windows builds have no Authenticode signature. This release has no GitHub build attestation. See [build instructions](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.3.0/docs/releasing.md) and [third-party notices](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.3.0/NOTICE). wt-scrcpy is an independent Apache-2.0 project.",
+          "longDescription": "Control your Android phone from Safari or Chrome. A [modified capture server](capture/scrcpy-5.2.patch) based on [scrcpy 5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2) captures the screen and optional device audio. WebTransport carries media and input. **No public IP at home is required.** Have the phone connect to your relay on its own, or connect over USB to an always-on computer.\n\nEach relay handles one Android phone and one operator at a time. Automatic mode prefers hardware codecs. H.265, AV1 and H.264, capture limits up to 120 FPS, AAC playback, multi-touch and an immersive phone interface are supported.\n\nThe mobile preview uses a synthetic video stream. Its counters reflect the demo. [One hand](docs/reach.png) · [Local zoom](docs/zoom.png) · [Desktop view](docs/desktop.png) · [iPhone setup and gestures](#full-screen-on-iphone)\n\nThe iPhone needs only a browser. The [cloud guide](docs/relay.md) covers automatic TLS on a dedicated server, sharing TCP 443 with Nginx and Docker Compose. Only outbound UDP is needed at home during a relay session. Both encrypted connections end at the relay, so its administrator can access screen, audio and controls.\n\nDownload the ZIP matching the computer or server running wt-scrcpy. Compare the SHA-256 with [SHA256SUMS](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/SHA256SUMS). Windows builds are unsigned and macOS builds are unnotarized. You can [build from source](#build-from-source). Verify the [APK signer](SECURITY.md#android-release-identity) before granting access. The APK is optional for USB, where it provides touch, sound and motion tests.\n\n1. Extract the entire ZIP, keeping `wt-server-v5.2.jar` beside the executable. Enable [USB debugging](https://developer.android.com/tools/adb#Enabling) on your Android device and connect a data cable.\n\n2. Double-click the Windows or macOS launcher above, or run `./start.sh` in a Linux terminal. If prompted for ADB, review the [Android SDK license](https://developer.android.com/studio/terms). If you agree, type `INSTALL` and press Enter (Windows, macOS or Linux x64). Linux ARM64 users should install their distribution’s `adb` package.\n\n3. Unlock Android and authorize this computer. Choose the phone by number if asked. If `device.wt-device` is present, press Enter to keep access local. Choosing **2** shares via the displayed relay.\n\n4. Click **Connect** on the page that opens on this computer. Check the six digits against the launcher. Press Enter in the launcher only if they match, or type `N` and press Enter to decline. **Disconnect** ends control. Ctrl+C stops the gateway.\n\nThe launcher runs `./wt-scrcpy -open`. It listens only on `127.0.0.1` and can pick a free port if 8787 is busy. Open the exact URL in the terminal if needed. The HTTP page pins a temporary WebTransport certificate.\n\nFor a noninteractive start, run `./wt-scrcpy -check` and then `./wt-scrcpy`. On Windows use `.\\wt-scrcpy.exe`. For multiple devices add `-serial SERIAL` to both commands. The default manual URL is [http://127.0.0.1:8787](http://127.0.0.1:8787). Paste the temporary key printed in the terminal. It changes on restart.\n\nUse a browser that implements [WebTransport](https://www.w3.org/TR/webtransport/) over HTTP/3, [datagram writers](https://developer.mozilla.org/en-US/docs/Web/API/WebTransportDatagramDuplexStream/createWritable), WebCodecs and an OffscreenCanvas in a dedicated worker. Audio also needs AAC decoding and AudioWorklet. Start with [Safari 26.4 or later](https://webkit.org/blog/17862/webkit-features-for-safari-26-4/) or [Chrome 159 or later](https://chromestatus.com/release-notes/159). Capabilities vary with the OS and hardware.",
+          "changelog": "[中文图文指南](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/README.zh-CN.md) · [English guide](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/README.md) · [家宽中继](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/relay.zh-CN.md) · [Remote access](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/relay.md)\n\n**从 0.3 升级中继**　先备份，在新目录用 `-init-relay` 生成两份新配置。中继和设备端一起升级到 `/device/v5`。使用 `-relay DIR` 启动中继，USB 端改用 `-connect device.wt-device`。安卓可覆盖安装再导入设备配置。关闭旧网页或主屏幕窗口，重新打开并导入 `browser.wt-browser`。[升级步骤](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/relay.zh-CN.md#升级更换密钥和停用)\n\n**Upgrading a 0.3 relay**　Back up your old configuration. Generate a fresh pair with `-init-relay` in a new directory. Update the relay and device host together for `/device/v5`. Use `-relay DIR` and `-connect device.wt-device`, or import the device setup in the updated APK. Reopen the page or Home Screen app and import `browser.wt-browser`. [Upgrade guide](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/relay.md#upgrades-rotation-and-shutdown)\n\n### 下载 · Downloads\n\n| Platform | ARM64 | x64 | Start |\n| --- | --- | --- | --- |\n| macOS | [Apple silicon](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-darwin-arm64.zip) | [Intel](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-darwin-amd64.zip) | `Start.command` |\n| Windows | [Arm](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-windows-arm64.zip) | [Intel / AMD](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-windows-amd64.zip) | `Start.cmd` |\n| Linux | [ARM64](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-linux-arm64.zip) | [Intel / AMD](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-linux-amd64.zip) | `./start.sh` |\n\n[**Android 11+ APK**](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-android.apk) · [签名证书 / Signer](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/SECURITY.md#android-release-identity) · [源码 / Source](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-source.zip) · [SHA256SUMS](https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/SHA256SUMS)\n\n### 开始使用\n\n- **本机 USB**　解压整个 ZIP，开启手机 USB 调试，运行上表的启动器。若提示缺少 ADB，阅读并同意 [Android SDK 许可协议](https://developer.android.com/studio/terms) 后可输入 `INSTALL` 安装。Linux ARM64 请用系统包管理器安装 `adb`。在手机上授权调试。点网页上的“连接设备”，确认六位数字一致后在终端按回车。USB 模式无需 APK。\n- **远程访问**　家里无需公网 IP。选择常开 USB 电脑，或在 64 位 Android 11+ 上用 APK 和 Shizuku。Linux 中继可独占 443 自动申请证书，也可让 Nginx 提供网页，单独开放 UDP 8443。只使用可信中继，中继能读取画面、声音和操作。分开保管两端配置。\n- **iPhone**　用 Safari 添加到主屏幕。若“最近项目”为空，点“浏览”选取配置。先选“流畅”和自动编解码、自动帧率，声音按需开启。竖屏长按侧边手柄拉近屏幕顶部，横屏长按进入局部放大。双指缩放仍发送到安卓。画面短暂卡住时可继续编辑草稿，过期的粘贴会提示你核对后重发。个人设备可按需启用加密保存。\n\n### What changed\n\n- **Setup**　Run the launcher from the extracted ZIP. If ADB is missing, you can review the [Android SDK terms](https://developer.android.com/studio/terms) and type `INSTALL` to accept and install verified Platform Tools from Google on Windows, macOS and Linux x64. Use your distribution’s `adb` package on Linux ARM64. Authorize debugging on the phone. Match the six digits before approving in the terminal. USB works without the APK.\n- **Remote access**　Use a USB computer or the Android APK with Shizuku. Both dial out to a relay you trust. The relay can read media and input. Keep the setup files separate. Linux now has a systemd installer with automatic TLS or a split Nginx and UDP deployment. The device host can try another IP family. Android can retry when the network changes.\n- **Control**　Launch from the iPhone Home Screen. Hold the side handle for one-handed reach in portrait or local zoom in landscape. Pan in the overview to keep two fingers available to Android. Check recent sound activity, locate the longest gap in a motion sample, or preview desktop text before sending it to Android. A brief video stall keeps your local zoom and draft. An expired paste keeps the text available for review.\n\n### 验证与限制 · Verification\n\n拥塞时优先保留请求帧率，按需调低码率和分辨率。自动模式优先硬件，支持 H.265、AV1、H.264 和可选 AAC。120 FPS 是请求上限。模拟器上的结果不能代表真机或公网。\n\nAuto prefers hardware for H.265, AV1 and H.264. Optional audio uses stereo AAC. Under pressure the host can reduce bitrate and size while retaining the FPS limit. **120 FPS is a ceiling.** Checks include browser, Android and iPhone simulator sessions. Physical devices, networks and displays vary. [Technical notes](https://github.com/LiuTangLei/wt-scrcpy/blob/v0.4.0/docs/design.md#validation-boundary)\n\nIndependent project with a modified scrcpy 5.2 server. The Android APK is signed locally for arm64-v8a and x86_64. This build has no GitHub provenance attestation, Apple notarization or Windows Authenticode signature. Verify downloads against `SHA256SUMS`.",
           "icon": "https://raw.githubusercontent.com/LiuTangLei/wt-scrcpy/c6a7ca209c202b13c1a3d0e606d6720c7895e265/web/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -615186,18 +615203,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.3.0",
-          "version": "0.3.0",
-          "versionName": "0.3.0",
-          "versionCode": "4",
-          "releaseUrl": "https://github.com/LiuTangLei/wt-scrcpy/releases/tag/v0.3.0",
-          "publishedAt": "2026-12-30T03:03:05Z",
+          "releaseTag": "v0.4.0",
+          "version": "0.4.0",
+          "versionName": "0.4.0",
+          "versionCode": "5",
+          "releaseUrl": "https://github.com/LiuTangLei/wt-scrcpy/releases/tag/v0.4.0",
+          "publishedAt": "2026-12-31T10:38:39Z",
           "apk": {
-            "name": "wt-scrcpy-v0.3.0-android.apk",
-            "id": 969035867,
-            "download": "https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.3.0/wt-scrcpy-v0.3.0-android.apk",
-            "size": 22743990,
-            "sha256": "d809649b4ebbc0b23a260debc3fca07d35634ee56abab06f9cf4d88e62465d52",
+            "name": "wt-scrcpy-v0.4.0-android.apk",
+            "id": 977446201,
+            "download": "https://github.com/LiuTangLei/wt-scrcpy/releases/download/v0.4.0/wt-scrcpy-v0.4.0-android.apk",
+            "size": 24992694,
+            "sha256": "83fa92606bf720d39802127fd95860657a9947a276368f5148f9c0eefe0829c2",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "b10e79784e386f0bb6c03e8cd69799565a616bc6509eb7cb7eecb98da6db793b"
@@ -615205,6 +615222,9 @@
             "manifestPermissions": [
               {
                 "name": "android.permission.ACCESS_LOCAL_NETWORK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
               },
               {
                 "name": "android.permission.CHANGE_NETWORK_STATE"
@@ -615222,12 +615242,15 @@
                 "name": "android.permission.POST_NOTIFICATIONS"
               },
               {
+                "name": "android.permission.USE_BIOMETRIC"
+              },
+              {
                 "name": "moe.shizuku.manager.permission.API_V23"
               }
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 37,
-            "downloadCount": 5
+            "downloadCount": 4
           },
           "variants": []
         }
@@ -661234,6 +661257,95 @@
       "newRepositories": 0,
       "newApps": 0,
       "results": {
+        "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2603,
+      "totalApps": 955,
+      "sourceTypes": {
+        "open_source": 368,
+        "source_available": 540,
+        "source_unverified": 37,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 776,
+        "optional": 175,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 912,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 729,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T14:46:30.544137+00:00",
+      "checked": 3,
+      "apiRequests": 5,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "unchanged": 1,
         "updated": 2
       },
       "status": "Targeted releases verified",
