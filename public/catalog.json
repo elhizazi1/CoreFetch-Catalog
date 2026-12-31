@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T06:31:25.892380+00:00",
+  "generatedAt": "2026-12-31T07:01:29.670524+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -74485,25 +74485,28 @@
       "name": "BD2 ToolsBox",
       "shortDescription": "1.  **环境要求**：Android 10（API 29）及以上，已安装官方最新版《棕色尘埃 2》与 [Shizuku](https://shizuku.rikka.app/)。",
       "longDescription": "1.  **环境要求**：Android 10（API 29）及以上，已安装官方最新版《棕色尘埃 2》与 [Shizuku](https://shizuku.rikka.app/)。\n\n2.  **下载安装**：前往 [Releases](https://github.com/Haru762/BD2ToolsBox/releases) 下载对应架构安装包——手机/平板选 **`arm64-v8a`**，电脑模拟器选 **`x86_64`**。\n\n& (Join-Path $Root 'tools/verification.ps1') -ProjectRoot $Root -Mode LocalAll\n\n一键执行依赖解析、JVM 与 Python 单元测试、双 ABI Release 构建（`arm64` / `x64`，版本维护于 `gradle/version.properties`）及架构/ABI 审计。详细构建说明与数据契约见 [`docs/refactor/build-and-verify.md`](docs/refactor/build-and-verify.md) 与 [`docs/refactor/data-contracts.md`](docs/refactor/data-contracts.md)。",
-      "changelog": "### 新增与优化\n- 新增中英双语界面切换（中文 / English / 跟随系统）\n- 新增桌面端插件（.dll）识别标识与兼容性说明\n- 进度框与后台任务中心新增「终止任务」按钮，中断后自动清理临时文件\n- 新增底层解析脚本热更新支持，后续兼容修复可免重装直接更新\n- 优化诊断日志导出，支持跨重启保留崩溃记录与详细异常摘要\n- 优化应用内更新下载体验，新增安装包另存与 Root 手动装入说明\n\n### 兼容与修复\n- 支持故事、外传与活动卡带壁纸多语言自动同步替换，修复中文等客户端壁纸不生效的问题\n- 支持嵌套子目录文件夹 Mod、.modfile 特殊规则与多页自定义命名图集合并\n- 修复未下载立绘包时动态立绘被误配、部分压缩包误判异常及「被其他工具修改」误标的问题\n\n---\n\n### What's New\n- Added Chinese / English UI language switching\n- Added desktop plugin (.dll) badge and task cancellation with automatic cleanup\n- Added script hotfix updates and improved crash/diagnostic log export\n- Improved in-app update downloads, APK save option, and Root manual install guide\n- Fixed multi-language pack wallpaper sync, nested folder mods, .modfile rules, and asset matching edge cases\n\n---\n\n### 安装包选择 / Downloads\n- `arm64-v8a`：Android 手机与平板 / Android phones & tablets\n- `x86_64`：电脑端 Android 模拟器 / PC Android emulators",
+      "changelog": "### 新增与优化\n- 新增内置无线调试直连（Android 11+），无需安装 Shizuku 即可配对并访问游戏目录（保留 Shizuku 与 Root 兼容）\n- 无线调试支持自动识别配对端口、通知栏直输配对码、分屏配对及开关开启后自动重连\n- 新增装入与还原前的游戏运行检测，支持一键关闭游戏后继续\n- 新增低运存设备首次转换多张高清贴图时的 ASTC 压缩建议提示\n- 优化游戏目录索引扫描与批量下载、转换、装入速度\n\n### 兼容与修复\n- 形态秒切缓存纳入引擎与热补丁版本号，避免更新后误用旧版转换缓存\n- 修复官方图集存在未引用孤儿贴图槽位时，合图页数计算偏差导致游戏内贴图丢失的问题\n- 修复骨骼附件名带 .png 后缀或大小写与图集不一致时，互动界面黑屏的问题\n- 修复带 textures 子目录的过场 Mod 无法识别的问题，并补齐 illust_dating24 等 PC 独占资源匹配规则\n- 修复系统清理临时目录导致转换报错、后台任务状态恢复异常及 Android 14+ 搜索无线调试偶发闪退的问题\n\n---\n\n### What's New\n- Added built-in Wireless ADB direct access (Android 11+) with auto port detection, notification/split-screen pairing, and auto-reconnect (Shizuku & Root remain supported)\n- Added pre-install/pre-restore game running check with one-tap close, and low-RAM ASTC compression prompt for high-resolution mods\n- Improved game asset indexing and batch download, conversion, and install speed\n- Included app and hotfix revision in variant cache keys so updates automatically invalidate stale outputs\n- Fixed orphan Texture2D slot page count mismatches, .skel/.atlas .png suffix or case mismatches, textures subfolder mod detection, TMPDIR self-healing, and background task state recovery\n\n---\n\n### 安装包选择 / Downloads\n- `arm64-v8a`：Android 手机与平板 / Android phones & tablets\n- `x86_64`：电脑端 Android 模拟器 / PC Android emulators",
       "package": "com.bd2toolsbox",
       "repository": "Haru762/BD2ToolsBox",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.5.0",
-      "version": "0.5.0",
-      "versionName": "0.5.0",
-      "publishedAt": "2026-12-16T10:11:30Z",
-      "versionCode": "48",
-      "releaseUrl": "https://github.com/Haru762/BD2ToolsBox/releases/tag/v0.5.0",
+      "releaseTag": "v0.6.0",
+      "version": "0.6.0",
+      "versionName": "0.6.0",
+      "publishedAt": "2026-12-28T17:19:07Z",
+      "versionCode": "53",
+      "releaseUrl": "https://github.com/Haru762/BD2ToolsBox/releases/tag/v0.6.0",
       "embeddedIcon": "data:image/webp;base64,UklGRoYDAABXRUJQVlA4IHoDAABwFgCdASqAAIAAPj0eikOiIaEWTCwcIAPEsYQ4AMunHz5v6bswOQCrf/Xchnv1fMB0FPQA/tfUJ+gB0sflAasD0a7T/8tXib7cqSGgxoefv/neWXNh9AD2OEw5QVfHKbQ1946LZamFDDCm4mhMZHzVcVqToAu1nurUPcXgcNCO3XsoJyFAvruSDwzolO/FzGXyz7HaADBto9g9KHGEkCSGoE3EqcGF1Bhitn6/6/Ets/giBt01+UEryHKnwAD+KIz/84l9AvAUmAvLhAADQ9a5ZedG3Tgf8+LL2OGRH8ZC1ckvPf1leiTKPgVYX7Mt/XHVhuJ1VjYSeFijuKXcc0JhWu/eH6UHB+ioime4EWTrnBcmGYy9DyDeQX0lfgN1rHsVh9+8ohdmaPBxr5vJ4uz+j997dQbto7v0YMzogRxO2IFh7cKHaRujYmEtrKfpTYbVdfMb0oDhpgA06+iV+uS/p73PSNKBOr0RyQ/LX4bazK4vhfVK3xpBahoq2Ox9AlfBmD8OSgt7MaPfQ3yKTin7Q/kFjzW1hDO3oOrytRSQzWaeOyU7y/xmQQTt5Vh1RlxzR3Iurz+Jn3jl5TbQ+GsKkXr+1NfSTgdZao10d/WN0VZuazxwXYYN53+Wvyu9Qgpf6mAuWRhqD11YeLWCIRCcW1Kst9ukXEVad/rV3sAavhWhp/eOUzHI/Oa5RxgbHfnTaMM0RZw0JUZgnFEAhnVtJBdwOdxpkb6b8Y7/dN/2wxNdQcebHJ1tIH/0z4ZUsJeTeEFx+HEz+Iob6JCDzwAoeBsU5xDHaC513e4k9SLhHZndO+Hzz2Hf0tp9ROP+z5625rg/w1/vkTfZDIjANgkMjX/5UesuHtmHjhn6jqtAUqBvr7HFZSFm2rebjvgPFG/s9jvcMtJlg1lNRnwkmXx26Q6otDn36cQYH1HZSYOuGxxCZtZFekNHHFZUeGCQNk7jlRvDcCyDMKiIgPfdDulO4NYFPxa1Tk9/wz7ZZyAuL+On8RLNY8CMWKOfuh6ynKBglyDco+eUkexaBqTOKeZzWu5ELQgrWdrXuzkSss0AtB6zXALlEKLaQXmOl76nmCai9RbDLGjWi8dlGyn73PyDYwU4d+Cs4dHyZwcUbf4f9PZ8reD+AmO6DDfm2YCZbDK3c6h2y5BKk2Q7D0B95cuE22DNy0AAAAAAAA==",
       "githubStars": 29,
       "apk": {
-        "name": "BD2-ToolsBox-0.5.0-arm64-v8a.apk",
-        "size": 24727218,
-        "download": "https://github.com/Haru762/BD2ToolsBox/releases/download/v0.5.0/BD2-ToolsBox-0.5.0-arm64-v8a.apk",
+        "name": "BD2-ToolsBox-0.6.0-arm64-v8a.apk",
+        "size": 28382795,
+        "download": "https://github.com/Haru762/BD2ToolsBox/releases/download/v0.6.0/BD2-ToolsBox-0.6.0-arm64-v8a.apk",
         "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
           {
             "name": "android.permission.FOREGROUND_SERVICE"
           },
@@ -74517,7 +74520,19 @@
             "name": "android.permission.POST_NOTIFICATIONS"
           },
           {
+            "name": "android.permission.READ_EXTERNAL_STORAGE"
+          },
+          {
+            "name": "android.permission.READ_PHONE_STATE"
+          },
+          {
             "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.WAKE_LOCK"
+          },
+          {
+            "name": "android.permission.WRITE_EXTERNAL_STORAGE"
           },
           {
             "name": "com.bd2toolsbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -74528,7 +74543,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 34,
-        "downloadCount": 39,
+        "downloadCount": 130,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "892d95f0be2e42fa1293247e5153c1b90d04adb13a70ebff1e63a705156bdbd1"
@@ -74536,12 +74551,15 @@
       },
       "variants": [
         {
-          "name": "BD2-ToolsBox-0.5.0-x86_64.apk",
-          "size": 24899299,
-          "versionCode": "48",
-          "versionName": "0.5.0",
-          "download": "https://github.com/Haru762/BD2ToolsBox/releases/download/v0.5.0/BD2-ToolsBox-0.5.0-x86_64.apk",
+          "name": "BD2-ToolsBox-0.6.0-x86_64.apk",
+          "size": 28817022,
+          "versionCode": "53",
+          "versionName": "0.6.0",
+          "download": "https://github.com/Haru762/BD2ToolsBox/releases/download/v0.6.0/BD2-ToolsBox-0.6.0-x86_64.apk",
           "manifestPermissions": [
+            {
+              "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
             {
               "name": "android.permission.FOREGROUND_SERVICE"
             },
@@ -74555,7 +74573,19 @@
               "name": "android.permission.POST_NOTIFICATIONS"
             },
             {
+              "name": "android.permission.READ_EXTERNAL_STORAGE"
+            },
+            {
+              "name": "android.permission.READ_PHONE_STATE"
+            },
+            {
               "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+              "name": "android.permission.WAKE_LOCK"
+            },
+            {
+              "name": "android.permission.WRITE_EXTERNAL_STORAGE"
             },
             {
               "name": "com.bd2toolsbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -74566,7 +74596,7 @@
           ],
           "minSdkVersion": 29,
           "targetSdkVersion": 34,
-          "downloadCount": 13,
+          "downloadCount": 10,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "892d95f0be2e42fa1293247e5153c1b90d04adb13a70ebff1e63a705156bdbd1"
