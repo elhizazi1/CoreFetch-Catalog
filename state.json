@@ -123570,8 +123570,8 @@
         {
           "name": "LLDroid",
           "shortDescription": "Autonomous AI agent for Android: sees the screen, taps, runs commands",
-          "longDescription": "LLDroid is an autonomous AI agent for Android 10+ that runs entirely on the phone, without a PC.\n\nThe agent sees the screen through the Accessibility API, plans steps, calls tools and verifies the result against a fresh screen. Type a task in the chat and watch every step: thoughts, tool calls and actions.\n\nFeatures:\n• Chat with the agent, conversation history, message queue, attachments (images and files), drafts, chat search and export.\n• Providers: Gemini, Claude, OpenAI, DeepSeek, NVIDIA NIM, OpenCode Zen and any OpenAI-compatible API. Model IDs are loaded from the provider API; keys are stored only on the device, encrypted with Android Keystore.\n• Device control: taps, swipes, drag, long press, text input, system keys, app launches, waits and screen change checks.\n• Observation: compact accessibility tree, full XML tree, screenshots, on-device OCR (Tesseract, Russian and English), regional OCR and vision model analysis.\n• Files: read, write, grep, tail, copy and move inside app storage and /sdcard.\n• Web search and webfetch through the configured provider (DeepSeek Search, SearXNG, Exa, Tavily, Brave, Serper, DuckDuckGo/Bing); localhost and private hosts are blocked by default.\n• Shell: plain, root (su) or Shizuku (shell UID) — only when enabled by the user. Background jobs, persistent sessions and terminal history.\n• Debian 13 (trixie) via PRoot without root for arm64, armv7, x86 and x86_64; apt and sudo work out of the box. On 16 KB page-size devices a bundled qemu-user is used.\n• Floating status badge with stop button and a connector for external agents over WSS/JSON-RPC (off by default).\n• Long-term memory between chats, context compaction, reasoning levels and model picker in the chat header.\n• Russian and English UI, Material Expressive 3, smooth transitions.\n\nPrivacy:\n• No ads, analytics, crash reporting or developer servers.\n• API keys, chat history, memory, attachments and logs stay local; Android backup is disabled.\n• Data is sent only to the AI provider you choose or the host you specify when you use the corresponding features.\n\nImportant:\n• Requires the accessibility service to be enabled and your own API key for the chosen provider (or a compatible local endpoint).\n• The app relies on proprietary cloud AI services (NonFreeNet anti-feature) and may request file and screen access to perform your tasks.\n• LLDroid is an experimental tool: verify important actions and keep backups of your data.\n\nLicense: Apache-2.0. Source code: https://github.com/YaKtoTo/LLDroid\nPrivacy policy: https://github.com/YaKtoTo/LLDroid/blob/master/docs/legal/PRIVACY_POLICY.ru.md",
-          "changelog": "LLDroid 1.0.0 — first stable release.\n\n- Audit stabilization; HMAC connector authentication.\n- UI v4: Liquid Glass, New chat, configured-provider model picker, Markdown/code.\n- Debian 13 (PRoot on 4 KB, qemu-user on 16 KB), apt/gcc/git/Python, /workspace.\n- Reliable model JSON, reasoning levels, OpenCode Zen, MCP client + MCP/Skills screens, local skills, diagnostics.\n- llama.cpp meta.n_ctx fix (#20).\n- 1.0.x: voice UI, WorkManager, SMS/calls, extra languages.",
+          "longDescription": "LLDroid is an autonomous AI agent for Android 10+ that runs entirely on the phone, without a PC.\n\nThe agent sees the screen through the Accessibility API, plans steps, calls tools and verifies the result against a fresh screen. Type a task in the chat and watch every step: thoughts, tool calls and actions.\n\nFeatures:\n• Chat with the agent, conversation history, message queue, attachments (images and files), drafts, chat search and export.\n• Providers: Gemini, Claude, OpenAI, DeepSeek, NVIDIA NIM, and any OpenAI-compatible API. Model IDs are loaded from the provider API; keys are stored only on the device, encrypted with Android Keystore.\n• Device control: taps, swipes, drag, long press, text input, system keys, app launches, waits and screen change checks.\n• Observation: compact accessibility tree, full XML tree, screenshots, on-device OCR (Tesseract, Russian and English), regional OCR and vision model analysis.\n• Files: read, write, grep, tail, copy and move inside app storage and /sdcard.\n• Web search and webfetch through the configured provider (DeepSeek Search, SearXNG, Exa, Tavily, Brave, Serper, DuckDuckGo/Bing); localhost and private hosts are blocked by default.\n• Shell: plain, root (su) or Shizuku (shell UID) — only when enabled by the user. Background jobs, persistent sessions and terminal history.\n• Debian 13 (trixie) via PRoot without root for arm64, armv7, x86 and x86_64; apt and sudo work out of the box. On 16 KB page-size devices a bundled qemu-user is used.\n• Floating status badge with stop button and a connector for external agents over WSS/JSON-RPC (off by default).\n• Long-term memory between chats, context compaction, reasoning levels and model picker in the chat header.\n• Russian and English UI, Material Expressive 3, smooth transitions.\n\nPrivacy:\n• No ads, analytics, crash reporting or developer servers.\n• API keys, chat history, memory, attachments and logs stay local; Android backup is disabled.\n• Data is sent only to the AI provider you choose or the host you specify when you use the corresponding features.\n\nImportant:\n• Requires the accessibility service to be enabled and your own API key for the chosen provider (or a compatible local endpoint).\n• The app relies on proprietary cloud AI services (NonFreeNet anti-feature) and may request file and screen access to perform your tasks.\n• LLDroid is an experimental tool: verify important actions and keep backups of your data.\n\nLicense: Apache-2.0. Source code: https://github.com/YaKtoTo/LLDroid\nPrivacy policy: https://github.com/YaKtoTo/LLDroid/blob/master/docs/legal/PRIVACY_POLICY.ru.md",
+          "changelog": "# LLDroid 1.0.2 — Liquid Glass fallback for Android 10–12\n\nDate: 2026-12-31.\n\n## Highlights\n\n- **Liquid Glass on Android 10–12 (API 29–32):** AGSL `RuntimeShader` is only available on Android 13+ (API 33), and `RenderEffect` blur starts at Android 12 (API 31). Previously Android 10–11 had no glass effect at all (the toggle did nothing), and Android 12 showed only ordinary blur.\n- Added a compositor fallback for API 29–32:\n  - Android 12 (API 31–32): the existing `RenderEffect` blurred backdrop is now complemented with two edge refraction rings that mimic the AGSL lens profile.\n  - Android 10–11 (API 29–30): the backdrop is recorded once and downsampled to 1/5 resolution with bilinear filtering (cheap blur approximation), then drawn with the same edge refraction rings.\n- The **Appearance → Effects → Liquid Glass** toggle now visibly enables/disables the effect on Android 10–12 as well.\n- Android 13+ keeps the original AGSL shader path unchanged.\n\n## Installation\n\n**Upgrade note:** 1.0.2 uses the same release key as 1.0.0/1.0.1 and installs in place, preserving chats, settings and keys. Devices coming from the 0.9.0 debug APK still need a one-time uninstall.\n\n## Checks\n\n- Android: 725 JVM unit tests passed; `lintDebug` — 0 errors; `assembleDebug` and signed `assembleRelease` — OK.\n- Python core: 174 tests; connector SDK: 55 passed, 1 skipped.\n- `check_secrets.py`, `check_debian_runtime.py`, `check_legal_assets.py` (release APK) — OK.\n- Live checks: Redmi 6 (Android 10 / API 29, armv7) — signed 1.0.2 installed over 1.0.1 with data preserved; Liquid Glass toggle ON/OFF works, top capsule and composer render the glass fallback without crashes. Android 11 (API 30) emulator — background text is blurred and refracted in the edge band. Poco (Android 16 / API 36) updated 1.0.1 → 1.0.2 in place with data preserved.\n\n## Русский\n\n**LLDroid 1.0.2 — Liquid Glass для Android 10–12**\n\nДата: 31.12.2026.\n\n### Главное\n\n- **Liquid Glass на Android 10–12 (API 29–32):** AGSL `RuntimeShader` доступен только с Android 13 (API 33), а `RenderEffect` blur — с Android 12 (API 31). Раньше на Android 10–11 эффекта не было вообще (переключатель ничего не менял), а на Android 12 было только обычное размытие.\n- Добавлен compositor-fallback для API 29–32:\n  - Android 12 (API 31–32): существующий размытый через `RenderEffect` backdrop теперь дополнен двумя кольцевыми зонами преломления у кромки, повторяющими профиль линзы AGSL-шейдера.\n  - Android 10–11 (API 29–30): backdrop записывается один раз, уменьшается в 5 раз с билинейной фильтрацией (дешёвая аппроксимация размытия) и рисуется с теми же кольцами преломления у кромки.\n- Переключатель **Оформление → Эффекты → Liquid Glass** теперь заметно включает/выключает эффект и на Android 10–12.\n- На Android 13+ оригинальный путь с AGSL-шейдером не изменён.\n\n### Установка и обновление\n\n**Важно:** 1.0.2 подписан тем же release-ключом, что 1.0.0/1.0.1, и ставится поверх с сохранением чатов, настроек и ключей. Устройствам на debug APK 0.9.0 по-прежнему нужно один раз удалить старую версию.\n\n### Проверка\n\n- Android: 725 JVM-тестов пройдено; `lintDebug` — 0 ошибок; `assembleDebug` и подписанный `assembleRelease` — OK.\n- Python core: 174 теста; connector SDK: 55 passed, 1 skipped.\n- `check_secrets.py`, `check_debian_runtime.py`, `check_legal_assets.py` (release APK) — OK.\n- Live-проверка: Redmi 6 (Android 10 / API 29, armv7) — подписанный 1.0.2 установлен поверх 1.0.1 с сохранением данных; переключатель Liquid Glass ON/OFF работает, верхняя капсула и композер рисуют стеклянный fallback без крашей. Эмулятор Android 11 (API 30) — текст под ними размыт и преломляется у кромки. Poco (Android 16 / API 36) обновлён 1.0.1 → 1.0.2 поверх с сохранением данных.",
           "icon": "https://raw.githubusercontent.com/YaKtoTo/LLDroid/722380c66bcdec3390428a9f52bc4f59c0e64473/fastlane/metadata/android/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -123594,9 +123594,9 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/722380c66bcdec3390428a9f52bc4f59c0e64473/fastlane/metadata/android/en-US/images/phoneScreenshots/01-chat-v4.png",
-            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/722380c66bcdec3390428a9f52bc4f59c0e64473/fastlane/metadata/android/en-US/images/phoneScreenshots/02-model-picker.png",
-            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/722380c66bcdec3390428a9f52bc4f59c0e64473/fastlane/metadata/android/en-US/images/phoneScreenshots/03-settings-v4.png"
+            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/44cac2e1acb6168c7baea80afa743fa5c5187d27/fastlane/metadata/android/en-US/images/phoneScreenshots/01-chat-v4.png",
+            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/44cac2e1acb6168c7baea80afa743fa5c5187d27/fastlane/metadata/android/en-US/images/phoneScreenshots/02-model-picker.png",
+            "https://raw.githubusercontent.com/YaKtoTo/LLDroid/44cac2e1acb6168c7baea80afa743fa5c5187d27/fastlane/metadata/android/en-US/images/phoneScreenshots/03-settings-v4.png"
           ],
           "package": "com.lldroid.agent",
           "repository": "YaKtoTo/LLDroid",
@@ -123623,18 +123623,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.0.0",
-          "version": "1.0.0",
-          "versionName": "1.0.0",
-          "versionCode": "10000000",
-          "releaseUrl": "https://github.com/YaKtoTo/LLDroid/releases/tag/v1.0.0",
-          "publishedAt": "2026-12-31T08:41:54Z",
+          "releaseTag": "v1.0.2",
+          "version": "1.0.2",
+          "versionName": "1.0.2",
+          "versionCode": "10002000",
+          "releaseUrl": "https://github.com/YaKtoTo/LLDroid/releases/tag/v1.0.2",
+          "publishedAt": "2026-12-31T14:50:03Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 976931128,
-            "download": "https://github.com/YaKtoTo/LLDroid/releases/download/v1.0.0/app-release.apk",
-            "size": 35584932,
-            "sha256": "33eda5cb9002297cdff05536e23ce84fffd6371245003c2442f4943c2c72f65e",
+            "id": 978594796,
+            "download": "https://github.com/YaKtoTo/LLDroid/releases/download/v1.0.2/app-release.apk",
+            "size": 35586656,
+            "sha256": "9c5a74e169d39b80a315b71ee73b71b9637cb16ff2b652d35ef53c981bee55d6",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "62732426f64d5a0601f02618d618d45fe40be02490fd37e85cd9d0210ac17205"
@@ -123680,7 +123680,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 10
+            "downloadCount": 14
           },
           "variants": []
         }
@@ -664935,6 +664935,95 @@
       "results": {
         "updated": 1,
         "deferred_incomplete_scan": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T19:31:23.556835+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
