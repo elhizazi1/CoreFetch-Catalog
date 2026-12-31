@@ -419449,7 +419449,7 @@
           "name": "Veil",
           "shortDescription": "Fast, open-source VPN client powered by veil-core",
           "longDescription": "Veil is an open-source VPN client for Android and Android TV powered by veil-core.\n\nFeatures:\n- Modern proxy protocols: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, AnyTLS, WireGuard, SOCKS, HTTP/HTTPS\n- Subscription management with automatic refresh, traffic usage and expiration info\n- Fast search, filtering, grouping (subscription, country, tag, protocol), favorites and latency testing\n- Flexible routing rules, DNS settings, GeoIP/GeoSite databases and split tunneling\n- Device-to-device configuration transfer via QR code or local network\n- Sharing over local proxy or Shizuku\n- Material 3 Expressive UI with light, dark and AMOLED themes\n- No ads, no tracking, AGPL-3.0 open source",
-          "changelog": "### Changed\n\n- Updated bundled `veil-core` to **v0.2.9** (Yggdrasil outbound and `yggdrasil-proto`/`petrified` dependencies removed, refreshed `THIRD_PARTY_LICENSES.txt`).\n\n\n\n## What's Changed\n* Bump veil-core to v0.2.9 and prepare Veil 0.5.7 by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/30\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.5.6...v0.5.7",
+          "changelog": "### Added\n\n- **Persistent server sorting & ping cache**: added permanent **Server sorting** (`Source` / `By ping`) in View & filters and Ping settings, and persisted ping results (including timeouts) across app restarts in `pings.json`.\n- **Warm keep-alive proxy ping**: added **Measure on warm connection** (`ProxyWarm` / keep-alive double-request probe) in Ping settings and View & filters.\n- **Home source tabs & connection styles**: added a top horizontal subscription tabs bar with a quick-jump dropdown menu when 3+ sources exist, plus 4 connection control styles (**Card**, **Compact**, **Bottom**, **Floating**) in Appearance and View & filters.\n- **Drag-to-reorder subscriptions**: added long-press drag reordering and compact up/down controls directly in the Sources list (preserving pinned vs unpinned buckets), enabled the **Sources** dock tab by default, and added per-source ping and **Source settings** shortcuts from the Home `⋮` menu.\n\n### Changed\n\n- **Full-app UI cleanup (`deslop-ui`)**: removed nested modals across Routing, DNS, Groups, Add, Rename, and Server details; standardized bottom sheets with `imePadding`; streamlined Logs (2-row header with source chips and level menu), Split tunneling, Stats, Settings, QR scanner, and Sharing screens; replaced perpetual idle spins, middot joins, and layout-shifting selection styles; pruned 365 unused legacy keys across all 10 translation tables and updated active strings.\n\n### Fixed\n\n- **Auto-reconnect after another VPN**: `VeilVpnService.onRevoke()` now honors `autoReconnect`, watches for the other VPN to disconnect (with debounce and manual-disconnect detection), calls `VpnService.prepare()` before reopening TUN, and refreshes core network pools on offline recovery.\n- **Collapsed groups & Home filters**: persisted `collapsedGroups` in settings and lifted Home filters to `VeilState` so collapsed subscriptions no longer expand when switching tabs or restarting.\n\n\n\n## What's Changed\n* chore: attribute developer and copyright to The Veil Foundation by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/31\n* feat(home): persistent ping cache, warm keep-alive ping, source tabs, connection styles & drag reorder by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/32\n* refactor(ui): full-app deslop-ui pass across all screens and components by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/33\n* fix(vpn): auto-reconnect after foreign VPN revoke and network recovery by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/34\n* Prepare Veil 0.5.8 by @faustyu1 in https://github.com/The-Veil-Foundation/veil-android/pull/35\n\n\n**Full Changelog**: https://github.com/The-Veil-Foundation/veil-android/compare/v0.5.7...v0.5.8",
           "icon": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/468da827c0dae76e9d2b63eb5864f7b107918c2c/composeApp/src/androidMain/res/drawable-nodpi/tv_banner.png",
           "declaredRequiresShizuku": null,
@@ -419473,10 +419473,10 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/0b9bc5a4ab8c054cbe4bdb057897737a7f9ab430/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/0b9bc5a4ab8c054cbe4bdb057897737a7f9ab430/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/0b9bc5a4ab8c054cbe4bdb057897737a7f9ab430/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
-            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/0b9bc5a4ab8c054cbe4bdb057897737a7f9ab430/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/33443f41f73ef947fff80e8409fe556764b36483/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/33443f41f73ef947fff80e8409fe556764b36483/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/33443f41f73ef947fff80e8409fe556764b36483/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+            "https://raw.githubusercontent.com/The-Veil-Foundation/veil-android/33443f41f73ef947fff80e8409fe556764b36483/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
           ],
           "package": "org.veil.app",
           "repository": "The-Veil-Foundation/veil-android",
@@ -419501,18 +419501,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRtQEAABXRUJQVlA4IMgEAAAwHQCdASqwALAAPj0ejEQiIaGUzHQYIAPEtLdwt98ADMusWl4GIcRf1j7DP6RyiyQ37DffuFvX63k66DjA+Wbzl+Pfiw9Ab/l8un0r/4vcN/WXrd+jyPsc4vhOtBo8n5Xnd3dBMr3ucnalhunYd84s2ObPvQL/DEOOUo+qMtveJmnD9TlNORiQ2lQhoPaUd/ZeqpExOXjCYQhdz/iFafpANroJxQt08vb4lvSS0HMsoEtrjRkPtOktdqi8BEYEHBTrPeylhqcbyo79wRbJYcsKsTeUUF5yk1vjgSZKWvY09USWyl/ut8lbAnV6STWZmZmYAAD+9JHfxat9uJ8bgAAERl2ikPlH3j3fywhdhi0y2fJ4ZJk7dV55hZ7zpGBPuHfXd0weAK2YEYuhPzT/a7vS0dOluremwhwQeOVIuauKBCMTNsX+e5+atTD8MoI7y0ZJh+oyZs8Zhxc9OOJmTAMD2g/qxJv4VM84g7JTEx6GaurxZE3FeZN7+L+JTsee3bm6Ssvv8ghnu6YPmsyBkbQGIveFzOEkEHdMKBGj2UsqJ3Y5lhRR4H8ApzqlQ156cLXJPe2/JoQG8wfS+1trG4xvHekZ2zxS45qhJUXRvng+4RYSiLNRMkmWPLkMsHr2Auf9Afj3GYhAIwToY8Zr5YsqCj4eWdQuTFw6zTOLQLr+sRONxIzmDjqBfzVCyySlm01ThzTxNDvXVaIpaTtHhEtoJr0VJf2Y8fzUA0q2on00JyC1xjJZ/3+SoiNcbxkAma09yGXHpTu94+FRfU9zo2wYRAA4caP7yDQ9xbn3FQFon7+gr/m+uy8XFpPQyIWD4X+10vvpXUA1pmDSeL/u6yqPL6cmv/QPuWdgAK63ddsVHn09tLCWS3Mj/eRZsgglbppdcp0XsNt/NkOrd9B1VL9DTR4PH/3jav92uJDCPBMiGmb29hHNSmRNLsllzM4OpWamY64D/HvcCrCkugc+NHkngadESSW17aAWRfzq03o4UBXcwDXLCAuWH16p+6tvrhyG0RVXYa4N6QRqwtCjnegJxa3f7UdfrKQISuh88PV8huNPWHjwyaGmwfuP5f0ORMYUkF40LBmq7yK1Ba0levtv5zUtDZ56TKqI+JBkeihANmectNPIfRj1L2XnV+lSl/Z/LxmkDm9AvH2PWKyVx7Y16OPTiUTyb1Gt3fFojHf2ehi1k6l3huJyVTk0kfMzI+2TIfoiJDpZmEdhG+I1wthsINj4P3UniStuIXJ7vg/51V7+lFlPVs3dGtnaMkCzIVnG89WeL76Rvsq1Z5llv/zvXrFzlQsrn0wPZSeloxPEANpKClMC28W8/rgBnGXbwSm6Qf3HX9rqw4fCtSYjtp3kqRL5+79N0/6ht/WZxeRAvFUxep7t07TkoMRoC9DmkpJsPck+5nzzgbe5yrQxx9fBhMjteDUsV3wylOro5nuqS9pab3g0n5L6RjgA7n3IbOXLCRW+AEWe19fK7LuEAfz9fU5GI3odOULg+DJyYY4ocm2Hsn4TSYsAv9p/yl9lgtxfE9ssGAXNODiqs/+3zcVHbTi/1lk/R2f0uNGzHNcy4V88AuJ01aFvrkSeI/+i0dU0+AyPszlTNXoyuHdBgfilIEqAAAAAAAA=",
-          "releaseTag": "v0.5.7",
-          "version": "0.5.7",
-          "versionName": "0.5.7",
-          "versionCode": "50799",
-          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.5.7",
-          "publishedAt": "2026-12-30T10:19:31Z",
+          "releaseTag": "v0.5.8",
+          "version": "0.5.8",
+          "versionName": "0.5.8",
+          "versionCode": "50899",
+          "releaseUrl": "https://github.com/The-Veil-Foundation/veil-android/releases/tag/v0.5.8",
+          "publishedAt": "2026-12-31T15:13:10Z",
           "apk": {
-            "name": "veil-0.5.7-fdroid-universal.apk",
-            "id": 970944624,
-            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.7/veil-0.5.7-fdroid-universal.apk",
-            "size": 13486906,
-            "sha256": "8844ce024e68c748f5c741f5c427c7b00e6642c39de23ff498ed20452ce331bf",
+            "name": "veil-0.5.8-fdroid-universal.apk",
+            "id": 978700445,
+            "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.8/veil-0.5.8-fdroid-universal.apk",
+            "size": 13410342,
+            "sha256": "ac45d9eca715c28e16dfb7baac91c13efc8babf39910d0cce8369e93cb8090aa",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -419551,17 +419551,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 3
+            "downloadCount": 2
           },
           "variants": [
             {
-              "name": "veil-0.5.7-universal.apk",
-              "id": 970944627,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.7/veil-0.5.7-universal.apk",
-              "size": 13506038,
-              "sha256": "7d62cb2c3ba9172be13ce928f5fce0c5cadd8c33f900072af9be299bdd8a4ce2",
-              "versionCode": "50799",
-              "versionName": "0.5.7",
+              "name": "veil-0.5.8-universal.apk",
+              "id": 978700443,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.8/veil-0.5.8-universal.apk",
+              "size": 13431034,
+              "sha256": "f4ae0be04d0792c9d0c8d329982ba058ecaa4a5326b3b2ccb58726e162150c17",
+              "versionCode": "50899",
+              "versionName": "0.5.8",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -419603,16 +419603,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 3
+              "downloadCount": 2
             },
             {
-              "name": "veil-0.5.7-arm64-v8a.apk",
-              "id": 970944626,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.7/veil-0.5.7-arm64-v8a.apk",
-              "size": 6220350,
-              "sha256": "fa7ccfa383ec861f4559208953380a59064550a209101be7f159954c39cd47ca",
-              "versionCode": "50799",
-              "versionName": "0.5.7",
+              "name": "veil-0.5.8-arm64-v8a.apk",
+              "id": 978700447,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.8/veil-0.5.8-arm64-v8a.apk",
+              "size": 6145342,
+              "sha256": "21caf2eb3426b81898521c0464ea789ba1c53be4758f22fcedd594a17f6e1122",
+              "versionCode": "50899",
+              "versionName": "0.5.8",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -419654,16 +419654,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 10
+              "downloadCount": 11
             },
             {
-              "name": "veil-0.5.7-armeabi-v7a.apk",
-              "id": 970944628,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.7/veil-0.5.7-armeabi-v7a.apk",
-              "size": 5784722,
-              "sha256": "249bc4341229d285b848f803cd0cb81c3839619ef5dce9718952de270e2251f7",
-              "versionCode": "50799",
-              "versionName": "0.5.7",
+              "name": "veil-0.5.8-armeabi-v7a.apk",
+              "id": 978700444,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.8/veil-0.5.8-armeabi-v7a.apk",
+              "size": 5709718,
+              "sha256": "0d2836113356bdd536916d50c9d544128414e2fb04643306b9683c6c0a240c0e",
+              "versionCode": "50899",
+              "versionName": "0.5.8",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -419705,16 +419705,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 3
+              "downloadCount": 2
             },
             {
-              "name": "veil-0.5.7-x86_64.apk",
-              "id": 970944632,
-              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.7/veil-0.5.7-x86_64.apk",
-              "size": 6430200,
-              "sha256": "31118025bdca9ceabfdb50f2e4a8a7c02b865cde0dbb924c5c3ae57b994d2177",
-              "versionCode": "50799",
-              "versionName": "0.5.7",
+              "name": "veil-0.5.8-x86_64.apk",
+              "id": 978700450,
+              "download": "https://github.com/The-Veil-Foundation/veil-android/releases/download/v0.5.8/veil-0.5.8-x86_64.apk",
+              "size": 6355192,
+              "sha256": "070e3ee93a570b47601a0563f65a4e1a7c323c17ab83e125e970914a3cffab71",
+              "versionCode": "50899",
+              "versionName": "0.5.8",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "1e53379a60583d7ed3ff308357462ff0118f4b615592870a4d41f6ade84cf859"
@@ -419756,7 +419756,7 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 36,
-              "downloadCount": 3
+              "downloadCount": 2
             }
           ]
         }
@@ -665024,6 +665024,96 @@
       "results": {
         "updated": 1,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T19:46:22.818646+00:00",
+      "checked": 3,
+      "apiRequests": 5,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "unchanged": 1,
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
