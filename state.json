@@ -423443,7 +423443,7 @@
           "name": "Backstage",
           "shortDescription": "A background DeX desktop for AI agents",
           "longDescription": "A background DeX desktop for AI agents\n\nBackstage runs a full desktop ([Dextop](https://github.com/NarYuki/Dextop)) on your phone and an AI agent that\n\noperates its apps for you, in the background, with your own model and keys.\n\nBackstage appBackground popupIn-app chatIn-app agent work\n\nIn-app, unfolded viewBackstage in action\n\nunder the hood to drive it on Android more effectively.\n\nsuch as \"open Maps on the desktop\" or \"launch WhatsApp on the phone\" pick the right screen.\n\nphone. The agent works in the ones you have open, and its subagents can use their own. Watch and touch them on the\n\na workspace per chat. Scripts can call the agent's phone functions.\n\nWhat is deleted or replaced in protected folders goes to a Trash and can be restored.\n\napps, copies files and looks at their screens.\n\nAI provider and key as Backstage, no second setup. The Backstage agent can also hand coding tasks to omp itself.",
-          "changelog": "## What's new in 1.6.0\n\n- **Linux for the agent:** it runs commands, scripts and background jobs in the phone's Linux and reads, writes and edits files there. Every chat has its own workspace folder. Scripts can call the agent's phone functions with the command `phone`.\n- **Phone folders:** each folder shared with Linux has a rule: full access, no deleting, or read only. What is deleted or replaced in \"no deleting\" folders goes to a Trash and can be restored for 30 days. Folders picked in Android's folder picker are protected against every Linux program, other storage only against the agent's own commands and file tools.\n- **Your computers:** commands and files on Mac, Linux and Windows computers over SSH, with a host key you confirm.\n- **Other Android devices:** pair phones, tablets and TVs over wireless ADB, then run commands, install apps, copy files and view their screens.\n- **Agent browser:** opens pages, fills forms, runs scripts, downloads files and takes full-page pictures. You can take over a page to sign in.\n- **Files in a chat:** share any files from other apps to a chat. Pictures are shown to models that support them.\n- **Photos:** find photos by date, album or place, view, export and delete them. The Play build uses Android's photo picker.\n- **Android system:** app, permission, network, battery and storage details, and single changes to them after your approval.\n- **Also new for the agent:** on-device transcription of recordings, audio playback, scheduled notifications, deleting contacts, and MCP servers that run in the phone's Linux.\n- **Menu:** in wide windows it stays open on every page. Backstage settings and Dextop settings are two groups with their pages inside.\n- **Tasks and chats:** every task belongs to its own chat with its own files, Linux folder and browser page. A bar shows when the agent works in another chat, with buttons to open that chat or stop the task.\n- **New look:** chat, screen controls, settings, history and automation use the same Material 3 Expressive design as the rest of the app.\n- Settings has the new pages **Linux, files & browser** and **Computers & devices**. Commands, scripts and transfers ask for approval unless you turn on Auto for them.\n- Fixed: the title of a new chat showed the result of the last task, such as \"Failed\".\n- Fixed: omp sessions started by Backstage were told to use a command that does not exist there.\n- New permissions, GitHub build: photos and videos, photo location and changing contacts, each requested only when you turn it on. Both builds: media playback in the background.\n\n## Source code\n\nBackstage is GPL-3.0-or-later (a modified version of Dextop). The corresponding source of these APKs is this\nrepository at tag `v1.6.0` (commit `e23ccb6ea0f13bf7356597670fb16dac6fc35db1`): the \"Source code\" archives of this release.\nThe main app APKs name that commit in `assets/backstage/THIRD_PARTY_NOTICES.txt`.\n\nPrebuilt third-party binaries inside the APK are redistributed unchanged; NOTICE.md and\n`licenses/third-party-sources.tsv` name each one and where its source is published.\n\nThe APK also contains closed-source Google SDKs inherited from upstream Dextop (see NOTICE.md).\n\n\n**Full Changelog**: https://github.com/TheEggmanEmpire/Backstage/compare/v1.5.0...v1.6.0",
+          "changelog": "## What's new in 1.7.0\n\n- **Shizuku Next:** setup offers one button, with name and icon, that leads to Shizuku Next. Installed Stellar and Shizuku versions keep working.\n- **Play build:** no background audio playback by the agent, and no media playback permission. Pausing, skipping and seeking in other apps' players stays.\n- Edge-to-edge display on Android 13 and 14 as on later versions.\n- Smaller app through optimized resource shrinking.\n- Fixed: setting up Debian or Ubuntu failed on Adreno 6xx to 8xx phones because the GPU driver download is gone. Setup continues with VirGL.\n- Fixed: setting up Steam failed because the ARM64 Proton download is gone. Steam can install \"Proton Experimental (ARM64)\" itself, and starting a Windows game without it says so.\n- Fixed: commands in Linux distributions with uutils coreutils, such as Ubuntu 26.04, returned no output.\n\n## Source code\n\nBackstage is GPL-3.0-or-later (a modified version of Dextop). The corresponding source of these APKs is this\nrepository at tag `v1.7.0` (commit `ce96261e97c1b1ebf5aaf71c062b49355e06dd75`): the \"Source code\" archives of this release.\nThe main app APKs name that commit in `assets/backstage/THIRD_PARTY_NOTICES.txt`.\n\nPrebuilt third-party binaries inside the APK are redistributed unchanged; NOTICE.md and\n`licenses/third-party-sources.tsv` name each one and where its source is published.\n\nThe APK also contains closed-source Google SDKs inherited from upstream Dextop (see NOTICE.md).\n\n\n**Full Changelog**: https://github.com/TheEggmanEmpire/Backstage/compare/v1.6.0...v1.7.0",
           "icon": "https://raw.githubusercontent.com/TheEggmanEmpire/Backstage/c5ebe559041e412b81571a75fa42c085d74d2f9a/backstage/android/src/main/res/mipmap-hdpi/bs_ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -423477,18 +423477,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.6.0",
-          "version": "1.6.0",
-          "versionName": "1.6.0",
-          "versionCode": "10600046",
-          "releaseUrl": "https://github.com/TheEggmanEmpire/Backstage/releases/tag/v1.6.0",
-          "publishedAt": "2026-12-30T11:59:37Z",
+          "releaseTag": "v1.7.0",
+          "version": "1.7.0",
+          "versionName": "1.7.0",
+          "versionCode": "10700046",
+          "releaseUrl": "https://github.com/TheEggmanEmpire/Backstage/releases/tag/v1.7.0",
+          "publishedAt": "2026-12-31T03:45:07Z",
           "apk": {
-            "name": "backstage-play-agent-1.6.0-release.apk",
-            "id": 971420906,
-            "download": "https://github.com/TheEggmanEmpire/Backstage/releases/download/v1.6.0/backstage-play-agent-1.6.0-release.apk",
-            "size": 166200173,
-            "sha256": "c7533a0aa254decdd5015218fdcdb3dd5f4447d9ea414fffcef759a9dce1d421",
+            "name": "backstage-play-agent-1.7.0-release.apk",
+            "id": 975753512,
+            "download": "https://github.com/TheEggmanEmpire/Backstage/releases/download/v1.7.0/backstage-play-agent-1.7.0-release.apk",
+            "size": 166196057,
+            "sha256": "cd53202259e32f37659c641534ab5e95e35c109a88e27e5bbcff2a5485e1f19b",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f7deb2c28a5e45c9f1a13003d25766842bf6940b97116aa2bcc31a39b4976c73"
@@ -658531,6 +658531,94 @@
       "newApps": 0,
       "results": {
         "deferred_incomplete_scan": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2600,
+      "totalApps": 951,
+      "sourceTypes": {
+        "open_source": 364,
+        "source_available": 540,
+        "source_unverified": 37,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 772,
+        "optional": 175,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 908,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 562,
+      "verifiedGitHubAPKs": 725,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T07:46:21.430286+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
         "updated": 1
       },
       "status": "Targeted releases verified",
