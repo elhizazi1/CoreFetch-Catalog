@@ -200929,7 +200929,7 @@
           "name": "MAA Meow",
           "shortDescription": "欢迎提交 Pull Request！无论是修复 Bug、优化体验还是实现新功能，我们都非常感谢。",
           "longDescription": "欢迎提交 Pull Request！无论是修复 Bug、优化体验还是实现新功能，我们都非常感谢。\n\n2. 创建你的分支 (`git checkout -b feat/your-feature`)\n\n3. 提交更改 (`git commit -m 'feat: 添加某某功能'`)\n\n4. 推送到远程 (`git push origin feat/your-feature`)\n\n本项目以 [AGPL-3.0](LICENSE) 许可证发布。第三方代码保留其原始许可证，详见[第三方代码声明](docs/zh-cn/develop/THIRD_PARTY_NOTICES.md)。",
-          "changelog": "## [0.30.2](https://github.com/Aliothmoon/MAA-Meow/releases/tag/v0.30.2) - 2026-12-18\r\n\r\n## 🌟 Highlight\r\n\r\n- **性能优化**：随 MAA v6.23.5 更新依赖，图像识别（OpenCV）与模型推理（ONNX Runtime）库在 Android 上恢复优化编译 库体积分别缩小约 45% / 60%；截图帧的 RGBA→BGR 颜色转换改用 NEON / SSSE3 向量化。通用版安装包从 230 MB 降到 219 MB\r\n- **适配 MAA v6.23.5**：支持繁中服「泡影蒼霆」TD-6~8；复刻 SS 活动可手动输入 `SSReopen-XX`（如 `SSReopen-IC`）一次刷完全部普通关\r\n- **邮件通知改版**：同步上游新邮件模板，按完成 / 出错显示状态标签，附带日志按级别着色；任务出错类推送也附带运行日志\r\n- **服务器设置修复**：取消勾选「开始唤醒」后不再回退国服，界面、资源加载与任务启动都按「开始唤醒」中选择的服务器\r\n- **稳定性**：修复 MaaCore 连接回调丢失与新旧会话回调串扰；规避部分 4.14 / 4.19 内核设备上 worker 启动卡死\r\n\r\n### ✨ 新增 | Features\r\n- 同步 MAA v6.23.5 WpfGui 邮件通知 @Aliothmoon\r\n- 补充启动与停止遥测并改进 Shizuku 掉线提示 @Aliothmoon\r\n- 补充 VFS 只读层错误与 ONNX 模型读取/映射一致性诊断 @Aliothmoon\r\n- 细分锁屏跳过遥测中的防误触与熄屏原因 @Aliothmoon\r\n\r\n\r\n### 🐛 修复 | Bug Fixes\r\n- 外推通知调整 @Aliothmoon\r\n- 服务器不再随开始唤醒勾选回退国服 @Aliothmoon\r\n- 定时解锁冷唤醒手势加长等待并补充失败诊断 @Aliothmoon\r\n- 作业文件改为原子写并合并外置回退逻辑 @Aliothmoon\r\n- worker 改为逐个关闭多余 fd & 规避 4.14/4.19 定制内核 close_range 死循环 @Aliothmoon\r\n- 作业落盘支持外置不可写时回退内部目录并捕获保存异常 @Aliothmoon\r\n- 冒烟测试不再写死 MaaCore 版本号 @Aliothmoon\r\n- 启动途中被停止时不再继续 Start，回调清空改为 CAS @Aliothmoon\r\n- 将定时巡检任务的 Koin 依赖解析移入 IO 协程以消除后台 ANR @Aliothmoon\r\n- 修复 MaaCore 连接回调丢失、空闲竞态与新旧会话回调隔离 @Aliothmoon\r\n\r\n\r\n### ⚡ 优化 | Performance\r\n- 整点向量化 @Aliothmoon\r\n\r\n---\r\n\r\n<!-- downloads:start -->\r\n\r\n<details>\r\n<summary>下载哪个包？</summary>\r\n\r\n| 安装包 | 适用设备 |\r\n| --- | --- |\r\n| `MaaMeow-v0.30.2-universal.apk` | 通用版，手机、平板、模拟器都能装，不确定选哪个就下这个 |\r\n| `MaaMeow-v0.30.2-arm64-v8a.apk` | 手机 / 平板 |\r\n| `MaaMeow-v0.30.2-x64.apk` | 仅 x86_64 模拟器（Windows 上的蓝叠 / MuMu / 雷电等），手机无法安装 |\r\n| `MaaMeow-v0.30.2-z-arm64-v8a-emu-compat.apk` | arm64 模拟器兼容包：Mac 上的蓝叠 Air、MuMu Pro Mac 等装通用版后启动任务即闪退时改用 |\r\n\r\n兼容包功能与 arm64-v8a 一致，只是关掉了 OpenCV 的 SVE2 指令分派。装了通用版闪退的模拟器用户请直接换这个包，不要再试通用版\r\n\r\n</details>\r\n\r\n<!-- downloads:end -->\r\n\r\n[已有 Mirror酱 CDK？前往 Mirror酱 高速下载](https://mirrorchyan.com/zh/projects?rid=MAA&os=android&source=maagh-release)",
+          "changelog": "## [0.31.0](https://github.com/Aliothmoon/MAA-Meow/releases/tag/v0.31.0) - 2027-01-01\r\n\r\n🎉 **新年快乐！** 这是 MaaMeow 2027 年的第一个版本，感谢大家一路以来的反馈与支持，祝各位博士新的一年理智常满、十连常彩\r\n\r\n## 🌟 Highlight\r\n\r\n- **适配 MAA v6.24.0**：理智作战的资源关改为「龙门币」「经验」等选项，自动打当天开放且可代理的最高一关；当期活动的普通关可手动输入\r\n- **凭证商店月度兑换**：「领取奖励」可每月自动兑换绿票、黄票、红票商店，默认关闭；牛杂新增红票商店\r\n- **定时任务**：完善唤醒守护进程的恢复；漏触发较多的系统会提示开启；所选配置没启用「开始唤醒」时，保存会提醒\r\n- **稳定性**：修复部分机型核心无法启动、核心卡死后一直加载、没有文件选择器时闪退\r\n\r\n## ⚠️ 升级须知\r\n\r\n- 之前从列表选的 CE-6 等会自动换成对应选项；手动输入的编号只打那一关，打不了不会降级\r\n- 不建议降级回 0.30.x，新的资源关写法旧版不认\r\n\r\n\r\n### ✨ 新增 | Features\r\n- 基建面板说明需开启的游戏内提醒，同步 v6.24.0 @Aliothmoon\r\n- 牛杂黄票商店合并为一个入口，默认只换寻访凭证，模组数据块需自行勾选 @Aliothmoon\r\n- 龙门币与经验关提示显示折算库存 @Aliothmoon\r\n- 韩服黑流树海标为已适配，同步 v6.24.0 的文案与小修 @Aliothmoon\r\n- 活动普通关按前缀沿用活动开放时间，支持搓玉效率提示 @Aliothmoon\r\n- 领取奖励支持每月兑换绿票、黄票与红票商店 @Aliothmoon\r\n- 适配 Core v6.24.0 的资源关写法 @Aliothmoon\r\n- 漏触发较多的 ROM 上提示开启定时唤醒守护进程 @Aliothmoon\r\n\r\n\r\n### 🐛 修复 | Bug Fixes\r\n- 定时解锁遇到黑屏或密码页没弹出时重试一次 @Aliothmoon\r\n- 手动输入 2-1、12-17、R8-1 会被换成别的关卡 @Aliothmoon\r\n- 没有文件选择器或长按选字时闪退 @Aliothmoon\r\n- 横屏悬浮窗里黄票兑换确认框看不到正文 @Aliothmoon\r\n- 屏幕被抢先点亮但面板未亮时，解锁按冷唤醒等待 @Aliothmoon\r\n- 放宽 MaaCore 连接超时，连接途中停止不再误报启动失败 @Aliothmoon\r\n- 卡死 worker 后台重载不再拉起已断开的提权服务 @Aliothmoon\r\n- 宽限期内重排换下的触发点不再丢失漏触发记录 @Aliothmoon\r\n- 补全守护进程恢复、卡死 worker 后台重载与符号导出校验 @Aliothmoon\r\n- 定时守护进程对服务未注册与死亡监听失败走恢复流程 @Aliothmoon\r\n- 卡死 worker 标脏重启并完善定时守护进程闹钟偏移与系统重启恢复 @Aliothmoon\r\n- worker 不再依赖 libandroid 与 libjnigraphics @Aliothmoon\r\n- liblog 受厂商 log.tag 拦截时下调进程日志门槛 @Aliothmoon\r\n\r\n\r\n### 📝 文档 | Documentation\r\n- 日志排障 skill 更新连接超时与实验项说明 @Aliothmoon\r\n\r\n\r\n### 🔧 杂项 | Miscellaneous\r\n- CI 优先从 Google 镜像解析 Maven Central 依赖 @Aliothmoon\r\n- 记录截图画面尺寸与取帧失败日志 @Aliothmoon\r\n\r\n---\r\n\r\n<!-- downloads:start -->\r\n\r\n<details>\r\n<summary>下载哪个包？</summary>\r\n\r\n| 安装包 | 适用设备 |\r\n| --- | --- |\r\n| `MaaMeow-v0.31.0-universal.apk` | 通用版，手机、平板、模拟器都能装，不确定选哪个就下这个 |\r\n| `MaaMeow-v0.31.0-arm64-v8a.apk` | 手机 / 平板 |\r\n| `MaaMeow-v0.31.0-x64.apk` | 仅 x86_64 模拟器（Windows 上的蓝叠 / MuMu / 雷电等），手机无法安装 |\r\n| `MaaMeow-v0.31.0-z-arm64-v8a-emu-compat.apk` | arm64 模拟器兼容包：Mac 上的蓝叠 Air、MuMu Pro Mac 等装通用版后启动任务即闪退时改用 |\r\n\r\n兼容包功能与 arm64-v8a 一致，只是关掉了 OpenCV 的 SVE2 指令分派。装了通用版闪退的模拟器用户请直接换这个包，不要再试通用版\r\n\r\n</details>\r\n\r\n<!-- downloads:end -->\r\n\r\n[已有 Mirror酱 CDK？前往 Mirror酱 高速下载](https://mirrorchyan.com/zh/projects?rid=MAA&os=android&source=maagh-release)",
           "icon": "https://raw.githubusercontent.com/Aliothmoon/MAA-Meow/6bca55e6da4e54b6fe56a49b12a1f52fba1523d2/app/src/main/res/drawable-nodpi/ic_maa_logo.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -200968,18 +200968,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.30.2",
-          "version": "0.30.2",
-          "versionName": "0.30.2",
-          "versionCode": "1217",
-          "releaseUrl": "https://github.com/Aliothmoon/MAA-Meow/releases/tag/v0.30.2",
-          "publishedAt": "2026-12-18T17:30:49Z",
+          "releaseTag": "v0.31.0",
+          "version": "0.31.0",
+          "versionName": "0.31.0",
+          "versionCode": "1241",
+          "releaseUrl": "https://github.com/Aliothmoon/MAA-Meow/releases/tag/v0.31.0",
+          "publishedAt": "2026-12-31T16:24:29Z",
           "apk": {
-            "name": "MaaMeow-v0.30.2-universal.apk",
-            "id": 902220763,
-            "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.2/MaaMeow-v0.30.2-universal.apk",
-            "size": 229672900,
-            "sha256": "d877c748b0111cacf0e97ab9c600edde5c5fcad0adca8fe6ff2023651686d52c",
+            "name": "MaaMeow-v0.31.0-universal.apk",
+            "id": 979033439,
+            "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.31.0/MaaMeow-v0.31.0-universal.apk",
+            "size": 230753836,
+            "sha256": "5e70f350d19ad632f2e32553b8abb917e6b79fc2dc31153b52167fe2c65ebd0f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "09bf3f06e609e6a90a03213d688ae30f5ed17b57a1a28de31d502241b49b1ebe"
@@ -201048,17 +201048,17 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 27498
+            "downloadCount": 1863
           },
           "variants": [
             {
-              "name": "MaaMeow-v0.30.2-arm64-v8a.apk",
-              "id": 902220762,
-              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.2/MaaMeow-v0.30.2-arm64-v8a.apk",
-              "size": 207181407,
-              "sha256": "9503a33fc7aea83f0e80e403fb40686de933e1f002d693804db45cc2b6005237",
-              "versionCode": "1217",
-              "versionName": "0.30.2",
+              "name": "MaaMeow-v0.31.0-arm64-v8a.apk",
+              "id": 979033442,
+              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.31.0/MaaMeow-v0.31.0-arm64-v8a.apk",
+              "size": 208172643,
+              "sha256": "a9fdc3c604d5ead6bebcb7b5e9d44b60f5624be521ef6214ba564930c858251a",
+              "versionCode": "1241",
+              "versionName": "0.31.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "09bf3f06e609e6a90a03213d688ae30f5ed17b57a1a28de31d502241b49b1ebe"
@@ -201127,16 +201127,16 @@
               ],
               "minSdkVersion": 28,
               "targetSdkVersion": 36,
-              "downloadCount": 2154
+              "downloadCount": 129
             },
             {
-              "name": "MaaMeow-v0.30.2-x64.apk",
-              "id": 902220757,
-              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.2/MaaMeow-v0.30.2-x64.apk",
-              "size": 210161410,
-              "sha256": "aae033c409b914e447f2365828474416343d076a2ec853714861efa17a0df324",
-              "versionCode": "1217",
-              "versionName": "0.30.2",
+              "name": "MaaMeow-v0.31.0-x64.apk",
+              "id": 979033441,
+              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.31.0/MaaMeow-v0.31.0-x64.apk",
+              "size": 211156566,
+              "sha256": "9466aa5ecb9a41d6ff3a7537a87008f3365027e72a025e88d9812243c28d3185",
+              "versionCode": "1241",
+              "versionName": "0.31.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "09bf3f06e609e6a90a03213d688ae30f5ed17b57a1a28de31d502241b49b1ebe"
@@ -201205,16 +201205,16 @@
               ],
               "minSdkVersion": 28,
               "targetSdkVersion": 36,
-              "downloadCount": 156
+              "downloadCount": 4
             },
             {
-              "name": "MaaMeow-v0.30.2-z-arm64-v8a-emu-compat.apk",
-              "id": 902220754,
-              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.30.2/MaaMeow-v0.30.2-z-arm64-v8a-emu-compat.apk",
-              "size": 207181407,
-              "sha256": "35ad5009190b04db769e01381a2cbb7534ee28e34f5717ba573887e45941841b",
-              "versionCode": "1217",
-              "versionName": "0.30.2",
+              "name": "MaaMeow-v0.31.0-z-arm64-v8a-emu-compat.apk",
+              "id": 979033448,
+              "download": "https://github.com/Aliothmoon/MAA-Meow/releases/download/v0.31.0/MaaMeow-v0.31.0-z-arm64-v8a-emu-compat.apk",
+              "size": 208172639,
+              "sha256": "9ee7ca0cf599fb41f2fa842a785ce997e6be1a5159e580150fe53f297be774d5",
+              "versionCode": "1241",
+              "versionName": "0.31.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "09bf3f06e609e6a90a03213d688ae30f5ed17b57a1a28de31d502241b49b1ebe"
@@ -201283,7 +201283,7 @@
               ],
               "minSdkVersion": 28,
               "targetSdkVersion": 36,
-              "downloadCount": 67
+              "downloadCount": 11
             }
           ]
         }
@@ -665478,6 +665478,94 @@
         "deferred_incomplete_scan": 2,
         "updated": 1,
         "deferred_budget": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T21:31:20.491229+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
