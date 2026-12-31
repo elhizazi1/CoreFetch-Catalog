@@ -612677,7 +612677,7 @@
           "name": "OpenACR",
           "shortDescription": "A call recorder for Android that hears both sides: phone calls, WhatsApp, Telegram, Signal and about 90 other apps.Free, open source, no ads, no account, nothing leaves the phone.",
           "longDescription": "A call recorder for Android that hears both sides: phone calls, WhatsApp, Telegram, Signal and about 90 other apps.Free, open source, no ads, no account, nothing leaves the phone.\n\nDownload · Features · How it works · Privacy\n\nsound and yours from the microphone. If one voice is too quiet, you can make only that one louder.\n\nWi-Fi Calling works too. What suits your phone best is remembered.\n\nagain later. A silent or one-sided recording is reported right after the call, and calls that were missed are found in the call log.\n\nThere is also a caller list with rules, notes, marks by shaking the phone, a floating button, a widget, a quick settings tile, voice notes, a map, a PIN or\n\nfingerprint lock, automatic cleanup, a trash, cutting and converting, and an update check. [All features, compared with Cube ACR](docs/FEATURES.md).\n\nInstall the APK from the [latest release](https://github.com/riyadmondol2006/OpenACR/releases/latest) (`arm64-v8a` for nearly every phone) and follow the\n\nsteps in the app. There are four ways to record, and OpenACR falls back from one to the next:\n\nAfter a restart, pairing needs any Wi-Fi network for a moment; OpenACR does the rest itself.\n\nAndroid 8 and later. It was tested on a Pixel 6 with Android 17 and on emulators with Android 8 and 15. Phone makers change how calls sound inside the\n\nphone, so nobody can promise both sides on every model. *Health › Test the sound* tells you in a few seconds what your phone allows, and",
-          "changelog": "- Phone calls over Wi-Fi (Wi-Fi Calling) are recorded with both sides, for example on Galaxy phones. They came out silent before\n- OpenACR now listens to the phone line, app sound and the microphone at the same time and takes whatever carries a voice, from the first second\n- No sound is lost any more when the phone is busy for a moment\n- Interrupted recordings are put together reliably\n\n**Which file?** `arm64-v8a` fits nearly every phone from the last eight years. If it does not install, take `universal`.\nUpdating from an earlier version keeps all settings and recordings.",
+          "changelog": "- When the engine stops, for example because Shizuku ended, the accessibility service stands in within seconds, so calls are no longer silent. Before, calls in WhatsApp and other apps could be recorded without any sound\n- The engine is started again during a call, and the same recording goes on with both sides\n- OpenACR warns you when the engine is off, and during a call when no sound arrives, with the reason and what helps\n- With Shizuku you can now pair OpenACR directly as a second way, which starts the engine by itself after a restart\n\n**Which file?** `arm64-v8a` fits nearly every phone from the last eight years. If it does not install, take `universal`.\nUpdating from an earlier version keeps all settings and recordings.",
           "icon": "https://raw.githubusercontent.com/riyadmondol2006/OpenACR/7d3854b633464dc8252c8a3ca65a70be3190f368/brand/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -612709,18 +612709,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.0.12",
-          "version": "1.0.12",
-          "versionName": "1.0.12",
-          "versionCode": "1012",
-          "releaseUrl": "https://github.com/riyadmondol2006/OpenACR/releases/tag/v1.0.12",
-          "publishedAt": "2026-12-28T03:06:19Z",
+          "releaseTag": "v1.0.14",
+          "version": "1.0.14",
+          "versionName": "1.0.14",
+          "versionCode": "1014",
+          "releaseUrl": "https://github.com/riyadmondol2006/OpenACR/releases/tag/v1.0.14",
+          "publishedAt": "2026-12-30T21:13:20Z",
           "apk": {
-            "name": "OpenACR-1.0.12-universal.apk",
-            "id": 955874151,
-            "download": "https://github.com/riyadmondol2006/OpenACR/releases/download/v1.0.12/OpenACR-1.0.12-universal.apk",
-            "size": 87322777,
-            "sha256": "b61169030b6d1c9c61a895f4ad848e1cd37f5ecabb15e335f711067f5bfb9e32",
+            "name": "OpenACR-1.0.14-universal.apk",
+            "id": 974110234,
+            "download": "https://github.com/riyadmondol2006/OpenACR/releases/download/v1.0.14/OpenACR-1.0.14-universal.apk",
+            "size": 87330121,
+            "sha256": "d4fd6993b12048664dbd2af2acadb0e1a928536a1afce3422098ff10f4a8323b",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "e443c869aacc205d6c41c917f94a6a83be4c0053c24b0d246cc774ff75135197"
@@ -612833,17 +612833,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 9
+            "downloadCount": 2
           },
           "variants": [
             {
-              "name": "OpenACR-1.0.12-arm64-v8a.apk",
-              "id": 955874145,
-              "download": "https://github.com/riyadmondol2006/OpenACR/releases/download/v1.0.12/OpenACR-1.0.12-arm64-v8a.apk",
-              "size": 34394885,
-              "sha256": "b61669e2b7eb4bd7ca0f1f860a58c6bbe6e9fd647129f9c358e19267934a9394",
-              "versionCode": "1012",
-              "versionName": "1.0.12",
+              "name": "OpenACR-1.0.14-arm64-v8a.apk",
+              "id": 974110238,
+              "download": "https://github.com/riyadmondol2006/OpenACR/releases/download/v1.0.14/OpenACR-1.0.14-arm64-v8a.apk",
+              "size": 34402229,
+              "sha256": "14440d5ee4923bad364d552b2c4f255be850eb5c9229ff5f4d7577cf77bd7654",
+              "versionCode": "1014",
+              "versionName": "1.0.14",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "e443c869aacc205d6c41c917f94a6a83be4c0053c24b0d246cc774ff75135197"
@@ -612956,16 +612956,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 25
+              "downloadCount": 9
             },
             {
-              "name": "OpenACR-1.0.12-armeabi-v7a.apk",
-              "id": 955874150,
-              "download": "https://github.com/riyadmondol2006/OpenACR/releases/download/v1.0.12/OpenACR-1.0.12-armeabi-v7a.apk",
-              "size": 24925637,
-              "sha256": "07ec431bb09add49b92d98f4912a8f90214fdb1ae18d96fd64fc05ff55011d80",
-              "versionCode": "1012",
-              "versionName": "1.0.12",
+              "name": "OpenACR-1.0.14-armeabi-v7a.apk",
+              "id": 974110232,
+              "download": "https://github.com/riyadmondol2006/OpenACR/releases/download/v1.0.14/OpenACR-1.0.14-armeabi-v7a.apk",
+              "size": 24932981,
+              "sha256": "06dafdbfe75a8cfce19b788e5b7f58fb4e8d004ee199485c3843214eb998bc5e",
+              "versionCode": "1014",
+              "versionName": "1.0.14",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "e443c869aacc205d6c41c917f94a6a83be4c0053c24b0d246cc774ff75135197"
@@ -613078,16 +613078,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 8
+              "downloadCount": 2
             },
             {
-              "name": "OpenACR-1.0.12-x86_64.apk",
-              "id": 955874143,
-              "download": "https://github.com/riyadmondol2006/OpenACR/releases/download/v1.0.12/OpenACR-1.0.12-x86_64.apk",
-              "size": 37940753,
-              "sha256": "051394fab3dce64d51ef39b448ae1fde3f2493e32726f4e5e1d2bf60b94872d7",
-              "versionCode": "1012",
-              "versionName": "1.0.12",
+              "name": "OpenACR-1.0.14-x86_64.apk",
+              "id": 974110230,
+              "download": "https://github.com/riyadmondol2006/OpenACR/releases/download/v1.0.14/OpenACR-1.0.14-x86_64.apk",
+              "size": 37948097,
+              "sha256": "5aad58c0a3f387f31b130ca741f507c4c5fff58986ca3fa6d531a001d541d15f",
+              "versionCode": "1014",
+              "versionName": "1.0.14",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "e443c869aacc205d6c41c917f94a6a83be4c0053c24b0d246cc774ff75135197"
@@ -613200,7 +613200,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 36,
-              "downloadCount": 4
+              "downloadCount": 2
             }
           ]
         }
@@ -657504,6 +657504,95 @@
       "newRepositories": 0,
       "newApps": 0,
       "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2600,
+      "totalApps": 951,
+      "sourceTypes": {
+        "open_source": 364,
+        "source_available": 540,
+        "source_unverified": 37,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 772,
+        "optional": 175,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 908,
+      "pendingArtworkTracked": 213,
+      "pendingArtworkAvailable": 187,
+      "publisherClassified": 1,
+      "reviewEntries": 562,
+      "verifiedGitHubAPKs": 725,
+      "pendingVerifiedDownloads": 211,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T00:31:54.895562+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
         "updated": 1
       },
       "status": "Targeted releases verified",
