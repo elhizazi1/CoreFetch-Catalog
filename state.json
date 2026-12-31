@@ -424295,7 +424295,7 @@
           "name": "PJM",
           "shortDescription": "PJM 是一个 Android 本地文件资源柜应用。它把图片、视频、音频、压缩包等文件收进应用的私有目录统一管理，支持分类浏览、批量操作、内容去重，并能以自定义的 `.pjm` 容器格式打包文件用于对外分享。",
           "longDescription": "PJM 是一个 Android 本地文件资源柜应用。它把图片、视频、音频、压缩包等文件收进应用的私有目录统一管理，支持分类浏览、批量操作、内容去重，并能以自定义的 `.pjm` 容器格式打包文件用于对外分享。\n\n`.pjm` 的字节变换采用**固定密钥的异或（XOR）**，密钥硬编码在应用源码里。它的设计目标是：\n\n读端**同时兼容全部历史版本**（按容器自带的版本字节/魔数自动判别），历史容器不会失效。\n\nOffice 类文档按「只取文字、不复制版式」处理——手机窄屏上的分栏与页面尺寸只会又挤又乱。\n\n1. **指明 SDK 位置**。在项目根目录建一个 `local.properties`（已被 `.gitignore` 排除，不会误提交）：\n\n或者设环境变量 `ANDROID_HOME`。两者都没有时的报错是 `SDK location not found`。\n\n2. **手动装 NDK 与 CMake**（AGP 不会自动下载，缺了会在配置阶段失败）：\n\nsdkmanager \"platforms;android-37.1\" \"build-tools;36.1.0\" \"ndk;28.2.13676358\" \"cmake;3.22.1\"\n\n注意平台包名带次版本号，且**必须装 37.1 而不是 37.0**：Compose 1.13.x 的 AAR 元数据写着\n\n`minCompileSdk=37` + `minCompileMinorSdk=1`，装 37.0 会在 `checkDebugAarMetadata` 阶段失败\n\n（报错形如 *requires ... version 37.1 or later*），而不是编译时报错。这与\n\n`app/build.gradle.kts` 里的 `compileSdk = 37` + `compileSdkMinor = 1` 是同一件事的两种写法",
-          "changelog": "# PJM 2.3.7 — 2026-12-29\n\n本次发布手机端 **PJM 2.3.7**（versionCode 83，targetSdk 36）与电脑端独立版本的 **PJM Link 1.1.0**。\n\n## 电脑传输（PJM Link）安全与大批量保护\n- **手机「从电脑取回」新增磁盘安全底线**：开始前按所选文件夹总体积预检，可用空间低于 `max(2GB, 分区容量 1%)` 直接拒绝并提示还差多少；下载流每 16MB 巡检实时剩余空间，跌破底线立即删除当前未完成分片并熔断整批，已落盘入库的文件一个不动。\n- **去掉批量取回的协程风暴**：不再每下载一个文件就开一个协程算 MD5，统一交给 App 既有的慢速单飞指纹补全队列。\n- **修复电脑拉手机最多只能取到前 2000 个文件的问题**：电脑端改为 `limit/offset` 循环翻页拉全，并对不支持分页的旧 App 检测重复页自动停止、不进入死循环。\n- **上传支持按分类筛选 + 显式日期选择**：新增图片 / 视频 / B站 / 音频 / 文本 / 容器 / 其他 7 类多选；显式区分「全部日期」与「按日期选」（不再因为取消全部勾选就偷传全库），支持最近 7/30 天、按月翻页，每格显示文件数与体积，发送前弹出规模与电脑剩余空间确认框。\n- **超大量文件内存安全**：手机预筛改为按分类流式比对电脑已传记录（`openGet` 流式交集），不再把电脑几十万条全量账本读进手机内存；上传按 1000 条分批键集分页流式处理；服务端常驻清单改为轻量精简条目。\n- **跨端稳定与双向兼容**：HMAC 双向挑战鉴权（同时兼容只发明文令牌的旧版 App）、断点续传 `.part` 保护、账本并发锁与每 3 秒/20 条攒批写入、拔线或点停止立即断开阻塞连接、服务停止立即关闭排队连接。\n\n## 安全与隐私加固\n- 出站审查补强 Base64 折行 / URL 编码 / 短行绕过防护，新增 PublicOnlyDns 封堵 DNS rebinding 指向内网地址。\n- 聊天图片读写修复路径穿越并增加有界缓存与删除失效。\n- 本地 `.pjmplugin` 插件导入前展示包声明并二次确认，插件宿主服务改为隔离进程（isolatedProcess）运行。\n- 升级 targetSdk 到 36，大屏方向统一自适应，本地网络权限按需门控。\n\n## 界面与体验改进\n- **修复全局「蓝底黑字」按钮**：主题字体样式不再写死深色，主按钮、底栏选中标签恢复正确的白字蓝底对比度。\n- **传输页主按钮固定可见**：「开始传到电脑 / 导入到手机」固定在底部导航上方，首屏一眼可见，不会被悬浮底栏遮挡；分类胶囊改为单行等宽胶囊不再折行撑高；日期选择格子边界清晰、选中带勾角标；按钮禁用时明确说明原因；取回列表改用带勾选的统一复选框；确认弹窗正文恢复分行显示。\n- **PJM Link 工具独立版本 1.1.0**：不再跟随手机 App 的 2.3.x 编号。开启 Windows PerMonitorV2 高 DPI 感知，在 125%/150%/200% 缩放屏下文字矢量渲染清晰不发虚；全新圆角卡片、圆角按钮与窗口自适应布局；深色终端式日志区按级别着色；「检查更新」仍严格查询 GitHub 最新发布中附带的 Link 工具版本（支持系统代理），低版本绝不会覆盖本地更高版本。\n\n## 附件说明\n- `app-release.apk`：手机安装包（仅含 `arm64-v8a` / `armeabi-v7a`，正式签名，可直接覆盖安装 2.3.6 不丢数据）。\n- `PJM-Link.zip`：Windows 电脑端工具 **v1.1.0**（内置 adb，解压双击 `PJM-Link.cmd` 即可）。",
+          "changelog": "# PJM 2.3.8 — 2026-12-31\n\n本次发布手机端 **PJM 2.3.8**（versionCode 84，targetSdk 36）与电脑端独立版本的 **PJM Link 1.1.0**。\n\n## AI 插件宿主能力总线（M4）\n- **统一的 `pjm.__call(method, argsJson)` 入口与 `pjm.hostApiVersion = 1`**：脚本在 manifest 的 `permissions` 里声明权限后，可使用 `pjm.utils / html / kv / cabinet / workspace / archive / media / doc / kb / ui / http` 命名空间；未声明的权限一律拒绝并返回 `{ok:false, error}`。\n- **资源柜能力**：`pjm.cabinet.query` 强制分页（单页上限 200 条 + `cursor` 游标，不提供一次返回全部文件的接口）；支持读正文、`importUrl` / `importBatch` / `importFromHandle` 入库（单批最多 20 项、单文件上限 16MB）、改名、移动分类、打标签与软删（进回收站，可撤销）。\n- **工作区与多媒体**：`pjm.workspace.*` 在独立沙箱工作区读写（`canonicalFile` 边界校验防路径穿越与符号链接逃逸）；支持列出/解压压缩包（单次最多 500 条目）、图片转码、文档取文本（单次最多 2 万字）、知识库入库（单文档上限 20 万字）与向界面发文件/进度。\n- **大对象句柄**：`read_content` / `http.requestToHandle` / `workspace.readText` / `doc.extractText` 返回短句柄与摘要，正文留在宿主侧；单次运行最多 64 个句柄、总计 32MB，运行结束统一释放。\n- **HTML 离线解析**：引入 jsoup 仅做离线 DOM 选择，单次最多返回 500 个节点且字段截断；严禁联网抓取；`pjm.html.selectByRef` 可直接对句柄里的页面做选择。\n- **出站防泄露联动**：`read_content` / `doc.extractText` / `workspace.exportFromCabinet` 读过的正文记入污点集合，之后 `http.request`、`importUrl`、`importBatch`、`http.requestToHandle` 的 URL / 请求头 / 请求体都会先过 `OutboundLeakDetector`，命中即拦截且不会发出网络请求。\n- **干跑调试（`test_plugin`）**只记录 `wouldImport` / `wouldTrash` / `wouldSetTags` 等模拟动作，不真正改库；写库/删除操作的错误信息统一脱敏。\n- **给 AI 的插件编写规范追加 3 个黄金模板**（公开接口解析→`importUrl`、带 `Referer` 与 `<pjm-credential>` 的多图解析→`importBatch`、纯本地 `query`→`setTags` 且不需要 `net:http`）；`minHostApi` 高于当前宿主版本时拒绝运行并明确提示升级应用。\n\n## 插件一等公民化与调试闭环（M3）\n- 插件 manifest 扩展并向后兼容：`version`、`permissions`、`match_urls`、`input_schema`、`timeout_ms`、`min_host_api`；新增按最严一档推导动态工具动作类别（删除/系统级权限永不静默放行）与升级安装时的权限 Diff 高亮。\n- 新增插件作者工具链：`get_plugin_spec`、`test_plugin`（干跑自调试，HTTP trace 脱敏，401/403 且主机在 `credential_hosts` 时提示补凭据）、`inspect_plugin`、`delete_plugin`；已安装插件自动包装为动态工具，用户发出的 URL 命中 `match_urls` 时提示模型优先用对应插件。\n- 对话内检测到缺失凭据时弹出掩码输入框，加密保存到凭据库，明文不进上下文；插件导入前展示声明的权限、主机与说明并要求确认。\n\n## 下载增强、会话整理与增量备份提醒（M2）\n- `download_url` 新增可选 `headers`、`category`、`tags`、`skip_if_duplicate`：请求头支持 `<pjm-credential>` 占位符（仅 HTTPS 443 同域注入），下载完成后可直接归入分类并自动打标。\n- 会话支持搜索、置顶与分组；聊天会话管理独立为 `ChatSessionDialog`。\n- 按需备份提醒：首页轻量提示条（不发系统通知），距上次全量备份超过 30 天或新增文件超过 200 个时提醒，可「立即备份 / 稍后（7 天）/ 不再提醒」，提醒开关与基线随 `.pjmbak` 备份恢复。\n- 电脑端与手机端新增传输差异预览 `/api/pc/diff`（旧版电脑端 404 时平滑降级）。\n\n## 安全底座与稳定性（M1/M0）\n- Room v30 安全底座：新增回收站（软删与清理）、标签、操作账本（改名/移动/打标/软删可撤销）、AI 沙箱工作区与整理工具（`manage_file_tags`、`trash` 等）；含显式迁移与全版本迁移测试。\n- 凭据加密失败不再把空串写回槽位（保留旧值并返回失败）；传输认证回复改为 kotlinx.serialization 解析，修复 `ok`/`error` 子串误判；日志锁与传输队列细节加固。\n\n## 电脑端 PJM Link\n- 新版电脑端 `/api/pc/diff` 差异预览接口，用于上传前比对电脑上已有的文件，避免重复传输（版本仍为 1.1.0）。\n\n## 质量与回归\n- 新增宿主能力总线、红队六类（间接提示词注入、SSRF 逐跳、工作区路径穿越与符号链接、JS 原型污染/逃逸、超大响应与句柄池上限、凭据防泄露）、黄金模板与 jsoup 联网守卫的纯 JVM 单测；QuickJS 设备测试补充 `pjm.__call` 与权限拒绝断言。\n- 覆盖率基线收紧：total 17.06% → 18.51%，新增 `agent=94.00%`，`sandbox` 58.06% → 61.00%；完整 gate4 十二项 `X_*` 全 0。\n\n## 附件说明\n- `app-release.apk`：手机安装包（仅含 `arm64-v8a` / `armeabi-v7a`，正式签名，可直接覆盖安装 2.3.7 不丢数据）。\n- `PJM-Link.zip`：Windows 电脑端工具 **v1.1.0**（内置 adb，解压双击 `PJM-Link.cmd` 即可）。",
           "icon": "https://raw.githubusercontent.com/dhhxfggg2023/PJM/177197feefa93490f5dd7a7c0715280988fd22c8/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -424329,18 +424329,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.3.7",
-          "version": "2.3.7",
-          "versionName": "2.3.7",
-          "versionCode": "83",
-          "releaseUrl": "https://github.com/dhhxfggg2023/PJM/releases/tag/v2.3.7",
-          "publishedAt": "2026-12-29T15:58:03Z",
+          "releaseTag": "v2.3.8",
+          "version": "2.3.8",
+          "versionName": "2.3.8",
+          "versionCode": "84",
+          "releaseUrl": "https://github.com/dhhxfggg2023/PJM/releases/tag/v2.3.8",
+          "publishedAt": "2026-12-31T15:51:25Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 966026478,
-            "download": "https://github.com/dhhxfggg2023/PJM/releases/download/v2.3.7/app-release.apk",
-            "size": 8316589,
-            "sha256": "16e37acb585a3be51d556d2dfd4395d79d00bb323e877c6bc346de942d789df9",
+            "id": 978884620,
+            "download": "https://github.com/dhhxfggg2023/PJM/releases/download/v2.3.8/app-release.apk",
+            "size": 8490846,
+            "sha256": "37b7c626d48ce598a57b5f2ab69463a397baf0581447760e30c517838385f80f",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f1e9ce5d429ba20404b165d8cc68bbe965c693548fea4e6a9ed0a81f6291c3cf"
@@ -665297,6 +665297,94 @@
       "results": {
         "updated": 3,
         "deferred_update_guard": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2026-12-31T20:46:22.876457+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
