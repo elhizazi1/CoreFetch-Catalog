@@ -481,10 +481,7 @@ function openDetail(a,builds=[a],fromPicker=false){
   // server integration may mark them ready; no provider is loaded here.
   const adReady=ad?.dataset.manualAdReady==='true';
   let box=adReady?document.createDocumentFragment():body;
-  const labels=badges(a);
-  if(cardPlatforms(a).includes('github'))labels.prepend(el('span','badge detail-github','GitHub'));
-  labels.classList.add('detail-badges');
-  {const vb=vtBadge(a);if(vb)labels.append(vb);}
+  const labels=detailBadges(a);
   box.replaceChildren(identity(a,true),labels);
   if(a.unconfirmed&&!a.statusOnly){box.append(el('p','pending-notice',t('unconfirmedNote')));if(!a.certificate)box.append(el('p','mt',t('unconfirmedUnsigned')));}
   if(a.awaitingStable)box.append(el('p','pending-notice',a.unconfirmed?t('unconfirmedNote'):a.queued?t('queueNote'):a.noApk?t('noApkNote'):a.statusOnly?t('onlyExperimentalUnverified'):t('noStablePublished')));
@@ -755,6 +752,11 @@ function cardPlatforms(a){
 }
 // Catalog card badges use semantic rows rather than text length or app-specific exceptions.
 const badgeMarks={
+  open_source:'M8 7 3 12l5 5m8-10 5 5-5 5m-3-12-2 14',
+  no_source_found:'M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3',
+  source_available:'M7 3h8l4 4v14H7z M15 3v5h4 M11 13h4m-4 4h4',
+  source_unverified:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M9 9a3 3 0 1 1 4.7 2.5C12 12.4 12 13 12 14m0 3h.01',
+  category:'M3 4h9l9 9-8 8-10-10z M7.5 8h.01',
   mandatory:'M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3',
   optional:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M8 12l3 3 5-6',
   secondary:'M5 12h14 M12 5v14',
@@ -797,6 +799,35 @@ function summaryIcon(key){
 function summaryPill(text,cls,icon,full=text){
   const b=el('span','badge badge-capsule '+cls),label=el('bdi','badge-text',text);label.dir='auto';
   b.append(summaryIcon(icon),label);b.title=full;b.setAttribute('aria-label',full);return b;
+}
+function detailBadges(a){
+  const w=el('div','badges detail-badges detail-badge-grid'),sources=[],extras=[];
+  let primary;
+  // The detail screen uses the same icon family, full labels and semantic rows.
+  if(a.statusOnly){
+    primary=summaryPill(t('noDownload'),'awaiting','awaiting');
+  }else{
+    for(const [key,label] of Object.entries(platformNames))if(cardPlatforms(a).includes(key)&&!(key==='play'&&a.beta)){
+      sources.push(summaryPill(label,'badge-platform platform-'+key,key));
+    }
+    if(a.beta)extras.push(summaryPill('Beta','beta','beta'));
+    primary=a.providerKind?summaryPill(providerLabel(a),'publisher-metadata',a.providerKind==='official'?'official':'alternative'):summaryPill(roleText(a),a.role,a.role);
+    extras.push(summaryPill(labelSource[a.source],a.source,a.source));
+  }
+  const pb=publisherBadge(a);
+  if(pb)extras.push(summaryPill(pb.textContent,'publisher-metadata badge-trust',a.publisherMetadataMatched?'trust':'declared',pb.title));
+  if(a.category)extras.push(summaryPill(a.category,'badge-category','category'));
+  if(a.price==='iap'||a.price==='paid')extras.push(summaryPill(t(a.price==='iap'?'priceIap':'pricePaid'),'price-'+a.price,'price-'+a.price));
+  const appendRow=(first,second)=>{
+    if(!first)return;
+    if(!second)first.classList.add('badge-wide');
+    w.append(first);if(second)w.append(second);
+  };
+  appendRow(primary,sources.shift());
+  const remaining=[...extras,...sources];
+  for(let i=0;i<remaining.length;i+=2)appendRow(remaining[i],remaining[i+1]);
+  const scan=vtBadge(a);if(scan){scan.classList.add('badge-wide');w.append(scan);}
+  return w;
 }
 function summaryBadges(a,builds=[a],{grid=true}={}){
   const w=el('span','badge-stack '+(grid?'badge-grid':'badge-flow'));
