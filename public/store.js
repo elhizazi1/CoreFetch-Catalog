@@ -476,10 +476,10 @@ let shownDetail=null;
 function openDetail(a,builds=[a],fromPicker=false){
   shownDetail=[a,builds];
   if(!detailPage){location.assign(detailAddress(a));return;}
-  const body=by('detailBody'), ad=by('detailAd');
+  const body=by('detailBody'), ad=by('detailAd'),ad2=by('detailAdSecondary');
   // Manual slots are dormant in static source. Only an explicitly authorized
   // server integration may mark them ready; no provider is loaded here.
-  const adReady=ad?.dataset.manualAdReady==='true';
+  const adReady=ad?.dataset.manualAdReady==='true',ad2Ready=adReady&&ad2?.dataset.manualAdReady==='true';
   let box=adReady?document.createDocumentFragment():body;
   const labels=detailBadges(a);
   box.replaceChildren(identity(a,true),labels);
@@ -601,10 +601,14 @@ function openDetail(a,builds=[a],fromPicker=false){
     // Keep the same slot across edition rerenders; never rebuild or refresh
     // its contents. Display only after a useful, stable app description.
     if(ad.parentNode!==body)body.append(ad);
-    for(const node of [...body.childNodes])if(node!==ad)node.remove();
-    body.insertBefore(detailBeforeAd,ad);body.append(box);
-    ad.hidden=!(typeof description==='string'&&description.trim().length>=180&&!a.beta&&!a.statusOnly&&!a.unconfirmed&&!a.pendingReview&&!a.downloadReview&&!a.providerChannel);
-  }else if(ad)ad.hidden=true;
+    if(ad2Ready&&ad2.parentNode!==body)body.append(ad2);
+    for(const node of [...body.childNodes])if(node!==ad&&node!==ad2)node.remove();
+    body.insertBefore(detailBeforeAd,ad);
+    if(ad2Ready)body.insertBefore(box,ad2);else body.append(box);
+    const eligible=typeof description==='string'&&description.trim().length>=180&&!a.beta&&!a.statusOnly&&!a.unconfirmed&&!a.pendingReview&&!a.downloadReview&&!a.providerChannel;
+    ad.hidden=!eligible;
+    if(ad2)ad2.hidden=!(eligible&&ad2Ready&&description.trim().length>=600&&(a.log?.length>=100||a.shots.length>=2||a.perms.length>=4));
+  }else{if(ad)ad.hidden=true;if(ad2)ad2.hidden=true;}
   detailRoot.hidden=false;
   document.title=a.n+' · CoreFetch';
   const restore=reloadScroll?.url===location.href&&Number.isFinite(reloadScroll.top)?reloadScroll.top:0;
@@ -658,11 +662,11 @@ function fill(){
     }
     rows.push(...g.children);
   }
-  const f=document.createDocumentFragment();
+  const f=document.createDocumentFragment(),head=by('shelves'),middle=by('shelvesTail'),listAd=view==='list'&&by('catalogAd')?.hidden===false,listAd2=listAd&&by('catalogAdSecondary')?.hidden===false;
   for(let i=shown;i<end;i++){
     const p={primary:current[i].a,builds:current[i].builds};
     const card=view==='list'?lrow(p):pcard(p,i-shown);
-    (horizontal?rows[i%rows.length]:f).append(card);
+    (horizontal?rows[i%rows.length]:listAd&&i<10?head:listAd2&&i<20?middle:f).append(card);
   }
   if(!horizontal)g.append(f);
   shown=end;by('results').textContent=resultsText(current.length);by('more').hidden=shown>=current.length;
@@ -721,18 +725,30 @@ function render(){
   else if(grouped&&!categories.length)empty(t('emptyCatalog'),t('emptyCatalogNote'),'',null);
   else by('empty').hidden=true;
   current=result;shown=0;g.replaceChildren();g.scrollLeft=0;
-  const homeAd=by('catalogAd'),tail=by('shelvesTail');
-  // One fixed, separated boundary after three substantial discovery sections.
-  // No slot on filtered/search/list/error pages and no ad refresh on rerender.
-  const placeAd=homeAd?.dataset.manualAdReady==='true'&&grouped&&catalog.length>=12&&categories.length>3;
-  if(homeAd)homeAd.hidden=!placeAd;
-  if(tail){tail.hidden=!placeAd;tail.replaceChildren();}
+  const homeAd=by('catalogAd'),homeAd2=by('catalogAdSecondary'),head=by('shelves'),tail=by('shelvesTail'),rest=by('shelvesRest');
+  // Two stable full-width boundaries for unfiltered, substantial discovery views.
+  // Never refresh a requested ad on layout changes or show one inside an app card.
+  const ready=homeAd?.dataset.manualAdReady==='true',ready2=homeAd2?.dataset.manualAdReady==='true';
+  const listAd=ready&&!dirty&&view==='list'&&result.length>=24;
+  const listAd2=listAd&&ready2&&result.length>=40;
+  const shelfAd=ready&&grouped&&catalog.length>=12&&categories.length>3;
+  const shelfAd2=shelfAd&&ready2&&categories.length>=7;
+  head.hidden=!(grouped||listAd);
+  head.classList.toggle('grid',listAd);head.classList.toggle('list',listAd);
+  if(!grouped)head.replaceChildren();
+  if(homeAd)homeAd.hidden=!(listAd||shelfAd);
+  if(homeAd2)homeAd2.hidden=!(listAd2||shelfAd2);
+  if(tail){tail.hidden=!(shelfAd||listAd2);tail.classList.toggle('grid',listAd2);tail.classList.toggle('list',listAd2);tail.replaceChildren();}
+  if(rest){rest.hidden=!shelfAd2;rest.replaceChildren();}
+  if(homeAd)homeAd.dataset.layout=view;
+  if(homeAd2)homeAd2.dataset.layout=view;
   if(grouped){
     by('more').hidden=true;by('results').textContent=resultsText(catalog.length);
-    if(placeAd&&tail){
-      by('shelves').replaceChildren(...categories.slice(0,3).map(shelf));
-      tail.replaceChildren(...categories.slice(3).map(shelf));
-    }else by('shelves').replaceChildren(...categories.map(shelf));
+    if(shelfAd&&tail){
+      head.replaceChildren(...categories.slice(0,3).map(shelf));
+      tail.replaceChildren(...categories.slice(3,shelfAd2?6:undefined).map(shelf));
+      if(shelfAd2&&rest)rest.replaceChildren(...categories.slice(6).map(shelf));
+    }else head.replaceChildren(...categories.map(shelf));
   }else fill();
 }
 let spotTimer=0,spotlightReady=false;
@@ -1119,7 +1135,7 @@ function openSharedApp(){
   }
   setNativeLink(null);
   by('detailCover').replaceChildren();
-  by('detailAd').hidden=true;
+  by('detailAd').hidden=true;if(by('detailAdSecondary'))by('detailAdSecondary').hidden=true;
   by('detailBody').replaceChildren(el('h1','',t('sharedAppNotFound')));
   by('detailBody').firstElementChild.id='detailTitle';
   detailRoot.hidden=false;
