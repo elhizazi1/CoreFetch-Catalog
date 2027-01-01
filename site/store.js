@@ -256,19 +256,46 @@ function button(text,cb,cls='btn'){const b=el('button',cls,text);b.type='button'
 function link(text,url,cls='btn',download=false){const a=el('a',cls);a.href=url;a.rel='noopener noreferrer';a.target='_blank';if(download)a.append(glyph('arrow'));a.append(document.createTextNode(text));return a;}
 
 const SCAN_URL='https://elhizazi1.github.io/CoreFetch-Scanner/results.json',vtLevels=new Set(['clean','low','medium','high']);
-let scanResults=new Map();
+const vtPendingStates=new Set(['pending','too_large','error','not_found']);
+let scanResults=new Map(),scanPackages=new Set(),scanFeedState='loading';
+const vtStateSuffix={pending:'Pending',too_large:'TooLarge',error:'Error',not_found:'NotFound',updated:'Updated',unscanned:'Unscanned',excluded:'Excluded',unavailable:'Unavailable',loading:'Loading'};
 function parseScan(raw){
-  const out=new Map();if(!raw||raw.schemaVersion!==1||!Array.isArray(raw.apps))return out;
+  if(!raw||raw.schemaVersion!==1||!Array.isArray(raw.apps))throw Error('Invalid scanner results');
+  const out=new Map(),packages=new Set();
   for(const e of raw.apps.slice(0,20000)){
-    const x=rec(e),en=rec(x.engines),url=str(x.apkUrl),report=str(x.vtUrl);
-    if(x.status!=='scanned'||!vtLevels.has(x.level)||!url||!report.startsWith('https://www.virustotal.com/gui/file/'))continue;
-    const n=v=>Number.isFinite(v)&&v>0?Math.floor(v):0;
-    out.set(url,{level:x.level,flagged:n(en.malicious)+n(en.suspicious),total:n(en.total),at:Date.parse(str(x.scannedAt)),url:report,
-      detections:(Array.isArray(x.detections)?x.detections:[]).slice(0,200).map(d=>({engine:str(rec(d).engine),name:str(rec(d).result)||str(rec(d).category)})).filter(d=>d.engine)});
+    const x=rec(e),en=rec(x.engines),url=https(x.apkUrl),pk=str(x.package),report=str(x.vtUrl),tag=str(x.releaseTag);
+    if(!url||!pk)continue;
+    packages.add(pk);
+    let kind=vtPendingStates.has(x.status)?x.status:'unavailable',result=null;
+    if(x.status==='scanned'&&vtLevels.has(x.level)&&/^https:\/\/www\.virustotal\.com\/gui\/file\/[a-f0-9]{64}$/i.test(report)&&
+       (!x.sha256||report.slice(-64).toLowerCase()===str(x.sha256).toLowerCase())){
+      const n=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+      const flagged=n(en.malicious)+n(en.suspicious),total=n(en.total);
+      if(total>0&&flagged<=total&&((flagged===0)===(x.level==='clean'))){
+        kind='scanned';result={level:x.level,flagged,total,at:Date.parse(str(x.scannedAt)),url:report,
+          detections:(Array.isArray(x.detections)?x.detections:[]).slice(0,200).map(d=>({engine:str(rec(d).engine),name:str(rec(d).result)||str(rec(d).category)})).filter(d=>d.engine)};
+      }
+    }
+    const row={kind,result,tag,size:bytes(x.apkSize)};
+    const key=JSON.stringify([pk,url]);
+    if(!out.has(key))out.set(key,[]);
+    out.get(key).push(row);
   }
-  return out;
+  return {records:out,packages};
 }
-function vtOf(a){return a&&a.apk?scanResults.get(a.apk)||null:null;}
+function vtState(a){
+  if(!a||a.statusOnly)return null;
+  if(a.fd||a.iz||a.playOnly)return {kind:'excluded'};
+  if(!a.apk)return null;
+  if(scanFeedState!=='ready')return {kind:scanFeedState};
+  const rows=scanResults.get(JSON.stringify([a.pk,a.apk]))||[];
+  const matches=rows.filter(x=>(!x.tag||!a.tag||x.tag===a.tag)&&(!x.size||!a.size||x.size===a.size));
+  if(matches.length===1)return matches[0];
+  if(matches.length>1)return {kind:'unavailable'};
+  return {kind:scanPackages.has(a.pk)?'updated':'unscanned'};
+}
+function vtOf(a){const state=vtState(a);return state?.kind==='scanned'?state.result:null;}
+function vtStateText(state){return t('vtState'+vtStateSuffix[state.kind]);}
 function vtShield(r){
   const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
   s.setAttribute('class','vt-shield');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
@@ -276,27 +303,62 @@ function vtShield(r){
   p.setAttribute('fill','currentColor');s.append(p);return s;
 }
 function vtBadge(a){
-  const r=vtOf(a);if(!r)return null;
-  const b=el('bdi','badge badge-capsule vt-badge vt-'+r.level);b.append(vtShield(r));
+  const state=vtState(a);if(!state)return null;
+  if(state.kind!=='scanned'){
+    const b=el('span','badge badge-capsule vt-badge vt-neutral');
+    b.append(vtShield({level:'neutral'}),el('span','vt-word',t('vtBadge'+vtStateSuffix[state.kind])));
+    const label=t('vtTitle')+': '+vtStateText(state);
+    b.title=label;b.setAttribute('aria-label',label);return b;
+  }
+  const r=state.result;
+  const b=el('span','badge badge-capsule vt-badge vt-'+r.level);b.append(vtShield(r));
   b.append(el('span','vt-word',t(r.level==='clean'?'vtWordClean':'vtWordAlert')));
   const label=r.level==='clean'?t('vtBadgeClean'):t('vtBadgeLabel',{flagged:r.flagged,total:r.total});
   b.title=label;b.setAttribute('aria-label',label);return b;
 }
 function vtSection(box,a){
-  const r=vtOf(a);
-  if(!r){if(a.apk&&!a.fd&&!a.iz&&!a.gl&&!a.playOnly)return;box.append(el('h3','',t('vtTitle')),el('p','mt',t('vtNotScanned')));return;}
-  const card=el('section','vt-card vt-'+r.level),head=el('div','vt-head');
-  head.append(vtShield(r),el('strong','',t({clean:'vtClean',low:'vtLow',medium:'vtMedium',high:'vtHigh'}[r.level])));
-  card.append(el('h3','',t('vtTitle')),head);
-  if(r.total)card.append(el('p','',t('vtEngines',{flagged:r.flagged,total:r.total})));
-  if(Number.isFinite(r.at))card.append(el('p','vt-date',t('vtScannedOn',{date:time(r.at)})));
-  if(r.detections.length){
-    const d=el('details','vt-list'),list=el('ul','');d.append(el('summary','',t('vtShowDetails')+' ('+r.detections.length+')'));
-    for(const x of r.detections){const li=el('li','');li.append(el('bdi','',x.engine),el('span','',x.name));list.append(li);}
-    d.append(list);card.append(d);
+  const state=vtState(a);if(!state)return;
+  const r=state.kind==='scanned'?state.result:null;
+  const stateKeys={pending:'vtStatePending',too_large:'vtStateTooLarge',error:'vtStateError',not_found:'vtStateNotFound',updated:'vtStateUpdated',unscanned:'vtStateUnscanned',excluded:'vtStateExcluded',unavailable:'vtStateUnavailable',loading:'vtStateLoading'};
+  const card=el('section','vt-scan-card '+(r?'vt-scan-'+r.level:'vt-scan-unavailable'));
+  const header=el('header','vt-scan-header'),icon=el('span','vt-scan-icon'),heading=el('div','vt-scan-heading');
+  const title=el('h3','',t('vtTitle'));title.id='vt-scan-title';
+  card.setAttribute('aria-labelledby',title.id);
+  icon.append(r?vtShield(r):glyph('shield'));icon.setAttribute('aria-hidden','true');
+  heading.append(title);
+  if(r&&Number.isFinite(r.at)){
+    const date=el('time','vt-scan-date',t('vtScannedOn',{date:time(r.at)}));
+    date.dateTime=new Date(r.at).toISOString();heading.append(date);
   }
-  card.append(link(t('vtOpenReport'),r.url,'btn subtle'),el('p','vt-note',t('vtDisclaimer')));
-  box.append(card);
+  header.append(icon,heading);
+  if(r){
+    const status=el('span','vt-scan-status',t({clean:'vtClean',low:'vtLow',medium:'vtMedium',high:'vtHigh'}[r.level]));
+    header.append(status);
+  }
+  card.append(header);
+  if(!r){const note=el('div','vt-scan-note');note.append(glyph('info'),el('p','',t(stateKeys[state?.kind]||'vtNotScanned')));card.append(note);box.append(card);return;}
+  if(r.total){
+    const stats=el('dl','vt-scan-stats');
+    for(const [label,value,kind] of [['vtFlaggedEngines',r.flagged,'flagged'],['vtTotalEngines',r.total,'total']]){
+      const stat=el('div','vt-scan-stat vt-scan-stat-'+kind),number=el('bdi','',count.format(value));
+      const dd=el('dd','');dd.append(number);
+      stat.append(el('dt','',t(label)),dd);stats.append(stat);
+    }
+    card.append(stats);
+  }
+  if(r.detections.length){
+    const details=el('details','vt-scan-detections'),summary=el('summary',''),list=el('ul','');
+    summary.append(el('span','',t('vtShowDetails')),el('bdi','vt-scan-detection-count',count.format(r.detections.length)));
+    details.append(summary);
+    for(const d of r.detections){const li=el('li',''),engine=el('bdi','',d.engine),result=el('bdi','',d.name);li.append(engine,result);list.append(li);}
+    details.append(list);card.append(details);
+  }
+  const report=link(t('vtOpenReport'),r.url,'btn subtle vt-scan-report');
+  const external=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(external.namespaceURI,'path');
+  external.setAttribute('viewBox','0 0 24 24');external.setAttribute('class','glyph');external.setAttribute('aria-hidden','true');
+  path.setAttribute('d','M13 5h6v6m0-6-8 8m5 1v5H5V8h5');external.append(path);report.append(external);
+  const note=el('div','vt-scan-note');note.append(glyph('info'),el('p','',t('vtDisclaimer')));
+  card.append(report,note);box.append(card);
 }
 function reproSection(box,a){
   const r=a.repro;if(!r)return;
@@ -721,7 +783,7 @@ function summaryBadges(a,builds=[a],{grid=true,shortPending=false}={}){
       w.classList.add('badge-grid');
       // A badge never wraps: multi-word or long labels take a full row, the rest pair up.
       const long=x=>/\s/.test(x.textContent.trim())||x.textContent.trim().length>11;
-      for(const x of pills)if(long(x))x.classList.add('badge-wide');
+      for(const x of pills)if(x.classList.contains('vt-badge')||long(x))x.classList.add('badge-wide');
       const single=pills.filter(x=>!x.classList.contains('badge-wide'));
       if(single.length%2)single.at(-1).classList.add('badge-wide');
     }
@@ -1081,14 +1143,16 @@ async function loadMarket(startup=fetchMarketCatalog().then(data=>({data}),()=>n
   }finally{finishMarketLoading();}
 }
 loadMarket(marketStartup);
+function refreshScanPresentation(){
+  const detailOpen=detailPage&&shownDetail&&!detailRoot.hidden;
+  if(catalog&&!detailPage)render();
+  if(detailOpen){const y=window.scrollY;openDetail(shownDetail[0],shownDetail[1]);window.scrollTo(0,y);}
+}
 fetch(SCAN_URL,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
   .then(r=>r.ok?r.json():Promise.reject(new Error('scan')))
   .then(raw=>{
-    scanResults=parseScan(raw);
-    if(!scanResults.size)return;
-    const detailOpen=detailPage&&shownDetail&&!detailRoot.hidden;
-    if(catalog&&!detailPage)render();
-    if(detailOpen){const y=window.scrollY;openDetail(shownDetail[0],shownDetail[1]);window.scrollTo(0,y);}
-  }).catch(()=>{});
+    const parsed=parseScan(raw);scanResults=parsed.records;scanPackages=parsed.packages;scanFeedState='ready';
+    refreshScanPresentation();
+  }).catch(()=>{scanFeedState='unavailable';refreshScanPresentation();});
 
 })();
