@@ -961,3 +961,19 @@ html[data-market-loading] :is(.top,.details-top,#heroStatic,.foot,#detail,#openN
   }
   :is(.shelf-preview.rail,.result-rail)>.pc .badge-grid .badge-capsule:not(.badge-wide) .badge-icon{width:9px;height:9px}
 }
+
+/* Details use equal semantic cells with stable dimensions and full text. */
+#detail .detail-badges.detail-badge-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;justify-items:stretch;gap:4px;
+  inline-size:100%;max-inline-size:540px;
+}
+#detail .detail-badges>.badge{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-block-size:23px;min-inline-size:0;padding:3px 6px;
+  margin:0;border-radius:7px;font-size:.68rem;font-weight:650;line-height:1.25;
+  white-space:normal;text-align:center;box-sizing:border-box;
+}
+#detail .detail-badges>.badge-wide{grid-column:1/-1}
+#detail .detail-badges .badge-icon{inline-size:11px;block-size:11px;flex:none}
+#detail .detail-badges .badge-text{white-space:normal;overflow:visible;overflow-wrap:anywhere}
