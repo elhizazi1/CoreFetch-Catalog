@@ -258,7 +258,7 @@ function link(text,url,cls='btn',download=false){const a=el('a',cls);a.href=url;
 const SCAN_URL='https://elhizazi1.github.io/CoreFetch-Scanner/results.json',vtLevels=new Set(['clean','low','medium','high']);
 const vtPendingStates=new Set(['pending','too_large','error','not_found']);
 let scanResults=new Map(),scanPackages=new Set(),scanFeedState='loading';
-const vtStateSuffix={pending:'Pending',too_large:'TooLarge',error:'Error',not_found:'NotFound',updated:'Updated',unscanned:'Unscanned',excluded:'Excluded',unavailable:'Unavailable',loading:'Loading'};
+const vtStateKeys={pending:['vtBadgePending','vtStatePending'],too_large:['vtBadgeTooLarge','vtStateTooLarge'],error:['vtBadgeError','vtStateError'],not_found:['vtBadgeNotFound','vtStateNotFound'],updated:['vtBadgeUpdated','vtStateUpdated'],unscanned:['vtBadgeUnscanned','vtStateUnscanned'],excluded:['vtBadgeExcluded','vtStateExcluded'],unavailable:['vtBadgeUnavailable','vtStateUnavailable'],loading:['vtBadgeLoading','vtStateLoading']};
 function parseScan(raw){
   if(!raw||raw.schemaVersion!==1||!Array.isArray(raw.apps))throw Error('Invalid scanner results');
   const out=new Map(),packages=new Set();
@@ -295,7 +295,7 @@ function vtState(a){
   return {kind:scanPackages.has(a.pk)?'updated':'unscanned'};
 }
 function vtOf(a){const state=vtState(a);return state?.kind==='scanned'?state.result:null;}
-function vtStateText(state){return t('vtState'+vtStateSuffix[state.kind]);}
+function vtStateText(state){return t(vtStateKeys[state.kind][1]);}
 function vtShield(r){
   const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
   s.setAttribute('class','vt-shield');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
@@ -306,7 +306,7 @@ function vtBadge(a){
   const state=vtState(a);if(!state)return null;
   if(state.kind!=='scanned'){
     const b=el('span','badge badge-capsule vt-badge vt-neutral');
-    b.append(vtShield({level:'neutral'}),el('span','vt-word',t('vtBadge'+vtStateSuffix[state.kind])));
+    b.append(vtShield({level:'neutral'}),el('span','vt-word',t(vtStateKeys[state.kind][0])));
     const label=t('vtTitle')+': '+vtStateText(state);
     b.title=label;b.setAttribute('aria-label',label);return b;
   }
