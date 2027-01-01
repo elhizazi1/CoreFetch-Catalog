@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:16:26.683493+00:00",
+  "generatedAt": "2027-01-01T08:01:20.313042+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -25936,25 +25936,25 @@
     {
       "name": "OmniQuest",
       "shortDescription": "OmniQuest 是为 **Meta Quest / Horizon OS** 打造的头显管理应用和空间启动器。在一个界面里查看设备状态、管理游戏与应用、整理文件和下载、监控性能，也能打开专门为 Quest 适配的工具，把 Android 手机带进头显，或把 Quest 画面投到浏览器。",
-      "longDescription": "OmniQuest 是为 **Meta Quest / Horizon OS** 打造的头显管理应用和空间启动器。在一个界面里查看设备状态、管理游戏与应用、整理文件和下载、监控性能，也能打开专门为 Quest 适配的工具，把 Android 手机带进头显，或把 Quest 画面投到浏览器。\n\n截图来自运行于 Quest 3 的应用窗口。设备概览和 OmniLink 中的网络信息已遮盖。\n\n当前以 Quest 3 为主要实机验证设备。可读指标和需要系统授权的操作取决于头显型号、Horizon OS 版本及授权状态。\n\nOmniSpace HUD 为独立的实验模块。截图时关闭了透视背景。\n\n从独立的空间主屏幕访问 Quest 游戏、Android 应用和内置工具。与 Android 手机配对后，还能从这里启动手机应用。\n\n需要 JDK 21、Android SDK Platform 36、Android NDK r28c（`28.2.13676358`）和 Gradle Wrapper。以下命令在同一父目录下检出两份源码，并固定 QuestUI 到当前已验证版本。\n\ngit clone https://github.com/Mashiro000/OmniQuest.git\n\ngit clone https://github.com/Mashiro000/visionos-ui-for-quest.git\n\ngit -C visionos-ui-for-quest checkout ffe907bb0a4961eb58dab881582dc013c03ab8df\n\n(cd visionos-ui-for-quest && ./scripts/prepare-quest-rime.sh)\n\nQuestUI 的准备脚本会生成键盘所需的 Rime 和 Sherpa-ONNX 资源。执行 Gradle `clean` 后请重新运行该脚本。\n\n如需指定其它 QuestUI 源码位置，传入 `-PquestUiDir=/path/to/quest-ui`。设置好 Android SDK 后，可在开启开发者模式和 USB 调试的头显上用 `./gradlew :app:installDebug` 安装调试版。",
-      "changelog": "这版修复 v1.1.0 的启动闪退和 Quest 性能浮窗问题，改进中文输入法与 GitHub 更新流程。\r\n\r\n### 启动与无障碍管理\r\n\r\n- 修复应用音量在冷启动时过早读取前台应用状态，导致 OmniQuest 打开后立即崩溃的问题。\r\n- 修复无障碍服务启用、停用或重新排序后，列表可能显示其他应用图标的问题。服务状态与应用图标会随对应服务更新。\r\n- 正式版移除投屏自动化测试入口，调试版仅允许具备调试权限的调用方使用。\r\n\r\n### Quest 性能监控\r\n\r\n- 性能监控固定在 OmniQuest 主窗口顶部，避免旧的 Android 覆盖层干扰 Horizon OS 的其他应用窗口。\r\n- 监控栏提供「关闭监控」，也可从「设置 → 后台与 ADB」或「设备 → 实时性能监控」关闭。OmniBoost 和 OmniKey 的监控操作使用同一个开关。\r\n\r\n### 输入法\r\n\r\n- 默认使用**雾凇全拼**。已选用 OmniQuest 输入法时，应用会提前准备 Rime 词库。语言菜单会显示随包提供的拼音、双拼、注音、仓颉和五笔等方案，准备中会显示状态。\r\n- 独立键盘预览改为调用当前系统输入法，可以直接验证雾凇全拼。\r\n\r\n### 设置、更新与社区\r\n\r\n- 「检查更新」和「自动检查更新」移到「设置 → 关于」。手动检查结果直接显示在该页。\r\n- 自动检查发现新版时，可在弹窗选择「下载 APK」或「打开浏览器」。附件交给 Android 系统下载管理器，保存到头显的 `Download` 文件夹。\r\n- 「关于」新增 GitHub 仓库主页和 QQ 群 **531568903**。点击「复制并打开」会复制群号，优先尝试打开 OmniLink 已连接手机上的 QQ，失败时尝试通过头显上的 QQ 打开群资料。\r\n\r\n### 实机截图\r\n\r\n- 更新中英文 README 的 Quest 3 截图，覆盖工具台、12 个内置及配套工具、设备概览、应用管理、性能监控和设置。\r\n\r\n### English release notes\r\n\r\nThis release fixes the startup crash and performance HUD issues from v1.1.0 and improves Chinese input and GitHub updates.\r\n\r\n#### Startup and accessibility\r\n\r\n- Fixed a startup crash caused by Per-app Volume reading the foreground app before its state was initialized.\r\n- Fixed incorrect app icons after enabling, disabling, or reordering accessibility services. The icon and status now stay with the correct service.\r\n- Removed casting automation test entry points from release builds. In debug builds, these entry points require debugging permission.\r\n\r\n#### Quest performance HUD\r\n\r\n- The performance HUD stays at the top of the OmniQuest main window, avoiding interference from the old Android overlay with other Horizon OS windows.\r\n- Close it from the HUD itself, **Settings → Background & ADB**, or **Device → Live Performance Monitor**. OmniBoost and OmniKey use the same control.\r\n\r\n#### Keyboard\r\n\r\n- Rime Ice Full Pinyin is the default. When the OmniQuest keyboard is selected, it prepares the Rime dictionaries in advance. The language picker shows the bundled layouts and their loading status.\r\n- The standalone keyboard preview uses the selected system input method, so you can test Rime Ice Full Pinyin directly.\r\n\r\n#### Settings, updates, and community\r\n\r\n- **Check for Updates** and **Automatically Check for Updates** are under **Settings → About**. Manual check results appear on the same page.\r\n- The automatic update prompt offers **Download APK** and **Open in Browser**. Android Download Manager saves the APK to the headset's `Download` folder.\r\n- **About** links to the GitHub repository and lists QQ group **531568903**. **Copy and Open** copies the group number, then tries QQ on the phone connected via OmniLink before falling back to QQ on the headset.\r\n\r\n#### Quest 3 screenshots\r\n\r\n- Updated the Chinese and English READMEs with Quest 3 screenshots of the tool hub, all 12 built-in and companion tools, device overview, app management, performance monitoring, and settings.",
+      "longDescription": "OmniQuest 是为 **Meta Quest / Horizon OS** 打造的头显管理应用和空间启动器。在一个界面里查看设备状态、管理游戏与应用、整理文件和下载、监控性能，也能打开专门为 Quest 适配的工具，把 Android 手机带进头显，或把 Quest 画面投到浏览器。\n\n截图来自运行于 Quest 3 的应用窗口。OmniLink 中的网络信息已遮盖。\n\n当前以 Quest 3 为主要实机验证设备。可读指标和需要系统授权的操作取决于头显型号、Horizon OS 版本及授权状态。\n\nOmniSpace HUD 为独立的实验模块。截图时关闭了透视背景。\n\n从独立的空间主屏幕访问 Quest 游戏、Android 应用和内置工具。与 Android 手机配对后，还能从这里启动手机应用。\n\n需要 JDK 21、Android SDK Platform 36、Android NDK r28c（`28.2.13676358`）和 Gradle Wrapper。以下命令在同一父目录下检出两份源码，并固定 QuestUI 到当前已验证版本。\n\ngit clone https://github.com/Mashiro000/OmniQuest.git\n\ngit clone https://github.com/Mashiro000/visionos-ui-for-quest.git\n\ngit -C visionos-ui-for-quest checkout ffe907bb0a4961eb58dab881582dc013c03ab8df\n\n(cd visionos-ui-for-quest && ./scripts/prepare-quest-rime.sh)\n\nQuestUI 的准备脚本会生成键盘所需的 Rime 和 Sherpa-ONNX 资源。执行 Gradle `clean` 后请重新运行该脚本。\n\n如需指定其它 QuestUI 源码位置，传入 `-PquestUiDir=/path/to/quest-ui`。设置好 Android SDK 后，可在开启开发者模式和 USB 调试的头显上用 `./gradlew :app:installDebug` 安装调试版。",
+      "changelog": "## 下载说明（请按设备选择，切勿下错）\n\n| 文件名 | 适用设备 | 说明 | SHA-256 |\n| --- | --- | --- | --- |\n| **`OmniQuest-2.0.0-Quest-Headset.apk`** | **Meta Quest 头显本体** | OmniQuest 2.0.0 正式版主程序（安装在头显内） | `e1d8de21bdf1d752547657b041ad0bf002f10b63d56fede7f13b9ec520acdab9` |\n| **`OmniQuest-Helper-Windows-2.0.0-Setup.exe`** | **Windows 电脑（推荐）** | OmniQuest 小帮手 2.0.0 单文件安装程序 | `b17e500c1e7db3f3ca3d6f000287c468a4e0ea1c29ae1004f6c04071671ed0ca` |\n| **`OmniQuest-Helper-Windows-2.0.0-Portable.zip`** | **Windows 电脑（免安装便携版）** | 解压后直接运行根目录 `OmniQuest 小帮手.exe` | `3d051629b0cce4c3dca4831e1c280dab75ea8b5352131f2f469ecec6ee3fb4ce` |\n| **`OmniQuest-Helper-macOS-2.0.0.zip`** | **Mac 电脑（macOS）** | 解压后将 `OmniQuest 小帮手.app` 拖入「应用程序」 | `d83d1c5921d765cdbf53a73d0896e0dcbe457721f7639b06dd6e103582c6d2d6` |\n\n> **备用高速网盘下载**：若 GitHub 下载较慢，可前往 https://share.feijipan.com/s/7WfR7g09 获取（小帮手内「复制网盘链接」按钮也可一键复制）。\n\n---\n\n## v2.0.0\n\nOmniQuest 2.0 是一次跨设备互联与空间体验的大版本更新：新增 **任意 2D 应用窗口实时 AI 3D 立体化（MiDaS GPU 景深）**，全面打通 **Mac / Windows 电脑桌面串流、跨屏键鼠协同（UHID）、头显麦克风回传、Android 手机双向文件传输与应用/数据导入**，新增独立 **Omni 控制中心**、**15 种比例自适应无线投屏接收窗口** 与 **OmniBoost 单游戏多套配置**，同时重构主界面导航与多项工具整合。\n\n> **重要提醒（尚未完成的功能）**\n> 本版本「设备 → 优化与清理」下的 **智能优化、垃圾清理、清理工具、空间透镜** 仍处于开发阶段，可能出现扫描耗时过长、重复扫描或清理异常，**当前请暂勿用于日常清理**。首次进入各模块时会弹出风险提示，需等待 3 秒后方可确认继续。\n\n### 一、主界面重构、视觉升级与工具合并\n\n- **一级导航重排**：主导航调整为 **「设备」「工具」「设置」**，默认进入「设备」页；移除旧版独立仪表盘（`DashboardScreen`）。\n- **多项工具深度整合**：\n  - **后台与服务三合一**：原工具台独立的 **智域守护 (OmniGuard)**、**无障碍管理** 与新增的 **自启动管理** 合并入「设备 → 系统与性能」，支持页内标签切换并完整保留各模块能力。\n  - **游戏调校归入系统与性能**：原工具台的 **OmniBoost** 合并入「设备 → 系统与性能」。\n  - **手机文件管理合并入 OmniFiles**：配对 Android 手机后，可直接在 OmniFiles 设备列表中浏览手机存储并进行双向文件传输。\n  - **权限管理统一整合**：在「设备 → 设备与应用」新增独立 **权限管理** 页面，集中管理存储、悬浮窗、通知、麦克风、相机、定位及 AppOps 权限。\n  - **应用管理升级**：改为左右分栏详情布局，并集成 **自启动管理**（系统无法验证限制效果时自动降级为只读查看）。\n- **工具箱精简与新增**：新增独立的 **「控制中心」**、**「输入法 (OmniQuest 键盘)」** 与 **「Shizuku」**（沿用原版双层图标）工具窗口入口。\n- **空间视觉与材质引擎**：新增液态玻璃图标（Liquid Glass Shader）、预渲染轻量化玻璃着色器、有机流光网格背景与水波畸变过渡动效，统一优化系统窗口高斯模糊。\n\n### 二、OmniLink 跨设备互联（电脑、手机与多协议投屏）\n\n- **Mac & Windows 电脑桌面串流到 Quest**：\n  - 支持在头显内低延迟串流 **Mac 与 Windows** 桌面及单窗口（HEVC / H.264 视频 + 48kHz 立体声 PCM 音频），支持局域网自动发现、6 位配对码与免密重连、多显示器与虚拟显示器切换、音频路由控制及远控键鼠输入。\n  - 新增 **OmniLink 设备画廊**、独立 **桌面键盘窗口** 及带按键音效的 **桌面虚拟键盘工作室（DesktopKeyboardStudio）**。\n- **「电脑输入」跨屏键鼠协同（UHID）**：\n  - 新增基于 Shizuku `/dev/uhid` 的虚拟 USB HID 键鼠服务（`QuestUhidDaemon` / `QuestCrossScreenInputController`），Horizon OS 将其识别为真实物理硬件鼠键并原生渲染 3D 空间指针，可直接用电脑键鼠跨屏操作 Quest 任意窗口。\n- **头显麦克风低延迟回传电脑**：\n  - 新增 `QuestMicStreamer`（48kHz 16-bit PCM，支持硬件回声消除 AEC 与降噪 NS）与 Windows 端虚拟麦克风接收（可路由至 VB-Cable / VoiceMeeter），让 Quest 麦克风直接作为电脑麦克风使用。\n- **Android 手机双向文件传输与应用导入**：\n  - 随包内置手机端轻量化文件服务（`phone-file-daemon.dex`），可在 **OmniFiles** 中浏览已配对手机存储，实现手机与头显双向复制/移动（直连不可用时自动尝试回退 ADB）。\n  - 手机应用菜单支持「导入到 Quest」，弹窗按 `quest-ui` 组件库重构并补齐 Horizon OS 系统窗口模糊，通过 InstallerX 安装 APK 与分包；启用内置 Shizuku 后还可一并导入可读的 OBB、`Android/data` 与 `Android/media`（修复运行中文件微变误中断与 FUSE 目录合并问题，自动跳过缓存），同时新增兼容应用的 ADB 备份（`bu backup` / `restore`）与双端 Root `/data/data` 自动探测通道，并明确提示账号/登录状态受系统限制无法导入；重复导入同应用时会提示确认。\n  - **手机互联发现、配对与视觉体验优化**：进入「手机互联」主页面自动扫描局域网，手机开启「使用配对码配对设备」后页面顶部直接展示待配对卡片，点击即可输入 6 位配对码（无需手动找 IP）；点击「局域网自动发现」中的未配对设备会自动拉起配对弹窗；无线配对与连接改为局域网直连（绕过系统代理）并支持配对后旧 mDNS 端口自动重扫与 `5555` 回退；手机/电脑卡片「更多（`···`）」菜单复刻 OmniFiles 锚定实时 Haze 模糊样式，并恢复 OmniLink 窗口级系统背景模糊。\n  - 新增 **「OmniLink 手机镜像（横屏）」** 专用独立窗口，并重构独立手机应用窗口的文字输入桥接。\n- **无线镜像接收与多协议车机互联（实验性）**：\n  - 新增 **AirPlay** 与 **Miracast (Wi-Fi Direct)** 屏幕镜像接收，内置 **15 种按源比例自动匹配的独立空间窗口**（手机竖屏、平板、方屏、16:9 横屏、超宽带鱼屏、影院比例等）。\n  - 新增 **CarPlay（含独立空间副屏 HUD 窗口，支持本地构建可选注入离线 MFi 凭证）、Android Auto、HiCar、CarLink、CarLife** 实验性接收模块与动态窗口校准引擎（兼容性仍在持续验证）。\n\n**传输须知**　手机直连使用未加密的局域网 HTTP，请仅在可信 Wi-Fi 下使用。退出应用后无法续传；取消导入不会卸载已安装应用，也不会撤回已合并的文件。\n\n### 三、Omni 启动器、独立控制中心与空间窗口\n\n- **全新独立「Omni 控制中心」**：集中提供截图、录屏、投屏、Wi-Fi、蓝牙、亮度、应用音量、性能监控、媒体播放控制与系统通知（新增 `ControlCenterNotificationService` 通知监听服务），支持自定义快捷磁贴与布局。\n- **Omni 启动器增强**：\n  - 支持在头显和电脑间传送剪贴板文本，并可固定常用电脑应用。Windows 串流需要 FFmpeg，虚拟屏和麦克风回传需要相应驱动。\n  - 新增 **「电脑应用」面板**（`HomeMacAppsPane`），可在头显主屏幕直接查看和打开已连接电脑的应用。\n  - 长按主屏幕应用图标支持打开完整快捷操作菜单；优化文件夹编辑、拖拽排序与空间桥接服务。\n- **任意 2D 应用窗口实时 3D 立体化（虚拟屏视差窗口）**：\n  - 在 Omni 启动器中可为任意 2D Android 应用开启「虚拟屏视差窗口」，通过实时 GPU 渲染管线（`VirtualAppWindowActivity` / `OffscreenStereoPipeline` / `VirtualStereoGlView`）把普通 2D 应用、视频与网页实时转换为带双目景深的 3D 立体画面。\n  - **MiDaS v2.1 Small FP16 实时深度估计**：支持模型 SHA-256 校验，Quest 3 优先启用 **TensorFlow Lite GPU 硬件加速**，不可用时自动平滑回退 4 线程 CPU 推理。\n  - **深度稳像与防抖算法**：采用 `2%–98%` 稳健分位数深度拉伸（避免字幕与黑边压平景深）、深度范围时序平滑及**运动自适应 EMA 滤波**（静止画面稳像不闪烁、运动画面低延迟跟手）。\n  - **交互与调节**：配备与 OmniLink 一致的顶部悬停自动展开无边框胶囊控制栏，支持一键切换 2D / 3D 立体模式、**弱 / 中 / 强三档视差强度**，并实时显示推理后端与耗时。\n- **输入法优化**：工具箱新增独立「输入法」管理与预览窗口，优化内置雾凇全拼等输入法在多窗口及投屏场景下的输入体验。\n\n### 四、游戏调校、后台守护、按键映射与文件管理\n\n- **OmniBoost 游戏调校**：每款游戏最多可保存 **4 套命名配置方案**，支持按游戏类型选用推荐方案、启动前自动应用，以及结束后结合掉帧、温度与功耗查看调校建议。\n- **OmniGuard 后台守护**：扩充至 **四档后台限制**（从待机到冻结/暂停应用），支持「启动受管应用时自动解冻、退出后再冻结」，可查看规则、实时状态与执行日志，强化对 VPN、输入法、无障碍服务与可见窗口的保护。\n- **OmniKey 按键映射**：\n  - 新增 **三步创建规则向导**（录制单按/双击/多击/长按/组合键 → 自动发现应用动作或选择 OmniQuest 内置功能 → 确认保存）。\n  - 新增硬件安全组合键：**同时按住头显音量+与音量- 5 秒**即可紧急暂停全部按键映射（保留规则与场景）。\n- **OmniFiles 文件管理 & 无障碍管理**：OmniFiles 新增独立文件分享窗口、手机设备直连浏览与跨设备拖放校验；无障碍管理新增窗口兼容性检测并优化保活巡检；优化应用音量独立弹窗交互。\n\n### 五、首次启动、激活修复与配套电脑小帮手\n\n- **全新首次启动与激活体验**：新增棱镜开场动画、基于 Three.js 与 Touch Plus 手柄模型的 3D 交互式欢迎引导页，以及无线 / USB 双通道激活引导与启动连接检查；激活页新增「跳过」按钮，头显内激活改为先请求 ADB 授权并在连接后自动激活内置 Shizuku。\n- **修复与细节改进**：\n  - 修复重新安装后冷启动短暂闪过其他页面的问题（启动前先核查内置 Shizuku 恢复状态）；修复电脑小帮手激活成功后头显侧边栏仍显示未激活的问题；新增 `LOCKED_BOOT_COMPLETED` 开机恢复支持；检测到悬浮窗可能遮挡授权弹窗时主动提示先关闭。\n  - 未完成功能（优化与清理各模块）风险提示弹窗升级为全屏遮罩并将等待确认倒计时缩短为 3 秒。\n  - 改进 GitHub 更新检查，API 受限时自动回退至发布页解析最新版本。\n  - 首次启动弹窗与「关于」页 QQ 交流群更新为 **2156083222**；开源许可页补充 CarLink、DiPlay、MiAuto、OpenHC、carone 等上游项目协议声明。\n- **配套电脑端「[OmniQuest 小帮手 2.0.0](tools/quest-helper/CHANGELOG.md)」（macOS & Windows）**：\n  - 统一原生界面（macOS SwiftUI + AppKit / Windows WinUI 3），支持真实应用名称、真实图标与离线封面、网格/列表切换、多选批量安装（支持 APK / APKS / XAPK / APKM 分包与 OBB）、批量导出与卸载、多设备去重识别、无线 ADB 配对、脱敏日志导出、受限本机终端、一键激活 Shizuku、强制停止（保留数据）与紧急暂停按键映射。\n  - **双端同步修复与增强（macOS + Windows）**：新增 USB 插拔实时自动检测（`adb track-devices`）与独立「立即激活 ADB」按钮；去除旧版 `1.1.2` 激活限制，激活前自动清理残",
       "package": "com.mashiro.omniquest",
       "repository": "Mashiro000/OmniQuest",
       "sourceType": "source_available",
       "license": "GPL-3.0",
       "shizukuRole": "optional",
-      "releaseTag": "v1.1.1",
-      "version": "1.1.1",
-      "versionName": "1.1.1",
-      "publishedAt": "2026-12-14T12:43:13Z",
-      "versionCode": "3",
-      "releaseUrl": "https://github.com/Mashiro000/OmniQuest/releases/tag/v1.1.1",
+      "releaseTag": "v2.0.0",
+      "version": "2.0.0",
+      "versionName": "2.0.0",
+      "publishedAt": "2027-01-01T06:39:01Z",
+      "versionCode": "5",
+      "releaseUrl": "https://github.com/Mashiro000/OmniQuest/releases/tag/v2.0.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 3,
       "apk": {
-        "name": "omniquest1.1.1.apk",
-        "size": 72685082,
-        "download": "https://github.com/Mashiro000/OmniQuest/releases/download/v1.1.1/omniquest1.1.1.apk",
+        "name": "OmniQuest-2.0.0-Quest-Headset.apk",
+        "size": 105077917,
+        "download": "https://github.com/Mashiro000/OmniQuest/releases/download/v2.0.0/OmniQuest-2.0.0-Quest-Headset.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_NETWORK_STATE"
@@ -25963,7 +25963,27 @@
             "name": "android.permission.ACCESS_WIFI_STATE"
           },
           {
+            "name": "android.permission.BLUETOOTH",
+            "maxSdk": 30
+          },
+          {
+            "name": "android.permission.BLUETOOTH_ADMIN",
+            "maxSdk": 30
+          },
+          {
+            "name": "android.permission.BLUETOOTH_ADVERTISE"
+          },
+          {
+            "name": "android.permission.BLUETOOTH_CONNECT"
+          },
+          {
+            "name": "android.permission.BLUETOOTH_SCAN"
+          },
+          {
             "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+          },
+          {
+            "name": "android.permission.CHANGE_WIFI_STATE"
           },
           {
             "name": "android.permission.DUMP"
@@ -25988,6 +26008,15 @@
           },
           {
             "name": "android.permission.MANAGE_EXTERNAL_STORAGE"
+          },
+          {
+            "name": "android.permission.MANAGE_OWN_CALLS"
+          },
+          {
+            "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+          },
+          {
+            "name": "android.permission.NEARBY_WIFI_DEVICES"
           },
           {
             "name": "android.permission.PACKAGE_USAGE_STATS"
@@ -26043,6 +26072,9 @@
             "name": "com.mashiro.omniquest.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
           },
           {
+            "name": "com.mashiro.omniquest.USB_PERMISSION_RESULT"
+          },
+          {
             "name": "horizonos.permission.HEADSET_CAMERA"
           },
           {
@@ -26054,7 +26086,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 34,
-        "downloadCount": 200,
+        "downloadCount": 16,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "6bc81e9a22cfa68ee1d1a254fb4bc507bd7d8b56e26b623e4daf9587f13dda8d"
