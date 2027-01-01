@@ -317701,7 +317701,7 @@
           "name": "FilesCtrl",
           "shortDescription": "FilesCtrl is a file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP, FTP and WebD",
           "longDescription": "FilesCtrl is a file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP, FTP and WebDAV**. No root needed.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [Releases page](https://github.com/VoidedKN0X/FilesCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `FilesCtrl-v1.8.2.apk`). The \"Source code\" zip and tar.gz files are not the app.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings and login are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/FilesCtrl` in Obtainium by hand.\n\n28:D8:D6:5B:3C:D6:BE:DB:A3:EB:E7:F8:52:21:C8:CE:AB:9B:07:24:02:43:86:35:76:4D:54:CD:E9:EA:70:07\n\nAdvanced users can compare it with [AppVerifier](https://github.com/soupslurpr/AppVerifier).\n\nAndroid also lists a \"dynamic receiver\" permission (`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) that AndroidX adds to every app so only FilesCtrl itself can send it internal broadcasts; it gives the app no access to anything. FilesCtrl has no location, camera, microphone, contacts or phone permissions, and doesn't ask Android about your network or Wi-Fi.\n\nSee [Privacy](#privacy) for what FilesCtrl sends and to whom.\n\n1. Open the **Places** tab and tap **Add network**.\n\n2. Choose the type (NFS, SMB, SFTP, FTP or WebDAV) and enter your server's address and login.",
-          "changelog": "## What's new\n\nChecked before this release was published, with made-up files and made-up network locations, and without a crash of FilesCtrl. **On a Samsung Galaxy S9,** with copies shrunk like the released one, all but the first of them without internet permission:\n\n- a server's key learned while the app lock was being turned off, in copies that wait on purpose at that moment, with a made-up SFTP server on a computer: after the next start 1.21.15 had lost the saved passwords and a private key; this version still had them, and the new server key;\n- updated from 1.21.15 with the app lock on and a saved network location: the PIN and the location were kept, a wrong PIN was refused, and the lock was turned off and on again, each with a restart;\n- every field and switch of an NFS, SMB, FTP, SFTP and WebDAV location, and the switches in Settings, changed, saved and there after a restart;\n- the settings and a network location saved to a file, which holds no password, and read into an emptied FilesCtrl, where ten switches and the location were as before; \"Colour from wallpaper\", \"Reduce transparency\" and \"Open Android/data and Android/obb\" aren't in that file;\n- a text file changed, a folder made into a ZIP file that a computer opened, a file renamed;\n- a new folder with the phone on its side and the keyboard open: the name in sight, \"Create\" above the keyboard after one swipe.\n\n**Not tried:** files on a real server or in the cloud, a real finger, and TalkBack itself; that each switch tells whether it is on was read from what the app hands to it.\n\n### Fixed\n- **Turning the app lock off can no longer cost you the passwords of your network locations.** If a connection learned a server's key in the very moment the lock was turned off, the passwords and private keys were saved again with the lock's key, which was about to be deleted. After that they couldn't be opened, and you had to type them again. That moment is very short. It was found by reading the code, and seen in copies that wait on purpose at that moment.\n- Found by reading only: when you saved a changed network location while a connection to it was still being made, that connection could put the old details back.\n- With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.\n- A screen reader such as TalkBack now says of each switch in Settings whether it is on or off.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.15...v1.21.16\n\nSHA-256: `10f20c27054d974977ecfd1f034649b50c2b6785556bf941da000d3e3df0e0ba`  FilesCtrl-v1.21.16.apk",
+          "changelog": "## What's new\n\nChecked before this release was published, with made-up files and made-up servers on a computer, with builds shrunk like the released one, and without a crash of FilesCtrl. **On a Samsung Galaxy S9,** without internet permission: a copy of a file of 500 MB ended in the middle, as with \"Force stop\", in 1.21.16 and in this version: 1.21.16 left a part of it under its real name; this version left only a \".filesctrl-part-…\" file, which the next copy removed, and that copy was the same byte for byte; a text changed, saved and opened again; updated from 1.21.16 with the app lock on, where the PIN was kept; the lock turned off and on again, each with a restart; three panels at the bottom with the phone on its side, at the normal and the largest text size. **On an Android emulator:**\n- ended in the middle: a copy of a file and of a folder, a move to a made-up memory card, making a ZIP and a 7z file, and unpacking; then each of them again, whole, with the contents compared; also a TAR.GZ and a TAR.ZST file, read on a computer;\n- a made-up memory card that was full: a copy and a changed text were refused with a message, nothing was left behind and the old text was whole; with room again the text was saved;\n- a file with the same name put into the folder during a copy: it stayed as it was, and the copy got the next free name;\n- a text saved and opened again on the phone, in a vault, and on SFTP, WebDAV and SMB servers; ended in the middle of a slow save to SFTP and to WebDAV: the old text was whole; on SFTP a file kept its rights; a file in a folder where nothing new may be made was saved straight;\n- SFTP and WebDAV servers that refuse names that start with a dot: a copy, an unpacking and a changed text, all the same as the original;\n- 500 files of 2 to 3 KB, a server that waits 30 ms before each answer, three runs each, 1.21.16 and this version in turns, in seconds: copying to SFTP 78.5, 79.2 and 79.1 before, 94.4, 96.5 and 96.4 now; unpacking to SFTP 63.5, 63.4 and 63.8 before, 94.2, 95.9 and 95.5 now; copying to WebDAV 40.2, 39.2 and 39.5 before, 50.9, 49.0 and 49.4 now; unpacking to WebDAV 20.1, 20.1 and 19.7 before, 51.7, 50.7 and 50.3 now;\n- numbers with a point or a comma, too large ones, words and empty fields typed key by key in a network location and in \"Rename all…\", in 1.21.16 and in this version, saved and still right after a restart;\n- every field with the keyboard open, in English upright and on its side, and in German with the largest text on its side.\n\n**Not tried:** NFS, a cloud, a real server, storage that is really full, and a real finger.\n\n### Fixed\n- **A copy that is cut off no longer leaves half a file that looks finished.** When FilesCtrl was ended in the middle of a copy, a move, an unpacking, or while making an archive or saving a file from another app (by Android, by \"Force stop\" or by an empty battery), the half file had the real name. Now a new file is called \".filesctrl-part-…\" until it is whole, and gets its name then.\n- What an ended copy leaves behind is removed by the next one into that folder: only files that this FilesCtrl made itself, never those of another device. An ended unpacking also leaves its folder; the next one gets a folder of its own, and you can delete the first.\n- When a file with the same name turns up in the folder while yours is still being copied, it isn't overwritten: yours gets the next free name, and FilesCtrl says so. If you chose \"Replace\", yours takes its place, as before.\n- **Saving a changed text no longer writes over the old one while it is being saved.** The new text is written next to it and takes its place when it is whole. When FilesCtrl is ended meanwhile, or there is no room, the old text is still there.\n- A server that refuses such a name, or renaming, gets its files straight under their own names, as before.\n- **Many small files take longer to a server,** because each one is first written under that other name, looked at, and only then given its own. With 500 small files and a slow made-up server, copying took about a quarter longer, unpacking half as long again to SFTP and two and a half times as long to WebDAV. One large file needs only these few extra questions.\n- **A number is kept as you type it.** In a network location's port, time limit and IDs, in \"Count from\" of \"Rename all…\" and in \"Go to offset\", a point or comma was left out: 1.5 became 15. A number that can't be used is now marked, with the reason, and saving or renaming waits until it is right.\n- Panels at the bottom keep a fixed distance from the top now. In another Ctrl app, one that was almost as tall as the screen stopped reacting to taps and Back; in FilesCtrl that wasn't seen.\n- With the phone on its side, large text and the keyboard open, \"Go to offset\" and the text editor now show what you type: the title makes room while the keyboard is open.\n- When a name exists already, a tap on the words \"Replace\", \"Keep both\" or \"Skip these\" chooses it. Only the small circle did.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.16...v1.21.17\n\nSHA-256: `0f846e35c7a6b035f6651aef9b8fd48256dc45679d318b7c27654d14dc7fa612`  FilesCtrl-v1.21.17.apk",
           "icon": "https://raw.githubusercontent.com/VoidedKN0X/FilesCtrl/1c0aa9ee4b2ce16b40894c2bd9984b6554cf3799/app/src/main/res/mipmap-hdpi/ic_launcher_object.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -317738,18 +317738,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnYDAABXRUJQVlA4IGoDAAAQGACdASqAAIAAPj0ejEQiIaEVSwwYIAPEsYFyrSpXsvubk3/Pxj5/pvsN8RP+7boDzmOeO61X0AP1J9Mv9mfhG/a/9iPaqKZr5WF14a3zvvurc8EiTzFZIZhLw3EIYMTE62+RPp3oiaSKlVIVdH3zRbt4Ik8Wth9jQUKeHiSHuUoay2Hld381x/ERQ/uk/11xT0MCTMEXaHnQB1oBnGHUmserbGd8dv50mofMJ5moVEJaeW/5hnhi2mdcpJoJ7CVB7J9WVrzmqdgA/v4vpOeLBAEoBlgMrXQTLNQ3AAYHYPUwUtC/JlOlqzvSoXDOBOd+GcYxV1/SMWNKrZTuN+Qw+vcReQu6WYzhv/zqj+GdWDGG//6lnLEpiP2B/RgX8N3dMb+DOf908rd//0y4pPTfr8ur90/VqDaObwmohkAsyhi3i5ymg1o/0w/HRj2VLLvBTruKLovZUJlwCL8RZ1n5OvMTj9oQzZsW1cn7sjvhFk3HFNH+YLL+kHWgDW7yr4k9K3M+WzYV2eiObBe2buFkwl1kQGhobK0ItDUnCs0gL//+VfpetZ0toFuP8a0tUrtSr6wg3MitUrMW5vP+NfVAjaz13AKzt9WIt8uWyGxFIIYL2GADBMUvarfIE2LO7eSHkwtxLZjMVY+kwOWM7TUeenz9rrKdnkPs4lky9X7MuGEapqN/CDr//XOKwTuKf9NIbHXvHuKb9Ryp0U0nYplxkcYCpq2XcQnlCsia3j0MhmXHGwYgkAZeaiw/TrTBDyPvrVtlIPHJCrdR8EUv73mGBZNfAfvrDwG+NsuuzLrQBOrg7ni7jwS/jtYwVxvoQ/iM7yQlnGGb65dMASFvHzROYeFqMpMfEVtsYmUbrW5I20iidl/jsPf3gMyuhKM0zKx0HEAH/xRhjRXA42yuqNLqOHz4PWmNVz2SZ+cFdGsE845xTFQ2NcT0D7SDnyUzfaY3MLG94Y7r6do1w+zHXTwf4UmBDQHeQJKDazz4unyCJUc6vtW1rIJ+FLOXdDVAINYboWVMKZnhI0rFx1qOHqPw1Uax4SJnG1VRoZC/dkaR1Kz6PaJ5H6C5Cv0Z2z3uroQYW8Z6CytUBMvB/ag132DMtj4FmCN7EnbVEkOwIk4XW+JAdW/pSf25wLnoSg0ZO3yGu7U3mVKU0AAA",
-          "releaseTag": "v1.21.16",
-          "version": "1.21.16",
-          "versionName": "1.21.16",
-          "versionCode": "94",
-          "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.16",
-          "publishedAt": "2026-12-31T09:28:08Z",
+          "releaseTag": "v1.21.17",
+          "version": "1.21.17",
+          "versionName": "1.21.17",
+          "versionCode": "95",
+          "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.17",
+          "publishedAt": "2027-01-01T05:10:48Z",
           "apk": {
-            "name": "FilesCtrl-v1.21.16.apk",
-            "id": 977129154,
-            "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.16/FilesCtrl-v1.21.16.apk",
-            "size": 15020969,
-            "sha256": "10f20c27054d974977ecfd1f034649b50c2b6785556bf941da000d3e3df0e0ba",
+            "name": "FilesCtrl-v1.21.17.apk",
+            "id": 981965030,
+            "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.17/FilesCtrl-v1.21.17.apk",
+            "size": 15037353,
+            "sha256": "0f846e35c7a6b035f6651aef9b8fd48256dc45679d318b7c27654d14dc7fa612",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "28d8d65b3cd6bedba3ebe7f85221c8ceab9b072402438635764d54cde9ea7007"
@@ -317794,7 +317794,7 @@
             ],
             "minSdkVersion": 35,
             "targetSdkVersion": 36,
-            "downloadCount": 20
+            "downloadCount": 16
           },
           "variants": []
         }
@@ -553665,7 +553665,7 @@
           "name": "rikkahub-plus",
           "shortDescription": "一个原生 Android LLM 聊天客户端，支持切换不同的供应商进行聊天 🤖💬",
           "longDescription": "一个原生 Android LLM 聊天客户端，支持切换不同的供应商进行聊天 🤖💬\n\n🔗 [前往 Releases 下载 APK](../../releases/latest)\n\n由 GitHub Actions 在每次推送到 `master` 时构建，可直接覆盖安装升级。包名与官方版不同，两者可以共存，互不覆盖。\n\n基础功能同上游 [RikkaHub](https://github.com/rikkahub/rikkahub)，以下是本仓库改动和新增的部分：\n\n用 [Android Studio](https://developer.android.com/studio) 直接打开即可，不需要额外放置\n\n`google-services.json`（上游 README 里那条要求在本项目不适用）。\n\n./gradlew assembleGithubRelease\n\nCI 配置在 `.github/workflows/build.yml`：推送到 `master` 产出 APK artifact，打 `v*` tag 会额外发一个\n\n本项目基于 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0) 开源，与上游一致。",
-          "changelog": "## 新增内容\n\n- feat(phone-use): 未授权时支持模型调用授权引导卡片并自动检测继续\n\n## 构建信息\n\n- 基于上游 RikkaHub v3.3.1+ (c08d7200)，加上本仓库的改动\n- 本版提交 `4f64e0b8098d7a351552f80e9c6559bec7cf1879`\n- 版本号 `v3.3.1-plus.14`\n\n## 能否共存\n\n包名 `me.memzchrome.rikkahubplus`，和官方版不同，**可以和官方版同时安装**；\n同包名可以直接覆盖升级本项目的旧版本。\n\n## 安装包\n\n- `app-github-universal-release.apk`：通用包，不确定机型就装这个\n- `app-github-arm64-v8a-release.apk` / `app-github-x86_64-release.apk`：按架构拆分，体积小一些",
+          "changelog": "## 新增内容\n\n- fix(home-prompt): 区分脚本返回 null 与执行超时\n- docs(readme): MIYU's AI 赞助位改为顶部横幅\n- chore(provider): 更换 STA1N 域名\n- chore: bump version to 3.5.1\n- fix(workspace): 修复本地和 SSH 工作区终端一直停在加载中\n- fix(workspace): 清理和删除目录时不再跟随软链，避免误删共享存储\n- feat(chat): 支持打开消息里的工作区文件链接\n- feat(chat): 支持引用消息内容回复\n- feat(chat): 创建分支时可只带压缩后的对话\n- feat(workspace): 云沙箱支持交互式终端\n- chore: bump version to 3.5.0\n- build(deps): 升级 bettertext 至 v0.1.8\n- fix(markdown): 修复块级公式渲染后无法选中复制\n- fix(webview): 渲染进程崩溃时不再闪退，并默认开启 HTML/SVG 内嵌预览\n- feat(chat): 新增自动审批，由快速模型审核需要审批的工具调用\n- fix(chat): 上传文件改为按内容识别文本，不再依赖扩展名白名单\n- feat(chat): 长附件改为用工具按需读取\n- fix(skills): 避免 skill-creator 把技能写到远程工作区\n- fix(google): 工具参数改用白名单过滤不支持的 Schema 字段\n- fix(chat): 修复流式压缩的完整性判断和错误卡片残留\n- feat(provider): 提供商列表支持按类别筛选\n- feat(provider): 内置并推荐新希望提供商\n- perf(chat): 降低长对话发送和保存时的内存占用\n- fix(chat): 修复压缩上下文长时间卡住且失败无提示\n- docs(sponsor): 去掉赞助商表格介绍中的加粗\n- docs(sponsor): 更新 APIMart 的 Logo 和介绍\n- feat(workspace): 云沙箱支持公网访问端口\n- feat(workspace): 支持云沙箱工作区\n- feat(workspace): 支持同时绑定多个工作区\n- fix(assistant): 修复逗号小数点语言下的数值设置\n- fix(ui): 修复切换界面时键盘残留\n- feat(memory): 支持导出和导入记忆\n- fix(provider): 补回 ChatGPT 请求的会话头\n- fix(provider): 避免 ChatGPT 重复注册客户端\n- feat(provider): ChatGPT 登录迁移到官方 SIWC\n- chore(deps): 升级依赖版本\n- feat(mcp): 支持 MCP 服务器提供的技能\n- feat(chat): MCP 工具调用显示服务器图标和工具标题\n- feat(i18n): 统一其余 MCP 标题为「连接器 (MCP)」\n- style(mcp): 重做详情页工具列表\n- feat(mcp): 显示服务器头像和信息，详情页支持授权与登出\n- refactor(mcp): MCP 客户端从 mcp-kotlin-sdk 迁移到 mcp4k\n- feat(i18n): MCP 标题改为「连接器 (MCP)」\n- feat(search): DeepSeek 置顶，不再允许添加 RikkaHub 搜索\n- feat(search): 新增 AnySearch 搜索服务\n- fix(ui): 修复 diff 含超长行时崩溃\n- docs(readme): 更新云彩 AI 和 CheapAI 域名\n- docs: Rust 设计文档迁至 rikkahub-core\n- fix(ai): OpenRouter 余额核实超时的 429 自动重试\n- fix(web): 修复发送后置顶我的消息不生效\n- chore: bump version to 3.4.1\n- feat(web): 文件夹栏支持滚轮横向滚动，发送后可置顶我的消息\n- feat(backup): S3 备份支持自定义存放路径\n- fix(db): 数据库报损坏时不再删除库文件，FTS 索引损坏只重建索引\n- docs: 补充工作区与设备执行、授权及离线恢复方案\n- docs: 记录 Rust Server 迁移方案、消息模型与提供商设计\n- docs(readme): 更新 MIYU's AI 赞助商描述\n- feat(workspace): 文件页支持新建文件夹和多选导入 (#2471)\n- feat(safe-mode): 提示可复制报错信息报告给作者\n- fix(workspace): 修复 /tmp 缺少粘滞位 (#2468)\n- fix(workspace): 升级 proot 至 5.1.107.105 (#2468)\n- docs(readme): MIYU's AI 赞助商移到下载章节\n- docs(readme): 新增 MIYU's AI 赞助商\n- fix(overlay): 修复 RTL 下拖动浮层方向相反并被拖出屏幕\n- fix(floating): 用自研悬浮窗替换 FloatingX，修复 Android 10 悬浮窗不显示\n- feat(network): 新增强制 HTTP/1.1 选项\n- feat(chat): 导出图片使用聊天字体和字号缩放\n- feat(provider): 内置并推荐砂糖酒馆提供商\n- fix(provider): Codex 客户端版本升到 0.177.4\n- chore: bump version to 3.4.0\n- feat(chat): 用量详情改为底部 Sheet 显示\n- fix(a11y): 本地化 TalkBack 朗读的英文标签\n- fix(chat): 导出多选工具栏补充无障碍播报和按钮标签\n- fix(search): 修复大段 Custom JS 脚本编辑时卡死\n- feat(chat): 新增 IM 模式首页，会话不再按助手拆分 (#2432)\n- chore(provider): 移除内置 AiHubMix 提供商\n- feat(provider): 内置 Sean AI 提供商\n- feat(provider): 内置钠API 提供商\n- fix(build): 库模块 compileSdk 升到 37.2 以满足 Compose 1.13 要求\n- fix(translate): 翻译提示词的目标语言改用英文语言名\n- feat(mediagen): 阿里云默认模型新增 happywan 视频模型\n- feat(icon): 为 happywan 模型匹配通义图标\n- feat(chat): 新增左滑进入对话地图的设置开关\n- feat(provider): 为 MIMO 提供商添加默认余额查询\n- fix(prompt): 修复导入大段系统提示词后切后台闪退\n- chore(provider): 移除随想AI网关提供商\n- chore(deps): 升级依赖版本\n- chore(ai): 将 Codex 客户端版本升级到 0.174.0\n- feat(provider): 新增小力孩文游AI提供商\n- feat(chat): 思考链新增文本样式\n- feat(chat): 消息默认不显示模型图标和名称\n- fix(web): Web 端遵循关闭 LaTeX 渲染的显示设置\n- feat(search): 新增 Kimi 搜索服务\n- feat(mediagen): 媒体提供商支持自定义请求头\n- refactor(prompt): 移除电池电量占位符\n- fix(chat): 修复音量键翻页有时失效\n- fix(ai): 发布版不再把对话内容写进 logcat\n- fix(assistant): 修复滚动时文本选择手柄浮在顶栏和键盘上\n- fix(db): 修复落单代理字符导致会话打不开\n- feat(icon): 新增 Thinking Machines 图标\n- fix(icon): 修复 Inkling 等模型被误认成百灵图标\n- fix(google): 修复模型列表缺少 supportedGenerationMethods 时崩溃\n- chore: bump version to 3.3.4\n- feat(asr): OpenAI Realtime 听写停止时提交音频并等待最终转写\n- feat(chat): 发送后滚动方式默认改为跟随回复\n- docs(readme): 将云彩 AI 赞助商置顶，CheapAI 排第二\n- docs(readme): 将 NaAPI 赞助商移至 MaruCode 之前\n- docs(readme): 新增 CheapAI、云彩 AI 赞助商并移除真测\n- feat(chat): 自动滚动开关改为发送后滚动方式，可选置顶消息或跟随回复\n- chore: bump version to 3.3.3\n- fix(chat): 修复发送后用户消息不置顶，长消息只露出底部\n- chore: bump version to 3.3.2\n- feat: gemini接口支持xhigh推理\n- feat(i18n): 新增泰语翻译\n- chore(agents): 移除 claude-api 与 gemini-api-dev 技能\n- refactor(chat): 清理 ChatService 中复述代码的注释\n- feat(chat): 按会话持久化输入草稿，切换会话或进程被杀后可恢复\n- fix(memory): conversation_search 只搜索当前助手的对话\n- fix(chat): 发送图片长边上限降到 8000px，避免超出接口单边限制\n- docs(readme): 移除随想AI中转赞助商及其图标\n\n## 构建信息\n\n- 基于上游 RikkaHub v3.5.1+ (80c0440a)，加上本仓库的改动\n- 本版提交 `4d4d368eeb8e36a076ac7e6fc4c3a61498d3c573`\n- 版本号 `v3.5.1-plus.1`\n\n## 能否共存\n\n包名 `me.memzchrome.rikkahubplus`，和官方版不同，**可以和官方版同时安装**；\n同包名可以直接覆盖升级本项目的旧版本。\n\n## 安装包\n\n- `app-github-universal-release.apk`：通用包，不确定机型就装这个\n- `app-github-arm64-v8a-release.apk` / `app-github-x86_64-release.apk`：按架构拆分，体积小一些",
           "icon": "https://raw.githubusercontent.com/MEMZ-Chrome/rikkahub-plus/4f64e0b8098d7a351552f80e9c6559bec7cf1879/app/src/main/assets/icons/siliconflow.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -553700,18 +553700,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRlYNAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSHwDAAABoCRb2/I2et7v+3+nu1XOiJOpUVqAQzMmzRQY2utIZk1B2+UFxNpCYAOm0BpSxczs/PC+TziSKnqb2xExAWi1BAHQ01ut/356/vJzGr/7xueX50//Xq/29gCQIOhoiQB6a6PT19iFr02P1noBROmgCMShxhmSVDPrJmamJHmmMRSB2CkhAhtOPCLLQo1d2LQoyUcnNgBp6IgU2DL5nMxKdvEyI59PbgbS9kmC1b/cI3Njl7ecvHNkNRJpUxQcnCUzpQM1I2cPQmJbEvww8YKF0ola8MXED0jaEDAwQxZ0ZEHODCC0Dttv0pSuVOPN7Wj9rkWa0ZlmXNzVsp0ZjQ41ZjtbErDrHd36bhfCN0VsfUvHvt2K+A0B/bfMM3arH+GrQrpijr7h3Io0fIUkGC8L3xTlOBL5UoLGa1W6VvV1A8kXQlx3iQWdW/DS+hg+IwE/57l5x/L8MKJ8kmDTY5Z0b8mHm5AAEJEp5nRwzikRASJGnpl6SO3ZCCIEcZw5XZzzZIAEDN1T85Hq1T6I4AAzOjnjAQgq5630UmnnK0CtVLpZyxowxsJPBceQNk39pNZMK9dofjJeq1SpdLSyWqd5ylg/6q2jTW9NL9DZFy97a+65t+7S3eYt45L/l/y/5P8l//8t0LxldPcLb9294q35BW9dbNI8ZZw+6q2jdW/Vq1RPKauV6zQ/Ga9X0qapn9SaKcZY+KngGFAr1U9a1oDKeSu9VNr5CgQHmHkp4wFIwNA9NR+pXu2DCOI4cx/lPBkgiBh5ZuohtWcbEAERmWLuoZxTIgIgwaYnLP1T8tEmJAAgAT/nuXnH8vwwonyCENddYuGdgpfWx4DPJ2i8VvWN6usGEnxREoyXhXnGinIciXwJIV0xR99wbkUa8LUB/bd9c7sfAV8fsXXRM4tbEfGtAbsyv2S7ENDKnRnNI8ZsJ1q9a5Fm3jDj4i60fvstmvpCjbe2o/UBAzNk4YmCnBlAaB0S/DjxkoV6QQu+nPgRCdoZBYdmyUw9oBk5ewgS0V5JsPrIXTLXbqc5effIaiSCtqfA5skXZFZ2szIjX0xuBlJ0YkiBjcdukGWh1o1Mi5K8cWwjkAZ0aARCX+MsSaqZdRMzU5I82+gLQETnSgSwvDbavMYufK05WlsOIAo6WoIA6Omt1o9OX5y/R/v+Ge/NX5w+Wq/29gCQIGg1VlA4ILQJAAAwNACdASqwALAAPj0ciEOiIYvFenAQAeJaQaAbzSl0Tf4oA3i7yZsxV7ef7D+VXQRe03T2eQ+o/4b8yPkR2P8AL8W/lu7e5/5gXdnvyv5n0N8QD9Vv8n5WX9J8SL65/u/YA/k39O/3f9j9dP/a/zPnf+kv/F/kvgM/l39d/5/rpeu/9t/Yk/YQmfrTv9ljKtEpnmVJ+Zx1eyPZVsYM7aSQlDkLOj0XZ96FAxTHm6roeKBJ1UBqBY8HEHrBVqFB0DZDzWECp6rpM9LxREGIFBT23xq6TSm39GXVFJhWKMpq/Rp081zHaG3a6Yg7waYRR8f/uPaOpzEfazLbITIZlvuYSpvDE58zC1NvyAVedfTh0E5E0/6Qx6OLUAgqWBZw4d+zsc2mQ+LBE9iNqWYpYqoYxI9/tp0d5HOEF0mf2E3fsmME3rWkHV+dgx4wCU6c7zT1JjYYOopMIWd5WOhgVEHr8wH29KXRLjR7p2hjcnx620jG41hp45q13tfe6oeeDx/j162UArQlXuGDmG42TwgXa0kG3WLwfeXwlil+M+OiLtjWNAo/nEGVEzAA/vzrj/0a4ZB+NLgXWxt/sGTeWeE84CDXly91YE4AoJxZfGP9qcHfoYu+24yzaXZi+eZZJlOD1viA1SSs4AJLMvBA//YoWTv+Lx251qKpFbZ/lfeDYUqyFGhto8WD2JNdwvGB++FkkZa7spI+jZW/uSmXCUqTtx01H+QJIqPmbv4RMAhgisZ8cQMKWxi0s1QnymA9gciq1b54jKlIAmr8z9RA0sHP/LBIXare6e6cCJpDtPX3aEAn7Bnn7l7iZjcOJov6PlHauCQ+VGWaMywcWJmtw+BgqOW7XQXtAVOXKIw6N/MzXrg963i/TUwjAGPEqxQ5/CUFRM4cOyOZgJfsnE06uXaFqKn9pa09bYh+J9C51wAO3kSlkaeXbD3aaLRBe2dqetF8Ndokk19FL5LkVQgxOU2dxBZYYVgGmj6RUakeGI6dP1PdtiCumN4UO6vA8fgwPJnzQNgiSUxDX6/ZPxDLciPBBCcICkECf3L+SNe4osh36DjUhW7uSuw1UislQkqo3AVo8BF5y5a97aB7Pfe6kGiWyEv9xy2g5zbJAm7+R5x9H1DiqaAvr5QubOepDXjc/CKFhAeeINkq9lF/UR+DEDpa04JJgXW06dLStWXRM3pmGLZ1rQOZxoWhWx3b9BVmqF0dpm9K8WwQCQ/uPZAEIheA0cmwDvFqUB5KC8mSwHqDeE0elChyhaPJ1zGMPioxfa1We+eJ/iAKJPN3WEcYN0DB5cnXpm89mio+7wqvB2dKo7JUWsDzNE2A56ZYk+NKD6DpKKvMIVJPHYJOQGGEAtV7B1PAkyqk7d2Ago2gmSZqv6f++kCfEPoJUMO4GlcBuKNE2kVcQVfH8qLlMcrXsrJthGa4jDEamKle5gP1toP0Kytld0dPFcy8dWoHMgdcw1BQOsx2bWTzOcDs+IYSrtLECGllzpQYzi15+5MnYCMpWQU8o0J8TfXKp7ZoILFM7xUZf4Bh173IG3WQq6k40FECOoRWiQBgmOnSRfQ309FyybwPXp/fuQDoRWjB77vHlkNMGlEz8+qMyLH5EYFmw2OEqjuXgd730rdcE05yv1zSygFiT9H+P3oUI0F6zCjW3bqm0rQoqlZmYTRF5HK5J75A9N8EsOUMfI8m59FBcZCutpyHR3oYjai0ZYVBFfSwWe6sXM6MUlXWyA9djJa7FpTPb/RhHZI5L0h1h3shMh+HYVNj0Upn6zhuMXHh+aB0BhZxhK1aSWx4n6x8CvjKiACUz0d/3O8ECvFLNqsVnB6ApXvks9Pm9dB2oQXX4dRJ9ZphTtttdqmuTG+bg1JdkgVERq1KOgEtMbjvRPsO3jRJAW4HftxtIJUvUupTPZUeoKsLAnK4CMQ3F2dofoC6K4T7AQhK+/Bnc+lCU9TLaBwzW1rwkXSKYPiTJFTOi7kC3+Yt5M50RFQIigZzyRJ5Tz0OSgVL1lL3K6TKccQYY54ag8t4l+MiUiOKwibppNiHhZIJqXLqMUcNUngre+QvRZEox2yq8Rb5oyWfzTyyNfZx0lTkNiizsAbKBSNoQ/Mg3nlOdiYewnxW+GI9VcUt3d5gMhpZxqAX74tWTdzMMmjecbLgME8sHnSiTtqoc979Kqv5DcVg7nPtFcQ5MrrUx5AdhzXswGyr9tvkn4PP8ih+EdHG63etXv8ReHMVrkzxyPitu6lXcwWInu9EiTp+4N1dNQRRxlqcbf17OK7A4iZiS1m7LGw9Fay0cazN9+DVB17rlSVFO6VMVQhhCBamFvxa7u+PcWDp9JCmLEH+ffPbGHBOb82q4d5hJgaR+ohABaCal2P/NtL7WWl6F38x23X3u+SrFc05d18vjOQBA5lC8mztR5s4N+zi9/RNzNTKoYCukv3g7qPvxUnQ9GYCZzxfsZWGIalAN+2f+EUMUyrqwFDp4f9AjxPAU1wgl4LQl1xIt4n0DnNv5iId/ocHj7v008lJg+LvcCMxEmfpJzbEzLMI8Uob8anruGqUbUMbaD1n2ee1nB/sdZTXhxzLGDr+GLdlxunMb64krTjhW2g+zqDlI21yn5lu1X0P/ruia9U968AQKF+SggBcrpcQPp+u3gtkifb63KZHf8O2BTmlArakwDoxcZxXjwLiITh3qeHD/P/0Kliuahewvw0UmpGrYI15HldDi9yZBmHpPI5Ut7wFBaVtySNXg0UuhefdkhTiA/IWDNTICfZqaz4gn6Tzm9iVfcmUadgDCMRKlBlBTiQ8YOTxHjmmZuzWCPSgCbGO/flvHCBWhOxD91R92icv091XMBy8Uwvkz/3lAf+KGnfeQnOXIuvyi4bSher5Uwn/9uiZ1fiHUosxWUnPOKldgTHK4DRaVvOu+6YBMxi6wtrljYlaOnV2uHfCuYsaGoz1Khjg5GB8C6hhBx+PoQpWlXpl0EHUkX1VdYsJej9gnHv4E+knfAen+GbY9hMU6uO+pnzUxbNbEEC6UoryEK1siTwbVUezQQ/es5Oax/etn/GPazQVXoPcE0iOu1Qpcxs1ant6S8lVYqT8LqUtYtQGj89Ejc6nVokGfIYyBzOqALIKcpqXDoXe8LDaznPrft1UonrSl3NJ64rts7lZ9oV/db7YyNhrnqJ3Mw8Tm2Iww623hZ5VHrLJl+fcCTttZBz23AGIfyxQ4/cRpBlyqZmk8yqWdr7cVuFo9kWSt1JpXP/PkhPbymAlhHQ2n3NSTepAdI6zeVdY4gP7WhtEfTyRA2OCkSxUtpdzfzLr/rtfT0vAAAA=",
-          "releaseTag": "v3.3.1-plus.14",
-          "version": "3.3.1-plus.14",
-          "versionName": "3.3.1-plus.14",
-          "versionCode": "198",
-          "releaseUrl": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/tag/v3.3.1-plus.14",
-          "publishedAt": "2026-12-10T11:01:37Z",
+          "releaseTag": "v3.5.1-plus.1",
+          "version": "3.5.1-plus.1",
+          "versionName": "3.5.1-plus.1",
+          "versionCode": "205",
+          "releaseUrl": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/tag/v3.5.1-plus.1",
+          "publishedAt": "2027-01-01T04:59:12Z",
           "apk": {
             "name": "app-github-arm64-v8a-release.apk",
-            "id": 859967823,
-            "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.3.1-plus.14/app-github-arm64-v8a-release.apk",
-            "size": 19039107,
-            "sha256": "622a0149e10a3d7c05de160901e3ef8b7cd401cc53daf562cf8db26671bcd538",
+            "id": 981920890,
+            "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.1/app-github-arm64-v8a-release.apk",
+            "size": 20184928,
+            "sha256": "f54176462a95d81a8e8b5b5a8cb5de8eec459dfd64381e611b2f7832517a15cd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "189891752ba8aa8193061cc2196a2c824241c9d6d2ba1734518301b36d2f382b"
@@ -553796,17 +553796,17 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 4
+            "downloadCount": 1
           },
           "variants": [
             {
               "name": "app-github-universal-release.apk",
-              "id": 859967821,
-              "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.3.1-plus.14/app-github-universal-release.apk",
-              "size": 24844499,
-              "sha256": "58043c2fd967f52f14f784753a01de75a67cbd411c1240ec8d611765a745ec7d",
-              "versionCode": "198",
-              "versionName": "3.3.1-plus.14",
+              "id": 981920889,
+              "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.1/app-github-universal-release.apk",
+              "size": 26050640,
+              "sha256": "446a3d649b496ede5367961f4f41b7ea1881503008ce4114379ee6a36ee2bdb2",
+              "versionCode": "205",
+              "versionName": "3.5.1-plus.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "189891752ba8aa8193061cc2196a2c824241c9d6d2ba1734518301b36d2f382b"
@@ -553891,16 +553891,16 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 6
+              "downloadCount": 1
             },
             {
               "name": "app-github-x86_64-release.apk",
-              "id": 859967822,
-              "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.3.1-plus.14/app-github-x86_64-release.apk",
-              "size": 19310698,
-              "sha256": "6e7b9d75dbf692452c669b8c37463170aebf2efc667ba198e1e4cbef0bbf327a",
-              "versionCode": "198",
-              "versionName": "3.3.1-plus.14",
+              "id": 981920894,
+              "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.1/app-github-x86_64-release.apk",
+              "size": 20444007,
+              "sha256": "6d47d4b518e64e6758174280b8efc352d42945ca30308f0e36b06f25cfbf84c1",
+              "versionCode": "205",
+              "versionName": "3.5.1-plus.1",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "189891752ba8aa8193061cc2196a2c824241c9d6d2ba1734518301b36d2f382b"
@@ -553985,7 +553985,7 @@
               ],
               "minSdkVersion": 26,
               "targetSdkVersion": 37,
-              "downloadCount": 2
+              "downloadCount": 1
             }
           ],
           "publisherMetadataMatched": false
@@ -667322,6 +667322,94 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-01T09:46:23.515259+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
