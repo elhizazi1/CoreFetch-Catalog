@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T09:46:23.515259+00:00",
+  "generatedAt": "2027-01-01T10:01:12.435489+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -96210,6 +96210,291 @@
         "signatureStatus": "verified",
         "signerSha256Set": [
           "d4cae770ee36f4ceb03007488994c7578d069448bf72895fdf4f0f83b230bd30"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "Pixel Status Icons",
+      "shortDescription": "Choose which status bar icons your Pixel shows on Android 17, where System UI Tuner and similar apps stopped working.",
+      "longDescription": "Choose which status bar icons your Pixel shows on Android 17, where System UI Tuner and similar apps stopped working.\n\nNo root. Works on the home screen, inside apps (including Settings), and on the lock screen — and reconnects\n\nautomatically after reboots once paired with Wireless Debugging.\n\nThis is a small personal project with no guarantees. It needs powerful access: an accessibility service (only to draw\n\nabove the lock screen) and a helper with the same rights as `adb shell`. If anything goes wrong, the stock icons come\n\nThey edit a setting called `icon_blacklist`. Android 17 rewrote the status bar in Compose\n\n(`SystemStatusIconsViewModelImpl`), and it now reads that setting for only three icons: Wi-Fi, mobile and aeroplane\n\nmode. The rest have no user setting (and fabricated overlays are blocked for the shell user), so Pixel Status Icons\n\none. Pixel Status Icons hides the group and draws a matching row in the same place, minus the icons you switched off.\n\nBecause it uses a minimal accessibility overlay (`TYPE_ACCESSIBILITY_OVERLAY`, reading no screen content or input), it\n\nworks on the lock screen and inside Settings at full opacity while letting all touches pass through. It uses the\n\nphone's own artwork and follows light/dark apps, lock screen wallpaper tint, full screen, rotation, the notification",
+      "changelog": "First public release. Choose which status bar icons your Pixel shows on Android 17, without root.\n\n**For Pixels on Android 17.** Newer Android versions and other brands are untested, and it won't install on anything older.\n\n**To install:** download `pixel-status-icons-1.4.apk` below, open it on your phone, then follow the [set-up steps](https://github.com/AustinAggiss/pixel-status-icons/blob/v1.4/README.md#set-up). It needs an accessibility service and a helper with the same rights as `adb shell`; the README explains what they're for.\n\n**Known limits**\n- The pulled-down notification shade always shows the stock icons.\n- The charging animation can overlap the icons for about a tenth of a second.\n\n**Licences:** the app is under Apache 2.0. It includes [spake2-java](https://github.com/MuntashirAkon/spake2-java) 2.2.1 (LGPL 3.0), used unmodified, and other open source libraries. Their notices and licence texts are in `licences.zip`. To build the app with a different version of a library, use the source code below.\n\nSHA-256 of the APK: `50c2269037ff89f2210e2680e119f2976631006db0394adb1ccdca83800b4096`",
+      "package": "app.baricons",
+      "repository": "AustinAggiss/pixel-status-icons",
+      "sourceType": "open_source",
+      "license": "Apache-2.0",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v1.4",
+      "version": "1.4",
+      "versionName": "1.4",
+      "publishedAt": "2027-01-01T04:54:58Z",
+      "versionCode": "5",
+      "icon": "https://raw.githubusercontent.com/AustinAggiss/pixel-status-icons/84ba029f75ee031533d26ef5842a0e0668e5d68e/assets/icon.svg",
+      "releaseUrl": "https://github.com/AustinAggiss/pixel-status-icons/releases/tag/v1.4",
+      "embeddedIcon": "data:image/webp;base64,UklGRhIDAABXRUJQVlA4IAYDAADQEwCdASqAAIAAPj0ejEQiIaGViuwAIAPEs7dur9MwXxPKAeg+9jUbcncP7xj6AHTGYAp2D/1WuJ/xviBdA/j7QFMi8bPzJ/x/7f7Mf+86+Hoc/qSQU+To+11z+VC5BhRyJRlXD+AXC0pwzct+T3mzosAs/sp/K+inWNEJmDpUPhiOvqlf3HOIcz0Kl12NtlqNlnyIRUMcgru683gtH8OfDd6AhflQIAD++g8f/821+sfL3/8DifSPggAATl4Ce8U7M+JCluyQEiPc9v+8SAe28otpyDOhZBT2Tp9NblX4hECwxFqS4rKioj/05qXdPfbeVVRFylU8o1n90+4icvugzp+4kla3GGThIKDIT8HfwJtC7L7uO3PE3XThJOiCQ1YQlQtd+z5bnJNJJdyX1dlfQcIES/UmBStkJW1aD2yPeO+zFdozZIaq+Bx//NP99MmWg+/XF4LSrU002M8jLb2X3gKAE9j9a+XpKi+FNRt5Skv3JfuhcXgk3/T1JTN/CHPjGSbu1pgJQYxfHFMw3nd6db+PvSIFU2w1MXTCR7Gs35aO8halqbMZKRaHP5dCK2kHVku9CGnwvPi/OCTSZheWhNuHWcPAjAB9pr6XDfgkfLYRfqYKRcuY6szcMw4HS6Wekjo1nAlZytEV5V41Slxlrl7XvrBQU2PA0i0PpvvvVgz9BJEaV0LSRufMVShEP1D9Ukk9wBgZ1A7Qg7e6suPW57QQB8ZY3pR0Pi7rsJBi2aSSWaFMoKH10hXZ9HGt1ydQSEn3U1zVa6fP/pDigVPyB6V9WKbevCcnmVDkT0cdWcrVvmhovfm9w9RodhZyl15OdnN6krAxLwJsgF6vdppFY9BYRzlGT6RfY+Y9NJwgcwUv9AzC9RI19z1wCwx+FK9oHzeZ6xM+vuxGi33yKp8O5w3P10n2B0ibbeRq4ipw6Fw1nofz1/jpDdhWiZmrifDMNEfc4M6NtsHzQEfULTi0W7E4rRspilGHbW3WmjIo0/FgTXgzIAI6k1DyFQXNgx459QAAAAA=",
+      "topics": [
+        "android",
+        "android-17",
+        "jetpack-compose",
+        "pixel",
+        "shizuku",
+        "status-bar"
+      ],
+      "githubStars": 0,
+      "apk": {
+        "name": "pixel-status-icons-1.4.apk",
+        "size": 12299515,
+        "download": "https://github.com/AustinAggiss/pixel-status-icons/releases/download/v1.4/pixel-status-icons-1.4.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_LOCAL_NETWORK"
+          },
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.ACCESS_WIFI_STATE"
+          },
+          {
+            "name": "android.permission.BLUETOOTH_CONNECT"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.READ_EXTERNAL_STORAGE"
+          },
+          {
+            "name": "android.permission.READ_PHONE_STATE"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.SYSTEM_ALERT_WINDOW"
+          },
+          {
+            "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+          },
+          {
+            "name": "android.permission.WRITE_SECURE_SETTINGS"
+          },
+          {
+            "name": "app.baricons.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 37,
+        "targetSdkVersion": 37,
+        "downloadCount": 6,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "05caa72612ab2741d17cd033338a29ab60606f198599d46d998b221b515180bc"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "ShizukuRunner",
+      "shortDescription": "通过 [Shizuku](https://github.com/RikkaApps/Shizuku) 在 Android 上运行自己信任的 shell 命令。v17 从 v13 仓库和 v16 APK 重建，沿用包名 `com.shizuku.uninstaller`、命令格编号及配置键。它不是丢失工程的逐字副本。",
+      "longDescription": "通过 [Shizuku](https://github.com/RikkaApps/Shizuku) 在 Android 上运行自己信任的 shell 命令。v17 从 v13 仓库和 v16 APK 重建，沿用包名 `com.shizuku.uninstaller`、命令格编号及配置键。它不是丢失工程的逐字副本。\n\n1. 启动 Shizuku 服务（API 13 或以上），再打开本应用并授权。点左上状态可刷新，右上模式可打开帮助和设置。\n\n2. 点击空位或文字编辑，点击三角形运行，长按文字复制。点猫图标打开一次性命令框。设置可切换 10 / 50 格。\n\n3. Android 7.0 以上可在系统快捷设置中添加磁贴；长按设置单次命令，或分别设置开、关命令。磁贴和临时命令默认使用 Shizuku 的当前权限。\n\n4. 兼容外部 adb 模板 `am start -e content \"id\" -n com.shizuku.uninstaller/.Exec`。调用方需要 `android.permission.DUMP`，执行前还需在屏幕上确认。后台执行入口不向其他应用开放。\n\n使用 JDK 21、Android SDK 36、Gradle Wrapper 9.7.1。设置 `ANDROID_HOME` 或本机 `local.properties`。在 Windows 上将 `./gradlew` 换成 `gradlew.bat`。\n\n./gradlew clean test lintRelease assembleRelease\n\n生成 `app/build/outputs/apk/release/app-release-unsigned.apk`。请在本机用 Android Studio 的签名向导或 `apksigner` 签名，不要提交私钥和口令。覆盖安装要求包名和签名与现有安装一致。\n\nShizuku API AAR 声明 minSdk 24。根据上游 13.1.0 的 Android 6 兼容说明，本工程开启 `coreLibraryDesugaring`，只覆盖 `rikka.shizuku.api` 的库声明。升级依赖时请重新在 API 23 实测，不要仅凭编译成功判定兼容。",
+      "changelog": "### 更新内容\n- 从 v16 APK 和仓库旧版重建，保留原包名、签名、命令格配置、临时命令和快捷设置磁贴。可直接覆盖安装 v16。\n- 改用 Shizuku API / Provider 13.1.5、AIDL 和非守护 UserService，不再调用旧进程接口。APK 不含 `.so`。\n- 以独立 Java 进程实现可选的 root → shell UID/GID 切换。检查失败即停止，不再以 root 重试。\n- 同时读取标准输出与错误流，限制显示长度，改进窗口关闭、客户端死亡时的进程清理。外部执行需要权限并弹窗确认，后台入口仅供应用内部使用。\n\n### 兼容性与限制\n- Android 6.0 起使用同一个 APK；快捷磁贴需要 Android 7.0 或更高版本。需要支持 API 13 的 Shizuku 服务。Android 6.0 实测搭配 Shizuku 13.0.0；管理器 13.6.0 本身不支持 Android 6.0。\n- **降权不等于完整 adb 会话。** SELinux 域可能仍为 `su`，附加组不同的设备可能拒绝运行。需要标准 adb 身份时请从 adb 启动 Shizuku。只运行自己信任的命令。\n- 已在 Android 6.0 x86 与 Android 15 x86_64 模拟器复测，未覆盖所有真机和 root 实现。\n\n### 文件校验\n`ShizukuRunner-v17.apk` SHA-256：`f32ffaae4f434656d67fbafaa8cb504341eaa98b615332eeb803d71f1ad51ec9`\n\n签名证书 SHA-256：`c70c50fdbdea336c4bd5d36c4505025a14c584fea7fb57d0f176fa98fa2db893`",
+      "package": "com.shizuku.uninstaller",
+      "repository": "WuDi-ZhanShen/ShizukuRunner",
+      "sourceType": "source_available",
+      "license": null,
+      "shizukuRole": "mandatory",
+      "releaseTag": "v17",
+      "version": "17",
+      "versionName": "17",
+      "publishedAt": "2027-01-01T08:11:09Z",
+      "versionCode": "17",
+      "icon": "https://raw.githubusercontent.com/WuDi-ZhanShen/ShizukuRunner/57f21681c9b313c0f862afb3b4a71a2aad133eba/app/src/main/res/drawable/icon.png",
+      "releaseUrl": "https://github.com/WuDi-ZhanShen/ShizukuRunner/releases/tag/v17",
+      "topics": [
+        "shizuku"
+      ],
+      "githubStars": 447,
+      "apk": {
+        "name": "ShizukuRunner-v17.apk",
+        "size": 227155,
+        "download": "https://github.com/WuDi-ZhanShen/ShizukuRunner/releases/download/v17/ShizukuRunner-v17.apk",
+        "manifestPermissions": [
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 23,
+        "targetSdkVersion": 33,
+        "downloadCount": 7,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "c70c50fdbdea336c4bd5d36c4505025a14c584fea7fb57d0f176fa98fa2db893"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "Android Toolbox",
+      "shortDescription": "No root. No internet. No ads. No trackers.",
+      "longDescription": "No root. No internet. No ads. No trackers.\n\nE-ink for reading, red light for the night, an old terminal for fun.\n\nThese are real filters over every app, and they can stay out of your screenshots.\n\nWhat you turn on hangs from the outlet, and one switch turns it all off.\n\nStuck? Press Volume Up, Up, Down, Up, and everything goes back to how it was.\n\nRed lampOnly red light, for eyes used to the darkExtra dimDarker than the lowest brightness\n\nColor lensCandle, amber or any colorColor strengthFrom gray to loud\n\nPure black and whiteNo color, and dark gray turns real blackSmart invertLight turns dark, colors stay\n\nColor looksE-ink, blueprint, terminals and 12 moreColor mixerWarmth, contrast, hue, red, green and blue\n\nColor visionBlack and white, or colorblind helpTexturesPaper, scan lines, old TV\n\nNo HDRVideos stop shining in your face\n\nPixel dotsRests part of an OLED screenCover upBlack out an edge, or the camera hole",
+      "changelog": "The first public release.\n\n134 small tools for your phone in one app: real screen filters, hidden switches, sound, network and a few tricks. No root, no internet permission, no ads, no trackers.\n\n**Good to know**\n\n- You need Android 12 or newer.\n- About half of the tools need [Shizuku](https://shizuku.rikka.app). Each page says so.\n- Stuck? Volume Up, Up, Down, Up turns everything off.\n- Tap **Unplug everything** in Settings before you uninstall. Android won't put changed settings back by itself.\n\n**It's new**\n\nIt was tried on a Galaxy A55 with Android 17 and on an Android 16 emulator. If a tool doesn't work on your phone, open an issue. Tap **Version** in the app's Settings to copy what I need to know about your phone.",
+      "package": "io.github.adrielggmotion.toolbox",
+      "repository": "adrielGGmotion/android-toolbox",
+      "sourceType": "source_available",
+      "license": "GPL-3.0",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v1.0.0",
+      "version": "1.0.0",
+      "versionName": "1.0.0",
+      "publishedAt": "2026-12-30T22:59:57Z",
+      "versionCode": "21",
+      "releaseUrl": "https://github.com/adrielGGmotion/android-toolbox/releases/tag/v1.0.0",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "topics": [
+        "adb",
+        "android",
+        "android-app",
+        "android-tools",
+        "foss",
+        "kotlin",
+        "material-design",
+        "material-you",
+        "no-root",
+        "one-ui",
+        "privacy",
+        "shizuku"
+      ],
+      "githubStars": 62,
+      "apk": {
+        "name": "android-toolbox-1.0.0.apk",
+        "size": 1177637,
+        "download": "https://github.com/adrielGGmotion/android-toolbox/releases/download/v1.0.0/android-toolbox-1.0.0.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.ACCESS_NETWORK_STATE"
+          },
+          {
+            "name": "android.permission.ACCESS_WIFI_STATE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+          },
+          {
+            "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+          },
+          {
+            "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+          },
+          {
+            "name": "android.permission.PACKAGE_USAGE_STATS"
+          },
+          {
+            "name": "android.permission.POST_NOTIFICATIONS"
+          },
+          {
+            "name": "android.permission.QUERY_ALL_PACKAGES"
+          },
+          {
+            "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+          },
+          {
+            "name": "android.permission.SYSTEM_ALERT_WINDOW"
+          },
+          {
+            "name": "android.permission.USE_BIOMETRIC"
+          },
+          {
+            "name": "android.permission.VIBRATE"
+          },
+          {
+            "name": "android.permission.WAKE_LOCK"
+          },
+          {
+            "name": "android.permission.WRITE_SECURE_SETTINGS"
+          },
+          {
+            "name": "android.permission.WRITE_SETTINGS"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 31,
+        "targetSdkVersion": 36,
+        "downloadCount": 409,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "39c763ba337b867c26334388afc312d8dcbfc692015bba61a1f8fc1616449333"
+        ]
+      },
+      "variants": []
+    },
+    {
+      "name": "debloat-kit",
+      "shortDescription": "Remove preinstalled bloatware and turn off built-in ads on Android phones and Windows PCs.",
+      "longDescription": "Remove preinstalled bloatware and turn off built-in ads on Android phones and Windows PCs.\n\nReview each change, its risks and how to recover. No root needed.\n\nOn Android 11 or newer, it runs on the phone itself.\n\nDownload for Android, Windows, macOS or Linux &nbsp;·&nbsp;\n\nNothing happens until you confirm\n\nEvery app and setting is listed with what will change and how to bring it back. You review the list, then confirm.\n\nUse History to reinstall apps and Block ads to restore settings. Some apps need a manual download. Deleted data cannot be recovered.\n\nEvery catalog app has a rating and a reason. Core system packages are always protected, even when you name them.\n\nOn Android 11 or newer, the phone app works on its own with Shizuku, no computer needed. The same browser page and commands also work from Windows, macOS and Linux.\n\nEach standalone app is one file with Python included. On Android 11 or newer the phone app works on the phone itself. The Windows, macOS and Linux apps open a page in your browser: on Windows for this PC and connected Android phones, on macOS and Linux for connected Android phones. The Windows features need Windows. Check the file and open it with the steps for your system below.\n\nInstall the [PyPI package](https://pypi.org/project/debloat-kit/) with [pipx](https://pipx.pypa.io/stable/installation/) and Python 3.10 or newer. Run these commands in your terminal (PowerShell on Windows).\n\nRun `debloat ui` to open the browser interface. To upgrade, run `pipx upgrade debloat-kit`. If the command is missing, run `pipx ensurepath` and reopen your terminal.",
+      "changelog": "## What's new\n\n### Changed\n\n- The phone app has a new layout. Tabs are in a bar at the bottom of the screen, titles are larger, and touch targets are at least 44 px. The tab bar and the action buttons float on translucent bars. They are solid when the phone's reduce transparency setting is on.\n- Grey text, links and button colors in the browser page and the phone app now meet WCAG AA contrast in light and dark themes.\n\n- Android builds can use a local, checksum-verified UAD-ng catalog. The release process stabilizes Python bytecode and asset ordering. A separate workflow verifies rebuilds and tests updates through Obtainium.\n\n## Download\n\n| File | What it is |\n| --- | --- |\n| [**DebloatKit-v2.3.0.exe**](https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0.exe) | The app for Windows x64. Python is included; nothing to install. |\n| [DebloatKit-v2.3.0.exe.sha256](https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0.exe.sha256) | Checksum to confirm the download is intact. |\n| [**DebloatKit-v2.3.0-linux-x86_64**](https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0-linux-x86_64) | The app for Linux x64 (glibc 2.39 or newer). Android phones only. |\n| [DebloatKit-v2.3.0-linux-x86_64.sha256](https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0-linux-x86_64.sha256) | Checksum for the Linux app. |\n| [**DebloatKit-v2.3.0-macos-arm64**](https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0-macos-arm64) | The app for Macs with Apple silicon. Android phones only. |\n| [DebloatKit-v2.3.0-macos-arm64.sha256](https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0-macos-arm64.sha256) | Checksum for the macOS app. |\n| [**DebloatKit-v2.3.0-android.apk**](https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0-android.apk) | Android 11 or newer, with Shizuku. |\n| [DebloatKit-v2.3.0-android.apk.sha256](https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0-android.apk.sha256) | Checksum for the Android app. |\n\n**SHA-256 (Android)** `c12fcc563cb32f855727a567e930b2ffa57e853163d8d92223c925078194abff`\n\n**SHA-256 (Windows)** `c855e98a55800bbb8e51a1c764996ae9194bf691f306a775a5a0d33c799c5378`\n\n**SHA-256 (Linux)** `43dd9f592228a6f83db0735bd5db74972021545b78b3657cd1052285af180163`\n\n**SHA-256 (macOS)** `17afb1401d344341ec47b3a75eab796ea4bcccbd20b645b159339d3bf44e51e3`\n\nCheck the Windows app in PowerShell before opening it. The two values must match:\n\n```powershell\n(Get-FileHash .\\DebloatKit-v2.3.0.exe -Algorithm SHA256).Hash.ToLower()\n```\n\nOn Linux, check and start the app from the download folder:\n\n```bash\nsha256sum -c DebloatKit-v2.3.0-linux-x86_64.sha256 && chmod +x DebloatKit-v2.3.0-linux-x86_64 && ./DebloatKit-v2.3.0-linux-x86_64\n```\n\nOn macOS, in Terminal in the download folder. The app is not signed by Apple, so the second command lets it run:\n\n```bash\nshasum -a 256 -c DebloatKit-v2.3.0-macos-arm64.sha256 && { xattr -d com.apple.quarantine DebloatKit-v2.3.0-macos-arm64 2>/dev/null; chmod +x DebloatKit-v2.3.0-macos-arm64 && ./DebloatKit-v2.3.0-macos-arm64; }\n```\n\n## Before you start\n\n- The app is not code-signed yet, so Windows SmartScreen may warn. Choose **More info**, then **Run anyway**, only if the checksum matches.\n- Run it as your normal user, not as administrator.\n- Back up personal data first. Removed apps and changed ad settings can be put back from **History** and **Block ads**.\n- Automated tests use simulated phones and PCs; removal and restore are not tested on real devices in CI.\n\n[Windows guide](https://github.com/deba608/debloat-kit/blob/v2.3.0/docs/packaging.md) · [Android guide](https://github.com/deba608/debloat-kit/blob/v2.3.0/docs/android.md#android-in-the-browser) · [Changelog](https://github.com/deba608/debloat-kit/blob/v2.3.0/CHANGELOG.md)\n<!-- release-run-53119665908 -->\n\n## What's Changed\n* Verify android by @deba608 in https://github.com/deba608/debloat-kit/pull/22\n\n\n**Full Changelog**: https://github.com/deba608/debloat-kit/compare/v2.2.1...v2.3.0",
+      "package": "io.github.deba608.debloatkit",
+      "repository": "deba608/debloat-kit",
+      "sourceType": "open_source",
+      "license": "MIT",
+      "shizukuRole": "mandatory",
+      "releaseTag": "v2.3.0",
+      "version": "2.3.0",
+      "versionName": "2.3.0",
+      "publishedAt": "2027-01-01T09:34:00Z",
+      "versionCode": "20300",
+      "icon": "https://raw.githubusercontent.com/deba608/debloat-kit/445e929af93cf9e1f4adf341ce8295824c3c1109/assets/logo-dark.png",
+      "releaseUrl": "https://github.com/deba608/debloat-kit/releases/tag/v2.3.0",
+      "embeddedIcon": "data:image/webp;base64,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",
+      "topics": [
+        "adb",
+        "adblock",
+        "android",
+        "bloatware",
+        "cli",
+        "debloat",
+        "debloater",
+        "pipx",
+        "powershell",
+        "privacy",
+        "pypi",
+        "python"
+      ],
+      "githubStars": 3,
+      "apk": {
+        "name": "DebloatKit-v2.3.0-android.apk",
+        "size": 34441413,
+        "download": "https://github.com/deba608/debloat-kit/releases/download/v2.3.0/DebloatKit-v2.3.0-android.apk",
+        "manifestPermissions": [
+          {
+            "name": "android.permission.INTERNET"
+          },
+          {
+            "name": "moe.shizuku.manager.permission.API_V23"
+          }
+        ],
+        "minSdkVersion": 30,
+        "targetSdkVersion": 37,
+        "downloadCount": 3,
+        "signatureStatus": "verified",
+        "signerSha256Set": [
+          "b5de4f1611ebe4762eeb34eb73d8dfffd5985cad9ed3373ad28f56cf1d0a2e59"
         ]
       },
       "variants": []
