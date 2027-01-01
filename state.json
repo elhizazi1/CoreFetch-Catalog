@@ -314913,7 +314913,7 @@
           "name": "GestureEVO",
           "shortDescription": "支持 Android 7.0 及以上的 ARM64 设备。按功能需要授予无障碍、悬浮窗等权限；部分系统操作需要 Root 或 Shizuku。",
           "longDescription": "支持 Android 7.0 及以上的 ARM64 设备。按功能需要授予无障碍、悬浮窗等权限；部分系统操作需要 Root 或 Shizuku。\n\n配置 JDK 17、Python 3.10+ 和 Android SDK 后运行：\n\nWindows 使用 `gradlew.bat :app:assembleDebug`。所需 Android SDK 组件为 SDK Platform 36、Build Tools 36.0.0、NDK 27.0.12077973 和 CMake 3.22.1。设置 `JAVA_HOME` 和 `ANDROID_HOME`，或在本地 `local.properties` 中配置 `sdk.dir`。\n\n仓库使用 Gradle Wrapper 8.13；首次构建需要联网下载 Gradle、依赖和 Abseil 源码。Python 需支持标准库 `lzma`，可通过 `-PpythonExecutable=/path/to/python` 指定解释器。调试 APK 输出到 `app/build/outputs/apk/debug/`，应用 ID 带 `.debug` 后缀，可与正式版共存。\n\n欢迎提交 Issue 或 Pull Request，请先阅读[贡献指南](CONTRIBUTING.md)和[开发规范](docs/development-guidelines.md)。安全问题请参阅[安全说明](SECURITY.md)。\n\n主项目采用 [GPL-3.0-only](LICENSE)，第三方组件保留各自许可，见 [NOTICE](NOTICE)。",
-          "changelog": "### 新增与优化\n\n- 自由触发器可在「位置与大小」中单独开启「贴边指示线」，调整线宽、颜色和透明度，并实时预览。可用不同样式区分同一侧的多个触发区，默认关闭。\n- 微信默认加入无障碍黑名单。升级后会自动勾选一次，之后可在黑名单中手动移除。\n\n### 修复\n\n- 修复部分设备切换应用时，延迟到达的桌面事件可能让无障碍黑名单误放行指针点击的问题。\n- 修复在轮盘中添加滴答清单等应用的快捷方式时可能闪退的问题。应用提供多个快捷方式创建入口时，可以选择要打开的入口。\n\n### 贡献者\n\n[@LumiaGG](https://github.com/LumiaGG) 完成贴边指示线、微信默认黑名单及前台识别和快捷方式修复。 [#123](https://github.com/LumiaGG/GestureEVO/pull/123) · [#124](https://github.com/LumiaGG/GestureEVO/pull/124) · [#125](https://github.com/LumiaGG/GestureEVO/pull/125) · [#126](https://github.com/LumiaGG/GestureEVO/pull/126)\n\n[@dependabot](https://github.com/apps/dependabot) 更新 GitHub Actions 的 Java 设置依赖。 [#120](https://github.com/LumiaGG/GestureEVO/pull/120)\n\n[完整更新记录](https://github.com/LumiaGG/GestureEVO/compare/v2.2-1206001...v2.2-1210001)",
+          "changelog": "### 新增与优化\n\n- 「设置 → 工具」新增「按压炸词」，默认关闭。启用后可按压屏幕文字进行分词，对选中的词块执行复制、分享、搜索或翻译。支持调整触发灵敏度。无障碍取词超时或未取得文字时，会切换到截图识别。\n- Pin 池的图片菜单新增「编辑」。保存后直接更新原图片，并保留原有位置、置顶、提醒和分类。\n\n### 修复\n\n- 修复部分荣耀设备竖屏启动小窗时，实际尺寸比设置偏小的问题。荣耀设备可在小窗设置中调整「荣耀小窗缩放补偿」。\n\n### 贡献者\n\n[@lehhair](https://github.com/lehhair) 贡献按压炸词。 [#135](https://github.com/LumiaGG/GestureEVO/pull/135)\n\n[@cnsry00-stack](https://github.com/cnsry00-stack) 贡献 Pin 池图片编辑。 [#130](https://github.com/LumiaGG/GestureEVO/pull/130)\n\n[@LumiaGG](https://github.com/LumiaGG) 和 Orange 完成荣耀小窗尺寸修复。 [#136](https://github.com/LumiaGG/GestureEVO/pull/136)\n\n[完整更新记录](https://github.com/LumiaGG/GestureEVO/compare/v2.2-1210001...v2.3-0101001)",
           "icon": "https://raw.githubusercontent.com/LumiaGG/GestureEVO/46845a7ec56ba0999928ae536da8157539a05122/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -314950,18 +314950,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2.2-1210001",
-          "version": "2.2-1210001",
-          "versionName": "2.2-1210001",
-          "versionCode": "261210001",
-          "releaseUrl": "https://github.com/LumiaGG/GestureEVO/releases/tag/v2.2-1210001",
-          "publishedAt": "2026-12-10T15:05:26Z",
+          "releaseTag": "v2.3-0101001",
+          "version": "2.3-0101001",
+          "versionName": "2.3-0101001",
+          "versionCode": "270101001",
+          "releaseUrl": "https://github.com/LumiaGG/GestureEVO/releases/tag/v2.3-0101001",
+          "publishedAt": "2027-01-01T14:26:05Z",
           "apk": {
-            "name": "GestureEVO-2.2-1210001.apk",
-            "id": 860902658,
-            "download": "https://github.com/LumiaGG/GestureEVO/releases/download/v2.2-1210001/GestureEVO-2.2-1210001.apk",
-            "size": 51781142,
-            "sha256": "1e63bbda658e86218f5e304fbe68a943444f3e398d99233b383b44cc5cb9de23",
+            "name": "GestureEVO-2.3-0101001.apk",
+            "id": 984152123,
+            "download": "https://github.com/LumiaGG/GestureEVO/releases/download/v2.3-0101001/GestureEVO-2.3-0101001.apk",
+            "size": 53650120,
+            "sha256": "3201a3af6e20e91306a5419f8f487d7681f54cf2dda93cb161bae205eb443e85",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "e93c4c5d07e28aa5f938e88224362c7d7ef8fb11b9e8d433b2847949d7a3b134"
@@ -315020,7 +315020,7 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 36,
-            "downloadCount": 110
+            "downloadCount": 47
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -588297,8 +588297,8 @@
         {
           "name": "LC Store",
           "shortDescription": "找软件、下旧版、逛开源、管更新、换机导清单 —— 一个干净好用的客户端全部搞定。",
-          "longDescription": "找软件、下旧版、逛开源、管更新、换机导清单 —— 一个干净好用的客户端全部搞定。\n\n装了好几个应用商店还是找不到想要的软件？新版广告太多想退回旧版？想逛 GitHub、LSPosed 或 F-Droid 却觉得找安装包太麻烦？\n\n👉 **立即访问官网下载安装包**：[https://yunyu614.github.io/lc-store/](https://yunyu614.github.io/lc-store/)\n\n👉 **或前往 GitHub Releases 获取 APK**：[Releases 下载页](https://github.com/yunyu614/lc-store/releases/latest)\n\n1. 支持 **Android 8.0 及以上**手机系统（支持 `arm64-v8a` / `armeabi-v7a`）。\n\n2. 前往 [官网下载页](https://yunyu614.github.io/lc-store/) 或 [GitHub Releases](https://github.com/yunyu614/lc-store/releases/latest) 下载 `LCStore-v2.1.1-release.apk` 并安装。\n\n3. 首次打开请阅读用户协议与权限说明；如需下载安装软件，请按系统提示允许 LC Store「安装未知应用」。\n\nLC Store 的诞生离不开以下优秀开源项目与社区生态的启发和支持，特此致谢：\n\n1. **零中转服务器**：LC Store 为纯客户端软件，不设立、不运营、不托管任何第三方应用安装包服务器。\n\n2. **官方源直连**：应用内展示的所有软件信息、截图、评论及安装包，均由您的设备直接连接对应官方应用市场或开源仓库获取。\n\n3. **原包不篡改**：客户端不会对任何第三方安装包进行二次打包、修改或注入。\n\n4. **版权归属**：所有应用、图标、商标及内容的版权均归原厂商或开发者所有。本项目仅供个人学习与技术交流使用，请勿用于商业或非法用途。",
-          "changelog": "**Full Changelog**: https://github.com/yunyu614/lc-store/compare/v3.0.0...v3.0.1",
+          "longDescription": "找软件、下旧版、逛开源、管更新、换机导清单 —— 一个干净好用的客户端全部搞定。\n\n装了好几个应用商店还是找不到想要的软件？新版广告太多想退回旧版？想逛 GitHub、LSPosed 或 F-Droid 却觉得找安装包太麻烦？\n\n👉 **立即访问官网下载安装包**：[https://yunyu614.github.io/lc-store/](https://yunyu614.github.io/lc-store/)\n\n👉 **或前往 GitHub Releases 获取 APK**：[Releases 下载页](https://github.com/yunyu614/lc-store/releases/latest)\n\n1. 支持 **Android 8.0 及以上**手机系统（支持 `arm64-v8a` / `armeabi-v7a`）。\n\n2. 前往 [官网下载页](https://yunyu614.github.io/lc-store/) 或 [GitHub Releases](https://github.com/yunyu614/lc-store/releases/latest) 下载最新 `LCStore-v3.0.2-release.apk` 并安装。\n\n3. 首次打开请阅读用户协议与权限说明；如需下载安装软件，请按系统提示允许 LC Store「安装未知应用」。\n\n4. Root / Shizuku / Dhizuku 安装依赖系统或第三方服务，属于实验性能力；不同 Root 管理器、ROM 和 Android 版本上请先在测试设备验证。\n\nLC Store 的诞生离不开以下优秀开源项目与社区生态的启发和支持，特此致谢：\n\n1. **零中转服务器**：LC Store 为纯客户端软件，不设立、不运营、不托管任何第三方应用安装包服务器。\n\n2. **对应源直连**：应用内展示的软件信息、截图、评论及安装包主要直连对应应用市场或开源仓库；部分源使用镜像或第三方聚合站，具体以源配置为准。\n\n3. **原包不注入**：客户端不会向安装包注入代码或修改其内容；增量更新会由官方基础包与补丁合成，并在源提供摘要时校验。",
+          "changelog": "## LC Store v3.0.2\n\n### 修复\n- 补全 GPL-3.0 LICENSE，新增 THIRD_PARTY_NOTICES.md，修正 README、官网及应用内免责声明/致谢\n- 自更新从 GitHub Release 资产读取 `sha256` digest，并传给下载校验\n- 收藏备份允许无包名的 GitHub 收藏；收藏初始状态改为同时按来源、appId、包名匹配\n- Root 检测改为独立线程读取并设置 3 秒超时，超时后销毁 `su` 进程\n- Android 12+ 后台任务只检查并通知，不再尝试后台下载/安装；移除误导性的“后台自动下载并更新”开关\n- Dhizuku 检查验证设备所有者已激活；第三方安装器等待回执增加 5 分钟超时收敛并保留安装包\n- 来源 Pill 对比度、labelSmall 字号、Dock 选中语义修复\n\n### 行为调整\n- 后台定期任务现在只发更新通知，下载与安装需打开 LC Store 确认。\n- Root / Shizuku / Dhizuku 属于实验性能力，请在测试设备验证后再依赖。\n\n### 验证\n- PR #3 的 GitHub Actions 已通过：`assembleDebug`、`assembleRelease`、`lintDebug`。\n- tag `v3.0.2` 流水线已通过签名校验并生成 Release APK。\n- 按用户要求未在本机运行 Gradle；本版本未做真机回归。\n\n### 下载\n- `LCStore-v3.0.2-release.apk`（21,775,847 字节）\n- SHA-256：`f78f2633b878bb9d27ad37db89644204b150911552ead58b83c7d24df0e42ec9`\n\n### 仍待后续\n- 备份预览与更完整的设置备份范围\n- 完整多语言与剩余硬编码中文清理",
           "icon": "https://raw.githubusercontent.com/yunyu614/lc-store/d36a3e648b37024fe73f2846fae72cc4bc3df66e/app/src/main/res/drawable-nodpi/ic_launcher_art.jpg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -588339,18 +588339,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.0.1",
-          "version": "3.0.1",
-          "versionName": "3.0.1",
-          "versionCode": "331",
-          "releaseUrl": "https://github.com/yunyu614/lc-store/releases/tag/v3.0.1",
-          "publishedAt": "2026-12-31T20:57:42Z",
+          "releaseTag": "v3.0.2",
+          "version": "3.0.2",
+          "versionName": "3.0.2",
+          "versionCode": "332",
+          "releaseUrl": "https://github.com/yunyu614/lc-store/releases/tag/v3.0.2",
+          "publishedAt": "2027-01-01T14:14:50Z",
           "apk": {
-            "name": "LCStore-v3.0.1-release.apk",
-            "id": 980185114,
-            "download": "https://github.com/yunyu614/lc-store/releases/download/v3.0.1/LCStore-v3.0.1-release.apk",
+            "name": "LCStore-v3.0.2-release.apk",
+            "id": 984101382,
+            "download": "https://github.com/yunyu614/lc-store/releases/download/v3.0.2/LCStore-v3.0.2-release.apk",
             "size": 21775847,
-            "sha256": "2d728aa848afc999da5de30a809bfcee2aacec3b11feb1c3b110ec5e556de181",
+            "sha256": "f78f2633b878bb9d27ad37db89644204b150911552ead58b83c7d24df0e42ec9",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "045b5af7698444b620d67c5dc88d564b705e664f8cb8038b5e830555110254b4"
@@ -588408,7 +588408,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 37,
-            "downloadCount": 69
+            "downloadCount": 168
           },
           "variants": []
         }
@@ -670693,6 +670693,94 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-01T20:01:20.296533+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
