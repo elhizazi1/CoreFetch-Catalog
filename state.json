@@ -531489,7 +531489,7 @@
           "name": "A11yMCP",
           "shortDescription": "`Main (Display 0)` · `Virtual (Device Resolution PiP)` · `Desktop (1920×1080 PiP)` automatically toggles focus isolation, with 4-way VD window modes (**`ON (PiP) / Pill / Neon Bubb",
           "longDescription": "`Main (Display 0)` · `Virtual (Device Resolution PiP)` · `Desktop (1920×1080 PiP)` automatically toggles focus isolation, with 4-way VD window modes (**`ON (PiP) / Pill / Neon Bubble / OFF (Headless)`**) and a clean floating **Return to PiP** pill (tap to return, drag to move, long-press to hide).\n\nCollapse PiP into a top-center pill or command-reactive circular neon bubble, and run background VD automation without unlocking Display 0.\n\nRotating Gemini 5-color border on Display 0 (with 1-tap `[■ Stop]`), AMOLED black overlay, and 3 synthesized stereo completion chimes (**Glass / Velvet / Pulse**) with matched haptics.\n\nWorks across Main, Virtual, and Desktop displays with a 26-tool ultra-slim schema, `1005:C \"Store | Free delivery\"` compact lines (auto-aggregating non-clickable card text), piggybacked `ui_diff`, and autonomous Fast↔Full mode switching via `a11y_set_tool_mode`.\n\nIn-place overlay choice/confirm/input dialogs without switching apps, non-blocking CAPTCHA/OTP handover banner, and touch-passthrough pointer with multiline guide banner (`watch_gone`/`watch_text` auto-finish).\n\nUpdate remote headless devices safely via `a11y_self_update` (APK ZIP/DEX & signing certificate verification + atomic detached Shizuku `pm install -r` + automatic `McpAccessibilityService`/`McpBridgeService` recovery), and control the phone hands-free with the unified Text/Vision Local LLM Agent and always-on offline `whisper.cpp` voice overlay.\n\nVolume-Down triple-press killswitch, **3 MCP Security Guards** (`RiskGuard`, sensitive action confirmation sheet, and app screenshot block) with an **Apply to routines** toggle (default: bypass for local/scheduled routines), 26 Korean finance/auth app block preset, **Screen Lease (`Lock` / `Allow`)** toggle under `Control/Status → Display`, and Full-only **Shizuku ON/OFF glass widgets (2×1 & 1×1)**.\n\nBlocks new pairing requests with `HTTP 403`; opens permanently via switch or for 5 minutes when issuing an OTP.\n\nSupports PKCE S256, Device Flow, and 5-minute single-use OTPs with brute-force exponential backoff.\n\nSwitch between public `https://..ts.net` Funnel and private Tailnet mode directly inside the app.\n\nRun saved JS routines with zero AI latency and inspect full-screen scripts/logs.\n\nExtract 5-script text (Korean/Latin/Japanese/Chinese/Devanagari) and exact screen tap coordinates via `a11y_ocr(from_screen=true)` without spending vision tokens. Download from 9 curated GGUF presets (Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B, or custom `.gguf`) in **`Settings → Local LLM`** with **Vulkan → OpenCL → CPU** staged fallback, native GPU/PSS/RSS memory dashboard, non-blocking async model switch/unload, instant-cancel downloads, an autonomous on-device agent controlling all registered `a11y_*` MCP tools (`a11y_local_llm(action=\"agent\")` with a 2-tier tool catalog, on-demand screen capture, `a11y_find_tools`, 1–30 max steps, and log clear), plus **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, and `Last-Event-ID` SSE replay)**.",
-          "changelog": "## A11yMCP v2026.12.30-18\n\n### 주요 변경사항\nRelease v2026.12.30-18: Fix VD auto-mute staying stuck on main display\n\n### 커밋 내역 (v2026.12.30-17..v2026.12.30-18)\n- Fix VD auto-mute staying stuck when launching app on main display (`7dc1e01`)",
+          "changelog": "## A11yMCP v2027.01.01-6\n\n### 주요 변경사항\nRelease v2027.01.01-6: Headless VD idle auto-close (10m/30m/60m/off) and compact single-line max-VD RAM label\n\n### 커밋 내역 (v2027.01.01-5..v2027.01.01-6)\n- Add headless VD idle auto-close and compact max-VD label (v2027.01.01-6) (`1a8fa13`)",
           "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
           "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
           "declaredRequiresShizuku": null,
@@ -531527,18 +531527,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v2026.12.30-18",
-          "version": "2026.12.30-18",
-          "versionName": "2026.12.30-18",
-          "versionCode": "899",
-          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2026.12.30-18",
-          "publishedAt": "2026-12-30T03:31:56Z",
+          "releaseTag": "v2027.01.01-6",
+          "version": "2027.01.01-6",
+          "versionName": "2027.01.01-6",
+          "versionCode": "906",
+          "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2027.01.01-6",
+          "publishedAt": "2026-12-31T21:35:35Z",
           "apk": {
             "name": "a11ymcp-full.apk",
-            "id": 969152963,
-            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2026.12.30-18/a11ymcp-full.apk",
-            "size": 39132645,
-            "sha256": "6074a3004afffcb1bcb1fb929d5e3b04b47acef67ad8d79d4dbee69c183b81c2",
+            "id": 980334639,
+            "download": "https://github.com/djjproject/a11ymcp/releases/download/v2027.01.01-6/a11ymcp-full.apk",
+            "size": 39157221,
+            "sha256": "9253ab2f2685919d162182f18384cf19e98860265e230be687a9ad0b3b8db6da",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
@@ -531679,7 +531679,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 34,
-            "downloadCount": 21
+            "downloadCount": 18
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -666585,6 +666585,94 @@
       "results": {
         "deferred_update_guard": 1,
         "updated": 3
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-01T03:01:31.211575+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
