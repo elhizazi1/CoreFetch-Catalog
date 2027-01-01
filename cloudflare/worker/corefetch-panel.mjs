@@ -5,11 +5,13 @@ import {rolesFor,fetchRoleTarget,readManagers,setManager,adminComments,runModera
 
 const canonicalWorker='https://corefetch.siwane.workers.dev';
 const customOrigin='https://corefetch.siwane.xyz';
+export const verifiedAdminOrigin='https://corefetch-catalog.siwane.workers.dev';
+export const isolatedAdminOrigin=env=>env.COREFETCH_ADMIN_ORIGIN===verifiedAdminOrigin?verifiedAdminOrigin:null;
 const panelOrigins=new Set([canonicalWorker,customOrigin]);
 // A separately named Worker (for example a clean rebuild) may serve the panel from its own workers.dev address,
 // but only when the owner sets PANEL_ORIGIN to exactly that address.
 const ownWorker=/^https:\/\/[a-z0-9][a-z0-9-]{0,62}\.[a-z0-9][a-z0-9-]{0,62}\.workers\.dev$/;
-const allowedOrigin=(origin,env)=>panelOrigins.has(origin)||(origin===String(env.PANEL_ORIGIN||'')&&ownWorker.test(origin));
+const allowedOrigin=(origin,env)=>(origin===isolatedAdminOrigin(env)&&env.COREFETCH_ADMIN_ISOLATED==='true')||panelOrigins.has(origin)||(origin===String(env.PANEL_ORIGIN||'')&&ownWorker.test(origin));
 const root='/panelads', api='/api/ads', session='__Host-cf-ads-session', flow='__Host-cf-ads-flow';
 const managerPath=root+'/managers', commentPath=root+'/comments';
 const oauthHandoffScript=root+'/assets/oauth-handoff.js';
@@ -467,13 +469,17 @@ export function createPanel({fetcher=(...x)=>fetch(...x),rows=candidates,matchOr
       return new Response(content,{headers:{...security,'Content-Type':type,'X-Content-Type-Options':'nosniff'}});
     }
     if(!env.PANEL_GITHUB_CLIENT_ID||!env.PANEL_GITHUB_CLIENT_SECRET||!/^[1-9]\d*$/.test(env.ADMIN_GITHUB_ID||'')||!env.ADS_DB)return fail('لوحة الإدارة غير مهيّأة');
-    const requestOrigin=req.headers.get('Origin');
-    if(expected==='POST'&&((requestOrigin && requestOrigin!=='null' && requestOrigin!==origin)||
-      req.headers.get('Sec-Fetch-Site')==='cross-site'))return fail('الطلب غير مسموح',403);
+    const requestOrigin=req.headers.get('Origin'), fetchSite=req.headers.get('Sec-Fetch-Site');
+    const isolated=env.COREFETCH_ADMIN_ISOLATED==='true'&&origin===isolatedAdminOrigin(env);
+    if(expected==='POST'&&(isolated
+      ? ((fetchSite!==null&&fetchSite!=='same-origin')||
+         (requestOrigin!==origin&&!(requestOrigin==='null'&&fetchSite==='same-origin')))
+      : ((requestOrigin && requestOrigin!=='null' && requestOrigin!==origin)||fetchSite==='cross-site')))
+      return fail('الطلب غير مسموح',403);
     const callback=origin+root+'/callback';
     // Namespace custom-domain sessions without invalidating legacy Worker sessions
     // if the project needs to restore its previous OAuth origin.
-    const sessionHash=id=>hash(origin===customOrigin?customOrigin+':'+id:id);
+    const sessionHash=id=>hash(isolated||origin===customOrigin?origin+':'+id:id);
     try {
       if(path===root+'/login'){
         const state=random(),verifier=random();
