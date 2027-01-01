@@ -606903,9 +606903,9 @@
       "apps": [
         {
           "name": "TypingMeans",
-          "shortDescription": "面向无「输入法」设置入口的 Android 智能手表输入法切换工具。",
-          "longDescription": "面向无「输入法」设置入口的 Android 智能手表输入法切换工具。\n\n仓库地址：https://github.com/xiaoxlh/TypingMeans\n\nadb install -r TypingMeans-v3.1.1.apk\n\nadb shell pm grant com.xiaoxlh.typingmeans android.permission.WRITE_SECURE_SETTINGS\n\n无电脑环境可在手表连接 Wi-Fi 后，通过 Shizuku 或本机 Shell 执行：\n\npm grant com.xiaoxlh.typingmeans android.permission.WRITE_SECURE_SETTINGS\n\n.\\gradlew.bat :app:testDebugUnitTest\n\n.\\gradlew.bat :app:recordRoborazziDebug\n\n.\\gradlew.bat :app:verifyRoborazziDebug\n\n.\\gradlew.bat :app:assembleRelease\n\nRelease 签名参数可在 `local.properties`（参考 `local.properties.example`）或环境变量中配置；未配置时输出未签名包。\n\n本项目以 [Apache License 2.0](LICENSE) 发布。主要依赖：",
-          "changelog": "## TypingMeans v3.1.1",
+          "shortDescription": "面向无「输入法」设置入口的 Android 智能手表输入法切换工具",
+          "longDescription": "面向无「输入法」设置入口的 Android 智能手表输入法切换工具\n\nMany Android smartwatches (both Wear OS and non-Wear OS Chinese watches) strip out the system **Input Method** settings screen, making it hard to switch keyboards after sideloading a new IME. **TypingMeans** writes the default IME directly through `WRITE_SECURE_SETTINGS` in a compact, pure-OLED interface.\n\nadb install -r TypingMeans-v3.1.2.apk\n\nadb shell pm grant com.xiaoxlh.typingmeans android.permission.WRITE_SECURE_SETTINGS\n\nNo PC handy? Use the built-in **Shizuku** one-tap grant inside the **Setup** page, or run the command below from an on-watch shell / ADB Wi-Fi tool:\n\npm grant com.xiaoxlh.typingmeans android.permission.WRITE_SECURE_SETTINGS\n\n许多 Android 智能手表（含 Wear OS 及部分非 Wear OS 国产手表）精简了系统「输入法」设置入口，侧载新输入法后难以切换。**TypingMeans** 在纯粹的 OLED 界面下通过 `WRITE_SECURE_SETTINGS` 直接切换默认输入法。\n\nadb install -r TypingMeans-v3.1.2.apk\n\nadb shell pm grant com.xiaoxlh.typingmeans android.permission.WRITE_SECURE_SETTINGS\n\n无电脑环境可在手表端使用 **Shizuku 一键授权**，或通过本机 Shell 执行：\n\npm grant com.xiaoxlh.typingmeans android.permission.WRITE_SECURE_SETTINGS\n\n.\\gradlew.bat :app:testDebugUnitTest",
+          "changelog": "### 修复\n- 补齐 `AndroidManifest.xml` 中缺失的 `rikka.shizuku.ShizukuProvider` 声明，修复 Shizuku 无法传递 Binder、无法弹出授权请求的问题\n\n### 安装说明\n- 包名：`com.xiaoxlh.typingmeans`（`versionCode 10`）\n- 体积：1.17 MB（1,226,876 B）\n- 支持直接覆盖安装 `v3.1.1`",
           "icon": "https://raw.githubusercontent.com/xiaoxlh/TypingMeans/40b52841fa782b44595a0b3c2dc061b8e285d9af/art/icon.svg",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -606938,18 +606938,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.1.1",
-          "version": "3.1.1",
-          "versionName": "3.1.1",
-          "versionCode": "9",
-          "releaseUrl": "https://github.com/xiaoxlh/TypingMeans/releases/tag/v3.1.1",
-          "publishedAt": "2026-12-27T08:34:53Z",
+          "releaseTag": "v3.1.2",
+          "version": "3.1.2",
+          "versionName": "3.1.2",
+          "versionCode": "10",
+          "releaseUrl": "https://github.com/xiaoxlh/TypingMeans/releases/tag/v3.1.2",
+          "publishedAt": "2027-01-01T01:28:11Z",
           "apk": {
-            "name": "TypingMeans-v3.1.1.apk",
-            "id": 951189191,
-            "download": "https://github.com/xiaoxlh/TypingMeans/releases/download/v3.1.1/TypingMeans-v3.1.1.apk",
+            "name": "TypingMeans-v3.1.2.apk",
+            "id": 981173228,
+            "download": "https://github.com/xiaoxlh/TypingMeans/releases/download/v3.1.2/TypingMeans-v3.1.2.apk",
             "size": 1226876,
-            "sha256": "991c4a420d37d98f36b5e56c9e88464c249864dce0e161514206ad4a1a850869",
+            "sha256": "9c42678cd725b2d7b18966457c51e82b6c7c9b62cb0782e441bbe24c8d7b64e9",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "5863b42cb5410d0dd4adec3a9bf75aa059984013d43b828a80f07f732f60ddc6"
@@ -606970,7 +606970,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 3
+            "downloadCount": 5
           },
           "variants": []
         }
@@ -666755,6 +666755,97 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2608,
+      "totalApps": 960,
+      "sourceTypes": {
+        "open_source": 370,
+        "source_available": 542,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 780,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 917,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 734,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-01T06:01:35.244441+00:00",
+      "checked": 3,
+      "apiRequests": 8,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_incomplete_scan": 1,
+        "unchanged": 1,
+        "updated": 1,
+        "deferred_budget": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
