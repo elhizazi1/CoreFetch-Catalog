@@ -24,7 +24,11 @@ class TestPublicSite(unittest.TestCase):
             site=root/"site"
             run=self.run_builder(data,site)
             self.assertEqual(run.returncode,0,run.stderr)
-            self.assertEqual({p.name for p in site.iterdir()},{"index.html","details.html","catalog.json","release-watch.json","store.css","bootstrap.js","store.js","ar.json","en.json","zh.json","corefetch-icon.png","corefetch-social.png","robots.txt","sitemap.xml","privacy.css","usage.html","about.html","contact.html"})
+            self.assertEqual({p.name for p in site.iterdir()},{"index.html","details.html","catalog.json","release-watch.json","store.css","bootstrap.js","store.js","catalog-ads.js","ar.json","en.json","zh.json","corefetch-icon.png","corefetch-social.png","robots.txt","sitemap.xml","privacy.css","usage.html","about.html","contact.html"})
+            for name in ('index.html','details.html'):
+                html=(site/name).read_text(encoding='utf-8')
+                self.assertNotIn('src="/catalog-ads.js"',html)
+                self.assertNotIn('data-manual-ad-ready',html)
             self.assertIn('property="og:image" content="https://corefetch.siwane.xyz/corefetch-social.png"', (site/"index.html").read_text(encoding="utf-8"))
             self.assertIn('Sitemap: https://corefetch.siwane.xyz/sitemap.xml', (site/"robots.txt").read_text(encoding="utf-8"))
             result=json.loads((site/"catalog.json").read_text())

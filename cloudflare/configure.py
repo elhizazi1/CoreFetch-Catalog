@@ -43,7 +43,7 @@ json.loads(config)
 for path in sorted((source / 'cloudflare/worker').glob('corefetch-*.mjs')):
     shutil.copyfile(path, target / path.name)
 public = target / 'public'
-for asset in ('store.css', 'bootstrap.js', 'store.js', 'ar.json', 'en.json', 'zh.json', 'corefetch-icon.png',
+for asset in ('store.css', 'bootstrap.js', 'store.js', 'catalog-ads.js', 'ar.json', 'en.json', 'zh.json', 'corefetch-icon.png',
               'corefetch-social.png', 'robots.txt', 'sitemap.xml', 'privacy.css', 'usage.html', 'about.html', 'contact.html'):
     shutil.copyfile(source / 'site' / asset, public / asset)
 if not (public / 'index.html').exists():

@@ -414,7 +414,12 @@ let shownDetail=null;
 function openDetail(a,builds=[a],fromPicker=false){
   shownDetail=[a,builds];
   if(!detailPage){location.assign(detailAddress(a));return;}
-  const box=by('detailBody'),labels=badges(a);
+  const body=by('detailBody'), ad=by('detailAd');
+  // Manual slots are dormant in static source. Only an explicitly authorized
+  // server integration may mark them ready; no provider is loaded here.
+  const adReady=ad?.dataset.manualAdReady==='true';
+  let box=adReady?document.createDocumentFragment():body;
+  const labels=badges(a);
   if(cardPlatforms(a).includes('github'))labels.prepend(el('span','badge detail-github','GitHub'));
   labels.classList.add('detail-badges');
   {const vb=vtBadge(a);if(vb)labels.append(vb);}
@@ -483,7 +488,10 @@ function openDetail(a,builds=[a],fromPicker=false){
   if(/^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(a.repo)&&!a.repo.endsWith('/.')&&!a.repo.endsWith('/..'))sources.append(link(t('repository'),'https://github.com/'+a.repo));
   const metrics=detailMetrics(a);
   if(metrics.childElementCount)box.append(metrics);
-  section(box,t('aboutApp'),a.long||a.short);
+  const description=a.long||a.short;
+  section(box,t('aboutApp'),description);
+  const detailBeforeAd=adReady?box:null;
+  if(adReady)box=document.createDocumentFragment();
   if(a.shots.length){const strip=el('div','shots');a.shots.forEach((u,i)=>strip.append(image(u,t('screenshotPrefix')+(i+1))));box.append(el('h3','',t('screenshots')),strip);}
   section(box,t('whatsNew'),a.log);
   const facts=el('div','facts');for(const [k,v] of [[a.iz?t('izzyReference'):a.fd?t('fdroidReference'):a.gl?t('gitlabReference'):t('githubTag'),a.tag],[t('reportedSize'),!a.size?size(a.providerReleaseSize):''],[t('developer'),a.providerPublisher],[t('releaseType'),a.providerChannel],[t('file'),a.apkName],['Version Code',a.code],[t('publishedDate'),time(a.time)],[t('license'),a.license]]){
@@ -530,6 +538,14 @@ function openDetail(a,builds=[a],fromPicker=false){
     const group=el('section','detail-source-group'),heading=el('h3','',t('releaseSource'));
     heading.prepend(glyph('code'));group.append(heading,sources);box.append(group);
   }
+  if(adReady){
+    // Keep the same slot across edition rerenders; never rebuild or refresh
+    // its contents. Display only after a useful, stable app description.
+    if(ad.parentNode!==body)body.append(ad);
+    for(const node of [...body.childNodes])if(node!==ad)node.remove();
+    body.insertBefore(detailBeforeAd,ad);body.append(box);
+    ad.hidden=!(typeof description==='string'&&description.trim().length>=180&&!a.beta&&!a.statusOnly&&!a.unconfirmed&&!a.pendingReview&&!a.downloadReview&&!a.providerChannel);
+  }else if(ad)ad.hidden=true;
   detailRoot.hidden=false;
   document.title=a.n+' · CoreFetch';
   const restore=reloadScroll?.url===location.href&&Number.isFinite(reloadScroll.top)?reloadScroll.top:0;
@@ -646,9 +662,18 @@ function render(){
   else if(grouped&&!categories.length)empty(t('emptyCatalog'),t('emptyCatalogNote'),'',null);
   else by('empty').hidden=true;
   current=result;shown=0;g.replaceChildren();g.scrollLeft=0;
+  const homeAd=by('catalogAd'),tail=by('shelvesTail');
+  // One fixed, separated boundary after three substantial discovery sections.
+  // No slot on filtered/search/list/error pages and no ad refresh on rerender.
+  const placeAd=homeAd?.dataset.manualAdReady==='true'&&grouped&&catalog.length>=12&&categories.length>3;
+  if(homeAd)homeAd.hidden=!placeAd;
+  if(tail){tail.hidden=!placeAd;tail.replaceChildren();}
   if(grouped){
     by('more').hidden=true;by('results').textContent=resultsText(catalog.length);
-    by('shelves').replaceChildren(...categories.map(shelf));
+    if(placeAd&&tail){
+      by('shelves').replaceChildren(...categories.slice(0,3).map(shelf));
+      tail.replaceChildren(...categories.slice(3).map(shelf));
+    }else by('shelves').replaceChildren(...categories.map(shelf));
   }else fill();
 }
 let spotTimer=0,spotlightReady=false;
@@ -953,6 +978,7 @@ function openSharedApp(){
   }
   setNativeLink(null);
   by('detailCover').replaceChildren();
+  by('detailAd').hidden=true;
   by('detailBody').replaceChildren(el('h1','',t('sharedAppNotFound')));
   by('detailBody').firstElementChild.id='detailTitle';
   detailRoot.hidden=false;

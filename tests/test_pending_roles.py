@@ -35,7 +35,7 @@ class PendingRolesTest(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             files = {p.name for p in site.iterdir()}
-            self.assertEqual(files, {"index.html","details.html","catalog.json","release-watch.json","store.css","bootstrap.js","store.js","ar.json","en.json","zh.json","corefetch-icon.png","corefetch-social.png","robots.txt","sitemap.xml","privacy.css","usage.html","about.html","contact.html"})
+            self.assertEqual(files, {"index.html","details.html","catalog.json","release-watch.json","store.css","bootstrap.js","store.js","catalog-ads.js","ar.json","en.json","zh.json","corefetch-icon.png","corefetch-social.png","robots.txt","sitemap.xml","privacy.css","usage.html","about.html","contact.html"})
             page = (site / "index.html").read_text()
             data=json.loads(re.search(r'id="cfPendingData">(.*?)</script>',page,re.S)[1])
             self.assertEqual([app['package'] for app in data['apps']],['org.example.good'])

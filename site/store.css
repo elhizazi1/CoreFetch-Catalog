@@ -835,3 +835,24 @@ html[data-market-loading] :is(.top,.details-top,#heroStatic,.foot,#detail,#openN
 .badge.vt-badge{justify-content:center;white-space:nowrap}
 .badge-grid .badge-capsule.vt-badge{display:inline-flex;align-items:center;justify-content:center;gap:3px}
 .vt-word{overflow:hidden;text-overflow:ellipsis}
+
+
+/* Reserved manual display placements; hidden until a trusted integration
+   marks a specific slot ready. No overlays, sticky ads or app-card imitation. */
+.cf-display-ad{
+  width:min(100%,970px);min-width:0;margin:clamp(2.6rem,6vw,4rem) auto;
+  padding:.8rem clamp(.55rem,2vw,1rem) 1rem;
+  border:1px solid var(--line);border-radius:18px;
+  background:var(--surface);color:var(--muted);
+  display:grid;gap:.6rem;box-sizing:border-box;
+}
+.cf-display-ad[hidden]{display:none!important}
+.cf-display-ad-label{
+  display:block;font-size:.75rem;font-weight:650;text-align:center;
+  line-height:1.35;
+}
+.cf-display-ad-body{min-height:100px;min-width:0;width:100%;display:block}
+.cf-display-ad-body>ins{display:block;max-width:100%;margin-inline:auto}
+@media(min-width:700px){.cf-display-ad-body{min-height:90px}}
+
+.cf-display-ad.cf-ad-empty{display:none!important}
