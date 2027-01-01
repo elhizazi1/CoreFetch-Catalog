@@ -917,3 +917,29 @@ html[data-market-loading] :is(.top,.details-top,#heroStatic,.foot,#detail,#openN
 .badge.vt-neutral{color:var(--muted);border-color:var(--line);background:var(--surface,transparent)}
 .vt-badge .vt-word{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vt-neutral .vt-shield{opacity:.72}
+
+/* Consistent semantic rows throughout discovery, search and provider cards. */
+.badge-stack.badge-grid{
+  container-type:inline-size;grid-auto-flow:row;grid-auto-rows:minmax(23px,auto);
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;inline-size:100%;
+}
+.badge-grid .badge-capsule{
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  min-block-size:23px;padding:3px 3px;min-inline-size:0;
+  font-size:.66rem;line-height:1.2;box-sizing:border-box;
+}
+.badge-grid .badge-capsule.badge-wide{grid-column:1/-1}
+.badge-capsule .badge-text{min-inline-size:0;max-inline-size:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-capsule .badge-icon{width:11px;height:11px;flex:none}
+.badge-flow .badge-capsule{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.provider-copy .badge-grid{justify-content:stretch;justify-items:stretch}
+@container (max-width:128px){
+  /* Never sacrifice labels or enlarge cards merely to fit a decorative glyph. */
+  .badge-grid .badge-capsule:not(.badge-wide) .badge-icon{display:none}
+  .badge-grid .badge-capsule:not(.badge-wide){padding-inline:2px;font-size:.64rem}
+}
+.provider-card .provider-copy{flex:1 1 auto;min-width:0}
+@container (max-width:148px){
+  .badge-grid .badge-capsule:not(.badge-wide) .badge-icon{display:none}
+  .badge-grid .badge-capsule:not(.badge-wide){padding-inline:2px;font-size:.64rem}
+}

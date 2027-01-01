@@ -753,42 +753,91 @@ function cardPlatforms(a){
   if(a.gl)sources.push('gitlab');
   return sources;
 }
-function summaryBadges(a,builds=[a],{grid=true,shortPending=false}={}){
-  const w=el('span','badge-stack'),state=el('span','badge-group'),platforms=el('span','badge-group');
-  const put=(text,cls,to=state)=>to.append(el('bdi','badge badge-capsule '+cls,text));
-  if(a.providerKind){
-    put(providerLabel(a),'publisher-metadata');
-    if(a.providerChannel)put('RC','beta');
-  }else if(a.statusOnly)put(a.unconfirmed?t('unconfirmedBadge'):a.queued?t('inQueue'):a.noApk?t('noStableApk'):t('waitingForApk'),'awaiting');
-  else if(a.beta)put('Beta','beta');
-  else if(shortPending){
-    const pill=el('bdi','badge badge-capsule unclassified',t('unverifiedShort'));
-    pill.title=roleText(a);pill.setAttribute('aria-label',pill.title);state.append(pill);
-  }else put(roleText(a),a.role);
-  const pb=publisherBadge(a);if(pb){pb.classList.add('badge-capsule','badge-trust');state.append(pb);}
-  {const vb=vtBadge(a);if(vb)state.append(vb);}
-  if(a.price==='iap'||a.price==='paid')put(t(a.price==='iap'?'priceIap':'pricePaid'),'price-'+a.price);
-  if(builds.length>1)put(tn('editionCount',builds.length),'edition-count');
-  const available=new Set(builds.flatMap(cardPlatforms));
-  for(const [key,label] of Object.entries(platformNames))if(available.has(key))put(label,'badge-platform platform-'+key,platforms);
-  const pills=[...state.children,...platforms.children];
-  if(pills.length>2){
-    if(pb&&a.publisherMetadataMatched){
-      const full=pb.textContent;
-      pb.textContent=t('verifiedShort');
-      pb.setAttribute('aria-label',full);
-      pb.title=full+' · '+pb.title;
-    }
-    if(grid){
-      w.classList.add('badge-grid');
-      // A badge never wraps: multi-word or long labels take a full row, the rest pair up.
-      const long=x=>/\s/.test(x.textContent.trim())||x.textContent.trim().length>11;
-      for(const x of pills)if(x.classList.contains('vt-badge')||long(x))x.classList.add('badge-wide');
-      const single=pills.filter(x=>!x.classList.contains('badge-wide'));
-      if(single.length%2)single.at(-1).classList.add('badge-wide');
-    }
+// Catalog card badges use semantic rows rather than text length or app-specific exceptions.
+const badgeMarks={
+  mandatory:'M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3',
+  optional:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M8 12l3 3 5-6',
+  secondary:'M5 12h14 M12 5v14',
+  unclassified:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M9.3 9a2.7 2.7 0 1 1 4.7 1.8C12.8 12 12 12.5 12 14m0 3h.01',
+  awaiting:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2',
+  beta:'M8 3h8m-6 0v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M8 15h8',
+  official:'M12 2 5 5v6c0 4.5 3 8 7 10 4-2 7-5.5 7-10V5z M9 12l2 2 4-4',
+  alternative:'M4 7h13m-4-4 4 4-4 4m7 6H7m4-4-4 4 4 4',
+  trust:'M12 2 5 5v6c0 4.5 3 8 7 10 4-2 7-5.5 7-10V5z M9 12l2 2 4-4',
+  declared:'M6 3h8l4 4v14H6z M14 3v5h5 M9 12h6m-6 4h6',
+  'price-iap':'M4 7h16v12H4z M4 10h16 M8 15h3',
+  'price-paid':'M12 3v18 M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8',
+  'edition-count':'M8 3h12v12 M4 7h12v14H4z',
+  github:'M8 7 3 12l5 5m8-10 5 5-5 5m-3-12-2 14',
+  gitlab:'M6 18V7m12 11V9M6 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6 12h4a8 8 0 0 0 8-3',
+  fdroid:'M4 8h16v12H4z M3 4h18v4H3z M9 12h6',
+  izzy:'M12 3 4 7v10l8 4 8-4V7z M4 7l8 4 8-4 M12 11v10',
+  play:'M6 3l14 9L6 21z'
+};
+/* Platform identifiers from Simple Icons (CC0; trademarks belong to their owners). */
+const platformBadgePaths={"github":"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12","gitlab":"m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z","fdroid":"M20.472,10.081H3.528c-0.877,0-1.589,0.711-1.589,1.589v10.59c0,0.877,0.711,1.589,1.589,1.589h16.944 c0.877,0,1.589-0.711,1.589-1.589V11.67C22.061,10.792,21.349,10.081,20.472,10.081z M12,22.525c-3.066,0-5.56-2.494-5.56-5.56 s2.494-5.56,5.56-5.56c3.066,0,5.56,2.494,5.56,5.56S15.066,22.525,12,22.525z M12,12.411c-2.511,0-4.554,2.043-4.554,4.554 S9.489,21.519,12,21.519s4.554-2.043,4.554-4.554S14.511,12.411,12,12.411z M12,20.274c-1.563,0-2.881-1.103-3.221-2.568h1.67 c0.275,0.581,0.859,0.979,1.551,0.979c0.96,0,1.721-0.761,1.721-1.721c0-0.96-0.761-1.721-1.721-1.721 c-0.649,0-1.2,0.352-1.493,0.874H8.805c0.378-1.412,1.669-2.462,3.195-2.462c1.818,0,3.309,1.491,3.309,3.309 C15.309,18.783,13.818,20.274,12,20.274z M23.849,0.396c-0.001,0.001-0.002,0.002-0.002,0.003 c-0.002-0.002-0.004-0.003-0.006-0.005c0.001-0.001,0.002-0.003,0.004-0.004c-0.116-0.137-0.279-0.231-0.519-0.238 c-0.202,0.005-0.391,0.097-0.512,0.259l-1.818,2.353c-0.164-0.058-0.339-0.095-0.523-0.095H3.528c-0.184,0-0.358,0.038-0.523,0.095 L1.187,0.41c-0.121-0.162-0.31-0.253-0.512-0.259c-0.24,0.006-0.403,0.1-0.519,0.238c0.001,0.001,0.002,0.003,0.004,0.004 C0.157,0.395,0.155,0.397,0.153,0.399C0.153,0.398,0.152,0.397,0.151,0.396C0.085,0.474-0.146,0.822,0.139,1.22l1.909,2.471 C1.981,3.867,1.94,4.057,1.94,4.257v3.707c0,0.877,0.711,1.589,1.589,1.589h16.944c0.877,0,1.589-0.711,1.589-1.589V4.257 c0-0.2-0.041-0.39-0.109-0.566l1.909-2.471C24.146,0.822,23.915,0.474,23.849,0.396z M6.904,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787s1.787,0.8,1.787,1.787S7.891,8.228,6.904,8.228z M17.229,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787c0.987,0,1.787,0.8,1.787,1.787S18.216,8.228,17.229,8.228z","play":"M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"};
+function summaryIcon(key){
+  // IzzyOnDroid publishes a small logo for badge usage in its API documentation.
+  if(key==='izzy'){const icon=el('img','badge-icon');icon.alt='';icon.setAttribute('aria-hidden','true');icon.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAADAFBMVEUA0////wAA0v8A0v8A0////wD//wAFz/QA0/8A0/8A0/8A0/8A0v///wAA0/8A0/8A0/8A0/8A0//8/gEA0/8A0/8B0/4A0/8A0/8A0/+j5QGAwwIA0//C9yEA0/8A0/8A0/8A0/8A0/8A0/+n4SAA0/8A0/8A0/+o6gCw3lKt7QCv5SC+422b3wC19AC36zAA0/+d1yMA0/8A0/+W2gEA0/+w8ACz8gCKzgG7+QC+9CFLfwkA0/8A0////wAA0/8A0/8A0/8A0/+f2xym3iuHxCGq5BoA1P+m2joI0vONyiCz3mLO7oYA0/8M1Piq3Ei78CbB8EPe8LLj9Ly751G77zWQ1AC96UYC0fi37CL//wAA0/8A0////wD//wCp3jcA0/+j3SGj2i/I72Sx4zHE8FLB8zak1kYeycDI6nRl3qEA0/7V7psA0v6WzTa95mGi2RvB5XkPy9zH5YJ3uwGV1yxVihRLiwdxtQ1ZkAf//wD//wD//wD//wD//wCn5gf//wD//wD//wD//wD//wAA0/+h4A3R6p8A0/+X1w565OD6/ARg237n9csz2vPz+gNt37V/vifO8HW68B/L6ZOCwxXY8KRQsWRzhExAtG/E612a1Rd/pTBpmR9qjysduKVhmxF9mTY51aUozK+CsDSA52T//wD//wAA0////wD//wBJ1JRRxFWjzlxDyXRc0pGT1wCG0CWB3VGUzSTh8h6c0TSr5CCJ5FFxvl6s4H3m8xML0/DA5CvK51EX1N+Y2gSt4Dag3ChE3fax2ki68yO57NF10FRZnUPl88eJxhuCxgCz5EOLwEGf1DFutmahzGW98x0W1PGk3R154MHE6bOn69qv3gy92oG90o+Hn07B7rhCmiyMwECv1nO+0pQfwrCo57xF2daXsVhKrEdenQAduaee1Bsjr42z5D9RoCXy+QNovXpy2Z5MtWDO/TiSukaF3UtE1K6j3B4YwLc5wXlzpyIK0u5zy3uJqg4pu5RTpkZmpVKyAP8A0wBHcExHcEyBUSeEAAABAHRSTlP///9F9wjAAxD7FCEGzBjd08QyEL39abMd6///8P/ZWAnipIv/cC6B//7////////L/1Dz/0D///////86/vYnquY3/v///5T//v///17///////////////84S3QNB/8L/////////////7r/////NP////9l/////wPD4yis/x7Ym2lWSP+em////0n////////v///////////////////7//7pdGN3Urr6/+v/6aT////+//H/o2P/1v+7r7jp4PM/3p4g////g///K///481LxO///v////9w////8v/////9/p3J///a+P9v/5KR/+n///+p/xf//8P//wAAe7FyaAAABCZJREFUSMdj+E8iYKBUgwIHnwQ3N7cEHxcH+///VayoAE0Dh41qR7aBnCIQ8MsJKHH9/99czYYMWlA0cIkJGjMgAKfq//9RNYzIgLcBWYOTiCgDMhDn+B9bh6LebiWyH6L5UZQzONoAHWSHoqEpDkkDsyKqelv1//9rG1HUN9YihZK9AKp6BkG+/6xNqA5ajhSsCkrIipmYGGRa//9vQXVQXSySBnkWJOUMfn5Myuz/G3hR1NdEIUUchwiy+bkTsg4dbW/fu6W/e1c3XMMy5JiOZkFxUFZo74mgKTqaKXu0+2HqVwkja3BH9kFu361JwcHTfPJD4mdfe8ULAdVRyGlJAcVFfg+CQOozZ4XrJ85+JgwBsVXIGriQw5Tp4ZScezd8JiWnBupru30qwJZa+ZAjmWlC8fUZM4qB6kPnLNSPLMWqQQ5ZQ5aOzs1HmamBaQHzFs6y+qAmJCTE8f9/QgKSBg4DJPWc6zVDQkIC09JkZSPD38kukpExFpT4z67uYI/QwCOOCCK/izvu5CWl6AcEWMnKWml7LWbKZfH9/99UkknQHhGsynDz+65eWXv3/JmJrq5eXienVlRUfH/z8VvCf45soKQIH1yDEQsszrp6gwq9C73T87xcXadKl5TkFev4A/2tygmSBqYXqAYJmK+ZuoJydDR1vP09DA0NOy2kpdML81+U/heCpH1JU3jig7lJ5nKOT4i/t6ZHkqGzs4lJmIVHfrj+JR4HqLQSD0yDkCNEpGNn5ix9D03/eJdElTZdKV2TpNOhkwt8YUlNUgimgV0dLMBvf1gz1MolPd5FRcVNSkpDQ8owJeBCDyIhrIDnOD5QcuIU+3/2QKSs9laQ+noNLS0zLWdtqyP7mBAFAw88TwsJgMuJYweBGjYngtWbmeuZOW+bvNQToUFOAlFqOBk4Ov3/L7Z60/aN0p1tUhpa5nqWlub7C3p2I9QzyAghlUvczOz/1fhzPT3XSIfpSmmYAdVbmm1gV0dSz8DSilpUQsqCddIWIA3meuZaJqdMJZEzl6gRqgZIWZAxUdoizERXN8yi5MltcZTChzMaRQM3JNUWHS8rL/+yaPGvMmvr5ywoGoxtkDWwQ+Pb89ycBeWfGSJeL/la+RS1eOPnRtbQKgMRjZg+t8x6PkP273nWQAoFOPAgaeAThKXAmXMrK39Kmr5fsuBlBqoXfJGLe3VbmHjG9Mczi9T//3h7vygXtcDlQtJg44iQiIjIBRbGPO7gghPJy0ZIxT2HOLIUgwxQzsgYrUR350HSIMaJLidhgKY+mw+pflBDrX8E7OGBjPCAPc76gQFSTqAIiYrb/8dRP4CyosJ/rmwU5XIxHMilt4QBJwsSkBMClxOQULBlkRRwEONmR2kJcDGjADX2/+xO8r5iqjExqmLyrWpcPFRta1BfAwCtyN3XpuJ4RgAAAABJRU5ErkJggg==';return icon;}
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','badge-icon');svg.setAttribute('aria-hidden','true');
+  if(['mandatory','optional','secondary','unclassified','official','alternative'].includes(key)){
+    const hex=document.createElementNS(ns,'path');
+    hex.setAttribute('d','M17,3.34l-10,0l-5,8.66l5,8.66l10,0l5,-8.66l-5,-8.66z');
+    hex.setAttribute('fill','currentColor');hex.setAttribute('fill-opacity','.42');
+    path.setAttribute('d','M16.67,12.53a8.88,8.88 0,0 0,-3.38 0S11,10.93 9.91,11.13A5.75,5.75 0,0 0,7.4 8.44a4.85,4.85 0,0 0,-1.89 2.9,5.62 5.62 0,0 0 -2.76,1.93L7,20.66h7.87a7.85,7.85 0,0 0,0.81 -4.81A3.86,3.86 0,0 0,16.67 12.53Z');
+    path.setAttribute('fill','currentColor');svg.append(hex,path);return svg;
   }
-  w.append(state,platforms);return w;
+  if(Object.hasOwn(platformBadgePaths,key)){
+    path.setAttribute('d',platformBadgePaths[key]);path.setAttribute('fill','currentColor');svg.append(path);return svg;
+  }
+  svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2');
+  svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');path.setAttribute('d',badgeMarks[key]||badgeMarks.unclassified);svg.append(path);return svg;
+}
+function summaryPill(text,cls,icon,full=text){
+  const b=el('span','badge badge-capsule '+cls),label=el('bdi','badge-text',text);label.dir='auto';
+  b.append(summaryIcon(icon),label);b.title=full;b.setAttribute('aria-label',full);return b;
+}
+function summaryBadges(a,builds=[a],{grid=true}={}){
+  const w=el('span','badge-stack '+(grid?'badge-grid':'badge-flow'));
+  const extras=[],sources=[];
+  let primary;
+  if(a.providerKind){
+    const official=a.providerKind==='official';
+    const short=official?t('badgeProviderOfficial'):t('badgeProviderAlternative');
+    const stage=a.providerChannel?' · RC':'';
+    primary=summaryPill(short+stage,'publisher-metadata',official?'official':'alternative',providerLabel(a)+(a.providerChannel?' · '+a.providerChannel:''));
+  }else if(a.statusOnly){
+    const full=a.unconfirmed?t('unconfirmedBadge'):a.queued?t('inQueue'):a.noApk?t('noStableApk'):t('waitingForApk');
+    const short=a.unconfirmed?t('badgeRoleUnknown'):a.queued?t('badgeQueued'):a.noApk?t('badgeNoApk'):t('badgeWaiting');
+    primary=summaryPill(short,'awaiting','awaiting',full);
+  }else if(a.beta)primary=summaryPill('Beta','beta','beta');
+  else{
+    const full=roleText(a),short=a.role==='unclassified'?t('badgeRoleUnknown'):a.role==='secondary'?t('badgeRoleSecondary'):full;
+    primary=summaryPill(short,a.role,a.role,full);
+  }
+  const pb=publisherBadge(a);
+  if(pb)extras.push(summaryPill(a.publisherMetadataMatched?t('verifiedShort'):t('badgeDeclared'),'publisher-metadata badge-trust',a.publisherMetadataMatched?'trust':'declared',pb.title));
+  if(a.price==='iap'||a.price==='paid')extras.push(summaryPill(a.price==='iap'?t('badgeIap'):t('pricePaid'),'price-'+a.price,'price-'+a.price,t(a.price==='iap'?'priceIap':'pricePaid')));
+  if(builds.length>1)extras.push(summaryPill(t('badgeBuilds',{count:count.format(builds.length)}),'edition-count','edition-count',tn('editionCount',builds.length)));
+  const available=new Set(builds.flatMap(cardPlatforms));
+  for(const [key,label] of Object.entries(platformNames))if(available.has(key)){
+    const short=key==='play'?'Play':key==='izzy'?'Izzy':label;
+    sources.push(summaryPill(short,'badge-platform platform-'+key,key,label));
+  }
+  const appendRow=(first,second)=>{
+    if(!first&&!second)return;
+    if(grid&&(!first||!second))(first||second).classList.add('badge-wide');
+    if(first)w.append(first);if(second)w.append(second);
+  };
+  // Primary identity and source always occupy the same row. The scan result has
+  // a fixed full-width row; optional metadata starts on subsequent rows.
+  appendRow(primary,sources.shift());
+  const scan=vtBadge(a);
+  if(scan){if(grid)scan.classList.add('badge-wide');w.append(scan);}
+  const remaining=[...extras,...sources];
+  for(let i=0;i<remaining.length;i+=2)appendRow(remaining[i],remaining[i+1]);
+  return w;
 }
 function lrow(p){
   const a=p.primary,b=el('button','lr'),tx=el('span','t');b.type='button';b.style.setProperty('--h',a.hue);
@@ -800,8 +849,7 @@ function lrow(p){
 }
 function pcard(p,i){
   const a=p.primary,b=el('button','pc'),n=el('b','',a.n);n.dir='auto';b.type='button';b.style.setProperty('--h',a.hue);b.style.setProperty('--i',Math.min(i,8));
-  const pending=a.pendingReview&&a.role==='unclassified'&&!a.beta;
-  b.append(appIcon(a),n,meta(a),summaryBadges(a,p.builds,{grid:!pending,shortPending:pending}));
+  b.append(appIcon(a),n,meta(a),summaryBadges(a,p.builds));
   if(a.awaitingStable&&a.beta)b.append(el('span','card-state',t('noStableApk')));
   b.setAttribute('aria-label',a.n);b.addEventListener('click',()=>openDetail(a,p.builds));return b;
 }
@@ -965,7 +1013,7 @@ function renderProviderCarousel(){
   providerRail.replaceChildren(...providerCatalog.map(p=>{
     const a=p.primary,b=el('button','provider-card'),copy=el('span','provider-copy'),n=el('strong','',a.n);
     b.type='button';n.dir='auto';b.style.setProperty('--h',a.hue);b.setAttribute('aria-label',a.n+t('listSeparator')+providerLabel(a));
-    copy.append(n,meta(a),summaryBadges(a,p.builds,{grid:a.pk!=='eu.darken.porter'}));
+    copy.append(n,meta(a),summaryBadges(a,p.builds));
     b.append(appIcon(a),copy);
     b.addEventListener('click',()=>openDetail(a,p.builds));return b;
   }));
@@ -1145,7 +1193,11 @@ async function loadMarket(startup=fetchMarketCatalog().then(data=>({data}),()=>n
 loadMarket(marketStartup);
 function refreshScanPresentation(){
   const detailOpen=detailPage&&shownDetail&&!detailRoot.hidden;
-  if(catalog&&!detailPage)render();
+  if(catalog&&!detailPage){
+    // Refresh only the provider badges: preserve the current carousel slide and timer.
+    providerCatalog.forEach((project,i)=>providerRail.children[i]?.querySelector('.badge-stack')?.replaceWith(summaryBadges(project.primary,project.builds)));
+    render();
+  }
   if(detailOpen){const y=window.scrollY;openDetail(shownDetail[0],shownDetail[1]);window.scrollTo(0,y);}
 }
 fetch(SCAN_URL,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
