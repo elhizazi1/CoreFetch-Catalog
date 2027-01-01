@@ -889,10 +889,10 @@ function summaryBadges(a,builds=[a],{grid=true}={}){
 function lrow(p){
   const a=p.primary,b=el('button','lr'),tx=el('span','t');b.type='button';b.style.setProperty('--h',a.hue);
   const nm=el('b','',a.n),ds=el('small','',a.short||a.pk);nm.dir=ds.dir='auto';
-  tx.append(nm,ds,meta(a),summaryBadges(a,p.builds,{grid:false}));
+  const heading=el('span','lr-heading'),release=meta(a),info=el('span','lr-info');release.title=release.textContent;heading.append(nm,release);info.append(summaryBadges(a,p.builds,{grid:false}));tx.append(heading,ds,info);
   b.append(appIcon(a),tx);b.setAttribute('aria-label',a.n);b.addEventListener('click',()=>openDetail(a,p.builds));
   const nh=nativeHref(a);if(!nh)return b;
-  const w=el('div','lrw'),o=el('a','open-app',t('openInApp'));o.href=nh;o.setAttribute('aria-label',t('openInApp')+': '+a.n);w.append(b,o);return w;
+  const w=el('div','lrw'),o=el('a','open-app');o.append(glyph('store'),el('span','open-app-label',t('openInApp')));o.href=nh;o.setAttribute('aria-label',t('openInApp')+': '+a.n);w.append(b,o);return w;
 }
 function pcard(p,i){
   const a=p.primary,b=el('button','pc'),n=el('b','',a.n);n.dir='auto';b.type='button';b.style.setProperty('--h',a.hue);b.style.setProperty('--i',Math.min(i,8));
@@ -1060,7 +1060,7 @@ function renderProviderCarousel(){
   providerRail.replaceChildren(...providerCatalog.map(p=>{
     const a=p.primary,b=el('button','provider-card'),copy=el('span','provider-copy'),n=el('strong','',a.n);
     b.type='button';n.dir='auto';b.style.setProperty('--h',a.hue);b.setAttribute('aria-label',a.n+t('listSeparator')+providerLabel(a));
-    copy.append(n,meta(a),summaryBadges(a,p.builds));
+    copy.append(n,meta(a),summaryBadges(a,p.builds,{grid:false}));
     b.append(appIcon(a),copy);
     b.addEventListener('click',()=>openDetail(a,p.builds));return b;
   }));
@@ -1242,7 +1242,7 @@ function refreshScanPresentation(){
   const detailOpen=detailPage&&shownDetail&&!detailRoot.hidden;
   if(catalog&&!detailPage){
     // Refresh only the provider badges: preserve the current carousel slide and timer.
-    providerCatalog.forEach((project,i)=>providerRail.children[i]?.querySelector('.badge-stack')?.replaceWith(summaryBadges(project.primary,project.builds)));
+    providerCatalog.forEach((project,i)=>providerRail.children[i]?.querySelector('.badge-stack')?.replaceWith(summaryBadges(project.primary,project.builds,{grid:false})));
     render();
   }
   if(detailOpen){const y=window.scrollY;openDetail(shownDetail[0],shownDetail[1]);window.scrollTo(0,y);}
