@@ -268204,7 +268204,7 @@
           "name": "CloneCat",
           "shortDescription": "CloneCat manages apps across all Android users on a device work profile, private space, clone/dual apps user and secondary users and pins home screen shortcuts that launch an app i",
           "longDescription": "CloneCat manages apps across all Android users on a device work profile, private space, clone/dual apps user and secondary users and pins home screen shortcuts that launch an app inside another user.\n\nNo root, no PC, no ADB cable. Everything runs on-device through Shizuku.\n\nUser list &middot; apps of a user &middot; picking apps to install into a user\n\nPin a shortcut that opens an app inside another user directly from the launcher.\n\nCloneCat can create work profiles, secondary users and, on Android 12+, clone profiles. The device decides how many of each are allowed and some ROMs refuse clone profiles. Private space can only be created from system Settings.\n\n./gradlew assembleDebug          # build\n\n./gradlew installDebug           # build + install on connected device\n\n./gradlew lint                   # Android lint\n\ncompileSdk 36, targetSdk 36, minSdk 28. Views + viewBinding, no Compose. AGP 9 built-in Kotlin support.\n\nNo account, no ads, no analytics. No internet permission. Everything stays on the device.\n\nCopyright (C) 2026 Ahmet Can Arslan\n\nThis program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.",
-          "changelog": "## Changes\r\n- Create managed, clone (Android 12+) and secondary users from a dialog with a custom name\r\n- New users are started automatically after creation\r\n- File browser per user: list, create, rename, delete, copy between users and share files\r\n- Remove multiple apps at once, with an option to keep app data\r\n- Sync apps: make a user's app list match your selection in one step\r\n- Open an app's system info screen inside any user\r\n- Batch operations (clone, remove) now show progress\r\n- Command log: view, copy and clear the commands CloneCat ran (unlock credentials are hidden)\r\n- Clearer error messages for user limit, restricted users and blocked installs\r\n- R8 enabled for release builds, much smaller APK",
+          "changelog": "## Changes\r\n- Rename users with custom names stored in CloneCat (#15)\r\n- Start and stop buttons on user cards (#13)\r\n- New \"Stop all users\" menu action (#13)\r\n- More profile colors, laid out in a grid (#14)\r\n- User id badge on apps screen shortcuts (#12)\r\n- Flatter floating action buttons\r\n- Fixed status bar icons in light theme\r\n- Fixed user names containing colons being cut off",
           "icon": "https://raw.githubusercontent.com/AhmetCanArslan/CloneCat/240e7396f533628d6ebae8ec04227096ff68fabe/app/src/main/res/mipmap-hdpi/ic_launcher_fg.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -268239,18 +268239,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.5",
-          "version": "1.5",
-          "versionName": "1.5",
-          "versionCode": "7",
-          "releaseUrl": "https://github.com/AhmetCanArslan/CloneCat/releases/tag/v1.5",
-          "publishedAt": "2026-12-17T20:09:18Z",
+          "releaseTag": "v1.6",
+          "version": "1.6",
+          "versionName": "1.6",
+          "versionCode": "8",
+          "releaseUrl": "https://github.com/AhmetCanArslan/CloneCat/releases/tag/v1.6",
+          "publishedAt": "2027-01-01T11:20:41Z",
           "apk": {
-            "name": "CloneCat-1.5.apk",
-            "id": 897609901,
-            "download": "https://github.com/AhmetCanArslan/CloneCat/releases/download/v1.5/CloneCat-1.5.apk",
-            "size": 2749868,
-            "sha256": "cfaf7286f248ee667424d1e3af5961b10d727848d4b4d6810d6498d070de3ab7",
+            "name": "CloneCat-1.6.apk",
+            "id": 983351676,
+            "download": "https://github.com/AhmetCanArslan/CloneCat/releases/download/v1.6/CloneCat-1.6.apk",
+            "size": 2758060,
+            "sha256": "ced37cff5ab81450de19319226207717443bbe9a9a907bb74bbebeade0af0c33",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f91920c261fda3131864843fdbf3b3b393614015d7289d8002051fed89886815"
@@ -268268,7 +268268,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 36,
-            "downloadCount": 489
+            "downloadCount": 38
           },
           "variants": []
         }
@@ -669253,6 +669253,95 @@
         "deferred_update_guard": 1,
         "unchanged": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2611,
+      "totalApps": 964,
+      "sourceTypes": {
+        "open_source": 372,
+        "source_available": 544,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 784,
+        "optional": 176,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 921,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 738,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-01T16:31:20.089339+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
