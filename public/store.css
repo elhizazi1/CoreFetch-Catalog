@@ -933,13 +933,31 @@ html[data-market-loading] :is(.top,.details-top,#heroStatic,.foot,#detail,#openN
 .badge-capsule .badge-icon{width:11px;height:11px;flex:none}
 .badge-flow .badge-capsule{display:inline-flex;align-items:center;justify-content:center;gap:3px}
 .provider-copy .badge-grid{justify-content:stretch;justify-items:stretch}
-@container (max-width:128px){
-  /* Never sacrifice labels or enlarge cards merely to fit a decorative glyph. */
-  .badge-grid .badge-capsule:not(.badge-wide) .badge-icon{display:none}
-  .badge-grid .badge-capsule:not(.badge-wide){padding-inline:2px;font-size:.64rem}
-}
 .provider-card .provider-copy{flex:1 1 auto;min-width:0}
 @container (max-width:148px){
-  .badge-grid .badge-capsule:not(.badge-wide) .badge-icon{display:none}
-  .badge-grid .badge-capsule:not(.badge-wide){padding-inline:2px;font-size:.64rem}
+  .badge-grid .badge-capsule:not(.badge-wide){padding-inline:0;gap:1px;font-size:.60rem}
+  .badge-grid .badge-capsule:not(.badge-wide) .badge-icon{width:9px;height:9px}
+}
+
+/* Compact metadata strip for horizontal cards: two equal cells and a full-width scan status. */
+:is(.shelf-preview.rail,.result-rail)>.pc .badge-stack.badge-grid{
+  inline-size:calc(100% + 6px);max-inline-size:none;gap:3px;
+  grid-auto-rows:minmax(21px,auto);
+}
+:is(.shelf-preview.rail,.result-rail)>.pc .badge-grid .badge-capsule{
+  min-block-size:21px;border-radius:6px;gap:2px;padding:2px 2px;
+  font-size:.63rem;line-height:1.15;font-weight:650;
+  border-color:transparent;
+}
+:is(.shelf-preview.rail,.result-rail)>.pc .badge-grid .badge-icon{
+  width:10px;height:10px;
+}
+:is(.shelf-preview.rail,.result-rail)>.pc .badge-grid .vt-neutral{
+  background:color-mix(in srgb,var(--muted) 9%,var(--surface));
+}
+@container (max-width:130px){
+  :is(.shelf-preview.rail,.result-rail)>.pc .badge-grid .badge-capsule:not(.badge-wide){
+    font-size:.60rem;padding-inline:1px;gap:1px;
+  }
+  :is(.shelf-preview.rail,.result-rail)>.pc .badge-grid .badge-capsule:not(.badge-wide) .badge-icon{width:9px;height:9px}
 }
