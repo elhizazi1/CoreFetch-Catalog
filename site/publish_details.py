@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlsplit
 
 PENDING = re.compile(r'(<script type="application/json" id="cfPendingData">)([^<]*(?:<(?!/script>)[^<]*)*)(</script>)')
-ASSETS = ("store.css", "bootstrap.js", "store.js", "ar.json", "en.json", "zh.json", "corefetch-icon.png", "corefetch-social.png", "robots.txt", "sitemap.xml", "privacy.css", "usage.html", "about.html", "contact.html")
+ASSETS = ("store.css", "bootstrap.js", "store.js", "catalog-ads.js", "ar.json", "en.json", "zh.json", "corefetch-icon.png", "corefetch-social.png", "robots.txt", "sitemap.xml", "privacy.css", "usage.html", "about.html", "contact.html")
 
 
 _RELEASE_REPO = re.compile(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}\Z')
