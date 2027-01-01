@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T20:16:21.851049+00:00",
+  "generatedAt": "2027-01-01T22:31:21.758759+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -95946,21 +95946,21 @@
     },
     {
       "name": "CallFreeze",
-      "shortDescription": "CallFreeze is a CleanBar-style Android utility powered by **Shizuku** (non-root) or **Root** (KernelSU / Magisk / APatch) that makes your phone unreachable for cellular calls (*\"su",
-      "longDescription": "CallFreeze is a CleanBar-style Android utility powered by **Shizuku** (non-root) or **Root** (KernelSU / Magisk / APatch) that makes your phone unreachable for cellular calls (*\"subscriber unavailable\"*) while keeping **mobile data alive** — without Airplane Mode.\n\nThe repository builds cleanly via GitHub Actions (`.github/workflows/android-build.yml`). No keystores or AdMob App/Unit IDs are committed in source control.",
-      "changelog": "Privacy policy link updated.",
+      "shortDescription": "CallFreeze is a lightweight, modern Android utility powered by **Shizuku** (non-root) or **Root** (KernelSU / Magisk / APatch) that blocks incoming cellular calls (*\"subscriber una",
+      "longDescription": "CallFreeze is a lightweight, modern Android utility powered by **Shizuku** (non-root) or **Root** (KernelSU / Magisk / APatch) that blocks incoming cellular calls (*\"subscriber unavailable\"*) while keeping **mobile data alive** — without Airplane Mode.\n\nThe repository builds cleanly via GitHub Actions (`.github/workflows/android-build.yml`). No keystores or AdMob App/Unit IDs are committed in source control.",
+      "changelog": "### What's New\n- **Minimal 4-Tab Floating Glass UI (`Freeze · Apps · Auto · Settings`)**: Removed the manual Presets tab — device-safe presets are now detected silently in the background.\n- **Animated Slide to Freeze / Restore**: Icon-free hero slider with smooth frame-synced animations, cardless inline `SIM` & custom `HR:MIN` timer rows, and clean `SIM 1` / `SIM 2` / `Both` labels (absent SIM slots hide cleanly on single-SIM devices).\n- **New `Auto` Tab & Smart Rules**: Split pure Per-App Freeze (`Apps` tab, 10s exit grace delay) from automation rules — DND Sync, Daily Schedule, **Charging Freeze**, **Low-Battery Restore (≤ 15%)**, **Screen-Off Restore (15m off)**, and **Auto-Heal Watchdog** (re-applies freeze every 3m if OEM resets the mask).\n- **Slide-Over `Logs` Screen (`Settings → Diagnostics → Logs`)**: Live **`Verify Now`** health check plus equal-size `Copy Report` and `Clear` buttons (also clears persisted crash logs).\n\n### Fixes & Improvements\n- Fixed `Verify Now` to check live IMS registration (`mImsRegistered`) so `LTE+NR`-only isn't falsely labeled `\"Frozen\"` while on a call.\n- Removed unused `READ_PHONE_STATE` permission from `AndroidManifest.xml`.\n- Hardened edge cases: No-SIM freeze guard, single-SIM mask failure warning, failed auto-restore safety alerts, `+60s` early-alarm offset, `Emergency Restore` false-success fix, expired `autoOffAtMillis` cleanup, Root reboot re-apply fallback reminder, and frozen-state timer toast hints.\n- Fixed overlay `BackHandler` gating so rapid double-back during exit animations navigates cleanly.\n- Improved Quick Settings Tile subtitle (`SIM 1 · LTE` / `SIM 1&2 · 5G`) and automatic background snapshot backup (removed redundant `Restore Snapshot` row from Home).\n\n### Verification\n- Version: `1.0.4` (`versionCode = 6`) — upgrades cleanly over `v1.0.3` and `1.1.0-test`.\n- Signed APK: `v1 + v2 + v3` (`CallFreeze-v1.0.4.apk`, SHA-256: `ca30e4dac205b71ba8431b1055940f7e9f6e22f37dfc1bf6711926991c8a3520`).\n- Unit tests: 22/22 passed (GitHub Actions run `53169165612`).",
       "package": "com.callfreeze.app",
       "repository": "sachinmandawi/CallFreeze",
       "sourceType": "source_available",
       "license": null,
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.0.3",
-      "version": "1.0.3",
-      "versionName": "1.0.3",
-      "publishedAt": "2026-12-31T11:45:07Z",
-      "versionCode": "4",
+      "releaseTag": "v1.0.4",
+      "version": "1.0.4",
+      "versionName": "1.0.4",
+      "publishedAt": "2027-01-01T17:01:36Z",
+      "versionCode": "6",
       "icon": "https://raw.githubusercontent.com/sachinmandawi/CallFreeze/ce1e8f619c9ec64699b94cdc7000df452bf3b5c4/android-app/app/src/main/res/drawable-hdpi/ic_callfreeze_logo_mono.png",
-      "releaseUrl": "https://github.com/sachinmandawi/CallFreeze/releases/tag/v1.0.3",
+      "releaseUrl": "https://github.com/sachinmandawi/CallFreeze/releases/tag/v1.0.4",
       "embeddedIcon": "data:image/webp;base64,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",
       "topics": [
         "android",
@@ -95978,9 +95978,9 @@
       ],
       "githubStars": 2,
       "apk": {
-        "name": "CallFreeze-v1.0.3.apk",
-        "size": 3464830,
-        "download": "https://github.com/sachinmandawi/CallFreeze/releases/download/v1.0.3/CallFreeze-v1.0.3.apk",
+        "name": "CallFreeze-v1.0.4.apk",
+        "size": 3474817,
+        "download": "https://github.com/sachinmandawi/CallFreeze/releases/download/v1.0.4/CallFreeze-v1.0.4.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_ADSERVICES_AD_ID"
@@ -96008,9 +96008,6 @@
           },
           {
             "name": "android.permission.POST_NOTIFICATIONS"
-          },
-          {
-            "name": "android.permission.READ_PHONE_STATE"
           },
           {
             "name": "android.permission.RECEIVE_BOOT_COMPLETED"
@@ -96042,7 +96039,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 98,
+        "downloadCount": 35,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "1cfce01602c97505b0025a4300af54dc444f826162ab1d6b22f6241d5788321e"
