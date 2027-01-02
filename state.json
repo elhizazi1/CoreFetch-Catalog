@@ -208009,7 +208009,7 @@
           "name": "Tideo Auto Brightness",
           "shortDescription": "A glass-box replacement for Android's adaptive brightness",
           "longDescription": "You taught Android your brightness preferences and it is still wrong. Tideo\nreplaces the opaque on-device ML of stock adaptive brightness with deterministic,\ninspectable math: a tunable lux-to-brightness curve you can see and shape, smooth\nanimated transitions, circadian (time-of-day) scaling, per-context overrides, and\nan optional privileged \"super dimming\" mode that takes the screen below the system\nminimum.\n\nTo use it, first disable the system's stock Adaptive/Auto Brightness\n(Settings > Display), then launch Tideo, complete onboarding, and toggle the main\nservice on from the Dashboard.\n\nFeatures:\n\n* Three-zone perceptual brightness curve with a live, editable graph.\n* Automatic curve fitting: adjust brightness by hand during normal use and, after\n  a handful of points across varied lighting, the wizard suggests a fitted curve.\n* Reactivity control: per-range dead zones that kill sensor jitter without making\n  the screen sluggish.\n* Smooth animated transitions with override detection: drag the system slider and\n  Tideo steps aside, then resumes per your rules.\n* Circadian scaling synced to local sunrise/sunset, shifting the whole curve\n  across the day.\n* Super dimming (privileged): drives Android's Reduce Bright Colors below the\n  hardware floor, plus a PWM-flicker-aware software-dimming mode.\n* Context automation: load profiles automatically by foreground app, time window,\n  location, charging state, Wi-Fi SSID, or day of week.\n* Profiles: five built-in presets plus save / overwrite / factory-restore and\n  JSON import/export.\n* Live Debug scene: a glass-box readout of every runtime variable and decision.\n* Emergency recovery: flip the phone upside-down and shake to force brightness to\n  max with an SOS vibration.\n* Surfaces: foreground-service notification with actions, a Quick Settings tile, a\n  home-screen widget, and a restart after boot or an app update.\n\nPrivilege tiers:\n\nThe core pipeline is fully functional at the BASIC tier, which uses only the\nuser-grantable WRITE_SETTINGS permission. The optional ELEVATED tier unlocks super\ndimming and requires a one-time WRITE_SECURE_SETTINGS grant that YOU perform via\nadb, Shizuku, or root. It is never granted automatically.\n\nAbout the permissions Tideo requests:\n\n* Background location and location: used only by the optional location-aware\n  context rules and the once-a-day sunrise/sunset refresh for circadian scaling.\n* Usage access (PACKAGE_USAGE_STATS): used only by per-app context rules to read\n  the foreground app; granted from a Settings screen, not a runtime dialog.\n* Accessibility service: optional and presentation-only. It draws the debug/context\n  flash overlay system-wide. It does not read screen content and subscribes to no\n  accessibility events. With it off, Tideo falls back to a foreground toast.\n\nPrivacy:\n\nTideo is local-first with no analytics, ads, or accounts. It makes one outbound\nnetwork request, and only as a last resort: if you opt in and enable circadian\nscaling and no on-device location is available, it falls back to a single HTTPS\nrequest to ipwho.is to estimate your city from your public IP. The request names\nonly the app, never your phone's model or Android build. This fallback is off\nby default and can be turned off under Circadian > Date & location. Automatic lookup\nruns at most once per day, and the resolved coordinates are saved only on-device;\nthe user-triggered Use current location action can make an additional request after\non-device location fails. Everything else runs entirely on-device.\n\nTideo is a ground-up Kotlin/Compose rebuild of the Advanced Auto Brightness Tasker\nproject, ported with exact behavioural parity. It is not affiliated with Tasker.",
-          "changelog": "New:\n- Live Debug → Proximity sensor: turn it off if \"Hey Google\" stops responding while the screen is on (some Xiaomi, Redmi and POCO phones) (#170)\n- Monitoring restarts after an app update\n- Live Debug: longer explanations open from the ⓘ buttons, and help text is one size\n- About → Open-source licenses: the libraries and fonts Tideo ships, with their licenses\nPrivacy:\n- the IP location lookup no longer sends your phone's model to ipwho.is\n- the flash overlay receives no window events",
+          "changelog": "## Release commentary\r\nThis release is larger than its sem-ver minor version update implies. In short Tideo looks better (subjectively), supports Traditional Chinese, and has two new opt-in switches in the Live Debug info screen. I need help with one of them. On a related note: Tideo can use Shizuku for a few more permission grants. \r\n\r\n### Experimental fast paths (input needed!)\r\nApp rules now apply near instantaneously as soon as you open a targeted app (through Shizuku), instead of up to 2.5 seconds later. Moreover, with Shizuku or Root, disabling HDR works without requiring a reboot. If these fail, Tideo falls back to the method with the switch off. \r\n\r\nIt works on my OnePlus 13, but I've been hit with the \"works on my phone\" curse a few times already. In order to ensure broader usability there are two new issue templates:\r\n- [It works](https://github.com/faded-penguin021/Tideo-Auto-Brightness/issues/new?template=experimental-works.yml)\r\n- [Something got worse](https://github.com/faded-penguin021/Tideo-Auto-Brightness/issues/new?template=experimental-broke.yml)\r\n\r\nThey're accessible from within Tideo from the Live Debug Info screen under the Experimental fast paths toggle. Please use the faster paths for a while, tap Copy report and then Report on GitHub. The report names your phone and Tideo version, but holds no Wi-Fi name, app name, location or rule name. See #177 for an example of my own. Once I have enough working reports from a variety of brands, I'll be able to confidently turn the fast paths into an opt-out instead of opt-in.\r\n\r\n### Finer brightness steps\r\nIn response to faded-penguin021/AdvancedAutoBrightness#26: The reporter's Pixel 8 Pro, going from 1 to 2 brightness in the app, had the slider move from 0% to ~14%. Android 16 QPR2 added a call that accepts the values in between, and Tideo can now use it when Use finer steps is enabled via the Live Debug Info screen.\r\n\r\nMy own phone refuses the setBrightness method with a SecurityException, so I could only test that Tideo properly falls back to the existing method. The reporter ran a small test app that showed the call works on their Pixel phone, but Tideo itself has never used it on a real phone yet. If you don't see the switch, your phone doesn't offer the method or Brightness scale isn't on 0-255.\r\n\r\n### Other key changes:\r\n- A less sloppy ( in the sense of less AI slop and sloppy design practices) look across the app, including a home screen widget that follows dark/light mode.\r\n- Traditional Chinese, many thanks to @alanchan-io (#175)! Some newer strings still show in English, in Simplified Chinese too (see #143).\r\n- The widget's Reset button now actually resumes after a manual override. It did nothing before (oops).\r\n- \"Try root\" no longer freezes the setup screen while it waits for an answer.\r\n\r\nMore details below in the changelog.\r\n<!-- fdroid-changelog:36 -->\r\n## What's new\r\n\r\nNew:\r\n- a cleaner Dashboard card and plainer labels\r\n- Traditional Chinese\r\n- Live Debug, off by default: finer brightness steps (Android 16 QPR2+); instant app rules (Shizuku) and Disable HDR (Shizuku or root)\r\n\r\nFixes:\r\n- chart labels no longer overlap\r\n- \"Try root\" shows on narrow screens\r\n- selected chips stand out in dark theme\r\n- readable gold and red text\r\n- widget Reset ends a manual change\r\n- Privileged Display pins Apply, asks before dropping edits, and switches stay put\r\n- Gradle 8.14.9\r\n\r\n\r\n## What's Changed\r\n* build(deps): bump the github-actions group with 3 updates by @dependabot[bot] in https://github.com/faded-penguin021/Tideo-Auto-Brightness/pull/172\r\n* Tideo 1.18.0, part 1: calmer look, Traditional Chinese, opt-in fast paths by @faded-penguin021 in https://github.com/faded-penguin021/Tideo-Auto-Brightness/pull/176\r\n* build(deps): bump the github-actions group with 5 updates by @dependabot[bot] in https://github.com/faded-penguin021/Tideo-Auto-Brightness/pull/179\r\n* Tideo 1.18.0, part 2: finer brightness steps by @faded-penguin021 in https://github.com/faded-penguin021/Tideo-Auto-Brightness/pull/178\r\n\r\n\r\n**Full Changelog**: https://github.com/faded-penguin021/Tideo-Auto-Brightness/compare/v1.17.0...v1.18.0",
           "icon": "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/8eae6a5ffbe4684b42bb0978a3c6d06f450787bd/fastlane/metadata/android/en-US/images/icon.png",
           "banner": "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/8eae6a5ffbe4684b42bb0978a3c6d06f450787bd/docs/banner.png",
           "declaredRequiresShizuku": null,
@@ -208029,10 +208029,10 @@
             }
           },
           "screenshots": [
-            "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/8eae6a5ffbe4684b42bb0978a3c6d06f450787bd/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
-            "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/8eae6a5ffbe4684b42bb0978a3c6d06f450787bd/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
-            "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/8eae6a5ffbe4684b42bb0978a3c6d06f450787bd/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
-            "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/8eae6a5ffbe4684b42bb0978a3c6d06f450787bd/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg"
+            "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/2fd47cb91d59be042907f3a590e0b00473ec9171/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+            "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/2fd47cb91d59be042907f3a590e0b00473ec9171/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg",
+            "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/2fd47cb91d59be042907f3a590e0b00473ec9171/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg",
+            "https://raw.githubusercontent.com/faded-penguin021/Tideo-Auto-Brightness/2fd47cb91d59be042907f3a590e0b00473ec9171/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg"
           ],
           "package": "com.tideo.autobrightness",
           "repository": "faded-penguin021/Tideo-Auto-Brightness",
@@ -208061,18 +208061,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.17.0",
-          "version": "1.17.0",
-          "versionName": "1.17.0",
-          "versionCode": "35",
-          "releaseUrl": "https://github.com/faded-penguin021/Tideo-Auto-Brightness/releases/tag/v1.17.0",
-          "publishedAt": "2026-12-14T12:06:11Z",
+          "releaseTag": "v1.18.0",
+          "version": "1.18.0",
+          "versionName": "1.18.0",
+          "versionCode": "36",
+          "releaseUrl": "https://github.com/faded-penguin021/Tideo-Auto-Brightness/releases/tag/v1.18.0",
+          "publishedAt": "2027-01-01T20:08:20Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 879500727,
-            "download": "https://github.com/faded-penguin021/Tideo-Auto-Brightness/releases/download/v1.17.0/app-release.apk",
-            "size": 26360754,
-            "sha256": "3e652f1c4bf8257604d081dcc015ce6ff51e138df4ef9a1210add2d1dab3c904",
+            "id": 985681226,
+            "download": "https://github.com/faded-penguin021/Tideo-Auto-Brightness/releases/download/v1.18.0/app-release.apk",
+            "size": 26724321,
+            "sha256": "50765047094e539a70519523d8be8b27ce365a5fa84c78b91513d28d3f6dda95",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "3d2d9dd10e5cf98b040cc236d9d3ef0d68742fadf94b040f506c0625f8589caf"
@@ -208132,7 +208132,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 36,
-            "downloadCount": 194
+            "downloadCount": 60
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -276228,8 +276228,8 @@
         {
           "name": "FytPlusPlus",
           "shortDescription": "A utility app for FYT-based android headunits, such as 7870, 7862 and alike.",
-          "longDescription": "A utility app for FYT-based android headunits, such as 7870, 7862 and alike.\n\nBest known by DUDOS / DUDUAUTO.\n\nClick an image to see the whole screen\n\nThe leveler and de-esser have a simple mode that works without root. Their advanced modes need root and load an effect into the head unit's audio system (supported units only). A fault there can stop the sound until you reboot, and the app asks before switching it on.\n\nNeeds root. Nothing here is changed unless you choose it.\n\nTools under Settings > Developer\n\nBe noted that it only has been tested with DUDU 7 (UIS7870). I take no responsibility for issues,\n\nalthough nothing worse than simply the feature to not working should occur.\n\n1. Download and install the latest APK from [releases](https://github.com/MrEAlderson/FytPlusPlus/releases)\n\n2. Select root (recommended), Shizuku or ADB under **Settings > Access**\n\n1. You don't know what to do? Then use [adb-auto-enable](https://github.com/mouldybread/adb-auto-enable). HOWEVER: Root is needed for all features ([how to root DUDU 7](HowTo-Root.md)), although this is the simplest way to get most out of FYT++ going",
-          "changelog": "### New\r\n* Low battery warning: warns when the car battery drops below a limit you choose, with a history of the last 7 days\r\n* Tunnel positioning: keeps your position moving with the car's speed when GPS is lost, for every navigation app. Needs a Raise Hyundai/Kia canbox that reports speed. The advanced mode needs root and Vector (LSPosed)\r\n* Privacy (root): GPS assistance from public stations near you instead of a server in China, internet check without Huawei, and a block for the DUDU File Manager's sharing, which is open to everyone on the same Wi-Fi without a password\r\n* Dead sound fix (root): brings the sound back when the sound chip loses its settings, for example while the engine starts. Only for units with the AK7739 sound chip\r\n* DUDU settings as an app of its own, to open them from any launcher (under Default launcher)\r\n* Real sleep (experimental, root and Vector): lets the processor sleep while the car is parked, to save the car battery (under Settings > Developer)\r\n* More tools under Settings > Developer: microphone test, call diagnostics, Wi-Fi lab, canbox update retry (experimental), and canbox extras for the Hyundai i30 PD with a Raise canbox and patched firmware\r\n\r\n### Changed\r\n* Features are now grouped into System, Stability and Sound. Diagnostics and \"Keep alive during sleep\" moved to Settings > Developer\r\n* Extra Dim fix and Wi-Fi with Bluetooth start earlier after a full boot\r\n* Loudness compensation: the normal volume can be set with a slider\r\n* Canbox logger: can keep recording in the background and writes everything to files\r\n* \"Keep alive during sleep\" uses the notification access by default. The keyboard service stands in while that access is missing\r\n\r\n### Fixed\r\n* Advanced de-esser and leveler had no effect while another app, such as the stock music player, used an audio effect of its own\r\n* Advanced de-esser and leveler were switched back to the simple mode after a temporary root problem\r\n* Android Auto popup fix and \"Keep DUDU usable\" could fail to start after a reboot\r\n* Speed-adaptive volume: the curve did not follow the finger after the first change\r\n* A root command that hangs no longer holds up other features\r\n* In-app updates no longer fail on units that need longer than 30 seconds to install",
+          "longDescription": "A utility app for FYT-based android headunits, such as 7870, 7862 and alike.\n\nBest known by DUDOS / DUDUAUTO.\n\nAnd there's a lot more to discover, see the full list below.Click an image to see the whole screen\n\nThe leveler and de-esser have a simple mode that works without root. Their advanced modes need root and load an effect into the head unit's audio system (supported units only). A fault there can stop the sound until you reboot, and the app asks before switching it on.\n\nNeeds root. Nothing here is changed unless you choose it.\n\nTools under Settings > Developer\n\nBe noted that it only has been tested with DUDU 7 (UIS7870). I take no responsibility for issues,\n\nalthough nothing worse than simply the feature to not working should occur.\n\n1. Download and install the latest APK from [releases](https://github.com/MrEAlderson/FytPlusPlus/releases)\n\n2. Select root (recommended), Shizuku or ADB under **Settings > Access**\n\n1. You don't know what to do? Then use [adb-auto-enable](https://github.com/mouldybread/adb-auto-enable). HOWEVER: Root is needed for all features ([how to root DUDU 7](HowTo-Root.md)), although this is the simplest way to get most out of FYT++ going",
+          "changelog": "## Changes\n* Fix flickering module status in tunnel positioning (e48b3f4)\n* Easy root improvements (deb5b10)\n* Added languages, easy root improvements (64e1ef8)\n* TBT improvements (3687e4b)\n* Easy root (d043212)\n* Same look for all warnings and errors, clearer texts (a55ba20)\n* Speed-adaptive volume: car speed and enhanced smoothness (da9bd9f)\n* README (3e2b864)\n\n**Full Changelog**: https://github.com/MrEAlderson/FytPlusPlus/compare/v1.2...v1.3",
           "icon": "https://raw.githubusercontent.com/MrEAlderson/FytPlusPlus/41029ca589ba88e650c6861618f045cdae5f9864/app/src/main/ic_launcher-playstore.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -276261,18 +276261,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.2",
-          "version": "1.2",
-          "versionName": "1.2",
-          "versionCode": "10200",
-          "releaseUrl": "https://github.com/MrEAlderson/FytPlusPlus/releases/tag/v1.2",
-          "publishedAt": "2026-12-22T21:22:18Z",
+          "releaseTag": "v1.3",
+          "version": "1.3",
+          "versionName": "1.3",
+          "versionCode": "10300",
+          "releaseUrl": "https://github.com/MrEAlderson/FytPlusPlus/releases/tag/v1.3",
+          "publishedAt": "2027-01-01T20:22:59Z",
           "apk": {
-            "name": "FytPlusPlus-v1.2.apk",
-            "id": 924007990,
-            "download": "https://github.com/MrEAlderson/FytPlusPlus/releases/download/v1.2/FytPlusPlus-v1.2.apk",
-            "size": 3940473,
-            "sha256": "e16c0ddd27c32b5baee0a61da71157768a2d7ad484a92593cc9b0ccaca472c51",
+            "name": "FytPlusPlus-v1.3.apk",
+            "id": 985712978,
+            "download": "https://github.com/MrEAlderson/FytPlusPlus/releases/download/v1.3/FytPlusPlus-v1.3.apk",
+            "size": 5486567,
+            "sha256": "6c079488565ac72e0ad15fc4a8299b0fac4cb3aef2a9b12302483d21b440290e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "a07d6c13ef87cc6299aa581a6511d7756b31b88351a85c82e38b97e70a398bbe"
@@ -276336,6 +276336,9 @@
                 "name": "de.marcely.fytplusplus.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               },
               {
+                "name": "de.marcely.fytplusplus.permission.SMOOTH_VOLUME"
+              },
+              {
                 "name": "de.marcely.testauto.permission.NAVIGATION"
               },
               {
@@ -276344,7 +276347,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 37,
-            "downloadCount": 29
+            "downloadCount": 3
           },
           "variants": []
         }
@@ -671516,6 +671519,94 @@
     },
     {
       "at": "2027-01-02T00:31:32.639759+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T01:31:21.248318+00:00",
       "checked": 2,
       "apiRequests": 4,
       "newRepositories": 0,
