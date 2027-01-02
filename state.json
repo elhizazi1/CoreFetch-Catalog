@@ -270156,8 +270156,8 @@
         {
           "name": "morphe-download-helper",
           "shortDescription": "the requested package/version/build, and hands it back through Morphe's open",
-          "longDescription": "the requested package/version/build, and hands it back through Morphe's open\n\n`DOWNLOAD_ORIGINAL_APK` intent contract.\n\nIt is a downloader, not a patcher. It never installs, modifies, or uploads an app on its own.\n\nwritten with AI coding agents from natural-language prompts, then reviewed, built,\n\nAI output is not accepted blindly: changes go through unit tests, both release\n\nbuilds, and emulator/device checks before a release. The maintainer remains\n\nresponsible for the final code, review, and releases. Bug reports and pull\n\nrequests are handled against the same standards; please do not assume a change is\n\nsafe just because an AI generated it.\n\nABI, and archive type before handing a file to Morphe.\n\nUptodown, F-Droid, Aptoide, Appteka, and GitHub releases are tried in your chosen\n\norder. You can also pin a direct manual link to one package.",
-          "changelog": "## Morphe Download Helper 3.5\n\n\nFirst stable release of 3.5. Includes every change from 3.5-rc.1 through rc.6,\nplus the French, Polish, and Simplified Chinese translation updates.\n\n### Added\n\n- **APKMirror variant picker**: the optional **Ask when variants are available**\n  mode shows the compatible variants before downloading, with format, ABI,\n  minimum Android, DPI, size, signer, and build code. Automatic mode remains the\n  default, and the picker currently supports APKMirror only.\n- Simplified Chinese and Polish translations. The French translation is synced\n  with the complete 3.5 string set.\n\n### Changed\n\n- Automatic APKMirror selection now infers the build code when Morphe sends\n  none, prefers an exact-code ABI bundle over a universal APK when split\n  archives are allowed, and removes `forcebaseapk` so the full bundle\n  downloads. In normal mode this means requests such as Google Photos download\n  the smaller compatible ABI bundle instead of the universal APK.\n- XAPK/APKS/APKM requests now ask the enabled API sources for a split archive\n  before accepting a plain APK. APKMirror and GitHub plain assets, plus the\n  APKCube/Uptodown web flows, are deferred to the second pass. APKPure's\n  standalone base-APK endpoint stays out of split-request fallbacks.\n- When APKCube asks for a press-and-hold check, the helper scrolls the hold\n  control into view and pulses a yellow outline around it. The hold remains a\n  real user touch; the helper does not bypass the verification.\n- Settings now describes the APK variant mode and its current APKMirror-only\n  limitation.\n\n### Fixed\n\n- The variant picker now uses a scrollable Material dialog, so vertical swipes\n  scroll the variant list instead of moving the window.\n- Validated downloads cached before the variant-selection change are ignored,\n  and advanced mode bypasses the validated APK cache, so an old universal APK\n  cannot be served ahead of the new smaller-variant selection.\n- APKCube reads the app version from the captured download filename and rejects\n  a different build before downloading it, instead of downloading the whole\n  file and failing validation afterwards.\n- Failed split-aware APK requests now say that no source had the requested\n  version and build, instead of incorrectly claiming Morphe required a\n  standalone APK.\n- Uptodown's standalone APK is now used on the plain-APK pass, so an app that\n  Uptodown only publishes as a plain APK can still resolve.\n\n### Upgrade note\n\nBuilds before 3.3.0-rc.3 still need the one-time reinstall described in\n[SIGNING.md](SIGNING.md). Builds from 3.3.0 onward update in place.\n\nThanks to @a120065232, @nightznero, @foXaCe, and @ComoEstaisAmigos for the\ntranslation and split-search contributions.",
+          "longDescription": "the requested package/version/build, and hands it back through Morphe's open\n\n`DOWNLOAD_ORIGINAL_APK` intent contract.\n\nIt is a downloader, not a patcher. It never installs, modifies, or uploads an app on its own.\n\nwritten with AI coding agents from natural-language prompts, then reviewed, built,\n\nAI output is not accepted blindly: changes go through unit tests, both release\n\nbuilds, and emulator/device checks before a release. The maintainer remains\n\nresponsible for the final code, review, and releases. Bug reports and pull\n\nrequests are handled against the same standards; please do not assume a change is\n\nsafe just because an AI generated it.\n\nABI, and archive type before handing a file to Morphe.\n\nAPKCube, Uptodown, F-Droid, Aptoide, Appteka, and GitHub releases are tried in your\n\nchosen order. You can also pin one or more direct manual links per package, with URL",
+          "changelog": "## Morphe Download Helper 3.6\n\n\nFirst stable release of 3.6. Includes every change from 3.6-rc.1 through rc.6,\nplus the new official-source, manual-link, cleanup, recovery, and diagnostics\nimprovements.\n\n> **Upgrade note for builds before 3.3.0-rc.3:** those builds were signed with\n> temporary GitHub Actions debug keys and cannot update in place. Open the\n> helper and use **Settings → Backup → Export configuration**, uninstall the\n> helper once, install 3.6, then restore the backup. Download history and cached\n> APKs are removed by the uninstall; Morphe Manager and your patches are not\n> affected. Full steps: [SIGNING.md](SIGNING.md). Builds from 3.3.0 onward\n> update in place.\n\n### Added\n\n- **Manual patched marks** in the Patches tab for installed apps whose patch\n  state cannot be read, with an opt-in backup switch that is off by default.\n- **Official app sources**: added DeepSeek, Qwen, Signal, Session, and Status to\n  the official registry. **Official site** is now a normal source in the source\n  list with enable/disable, ordering, and Test support instead of a hidden\n  last-resort fallback.\n- **Desktop version** link on Home and in the README for the cross-platform\n  desktop helper.\n- **Scan patched APK** with VirusTotal from Downloads or Settings → Security,\n  using the existing opt-in VirusTotal settings.\n- **Share log via dpaste**: creates a 7-day unlisted paste from the sanitized\n  helper log, copies the link automatically, and offers Copy/Open/Share actions.\n- **Share diagnostics via dpaste** on the download failure screen, reusing the\n  same sanitized upload flow and auto-copying the link.\n- **Multiple manual links per package** with `{version}`, `{versionCode}`, and\n  `{abi}` URL placeholders. Preferred manual links are tried before other\n  sources, including for split-archive requests.\n- **Background retention cleanup**: alarms remove expired files without waiting\n  for the helper to be opened, and Storage shows the next scheduled cleanup.\n  New installs default to **Internal app cache** and **Delete after 1 hour**;\n  existing installs keep their previous effective defaults.\n- **Recover cached APKs** in Settings → Storage scans cache folders,\n  `Downloads/Morphe Helper`, and the custom folder; validated archives are\n  restored to the cache and download history.\n- **Source details**: deferred sources now show `DEFERRED` with the reason; tap\n  a source row for status, timing, and Try/Retry actions.\n- **CI translation validation** checks XML validity, duplicate keys, placeholder\n  parity, and translation coverage.\n\n### Changed\n\n- APKMirror variant selection skips rows whose ABI the device cannot run, uses\n  exact ABI matching, and keeps universal rows as fallback.\n- APKPure selects assets using `native_code` and device ABI order, and downloads\n  are checked for native-library ABI compatibility before hand-off.\n- Deferred split-search sources are retried on the plain-APK pass instead of\n  being treated as already attempted.\n- Dutch, Turkish, and Spanish were auto-translated for the 3.6 additions; newer\n  strings fall back to English until community translators update them.\n\n### Fixed\n\n- Log exports no longer replace a single numeric build-code entry such as\n  `versionCodes=[80600112]` with `<redacted-ip>` while still redacting bracketed\n  IPv6 addresses.\n- The Home **Morphe** status chip refreshes when returning to the helper, so a\n  stale **Morphe not installed** badge no longer stays after install/uninstall.\n- Cancelling a download now stops immediately instead of retrying APKPure or\n  continuing to the plain-APK pass, removing misleading cancellation errors.\n- Manual links marked **Try before other sources** are no longer deferred behind\n  split-capable sources when Morphe requests a split archive and the link is a\n  plain APK.\n- Official-site APKs and cache recovery now handle archive metadata safely.\n\nThanks to @nightznero, @StarDust-rs, @ComoEstaisAmigos, @nvbangg, and the\ntranslation contributors for reports, suggestions, and fixes.",
           "icon": "https://raw.githubusercontent.com/GeneralZyonix/morphe-download-helper/874a4d43dbda9c99eef2f98d0f0139792901738f/app/src/main/res/drawable-hdpi/ic_launcher.png",
           "banner": "https://raw.githubusercontent.com/GeneralZyonix/morphe-download-helper/874a4d43dbda9c99eef2f98d0f0139792901738f/docs/branding/readme-banner-patch-pass-current.png",
           "declaredRequiresShizuku": null,
@@ -270190,18 +270190,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v3.5",
-          "version": "3.5",
-          "versionName": "3.5",
-          "versionCode": "131",
-          "releaseUrl": "https://github.com/GeneralZyonix/morphe-download-helper/releases/tag/v3.5",
-          "publishedAt": "2026-12-11T10:01:29Z",
+          "releaseTag": "v3.6",
+          "version": "3.6",
+          "versionName": "3.6",
+          "versionCode": "138",
+          "releaseUrl": "https://github.com/GeneralZyonix/morphe-download-helper/releases/tag/v3.6",
+          "publishedAt": "2027-01-02T12:44:38Z",
           "apk": {
-            "name": "MorpheDownloadHelper-v3.5-universal-noicon.apk",
-            "id": 864776973,
-            "download": "https://github.com/GeneralZyonix/morphe-download-helper/releases/download/v3.5/MorpheDownloadHelper-v3.5-universal-noicon.apk",
-            "size": 4114621,
-            "sha256": "65219a086b12557dfd0b051db71eaf138e63fac348c4bfedde194802a4143537",
+            "name": "MorpheDownloadHelper-v3.6-universal-noicon.apk",
+            "id": 989629160,
+            "download": "https://github.com/GeneralZyonix/morphe-download-helper/releases/download/v3.6/MorpheDownloadHelper-v3.6-universal-noicon.apk",
+            "size": 4182602,
+            "sha256": "563ddd9d5efd439a82ff1b5534570fdc9879f8a9273d63a627326b492f59fcc4",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "0048a4775b8a58326fcb0882e8f894e00f89000c76e7a0c8de4f5f9f45cdb947"
@@ -270247,17 +270247,17 @@
             ],
             "minSdkVersion": 23,
             "targetSdkVersion": 35,
-            "downloadCount": 1970
+            "downloadCount": 463
           },
           "variants": [
             {
-              "name": "MorpheDownloadHelper-v3.5-universal.apk",
-              "id": 864776976,
-              "download": "https://github.com/GeneralZyonix/morphe-download-helper/releases/download/v3.5/MorpheDownloadHelper-v3.5-universal.apk",
-              "size": 4114635,
-              "sha256": "554392d79a42ff7b0ba828220c4333570cb4a41048e50918d0350d83683cd7e2",
-              "versionCode": "131",
-              "versionName": "3.5",
+              "name": "MorpheDownloadHelper-v3.6-universal.apk",
+              "id": 989629157,
+              "download": "https://github.com/GeneralZyonix/morphe-download-helper/releases/download/v3.6/MorpheDownloadHelper-v3.6-universal.apk",
+              "size": 4182592,
+              "sha256": "a18496569ed1f7bf718a3ee88ce127f2f25b00e8fc02cd69b61b19853233d5e8",
+              "versionCode": "138",
+              "versionName": "3.6",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "0048a4775b8a58326fcb0882e8f894e00f89000c76e7a0c8de4f5f9f45cdb947"
@@ -270303,7 +270303,7 @@
               ],
               "minSdkVersion": 23,
               "targetSdkVersion": 35,
-              "downloadCount": 3195
+              "downloadCount": 748
             }
           ],
           "publisherMetadataMatched": false
@@ -678630,6 +678630,94 @@
     },
     {
       "at": "2027-01-02T18:31:22.879274+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2623,
+      "totalApps": 976,
+      "sourceTypes": {
+        "open_source": 376,
+        "source_available": 551,
+        "source_unverified": 39,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 793,
+        "optional": 179,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 932,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 750,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T19:16:26.742453+00:00",
       "checked": 1,
       "apiRequests": 2,
       "newRepositories": 0,
