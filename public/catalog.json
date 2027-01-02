@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T06:31:25.929879+00:00",
+  "generatedAt": "2027-01-02T06:46:19.731663+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -62277,26 +62277,26 @@
       "name": "kiosk-satellite",
       "shortDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.",
       "longDescription": "Kiosk Satellite is an Android app designed for dedicated Home Assistant kiosks, with native Voice Satellite support, synchronized music playback and photo screensavers.\n\nKiosk Satellite is fully local, source available and free for personal, non-commercial use.\n\nDownload · Get started · Docs · Ground Control\n\n&bull; **Native voice control:** Kiosk Satellite is a Home Assistant Assist satellite on its own, with [Voice Satellite](https://kiosksatellite.com/docs/voice-satellite/) built in: ten skins, timers, announcements and wake word detection that works with the screen off or, with background listening enabled, while another app is open. Nothing to install in Home Assistant.\n\n&bull; **Dashboard performance:** Optional [optimizations](https://kiosksatellite.com/docs/optimizations/) reduce unnecessary dashboard updates and pause rendering during screensavers to lower CPU and GPU usage on older devices. Voice and the Home Assistant connection stay active.\n\n&bull; **[Native dashboards](https://kiosksatellite.com/docs/native-dashboards/):** Dashboards drawn directly by Kiosk Satellite with no WebView in between, so they open fast and scroll smoothly, even on an Echo Show 5. Start from a template filled with your own entities, then change it in the editor on the kiosk or in the remote admin. Skins and cards from [plugins](https://kiosksatellite.com/docs/plugins/) give them a look of their own.\n\n&bull; **[Music playback](https://kiosksatellite.com/docs/sendspin/):** Synchronized Music Assistant audio through Sendspin, AirPlay from an iPhone, iPad or Mac and the option to follow a Home Assistant or Sonos player. The full-screen Now Playing view shows album art, playback controls and supported lyrics, and the [Music Library](https://kiosksatellite.com/docs/music-library/) browses Music Assistant, Home Assistant or Sonos and plays on any speaker.\n\n&bull; **Screensavers:** [Immich albums](https://kiosksatellite.com/docs/immich/), local photos, clocks, weather mood and a live night sky, with motion, face or presence detection to wake the kiosk.\n\n&bull; **[Motion, face and person detection](https://kiosksatellite.com/docs/camera/):** The device camera detects motion and faces on the device itself. Motion wakes the screen when someone walks up and holds off the screensaver while the room is in use. Face detection wakes it only when someone looks at the screen, so people walking past leave the screensaver up. Person detection uses the built-in sensor on supported devices. Motion and person also show up in Home Assistant as sensors for your automations.\n\n&bull; **Home Assistant integration:** The built-in [ESPHome connection](https://kiosksatellite.com/docs/esphome/) exposes screen controls, volume and device sensors. An optional Bluetooth proxy relays nearby Bluetooth devices to Home Assistant.\n\n&bull; **Remote administration:** Configure the app, view live screenshots, read logs and back up settings from a browser. [Fleet management](https://kiosksatellite.com/docs/fleet/) shares configuration profiles and coordinates updates across multiple kiosks.\n\n&bull; **Intercom:** Make voice or video calls between kiosks or broadcast to all kiosks at once using the [Intercom](https://kiosksatellite.com/docs/intercom/) feature. Kiosks are auto discovered in the local network.",
-      "changelog": "## What's new in Kiosk Satellite 2027.1.1\r\n\r\nThis update makes **KS-Wake** better at hearing accents and voices from across the room and lets you upload your own KS-Wake models. It also adds a new Calendar **Week** view with an hour grid, different entities per kiosk on shared Native Dashboards, looping Compass views and brightness levels below 1%.\r\n\r\n### New Feature: Per kiosk entities on Native Dashboards\r\n\r\n- **One dashboard for every room.** A dashboard shared by several kiosks can show a different entity on each one, such as the temperature of its room or its own battery. Turn on **Per kiosk** next to **Entity** in a card's settings and pick an entity for each kiosk.\r\n- **A fallback for the rest.** **Other kiosks** covers every kiosk without its own pick. Leave it empty to hide the card on those kiosks.\r\n- **Works in lists too.** Entities on Glance, Entities, Badges and Mini graph cards have the same switch.\r\n\r\nIt is off by default and only appears when you have more than one kiosk. See [Per kiosk entities](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#per-kiosk-entities) for details.\r\n\r\n### New Feature: Calendar Week view with an hour grid (#2252)\r\n\r\n- **Events placed by time.** Each event is placed and sized by its start and end time. Overlapping events sit side by side and a line marks the current time.\r\n- **Side panel for today.** See today's weather, all-day events, your next event and the rest of the day while you look at any week. The panel also has a small month to jump to another week and a switch for each calendar. Touch and hold a switch to show only that calendar.\r\n- **Add events from the grid.** Tap an empty hour to start a new event there. This needs **Allow adding and editing events**.\r\n\r\nYou can hide the side panel and each kiosk remembers your choice. Phones, short screens such as the Echo Show 5 and tablets in portrait keep the previous week layout. See [Week view](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/calendar.md#week-view) for details.\r\n\r\n### New Feature: Native Dashboard views in Compass (#2247)\r\n\r\n- **Pick a view for each slot.** Each slot in the Compass layout can now open a specific view of a Native Dashboard. You can also place several views of the same dashboard around the center.\r\n- **Return to each kiosk's own view.** **Return when idle** has a new **Default view** option that takes each kiosk back to the view it opened on.\r\n- **Keep a layout per room.** Fleet Management now syncs the Compass layout only when **Include the dashboard** is on. The other **Navigation** settings can sync without it.\r\n- **More places to pick a view.** Now Playing's **After dismissing** setting and plugin settings can also use Native Dashboard views.\r\n\r\nSee [Navigation](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/navigation.md) for details.\r\n\r\n### Improvements\r\n\r\n- **Better wake word detection in KS-Wake.** All the bundled models are updated. They are better with German, Austrian, Swiss, Dutch and Flemish accents and from across the room. They also reject more TV, music and everyday phrases that start with \"okay\".\r\n- **Noise suppression is now off by default.** Speech recognition and Voice Match work better with unfiltered audio. The update turns it off once on every kiosk and echo cancellation stays on. You can turn it back on under **Settings > Screen & Audio > Microphone settings** if your microphone has a steady hiss or hum. See [Noise Suppression](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/microphone.md#noise-suppression) for details.\r\n- **Loop views in Compass (#2253).** With views on both sides of the center, a swipe past the last view now takes you to the last view on the opposite side. It works in rows and columns and is on by default. Turn it off with **Loop views** under **Settings > Navigation > Compass options**.\r\n- **Brightness below 1% (#2274).** Brightness sliders now have stops at 0.4% and 0.8% for bedside clocks that are still too bright at 1%. The adaptive brightness curve also accepts decimals below 1%.\r\n- **Hide the volume control (#2275).** **Show volume control** is a new switch for Now Playing and another one for the Music Library. Use them to hide the on-screen volume on a kiosk that children can reach. The device's volume buttons keep working.\r\n- **Volume of each speaker in a group (#2269).** When the kiosk's player is in a Music Assistant group, the Mini media player card shows a speaker group button instead of the mute icon. It opens a volume slider for the group and one for each speaker.\r\n- **Albums per scheduled screensaver (#2259).** Each **Immich Media** entry in the schedule can now show its own albums. Entries follow the **Immich Media** page by default. See [Schedule](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/screensavers.md#schedule) for details.\r\n- **Cover tilt and group members (#2255).** More info for a cover now has a tilt control. Cover groups list each cover with its own slider. See [More info](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#more-info) for details.\r\n- **Popups from other Native Dashboards (#2267).** A card can now open a popup that belongs to another dashboard with a link such as `ks://dashboard/weather#forecast`. See [Popups](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/native-dashboards.md#popups) for details.\r\n- **Stop word in the Wake Word settings (#2264).** A new **Stop word** row shows the phrase to say for the engine you picked, such as **Ok Stop** with KS-Wake. Say it on its own, without the wake word.\r\n- **Plugin overlays over other apps.** Plugins can now show overlays over other apps, such as a clock over a TV streaming app. The review before an install tells you when a plugin can do this and it needs the **Display over other apps** permission. See [Overlays over other apps](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/overlays.md#overlays-",
+      "changelog": "## What's new in Kiosk Satellite 2027.1.2\r\n\r\nThis update improves all the bundled **KS-Wake** models and introduces the **KS-Wake Improvement Program**, which lets you submit false positives and near misses from your kiosk to help make KS-Wake more accurate. It also hides lyrics on radio stations.\r\n\r\n### New Feature: Improved KS-Wake models\r\n\r\n- **Fewer false activations.** The models reject more breathing in quiet rooms, keyboard and mouse clicks, background TV and game dialogue.\r\n- **More ways to say it.** They work better when you say the wake word fast, pause between its two words or pronounce \"okay\" as \"uh-kay\".\r\n- **Every bundled model is updated.** This covers **Okay Nabu**, **Hey Jarvis**, **Alexa**, **Hey Luna**, **Ok Nova** and the **Ok Stop** stop word.\r\n\r\nThe new models come with the update and there is nothing to set up.\r\n\r\n### New Feature: KS-Wake Improvement Program\r\n\r\n- **Help improve KS-Wake.** Open **Settings > Voice Satellite > Wake word diagnostics** on the device or in Remote Admin, press **Join** and accept how recordings are used. Joining also turns on wake word diagnostics.\r\n- **Submit what KS-Wake got wrong.** Press the upload button next to a recording, listen to it and press **Submit**. Send false positives, where the kiosk activated but nobody said the wake word. Send near misses too, where someone said the wake word but the kiosk did not activate. Please don't submit correct detections.\r\n- **Anonymous and always your choice.** Nothing is sent unless you pick a recording and press **Submit**. Your name, your kiosk's name, your accounts and your IP address are not stored. The IP address is only used to look up your country and region, which help with accents.\r\n- **Leave at any time.** Press **Leave** to hide the upload buttons. Wake word diagnostics stays on until you turn it off and recordings you already submitted are kept.\r\n\r\nOnly recordings of KS-Wake wake words can be submitted. See [Submitting recordings to improve KS-Wake](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/microphone.md#submitting-recordings-to-improve-ks-wake) for everything a submission holds.\r\n\r\n### Improvements\r\n\r\n- **Lyrics hidden on radio stations (#2277).** Stations don't report where a song is, so the lyrics used to sit on the last line of every song. To show them anyway, turn off **Hide lyrics on radio stations** under **Settings > Media Player > Lyrics**. Their timing is approximate. See [Lyrics](https://github.com/jxlarrea/kiosk-satellite/blob/main/docs/sendspin.md#lyrics-1) for details.\r\n- **More accurate wake word diagnostics recordings.** With KS-AEC, the recordings used to come from the audio prepared for speech recognition. They now come from the same audio KS-Wake scored.\r\n- **Nested lists in plugin settings (#2280).** A plugin's list settings can now show what each row's nested list holds on its second line, such as **Person, Car** under a camera. See [Pickers, lists and conditions](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/creating-plugins.md#pickers-lists-and-conditions) for details.\r\n\r\n### Fixes\r\n\r\n- **Photo details changing before the photo on Home Assistant Media (#2279).** On slow devices such as the Echo Show 5, the date and camera details of the next photo could show for several seconds over the previous one. They now change together with the photo.\r\n\r\n### Thank you for your support\r\n\r\nPlease consider supporting my work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea). I test everything on real hardware, which means buying devices to reproduce issues and check changes across different manufacturers and Android flavors. Your contributions help cover those purchases and make that testing possible.",
       "package": "me.jxl.kiosk_satellite",
       "repository": "jxlarrea/kiosk-satellite",
       "sourceType": "source_available",
       "license": "NOASSERTION",
       "shizukuRole": "mandatory",
-      "releaseTag": "2027.1.1",
-      "version": "2027.1.1",
-      "versionName": "2027.1.1",
-      "publishedAt": "2027-01-01T14:24:53Z",
-      "versionCode": "427",
+      "releaseTag": "2027.1.2",
+      "version": "2027.1.2",
+      "versionName": "2027.1.2",
+      "publishedAt": "2027-01-02T01:13:36Z",
+      "versionCode": "428",
       "icon": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
       "banner": "https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/14b75b743dd20e762260d00558a648a4a64a5782/app/remote-ui/static/ks_banner_dark.svg",
-      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2027.1.1",
+      "releaseUrl": "https://github.com/jxlarrea/kiosk-satellite/releases/tag/2027.1.2",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 3286,
       "apk": {
-        "name": "kiosk-satellite-2027.1.1.apk",
-        "size": 277195102,
-        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2027.1.1/kiosk-satellite-2027.1.1.apk",
+        "name": "kiosk-satellite-2027.1.2.apk",
+        "size": 277413433,
+        "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2027.1.2/kiosk-satellite-2027.1.2.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -62430,7 +62430,7 @@
         ],
         "minSdkVersion": 24,
         "targetSdkVersion": 36,
-        "downloadCount": 164,
+        "downloadCount": 92,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -62438,11 +62438,11 @@
       },
       "variants": [
         {
-          "name": "kiosk-satellite-2027.1.1.arm64-v8a.apk",
-          "size": 119452145,
-          "versionCode": "427",
-          "versionName": "2027.1.1",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2027.1.1/kiosk-satellite-2027.1.1.arm64-v8a.apk",
+          "name": "kiosk-satellite-2027.1.2.arm64-v8a.apk",
+          "size": 119473868,
+          "versionCode": "428",
+          "versionName": "2027.1.2",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2027.1.2/kiosk-satellite-2027.1.2.arm64-v8a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -62576,18 +62576,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1533,
+          "downloadCount": 987,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2027.1.1.armeabi-v7a.apk",
-          "size": 100792313,
-          "versionCode": "427",
-          "versionName": "2027.1.1",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2027.1.1/kiosk-satellite-2027.1.1.armeabi-v7a.apk",
+          "name": "kiosk-satellite-2027.1.2.armeabi-v7a.apk",
+          "size": 100879572,
+          "versionCode": "428",
+          "versionName": "2027.1.2",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2027.1.2/kiosk-satellite-2027.1.2.armeabi-v7a.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -62721,18 +62721,18 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 1195,
+          "downloadCount": 745,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
           ]
         },
         {
-          "name": "kiosk-satellite-2027.1.1.x86_64.apk",
-          "size": 109811150,
-          "versionCode": "427",
-          "versionName": "2027.1.1",
-          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2027.1.1/kiosk-satellite-2027.1.1.x86_64.apk",
+          "name": "kiosk-satellite-2027.1.2.x86_64.apk",
+          "size": 109966905,
+          "versionCode": "428",
+          "versionName": "2027.1.2",
+          "download": "https://github.com/jxlarrea/kiosk-satellite/releases/download/2027.1.2/kiosk-satellite-2027.1.2.x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_COARSE_LOCATION"
@@ -62866,7 +62866,7 @@
           ],
           "minSdkVersion": 24,
           "targetSdkVersion": 36,
-          "downloadCount": 41,
+          "downloadCount": 43,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "2a77134ce11f65ba9d08bed669fdcb742a25633c5665a6135aeca30040b068fc"
@@ -74965,26 +74965,26 @@
       "name": "A11yMCP",
       "shortDescription": "`Main (Display 0)` · `Virtual (Device Resolution PiP)` · `Desktop (1920×1080 PiP)` automatically toggles focus isolation, with 4-way VD window modes (**`ON (PiP) / Pill / Neon Bubb",
       "longDescription": "`Main (Display 0)` · `Virtual (Device Resolution PiP)` · `Desktop (1920×1080 PiP)` automatically toggles focus isolation, with 4-way VD window modes (**`ON (PiP) / Pill / Neon Bubble / OFF (Headless)`**) and a clean floating **Return to PiP** pill (tap to return, drag to move, long-press to hide).\n\nCollapse PiP into a top-center pill or command-reactive circular neon bubble, and run background VD automation without unlocking Display 0.\n\nRotating Gemini 5-color border on Display 0 (with 1-tap `[■ Stop]`), AMOLED black overlay, and 3 synthesized stereo completion chimes (**Glass / Velvet / Pulse**) with matched haptics.\n\nWorks across Main, Virtual, and Desktop displays with a 26-tool ultra-slim schema, `1005:C \"Store | Free delivery\"` compact lines (auto-aggregating non-clickable card text), piggybacked `ui_diff`, and autonomous Fast↔Full mode switching via `a11y_set_tool_mode`.\n\nIn-place overlay choice/confirm/input dialogs without switching apps, non-blocking CAPTCHA/OTP handover banner, and touch-passthrough pointer with multiline guide banner (`watch_gone`/`watch_text` auto-finish).\n\nUpdate remote headless devices safely via `a11y_self_update` (APK ZIP/DEX & signing certificate verification + atomic detached Shizuku `pm install -r` + automatic `McpAccessibilityService`/`McpBridgeService` recovery), and control the phone hands-free with the unified Text/Vision Local LLM Agent and always-on offline `whisper.cpp` voice overlay.\n\nVolume-Down triple-press killswitch, **3 MCP Security Guards** (`RiskGuard`, sensitive action confirmation sheet, and app screenshot block) with an **Apply to routines** toggle (default: bypass for local/scheduled routines), 26 Korean finance/auth app block preset, **Screen Lease (`Lock` / `Allow`)** toggle under `Control/Status → Display`, and Full-only **Shizuku ON/OFF glass widgets (2×1 & 1×1)**.\n\nBlocks new pairing requests with `HTTP 403`; opens permanently via switch or for 5 minutes when issuing an OTP.\n\nSupports PKCE S256, Device Flow, and 5-minute single-use OTPs with brute-force exponential backoff.\n\nSwitch between public `https://..ts.net` Funnel and private Tailnet mode directly inside the app.\n\nRun saved JS routines with zero AI latency and inspect full-screen scripts/logs.\n\nExtract 5-script text (Korean/Latin/Japanese/Chinese/Devanagari) and exact screen tap coordinates via `a11y_ocr(from_screen=true)` without spending vision tokens. Download from 9 curated GGUF presets (Hammer 2.1 1.5B/3B, mcp-dispatch Qwen3 1.7B, Qwen 3 1.7B/4B, Qwen 2.5 1.5B, EXAONE 3.5 2.4B, Gemma 4 E2B/E4B, or custom `.gguf`) in **`Settings → Local LLM`** with **Vulkan → OpenCL → CPU** staged fallback, native GPU/PSS/RSS memory dashboard, non-blocking async model switch/unload, instant-cancel downloads, an autonomous on-device agent controlling all registered `a11y_*` MCP tools (`a11y_local_llm(action=\"agent\")` with a 2-tier tool catalog, on-demand screen capture, `a11y_find_tools`, 1–30 max steps, and log clear), plus **MCP Streamable HTTP (`2025-03-26`, `Mcp-Session-Id`, `GET/DELETE /mcp`, and `Last-Event-ID` SSE replay)**.",
-      "changelog": "## A11yMCP v2027.01.01-6\n\n### 주요 변경사항\nRelease v2027.01.01-6: Headless VD idle auto-close (10m/30m/60m/off) and compact single-line max-VD RAM label\n\n### 커밋 내역 (v2027.01.01-5..v2027.01.01-6)\n- Add headless VD idle auto-close and compact max-VD label (v2027.01.01-6) (`1a8fa13`)",
+      "changelog": "## A11yMCP v2027.01.02-4\n\n### 주요 변경사항\nRelease v2027.01.02-4: Fix a11y_global_action (back/home/recents) display_id routing on extra headless virtual displays\n\n### 커밋 내역 (v2027.01.02-3..v2027.01.02-4)\n- Fix a11y_global_action back/home/recents routing to extra headless VDs (v2027.01.02-4) (`f72b955`)",
       "package": "com.djjproject.a11ymcp",
       "repository": "djjproject/a11ymcp",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v2027.01.01-6",
-      "version": "2027.01.01-6",
-      "versionName": "2027.01.01-6",
-      "publishedAt": "2026-12-31T21:35:35Z",
-      "versionCode": "906",
+      "releaseTag": "v2027.01.02-4",
+      "version": "2027.01.02-4",
+      "versionName": "2027.01.02-4",
+      "publishedAt": "2027-01-02T01:31:26Z",
+      "versionCode": "911",
       "icon": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/logo.svg",
       "banner": "https://raw.githubusercontent.com/djjproject/a11ymcp/236cfdf9e0ee296688b468593a18d39653fd48b6/docs/hero_banner.jpg",
-      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2027.01.01-6",
+      "releaseUrl": "https://github.com/djjproject/a11ymcp/releases/tag/v2027.01.02-4",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 20,
       "apk": {
         "name": "a11ymcp-full.apk",
-        "size": 39157221,
-        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2027.01.01-6/a11ymcp-full.apk",
+        "size": 39161317,
+        "download": "https://github.com/djjproject/a11ymcp/releases/download/v2027.01.02-4/a11ymcp-full.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -75121,7 +75121,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 34,
-        "downloadCount": 18,
+        "downloadCount": 30,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "ffbfd557b7782be98f53f8aa8893dc4369692a6ebb11cd0eff60d76f006ec814"
