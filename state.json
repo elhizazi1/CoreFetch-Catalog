@@ -260076,7 +260076,7 @@
           "name": "Pocket XR",
           "shortDescription": "A spatial desktop for AR glasses, run from your Android phone.",
           "longDescription": "A spatial desktop for AR glasses, run from your Android phone.\n\nFree, open source, no ads, no accounts.\n\nor download the APK from GitHub Releases\n\n▶ Watch the full demo video (46 s)\n\nPocket XR turns a phone and a pair of AR glasses into a multi-window workspace. It started on XREAL glasses, and\n\nthanks to community testers it now runs on more XREAL models, on VITURE glasses and, experimentally, on RayNeo\n\nglasses. Your apps float around you as windows you can move, resize, curve and push back. Head tracking keeps them in\n\nplace as you look around, and the phone becomes a trackpad, a Spatial Mouse you point, or you use your hands. On the\n\nXREAL Aura's puck (Android XR) it opens your computers' screens as windows and runs PC VR.\n\nThis list only says what someone has actually seen working. Thanks to everyone who tested and posted.\n\nHand tracking reads a camera on the glasses. Where it has been seen working:\n\nstill uses it), so on that firmware hand tracking can't see your hands, and no setting from the phone turns it back",
-          "changelog": "## What's changed\n\n- **Pocket XR should no longer close by itself on some Snapdragon phones while the Space is open.** Google Play's crash reports show it on recent Samsung phones with Android 17, such as the Galaxy S26 Ultra and Z Fold8. The graphics driver crashed while Pocket XR asked it when a frame was finished. Pocket XR now asks Android instead. It runs as smoothly as before on an XREAL Aura with a Galaxy Z Flip 7, which is not a Snapdragon phone, so the crash itself was not seen happening here.\n- **The picture should no longer go missing when the glasses switch back to 3D.** After Steady mode was turned off on an XREAL Aura with a Galaxy Z Flip 7, Samsung DeX took the Space back behind its own desktop and only DeX's background was left. Pocket XR now notices and brings the Space forward again. Tried on the same Aura and phone: DeX took the Space back twice in a short test, and the picture returned within about two seconds both times.\n- **Ready for phones with 16 KB memory pages.** One library, used to pair Pocket XR's helper with your phone, could crash on them. It is now a newer version that is built for them. Pairing again and starting the helper worked on a Galaxy Z Flip 7.\n\n## Verification\n\n- Signed with the Pocket XR release key (SHA-256 `33:EA:D4:CD:FA:C9:57:16:96:AB:CB:2A:EA:44:65:89:1C:30:ED:1D:82:57:12:78:A4:A5:4B:87:0B:A2:93:AD`).\n- Built and signed on GitHub from commit `572a4fb4`: the core and app tests ran with no failures, and the NPU check passes. The 16 KB check passes for the Google Play version. The APK below still has two libraries for NPU hand tracking that don't pass it, the same two as in 1.9.12. This build itself has not been tried on a phone or glasses yet. The same changes were tried in a test build.\n- `pocketxr-1.9.13-423.apk` SHA-256 `a318ef5f1f6a43a0473929f78cbbd853305e0695824bae4b9826cf0dc79dcb8c`.",
+          "changelog": "## What's changed\n\n- **Your voice can reach a Mac.** A PC screen has a new Microphone setting, off by default. Turn it on, and what the glasses or phone hear goes to a Mac with Pocket XR, so a voice app there can hear you. The Mac needs BlackHole, a free virtual microphone, and Pocket XR for Mac 0.5.27 or later. Asked for by a tester with an XREAL Aura, who tried it with the Aura's puck: apps on the Mac heard them with no echo. The voice was choppy at times. Not tried on other glasses or on a phone.\n- **Turning your head should no longer tilt the windows on a VITURE Luma Ultra.** If the Space started while the glasses faced down, Pocket XR could mix up turning and tilting, and remember it. It now keeps the right directions, and drops a wrong choice it saved earlier. Made by StarshipHull, who tried it on a Luma Ultra with a VITURE Neckband Pro.\n- **A Glasses Bridge that Android won't link to Pocket XR is no longer tried over and over.** This only happens when the two come from different builds, such as a test build next to the released bridge. Android's refusal showed on the glasses each time. Also by StarshipHull, tried on the same glasses. Not tried with the official app and bridge together.\n- **Wallpapers should no longer be made again each time you pick them.** A scene that your phone is too slow to keep moving is shown as a still picture, and that picture was never saved. It now is, and comes back in about a second. Reported by a tester with a Galaxy S20 and a VITURE Luma. Not tried on a phone yet.\n- **Aurora should move on slower phones, and other scenes should not stop so easily.** Where Aurora's lights take the phone too long to draw, Pocket XR now draws them less finely before it gives up and shows a still picture. A scene that is only a little slow for a few seconds, like Night sky on the same Galaxy S20, goes on moving. Not tried on a phone yet.\n- **One more cause of a vivo phone locking should be gone.** With Steady mode on, opening a window could still lock the phone, because the window changed size just as it opened. It now gets a new display then too, as every other size change has since 1.9.4. Found in the 1.9.13 logs from Anton Kravchenko's vivo V2562, where it happened once. Not tried on a phone yet.\n- **Pocket XR should no longer ask for Shizuku once you've removed it.** If you used Shizuku with an earlier version, Pocket XR kept using it and asked you to install it again after you uninstalled it. It now moves to its own helper, which you pair once. Reported by a VITURE Pro 2 user on Reddit. Not tried on a phone yet.\n\n## Verification\n\n- Signed with the Pocket XR release key (SHA-256 `33:EA:D4:CD:FA:C9:57:16:96:AB:CB:2A:EA:44:65:89:1C:30:ED:1D:82:57:12:78:A4:A5:4B:87:0B:A2:93:AD`).\n- Built and signed on GitHub from commit `18adb14f`. This build itself has not been tried on a phone or glasses yet.\n- `pocketxr-1.9.14-427.apk` SHA-256 `8e492d256062f170e2be73f3b3b8cac02562be570618528f427b73cd88561845`.",
           "icon": "https://raw.githubusercontent.com/pocket-xr/pocket-xr/114e223aba0b5e04d6ea3d5ada0b09325bea1679/docs/brand/pocket-xr-logo-1024.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -260112,18 +260112,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRpADAABXRUJQVlA4IIQDAABwFwCdASqAAIAAPj0ejUQiIaGUCQTAIAPEsYN8QoIapxf8BNeOqP6b6pv9l5kvSv8wHnB6bp6AHlr+zh+5HpR18d7P4BxkmMyf4bOpCHteP6n2CMxoC6+ix1EFfNpNLrKpR+Ss48cHEzrFMUktgVrSfbTY3oxQ/XVuUhQrKQToymSRuxXjdTabVbhAexA17uf5srNe2nCJwhSFRwjiLj73WDI/8XFYPrHQnNzADv+qdbDCugIoC/SsAxAUZPDldLBcUmgAAP79h71IPsF5L6+LUF5uibmVINCboqZof9pH3X+ykzaWy2UHFjbdl5LKRmP7tinQbk7NET4REwsXSHEPNlBx1vTs8OG7sByMNZoAaA98dksv9ZTaHp+9OUDjUUpwwn38Y8FPKzMaEc3q3kPPxlpmEsDGuXkfahiNhn0Ci0wWqUizdaMdefZViB6Qm3X9hJa7TXBTqhzffgLiqe5TCSyCtKG0oBqDrb48wUZDIRgSqQO8OPnpgjPhz6K9xjfeCFebzp6AFjmxjmwsBkMhx3xa7zQwS/YdkVL2uW9yEaGKawzNvARfPybfB66oe/MCFrFuV9absUeGKDEGKvZBPAgT9Rntn+3iv6L9c7l8S7rHgNxckNWS66alHkkQdsGzIf5omOkFPmETJbts+5qqBi/JwI6zk2hW2KPoTFbAEQIxaMph9JwmzjhCvO4lJeiKKwZ0z9wNJPHfAKm3wmdtlogmAjlAHh6C6U+kSWeDQP57k4zc4NkN+/2tIPQhAEypb9XSkr9uAe/PF4/SsBE8tARxxcJf1qN6aNuYL9vEu+u1pTFe4ARjzblPIpEtogLh7B3/IKbSiY3eik7EH2STUk9Jc0L2qbY+YjDwOfuseE35fQqfsNx64/7f85W6WSySuaKGvFfLirCjbgkim2eJ4gyc6YOD4t2S6aWxD2toPwY+P+fvEnF7ZuloP9rkpcYtI4hRsuGn7UbAyX04aVhpJegPcQxE2yRndZfi1eRuvvv8Wxpusmmx+lBJBOzI/Ju3a88tUZCKF2UtKz3IGyycveH/xxBnQ4MrfQifbLA9+Fw3rf4t3MiYZIzCbb5MzwIWPJRfDPza4eGK2Mvnjogu/iJElwD4j/AAFkAijxuTolDLt+PSQ+HVHEyvOuxdkpwM5rl6fYeDWMpAvDc7G5dLCpFIltc39aAGF/PARQrxNMgAAAA=",
-          "releaseTag": "v1.9.13",
-          "version": "1.9.13",
-          "versionName": "1.9.13",
-          "versionCode": "423",
-          "releaseUrl": "https://github.com/pocket-xr/pocket-xr/releases/tag/v1.9.13",
-          "publishedAt": "2026-12-31T18:11:04Z",
+          "releaseTag": "v1.9.14",
+          "version": "1.9.14",
+          "versionName": "1.9.14",
+          "versionCode": "427",
+          "releaseUrl": "https://github.com/pocket-xr/pocket-xr/releases/tag/v1.9.14",
+          "publishedAt": "2027-01-01T19:02:46Z",
           "apk": {
-            "name": "pocketxr-1.9.13-423.apk",
-            "id": 979500370,
-            "download": "https://github.com/pocket-xr/pocket-xr/releases/download/v1.9.13/pocketxr-1.9.13-423.apk",
-            "size": 134818906,
-            "sha256": "a318ef5f1f6a43a0473929f78cbbd853305e0695824bae4b9826cf0dc79dcb8c",
+            "name": "pocketxr-1.9.14-427.apk",
+            "id": 985338615,
+            "download": "https://github.com/pocket-xr/pocket-xr/releases/download/v1.9.14/pocketxr-1.9.14-427.apk",
+            "size": 135003226,
+            "sha256": "8e492d256062f170e2be73f3b3b8cac02562be570618528f427b73cd88561845",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "33ead4cdfac9571696abcb2aea4465891c30ed1d82571278a4a54b870ba293ad"
@@ -260213,7 +260213,7 @@
             ],
             "minSdkVersion": 30,
             "targetSdkVersion": 36,
-            "downloadCount": 27
+            "downloadCount": 19
           },
           "variants": []
         }
@@ -671338,6 +671338,95 @@
     },
     {
       "at": "2027-01-02T00:01:26.349719+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 1,
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T00:16:27.018663+00:00",
       "checked": 2,
       "apiRequests": 4,
       "newRepositories": 0,
