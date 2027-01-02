@@ -345935,7 +345935,7 @@
           "name": "DriveSanity",
           "shortDescription": "Live driving data on your phone and on your car's Android Auto screen: speed, braking,",
           "longDescription": "Live driving data on your phone and on your car's Android Auto screen: speed, braking,\n\ng-force, RPM, gear, fuel economy and engine temperatures.\n\n(open this link on your phone), open it, tap **Install** and allow location. That's all for the phone.\n\nFor the car screen too, start **Shizuku** once (a helper app), then tap **Enable for Android Auto**\n\non Home. DriveSanity installs itself so Android Auto lists it. [Steps and fixes](docs/guide/install.md)\n\nDrag the dots and click through on the [interactive map](docs/map.html), or pick a page below.\n\nNothing here has been verified in a real car unless a page says so.",
-          "changelog": "1.7.0: car screens that fit every display, a plainer Gauges, and an experimental Cluster (#94)\n\n**Car screens that fit the space they get**\n- Every screen now has a layout for each shape of display: ultra-wide, ordinary, upright, and the narrow space beside Android Auto's own cards. In a narrow space, screens show fewer readings in larger type. Before, Music and 0–60 turned into the gauges there, and the OBD2 rows printed on top of each other.\n- When there isn't room for every reading, one that's out of range always gets a place.\n- While a song plays, Gauges, Cluster and Map show it. The next turn comes first if you're navigating. You can turn this off in Settings → Car screens → Song on the driving screens.\n- The map turns light by day, following Android Auto's day and night setting. Turn it off with Light map by day.\n- If your car can't list every screen at once, the rest are behind a More button.\n\n**Gauges**\n- Redrawn to be plainer: one flat rev bar, a larger speed with the gear beside it, and readings in columns split by thin lines.\n\n**Cluster (experimental)**\n- A new screen, listed after Gauges. The revs climb both sides of the speed and meet over the top at the redline. The side panel shows the next turn or the song, and otherwise your last 20 seconds of throttle and speed.\n\n**Fixes**\n- Retro's bars no longer cover the speed on smaller displays.\n- Map's revs no longer run into the gear, and long OBD2 values are no longer cut off.\n\nMidnight and 80s Digital haven't changed. These layouts haven't been tried in a car yet.\n\nInstall DriveSanity.apk on your phone. Installing over an older version keeps your settings and recordings.",
+          "changelog": "1.7.1: a now playing bar on Map, and songs that keep up (#95)\n\n- **Map has a now playing bar.** It takes the place of the time, outside temperature and fuel, and shows the cover, title, artist and how far through the song is. It stays when you pause, with a pause mark on the cover. With nothing loaded there's no bar, just more map.\n- **Fixed: the song didn't keep up.** On Map, Gauges and Cluster, the song only appeared after you had opened Music, and then it never changed. All three now follow your music app.\n- **Covers match the song.** If your music app sends the cover late, it's replaced when the right one arrives.\n- If the app isn't allowed to see what's playing, the bar says \"Allow notification access\". Turn it on from Settings → Extras → Music on the phone.\n\nA low tank still shows the LOW FUEL warning. Not tried in a car yet.\n\nInstall DriveSanity.apk on your phone. Installing over an older version keeps your settings and recordings.",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -345971,18 +345971,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v1.7.0",
-          "version": "1.7.0",
-          "versionName": "1.7.0",
-          "versionCode": "10700",
-          "releaseUrl": "https://github.com/byjoelsamuel/DriveSanity/releases/tag/v1.7.0",
-          "publishedAt": "2026-12-29T20:34:44Z",
+          "releaseTag": "v1.7.1",
+          "version": "1.7.1",
+          "versionName": "1.7.1",
+          "versionCode": "10701",
+          "releaseUrl": "https://github.com/byjoelsamuel/DriveSanity/releases/tag/v1.7.1",
+          "publishedAt": "2027-01-01T23:56:16Z",
           "apk": {
             "name": "DriveSanity.apk",
-            "id": 967343472,
-            "download": "https://github.com/byjoelsamuel/DriveSanity/releases/download/v1.7.0/DriveSanity.apk",
+            "id": 986573320,
+            "download": "https://github.com/byjoelsamuel/DriveSanity/releases/download/v1.7.1/DriveSanity.apk",
             "size": 14216409,
-            "sha256": "dca4db13caef98032ee3f701fb55b936e5be4de4476869cda1175b85115ee0d5",
+            "sha256": "9ce8274d63ee9a8aa2b0f8cba918c67fa56e34e50f09112b2bb4e06d7e5994cc",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "2b246be763f753a2dc47848e54f6967fc4cea98af06909b27ade39b77faaeffa"
@@ -346041,7 +346041,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 5
+            "downloadCount": 6
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -672062,6 +672062,95 @@
         "deferred_update_guard": 1,
         "unchanged": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T05:01:29.922963+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_update_guard": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
