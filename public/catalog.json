@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T10:16:25.897755+00:00",
+  "generatedAt": "2027-01-02T11:31:23.439562+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -81615,25 +81615,25 @@
       "name": "rikkahub-plus",
       "shortDescription": "一个原生 Android LLM 聊天客户端，支持切换不同的供应商进行聊天 🤖💬",
       "longDescription": "一个原生 Android LLM 聊天客户端，支持切换不同的供应商进行聊天 🤖💬\n\n🔗 [前往 Releases 下载 APK](../../releases/latest)\n\n由 GitHub Actions 在每次推送到 `master` 时构建，可直接覆盖安装升级。包名与官方版不同，两者可以共存，互不覆盖。\n\n基础功能同上游 [RikkaHub](https://github.com/rikkahub/rikkahub)，以下是本仓库改动和新增的部分：\n\n用 [Android Studio](https://developer.android.com/studio) 直接打开即可，不需要额外放置\n\n`google-services.json`（上游 README 里那条要求在本项目不适用）。\n\n./gradlew assembleGithubRelease\n\nCI 配置在 `.github/workflows/build.yml`：推送到 `master` 产出 APK artifact，打 `v*` tag 会额外发一个\n\n本项目基于 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0) 开源，与上游一致。",
-      "changelog": "## 新增内容\n\n- fix(home-prompt): 区分脚本返回 null 与执行超时\n- docs(readme): MIYU's AI 赞助位改为顶部横幅\n- chore(provider): 更换 STA1N 域名\n- chore: bump version to 3.5.1\n- fix(workspace): 修复本地和 SSH 工作区终端一直停在加载中\n- fix(workspace): 清理和删除目录时不再跟随软链，避免误删共享存储\n- feat(chat): 支持打开消息里的工作区文件链接\n- feat(chat): 支持引用消息内容回复\n- feat(chat): 创建分支时可只带压缩后的对话\n- feat(workspace): 云沙箱支持交互式终端\n- chore: bump version to 3.5.0\n- build(deps): 升级 bettertext 至 v0.1.8\n- fix(markdown): 修复块级公式渲染后无法选中复制\n- fix(webview): 渲染进程崩溃时不再闪退，并默认开启 HTML/SVG 内嵌预览\n- feat(chat): 新增自动审批，由快速模型审核需要审批的工具调用\n- fix(chat): 上传文件改为按内容识别文本，不再依赖扩展名白名单\n- feat(chat): 长附件改为用工具按需读取\n- fix(skills): 避免 skill-creator 把技能写到远程工作区\n- fix(google): 工具参数改用白名单过滤不支持的 Schema 字段\n- fix(chat): 修复流式压缩的完整性判断和错误卡片残留\n- feat(provider): 提供商列表支持按类别筛选\n- feat(provider): 内置并推荐新希望提供商\n- perf(chat): 降低长对话发送和保存时的内存占用\n- fix(chat): 修复压缩上下文长时间卡住且失败无提示\n- docs(sponsor): 去掉赞助商表格介绍中的加粗\n- docs(sponsor): 更新 APIMart 的 Logo 和介绍\n- feat(workspace): 云沙箱支持公网访问端口\n- feat(workspace): 支持云沙箱工作区\n- feat(workspace): 支持同时绑定多个工作区\n- fix(assistant): 修复逗号小数点语言下的数值设置\n- fix(ui): 修复切换界面时键盘残留\n- feat(memory): 支持导出和导入记忆\n- fix(provider): 补回 ChatGPT 请求的会话头\n- fix(provider): 避免 ChatGPT 重复注册客户端\n- feat(provider): ChatGPT 登录迁移到官方 SIWC\n- chore(deps): 升级依赖版本\n- feat(mcp): 支持 MCP 服务器提供的技能\n- feat(chat): MCP 工具调用显示服务器图标和工具标题\n- feat(i18n): 统一其余 MCP 标题为「连接器 (MCP)」\n- style(mcp): 重做详情页工具列表\n- feat(mcp): 显示服务器头像和信息，详情页支持授权与登出\n- refactor(mcp): MCP 客户端从 mcp-kotlin-sdk 迁移到 mcp4k\n- feat(i18n): MCP 标题改为「连接器 (MCP)」\n- feat(search): DeepSeek 置顶，不再允许添加 RikkaHub 搜索\n- feat(search): 新增 AnySearch 搜索服务\n- fix(ui): 修复 diff 含超长行时崩溃\n- docs(readme): 更新云彩 AI 和 CheapAI 域名\n- docs: Rust 设计文档迁至 rikkahub-core\n- fix(ai): OpenRouter 余额核实超时的 429 自动重试\n- fix(web): 修复发送后置顶我的消息不生效\n- chore: bump version to 3.4.1\n- feat(web): 文件夹栏支持滚轮横向滚动，发送后可置顶我的消息\n- feat(backup): S3 备份支持自定义存放路径\n- fix(db): 数据库报损坏时不再删除库文件，FTS 索引损坏只重建索引\n- docs: 补充工作区与设备执行、授权及离线恢复方案\n- docs: 记录 Rust Server 迁移方案、消息模型与提供商设计\n- docs(readme): 更新 MIYU's AI 赞助商描述\n- feat(workspace): 文件页支持新建文件夹和多选导入 (#2471)\n- feat(safe-mode): 提示可复制报错信息报告给作者\n- fix(workspace): 修复 /tmp 缺少粘滞位 (#2468)\n- fix(workspace): 升级 proot 至 5.1.107.105 (#2468)\n- docs(readme): MIYU's AI 赞助商移到下载章节\n- docs(readme): 新增 MIYU's AI 赞助商\n- fix(overlay): 修复 RTL 下拖动浮层方向相反并被拖出屏幕\n- fix(floating): 用自研悬浮窗替换 FloatingX，修复 Android 10 悬浮窗不显示\n- feat(network): 新增强制 HTTP/1.1 选项\n- feat(chat): 导出图片使用聊天字体和字号缩放\n- feat(provider): 内置并推荐砂糖酒馆提供商\n- fix(provider): Codex 客户端版本升到 0.177.4\n- chore: bump version to 3.4.0\n- feat(chat): 用量详情改为底部 Sheet 显示\n- fix(a11y): 本地化 TalkBack 朗读的英文标签\n- fix(chat): 导出多选工具栏补充无障碍播报和按钮标签\n- fix(search): 修复大段 Custom JS 脚本编辑时卡死\n- feat(chat): 新增 IM 模式首页，会话不再按助手拆分 (#2432)\n- chore(provider): 移除内置 AiHubMix 提供商\n- feat(provider): 内置 Sean AI 提供商\n- feat(provider): 内置钠API 提供商\n- fix(build): 库模块 compileSdk 升到 37.2 以满足 Compose 1.13 要求\n- fix(translate): 翻译提示词的目标语言改用英文语言名\n- feat(mediagen): 阿里云默认模型新增 happywan 视频模型\n- feat(icon): 为 happywan 模型匹配通义图标\n- feat(chat): 新增左滑进入对话地图的设置开关\n- feat(provider): 为 MIMO 提供商添加默认余额查询\n- fix(prompt): 修复导入大段系统提示词后切后台闪退\n- chore(provider): 移除随想AI网关提供商\n- chore(deps): 升级依赖版本\n- chore(ai): 将 Codex 客户端版本升级到 0.174.0\n- feat(provider): 新增小力孩文游AI提供商\n- feat(chat): 思考链新增文本样式\n- feat(chat): 消息默认不显示模型图标和名称\n- fix(web): Web 端遵循关闭 LaTeX 渲染的显示设置\n- feat(search): 新增 Kimi 搜索服务\n- feat(mediagen): 媒体提供商支持自定义请求头\n- refactor(prompt): 移除电池电量占位符\n- fix(chat): 修复音量键翻页有时失效\n- fix(ai): 发布版不再把对话内容写进 logcat\n- fix(assistant): 修复滚动时文本选择手柄浮在顶栏和键盘上\n- fix(db): 修复落单代理字符导致会话打不开\n- feat(icon): 新增 Thinking Machines 图标\n- fix(icon): 修复 Inkling 等模型被误认成百灵图标\n- fix(google): 修复模型列表缺少 supportedGenerationMethods 时崩溃\n- chore: bump version to 3.3.4\n- feat(asr): OpenAI Realtime 听写停止时提交音频并等待最终转写\n- feat(chat): 发送后滚动方式默认改为跟随回复\n- docs(readme): 将云彩 AI 赞助商置顶，CheapAI 排第二\n- docs(readme): 将 NaAPI 赞助商移至 MaruCode 之前\n- docs(readme): 新增 CheapAI、云彩 AI 赞助商并移除真测\n- feat(chat): 自动滚动开关改为发送后滚动方式，可选置顶消息或跟随回复\n- chore: bump version to 3.3.3\n- fix(chat): 修复发送后用户消息不置顶，长消息只露出底部\n- chore: bump version to 3.3.2\n- feat: gemini接口支持xhigh推理\n- feat(i18n): 新增泰语翻译\n- chore(agents): 移除 claude-api 与 gemini-api-dev 技能\n- refactor(chat): 清理 ChatService 中复述代码的注释\n- feat(chat): 按会话持久化输入草稿，切换会话或进程被杀后可恢复\n- fix(memory): conversation_search 只搜索当前助手的对话\n- fix(chat): 发送图片长边上限降到 8000px，避免超出接口单边限制\n- docs(readme): 移除随想AI中转赞助商及其图标\n\n## 构建信息\n\n- 基于上游 RikkaHub v3.5.1+ (80c0440a)，加上本仓库的改动\n- 本版提交 `4d4d368eeb8e36a076ac7e6fc4c3a61498d3c573`\n- 版本号 `v3.5.1-plus.1`\n\n## 能否共存\n\n包名 `me.memzchrome.rikkahubplus`，和官方版不同，**可以和官方版同时安装**；\n同包名可以直接覆盖升级本项目的旧版本。\n\n## 安装包\n\n- `app-github-universal-release.apk`：通用包，不确定机型就装这个\n- `app-github-arm64-v8a-release.apk` / `app-github-x86_64-release.apk`：按架构拆分，体积小一些",
+      "changelog": "## 新增内容\n\n- chore: 移除全部赞助商提供商、赞助页与推广内容\n\n## 构建信息\n\n- 基于上游 RikkaHub v3.5.1+ (80c0440a)，加上本仓库的改动\n- 本版提交 `f98b3d7daa4cfefca9303e5e01f2c957583abf67`\n- 版本号 `v3.5.1-plus.2`\n\n## 能否共存\n\n包名 `me.memzchrome.rikkahubplus`，和官方版不同，**可以和官方版同时安装**；\n同包名可以直接覆盖升级本项目的旧版本。\n\n## 安装包\n\n- `app-github-universal-release.apk`：通用包，不确定机型就装这个\n- `app-github-arm64-v8a-release.apk` / `app-github-x86_64-release.apk`：按架构拆分，体积小一些",
       "package": "me.memzchrome.rikkahubplus",
       "repository": "MEMZ-Chrome/rikkahub-plus",
       "sourceType": "source_available",
       "license": "AGPL-3.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v3.5.1-plus.1",
-      "version": "3.5.1-plus.1",
-      "versionName": "3.5.1-plus.1",
-      "publishedAt": "2027-01-01T04:59:12Z",
-      "versionCode": "205",
+      "releaseTag": "v3.5.1-plus.2",
+      "version": "3.5.1-plus.2",
+      "versionName": "3.5.1-plus.2",
+      "publishedAt": "2027-01-02T05:47:24Z",
+      "versionCode": "206",
       "icon": "https://raw.githubusercontent.com/MEMZ-Chrome/rikkahub-plus/4f64e0b8098d7a351552f80e9c6559bec7cf1879/app/src/main/assets/icons/siliconflow.svg",
-      "releaseUrl": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/tag/v3.5.1-plus.1",
+      "releaseUrl": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/tag/v3.5.1-plus.2",
       "embeddedIcon": "data:image/webp;base64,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",
       "githubStars": 2,
       "apk": {
         "name": "app-github-arm64-v8a-release.apk",
-        "size": 20184928,
-        "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.1/app-github-arm64-v8a-release.apk",
+        "size": 19877415,
+        "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.2/app-github-arm64-v8a-release.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -81714,7 +81714,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 37,
-        "downloadCount": 1,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "189891752ba8aa8193061cc2196a2c824241c9d6d2ba1734518301b36d2f382b"
@@ -81723,10 +81723,10 @@
       "variants": [
         {
           "name": "app-github-universal-release.apk",
-          "size": 26050640,
-          "versionCode": "205",
-          "versionName": "3.5.1-plus.1",
-          "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.1/app-github-universal-release.apk",
+          "size": 25743127,
+          "versionCode": "206",
+          "versionName": "3.5.1-plus.2",
+          "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.2/app-github-universal-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -81815,10 +81815,10 @@
         },
         {
           "name": "app-github-x86_64-release.apk",
-          "size": 20444007,
-          "versionCode": "205",
-          "versionName": "3.5.1-plus.1",
-          "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.1/app-github-x86_64-release.apk",
+          "size": 20136494,
+          "versionCode": "206",
+          "versionName": "3.5.1-plus.2",
+          "download": "https://github.com/MEMZ-Chrome/rikkahub-plus/releases/download/v3.5.1-plus.2/app-github-x86_64-release.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
