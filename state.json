@@ -615565,8 +615565,8 @@
         {
           "name": "Clash Vergepocket for Android",
           "shortDescription": "独立实现的 Android 代理配置客户端，参考 [clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) 的能力模型，使用 **Jetpack Compose** 编写界面、以 [libmihomo-android](https://github.com/oviron/lib",
-          "longDescription": "独立实现的 Android 代理配置客户端，参考 [clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) 的能力模型，使用 **Jetpack Compose** 编写界面、以 [libmihomo-android](https://github.com/oviron/libmihomo-android) 内嵌 **Mihomo（Clash.Meta）** 内核，并通过 Android `VpnService` 接管设备流量。0.2 起还内嵌了 Shizuku 风格的无线调试配对/特权后端与 Nrfr 风格的 SIM 运营商覆盖，用于 TikTok 区域解锁场景，无需再安装 Shizuku 或 Nrfr 独立应用。\n\n1. 下载并安装 [v0.6.0 Release](https://github.com/Moonlit-Pages/clash-vergepocket-for-android/releases/tag/v0.6.0) 中的 APK。首次启动会生成一个只有 `DIRECT` 兜底的默认配置；首页“首次设置向导”可按 4 步完成最小配置（可点“不再显示”关闭）。\n\n2. 准备自己的代理订阅（本项目不提供节点、订阅或任何代理服务）。在“配置”页点 **“扫码导入订阅（二维码）”** 扫描订阅链接二维码（首次需允许相机权限），或点“订阅 URL 导入”粘贴地址；`http(s)` 与 `clash://install-config?url=…` 均可。导入/“更新订阅内容”时会先校验，通过后才保存。\n\n3. 若订阅里没有任何 TikTok 域名规则，应用会自动向 `PROXY`（没有则首个 `select`）策略组补齐 20 条 TikTok/ByteDance 代理规则，并在消息里提示；已有 TikTok 规则或没有可选策略组时不会改动。把导入的配置设为“当前”。\n\n4. 回首页点“启动代理”，在系统弹窗中允许 VPN。内置的 `country.mmdb`、`geoip.dat`、`geosite.dat` 会在首次启动/重载时自动复制到内核私有目录，无需手工准备 GeoIP/GeoSite 文件。\n\n5. 需要 TikTok 区域一致性时，打开“解锁”页：先在步骤 1 完成通知配对并“启动特权服务”，再在顶部 **“目标国家”** 卡片选择目标国家并点 **“应用目标国家（同步设备与 VPN 出口）”**。应用会尽量对齐 SIM 覆盖、系统时区、TikTok 应用语言、定位权限、模拟 GPS 与 VPN 出口节点；卡片逐项显示当前值/目标值。系统语言/地区与硬件设备指纹需手动/保持真机，详见 [docs/TARGET_COUNTRY.md](docs/TARGET_COUNTRY.md)。\n\n6. 手机上需自行安装正版 TikTok，并用可用账号登录。TikTok 还会检查 IP、账号、语言/时区、定位与风控，因此不保证任何账号/地区都能直接浏览；本应用不内置、不分发 TikTok。\n\nClash Verge Rev 是面向桌面系统的 Tauri/React + Rust 客户端，能力包括配置订阅与增强链、节点/策略组管理、规则、代理模式、系统代理/TUN、托盘与热键等。Android 上无法直接设置“系统 HTTP 代理”，也不能照搬桌面服务和托盘模型。Clash Vergepocket for Android 采用以下对应关系：\n\n详细的 PC 能力拆解、Android 替代方案的代价、技术选型与模块里程碑见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。Shizuku/Nrfr 的能力边界、权限模型、失败边界与验收条件见 [docs/SHIZUKU_NRFR_INTEGRATION.md](docs/SHIZUKU_NRFR_INTEGRATION.md)。\n\nsdkmanager \"platforms;android-36\" \"build-tools;36.0.0\" \\\n\n\"ndk;29.0.13113456\" \"cmake;3.31.6\"\n\nexport ANDROID_HOME=/path/to/Android/Sdk",
-          "changelog": "# Clash Vergepocket for Android v0.6.0\n\nP1/P2 增量版：订阅下载失败重试、重启后自动恢复完整目标国家系统同步、订阅流量/到期信息、只读诊断信息卡。系统语言自动化、中英日多语言、可选设备指纹实验与多 OEM 矩阵仍在路线图中。\n\n> 非官方项目，与 Clash Verge Rev、MetaCubeX、RikkaApps/Shizuku、lmh-codes/Nrfr 没有隶属、赞助或背书关系。本项目不提供任何节点、订阅、代理服务或 TikTok 内容。请仅用于合法合规用途，并遵守所在地区法律、网络服务商与平台条款。\n\n## 本版新增\n\n### P1：重启后自动恢复完整目标系统同步\n\n- 解锁页在特权服务可用且上次已写入模拟 GPS 的前提下，检测到 `gps`/`network` 测试提供者丢失（如重启后）时，不再只补回 GPS，而是重新执行一次完整的目标国家系统同步：SIM 运营商覆盖、系统时区、TikTok 应用语言、定位权限与模拟 GPS；同步结果前缀为 **“已自动恢复目标国家系统同步（目标 XX · 名称）”**。\n- 修复桥接尚不可用时只重置标记、不再重试的问题：服务快照显示运行后，每次状态轮询在 `ensureBridge()` 就绪时重试恢复；修复自动恢复调用 `runTargetSync()` 与外层 `OperationState.begin()` 重复占用导致“另一个区域配置操作正在进行”的真机缺陷。\n- 仍不会静默启动特权服务：重启后需打开解锁页并启动服务；移除模拟 GPS 后不再自动恢复。系统语言/地区与硬件 Build 指纹仍保持手动/真机原值。\n\n### P1：订阅下载健壮性\n\n- `downloadSubscription()` 对 HTTP 429、5xx 及网络异常自动重试一次；400/401/403/404 等非重试状态立即失败并给出 HTTP 状态码，不泄露订阅 URL 或 token。\n- 下载大小上限（约 1 MB）与 HTTPS/本机 HTTP 校验保持不变。\n\n### P2：订阅流量与到期信息\n\n- 新增 `SubscriptionUserInfo` 与 `SubscriptionInfoFormat`：解析订阅响应头 `subscription-userinfo`（`upload`/`download`/`total`/`expire`），归一化 0 值，空/无有效字段返回 null。\n- 导入订阅与“更新订阅内容”时保存流量/到期数字到 `ProfileMeta.subscription`（仅数字，不含 URL/token）；配置页的订阅卡片显示已用、总量、剩余与到期摘要；后续普通编辑/对话写入配置默认保留已有订阅信息。\n- 仍为手动刷新，不含定时刷新；未提供该响应头的订阅显示为空。\n\n### P2：只读诊断信息卡\n\n- 设置页新增 **“诊断信息（只读）”** 卡片与 **“复制诊断信息”**：版本、内核版本、Android/设备 Build、目标国家与模拟 GPS 期望、首次设置向导状态、当前配置名称/来源、订阅流量/到期摘要。\n- 明确不含订阅 URL、API Key、节点地址与登录信息；不写入日志、不上传。\n\n## 质量与验证\n\n- 单测 **13 个套件 / 90 项，0 失败 / 0 错误 / 0 跳过**；新增 `SubscriptionInfoTest` 3 项（完整头解析、空/无效头、摘要格式化）与 `ConfigRepositoryTest.subscriptionUsageIsPersistedAndKeptOnLaterWrites` 1 项。\n- `:app:testDebugUnitTest :app:assembleRelease` 构建成功；versionCode **9** / versionName **0.6.0**；无新增权限/依赖。\n- 真机（Xiaomi 13 Ultra / Android 16 / HyperOS 3.0）：安装 versionCode 9 成功；设置页诊断卡显示 0.6.0 与设备/目标/配置信息，不含凭据。\n- 真机完整恢复：移除 `gps`/`network` 测试提供者，将时区改为 `Asia/Shanghai`（自动时区开）、清空 TikTok 应用 locale；安装重启后启动内嵌特权服务，随即出现同步结果 **“已自动恢复目标国家系统同步（目标 US · 美国）”**，逐项为 SIM1 → US · AT&T、时区 → America/New_York（自动时区关）、TikTok 应用语言 → en-US、定位权限 → 精确+大致位置、系统定位总开关 → 开、模拟 GPS → 40.7128,-74.006（gps+network）。ADB 复核：`persist.sys.timezone=America/New_York`、`auto_time_zone=0`、`cmd locale get-app-locales= [en-US]`、location 中存在 `gps provider [mock]` 与 `network provider [mock]`。\n- 未在真机用带 `subscription-userinfo` 的在线订阅复测显示与下载重试；由单测与代码路径覆盖，真实订阅/刷新渠道差异未验证。设备“诊断信息”在 v0.6.0 实测显示 `订阅流量/到期：未提供或未更新`。\n\n## 校验值\n\n| 项目 | 值 |\n| --- | --- |\n| APK 文件 | `clash-vergepocket-for-android-0.6.0-release.apk` |\n| 大小 | **76,713,561 字节**（约 73.2 MiB） |\n| SHA-256 | `359a024a931f4676f9daab17be4e4bae4d4010c8824cf66bdb790365f61193a1` |\n| 签名证书 SHA-256 | `1BF32F0EDD17B8AA667DE1A3F5F656F4899FE5F6868DD31E1054A3467A704634` |\n| versionCode / versionName | 9 / 0.6.0 |\n\n同一 Release 附带 `SHA256SUMS`。详见 `docs/ACCEPTANCE.md` 第 17 节与 `docs/ROADMAP.md`。",
+          "longDescription": "独立实现的 Android 代理配置客户端，参考 [clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) 的能力模型，使用 **Jetpack Compose** 编写界面、以 [libmihomo-android](https://github.com/oviron/libmihomo-android) 内嵌 **Mihomo（Clash.Meta）** 内核，并通过 Android `VpnService` 接管设备流量。0.2 起还内嵌了 Shizuku 风格的无线调试配对/特权后端与 Nrfr 风格的 SIM 运营商覆盖，用于 TikTok 区域解锁场景，无需再安装 Shizuku 或 Nrfr 独立应用。\n\n1. 下载并安装 [v0.17.0 Release](https://github.com/Moonlit-Pages/clash-vergepocket-for-android/releases/tag/v0.17.0) 中的 APK。首次启动会生成一个只有 `DIRECT` 兜底的默认配置；首页“首次设置向导”可按 4 步完成最小配置（可点“不再显示”关闭）。\n\n2. 准备自己的代理订阅（本项目不提供节点、订阅或任何代理服务）。在“配置”页点 **“扫码导入订阅（二维码）”** 扫描订阅链接二维码（首次需允许相机权限），或点“订阅 URL 导入”粘贴地址；`http(s)` 与 `clash://install-config?url=…` 均可。导入/“更新订阅内容”时会先校验，通过后才保存。\n\n3. 若订阅里没有任何 TikTok 域名规则，应用会自动向 `PROXY`（没有则首个 `select`）策略组补齐 20 条 TikTok/ByteDance 代理规则，并在消息里提示；已有 TikTok 规则或没有可选策略组时不会改动。把导入的配置设为“当前”。\n\n4. 回首页点“启动代理”，在系统弹窗中允许 VPN。内置的 `country.mmdb`、`geoip.dat`、`geosite.dat` 会在首次启动/重载时自动复制到内核私有目录，无需手工准备 GeoIP/GeoSite 文件。\n\n5. 需要 TikTok 区域一致性时，打开“解锁”页：先在步骤 1 完成通知配对并“启动特权服务”，再在顶部 **“目标国家”** 卡片选择目标国家并点 **“应用目标国家（同步设备与 VPN 出口）”**。应用会尽量对齐 SIM 覆盖、系统时区、TikTok 应用语言、定位权限、模拟 GPS 与 VPN 出口节点；打开“同时切换系统语言/地区”后还会切换整机语言（默认关闭，可一键恢复）。卡片逐项显示当前值/目标值；硬件设备指纹保持真机，详见 [docs/TARGET_COUNTRY.md](docs/TARGET_COUNTRY.md)。\n\n6. 手机上需自行安装正版 TikTok，并用可用账号登录。TikTok 还会检查 IP、账号、语言/时区、定位与风控，因此不保证任何账号/地区都能直接浏览；本应用不内置、不分发 TikTok。\n\nClash Verge Rev 是面向桌面系统的 Tauri/React + Rust 客户端，能力包括配置订阅与增强链、节点/策略组管理、规则、代理模式、系统代理/TUN、托盘与热键等。Android 上无法直接设置“系统 HTTP 代理”，也不能照搬桌面服务和托盘模型。Clash Vergepocket for Android 采用以下对应关系：\n\n详细的 PC 能力拆解、Android 替代方案的代价、技术选型与模块里程碑见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。Shizuku/Nrfr 的能力边界、权限模型、失败边界与验收条件见 [docs/SHIZUKU_NRFR_INTEGRATION.md](docs/SHIZUKU_NRFR_INTEGRATION.md)。\n\nsdkmanager \"platforms;android-36\" \"build-tools;36.0.0\" \\\n\n\"ndk;29.0.13113456\" \"cmake;3.31.6\"\n\nexport ANDROID_HOME=/path/to/Android/Sdk",
+          "changelog": "# Clash Vergepocket for Android v0.17.0\n\n本次为 **架构与测试升级版**：将 `RegionViewModel` 改为构造函数注入并加入手动 ViewModel 工厂，抽出目标/城市解析、同步报告文案与两块可复用 Compose 组件；新增 **Robolectric + Compose UI 测试**，并在 Xiaomi 13 Ultra 上重新完成城市切换与“应用目标国家”的整机时区/模拟 GPS 回归。运行时用户流程与 v0.16.0 相同。\n\n> 非官方项目，与 Clash Verge Rev、MetaCubeX、RikkaApps/Shizuku、lmh-codes/Nrfr 没有隶属、赞助或背书关系。本项目不提供任何节点、订阅、代理服务或 TikTok 内容。请仅用于合法合规用途，并遵守所在地区法律、网络服务商与平台条款。\n\n## 本版变更\n\n### 1. RegionViewModel 依赖注入与拆分\n\n- `RegionViewModel` 不再是 `AndroidViewModel`，改为 `ViewModel` 并构造注入 `VergePocketApp` 与 `SettingsStore`；新增 `RegionViewModelFactory`，`RegionScreen` 通过 `viewModel(factory = remember(appContext) { RegionViewModelFactory(appContext) })` 创建实例。\n- 新增纯对象 `RegionTargetResolver`：集中内置/自定义目标档案与主要城市的解析、自定义档案国家码解析。解锁页初始映射、模拟 GPS 恢复与 `VergeVpnService` 出口守护国家码均复用该解析器。\n- 新增纯对象 `RegionSyncMessages`：抽出目标同步/恢复报告中的 14 类文案（目标头、服务未运行、Binder 不可用、操作繁忙、指纹说明、恢复原语言、SIM 结果等），减少 ViewModel 内联文案并便于单测。\n- 抽出可复用 Compose 组件：`RegionCityPicker`（参考城市下拉及说明）与 `ExitGuardCard`（出口健康守护卡，含状态与开关）。解锁页与设置页改用这些组件。\n- **拆分边界**：特权服务的轮询/配对与 SIM/时区/定位等实际同步仍由 `RegionViewModel` 作为流程协调者完成，本版未把它们进一步拆成多个服务类。\n\n### 2. 新增 JVM 纯单测与 Robolectric/Compose UI 测试\n\n- 新增 `RegionTargetResolverTest` 5 项：内置国家+城市解析、默认城市与未知城市回退、自定义档案保留身份并可叠加主要城市、未知国家/非法自定义档案、内置与自定义国家码。\n- 新增 `RegionSyncMessagesTest` 4 项：目标头、服务/恢复失败文案、SIM 结果与运营商说明、指纹说明保留真机 Build 原值与目标语言。\n- 新增 `RegionControlsUiTest` 3 项（Robolectric 4.16.1 + Compose `ui-test-junit4`，SDK 35，NATIVE 图形模式）：\n  - 打开城市下拉并点击“纽约”，断言回调收到所选城市；\n  - 出口守护卡显示“守护中 · 当前出口 日本01 · 620 ms”，点击开关触发 false 回调；\n  - 出口守护卡显示 REJECT 状态，关闭开关后切换为“状态：已关闭”。\n- 构建配置：`testOptions.unitTests.isIncludeAndroidResources = true`；仅在测试/debug 配置加入 Compose test 与 Robolectric 依赖，不改变运行时权限。Robolectric 4.16.1 运行时所需的 `org.robolectric:android-all-instrumented:15-robolectric-13954326-i7` 作为 Gradle 依赖预解析并复制到构建目录，测试启用 `robolectric.offline=true` 与 `robolectric.dependency.dir`，避免 CI 在运行测试时经 MavenArtifactFetcher 二次下载。\n\n## 真机与构建校验\n\n- APK：`clash-vergepocket-for-android-0.17.0-release.apk`\n- 大小：**76,912,971 字节**（比 v0.16.0 增加 3,100 字节，来自新增/拆分代码与 UI 组件）\n- SHA-256：`d13ee19b27361389efbfa02d548605c68b489d114ee3abf616c6903c093a64e5`\n- versionCode / versionName：**20 / 0.17.0**；签名证书 SHA-256 仍为 `1BF32F0EDD17B8AA667DE1A3F5F656F4899FE5F6868DD31E1054A3467A704634`\n- 单测：**26 套件 / 141 项全部通过**（v0.16.0 为 23 套件 / 129 项；本版新增 12 项）；`:app:testDebugUnitTest :app:assembleRelease` 成功（5 分 08 秒）。\n- GeoData 不变：country.mmdb 7,671,268 / geoip.dat 16,876,236 / geosite.dat 4,410,457 字节；system-locale.dex 2,704 字节。\n- 真机（Xiaomi 13 Ultra / Android 17 / SDK 37 / HyperOS 4.0.2.0，覆盖安装 versionCode 20；内嵌特权服务 UID 2000）：\n  - 解锁页通过新 Factory 正常显示；参考城市下拉（新 `RegionCityPicker`）可从 New York 切到 Los Angeles，卡片显示 `America/Los_Angeles` 与 `34.0522, -118.2437`。\n  - 点“应用目标国家”后：`persist.sys.timezone=America/Los_Angeles`、`auto_time_zone=0`；`gps provider [mock]` 与 `network provider [mock]` 的 last location 均为 `34.052200,-118.243700`（mock）；系统语言与 TikTok 应用语言保持 `en-US`。\n  - 再切回 New York 并应用：`persist.sys.timezone=America/New_York`；gps/network mock 均为 `40.712800,-74.006000`。\n  - 设置页拆分后的出口守护卡正常渲染（系统语言为英文时显示 `TARGET EXIT HEALTH GUARD (JAPAN / US)` 与运行状态），无崩溃。\n- 测试后已恢复设备：系统语言 `zh-Hans-CN`、时区 `Asia/Shanghai` + 自动时区、TikTok 应用 locale 清空、mock GPS 提供者移除、应用强停且无 tun0/7890；`locksettings set-disabled false`、输入法 Sogou。\n- 发布前扫描无真实订阅 URL/API Key/token/keystore 密码。\n\n## 已知边界\n\n- Robolectric/Compose 测试为**组件级**：使用固定状态测城市下拉与守护卡的渲染/回调，不是完整 `RegionScreen`、真实 `RegionViewModel` 工厂或 Shizuku/DataStore 的集成测试；Factory 创建由真机解锁页渲染验证。\n- UI 测试运行在 Robolectric SDK 35 / NATIVE 图形模式，不等于设备渲染、字体/系统语言/弹窗与 TalkBack 的完整验证。\n- `RegionViewModel` 仍是特权同步的协调者，未进一步拆分为独立服务类；本版 DI 覆盖 App 与 SettingsStore 及上述纯对象/组件。\n- 既有边界不变：无 root/tcpdump，DNS/DoH 实际出口、纯 IPv6、其他 OEM 的隐私证据仍待后续；出口守护的 REJECT 分支仍未在真机强制；真机只覆盖 Xiaomi 13 Ultra / Android 17。\n\n## 关联文档\n\n- [RELEASE_NOTES_v0.16.0.md](RELEASE_NOTES_v0.16.0.md)、[ACCEPTANCE.md](../docs/ACCEPTANCE.md) 第 28 节、[ROADMAP.md](../docs/ROADMAP.md) 第 8 节、[EXIT_HEALTH_GUARD.md](../docs/EXIT_HEALTH_GUARD.md)、[NETWORK_LEAK_AUDIT.md](../docs/NETWORK_LEAK_AUDIT.md) 第 7 节。",
           "icon": "https://raw.githubusercontent.com/Moonlit-Pages/clash-vergepocket-for-android/c9ce6caa5a7b19c90df1256062f43933345ad489/third_party/shizuku-embed/manager/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": "https://raw.githubusercontent.com/Moonlit-Pages/clash-vergepocket-for-android/c9ce6caa5a7b19c90df1256062f43933345ad489/third_party/shizuku-embed/manager/src/main/res/mipmap-xhdpi/banner.png",
           "declaredRequiresShizuku": null,
@@ -615612,18 +615612,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.6.0",
-          "version": "0.6.0",
-          "versionName": "0.6.0",
-          "versionCode": "9",
-          "releaseUrl": "https://github.com/Moonlit-Pages/clash-vergepocket-for-android/releases/tag/v0.6.0",
-          "publishedAt": "2027-01-01T12:19:37Z",
+          "releaseTag": "v0.17.0",
+          "version": "0.17.0",
+          "versionName": "0.17.0",
+          "versionCode": "20",
+          "releaseUrl": "https://github.com/Moonlit-Pages/clash-vergepocket-for-android/releases/tag/v0.17.0",
+          "publishedAt": "2027-01-02T11:58:59Z",
           "apk": {
-            "name": "clash-vergepocket-for-android-0.6.0-release.apk",
-            "id": 983597282,
-            "download": "https://github.com/Moonlit-Pages/clash-vergepocket-for-android/releases/download/v0.6.0/clash-vergepocket-for-android-0.6.0-release.apk",
-            "size": 76713561,
-            "sha256": "359a024a931f4676f9daab17be4e4bae4d4010c8824cf66bdb790365f61193a1",
+            "name": "clash-vergepocket-for-android-0.17.0-release.apk",
+            "id": 989425422,
+            "download": "https://github.com/Moonlit-Pages/clash-vergepocket-for-android/releases/download/v0.17.0/clash-vergepocket-for-android-0.17.0-release.apk",
+            "size": 76912971,
+            "sha256": "d13ee19b27361389efbfa02d548605c68b489d114ee3abf616c6903c093a64e5",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1bf32f0edd17b8aa667de1a3f5f656f4899fe5f6868dd31e1054a3467a704634"
@@ -615672,7 +615672,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 35,
-            "downloadCount": 1
+            "downloadCount": 5
           },
           "variants": []
         }
@@ -678551,6 +678551,94 @@
       },
       "status": "Targeted discovery verified",
       "mode": "discovery_batch",
+      "knownRepositories": 2623,
+      "totalApps": 976,
+      "sourceTypes": {
+        "open_source": 376,
+        "source_available": 551,
+        "source_unverified": 39,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 793,
+        "optional": 179,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 932,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 750,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T18:31:22.879274+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
       "knownRepositories": 2623,
       "totalApps": 976,
       "sourceTypes": {
