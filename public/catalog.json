@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T15:16:26.048083+00:00",
+  "generatedAt": "2027-01-02T15:31:19.817823+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -14770,24 +14770,24 @@
       "name": "DroidBridge",
       "shortDescription": "An MCP server that runs on your Android phone, so ChatGPT, Gemini, Claude and other agents can use it.",
       "longDescription": "An MCP server that runs on your Android phone, so ChatGPT, Gemini, Claude and other agents can use it.\n\nNo PC, no ADB. Free and open source.\n\nInstall · Connect an agent · Automations · Tools · Security and privacy\n\nGemini on the phone, at original speed, with some of the waiting cut out.\n\nOnce connected, tell your agent what you want in plain words:\n\nYou need Android 13 to 17. Pick an edition:\n\nBoth editions can be installed on the same phone without getting in each other's way.\n\n1. **Choose a connection.** Open DroidBridge, tap **Start setup** and choose by the agent you use; see [Connect an agent](#connect-an-agent).\n\n2. **Turn on permissions.** Each item has a button that opens the right settings page. All of them are optional: an agent can do what you turn on. For the second screen, install and start Shizuku first, then allow it here.\n\n3. **Connect the agent.** Follow the steps on the page. A remote connection also asks for the 6-digit pairing code from the phone.\n\n4. **Say something.** Ask the agent \"How is my phone doing?\" If it can tell you, you are set.\n\nThe root edition needs neither of the first two steps: open **DroidBridge Root** and start at **Agent connection**.",
-      "changelog": "**DroidBridge 0.9.11, the App for phones without root.** Install `droidbridge-0.9.11-arm64-v8a.apk` on ARM64 phones, or `droidbridge-0.9.11-x86_64.apk` on x86_64 devices/emulators. For the root edition, see [`magisk-v0.9.11`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.11).\n\n**卓爱桥 0.9.11，面向未 Root 手机的 App。** 主流手机安装 `droidbridge-0.9.11-arm64-v8a.apk`，x86_64 设备或模拟器安装 `droidbridge-0.9.11-x86_64.apk`。Root 版请见 [`magisk-v0.9.11`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.11)。\n\nChanged\n- Root edition: Diagnostics names the root manager that is installed, such as KernelSU, instead of Magisk for all of them. Thanks to zwz211123.\n- The exported diagnostics tell how long each call through the ChatGPT tunnel waited before it reached the phone.\n\nFixed\n- When running calls leave no room for a new task, agents are told to wait and try again, not to ask for less data.",
+      "changelog": "**DroidBridge 0.9.12, the App for phones without root.** Install `droidbridge-0.9.12-arm64-v8a.apk` on ARM64 phones, or `droidbridge-0.9.12-x86_64.apk` on x86_64 devices/emulators. For the root edition, see [`magisk-v0.9.12`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.12).\n\n**卓爱桥 0.9.12，面向未 Root 手机的 App。** 主流手机安装 `droidbridge-0.9.12-arm64-v8a.apk`，x86_64 设备或模拟器安装 `droidbridge-0.9.12-x86_64.apk`。Root 版请见 [`magisk-v0.9.12`](https://github.com/zephyr7030/DroidBridge/releases/tag/magisk-v0.9.12)。\n\nNew\n- Pause everything from Home: tap the status card and no agent can reach the phone, running work ends and no automation starts until you go on. Your connections and automations keep their own switches, and the pause outlasts a restart.\n- The activity log can be searched, and keeps the last 5000 calls instead of 500.\n- While a remote connection starts, its page shows what is happening, live.\n\nChanged\n- Root edition: a Cloudflare connection starts within a few seconds instead of about 15.\n\nFixed\n- Cancelling a task that had just ended no longer keeps the phone busy.\n- \"End\" in the small window could go unnoticed while the agent was reading the screen, so it went on.\n- \"End\" now also stops a call that waits for the screen, and text before it is typed.\n- A log entry whose task has expired opens the command that was run.\n- Entries of a repeated call open their own details.\n- Root edition: after an update, the old version is removed only once the new one works.",
       "package": "com.droidbridge.standalone",
       "repository": "zephyr7030/DroidBridge",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "apk-v0.9.11",
-      "version": "apk-v0.9.11",
-      "versionName": "0.9.11",
-      "publishedAt": "2027-01-02T03:51:41Z",
-      "versionCode": "9011",
+      "releaseTag": "apk-v0.9.12",
+      "version": "apk-v0.9.12",
+      "versionName": "0.9.12",
+      "publishedAt": "2027-01-02T09:33:40Z",
+      "versionCode": "9012",
       "icon": "https://raw.githubusercontent.com/zephyr7030/DroidBridge/655ac6759f822932dcecc4786235d180831bf5a3/.github/assets/icon.png",
-      "releaseUrl": "https://github.com/zephyr7030/DroidBridge/releases/tag/apk-v0.9.11",
+      "releaseUrl": "https://github.com/zephyr7030/DroidBridge/releases/tag/apk-v0.9.12",
       "githubStars": 75,
       "apk": {
-        "name": "droidbridge-0.9.11-arm64-v8a.apk",
-        "size": 42560823,
-        "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.11/droidbridge-0.9.11-arm64-v8a.apk",
+        "name": "droidbridge-0.9.12-arm64-v8a.apk",
+        "size": 42700199,
+        "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.12/droidbridge-0.9.12-arm64-v8a.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -14834,7 +14834,7 @@
         ],
         "minSdkVersion": 33,
         "targetSdkVersion": 37,
-        "downloadCount": 32,
+        "downloadCount": 49,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "f4220a0f1672a43ec8dab46102ba9c9600116f2ef1bb94033b1f64dee8126e68"
@@ -14842,11 +14842,11 @@
       },
       "variants": [
         {
-          "name": "droidbridge-0.9.11-x86_64.apk",
-          "size": 43822376,
-          "versionCode": "9011",
-          "versionName": "0.9.11",
-          "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.11/droidbridge-0.9.11-x86_64.apk",
+          "name": "droidbridge-0.9.12-x86_64.apk",
+          "size": 43953560,
+          "versionCode": "9012",
+          "versionName": "0.9.12",
+          "download": "https://github.com/zephyr7030/DroidBridge/releases/download/apk-v0.9.12/droidbridge-0.9.12-x86_64.apk",
           "manifestPermissions": [
             {
               "name": "android.permission.ACCESS_LOCAL_NETWORK"
@@ -14893,7 +14893,7 @@
           ],
           "minSdkVersion": 33,
           "targetSdkVersion": 37,
-          "downloadCount": 5,
+          "downloadCount": 8,
           "signatureStatus": "verified",
           "signerSha256Set": [
             "f4220a0f1672a43ec8dab46102ba9c9600116f2ef1bb94033b1f64dee8126e68"
