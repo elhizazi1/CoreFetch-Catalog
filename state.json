@@ -616194,7 +616194,7 @@
           "name": "ClipRelay",
           "shortDescription": "Android 与 macOS 之间同步文字和图片，免 Root，不用换输入法。",
           "longDescription": "Android 与 macOS 之间同步文字和图片，免 Root，不用换输入法。\n\n左侧是 Mac，右侧是 Android 模拟器。两端在网页上互相复制文字，最后可以看到各自的同步记录。动图以 1.5 倍速播放。\n\n普通模式也能在后台自动同步。演示中开启了可选的 **USB 文字增强**，直接监听系统剪贴板变化，减少应用静默复制文字时的漏同步。用 Mac 激活后即可拔线，手机重启后需重新激活。\n\n使用前需要自建中转或加入已有房间。只在同一 Wi-Fi 下用，可以在电脑上运行中转，见[部署指南的方式 C](docs/AI_DEPLOY.md)。\n\n如果你的电脑上有 **Codex / Claude Code / Antigravity / Cursor** 等 AI Agent，直接复制下面这段话发给它即可：\n\n前往 [软件下载站](https://apps.lioez.top/?app=cliprelay) 或 [GitHub Releases](https://github.com/lioez/cliprelay/releases) 下载（Android 和 macOS 均支持软件内检查更新）。\n\ngit clone https://github.com/lioez/cliprelay.git\n\ncp .env.example .env && $EDITOR .env   # 填写 CLIPRELAY_DOMAIN 与 ACME_EMAIL\n\ncurl https://你的域名/healthz           # ok\n\n更多文档：[部署说明](docs/deploy.md) · [AI 部署指南](docs/AI_DEPLOY.md) · [协议规范](docs/protocol.md) · [设计决策](docs/decisions.md) · [Android 说明](android/README.md) · [发布指南](docs/release-playbook.md)\n\nmake verify   # Rust (fmt/clippy/test) + macOS Swift test + Android unit test",
-          "changelog": "- 新增局域网加密直连传输，100MB文件提速约10倍并支持断点续传\n- 新增定向传输通知，接收弹窗与确认速度提升至毫秒级\n- 重设计双端文件传输页，支持访达右键发送、打开方式与本机记录\n- 强化保存后确认、授权回收与多设备防漏报，提升大文件稳定性",
+          "changelog": "- 新增「临时互传」，免安装打开浏览器 /t 即可扫码或短码一对一传文字与图片\n- 临时内容仅内存暂存、关闭即清空，与常驻房间完全隔离，复制不会回流\n- 安卓端新增极简扫码页、苹果闹钟式循环时长滚轮，界面跟随「外观与主题」\n- 优化网页端配对倒计时与操作布局，修复轮询闪烁及有效期前缀消失问题",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -616232,18 +616232,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.4.0",
-          "version": "0.4.0",
-          "versionName": "0.4.0",
-          "versionCode": "41",
-          "releaseUrl": "https://github.com/lioez/cliprelay/releases/tag/v0.4.0",
-          "publishedAt": "2026-12-31T16:59:39Z",
+          "releaseTag": "v0.5.0",
+          "version": "0.5.0",
+          "versionName": "0.5.0",
+          "versionCode": "58",
+          "releaseUrl": "https://github.com/lioez/cliprelay/releases/tag/v0.5.0",
+          "publishedAt": "2027-01-02T09:23:46Z",
           "apk": {
-            "name": "cliprelay-v0.4.0-android-universal.apk",
-            "id": 979193705,
-            "download": "https://github.com/lioez/cliprelay/releases/download/v0.4.0/cliprelay-v0.4.0-android-universal.apk",
-            "size": 11764907,
-            "sha256": "7bd167e8d50c7f5b9a33e82f081ad920e1633e7f1d4a0909dc7db880681ed9e4",
+            "name": "cliprelay-v0.5.0-android-universal.apk",
+            "id": 988752945,
+            "download": "https://github.com/lioez/cliprelay/releases/download/v0.5.0/cliprelay-v0.5.0-android-universal.apk",
+            "size": 11847735,
+            "sha256": "d99034911f23ed722ff2bae39c78f34a82f4551cc7f71427eec3453d274dd53a",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "1eeb99832990ffd296f0a17c6fce0ba502a808c05c917d59999ec33830c3abbf"
@@ -616297,7 +616297,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 1
+            "downloadCount": 3
           },
           "variants": []
         }
@@ -676334,6 +676334,94 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2620,
+      "totalApps": 973,
+      "sourceTypes": {
+        "open_source": 376,
+        "source_available": 549,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 791,
+        "optional": 178,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 929,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 747,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T15:16:26.048083+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
