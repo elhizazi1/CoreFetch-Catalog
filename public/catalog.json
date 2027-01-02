@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T20:01:30.648176+00:00",
+  "generatedAt": "2027-01-02T20:31:29.737708+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -93885,21 +93885,21 @@
     },
     {
       "name": "热点哨兵 / HotspotPilot",
-      "shortDescription": "Android 应用（包名 `com.fang.hotspotpilot`），按可配置规则自动开关手机热点。适配 vivo X Fold 5（V2436A，Android 17 / OriginOS 17.0），不限于该机型。",
-      "longDescription": "Android 应用（包名 `com.fang.hotspotpilot`），按可配置规则自动开关手机热点。适配 vivo X Fold 5（V2436A，Android 17 / OriginOS 17.0），不限于该机型。\n\nAPK 位于 `dist/HotspotPilot-v1.2.0.apk`（versionCode 3 / versionName 1.2.0，使用 debug 证书签名，可直接安装）。旧版 `HotspotPilot-v1.1.0.apk`、`HotspotPilot-v1.0.0.apk` 仍保留。\n\n热点开关通过 Shizuku 的 UserService（shell 身份，UID 2000）调用系统 `ITetheringConnector.startTethering/stopTethering` 和 `IWifiManager.getWifiApEnabledState`，不需要配置热点名称或密码，直接切换系统热点开关（沿用系统已保存的热点配置）。\n\n1. 安装 Shizuku（应用商店或 GitHub 搜索 Shizuku / `moe.shizuku.privileged.api`，本机已安装 v13.6.0）。\n\n3. 打开热点哨兵 →「状态」页 → 点击“Shizuku 授权”，允许后显示“已连接”。\n\n4. 手机重启后 Shizuku 会停止，需要重新激活（无线调试或电脑 USB）；本应用会检测并在通知/日志中提醒。\n\n1. 设置 → 电池 → 后台耗电管理 → 热点哨兵：选择“允许后台高耗电”。\n\n2. 设置 → 电池 → 更多设置 → 睡眠模式：关闭或把本应用加入白名单。\n\n4. 设置 → 应用与权限 → 权限管理 → 自启动：允许热点哨兵自启动。\n\n./gradlew assembleDebug        # 调试包\n\n./gradlew assembleRelease      # 发布包（debug 证书签名）\n\n./gradlew testDebugUnitTest    # 单元测试（36 项）",
-      "changelog": "## 热点哨兵 v1.2.0\n\n### 改动\n- 修复长间隔规则（30/60 分钟）下切换需要手动点“立即评估”的问题：\n  - 服务监听 WiFi 开关与连接变化、蓝牙开关与设备连接/断开、解锁手机广播，收到后立即评估一次并强制刷新定位与 WiFi 扫描，随后重排下次评估时间\n  - 去掉防抖等待：命中规则首次出现即确认执行\n  - 冷却固定 60 秒；冷却期内跳过或切换失败时，下一轮按当前频率的短间隔重试，不再等长间隔\n- 新增“最省电”运行频率档：300 秒评估，360 秒扫描/定位\n- 设置页去掉“切换控制（防抖/冷却）”和“保存设置”按钮，修改即时生效；状态页去掉“待确认”行\n- 新图标“午夜霓虹”（深蓝夜空底 + 青色霓虹信号波 + 白色闪电），通知小图标同步更新\n- 单元测试 36 项全部通过\n\n### 安装\n- 包名 `com.fang.hotspotpilot`，minSdk 26（Android 8.0+），targetSdk 35\n- 下载 `HotspotPilot-v1.2.0.apk` 安装；热点开关需安装并授权 Shizuku",
+      "shortDescription": "An Android app (package `com.fang.hotspotpilot`) that turns your phone's hotspot on or off automatically according to configurable rules. Built and tested on vivo X Fold 5 (V2436A,",
+      "longDescription": "An Android app (package `com.fang.hotspotpilot`) that turns your phone's hotspot on or off automatically according to configurable rules. Built and tested on vivo X Fold 5 (V2436A, Android 17 / OriginOS 17.0); not limited to that device.\n\nGet the latest `HotspotPilot-v1.2.0.apk` from [Releases](../../releases/latest) (minSdk 26 / Android 8.0+, targetSdk 35, signed with a debug certificate for direct installation).\n\nThe hotspot is toggled through a Shizuku UserService (shell identity, UID 2000) calling the hidden system APIs `ITetheringConnector.startTethering/stopTethering` and `IWifiManager.getWifiApEnabledState`. No hotspot name or password needs to be configured; the system hotspot switch is flipped using the saved system hotspot configuration.\n\n1. Install Shizuku (app store or GitHub: Shizuku / `moe.shizuku.privileged.api`; tested with v13.6.0).\n\n2. Start the Shizuku service, either way:\n\n3. Open HotspotPilot → Status tab → tap \"Shizuku authorization\" and allow; it should show \"Connected\".\n\n4. Shizuku stops on reboot and must be re-activated (wireless debugging or USB); the app detects this and reminds you in notifications and logs.\n\nGrant each item under \"Permission check\" on the Status tab:\n\n1. Settings → Battery → Background power consumption → HotspotPilot: allow high background power usage.\n\n2. Settings → Battery → More settings → Sleep mode: turn off or whitelist this app.\n\n3. Pull down the recent-apps card and lock this app.\n\n4. Settings → Apps & permissions → Permission manager → Auto-start: allow HotspotPilot to auto-start.",
+      "changelog": "## 修复“规则命中但热点偶发不启停”\n\n- 同一规则持续命中时也会对账真实热点状态并自动补救：同一目标最多 5 次、间隔 ≥60 秒冷却；达标后重置，超限写日志并暂停（条件重新变化或“立即评估/重置状态”可再试）\n- 切换以真实 AP 状态（13=开 / 11=关）为准，不再把 `startTethering/stopTethering` 的回调 0 当成功；未知状态不再当作“已关闭”\n- Shizuku UserService 进程死亡后丢弃缓存 binder 并自动重绑\n- 定位预算在 GPS / 网络 provider 之间平分，缓存过旧写日志\n- 新增失配诊断日志：未满足的条件 + 当前 WiFi / 蓝牙 / 定位输入\n- 新增 `ReconcilePolicyTest`，全量 44/44 单元测试通过\n\n完整根因走查见 [REVIEW.zh-CN.md](https://github.com/yiayiz/HotspotPilot/blob/main/REVIEW.zh-CN.md)，变更清单见 [CHANGELOG.md](https://github.com/yiayiz/HotspotPilot/blob/main/CHANGELOG.md)。\n\n附件 `HotspotPilot-v1.3.0.apk`：versionCode 8，minSdk 26 / targetSdk 35，沿用仓库 debug 证书签名，可直接覆盖安装。",
       "package": "com.fang.hotspotpilot",
       "repository": "yiayiz/HotspotPilot",
       "sourceType": "open_source",
       "license": "MIT",
       "shizukuRole": "mandatory",
-      "releaseTag": "v1.2.0",
-      "version": "1.2.0",
-      "versionName": "1.2.0",
-      "publishedAt": "2026-12-30T07:22:30Z",
-      "versionCode": "7",
+      "releaseTag": "v1.3.0",
+      "version": "1.3.0",
+      "versionName": "1.3.0",
+      "publishedAt": "2027-01-02T14:12:09Z",
+      "versionCode": "8",
       "icon": "https://raw.githubusercontent.com/yiayiz/HotspotPilot/18a4150258d47bd22d8b2eb5e0308d3215c88487/app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "releaseUrl": "https://github.com/yiayiz/HotspotPilot/releases/tag/v1.2.0",
+      "releaseUrl": "https://github.com/yiayiz/HotspotPilot/releases/tag/v1.3.0",
       "embeddedIcon": "data:image/webp;base64,UklGRkYRAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSEsCAAABDkrWtqeRK5VLDjNsgJkZ5sycrICHPEpWwzTupSRjZnaXOy4F7m06p/5h+pM+6VdETACGvQAwbtZMnfvT9VSdOytqAFBglFuitWzefdej1S9robCjSUuDrTcc2XSBXgN4kIzZoNTRogE4cMGxHmhcj0asHS8Eg3E6KhQ4fs6xP7Knx0xCDezIFZNx9KZj7rDn+0zqUYRihAgc/uRiP0WYI8NhoBiR0ux48spVFKMy5YhyBCzWPicbChJkDkaHrcCSt67uOlH62oUlKIaJWPDVNRQnmKMphoWY13WeAvX081AMQxvznWAD0pBKs4qNXMBkyiG0sWUgduXiY0xoDypN3P3lZ0PBQlPI7cFMQR87FK1nRhxEaQ49qxvZoM5qyv+x5Zn3rqFwwaSl/a/xuOUqilcJM/4/LE69rbry8RpOwf5Vti65fgo4Uz0MYLGzqShiRTYW0Mln2ZGRpwaLAqtcRSErE4pWuFxTSjVj8EiudmKuXQKm1JJiRLjdbeQEfzvMYUNBg37WgKyizqCsGLy0PChscMz/Y/4f8/+Y//8JGdKCJyQF+iCtoFFWUT1lRT/5dreRE/ztYKbUlFPNCCQnKZfQCpdrSqlmDL5AcpWUlAkFbDjrOjLy1GABRW4qGSmysQDK1iX2SyhTPQwAi1Nvq658vIZTsH9hPG65Sj5KmPH4T1ueee8a6YBJS/tfKM2hp3XjRQsmNaX5/ynoc187os3sQ8Qg2xN2v3PCfRdSezAosPHEkaOC9dhoCgw+QbwJQ00pWcGmlPDPiABWUDgg1A4AABBBAJ0BKrAAsAA+PRqLQyIhoReLhXAgA8Sgb46AXhIgol/+qy/+uwpPT39H+YXt6W9/Pfj32W+anYfoQeMfo/+19gf959VH9t9QT9afXt6KvMB+3Xq1/8H1W+gB/Mf8P6wX/U9jD9qvYG/dT01P3Q+Fn+0f9P0b//v7AH//15Lth/0vLX/H2ab+0P7D+2/if8+uz/gEOx7QL79vfP6b0J+xnok/q3+s9Z++1+wf8n2AP55/aP+/6mH1L6Hvp70ePu67x/oQftIUdsD/Zx1/CP6tOxH1Eq544n2pFGfwVhGyj91eNvL2E/WnxJGbN11u8jngqTCKbtJ5d6F3PpAmMo7MMfJpQkX0nh4EBC6UskWg7h7HgSWfAffPHzQrCKQloCLaeAcnAmOVeZ4LdIbb6tRsHXbVvGYHxMx7r73xpwMZ6rkjSxTPhBuFAbVK8qoYDmybiSuIEinT9dSevVE34lFiVwP7FyRQr/iqVdTvTNDJE4xgQHzvyD6RYgJoOyL/hSMOjZszM/R7mf3OovG4/EbFr8Iok2mAlNCNMww1qvxSy5scJFP/WHGUoCfCKW5mRnpkCzcAY2VZ5zQy+/yRMpCiEnHATNj7U8+ieTe5OARphFZJFI7QM9mKaif1Y5kzoFMuhFwBoinhj7zj82cV5pO/3cYJqguJ2z/98ulXPJMut4HHAK/HvSURONzMPdf9JGAA/v6f55kxa6I1d71r0JQwkanCyfkCZhhF1EgP6lyMomhyAYbxztaMxVFLbe9Gs8uBU3FkacJ8ENcvltFHcNpBJcwbG1GzPdVSUftyNYnbTJBelXqOWt1UNEjwIRmpYs/joEA+E13zACPOA8LnnHSCdoK5XSw5UQL1FKI7JPfCQqlTAlYQtrjadoYngb8+av7YSOqn5y7Cv+CcwIKyghSBqfZIB6tXW/pmaJc6XKoK78h07pd37U63L3TZI48fMpfFNvDumONO07LY4FOypdvn5zW8hJnrzgn3afK8Sd9p+2/dXk8356vjBfjXyyTP+aBmgJNZTcQodP37H+ovS5Bllmk1sd+GBYaFVgIy88I1lGV9n0n4sx+7x6IMbx4NfgkrAlaH32CGXgcYlF7MvPPT6JLjf5Y7Bnb/r3IRgjoxGxwk7PdwZn23wos01Soj5WWW3WTzOjuTtOWw54jlL8PIVHJAv6INXSME4/ZE/kY0ZSPd7emAOsZhV005cJqBWfzIuVtR6lOHPLO1MMIOZ4oZ0sgejerfKL4Wi7IwV3kyGm6u4JjEL0e51Ssg+3HUUF04Lm5TPTLtuzElqjc1cVjQTt88G7sKOXjTdZ5DDVBHE0vdoG6c1l53MTvYYMggX3O+Y4qWqw6agdaZDsHPJknolSKG99dF/Qmmi1GOffLBrYHwafRhlchrxh5lSevtA83/bDefLVh8y58t+YM8SCngFqOkSLMlFgtyS90zA0NZys2OURekjz9BVUZTyEtuEz/SYiEihX+VvwehFUfdtJucKahzxBFvc7nHEicXTqn/kwC7k7Aq6HUv4nNkZag1Auqpc5uBt8j4Yp1xdTuOlXwULscgr6E1+vMZx+H3cocud1wHLz2lj/rmdJXeYHXauGYVozig2k/pfMcx6dYm3v6JGJHqBxl/Ulv82Sz5hhrADtHNFn/3vXm+ayWuNxZbYCsaQP1XAZnEVs+JDnXspISUKh93+wadBDQtTCv/L8rcpO/A6wRkZsB/ZiwuuTdx+q9DdxNsKOz+a2CM/sOVsje3SkpejUk9R+p5hszgs5T6sHWjcU6Mc6oduCWAKUW2BQ44/v7WQauVb3mi+m7QkkXMZBMLcdtpFTWFY67tPe7G1hny296VSARFKobmQoAGhme8+9G0/kJsjiY04rJtGHhBkpv0vraMtqlQcHIy8D/svOaXSE8rBKA3QHeFYrRIZuhUP2qPkcqsxe5ziAPc5U/7jyKqWXy9srrPmZPe2nO1o7azaIBrmGS0dfFd08rTSBF3nhttUru8XYygm7djvVq9X1yGHCRJgft4OvT/xOWTsLxUHRioLUBVDUFBOXOvgmPOtJOeKdmSx65bmL066VWWVd8OyFMworcH5+0x/oGwi8jb6OAJ+fwFcRX3IUMVwy5rzKYwUlnjE3Apwr8vcKf2TbDwFwhMLk7+ee9ixLaDtEGHSIHbzNP3XFdPKzKRtB3htRFCN3vQd5qYSiTn05nrPWGox+moXrN2x3kJgZIHDLK/33+1QlEN+8yuZ5AU+clfNeE0Bg3MpsrsRKDyAQ0NeGbq4vXVyfNMr67Q5WYIsRUoChIMmKfuso0d9jTqPgkt/wOu5tfDb78AlXN1WBm+VTiWzZdiDce2IeeXx4/lVmJhsaQzX21uf01EB9Rx97zg5lVfZE4+OP7JUtvf1lcRqzd3O2a3tBueCpaQVd/sH0lP6uGQeJsInM5LOmXvGc1MHDGa8nuxqq1CpsI3sgqlMZPAOR+zBdwt5qyjX/Ec60jYKi5hT4VfloDDYuCGK7In9KNHFFKOLFywoQozTAVpydSCIRBgJ0W3zvlywQjmiPlBrOdP4u10q3uJhnsO60N29PbirwRSZ52fotFeWEyYBOQuN+N7+/8NYS8T8mgiXn/jnR6D5yVUSMmCCuxeGL5VWtHo9x+awD7EP/zYeMK6K+ajp7+sQEiKzLKTWlCnCfGVtpHdDPGwyZrhfDw0mkVKW0GhmKZAneTittZZjMPLEkNRLs5S8fb2dz6YWMEbq0eDSYvAQuyBnAmkJBvqaQJ1QwLlkD+sFozSUKP4hz+yv9BcKutVaEG/H6Jwd8KNuF6qX9lMg2ZxxvgukBbYVSGlBN58Bbm1IlP9zHkpwpFe22Ql63zdEwEx+3wOqjAgnUzHQHxvmrSpgnPRb3j5gECGPbtVqjMZqNba1jrlsVWXMXj3h9E4fyKIJ4Qmt5AGGDf+D2jsvHzbsd1L/jSLNrIidohvL+DX5Z4F+wB3k8YJumqO1YjwVfQNwkS5ljApHpTJqYT2aAL7hWf/fouqtqX8KMHRs4BGWsMGD4WGr3OAK5AQlYB7oDE9P2ksFrTMeW3FwLw/zNM7cSGzBnRZV6r0dypGUKLOWMQkScWtvljGEW8wSvfN5Nzi2x7GeP15YfUT9cY9LMPgjGMSRHO8mGkYTqAHvNb2dX0E9FqbJ6HvLUuMkiXXqt3Hb9Q6thMlwf5hBI+uGRPK8egWkq3fN27U5BEBApp9aBsEtmNFc1FMdWEYX25rpiValHcOV6QYOajaMiVKNDyGWtXpa7SofahnBRV3oAZTN1ST7qHs6inH0ZRV7kRwx8qvS9qHJ4oXkVmehD5CexKJ2Q2nPfHK18MK4y7+Oz74p3tAvPBfS7HfbqUESbLY1MODCmWvqWjmFHCC1Su71zkjwA2czvMbuQ2JvTSgAGl9vHOXvGPCIVI7D0JTPiU5XOCigsk/rlDAiav/e8u07x2Iqu0v9qH+yulzwtvCBhgNyUtAl63Tyoef+B0RJ84iGO3rWuE1TOx/0oovh0T5Olb5Vwa8W9VMEW10guh7u9cUxjyrRqhBF/UjZhmX7xzs6PNy68Z56VSvF7ehp9vhXSfUnYmUUB3xaC0fzcaM4+kU1F3lXlPCuquzMI8kJH/JYBW7rrkcxVTb6z2rjM8VtGTVwnlhPSYzzxwKlolNnECPZPrNorL+PrNHfs2rnQ3DTdWxyWTYYOMeEjK/qSTevBNjY0ygXKO1n3UwV9psgmN9PBeZPJy+rqwJaUkvCvzERaEo/2KRB6qU6lmZoO0UoVUyXlZBTs38RkPZNaEE2sSkPb6mCCUTw9Y/YeWogX7bgrEdGDL8LtCvHXaA2vP/zybCrajzN+0/fTqMf8JDUcG/qoSc7GC0chtqkdhHbiczAnnc2JmYClVBf+7WUH4x6fKxTd5BMfNc4h4ZpbE6vYsZvvKrN/OgFTLT36w89xTuxEM9kTBP0IjELUV/r/lxHN31NGCrS52DcMWOWQbkxIxGV5w7ThIz1EWRp6K3MnSjKVIENEDl0YVCi7jzl56eGdwvkjrCI6Z2uKrv83t/t5/acs+/Za0yebJltQrsapHDxVu5UyW9mOwAm11cUjyshOuATN31ZWu3Ce0pS2V0lEeRiShp1Q6RNB63v447mWlnYkAHMoW1a43lg32kNuU9RG49MOCdCHXBE1aKGgpmiNhVVmQgPbk5IR0fYDyvt7UBNC8MPv4cCLQzZpRQzqe3mwSlQSjJR1s+p/b11tdchYHlNB2WqpgLEGY0Tv2wnawI63GcyIj78fsZpbmEWJ6mjhsIN14KkmE7FKmZgrPsMSEGNZEOLNQvrNxMu9n9hKCLg6KP48rCwvGMSLdOS/Ods01Nr9mf3x7T2lGVmeWb8SwJjd0P3DDzw9IZHki7pkcMp0lVX9syJDDCzBpXIta4sM4v5wpBg7vgwK1UIelIcYDRg+NWRjb/C++uhsP6Pbi7fSE9NgU4Bwq8kWTJoP2xJtplqu1IO51ZfVx/uPtPw0S3mL/VppN0HRazx8MV8dnkRkOQWwHvUYGMObZn2L/eN4O0hE4MGahR8jzJovYW/ltQB2WilSFPuOoH3hfA9qPxhkGnwNHLGh3GGCZkt9LCW7SvwZx3YkzJJLqncpbxbeJKgLi5NkMAzDKfcY8SpwfzsHROwBV5nIHbLCfvfHju+QvhG4av6dzn5Faz9zdgTRqCWQMxwnJW2sUSBaPgyvMITghATMhprySp9Ti42zSYyLfdAVelVVHERZ6W3148R0a3Kg6FTkABlTvM9cIWo0gJgiJregXWwpt0kKZo12QMmJVcoK+EP5QfzDGCGfVROxl3txLe+PbWAQzZXZNBG2aS4x44L5Pn+jvkh9EF64wtNMw6FKN8++dwFy/uc7f/9B0/FhZnN7PPjLMfpozY/t18oEJhsjj76eVH68EyoM0MHAcoWAff5LqqNxWXboLK0GPfAK8xvCIvnuJNk5YKzIA5s9I2U0Bz1htz1bfJWh8lOuv9I5GpDrPTvLUeDw2zzXNVsm0BHSYAUEHfjhbAegZPT8neMrX2WnMLl3LRNLYwwq7K0Tsqb7Y6k6AAAAA=",
       "topics": [
         "android",
@@ -93917,9 +93917,9 @@
       ],
       "githubStars": 0,
       "apk": {
-        "name": "HotspotPilot-v1.2.0.apk",
-        "size": 6295822,
-        "download": "https://github.com/yiayiz/HotspotPilot/releases/download/v1.2.0/HotspotPilot-v1.2.0.apk",
+        "name": "HotspotPilot-v1.3.0.apk",
+        "size": 6299566,
+        "download": "https://github.com/yiayiz/HotspotPilot/releases/download/v1.3.0/HotspotPilot-v1.3.0.apk",
         "manifestPermissions": [
           {
             "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
@@ -93985,7 +93985,7 @@
         ],
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
-        "downloadCount": 2,
+        "downloadCount": 1,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "5d0fbba66321637960a850d8d5a3fd17d4134a1b8c82cad503b071263a6852c5"
