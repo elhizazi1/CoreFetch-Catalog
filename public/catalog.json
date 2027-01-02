@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T03:16:30.455801+00:00",
+  "generatedAt": "2027-01-02T03:46:35.685823+00:00",
   "apps": [
     {
       "name": "ADB Captain",
@@ -96204,19 +96204,19 @@
       "name": "Ehilà",
       "shortDescription": "Android lets you set Claude as your default digital assistant, but the only way to call it is to hold the side key. This app adds hands-free activation: it listens for a wake word",
       "longDescription": "Android lets you set Claude as your default digital assistant, but the only way to call it is to hold the side key. This app adds hands-free activation: it listens for a wake word on the phone itself and, when it hears it, triggers the assistant exactly the way the side key does.\n\nA[Microphone16 kHz, 80 ms chunks] --> B[Mel spectrogramONNX]\n\nB --> C[Speech embeddingONNX, 96-dim]\n\nC --> D[Wake word classifierONNX, last 1.28 s]\n\nD -->|score ≥ threshold2 chunks in a row| E[Assistant keyvia Shizuku]\n\nDetection uses the [openWakeWord](https://github.com/dscripka/openWakeWord) model architecture, re-implemented in Kotlin on top of ONNX Runtime:\n\n1. Every 80 ms, the newest 1280 audio samples (plus 480 samples of context) go through a mel spectrogram model.\n\n2. The last 76 mel frames are turned into a 96-dimensional speech embedding by Google's speech embedding model.\n\n3. The wake word model scores the last 16 embeddings (about 1.3 seconds of speech). A detection needs **two consecutive chunks** above the threshold, which filters out most one-off spikes from TV or music.\n\nA phrase you train yourself skips the third step. The app keeps the embeddings of your recordings and compares live speech to them with dynamic time warping ([`PersonalModel.kt`](app/src/main/java/io/github/serifdrms/heyclaude/wakeword/PersonalModel.kt)).\n\nThe Kotlin pipeline was checked against the reference Python implementation of openWakeWord on its test recordings and produces **bit-identical scores**.\n\nWhen the wake word is detected, the app releases the microphone and presses the assistant key. Android then starts the default assistant, and Claude opens in the same listening overlay you get from the side key. While Claude (or any other app) is recording, the app stays quiet; it picks up again a few seconds after the microphone is free.",
-      "changelog": "First public release. Ehilà opens Claude in voice mode when you say \"Hey Claude\", or a phrase you train yourself, even with the screen off.\r\n\r\n**Install**\r\n1. Download `Ehila-0.7.0.apk` below on your phone and open it.\r\n2. If a permission is refused as a \"restricted setting\", go to **Settings → Apps → Ehilà → ⋮ → Allow restricted settings**.\r\n3. Follow the guide in the app.\r\n\r\n**Good to know**\r\n- Needs Android 10 or later and the Claude app. Tested on one phone so far, a Nothing phone with Android 17: reports from other models are welcome.\r\n- Listening happens on the phone. The app has no internet permission.\r\n- Free, for non-commercial use: the bundled \"Hey Claude\" model is licensed CC BY-NC-SA 4.0.\r\n- Based on [hey-claude-android](https://github.com/serifdrms/hey-claude-android) by serifdrms. Unofficial: not affiliated with or endorsed by Anthropic.\r\n\r\nSHA-256 of the file: `5f01094f6bc4fbf8efa984453d6e5e31211e409c32f68c5a72c6bb86687924dc`",
+      "changelog": "Ehilà hears you over loud music, starts the music in the car, learns voice commands of your own, and has a new look.\r\n\r\n**New**\r\n- **Car mode:** hears the phrase over loud music. Switch it on by hand, or let it come on by itself while Google Maps navigates by car (needs Shizuku).\r\n- **Music in the car:** when the phone connects to your car's Bluetooth, Spotify opens and the music continues. Off by default. Asks for the \"Nearby devices\" permission only when you switch it on.\r\n- **Your own voice commands:** up to three, each opening an app you choose.\r\n- **A sound when the phrase is heard,** for when you can't look at the screen.\r\n- **Listening hours and a pause when the phone isn't in use,** to save battery. Both are off by default.\r\n- **New look:** a new icon and logo, more depth, quieter settings, and the same calm motion on every screen.\r\n- **Easier to use:** clearer texts, setup steps for Shizuku inside the app, and better help when the phrase isn't heard.\r\n\r\n**Fixed**\r\n- Restoring a backup also brings back the options that were at their default when it was saved.\r\n\r\nThe full list is in the [changelog](https://github.com/theandreds/Ehila-Voice-Launcher/blob/v0.8.0/CHANGELOG.md).\r\n\r\n**Install or update**\r\n1. Download `Ehila-0.8.0.apk` below on your phone and open it. It updates 0.7.0 and keeps your settings.\r\n2. If a permission is refused as a \"restricted setting\", go to **Settings → Apps → Ehilà → ⋮ → Allow restricted settings**.\r\n3. Installing for the first time? Follow the guide in the app.\r\n\r\n**Good to know**\r\n- Needs Android 10 or later and the Claude app. Tested on one phone so far, a Nothing phone with Android 17: reports from other models are welcome.\r\n- Listening happens on the phone. The app has no internet permission.\r\n- Free, for non-commercial use: the bundled \"Hey Claude\" model is licensed CC BY-NC-SA 4.0.\r\n- Based on [hey-claude-android](https://github.com/serifdrms/hey-claude-android) by serifdrms. Unofficial: not affiliated with or endorsed by Anthropic.\r\n\r\nSHA-256 of the file: `c0557cd9fe3200e424574689c28f2f6afcc3f344608692ecacde97054b4b4064`",
       "package": "io.github.theandreds.ehila",
       "repository": "theandreds/Ehila-Voice-Launcher",
       "sourceType": "open_source",
       "license": "Apache-2.0",
       "shizukuRole": "mandatory",
-      "releaseTag": "v0.7.0",
-      "version": "0.7.0",
-      "versionName": "0.7.0",
-      "publishedAt": "2026-12-31T17:36:02Z",
-      "versionCode": "10",
+      "releaseTag": "v0.8.0",
+      "version": "0.8.0",
+      "versionName": "0.8.0",
+      "publishedAt": "2027-01-01T22:23:34Z",
+      "versionCode": "12",
       "banner": "https://raw.githubusercontent.com/theandreds/Ehila-Voice-Launcher/1d5cf5a6e43c918a96732f86e72e28afb0a8add6/docs/images/banner.png",
-      "releaseUrl": "https://github.com/theandreds/Ehila-Voice-Launcher/releases/tag/v0.7.0",
+      "releaseUrl": "https://github.com/theandreds/Ehila-Voice-Launcher/releases/tag/v0.8.0",
       "embeddedIcon": "data:image/webp;base64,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",
       "topics": [
         "android",
@@ -96231,10 +96231,17 @@
       ],
       "githubStars": 0,
       "apk": {
-        "name": "Ehila-0.7.0.apk",
-        "size": 63972693,
-        "download": "https://github.com/theandreds/Ehila-Voice-Launcher/releases/download/v0.7.0/Ehila-0.7.0.apk",
+        "name": "Ehila-0.8.0.apk",
+        "size": 64356570,
+        "download": "https://github.com/theandreds/Ehila-Voice-Launcher/releases/download/v0.8.0/Ehila-0.8.0.apk",
         "manifestPermissions": [
+          {
+            "name": "android.permission.BLUETOOTH",
+            "maxSdk": 30
+          },
+          {
+            "name": "android.permission.BLUETOOTH_CONNECT"
+          },
           {
             "name": "android.permission.FOREGROUND_SERVICE"
           },
@@ -96271,7 +96278,7 @@
         ],
         "minSdkVersion": 29,
         "targetSdkVersion": 36,
-        "downloadCount": 1,
+        "downloadCount": 3,
         "signatureStatus": "verified",
         "signerSha256Set": [
           "d4cae770ee36f4ceb03007488994c7578d069448bf72895fdf4f0f83b230bd30"
