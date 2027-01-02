@@ -317913,7 +317913,7 @@
           "name": "FilesCtrl",
           "shortDescription": "FilesCtrl is a file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP, FTP and WebD",
           "longDescription": "FilesCtrl is a file manager for Android, in the spirit of [Material Files](https://github.com/zhanghai/MaterialFiles), with network storage built in: **NFS, SMB, SFTP, FTP and WebDAV**. No root needed.\n\nPart of the [Ctrl series](#the-ctrl-series) by VKNXWorks.\n\n1. Open the [Releases page](https://github.com/VoidedKN0X/FilesCtrl/releases/latest) on your phone, scroll down to **Assets** and tap the file that ends in `.apk` (for example `FilesCtrl-v1.8.2.apk`). The \"Source code\" zip and tar.gz files are not the app.\n\n2. Open it on your phone. Android may ask you to allow installing apps from your browser or file manager.\n\n3. Updates install over the old version. Your settings and login are kept.\n\nIf the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/FilesCtrl` in Obtainium by hand.\n\n28:D8:D6:5B:3C:D6:BE:DB:A3:EB:E7:F8:52:21:C8:CE:AB:9B:07:24:02:43:86:35:76:4D:54:CD:E9:EA:70:07\n\nAdvanced users can compare it with [AppVerifier](https://github.com/soupslurpr/AppVerifier).\n\nAndroid also lists a \"dynamic receiver\" permission (`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) that AndroidX adds to every app so only FilesCtrl itself can send it internal broadcasts; it gives the app no access to anything. FilesCtrl has no location, camera, microphone, contacts or phone permissions, and doesn't ask Android about your network or Wi-Fi.\n\nSee [Privacy](#privacy) for what FilesCtrl sends and to whom.\n\n1. Open the **Places** tab and tap **Add network**.\n\n2. Choose the type (NFS, SMB, SFTP, FTP or WebDAV) and enter your server's address and login.",
-          "changelog": "## What's new\n\nChecked before this release was published, with made-up files and made-up servers on a computer, with builds shrunk like the released one, and without a crash of FilesCtrl. **On a Samsung Galaxy S9,** without internet permission: a copy of a file of 500 MB ended in the middle, as with \"Force stop\", in 1.21.16 and in this version: 1.21.16 left a part of it under its real name; this version left only a \".filesctrl-part-…\" file, which the next copy removed, and that copy was the same byte for byte; a text changed, saved and opened again; updated from 1.21.16 with the app lock on, where the PIN was kept; the lock turned off and on again, each with a restart; three panels at the bottom with the phone on its side, at the normal and the largest text size. **On an Android emulator:**\n- ended in the middle: a copy of a file and of a folder, a move to a made-up memory card, making a ZIP and a 7z file, and unpacking; then each of them again, whole, with the contents compared; also a TAR.GZ and a TAR.ZST file, read on a computer;\n- a made-up memory card that was full: a copy and a changed text were refused with a message, nothing was left behind and the old text was whole; with room again the text was saved;\n- a file with the same name put into the folder during a copy: it stayed as it was, and the copy got the next free name;\n- a text saved and opened again on the phone, in a vault, and on SFTP, WebDAV and SMB servers; ended in the middle of a slow save to SFTP and to WebDAV: the old text was whole; on SFTP a file kept its rights; a file in a folder where nothing new may be made was saved straight;\n- SFTP and WebDAV servers that refuse names that start with a dot: a copy, an unpacking and a changed text, all the same as the original;\n- 500 files of 2 to 3 KB, a server that waits 30 ms before each answer, three runs each, 1.21.16 and this version in turns, in seconds: copying to SFTP 78.5, 79.2 and 79.1 before, 94.4, 96.5 and 96.4 now; unpacking to SFTP 63.5, 63.4 and 63.8 before, 94.2, 95.9 and 95.5 now; copying to WebDAV 40.2, 39.2 and 39.5 before, 50.9, 49.0 and 49.4 now; unpacking to WebDAV 20.1, 20.1 and 19.7 before, 51.7, 50.7 and 50.3 now;\n- numbers with a point or a comma, too large ones, words and empty fields typed key by key in a network location and in \"Rename all…\", in 1.21.16 and in this version, saved and still right after a restart;\n- every field with the keyboard open, in English upright and on its side, and in German with the largest text on its side.\n\n**Not tried:** NFS, a cloud, a real server, storage that is really full, and a real finger.\n\n### Fixed\n- **A copy that is cut off no longer leaves half a file that looks finished.** When FilesCtrl was ended in the middle of a copy, a move, an unpacking, or while making an archive or saving a file from another app (by Android, by \"Force stop\" or by an empty battery), the half file had the real name. Now a new file is called \".filesctrl-part-…\" until it is whole, and gets its name then.\n- What an ended copy leaves behind is removed by the next one into that folder: only files that this FilesCtrl made itself, never those of another device. An ended unpacking also leaves its folder; the next one gets a folder of its own, and you can delete the first.\n- When a file with the same name turns up in the folder while yours is still being copied, it isn't overwritten: yours gets the next free name, and FilesCtrl says so. If you chose \"Replace\", yours takes its place, as before.\n- **Saving a changed text no longer writes over the old one while it is being saved.** The new text is written next to it and takes its place when it is whole. When FilesCtrl is ended meanwhile, or there is no room, the old text is still there.\n- A server that refuses such a name, or renaming, gets its files straight under their own names, as before.\n- **Many small files take longer to a server,** because each one is first written under that other name, looked at, and only then given its own. With 500 small files and a slow made-up server, copying took about a quarter longer, unpacking half as long again to SFTP and two and a half times as long to WebDAV. One large file needs only these few extra questions.\n- **A number is kept as you type it.** In a network location's port, time limit and IDs, in \"Count from\" of \"Rename all…\" and in \"Go to offset\", a point or comma was left out: 1.5 became 15. A number that can't be used is now marked, with the reason, and saving or renaming waits until it is right.\n- Panels at the bottom keep a fixed distance from the top now. In another Ctrl app, one that was almost as tall as the screen stopped reacting to taps and Back; in FilesCtrl that wasn't seen.\n- With the phone on its side, large text and the keyboard open, \"Go to offset\" and the text editor now show what you type: the title makes room while the keyboard is open.\n- When a name exists already, a tap on the words \"Replace\", \"Keep both\" or \"Skip these\" chooses it. Only the small circle did.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.16...v1.21.17\n\nSHA-256: `0f846e35c7a6b035f6651aef9b8fd48256dc45679d318b7c27654d14dc7fa612`  FilesCtrl-v1.21.17.apk",
+          "changelog": "## What's new\n\nChecked before this release was published, with made-up files and made-up servers on a computer, with builds shrunk like the released one. **On a Samsung Galaxy S9,** mostly with test commands that use FilesCtrl's own network and archive code:\n\n- updated from 1.21.17 with the app lock on: the PIN was kept, and 14 SFTP servers that 1.21.17 had remembered, with a password or an Ed25519 or RSA key and with every kind of server key it knew, opened in this version without a new question, also after the lock was turned off and on again;\n- 13 kinds of SFTP server, from today's to ones that only know the oldest ciphers, and 11 private keys, with and without a passphrase; a wrong password, a wrong passphrase and a server whose key had changed were refused;\n- NFS 3, 4.0 and 4.2 on a Linux server: names with %, #, ?, umlauts and Japanese letters, 300 new files, writing, reading, renaming, dates and deleting; a file left open for 25 seconds; the server restarted in the middle, where NFS 3 went on and NFS 4 gave an error, as in 1.21.17; and an NFS 3 server that leaves out part of its answer when a file is made;\n- SMB 2.1, 3.0.2 and 3.1.1, with signing and with encryption demanded by a Linux server, FTP and WebDAV: names, 40 files, writing, reading, renaming, deleting and a wrong password, the same as in 1.21.17;\n- an NFS server that was silent for 35 seconds: FilesCtrl waited and went on once it answered again;\n- 30 archives, ZIP, 7z, TAR with every kind of compression, CPIO, single files and RAR from version 2 to 5, unpacked and compared with the originals: 29 were right, and a 7z file made with PPMd can't be opened, as before; nine more, damaged or with links: each damaged one was refused with an error, where 1.21.17 showed two damaged RAR files as if they were whole; RAR5 files that need up to 64 MB of memory opened, and ones that need 128 MB or more were refused with a message;\n- the time to unpack each kind, three runs each in turns with 1.21.17: the same;\n- a file of 60 MB read from five kinds of SFTP server, three runs each in turns with 1.21.17: 3.0 to 3.6 seconds before and 3.1 to 3.6 now; from an NFS server, 15 runs each: about 2.4 seconds before and 2.7 now with NFS 3, 2.6 before and 2.2 now with NFS 4, with single runs between 2.1 and 4.4.\n\n**On an Android emulator,** with taps: an NFS server added with its address pasted as a URL; folders and a text with %, #, ?, spaces and umlauts in their names opened; files copied from and to the server and compared; a copy of 200 MB ended in the middle, as with \"Force stop\", and made again, whole and without a leftover; a file on the server replaced; a new folder; a server switched off during a copy and before its folder was opened, with a message within two seconds; RAR archives unpacked, with a password, with hidden names, in several parts, damaged, and ones made to write outside their folder, which wrote nothing there.\n\n**Not tried:** a real server, a cloud, and a real finger.\n\n**This is a security update.** It brings newer versions of the libraries that FilesCtrl uses to talk to servers and to open archives, with repairs for known flaws.\n\n### Security\n- **NFS:** a malicious server, or someone pretending to be your server, could make FilesCtrl stop or write into memory it had already given back while a file was read (libnfs 8.1.0, with three later repairs for wrong answers of a server).\n- **SFTP:** a malicious server could fill the phone's memory before you were signed in (sshj 0.50.0). Older servers still work: today's ciphers and keys are offered first, the older ones after them. Keys of the ECDSA kind now work too, both for servers and for signing in.\n- **RAR:** a damaged archive, or one unpacked with a wrong password, could look complete while a file in it was cut off or wrong (junrar 8.1.2). Now there is an error, and no half file is left.\n\n### New\n- **RAR5 archives open,** the kind WinRAR makes by default since version 5, also with a password.\n- An address can be pasted as a URL for every kind of server, such as `sftp://alice@nas.example.org/photos`, `smb://…`, `ftp://…`, `nfs://…` or `\\\\nas\\photos`. Until now only WebDAV addresses were taken apart.\n\n### Fixed\n- **A folder with a link that leads back to itself opens on NFS 4 servers.** FilesCtrl kept waiting there without end. Now the folder is shown, and such a link says what is wrong with it when you open it.\n- A pasted WebDAV address with \"%20\" or another such code in it opened a folder of the wrong name.\n- Of a RAR archive in several parts, only the files that start in the first part are unpacked. FilesCtrl now says so, instead of leaving the others out without a word.\n- A cpio archive with a name such as \"Grüße\" in it opens. Until now it ended in an error.\n\n**Full diff:** https://github.com/VoidedKN0X/FilesCtrl/compare/v1.21.17...v1.21.18\n\nSHA-256: `0bd68cb59c561f00df0003f7f177794370f8f5d2a5a89d091682ae19377ab77e`  FilesCtrl-v1.21.18.apk",
           "icon": "https://raw.githubusercontent.com/VoidedKN0X/FilesCtrl/1c0aa9ee4b2ce16b40894c2bd9984b6554cf3799/app/src/main/res/mipmap-hdpi/ic_launcher_object.webp",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -317950,18 +317950,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnYDAABXRUJQVlA4IGoDAAAQGACdASqAAIAAPj0ejEQiIaEVSwwYIAPEsYFyrSpXsvubk3/Pxj5/pvsN8RP+7boDzmOeO61X0AP1J9Mv9mfhG/a/9iPaqKZr5WF14a3zvvurc8EiTzFZIZhLw3EIYMTE62+RPp3oiaSKlVIVdH3zRbt4Ik8Wth9jQUKeHiSHuUoay2Hld381x/ERQ/uk/11xT0MCTMEXaHnQB1oBnGHUmserbGd8dv50mofMJ5moVEJaeW/5hnhi2mdcpJoJ7CVB7J9WVrzmqdgA/v4vpOeLBAEoBlgMrXQTLNQ3AAYHYPUwUtC/JlOlqzvSoXDOBOd+GcYxV1/SMWNKrZTuN+Qw+vcReQu6WYzhv/zqj+GdWDGG//6lnLEpiP2B/RgX8N3dMb+DOf908rd//0y4pPTfr8ur90/VqDaObwmohkAsyhi3i5ymg1o/0w/HRj2VLLvBTruKLovZUJlwCL8RZ1n5OvMTj9oQzZsW1cn7sjvhFk3HFNH+YLL+kHWgDW7yr4k9K3M+WzYV2eiObBe2buFkwl1kQGhobK0ItDUnCs0gL//+VfpetZ0toFuP8a0tUrtSr6wg3MitUrMW5vP+NfVAjaz13AKzt9WIt8uWyGxFIIYL2GADBMUvarfIE2LO7eSHkwtxLZjMVY+kwOWM7TUeenz9rrKdnkPs4lky9X7MuGEapqN/CDr//XOKwTuKf9NIbHXvHuKb9Ryp0U0nYplxkcYCpq2XcQnlCsia3j0MhmXHGwYgkAZeaiw/TrTBDyPvrVtlIPHJCrdR8EUv73mGBZNfAfvrDwG+NsuuzLrQBOrg7ni7jwS/jtYwVxvoQ/iM7yQlnGGb65dMASFvHzROYeFqMpMfEVtsYmUbrW5I20iidl/jsPf3gMyuhKM0zKx0HEAH/xRhjRXA42yuqNLqOHz4PWmNVz2SZ+cFdGsE845xTFQ2NcT0D7SDnyUzfaY3MLG94Y7r6do1w+zHXTwf4UmBDQHeQJKDazz4unyCJUc6vtW1rIJ+FLOXdDVAINYboWVMKZnhI0rFx1qOHqPw1Uax4SJnG1VRoZC/dkaR1Kz6PaJ5H6C5Cv0Z2z3uroQYW8Z6CytUBMvB/ag132DMtj4FmCN7EnbVEkOwIk4XW+JAdW/pSf25wLnoSg0ZO3yGu7U3mVKU0AAA",
-          "releaseTag": "v1.21.17",
-          "version": "1.21.17",
-          "versionName": "1.21.17",
-          "versionCode": "95",
-          "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.17",
-          "publishedAt": "2027-01-01T05:10:48Z",
+          "releaseTag": "v1.21.18",
+          "version": "1.21.18",
+          "versionName": "1.21.18",
+          "versionCode": "96",
+          "releaseUrl": "https://github.com/VoidedKN0X/FilesCtrl/releases/tag/v1.21.18",
+          "publishedAt": "2027-01-02T01:44:05Z",
           "apk": {
-            "name": "FilesCtrl-v1.21.17.apk",
-            "id": 981965030,
-            "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.17/FilesCtrl-v1.21.17.apk",
-            "size": 15037353,
-            "sha256": "0f846e35c7a6b035f6651aef9b8fd48256dc45679d318b7c27654d14dc7fa612",
+            "name": "FilesCtrl-v1.21.18.apk",
+            "id": 986999355,
+            "download": "https://github.com/VoidedKN0X/FilesCtrl/releases/download/v1.21.18/FilesCtrl-v1.21.18.apk",
+            "size": 15184809,
+            "sha256": "0bd68cb59c561f00df0003f7f177794370f8f5d2a5a89d091682ae19377ab77e",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "28d8d65b3cd6bedba3ebe7f85221c8ceab9b072402438635764d54cde9ea7007"
@@ -318006,7 +318006,7 @@
             ],
             "minSdkVersion": 35,
             "targetSdkVersion": 36,
-            "downloadCount": 16
+            "downloadCount": 7
           },
           "variants": []
         }
@@ -672416,6 +672416,94 @@
       "newApps": 0,
       "results": {
         "updated": 2
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T07:01:28.455292+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
