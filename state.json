@@ -561937,8 +561937,8 @@
         {
           "name": "Dollhouse",
           "shortDescription": "不是多一个催促我的工具，也不是多一个需要完成的任务，而是一个安静待在屏幕角落的小家伙。闲下来时看它眨眨眼，点它一下会有回应，忽然想说几句话，也不用特意去找谁。",
-          "longDescription": "不是多一个催促我的工具，也不是多一个需要完成的任务，而是一个安静待在屏幕角落的小家伙。闲下来时看它眨眨眼，点它一下会有回应，忽然想说几句话，也不用特意去找谁。\n\n做着做着，我又觉得，桌宠不该永远只有一张脸、几句固定的台词。它应该能慢慢变成你喜欢的样子：有自己的人偶、动作，也记得你们聊过什么。\n\n所以，Dollhouse 不只是一张会动的图片，也不只是一个套上 AI 的聊天窗口。我更想把它做成一间可以慢慢布置的小房子——**房子是平台，住在里面的角色，才是故事的开始。**\n\n目前住着的是鲸鱼娘「小肥鱼」。她会眨眼、待机摆动，也会贴着屏幕边缘探出头来。\n\n人偶可以悬浮在其他应用之上，不必每次想见它都先打开 Dollhouse。\n\n迷你输入框和完整聊天界面共用同一场对话，想到哪里就聊到哪里，回头也能找到之前说过的话。\n\n支持多轮对话、流式回复和会话历史。你可以管理多套模型服务、模型列表与收藏，也可以设置自己的头像、昵称和个性签名。\n\nAI 对话需要自行配置联网服务，项目不内置离线模型。实际能力取决于你选择的服务与模型。\n\n会话自动总结、长期记忆保存、记忆自动精简，是三个可以分别决定的开关。\n\n记忆库不是一排冰冷的列表，而是一张可以拖拽、缩放的力导向图谱。点节点看一段记忆，点连线看它们之间的关系，也可以亲手把两段记忆连起来。\n\n底栏的「说说」是她的近况时间线：一条记忆就是一条说说，跨所有人偶按时间倒序排在一起。\n\n如果它是空的，页面会明确告诉你卡在哪一步 —— 没捏人偶、没填模型 Key、",
-          "changelog": "> 定位：**这一版只做一件事 —— 你设的背景图，终于能看了。**\n\n---\n\n## 🖼 一句话\n\n以前的背景图，是**垫在内容底下的一张纸**：卡片是实心白块贴在上面，像贴纸；页面上的说明字直接压在照片上，看不清。\n现在卡片变成**磨砂玻璃**，照片从下面透出来；字压在玻璃上，看得清。\n\n---\n\n## 😤 为什么非改不可\n\n你设了背景图，翻开 App 看到的是这样：\n\n| 你期待 | 实际 |\n|---|---|\n| 一张照片，卡片浮在上面 | 一张照片，上面糊了**一堆实心白方块** |\n| 玻璃质感 | **贴纸质感** |\n| 字看得清 | **页面上的说明字直接压在照片上**，深色照片上基本读不了 |\n\n**最要命的是最后一条。** 而且这不是你把参数调极端才有的问题 ——\n用**默认设置**（背景图 60%、遮罩 40%）时，深色照片区域的说明字对比度只有 **2.72**，\n底下的 WCAG 无障碍底线是 **4.5**。\n\n也就是说：**你没动过任何设置，它默认就不好看，默认就看不清。**\n\n---\n\n## ✨ 现在的做法：卡片是玻璃，不是贴纸\n\n有背景图时，整个 App 的卡片/面板会切换成**半透明玻璃**：\n\n- **页面底透明** → 照片露出来\n- **卡片 82% 半透明** → 照片从卡片下透上来，有磨砂感\n- **文字色不透明** → 字永远压在玻璃上，**不直接挨着照片**\n\n结果（最坏情况实测）：\n\n| 场景 | 改前 | 改后 |\n|---|---|---|\n| **默认设置**（图 60%·遮罩 40%） | **2.72** ❌ | **6.26** ✅ |\n| 背景图拉满 92% | 1.47 ❌ | 5.97 ✅ |\n| 纯黑照片（最坏） | 2.36 ❌ | **5.37** ✅ |\n\n无障碍底线是 4.5 —— **现在全部过线，最小余量 0.87。**\n\n> **弹窗不玻璃化。** 对话框有自己的不透明底 —— 玻璃化会让背后正文透出来，\n> 两层字叠在一起，那是更糟的问题。\n\n---\n\n## 🌙 顺手把暗色的「蓝」去掉了\n\n暗色模式下，页面底和卡片原本是**深蓝灰**（彩度 20 / 25.3）。\n结果是：卡片又亮**又蓝**，两层叠在一起发花，强调色也不跳。\n\n现在把彩度的放宽系数从 2 收到 1：\n\n| 槽位 | 改前彩度 | 改后彩度 |\n|---|---|---|\n| 暗色页面底 | 10.0 | **5.0** |\n| 暗色卡片 | 16.0 | **8.0** |\n\n**明度层级一点没动**（卡片仍然是底的 1.88 倍亮）—— 去的是\"蓝\"，不是\"层次\"。\n换来的效果：暗色更沉稳，强调色（按钮、选中态）在暗底上更跳。\n\n> **浅色模式完全没变**，逐位相同。\n\n---\n\n## 🔘 按钮不再是五种高度\n\n以前 chip 家族有 **5 档高度**（22 / 26 / 30 / 32 / 36dp），差 4~8dp，\n肉眼分不出层级，只会觉得「每个按钮都不一样高」。\n\n现在收敛成 **2 档**：\n\n| 档 | 高度 | 用在哪 |\n|---|---|---|\n| 按钮式 | **32dp** | 可点的、要被看见的 |\n| 标签式 | **26dp** | 纯标记、信息密度用 |\n\n行为没变，只是**看起来是同一套东西**了。\n\n---\n\n## ⚠️ 还有一件事没做完\n\n页面级、**不在任何卡片里**的说明文字，仍然是直接压在照片上的。\n全仓还有 **90 处**这种（主要在人偶相关的向导页）。\n\n**这是布局结构问题，不是配色能解决的。**\n正解是给这些页面整页加一层雾面（一处改动覆盖整页），已经在做，下一版收。\n\n如果你在新版里**还有某处字看不清**，那处一定是「没有卡片包住的文字」——\n可以截图告诉我，我按页面逐个处理。\n\n---\n\n## 📦 其他\n\n- 触控命中区统一（48dp）现在**只有一处定义**，改一处全 App 生效\n- 新增两条静态门禁：防「Lazy 列表嵌进可滚动容器」（这是运行时崩溃，编译期查不出来）\n\n---\n\n## 🙏 一句实话\n\n这一版改的全是**你已经能看到的东西**，没有新功能。\n\n如果你之前觉得「加了背景反而更难用」，那这一版就是给你的。",
+          "longDescription": "不是多一个催促我的工具，也不是多一个需要完成的任务，而是一个安静待在屏幕角落的小家伙。闲下来时看它眨眨眼，点它一下会有回应，忽然想说几句话，也不用特意去找谁。\n\n做着做着，我又觉得，桌宠不该永远只有一张脸、几句固定的台词。它应该能慢慢变成你喜欢的样子：有自己的人偶、动作，也记得你们聊过什么。\n\n所以，Dollhouse 不只是一张会动的图片，也不只是一个套上 AI 的聊天窗口。我更想把它做成一间可以慢慢布置的小房子——**房子是平台，住在里面的角色，才是故事的开始。**\n\n目前住着的是鲸鱼娘「小肥鱼」。她会眨眼、待机摆动，也会贴着屏幕边缘探出头来。\n\n人偶可以悬浮在其他应用之上，不必每次想见它都先打开 Dollhouse。\n\n迷你输入框和完整聊天界面共用同一场对话，想到哪里就聊到哪里，回头也能找到之前说过的话。\n\n支持多轮对话、流式回复和会话历史。你可以管理多套模型服务、模型列表与收藏，也可以设置自己的头像、昵称和个性签名。\n\nAI 对话需要自行配置联网服务，项目不内置离线模型。实际能力取决于你选择的服务与模型。\n\n会话自动总结、长期记忆保存、记忆自动精简，是三个可以分别决定的开关。\n\n记忆库不是一排冰冷的列表，而是一张可以拖拽、缩放的力导向图谱。点节点看一段记忆，点连线看它们之间的关系，也可以亲手把两段记忆连起来。\n\n底栏第三格是「朋友圈」：你和人偶们共同发动态、点赞、评论和回复的地方。\n\n设置里的「备份与恢复」会打成一个 `.dollhouse-backup` 文件：",
+          "changelog": "# Dollhouse v0.3.0\n\n> 这一版，底栏的「说说」正式变成「朋友圈」：人偶会按自己的喜好发动态、点赞、评论和回复。\n> 同时修掉了几处会直接影响使用的 Bug。\n\n## 朋友圈\n\n- 你可以发动态（最多 9 张配图）、点赞、评论，也可以回复任意一条评论。\n- 人偶会结合自己的人设、喜好、长期记忆和最近的朋友圈内容，自己决定：\n  - 要不要发一条新动态（纯文字）；\n  - 给哪条动态点赞；\n  - 评论哪条动态、回复哪条评论。\n- 打开朋友圈时会按设定的间隔自动刷新，让最久没出场的人偶「刷」一轮（每轮最多 2 只，避免一次消耗太多额度）；\n  右上角也能随时手动刷新。\n- 右上角设置里可以开关自动生成，并调整刷新间隔（15 分钟 / 30 分钟 / 1 小时 / 3 小时 / 6 小时）。\n- 没有配置好模型时会给出明确提示；自动生成失败不会打扰你。\n- 原来的「说说」记忆时间线已移除，记忆仍然完整保存在记忆库中。\n\n## 修复\n\n- 修复了 QZX 迁移后多数设置子页无法滚动的问题：关于、记忆库设置、角色设定、人偶设置等页面\n  内容超过一屏后原本滚不动。\n- 修复了人偶页右侧 A-Z 索引在分组折叠后跳错行的问题。\n- 修复了人偶页首次加载时在组合线程同步读盘导致的卡顿。\n- 修复了 GitHub API 被限流时「检查更新」直接失败的问题：稳定版改走不占 API 额度的\n  网页版 releases/latest 兜底，并探测 APK 直链。\n\n## 其它\n\n- 版本号：0.2.9 → 0.3.0。",
           "icon": "https://raw.githubusercontent.com/Farewell-coder/Dollhouse/16ddc486c5c7904663c1d7c005d99abf1a8dd6a6/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -561974,18 +561974,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.2.9",
-          "version": "0.2.9",
-          "versionName": "0.2.9",
-          "versionCode": "29",
-          "releaseUrl": "https://github.com/Farewell-coder/Dollhouse/releases/tag/v0.2.9",
-          "publishedAt": "2026-11-22T06:50:26Z",
+          "releaseTag": "v0.3.0",
+          "version": "0.3.0",
+          "versionName": "0.3.0",
+          "versionCode": "30",
+          "releaseUrl": "https://github.com/Farewell-coder/Dollhouse/releases/tag/v0.3.0",
+          "publishedAt": "2027-01-02T03:03:59Z",
           "apk": {
             "name": "app-arm64-v8a-release.apk",
-            "id": 778171451,
-            "download": "https://github.com/Farewell-coder/Dollhouse/releases/download/v0.2.9/app-arm64-v8a-release.apk",
-            "size": 24318301,
-            "sha256": "6eb6120804af7ec5373fe5b1e81a42005abfca42696952b62ffef954ece3942d",
+            "id": 987306576,
+            "download": "https://github.com/Farewell-coder/Dollhouse/releases/download/v0.3.0/app-arm64-v8a-release.apk",
+            "size": 24338197,
+            "sha256": "41dab9802a3652c3478888159c554b3215b508b18e40899da0cfc6f0fba3f057",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "d74853f04b016d3fc2c86a125f75e0bdd4f698657404f4dc217e4751406ee524"
@@ -562027,17 +562027,17 @@
             ],
             "minSdkVersion": 24,
             "targetSdkVersion": 34,
-            "downloadCount": 138
+            "downloadCount": 6
           },
           "variants": [
             {
               "name": "app-armeabi-v7a-release.apk",
-              "id": 778171450,
-              "download": "https://github.com/Farewell-coder/Dollhouse/releases/download/v0.2.9/app-armeabi-v7a-release.apk",
-              "size": 23425437,
-              "sha256": "623e20ce0e08c51ff663186a5409cf614ddcdc1be3e37826e5db1b68d53683d4",
-              "versionCode": "29",
-              "versionName": "0.2.9",
+              "id": 987306570,
+              "download": "https://github.com/Farewell-coder/Dollhouse/releases/download/v0.3.0/app-armeabi-v7a-release.apk",
+              "size": 23445326,
+              "sha256": "e629b893c179a9355b55ce66abe8586f03999c1f8794d4fe13050cb1b1eb8850",
+              "versionCode": "30",
+              "versionName": "0.3.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "d74853f04b016d3fc2c86a125f75e0bdd4f698657404f4dc217e4751406ee524"
@@ -562079,16 +562079,16 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 34,
-              "downloadCount": 15
+              "downloadCount": 4
             },
             {
               "name": "app-universal-release.apk",
-              "id": 778171453,
-              "download": "https://github.com/Farewell-coder/Dollhouse/releases/download/v0.2.9/app-universal-release.apk",
-              "size": 36914991,
-              "sha256": "4831fb533c07b2fc99480cc45b5de3032944b80a32f37f2309c6a8afc4e1db2c",
-              "versionCode": "29",
-              "versionName": "0.2.9",
+              "id": 987306569,
+              "download": "https://github.com/Farewell-coder/Dollhouse/releases/download/v0.3.0/app-universal-release.apk",
+              "size": 36934881,
+              "sha256": "ce2ad0bde6ec5ea148f4080fe056041e867c3ee26179e7d080284adc32f6e71c",
+              "versionCode": "30",
+              "versionName": "0.3.0",
               "signatureStatus": "verified",
               "signerSha256Set": [
                 "d74853f04b016d3fc2c86a125f75e0bdd4f698657404f4dc217e4751406ee524"
@@ -562130,7 +562130,7 @@
               ],
               "minSdkVersion": 24,
               "targetSdkVersion": 34,
-              "downloadCount": 67
+              "downloadCount": 4
             }
           ],
           "publisherMetadataMatched": false
@@ -672686,6 +672686,95 @@
         "deferred_incomplete_scan": 2,
         "deferred_update_guard": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T08:31:29.254901+00:00",
+      "checked": 1,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1,
+        "deferred_budget": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
