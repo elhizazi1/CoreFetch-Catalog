@@ -171286,8 +171286,8 @@
         {
           "name": "Chisto",
           "shortDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.",
-          "longDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.\n\nThis project builds two APKs from the same UI:\n\nThe TV build uses a separate app id, so both can be installed at once.\n\nLatest release: **[Chisto 4.4.2](https://github.com/moseszz007/Chisto/releases/tag/v4.4.2)**\n\nBoth APKs are signed. The package name is kept from Canta, so updates install over the previous version and keep settings and Shizuku access.\n\nOpen PowerShell in this directory and run:\n\n.\\gradlew :androidApp:assemblePhoneDebug\n\n.\\gradlew :androidApp:assembleTvDebug\n\n.\\gradlew :androidApp:assemblePhoneRelease\n\n.\\gradlew :androidApp:assembleTvRelease\n\nCreate a `key.properties` file with your keystore to sign release builds.\n\n(a bundled translation of the UAD descriptions, English as the fallback)",
-          "changelog": "## Chisto 4.4.2\n\n### Исправлено\n- Мастер очистки ТВ: шаги «Обзор» и «Подтверждение» снова выводятся вертикальным списком — текст и строки пакетов больше не накладываются друг на друга.\n- Установка APK: приложение больше не показывает ошибку, если APK фактически установился.\n  - результат `pm install` / `pm install-multiple` распознаётся без учёта регистра: «Success» считается успехом даже при ненулевом коде выхода, а код 0 без «Failure» — успехом;\n  - установка SmartTube, Happ, LeanKey и CleanYourTV Launcher теперь проверяет код выхода `pm install`, а не только точную строку «Success»;\n  - таймаут ADB-сокета увеличен с 20 до 120 секунд, чтобы медленная установка на ТВ не обрывалась ложной ошибкой.\n\n### Файлы\n- androidApp-phone-release.apk — телефон/планшет\n- androidApp-tv-release.apk — Android TV/приставки\n- SHA256SUMS.txt\n\n### SHA256\n- phone: e234d47de10a061eec30139a0d785822c014c31e6a591f3b9d3c41bc43688255\n- tv: ecfdfbe4a271e76412cdb12e0f22006d9cbd6206a657cd3107ae0b897dfeb533",
+          "longDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.\n\nThis project builds two APKs from the same UI:\n\nThe TV build uses a separate app id, so both can be installed at once.\n\nLatest release: **[Chisto 4.4.3](https://github.com/moseszz007/Chisto/releases/tag/v4.4.3)**\n\nBoth APKs are signed. The package name is kept from Canta, so updates install over the previous version and keep settings and Shizuku access.\n\nOpen PowerShell in this directory and run:\n\n.\\gradlew :androidApp:assemblePhoneDebug\n\n.\\gradlew :androidApp:assembleTvDebug\n\n.\\gradlew :androidApp:assemblePhoneRelease\n\n.\\gradlew :androidApp:assembleTvRelease\n\nCreate a `key.properties` file with your keystore to sign release builds.\n\n(a bundled translation of the UAD descriptions, English as the fallback)",
+          "changelog": "## Chisto 4.4.3\n\n### Исправлено\n- Отключение и удаление приложений теперь срабатывают с первого раза — и в мастере очистки ТВ, и в обычном списке приложений.\n  - При сбое ADB-транспорта выполняется принудительное переподключение вместо повторной команды на уже нерабочем соединении (раньше первая попытка падала, а фоновое переподключение помогало только со второго раза).\n  - Неудачные операции с пакетами один раз повторяются в новом процессе helper-а (ADB/root) или повторным вызовом Shizuku.\n  - Если `pm disable-user` / `pm enable` завершилась успешно, но состояние ещё не успело обновиться при чтении, результат считается успешным.\n  - Если после `uninstall` пакет уже отсутствует у пользователя, но установщик вернул ошибку или не вернул статус, операция считается успешной.\n\n### Файлы\n- androidApp-phone-release.apk — телефон/планшет\n- androidApp-tv-release.apk — Android TV/приставки\n- SHA256SUMS.txt\n\n### SHA256\n- phone: b7ce7adbc7b70071d679e42e7044f0740f7f8ccd2afff11755e2f086f069acdd\n- tv: 946a29bbca71888c2641b233168a267de37982fc1602009c0e9bef322c9141f1",
           "icon": "https://raw.githubusercontent.com/moseszz007/Chisto/ebc8c23ca4fd0c556247d36ed714d190d6a9f91f/metadata/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -171328,18 +171328,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,UklGRnYNAABXRUJQVlA4WAoAAAAQAAAArwAArwAAQUxQSJYDAAABDkq2tq1tJOmXFaecmuecIqequQuX0szdW2BYQdEWasY1pi00M3PPU7Pmzi/4GgJOzvE3ang/vT9ExARgxqUjgHrp+ENnb7z3tfSci8aYw9mH0oACcCyxg60isGvl8XMfrckctjTElQy4qtwxMQJ7wvlVIfuuTcD8AFKCkVyNYU+BKu4MVxe484U3hWx8azKHLfkgZH7hTqB2O2AUMX31Y6FnK3M8eQqRp0UcbdsY8ZnXhL97kzlvPguHWGG8PW4Rh6968UFUGLx4HC6i2wYSD38l5k2UaN7kqwTHmVUlT/8gax0VCWMYXBlnFDG+IGyozEDmMeJMHJavSeioTgReS4WbQUR6X9qeCrXE95cRt+SwdEMaKjXwxgC3BdaTLB3VCuZJ7TZVjnFa2l4vljhgXG5mAff90nSiWIQhFQubqN3h76WhagO/h6s34GhyVRoqNxCT5NYb8PjPvtMOvMViWKcqD74lXtTrxXIZAVjCS/3vVHC2AakEIu74jEFDgTGhgjk8K5kqzhzgjNjzjngdeQl74IgHxIuSvRhcuXixX9OS9RdjiemtvtVSMkwLPCIN1RyIYnTOvJ68DWn3x9LqKRHhRGNUtAU8yk5ToJ1k0FRgvsmkqcT4EaEpMH2trUh199oy/u////3/v///9/8/wpq2jOqOhKbAmLSVbrLVVGLMDJoKzI8SmgLtROg1ZQG7P2bSUyLCaDCvJ29DKh6RRk+BKDC9Za2WkmFalIsX+zUtWX8xlg4PiNeSF4Mj9rwjXkdewh64knhWftdR5gBnqHDHZ9JoKDAmVICN8FKfNZRtQCoBRDv4Fr1+vFguI/6+gMd/9p124C0WA9Z1aXJVgnYCMUluPdQ8/L00ugn8Hq4uNh5w3y9NpxmEIRUL2GQ5xmlpe71Y4oBxuRm4enJBOr2AeVK7YvPE0g1ptBJ4Y4DDVissvy9trxFLfH8ZEVt3SNek6fSBwGupcJhlxDgLgzYCmceImG0s3ekfZK3TBIxhcGUsZk3i4a+k96YF8yZfJThi9lzE4atefKOD4MXjcBEdtnWM6pnXhL97m3fms3CIFcbY7lHE9NWPhZ7tPEueQuRpEUfYflcXuPOFN4UMvrV5ZMkHIfMLdwK1K3ZkjMCeh86vCmldm4D5AaQEI7kaw54CVcROLaMDdq08fu6jNZnDloa4kgFXldjBRgKol46Hszfe+1r6+WCMOZx9KA0oAMcSMwZWUDggugkAAHAuAJ0BKrAAsAA+PRyMRKIhoRMJDKggA8Syt34xw//N/pTFb/am4dOKdhWRzOX1lLiSgZ7fRd5gH6vdK7zAfbN7wnos/unqAft71mfoAftJ6dfse/tt+zns6f//OUP6n2s/03lrEjH2A/McJvAC9P/6T8sOFJAB9Xf9P4VOoFdY8ZTQA/Mv/L9Nn/f/xfnf+mP+/7hf8u/rH/T/u3tX+vr9tPYq/YAMt8tWkjg3o/hqgSIylEZpixWjDpwlBgTH/5KxseTVJB13+NSMN2HpvXKPAGzDeuWnBnKeo2nxTj/MMoCgVkngGUzjYWcNY0BiluUONthIMLNlWqEa517LVCUfDSuvxB8+Yo8+BCTYVBzej5aLC3rDaBh+oRMBNubRrV0D1QfX29Kh0lj/imTvIG8toh6Js3U2aCSl+5+mB4BECYxySyJ0jUWyeN9YGv5H60hyEH6O01MjIWWO5/zjK3Z4VuEeJrkvrx5QLW4ReALmF2caKNjKMzLkx1hAAP7zrSiKwFgaXKHHcrPL+IbPwzFRDQfZCGdkQkti4KT3OPRTZNxLdRZtPPUz+frM49eDDv2bxWQ+EY+uVYMHHfs60JyYgyoTr0ZL9jZD/3QvF324mANhURhitptQX6BMLRdOmMguTW+MhytUjXdNAgm574Ae+sMn7ivzeOa4/A/JUBNOWCL9csYQjvzcYpfki+n7ihJjV5LfxIwqQ9+1t9vjd9IgdN0c+GtUCzsU/RATrVQkZJOQuAO25gAQ35qWwfkfVY2LWI4vvUFPF+4vXS/+jdkiNMWMbhqLs3evnbt9LmfMvPxXpcHoftfNRhnhzFnW/Qj71RB38CY6iUQ6VcD/2IAqwCmdJfSH7wmUlF76KYnNGdJMByF+s5s9BNZvAlftB1RkLLU2b/tTKAN+eYQpqyqFDpwPt7lyqvtKlZzVU8iH56Yz/5l1TptwZXVdiHvFQnLxqMhyQ/kGwObMDmIPUIs++4vL20zfM+9ghHnaOoftLT2XycqKWgBsSydz0bQPuUhsvea6Uu+fuu4nGL//1U/eSRInyedMpTL1sZKubuKOi2NzefE+11py5wsC2YWf3Da2WAyiH/6kMWthPPSpVTXwJ8yVCjYXhZqeD1sKDv8nSYQGNW9IvzBay6zlm8VSy5Wo51QehkPqAk+03xexMB6tS8gYWWd0MhQf7oFv1J3xfKSsf+Wzzq5cvNguNplJQLzu/V3m/pR30FWUK0sZzCNPRt1416mj74TfQZSU0iRxZEcsnFnvH//t4b4ov8xYltal80I8t4VPHRKeeEr80/wx3GH9exoBujge9B10jWu7l99RCGtroAJuRbc9YVkU94UGpY6jWC83E4CRos4dFyLB4ouxammjOrBQDnq2i+SA2dfiChUNMH0fAxNPhRtidm/sckeUJPJcNWLiBwD031bwQWQ4MYIxOYVyXrWPu2GWMrDaFgEET9b2XMvvLYj3Ula7c9nDOhXGrdpXW5gg3/rZYDg4BXoE3bToDo7d+4P/IcpWhytWMP4f/ABIagAhrZcvr4IB6qmodzq+vhsTnor4mnuykLiT084h3z9Q00WihVK+oBah0iumMAAUbtRNHa6cMbsCcGg06fy5Qsjh4d+yn8IY6CfwUeDDXNeAGph/aJXS2JntBwemL1rhq5BikAkILsx7xj/NeWprxwwIzgZBsfQ1+fo36d1/NdtN1iue+0u0NwO0jQnbRQNCJxta84BdpIjeSz4uIR6l6gkv5Niyf8+uODR09Szv1act5iv7rgmnAyOtcfMCUodrXJsb8G1LOY90N/xgqz3BEZUQbcpVO/HQmGgTdXpryllGY3s8eeOxvNt7Riqk7VZb/TB/Tkn9IWK1GwPjZPWzCvAgQgfaau0Q3H+IFVHilPHfRdaPZ0cxW3KhlIWJ/c29SxqAMT7IFC6tNgQCJJSOc0ENAlZL+v4xpPNHvuv2IAQ8o4RPg7ZS66bXvlDeyWGcgi8G2/RIyCkvJo4D5PK9rSSTCaHUpq3rYID7oH73ho06GoxSZMeTxb1yEyTfr3IykHn5yU+uFxtRSF3DL8dWDNnfyvRnAWVSufj/mHfperiVe8Upk7+t1vvfkVM4ycz1qhJ1qdgx/jx7yMz+5TJ+ywXpiTDXnPeSk5w2GHcSo4ycm5v48f/cxxzN8+Ufsk2NC5Fwfp41P3nDMGPRYbZOTfHstvtv47mFd+gGuijXkI42gnw33RneP7tjoW3d8M5BDEjW29cSTh5EONBzgCZ/CdkoIS/eb1+o1JvmzfrXN7o36tPNEFkSR9CB/GQVCdzfQBqNae1AzqH5Op4Moj2tVyqYumt85i65oL9obslU9RJScGMbYPUJpiutIcavbgE6vcfIVMQhiFoKIsRdOuadECWFYZ6u0V50E6LmYXz/xC5rxm+5Z5L5IHfgJNZNJAipQ5Bk11UTYdb+kMiVw29FLdaKCx6F3Nl0yl78WUL7HJxZMd5eeP3edmOqMornao022TUgrhBQxbWsJXFdHYfeF3SVV8qPCs/ZBcZFHVTVjGRv4zMIwG4BeQF2jhTsKdO3XLckGmsS4w8YtgSjXvrgofVNTHST/KD5yuK1lTxfIgLyP467sUmBAxU6ia5ZXXJa0GZMv6RScj0AHnNLk6b5wJtAoCQNd5pX8pviHWuGRcfT2HJbNUN/g86NbfG+n1AM3ilEBCCLO9rLRFD5YK8IdQtpOdAeCJnbC6k3fw8c1NQbMjodYPmS69sO3ybOby7ctU02uLm0I2CK3HVumAK2VfOb/+AzvUP07u/tgjXdhF4eLPWYfDeRJ9EtHRWnEo0yLx783ch62JVo/jg0/6JrIb0k4ZfiMF1Lk/RLlc236pJF8jnSfZmEd8LZfJxQhDWxcKLpvTSKNDXeFLZswvZgmnhRt0VCknoCHDpjWPuboUSvXeMN+Q76CcOcfu04Mt2h9acnXgGgodntrAEkgj69gJHb43k9NJ73A8yeN1zEAesy0usyDwSIRwkTINPwpP1gAaWvHQG0i5PC+YsI+7s6v2J3n+2bZR0dxWSFeN0USdtAFIWUX6Dp4x0vJ4yNZYACgS393GoyxbFx+WjVaNmtZU8Arkt2luk+6ATtwrt4By/yGmVDGPlRKgqRDYAQzGst3IZx90UDoQ12C8j1y0XmQ+uhMzkpzRVXTr8eDHBbb10+K1n/5txScAzB9zvw/ekINPg4BUSFIrQj3Nuztdlwh5kUaI7lFrOMALM1ymGjpeQEEzoEiwz/ByeLmDUsdrqq/T3R9i+9/c0f/SYud6JB/HJ4YCVTh3M8Ksqug/kDT6Q5tarW/onaivrYG6AAAA==",
-          "releaseTag": "v4.4.2",
-          "version": "4.4.2",
-          "versionName": "4.4.2",
-          "versionCode": "241",
-          "releaseUrl": "https://github.com/moseszz007/Chisto/releases/tag/v4.4.2",
-          "publishedAt": "2026-12-28T16:49:45Z",
+          "releaseTag": "v4.4.3",
+          "version": "4.4.3",
+          "versionName": "4.4.3",
+          "versionCode": "242",
+          "releaseUrl": "https://github.com/moseszz007/Chisto/releases/tag/v4.4.3",
+          "publishedAt": "2027-01-01T19:15:04Z",
           "apk": {
             "name": "androidApp-phone-release.apk",
-            "id": 959677779,
-            "download": "https://github.com/moseszz007/Chisto/releases/download/v4.4.2/androidApp-phone-release.apk",
-            "size": 8559186,
-            "sha256": "e234d47de10a061eec30139a0d785822c014c31e6a591f3b9d3c41bc43688255",
+            "id": 985422861,
+            "download": "https://github.com/moseszz007/Chisto/releases/download/v4.4.3/androidApp-phone-release.apk",
+            "size": 8559254,
+            "sha256": "b7ce7adbc7b70071d679e42e7044f0740f7f8ccd2afff11755e2f086f069acdd",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f01bf1fd4dbfb222a613fd2d5e68e34541aef47bbdcd101c5e5d98b5b1f4c839"
@@ -171372,7 +171372,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 37,
-            "downloadCount": 1
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -171380,8 +171380,8 @@
         {
           "name": "Chisto",
           "shortDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.",
-          "longDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.\n\nThis project builds two APKs from the same UI:\n\nThe TV build uses a separate app id, so both can be installed at once.\n\nLatest release: **[Chisto 4.4.2](https://github.com/moseszz007/Chisto/releases/tag/v4.4.2)**\n\nBoth APKs are signed. The package name is kept from Canta, so updates install over the previous version and keep settings and Shizuku access.\n\nOpen PowerShell in this directory and run:\n\n.\\gradlew :androidApp:assemblePhoneDebug\n\n.\\gradlew :androidApp:assembleTvDebug\n\n.\\gradlew :androidApp:assemblePhoneRelease\n\n.\\gradlew :androidApp:assembleTvRelease\n\nCreate a `key.properties` file with your keystore to sign release builds.\n\n(a bundled translation of the UAD descriptions, English as the fallback)",
-          "changelog": "## Chisto 4.4.2\n\n### Исправлено\n- Мастер очистки ТВ: шаги «Обзор» и «Подтверждение» снова выводятся вертикальным списком — текст и строки пакетов больше не накладываются друг на друга.\n- Установка APK: приложение больше не показывает ошибку, если APK фактически установился.\n  - результат `pm install` / `pm install-multiple` распознаётся без учёта регистра: «Success» считается успехом даже при ненулевом коде выхода, а код 0 без «Failure» — успехом;\n  - установка SmartTube, Happ, LeanKey и CleanYourTV Launcher теперь проверяет код выхода `pm install`, а не только точную строку «Success»;\n  - таймаут ADB-сокета увеличен с 20 до 120 секунд, чтобы медленная установка на ТВ не обрывалась ложной ошибкой.\n\n### Файлы\n- androidApp-phone-release.apk — телефон/планшет\n- androidApp-tv-release.apk — Android TV/приставки\n- SHA256SUMS.txt\n\n### SHA256\n- phone: e234d47de10a061eec30139a0d785822c014c31e6a591f3b9d3c41bc43688255\n- tv: ecfdfbe4a271e76412cdb12e0f22006d9cbd6206a657cd3107ae0b897dfeb533",
+          "longDescription": "Chisto is a lightweight Android/TV debloater and app manager, based on Canta.\n\nThis project builds two APKs from the same UI:\n\nThe TV build uses a separate app id, so both can be installed at once.\n\nLatest release: **[Chisto 4.4.3](https://github.com/moseszz007/Chisto/releases/tag/v4.4.3)**\n\nBoth APKs are signed. The package name is kept from Canta, so updates install over the previous version and keep settings and Shizuku access.\n\nOpen PowerShell in this directory and run:\n\n.\\gradlew :androidApp:assemblePhoneDebug\n\n.\\gradlew :androidApp:assembleTvDebug\n\n.\\gradlew :androidApp:assemblePhoneRelease\n\n.\\gradlew :androidApp:assembleTvRelease\n\nCreate a `key.properties` file with your keystore to sign release builds.\n\n(a bundled translation of the UAD descriptions, English as the fallback)",
+          "changelog": "## Chisto 4.4.3\n\n### Исправлено\n- Отключение и удаление приложений теперь срабатывают с первого раза — и в мастере очистки ТВ, и в обычном списке приложений.\n  - При сбое ADB-транспорта выполняется принудительное переподключение вместо повторной команды на уже нерабочем соединении (раньше первая попытка падала, а фоновое переподключение помогало только со второго раза).\n  - Неудачные операции с пакетами один раз повторяются в новом процессе helper-а (ADB/root) или повторным вызовом Shizuku.\n  - Если `pm disable-user` / `pm enable` завершилась успешно, но состояние ещё не успело обновиться при чтении, результат считается успешным.\n  - Если после `uninstall` пакет уже отсутствует у пользователя, но установщик вернул ошибку или не вернул статус, операция считается успешной.\n\n### Файлы\n- androidApp-phone-release.apk — телефон/планшет\n- androidApp-tv-release.apk — Android TV/приставки\n- SHA256SUMS.txt\n\n### SHA256\n- phone: b7ce7adbc7b70071d679e42e7044f0740f7f8ccd2afff11755e2f086f069acdd\n- tv: 946a29bbca71888c2641b233168a267de37982fc1602009c0e9bef322c9141f1",
           "icon": "https://raw.githubusercontent.com/moseszz007/Chisto/ebc8c23ca4fd0c556247d36ed714d190d6a9f91f/metadata/en-US/images/icon.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -171417,18 +171417,18 @@
             "roleBasis": "Other runtime engine detected; functional scope is inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v4.4.2",
-          "version": "4.4.2",
-          "versionName": "4.4.2-tv",
-          "versionCode": "241",
-          "releaseUrl": "https://github.com/moseszz007/Chisto/releases/tag/v4.4.2",
-          "publishedAt": "2026-12-28T16:49:45Z",
+          "releaseTag": "v4.4.3",
+          "version": "4.4.3",
+          "versionName": "4.4.3-tv",
+          "versionCode": "242",
+          "releaseUrl": "https://github.com/moseszz007/Chisto/releases/tag/v4.4.3",
+          "publishedAt": "2027-01-01T19:15:04Z",
           "apk": {
             "name": "androidApp-tv-release.apk",
-            "id": 959678103,
-            "download": "https://github.com/moseszz007/Chisto/releases/download/v4.4.2/androidApp-tv-release.apk",
-            "size": 8559930,
-            "sha256": "ecfdfbe4a271e76412cdb12e0f22006d9cbd6206a657cd3107ae0b897dfeb533",
+            "id": 985423149,
+            "download": "https://github.com/moseszz007/Chisto/releases/download/v4.4.3/androidApp-tv-release.apk",
+            "size": 8559990,
+            "sha256": "946a29bbca71888c2641b233168a267de37982fc1602009c0e9bef322c9141f1",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "f01bf1fd4dbfb222a613fd2d5e68e34541aef47bbdcd101c5e5d98b5b1f4c839"
@@ -171461,7 +171461,7 @@
             ],
             "minSdkVersion": 28,
             "targetSdkVersion": 37,
-            "downloadCount": 1
+            "downloadCount": 3
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -416811,7 +416811,7 @@
           "name": "Morphe Helper",
           "shortDescription": "Morphe Helper is a standalone Android helper app for finding and returning original APK files requested by [Morphe Manager](https://github.com/MorpheApp). It receives a package/ver",
           "longDescription": "Morphe Helper is a standalone Android helper app for finding and returning original APK files requested by [Morphe Manager](https://github.com/MorpheApp). It receives a package/version request through an Android intent, resolves a matching file from a supported APK source, downloads it when a direct download is available, and returns a readable `content://` URI back to the caller. It also browses the community patch index, tracks apps for new versions and patches, and hosts the community patch request board.\n\nThis project is independent from the APK source websites listed below. Source availability, package versions, download formats, and region/device access can change at any time.\n\nInstalling the APK is only half of it. **Morphe only offers helpers you have explicitly trusted**, so a fresh install does nothing until this one-time step is done:\n\n1. Install [Morphe Helper](https://github.com/rushiranpise/helper-for-morphe) and open it once (this registers it with Android).\n\n2. Make sure you're running [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.3.0 or newer.\n\n3. Completely close (force stop) and reopen Morphe Manager.\n\n4. Open **Morphe Manager** and choose **Settings** in the bottom navigation.\n\n5. Scroll to the **Files** section and tap **APK download helper**.\n\n6. Switch on **Morphe Helper**, then confirm **Trust** in the dialog that appears.\n\nThe row reads `Trusted: 0 of 1` before that and `Trusted: 1 of 1` after it. Nothing else needs configuring: drive requests from Morphe, not from this app.\n\nFrom then on, whenever Morphe needs an original APK it cannot find installed, the download screen offers **Use a helper app** -> **Open helper**. That launches this app, which resolves the requested version, downloads it, checks it against Morphe's package/version/signature expectations and hands the file straight back.\n\nThe same sources also ship as a single JAR for [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop). Download `apk-download-helper-desktop-vX.Y.Z.jar` from the [releases page](https://github.com/rushiranpise/helper-for-morphe/releases) and run it once with Java 21 or newer:",
-          "changelog": "## Morphe Helper 7.6.0\n\nPin direct download links, lock a source for an app, and get more reliable architecture picks.\n\n### New\n\n- **Manual & locked sources**: **Settings -> Sources -> Manual & locked sources** holds your pinned entries. Add a direct download link for a package under **Manual sources**, and manage locked sources under **Locked sources**. Both appear in **Switch source** and **Fast Mode** with their own priority order alongside the regular sources. Duplicate download links are rejected, and a manual link is checked against the requested package, version, and build after download: on a mismatch, choose to continue with the downloaded file or try another source.\n- **Lock a source from an app's details**: after downloading an app, the details screen offers **Lock source** for the source that worked. Future requests for that package try the locked source first. Tap **Ignore** to hide the offer for that APK version.\n- **Retry manual links**: **Retry failed** and retries in Fast Mode now include failed manual links in the same shared order as other sources.\n\n### Fixed\n\n- **Architecture picks**: APKPure and Uptodown look for a build that matches the device's ABI, and Fast Mode and the desktop helper rank and check split archives using the architectures inside archives and nested APKs. Incompatible archives are rejected instead of handed over.\n- **APKPure lookups**: latest and requested lookups keep the first matching API result, filter by the accepted format, and try other build codes after an ABI-aware history search. Cancelling a fallback lookup now stops it correctly.\n- **Manual download files**: editing a manual link's URL or package, or deleting it, removes its old `.part` files. The source picker also resets to the preferred source for each new request.\n\n**Full diff**: https://github.com/rushiranpise/helper-for-morphe/compare/v7.5.0...v7.6.0",
+          "changelog": "## Morphe Helper 7.6.1\n\nFaster startup and Find apps, cached app icons, and fixes for updates, downloads and storage.\n\n### New\n\n- **Side-by-side debug builds**: debug builds now use their own application ID, so they install beside the release app with separate data. Debug builds check for updates on the `-debug.apk` release asset.\n\n### Performance\n\n- **Faster startup**: Helper shows saved download cards right away and reuses the update check from app launch. Find apps no longer waits for an archive fetch on a cold launch or flashes \"No apps match\" while the index loads.\n- **Faster Find apps and icons**: the cached app index loads and sorts faster, fresh results are reused longer, and app icons are cached on disk. Release APKs are also smaller because unused resources and dependency metadata are removed.\n\n### Fixed\n\n- **Update prompt**: the prompt stays hidden after you skip it, snooze it, or leave it for a release page.\n- **Stored downloads**: the details view refreshes after saved history loads, and the Helper list refreshes after cleanup removes files or pending temporary downloads.\n- **Settings**: Manual and locked sources loads app names in the background, so the screen no longer stalls when it opens.\n- **Find apps cache**: loading and saving the archive index at the same time no longer overwrites newer data or leaves temporary files behind.\n- **App icons**: archive icons retry after a stale cache entry, and an icon still shows when the disk cache cannot save it.\n\n**Full diff**: https://github.com/rushiranpise/helper-for-morphe/compare/v7.6.0...v7.6.1",
           "icon": "https://raw.githubusercontent.com/rushiranpise/helper-for-morphe/f66846e54d3533ae3c8743458b701283136accef/app/src/main/res/mipmap-hdpi/ic_launcher.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -416844,18 +416844,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v7.6.0",
-          "version": "7.6.0",
-          "versionName": "7.6.0",
-          "versionCode": "7060000",
-          "releaseUrl": "https://github.com/rushiranpise/helper-for-morphe/releases/tag/v7.6.0",
-          "publishedAt": "2026-12-31T01:03:15Z",
+          "releaseTag": "v7.6.1",
+          "version": "7.6.1",
+          "versionName": "7.6.1",
+          "versionCode": "7060100",
+          "releaseUrl": "https://github.com/rushiranpise/helper-for-morphe/releases/tag/v7.6.1",
+          "publishedAt": "2027-01-01T19:25:39Z",
           "apk": {
-            "name": "apk-download-helper-v7.6.0.apk",
-            "id": 975109599,
-            "download": "https://github.com/rushiranpise/helper-for-morphe/releases/download/v7.6.0/apk-download-helper-v7.6.0.apk",
-            "size": 4924277,
-            "sha256": "19a6eb0f0de03ff3c054a8b1fbe037ebd231e37f4704704345caef123e74fa79",
+            "name": "apk-download-helper-v7.6.1.apk",
+            "id": 985469845,
+            "download": "https://github.com/rushiranpise/helper-for-morphe/releases/download/v7.6.1/apk-download-helper-v7.6.1.apk",
+            "size": 4546223,
+            "sha256": "17ff8ed3a5e50137b4c6546c027204d36af8977cd553471272c1779064918e5d",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "28b7fc7d0dfd03b07d6c8f2b474317d9994c6017849f094e6420790a264b2107"
@@ -416907,7 +416907,7 @@
             ],
             "minSdkVersion": 26,
             "targetSdkVersion": 36,
-            "downloadCount": 650
+            "downloadCount": 928
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -671434,6 +671434,94 @@
       "results": {
         "deferred_update_guard": 1,
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T00:31:32.639759+00:00",
+      "checked": 2,
+      "apiRequests": 4,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 2
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
