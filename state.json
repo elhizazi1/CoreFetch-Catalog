@@ -567055,9 +567055,9 @@
       "apps": [
         {
           "name": "鲸变 · WhaleVC",
-          "shortDescription": "1. **安装**：从 [Releases](https://github.com/weijievpl/whale-vc/releases/latest) 下载 `app-release.apk`，现在是 v0.9.11，约 17 MB。",
-          "longDescription": "1. **安装**：从 [Releases](https://github.com/weijievpl/whale-vc/releases/latest) 下载 `app-release.apk`，现在是 v0.9.11，约 17 MB。\n\n5. **给别人听**：装好 Shizuku，在里面允许鲸变使用，再点「一键变声」，然后去微信或游戏里说话。\n\n开着变声时，「变声」页会一直写着现在是哪一种，灵动岛和通知栏也跟着说：\n\n想看实现细节、性能数据、已知边界和怎么自己编译，见 [工程说明](docs/ENGINEERING.md)。\n\n完整版本演进见 [`CHANGELOG.md`](CHANGELOG.md)。",
-          "changelog": "**本版更新清单**，列的是 v0.9.10 之后的 6 个改动（#340–#345）。装过旧版的在「设置 → 检查更新」里直接覆盖升级，签名没换。\n\n## 🎛️ 专业机架\n- 变声后的润色改在播放时加工，每 20 毫秒一次，不用等排着队的声音播完才听到变化。\n- 六套预设：自然清亮、甜美贴耳、电台磁性、电竞开麦、直播主播、K歌空间，外加三档空气感。\n- 频响画布能直接拖：五个点调频率和增益，曲线按真实滤波器算。\n- 「对比」点一下切换，按住临时听；「盲听」会给两边配平音量，配不平时会说明这次只能参考。\n- 每个音色记住自己的机架，换音色自动跟着换。\n\n## 🔎 搜索\n- 直接说人话：「温柔一点的御姐音，打游戏连麦用」会拆成能删能改的条件，听得懂「不要」「别太」「或者」。\n- 打字时不联网，拼音、首字母和常见错字都有提示：`ht`、`hutao`、`胡逃` 都能找到胡桃。点了搜索才上网。\n- 自带 1,201 条离线精标，约 22 KB，没网也能搜。其中 22 条是原创声线，每条写明是中文还是日语。\n- 魔搭、HuggingFace、VoiceModels 和离线精标一起搜，确认是同一个音色才并成一张。\n- 搜索历史最多 20 条，能删能关。\n\n## ✨ 界面\n- 点底栏、拖水滴松手时，页面平滑滑过去，水滴不倒弹；拖着没松手时，页面不动。\n- 第一次打开社区不再自动搜索，先显示离线精标里有哪些作品。\n\n## 已知边界\n- 以前导入的个别音色没有校验信息，机架只记到关掉应用为止。想长期记住，要先删掉它再重新导入，原文件先留好。\n- 离线精标的男女和声线按角色或仓库说明标，没有逐个试听。\n- 这一版的新功能还没在手机上逐项测完。\n\n## 校验\n\n| | |\n|---|---|\n| 文件 | `app-release.apk` |\n| 大小 | 17,796,957 字节（16.97 MiB） |\n| APK SHA-256 | `5d5074216743244434d4bd7c6ebbbc18178782e69656044985adf7ccfbf0249a` |\n| 签名证书 SHA-256 | `68ec7dad3adf536f64bf7becb7180a627d6fe1f4467996dae6e56bee7273425e`（和 v0.9.10 相同） |\n| 版本 | 0.9.11（versionCode 263），`com.whalevc.app` |\n| 自动检查 | 单测 3,664 项 0 失败；8/8 个原生库通过 16KB 对齐检查 |\n\n[完整更新日志](https://github.com/weijievpl/whale-vc/blob/main/CHANGELOG.md)",
+          "shortDescription": "1. **安装**：从 [Releases](https://github.com/weijievpl/whale-vc/releases/latest) 下载 `app-release.apk`，现在是 v1.0.0，约 17 MB。",
+          "longDescription": "1. **安装**：从 [Releases](https://github.com/weijievpl/whale-vc/releases/latest) 下载 `app-release.apk`，现在是 v1.0.0，约 17 MB。\n\n5. **给别人听**：装好 Shizuku，在里面允许鲸变使用，再点「一键变声」，然后去微信或游戏里说话。\n\n这些新功能还没在手机上逐项测完，遇到问题欢迎反馈。完整清单见[更新记录](CHANGELOG.md)。\n\n开着变声时，「变声」页会一直写着现在是哪一种，灵动岛和通知栏也跟着说：\n\n想看实现细节、性能数据、已知边界和怎么自己编译，见 [工程说明](docs/ENGINEERING.md)。\n\n完整版本演进见 [`CHANGELOG.md`](CHANGELOG.md)。",
+          "changelog": "**本版更新清单**，列的是 v0.9.11 之后的改动（#348–#363）。装过旧版的在「设置 → 检查更新」里直接覆盖升级，签名没换。\n\n## 📌 升级前先看\n- 开发者选项平时不显示了：在「设置 → 关于」连点 7 次版本号打开。以前改过的开关照旧生效。\n- 新功能还没在手机上逐项测完，新耳朵的快慢和音质没有真机数据。遇到问题欢迎反馈。\n\n## 👂 流式新耳朵（试用，默认关）\n- 鲸变自己训练的模型，用来听懂你在说什么：每段只算新听到的声音，不再整窗重算。\n- 在「设置 → 引擎与资源」下载（117 MB）后打开。只配「标准」档，部分旧音色不支持；用不上时自动用原来的。\n\n## 🎙️ 我的声音\n- 免夹嗓：先录一次自己的音高，再选「飒爽御姐」或「活力少女」，把你说话本来就有的起伏放大，不改你设的音调。\n- 防串麦：录 7 秒认出你，旁人说话时压低他们。声纹加密存在手机里，不上传；默认关。\n- 参考音高：测出音色平常多高，给出建议音调，点「使用」才生效。\n- 配方码：整套调音变成一串 `WV1.` 开头的字符，不联网就能分享，换之前先看对照。\n- 共振峰细到 0.01 半音。\n\n## 🚀 引擎\n- 断过一次声以后，会在停顿里追回来，不再一直晚下去；插有线耳机时，声卡缓冲会一步步收小。\n- 快速声码器的半精度误差更小：电脑上模拟，平均信噪比从 45 提到 55 dB。\n- 新增 AstraF0 音高算法（试用，在开发者选项里下载和选择），用不上时自动换成另一种。\n- 两种频谱计算搬进 C++；变声时自己比较几种线程摆法，更快才换。\n\n## ✨ 界面\n- 机架分成「人声处理、我的声音、音效与伴奏」三段，全站尺寸收小一档。\n- 「人声检测」「环境音」重启后还记得。\n\n## 已知边界\n- 免夹嗓只放大起伏，平着说还是平的；移调后离音色的音域太远时不起作用，页面上会说明。\n- 防串麦的门槛没有用手机录音标定过，刚开口约两秒和很短的插话压不住。\n\n## 校验\n\n| | |\n|---|---|\n| 文件 | `app-release.apk` |\n| 大小 | 18,195,253 字节（17.35 MiB） |\n| APK SHA-256 | `ab81b8be622a1add2fa9318aed93942d35cb633ecf1f66d0dec458f8b23c53aa` |\n| 签名证书 SHA-256 | `68ec7dad3adf536f64bf7becb7180a627d6fe1f4467996dae6e56bee7273425e`（和 v0.9.11 相同） |\n| 版本 | 1.0.0（versionCode 264），`com.whalevc.app` |\n| 自动检查 | 单测 4,015 项 0 失败；8/8 个原生库通过 16KB 对齐检查 |\n\n[完整更新日志](https://github.com/weijievpl/whale-vc/blob/main/CHANGELOG.md)",
           "icon": "https://raw.githubusercontent.com/weijievpl/whale-vc/13446afdba44e8b0ebc32ebd8f8284168e4fb830/android/app/src/main/res/mipmap-hdpi/ic_launcher_bg.png",
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -567095,18 +567095,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v0.9.11",
-          "version": "0.9.11",
-          "versionName": "0.9.11",
-          "versionCode": "263",
-          "releaseUrl": "https://github.com/weijievpl/whale-vc/releases/tag/v0.9.11",
-          "publishedAt": "2026-12-30T15:02:04Z",
+          "releaseTag": "v1.0.0",
+          "version": "1.0.0",
+          "versionName": "1.0.0",
+          "versionCode": "264",
+          "releaseUrl": "https://github.com/weijievpl/whale-vc/releases/tag/v1.0.0",
+          "publishedAt": "2027-01-01T21:27:01Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 972327937,
-            "download": "https://github.com/weijievpl/whale-vc/releases/download/v0.9.11/app-release.apk",
-            "size": 17796957,
-            "sha256": "5d5074216743244434d4bd7c6ebbbc18178782e69656044985adf7ccfbf0249a",
+            "id": 985981142,
+            "download": "https://github.com/weijievpl/whale-vc/releases/download/v1.0.0/app-release.apk",
+            "size": 18195253,
+            "sha256": "ab81b8be622a1add2fa9318aed93942d35cb633ecf1f66d0dec458f8b23c53aa",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "68ec7dad3adf536f64bf7becb7180a627d6fe1f4467996dae6e56bee7273425e"
@@ -567170,7 +567170,7 @@
             ],
             "minSdkVersion": 29,
             "targetSdkVersion": 35,
-            "downloadCount": 8
+            "downloadCount": 21
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -671695,6 +671695,94 @@
     },
     {
       "at": "2027-01-02T02:31:26.359062+00:00",
+      "checked": 1,
+      "apiRequests": 2,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T02:46:36.738161+00:00",
       "checked": 1,
       "apiRequests": 2,
       "newRepositories": 0,
