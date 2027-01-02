@@ -94725,7 +94725,6 @@
           "name": "UniRoot Next",
           "shortDescription": "One-tap KernelSU-Next &amp; KernelSU root for Samsung Galaxy &amp; Android GKI 2.0 devices",
           "longDescription": "One-tap KernelSU-Next &amp; KernelSU root for Samsung Galaxy &amp; Android GKI 2.0 devices\n\nNo PC • No unlocked bootloader • Samsung Knox stays 0x0\n\nMaintained by MahanYTT — continuation of UniRoot by kuuky\n\nIt ships a dual-flavor **DirtyFrag (`CVE-2026-43284`)** native engine with **8 pre-patched Samsung KDP / RKP / DEFEX kernel modules** for both **KernelSU-Next (`v3.4.2`)** and **KernelSU Classic (`v3.3.0`)**, alongside legacy `CVE-2026-43499` device profiles for older/specific targets.\n\nRoots directly from the app via CVE-2026-43284 using public IpSecManager APIs — no PC, no ADB, and no Shizuku required.\n\nSwitch seamlessly between KernelSU-Next (default, v3.4.2) and KernelSU Classic (v3.3.0) in-session with isolated JNI classloaders and 8 bundled Samsung KDP+DEFEX GKI modules.\n\n🔄 Hardened Start on Boot &amp; Safe Soft Reboot\n\nRe-roots automatically after first unlock via foreground shortService (with JobScheduler fallback on Android 15+), guarded by kernel boot_id. KernelSU-Next runs post-root page-cache/atrace cleanup and clean zygote restart so Zygisk &amp; LSPosed initialize reliably.\n\n📦 In-App App &amp; Smart ksud Updaters\n\nChecks GitHub Releases automatically with SHA-256 and APK signature verification. The ksud updater fetches newer upstream KernelSU-Next / Classic releases and patches the 8 bundled Samsung modules in-place on-device.\n\n📊 Live Device Telemetry &amp; Diagnostics\n\nAuto-detects marketing model, SoC, One UI version, GKI KMI, Knox bit, bootloader state, SELinux mode, installed managers, and method compatibility — with one-tap diagnostics copy and shareable run logs.",
-          "changelog": "## What's New in v5.5.5\n\n### KernelSU Next Full Soft-Reboot Pipeline (PR #7 by @henryliu443 + Review Fixes)\n- **Full `ksud soft-reboot` after verified cleanup**: Drops page cache to restore `/system/bin/logcat`, unmounts residual `/system/bin/atrace` mounts, verifies `/proc/1/mountinfo` cleanly (fail-closed on unreadable `mountinfo` or `grep` errors), and runs `/data/adb/ksud soft-reboot` when available — falling back to `setprop ctl.restart zygote` otherwise.\n- **Dropped legacy binary soft-reboot patch**: Removed `patchNextLateLoadSoftReboot` from `DfKsudUpdater` and replaced `applyNextSoftRebootMode` with a one-way sanitizer (`disableLegacyNextLateLoadSoftReboot`) covering bundled, dynamic, and custom Next binaries.\n- **Improved SU grant & boot UX**: Added `PostRootStatus` (`OK`, `SU_DENIED`, `CANCELLED`, `FAILED`), clear SU-grant prompts and non-100% status reporting when SU is denied, post-root log persistence to saved run logs, and an actionable boot notification with Direct Boot / `MainActivity` `PendingIntent` fallback and `POST_NOTIFICATIONS` request on API 33+.\n\n### Experimental Backends — Beta (Untested)\n- **Wacom HID (`CVE-2026-99491`)** and **POSIX CPU Timer (`CVE-2026-98260`)** backends added via Shizuku (shell UID 2000), manual-only, with normalized LF text asset staging, S23 AGZIF Wacom profile/symbol table, beta/experimental notices, and direct GitHub Issues links.\n\n### Security & Reliability Hardening\n- **Shizuku IPC & process supervision**: Fixed `ShizukuShell.start()` to bind `IShizukuService` directly (removing erroneous `ShizukuBinderWrapper`), added live Shizuku binder connect/death listeners, cached `stderr` and drained staging streams, added timeouts and cooperative coroutine cancellation across `WacomEngine`, `TimerEngine`, `RootEngine`, and `ShizukuShell`, and fixed `RootEngine.runDiagnosticCommand()` exit codes and `/proc/modules` pipe draining.\n- **Android 15–17 boot & lifecycle fixes**: Migrated `AutoRootService` from `dataSync` to `shortService` with `AutoRootJobService` fallback, `onTimeout`, overlay cleanup in `onDestroy()`, and `boot_id` deduplication; fixed `DFBridge` IPsec resource cleanup in `finally`; moved startup initialization and APK cleanup off the main thread.\n- **Download, parser & UI fixes**: Hardened `AppUpdater`, `GitHubSupport`, `DfKsudUpdater`, and `KsudNextProfiles` with HTTPS GitHub host allowlists, size bounds, path-traversal checks, and SHA-256 verification; shell-quoted profile paths and validated KASLR offsets; fixed `ProfileRules` numeric validation, `.gitattributes` binary preservation for `assets/df/ksud-next/*`, Wacom/Timer manager launching, dead Timer controls, log status badges (`Parked`, `Reboot-required`), Settings scroll target, safe URI opening, and accessibility touch targets/semantics.\n\n### Verification\n- Built and verified `:app:assembleDebug` and `:app:assembleRelease` (`v5.5.5`, `versionCode 315`, R8 minified, 50.1 MB).",
           "icon": null,
           "banner": null,
           "declaredRequiresShizuku": null,
@@ -94759,18 +94758,18 @@
             "roleBasis": "No supported alternative engine found in matching source or DEX; inferred"
           },
           "embeddedIcon": "data:image/webp;base64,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",
-          "releaseTag": "v5.5.5",
-          "version": "5.5.5",
-          "versionName": "5.5.5",
-          "versionCode": "315",
-          "releaseUrl": "https://github.com/MahanYTT/UniRoot-Next/releases/tag/v5.5.5",
-          "publishedAt": "2026-12-30T03:36:17Z",
+          "releaseTag": "v5.5.7",
+          "version": "5.5.7",
+          "versionName": "5.5.7",
+          "versionCode": "317",
+          "releaseUrl": "https://github.com/MahanYTT/UniRoot-Next/releases/tag/v5.5.7",
+          "publishedAt": "2027-01-02T02:21:29Z",
           "apk": {
             "name": "app-release.apk",
-            "id": 969188595,
-            "download": "https://github.com/MahanYTT/UniRoot-Next/releases/download/v5.5.5/app-release.apk",
-            "size": 52558893,
-            "sha256": "3518a33dbfa850b7a98859b4f5608007af78e10f9d910a60cac1909a2b29792b",
+            "id": 987139914,
+            "download": "https://github.com/MahanYTT/UniRoot-Next/releases/download/v5.5.7/app-release.apk",
+            "size": 52567606,
+            "sha256": "a59f00284b0aebcb8a58942bc610d89d00aed38b8e62de755bf59cb8f65665cf",
             "signatureStatus": "verified",
             "signerSha256Set": [
               "cc22ee221cf1e5f0d88bafd6b638cac7cf671281341e0a04e0a3095d59b439e6"
@@ -94812,7 +94811,7 @@
             ],
             "minSdkVersion": 31,
             "targetSdkVersion": 37,
-            "downloadCount": 29
+            "downloadCount": 56
           },
           "variants": [],
           "publisherMetadataMatched": false
@@ -672504,6 +672503,96 @@
       "newApps": 0,
       "results": {
         "updated": 1
+      },
+      "status": "Targeted releases verified",
+      "mode": "fast_release",
+      "knownRepositories": 2614,
+      "totalApps": 967,
+      "sourceTypes": {
+        "open_source": 374,
+        "source_available": 545,
+        "source_unverified": 38,
+        "no_source_found": 10
+      },
+      "roles": {
+        "mandatory": 786,
+        "optional": 177,
+        "secondary": 4
+      },
+      "bootstrapComplete": true,
+      "discoveryPending": 0,
+      "unscanned": 0,
+      "artworkAvailable": 923,
+      "pendingArtworkTracked": 214,
+      "pendingArtworkAvailable": 188,
+      "publisherClassified": 1,
+      "reviewEntries": 563,
+      "verifiedGitHubAPKs": 741,
+      "pendingVerifiedDownloads": 212,
+      "betaVerifiedBuilds": 127,
+      "separateSignedSources": 0,
+      "coverageWarnings": [],
+      "coverage": {
+        "topicFullSweepCompletedThrough": "2026-12-19",
+        "topicRecentCompletedThrough": "2026-12-25",
+        "topicPartitionsRemaining": 0,
+        "docsTracks": {
+          "readme": {
+            "completedThrough": null,
+            "remainingPartitions": 4,
+            "next": {
+              "start": "2026-11-23",
+              "end": "2026-11-27",
+              "page": 10
+            }
+          },
+          "merged_pr": {
+            "completedThrough": null,
+            "remainingPartitions": 1,
+            "next": {
+              "start": "2026-09-27",
+              "end": "2026-11-04",
+              "page": 4
+            }
+          }
+        },
+        "docsCandidateQueue": 338,
+        "docSearchErrors": 0,
+        "knownCoverageWarnings": 0
+      },
+      "fdroid": {
+        "status": "ok",
+        "indexRead": true,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 130,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      },
+      "izzy": {
+        "status": "ok",
+        "indexRead": false,
+        "active": 0,
+        "new": 0,
+        "apkDownloads": 0,
+        "iconsAvailable": 0,
+        "reviewCount": 74,
+        "verificationToolsAvailable": true,
+        "lastSignedBuildRetained": 0
+      }
+    },
+    {
+      "at": "2027-01-02T07:46:28.134197+00:00",
+      "checked": 4,
+      "apiRequests": 7,
+      "newRepositories": 0,
+      "newApps": 0,
+      "results": {
+        "deferred_update_guard": 2,
+        "updated": 1,
+        "unchanged": 1
       },
       "status": "Targeted releases verified",
       "mode": "fast_release",
